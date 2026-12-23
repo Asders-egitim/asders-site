@@ -59,16 +59,18 @@ export interface PostaAyari {
   kime: string;
   /** Doğrulanmış gönderen alan adı (Email Routing'de etkin). */
   alanAdi: string;
+  /** Konunun başına yazılır (önizleme: asıl başvurudan ayrılsın). */
+  konuOnEki?: string;
 }
 
-export function postaci({ baglama, kime, alanAdi }: PostaAyari): Postaci {
+export function postaci({ baglama, kime, alanAdi, konuOnEki = "" }: PostaAyari): Postaci {
   return {
     async gonder(mesaj: EpostaMesaji) {
       await kaydederek("e-posta", () =>
         baglama.send({
           from: `iletisim-formu@${alanAdi}`,
           to: kime,
-          subject: mesaj.konu,
+          subject: `${konuOnEki}${mesaj.konu}`,
           text: mesaj.metin,
           ...(mesaj.yanitAdresi === undefined ? {} : { replyTo: mesaj.yanitAdresi }),
         }),

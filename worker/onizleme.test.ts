@@ -61,4 +61,18 @@ describe("önizleme ortamı", () => {
     await dogrulanan(ALAN)?.postaci.gonder({ konu: "k", metin: "m", yanitAdresi: undefined });
     expect(gonderilen.map((m) => m.from.split("@"))).toEqual([["iletisim-formu", "asders.net"]]);
   });
+
+  it("form e-postasının konusu önizlemede [Önizleme] ile başlar, asıl yayında başlamaz", async () => {
+    for (const onizleme of [true, false]) {
+      const giden: { subject: string }[] = [];
+      const env = {
+        ...ortam(onizleme),
+        CONTACT_TO: "ad@example.com",
+        TURNSTILE_SECRET_KEY: "gizli",
+        CONTACT_EMAIL: { send: async (m: { subject: string }) => giden.push(m) },
+      } as unknown as Env;
+      await portlariKur(env)?.postaci.gonder({ konu: "K", metin: "M", yanitAdresi: undefined });
+      expect(giden[0]?.subject).toBe(onizleme ? "[Önizleme] K" : "K");
+    }
+  });
 });
