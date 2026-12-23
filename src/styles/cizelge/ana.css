@@ -101,6 +101,17 @@
   max-width: 46rem;
 }
 
+/* Dar telefonda (360×640) üst bilgi dört satırdır: ücret cümlesi yine ilk ekranda tam kalsın. */
+@media (max-width: 24rem) {
+  .ana-ilk {
+    gap: var(--as-bosluk-1);
+  }
+
+  .ana-ilk .as-giris {
+    font-size: 1.1875rem;
+  }
+}
+
 /* İki kısa cümle geniş ekranda tek satırda kalır: örnek ilk ekrana yaklaşır. */
 .ana-ilk-eylem > p {
   max-width: 52rem;
