@@ -1,0 +1,27 @@
+---
+// Excel'den alma (kısa): ne alınır, başka programdan ne gelmez. Özelliklerin sonu olduğu için "Bütün
+// özelliklere bakın" ve "Tarayıcıda aç" burada durur.
+import { ceviri } from "../../../i18n";
+import type { Dil } from "../../../lib/site";
+import TarayicidaAc from "./TarayicidaAc.astro";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const e = ceviri(dil).cizelge.ana.excel;
+---
+<section class="as-bolum as-bolum--arac ana-bolum">
+  <div class="as-sayfa ana-yanyana">
+    <h2>{e.baslik}</h2>
+    <div class="as-yigin">
+      <p>{e.metin}</p>
+      <p>{e.sinir}</p>
+      <div class="ana-eylem">
+        <a class="as-dugme as-dugme--buyuk" href={`/${dil}/cizelge/ozellikler/`}>{e.hepsi}</a>
+        <TarayicidaAc dil={dil} />
+      </div>
+    </div>
+  </div>
+</section>
