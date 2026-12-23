@@ -11,15 +11,21 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://challenges.cloudflare.com/**", (yol) => yol.abort());
 });
 
+/** Ürün açıkken gezintinin ve alt bilginin götürdüğü ürün ve rehber sayfaları. */
+const URUN = ["", "ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"]
+  .map((y) => `/tr/cizelge/${y}`)
+  .concat("/tr/rehber/");
+
 test("gezintideki ve alt bilgideki her site içi sayfa listede; tarz bağlantısı yok", async ({
   page,
 }) => {
+  const beklenen = test.info().project.name === "acik" ? [...SAYFALAR, ...URUN] : SAYFALAR;
   await page.goto("/tr/");
   const baglar = await page
     .locator("header a, footer a")
     .evaluateAll((a) => a.map((e) => e.getAttribute("href") ?? ""));
   for (const bag of baglar.filter((h) => h.startsWith("/"))) {
-    expect(SAYFALAR).toContain(bag.split("#")[0]);
+    expect(beklenen).toContain(bag.split("#")[0]);
     expect(bag).not.toContain("tarz");
   }
 });

@@ -28,7 +28,11 @@ test("kartta düğme yerine durum ve iletişim; hiçbir sayfada ürün bağlant�
     "href",
     "/tr/iletisim/",
   );
-  await expect(page.locator('footer a[href="/tr/#urunler"]')).toContainText("ASDers Çizelge");
+  // Alt bilgideki ürün sözü bağlantı değildir.
+  const altBilgi = page.locator("body > footer");
+  await expect(altBilgi).toContainText("ASDers Çizelge: haftalık ders programı");
+  await expect(altBilgi.getByRole("link", { name: /Çizelge/ })).toHaveCount(0);
+  await expect(altBilgi).not.toContainText("Rehber");
   await axe(page);
   for (const adres of SAYFALAR) {
     await page.goto(adres, { waitUntil: "domcontentloaded" });
@@ -73,4 +77,19 @@ test("lisans isteği kabul edilmez: JSON 404, form Ürünler bölümüne döner"
   const form = await request.post("/api/iletisim", { form: alanlar, maxRedirects: 0 });
   expect(form.status()).toBe(303);
   expect(form.headers().location).toBe("/tr/#urunler");
+});
+
+test("ana sayfa: ilk düğme Ürünler'e, kartta ekran çerçevesinde okunur hafta", async ({ page }) => {
+  for (const genislik of [1366, 390, 320]) {
+    await page.setViewportSize({ width: genislik, height: 844 });
+    // "load": stil dosyaları gelmeden ölçülen genişlik yanıltır.
+    await page.goto("/tr/");
+    const kart = page.locator("article.urun");
+    await expect(kart.locator(".as-aygit--ekran table caption")).toHaveText("Mezun Sayısal A");
+    await expect(kart.locator(".as-aygit__ad")).toContainText("uydurmadır");
+    const tasma = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(tasma, String(genislik)).toBeLessThanOrEqual(0);
+  }
+  await page.getByRole("link", { name: "Ürünlere bakın" }).click();
+  await expect(page).toHaveURL(/\/tr\/#urunler$/);
 });

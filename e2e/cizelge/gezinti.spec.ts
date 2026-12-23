@@ -1,67 +1,106 @@
-// Ürün sayfalarının üst ve alt bilgisi: menü, dar ekran, dokunmatik tablet, betiksiz gezinti.
-import { expect, test } from "@playwright/test";
+// Ürün sayfalarının üst ve alt bilgisi: iki satır (ASDers ve ürün), dar ekran, dokunmatik tablet, betiksiz
+// gezinti. Rehber kökte genel sayfadır: ürün satırı yoktur.
+import { expect, type Page, test } from "@playwright/test";
+import { olc } from "../olcu";
 
 const LISANS = "/tr/cizelge/lisans/";
+const URUN_SAYFALARI = ["", "ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"].map(
+  (y) => `/tr/cizelge/${y}`,
+);
+const REHBER = ["/tr/rehber/", "/tr/rehber/program-kagidi-nereye-asilir/"];
+/** Genişlik başına iki satırlı üst bilginin en büyük yüksekliği (@asders/tarz 0.3.0'ın ölçüleri). */
+const BOY = { 320: 179, 360: 179, 390: 135, 820: 127, 1366: 127 } as const;
 
-// Ürün sayfaları çivit, ASDers sayfaları mürekkep: stil parçalarının bağlanma sırası vurguyu bozmasın.
-test("vurgu rengi her ürün sayfasında çivit, ASDers sayfalarında mürekkep", async ({ page }) => {
+// Ürün sayfaları çivit, ASDers sayfaları ve rehber mürekkep: stil parçalarının sırası vurguyu bozmasın.
+test("vurgu rengi ürün sayfalarında çivit, ASDers sayfalarında ve rehberde mürekkep", async ({
+  page,
+}) => {
   const vurgu = async (yol: string) => {
     await page.goto(yol);
     return page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue("--as-vurgu").trim(),
     );
   };
-  for (const yol of ["", "ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"]) {
-    expect(await vurgu(`/tr/cizelge/${yol}`), yol).toBe("#373bdb");
-  }
-  for (const yol of ["/tr/rehber/", "/tr/rehber/program-kagidi-nereye-asilir/"]) {
-    expect(await vurgu(yol), yol).toBe("#373bdb");
-  }
-  for (const yol of ["/tr/", "/tr/iletisim/", "/tr/gizlilik/", "/tr/kunye/"]) {
+  for (const yol of URUN_SAYFALARI) expect(await vurgu(yol), yol).toBe("#373bdb");
+  for (const yol of [...REHBER, "/tr/", "/tr/iletisim/", "/tr/gizlilik/", "/tr/kunye/"]) {
     expect(await vurgu(yol), yol).toBe("#131a25");
   }
 });
 
+async function satirlariSina(page: Page, boy: number): Promise<void> {
+  const satirlar = page.locator("body > header nav");
+  await expect(satirlar).toHaveCount(2);
+  await expect(satirlar.nth(0).locator("a")).toHaveText(["Ders programı", "Biz kimiz", "İletişim"]);
+  await expect(satirlar.nth(1).locator("a")).toHaveText([
+    "Özellikler",
+    "İndir",
+    "Lisans",
+    "Yardım",
+  ]);
+  for (const bag of await page.locator("body > header .as-menu a").all()) {
+    await expect(bag).toBeInViewport({ ratio: 1 });
+  }
+  const olcu = await olc(page);
+  expect(olcu.enKucukYazi).toBeGreaterThanOrEqual(18);
+  expect(olcu.ustBilgi).toBeLessThanOrEqual(boy);
+  expect(olcu.tasma).toBeLessThanOrEqual(0);
+}
+
 test.describe("üst bilgi", () => {
-  for (const genislik of [320, 360, 390]) {
-    test(`${genislik} px: beş menü ögesi görünür, üst bilgi 140 px'i geçmez`, async ({ page }) => {
+  for (const genislik of [320, 360, 390, 1366] as const) {
+    test(`${genislik} px: iki satır, bütün bağlantılar görünür, 18 px`, async ({ page }) => {
       await page.setViewportSize({ width: genislik, height: 700 });
       await page.goto(LISANS);
-      await expect(page.locator(".as-menu a")).toHaveCount(5);
-      for (const bag of await page.locator(".as-menu a").all()) await expect(bag).toBeInViewport();
-      // Beş öğe tek satırda ve adın altında.
-      const ustler = await page
-        .locator(".as-menu a")
-        .evaluateAll((a) => a.map((e) => Math.round(e.getBoundingClientRect().top)));
-      expect(new Set(ustler).size).toBe(1);
-      const adAlti = await page
-        .locator("header .as-ad")
-        .evaluate((e) => e.getBoundingClientRect().bottom);
-      expect(ustler[0]).toBeGreaterThanOrEqual(Math.floor(adAlti));
-      const boy = await page
-        .locator("body > header")
-        .evaluate((e) => e.getBoundingClientRect().height);
-      expect(boy).toBeLessThanOrEqual(140);
+      await satirlariSina(page, BOY[genislik]);
     });
   }
 
-  for (const genislik of [820, 844]) {
-    test.describe(`dokunmatik ${genislik} px`, () => {
-      test.use({ viewport: { width: genislik, height: 700 }, hasTouch: true, isMobile: true });
+  test.describe("dokunmatik 820 px", () => {
+    test.use({ viewport: { width: 820, height: 700 }, hasTouch: true, isMobile: true });
 
-      test("düğme Bağlantıyı gönder'e döner", async ({ page }) => {
-        await page.goto(LISANS);
-        const ust = page.locator("body > header");
-        await expect(ust.getByRole("link", { name: "Bağlantıyı gönder" })).toBeVisible();
-        await expect(ust.getByRole("link", { name: "Tarayıcıda aç" })).toBeHidden();
-      });
+    test("iki satır sığar; düğme Bağlantıyı gönder'e döner", async ({ page }) => {
+      await page.goto(LISANS);
+      await satirlariSina(page, 143);
+      const ust = page.locator("body > header");
+      await expect(ust.getByRole("link", { name: "Bağlantıyı gönder" })).toBeVisible();
+      await expect(ust.getByRole("link", { name: "Tarayıcıda aç" })).toBeHidden();
     });
-  }
+  });
 
-  test("üst şerit ASDers'e, ürün adı ürün ana sayfasına gider", async ({ page }) => {
+  test("adlar kendi ana sayfasına gider; etkin sayfa işaretlenir", async ({ page }) => {
     await page.goto(LISANS);
-    await expect(page.locator(".as-ustserit a")).toHaveAttribute("href", "/tr/");
-    await expect(page.locator("header .as-ad")).toHaveAttribute("href", "/tr/cizelge/");
+    const adlar = page.locator("body > header .as-ad");
+    await expect(adlar).toHaveText(["ASDers", "ASDers Çizelge"]);
+    await expect(adlar.nth(0)).toHaveAttribute("href", "/tr/");
+    await expect(adlar.nth(1)).toHaveAttribute("href", "/tr/cizelge/");
+    const ust = page.locator("body > header");
+    await expect(ust.getByRole("link", { name: "Lisans" })).toHaveAttribute("aria-current", "page");
+    await expect(ust.getByRole("link", { name: "Ders programı" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await page.goto("/tr/cizelge/");
+    await expect(ust.getByRole("link", { name: "Ders programı" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(ust.locator("[aria-current]")).toHaveCount(1);
+  });
+
+  test("rehberde ürün satırı yok; yazının sonunda uygulamaya bağlantı durur", async ({ page }) => {
+    for (const yol of REHBER) {
+      await page.goto(yol);
+      await expect(page.locator("body > header nav"), yol).toHaveCount(1);
+      await expect(page.locator("body > footer"), yol).not.toContainText("eski adı Mozaik");
+    }
+    await expect(page.locator('main a[href="https://cizelge.asders.net/"]')).toBeVisible();
+  });
+
+  test("eski ad notu yalnız ürün sayfalarının alt bilgisinde", async ({ page }) => {
+    await page.goto(LISANS);
+    await expect(page.locator("body > footer")).toContainText(
+      "ASDers Çizelge’nin eski adı Mozaik’ti; inen dosyalarda ve simgede bu adı görürsünüz.",
+    );
   });
 });
 
@@ -82,7 +121,7 @@ test.describe("betik kapalı", () => {
     }
   });
 
-  test("menüdeki beş bağlantı açılır; dil seçici yoktur", async ({ page }) => {
+  test("üst bilgideki yedi bağlantı açılır; dil seçici yoktur", async ({ page }) => {
     await page.goto("/tr/cizelge/");
     await expect(page.locator("nav.diller")).toHaveCount(0);
     for (const yol of [
@@ -90,10 +129,11 @@ test.describe("betik kapalı", () => {
       "cizelge/indir/",
       "cizelge/lisans/",
       "cizelge/yardim/",
+      "cizelge/",
       "iletisim/",
     ]) {
       await page.goto("/tr/cizelge/");
-      await page.locator(`header a[href="/tr/${yol}"]`).click();
+      await page.locator(`header nav a[href="/tr/${yol}"]`).click();
       await expect(page).toHaveURL(`/tr/${yol}`);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     }
@@ -113,14 +153,15 @@ test.describe("betik kapalı", () => {
     await expect(page.locator("main")).toContainText("iletisim@");
   });
 
-  test("üst bilgideki düğme kendi birincil düğmesi olan sayfada ikincil, öbürlerinde birincildir", async ({
+  test("üst bilgideki düğme ürün ana sayfasında ikincil, öbür ürün sayfalarında birincil", async ({
     page,
   }) => {
-    for (const yol of ["/tr/cizelge/", LISANS, "/tr/cizelge/indir/", "/tr/cizelge/yardim/"]) {
+    for (const yol of URUN_SAYFALARI) {
       await page.goto(yol);
-      await expect(page.locator(".as-ustbilgi__eylem")).not.toHaveClass(/as-dugme--birincil/);
+      const dugme = page.locator(".as-ustbilgi__eylem");
+      await expect(dugme).toHaveAttribute("href", "https://cizelge.asders.net/");
+      if (yol === "/tr/cizelge/") await expect(dugme).not.toHaveClass(/as-dugme--birincil/);
+      else await expect(dugme, yol).toHaveClass(/as-dugme--birincil/);
     }
-    await page.goto("/tr/cizelge/ozellikler/");
-    await expect(page.locator(".as-ustbilgi__eylem")).toHaveClass(/as-dugme--birincil/);
   });
 });

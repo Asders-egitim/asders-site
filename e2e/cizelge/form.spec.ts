@@ -233,9 +233,11 @@ test("ek sorular konuya göre açılır ve kapanır", async ({ page }) => {
 test.describe("betik kapalı form", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("ek sorular açık, uyarı başta, Gönder gizli", async ({ page }) => {
+  // @asders/tarz 0.3.0: betik kapalıyken formun alanları ve "Gönder" hiç gösterilmez; e-posta yolu kalır.
+  test("alanlar ve Gönder gizli, yerinde e-posta yolu", async ({ page }) => {
     await page.goto("/tr/iletisim/?konu=takildim");
-    await expect(page.locator("#iletisim-nerede")).toBeVisible();
+    await expect(page.locator("#iletisim-nerede")).toBeHidden();
+    await expect(page.locator("#iletisim-mesaj")).toBeHidden();
     await expect(page.locator(".as-formkabugu noscript p")).toContainText("JavaScript");
     await expect(page.locator(".as-formkabugu noscript a")).toHaveAttribute("href", /^mailto:/);
     await expect(page.locator('button[type="submit"]')).toBeHidden();
