@@ -19,15 +19,17 @@ const bolumler = [
 ---
 <Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
   <section class="as-bolum">
-    <div class="as-sayfa as-sayfa--dar as-yigin">
+    <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
       <h1>{t.baslik}</h1>
-      <h2>{t.sorumluBaslik}</h2>
-      <p>{site.yasal.sorumlu}<br />{site.yasal.adres}</p>
+      <div class="as-yigin as-yigin--dar">
+        <h2 class="as-serit-baslik">{t.sorumluBaslik}</h2>
+        <p>{site.yasal.sorumlu}<br />{site.yasal.adres}</p>
+      </div>
       {bolumler.map(([baslik, metin]) => (
-        <>
-          <h2>{baslik}</h2>
+        <div class="as-yigin as-yigin--dar">
+          <h2 class="as-serit-baslik">{baslik}</h2>
           <p>{metin}</p>
-        </>
+        </div>
       ))}
     </div>
   </section>

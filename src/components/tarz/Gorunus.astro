@@ -11,7 +11,8 @@ interface Props {
 }
 
 const t = ceviri(Astro.props.dil).tarz;
-const belirtecler = renkBelirtecleri(belirtecCss);
+// Kimlik renkleri aşağıda kendi bölümünde durur.
+const belirtecler = renkBelirtecleri(belirtecCss).filter((b) => !b.ad.startsWith("--as-kimlik-"));
 const zeminler = ["masa", "arac", "kagit"];
 const boylar = [8, 7, 6, 5, 4, 3, 2, 1];
 ---

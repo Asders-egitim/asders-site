@@ -1,43 +1,45 @@
-// JavaScript kapalıyken site çalışır: gezinti, dil değiştirme, yasal sayfalar ve kök yönlendirmesi.
+// JavaScript kapalıyken site çalışır: gezinti, yasal sayfalar, kök yönlendirmesi ve 404.
 import { expect, test } from "@playwright/test";
 
 test.use({ javaScriptEnabled: false });
 
-for (const dil of ["tr", "en", "de"] as const) {
-  test(`${dil}: ana sayfa, iletişim, Impressum ve Datenschutz JS'siz gezilir`, async ({ page }) => {
-    await page.goto(`/${dil}/`);
-    await expect(page.locator("html")).toHaveAttribute("lang", dil);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+test("ana sayfa, iletişim, künye, gizlilik ve tarz JS'siz gezilir", async ({ page }) => {
+  await page.goto("/tr/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "tr");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-    await page.locator(`header a[href="/${dil}/iletisim/"]`).click();
-    await expect(page).toHaveURL(`/${dil}/iletisim/`);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.locator('header a[href="/tr/iletisim/"]').click();
+  await expect(page).toHaveURL("/tr/iletisim/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-    await page.locator(`footer a[href="/${dil}/impressum/"]`).click();
-    await expect(page).toHaveURL(`/${dil}/impressum/`);
+  for (const [yol, noindex] of [
+    ["/tr/kunye/", true],
+    ["/tr/gizlilik/", true],
+    ["/tr/tarz/", false],
+  ] as const) {
+    await page.locator(`footer a[href="${yol}"]`).click();
+    await expect(page).toHaveURL(yol);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-
-    await page.locator(`footer a[href="/${dil}/datenschutz/"]`).click();
-    await expect(page).toHaveURL(`/${dil}/datenschutz/`);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  });
-}
-
-test("dil bağlantıları aynı sayfanın diğer dillerine götürür", async ({ page }) => {
-  await page.goto("/tr/iletisim/");
-  await page.locator('nav.diller a[hreflang="de"]').click();
-  await expect(page).toHaveURL("/de/iletisim/");
-  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(noindex ? 1 : 0);
+  }
 });
 
-test("kök adres JS'siz ana dile yönlenir (meta refresh)", async ({ page }) => {
+test("tarz sayfası menüde yoktur", async ({ page }) => {
+  await page.goto("/tr/");
+  await expect(page.locator('header a[href="/tr/tarz/"]')).toHaveCount(0);
+});
+
+test("kök adres 302 ile /tr/ sayfasına gider", async ({ page, request }) => {
+  const yanit = await request.get("/", { maxRedirects: 0 });
+  expect(yanit.status()).toBe(302);
+  expect(yanit.headers().location).toBe("/tr/");
   await page.goto("/");
-  await expect(page).toHaveURL(/\/(tr|en|de)\/$/);
+  await expect(page).toHaveURL("/tr/");
 });
 
-test("404 sayfası başlıklarla ve ana sayfa bağlantısıyla döner", async ({ page }) => {
+test("404 sayfası başlıkla ve ana sayfa bağlantısıyla döner", async ({ page }) => {
   const yanit = await page.goto("/yok-boyle-bir-sayfa/");
   expect(yanit?.status()).toBe(404);
-  await expect(page.getByRole("link").last()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.locator('main a[href="/tr/"]')).toBeVisible();
 });

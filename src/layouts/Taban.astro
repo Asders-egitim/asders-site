@@ -80,3 +80,21 @@ const sutunlar = [
     </AltBilgi>
   </body>
 </html>
+
+<style is:global>
+  /* Kısa sayfada alt bilgi ekranın dibinde durur; son bölüm boşluğu kendi zeminiyle doldurur. */
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  main > :last-child {
+    flex: 1 0 auto;
+  }
+</style>

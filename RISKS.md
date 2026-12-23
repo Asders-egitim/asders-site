@@ -13,3 +13,7 @@
 | 2026-11-19 | Deploy kapalı            | Cloudflare deploy işi `CF_ENABLED=true` olana dek kendini atlar; ilk üründe açılıp çalıştığı doğrulanmadı.                           | Her üründe ilk deploy                                     |
 | 2026-11-19 | Sitemap tarihi           | `lastmod` git geçmişinden gelir; sığ klonda tarih eksik olur, bu yüzden CI'da derleme açık mesajla kırılır, git yoksa yerelde yazılmaz. | CI'da `fetch-depth: 0` kontrolü                           |
 | 2026-11-19 | e2e kapsamı            | knip `@axe-core/playwright` bağımlılığını yok sayar (`knip.json` `ignoreDependencies`): e2e testleri bu bağımlılığı içe aktarmaya başlayınca satır kaldırılır.            | e2e testleri eklenince                                    |
+| 2026-12-23 | Kurucu notu | Ana sayfadaki "Biz kimiz" notu, adlar ve görevler Alp ve babasınca onaylanmadı (metin/asders.md "Alp'in doldurması gerekenler"). | Yayından önce |
+| 2026-12-23 | İletişim kanalı yok | `iletisim` alanları boş ve form kapalı: ana sayfa "yazabilirsiniz" der ama yol göstermez. | Yayından önce |
+| 2026-12-23 | Ürün görüntüsü | Derzaman kartında gerçek ekran görüntüsü yerine sözsüz ders kutusu düzeni var. | Görüntüler hazır olunca |
+| 2026-12-23 | Yasal metin | Künye ve gizlilik metni KVKK açısından hukukçu gözünden geçmedi. | Yayından önce |

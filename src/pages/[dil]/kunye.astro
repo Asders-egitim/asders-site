@@ -11,14 +11,20 @@ const t = sozler.kunye;
 ---
 <Taban dil={dil} yol="kunye/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
   <section class="as-bolum">
-    <div class="as-sayfa as-sayfa--dar as-yigin">
+    <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
       <h1>{t.baslik}</h1>
-      <h2>{t.saglayici}</h2>
-      <p>{site.yasal.sorumlu}</p>
-      <h2>{t.adres}</h2>
-      <p>{site.yasal.adres}</p>
-      <h2>{t.iletisim}</h2>
-      <p>{t.iletisimMetni} <a href={`/${dil}/iletisim/`}>{sozler.gezinti.iletisim}</a></p>
+      <div class="as-yigin as-yigin--dar">
+        <h2 class="as-serit-baslik">{t.saglayici}</h2>
+        <p>{site.yasal.sorumlu}</p>
+      </div>
+      <div class="as-yigin as-yigin--dar">
+        <h2 class="as-serit-baslik">{t.adres}</h2>
+        <p>{site.yasal.adres}</p>
+      </div>
+      <div class="as-yigin as-yigin--dar">
+        <h2 class="as-serit-baslik">{t.iletisim}</h2>
+        <p>{t.iletisimMetni} <a href={`/${dil}/iletisim/`}>{sozler.gezinti.iletisim}</a></p>
+      </div>
       <p>{t.uyari}</p>
     </div>
   </section>

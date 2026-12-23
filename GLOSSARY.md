@@ -4,11 +4,13 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 
 | Terim                    | Anlam                                                                                         |
 | ------------------------ | --------------------------------------------------------------------------------------------- |
-| Site yapılandırması      | `site.config.json`: alan adı, ana dil, diller ve yasal bilgiler (sorumlu, adres) tek yerde.    |
-| Ana dil (`anaDil`)       | Kök yolun yayınlandığı dil; diğer diller `/tr/`, `/en/`, `/de/` altındadır.                    |
+| Site yapılandırması      | `site.config.json`: alan adı, ana dil, diller, yasal bilgiler, iletişim alanları ve ürün listesi tek yerde.    |
+| Ana dil (`anaDil`)       | Kök yolun yayınlandığı dil; sayfalar `/tr/` altındadır.                    |
 | Yer tutucu               | `‹...›` ile işaretli, doldurulması gereken değer; doluncaya kadar `mimari_denetim` kırmızıdır.  |
-| Impressum                | Alman hukukunda (DDG §5) zorunlu yasal künye sayfası; `noindex`, sitemap dışı.                |
-| Datenschutz              | Gizlilik bildirimi sayfası; `noindex`, sitemap dışı.                                          |
+| Künye                    | Sağlayıcı ve sorumlu sayfası (`/tr/kunye/`); `noindex`, sitemap dışı.                          |
+| Gizlilik                 | Gizlilik bildirimi sayfası (`/tr/gizlilik/`); `noindex`, sitemap dışı.                         |
+| Ürün                     | `urunler` listesindeki bir satır; ana sayfada kendi vurgu rengiyle bir kart.                   |
+| Tarz                     | `@asders/tarz` ortak tasarım dili ve onu gösteren `/tr/tarz/` sayfası.                         |
 | Worker                   | Cloudflare Worker (`worker/`): statik varlıkları ve form ucunu sunar, güvenlik başlıklarını ekler. |
 | Core                     | `worker/core/`: saf kurallar; framework, ağ ve dosya sistemi bilmez.                          |
 | Varlık (asset)           | Derlenen statik dosya (`dist/`); Worker `ASSETS` bağlamasıyla sunar.                          |

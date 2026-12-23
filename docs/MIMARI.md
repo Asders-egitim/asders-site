@@ -1,6 +1,6 @@
 # Mimari Karar Belgesi: asders-site
 
-Tür: çok dilli (TR/EN/DE) kurumsal/kişisel site · Seviye: urun (`docs/adr/0001-seviye-ve-kapilar.md`) · Kademe: 1 (tek geliştirici)
+Tür: Türkçe üst marka sitesi (ADR 0008) · Seviye: urun (`docs/adr/0001-seviye-ve-kapilar.md`) · Kademe: 1 (tek geliştirici)
 
 > Üretimden sonra önce "Adım 0" doldurulur; `<...>` yer tutucuları gerçek değerlerle değişir. Yasal bilgiler (sorumlu, adres) bu belgede değil `site.config.json` içindedir. Kurallar: `temiz-mimari.md`, `kod-kalitesi.md`.
 
@@ -19,9 +19,9 @@ Tür: çok dilli (TR/EN/DE) kurumsal/kişisel site · Seviye: urun (`docs/adr/00
 | Ziyaretçi kim, ilk yıl kaç kişi? | <ZİYARETÇİ>                                                     | Kota, analitik            |
 | Sıralı ilk 3 kalite hedefi?      | <KALİTE_1>, <KALİTE_2>, <KALİTE_3>                              | Test çıtası               |
 | Neler yapılmayacak?              | <YAPILMAYACAKLAR> (şablonda: giriş, ödeme, CMS, çerez bandı yok) | Kapsam                    |
-| Diller                           | TR, EN, DE (ana dil `site.config.json` `anaDil`)                | i18n, hreflang            |
-| Kişisel veri?                    | İletişim formu (e-posta adresi toplanmaz, yönlendirilir); yasal sayfalar | Gizlilik, Datenschutz     |
-| Yasal sorumlu (Impressum)        | `site.config.json` içinde; şablonda gerçek bilgi yoktur         | DDG §5                    |
+| Diller                           | TR (ADR 0008)                                                   | i18n, hreflang            |
+| Kişisel veri?                    | İletişim formu (ad, kurum, e-posta ya da telefon; yönlendirilir, saklanmaz) | Gizlilik               |
+| Yasal sorumlu (künye)            | `site.config.json` içinde; şablonda gerçek bilgi yoktur         | Künye, KVKK               |
 | Aylık bütçe?                     | 0 € (Cloudflare Workers ücretsiz katman)                        | Barındırma                |
 | Haftalık saat, ilk sürüm?        | <SAAT> / <HAFTA>                                                | —                         |
 

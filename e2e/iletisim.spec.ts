@@ -1,51 +1,40 @@
-// İletişim formu: alanlar görünür, honeypot görünmez; JS'siz gönderim 303/durum ile döner.
+// İletişim formu PUBLIC_ILETISIM_FORMU=acik ile derlenince çizilir; kapalı derlemede form yoktur.
+// Formu denemek için: PUBLIC_ILETISIM_FORMU=acik npm run e2e
 import { expect, test } from "@playwright/test";
 
-test("iletişim formu görünür; honeypot görünmez", async ({ page }) => {
-  await page.goto("/en/iletisim/");
-  await expect(page.locator("#iletisim-ad")).toBeVisible();
-  await expect(page.locator("#iletisim-eposta")).toBeVisible();
-  await expect(page.locator("#iletisim-mesaj")).toBeVisible();
-  await expect(page.locator('button[type="submit"]')).toBeVisible();
-  await expect(page.locator("#iletisim-web")).toBeHidden();
-  await expect(page.locator("#gonderildi")).toBeHidden();
-});
+const acik = process.env.PUBLIC_ILETISIM_FORMU === "acik";
 
-test.describe("JS kapalı gönderim", () => {
-  test.use({ javaScriptEnabled: false });
-
-  test("form POST edilir; yapılandırma yoksa 503, varsa 303 ile durum bağlantısı", async ({
-    page,
-  }) => {
-    await page.goto("/en/iletisim/");
-    await page.locator("#iletisim-ad").fill("Deneme");
-    await page.locator("#iletisim-mesaj").fill("Bu bir deneme mesajıdır, gönderilmemeli.");
-    const [yanit] = await Promise.all([
-      page.waitForNavigation(),
-      page.locator('button[type="submit"]').click(),
-    ]);
-    const durumBagi = /\/en\/iletisim\/#(hata|dogrulama-hatasi|gonderildi)$/.test(page.url());
-    expect(
-      yanit?.status() === 503 || durumBagi,
-      `beklenmeyen sonuç: ${yanit?.status()} ${page.url()}`,
-    ).toBe(true);
-  });
-});
-
-test("bekleme listesi (waitlist modülü varsa): form görünür, honeypot görünmez", async ({
-  page,
-}) => {
-  const yanit = await page.goto("/tr/bekleme/");
-  test.skip(yanit?.status() === 404, "waitlist modülü seçilmedi");
-  await expect(page.locator("#bekleme-eposta")).toBeVisible();
-  await expect(page.locator("#bekleme-web")).toBeHidden();
-});
-
-test("blog (blog modülü varsa): liste ve RSS", async ({ page, request }) => {
-  const yanit = await page.goto("/tr/blog/");
-  test.skip(yanit?.status() === 404, "blog modülü seçilmedi");
+test("form kapalıyken çizilmez", async ({ page }) => {
+  test.skip(acik, "form açık derlendi");
+  await page.goto("/tr/iletisim/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  const rss = await request.get("/tr/rss.xml");
-  expect(rss.status()).toBe(200);
-  expect(await rss.text()).toContain("<rss");
+  await expect(page.locator("form")).toHaveCount(0);
+});
+
+test.describe("form açık", () => {
+  test.skip(!acik, "form kapalı derlendi");
+
+  test("alanlar görünür; honeypot ve durum iletileri görünmez", async ({ page }) => {
+    await page.goto("/tr/iletisim/");
+    for (const ad of ["ad", "kurum", "adres", "mesaj"]) {
+      await expect(page.locator(`#iletisim-${ad}`)).toBeVisible();
+    }
+    await expect(page.locator('button[type="submit"]')).toBeVisible();
+    await expect(page.locator("#iletisim-web")).toBeHidden();
+    await expect(page.locator("#gonderildi")).toBeHidden();
+  });
+
+  test.describe("JS kapalı gönderim", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("sırlar yokken de ham JSON değil, sayfadaki ileti görünür", async ({ page }) => {
+      await page.goto("/tr/iletisim/");
+      await page.locator("#iletisim-ad").fill("Deneme");
+      await page.locator("#iletisim-adres").fill("0532 000 00 00");
+      await page.locator("#iletisim-mesaj").fill("Bu bir deneme mesajıdır, gönderilmemeli.");
+      await page.locator('button[type="submit"]').click();
+      await expect(page).toHaveURL(/\/tr\/iletisim\/#(hata|dogrulama-hatasi)$/);
+      await expect(page.locator(`#${new URL(page.url()).hash.slice(1)}`)).toBeVisible();
+    });
+  });
 });
