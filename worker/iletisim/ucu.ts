@@ -50,8 +50,18 @@ async function hamAlanlar(istek: Request): Promise<Record<string, unknown> | und
 const jsonMu = (istek: Request): boolean =>
   (istek.headers.get("content-type") ?? "").includes("application/json");
 
+/** JS'siz formun döneceği sayfa parçası; geçersiz girdide ilk hatalı alan söylenir. */
+const parca = (sonuc: Sonuc): string =>
+  sonuc.durum === "gecersiz" ? `hata-${sonuc.alanlar?.[0] ?? "mesaj"}` : sonuc.durum;
+
+/** Sırlar yokken: form gönderen okur ham JSON görmez, sayfaya hata iletisiyle döner. */
+function kurulmamis(istek: Request): Response {
+  if (!jsonMu(istek)) return yonlendir("/tr/iletisim/#hata");
+  return jsonYanit(503, { hata: "yapilandirilmamis" });
+}
+
 function yanitla(istek: Request, dil: Dil, sonuc: Sonuc): Response {
-  if (!jsonMu(istek)) return yonlendir(`/${dil}/iletisim/#${sonuc.durum}`);
+  if (!jsonMu(istek)) return yonlendir(`/${dil}/iletisim/#${parca(sonuc)}`);
   const ek = sonuc.durum === "cok-fazla" ? { "retry-after": "60" } : {};
   return jsonYanit(DURUM_KODU[sonuc.durum], sonuc, ek);
 }
@@ -70,10 +80,10 @@ export async function iletisimUcu(
   if (istek.method !== "POST") return jsonYanit(405, { hata: "yontem" }, { allow: "POST" });
   if (!kaynakUygun(istek)) return jsonYanit(403, { hata: "kaynak" });
   const kurulu = portlar ?? portlariKur(env);
-  if (!kurulu) return jsonYanit(503, { hata: "yapilandirilmamis" });
+  if (!kurulu) return kurulmamis(istek);
   const ham = await hamAlanlar(istek);
   if (ham === undefined) return jsonYanit(413, { hata: "govde-cok-buyuk" });
-  const anaDil = dilSec(env.ANA_DIL, "en");
+  const anaDil = dilSec(env.ANA_DIL, "tr");
   const ayrisma = ayristir(ham, anaDil);
   if (ayrisma.tur === "honeypot") return yanitla(istek, ayrisma.dil, { durum: "gonderildi" });
   if (ayrisma.tur === "gecersiz") {

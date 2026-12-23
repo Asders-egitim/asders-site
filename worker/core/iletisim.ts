@@ -1,8 +1,8 @@
 // İletişim formu çekirdeği (saf): ayrıştırma, honeypot, doğrulama, hız sınırı ve gönderim sırası.
 // G/Ç yok: Turnstile, e-posta ve hız sınırı PORT arkasındadır (adaptörler worker/iletisim/adaptorler.ts).
 
-export type Dil = "tr" | "en" | "de";
-const DILLER: readonly Dil[] = ["tr", "en", "de"];
+export type Dil = "tr";
+const DILLER: readonly Dil[] = ["tr"];
 
 /** Spam koruması: Cloudflare Turnstile belirtecini doğrular. Ağ hatasında fırlatır. */
 export interface TurnstileDogrulayici {
@@ -33,7 +33,9 @@ export interface IletisimPortlari {
 
 export interface IletisimGirdisi {
   ad: string;
-  eposta: string | undefined;
+  kurum: string | undefined;
+  /** Dönüş adresi: e-posta ya da telefon. */
+  adres: string;
   mesaj: string;
   jeton: string;
   dil: Dil;
@@ -53,7 +55,8 @@ export type Ayristirma =
   | { tur: "gecersiz"; dil: Dil; alanlar: string[] };
 
 const EPOSTA = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
-const SINIRLAR = { ad: 100, eposta: 200, mesaj: 5000, mesajEnAz: 10 } as const;
+const TELEFON = /^\+?[\d\s()./-]{7,30}$/;
+const SINIRLAR = { ad: 100, kurum: 150, adres: 200, mesaj: 5000, mesajEnAz: 10 } as const;
 
 const metin = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
 
@@ -62,12 +65,13 @@ export function dilSec(ham: unknown, anaDil: Dil): Dil {
   return DILLER.find((d) => d === ham) ?? anaDil;
 }
 
-function alanHatalari(ad: string, eposta: string, mesaj: string): string[] {
+const adresUygun = (adres: string): boolean =>
+  adres.length <= SINIRLAR.adres && (EPOSTA.test(adres) || TELEFON.test(adres));
+
+function alanHatalari(ad: string, adres: string, mesaj: string): string[] {
   const hatalar: string[] = [];
   if (ad === "" || ad.length > SINIRLAR.ad) hatalar.push("ad");
-  if (eposta !== "" && (eposta.length > SINIRLAR.eposta || !EPOSTA.test(eposta))) {
-    hatalar.push("eposta");
-  }
+  if (!adresUygun(adres)) hatalar.push("adres");
   if (mesaj.length < SINIRLAR.mesajEnAz || mesaj.length > SINIRLAR.mesaj) hatalar.push("mesaj");
   return hatalar;
 }
@@ -77,14 +81,15 @@ export function ayristir(ham: Record<string, unknown>, anaDil: Dil): Ayristirma 
   const dil = dilSec(ham.dil, anaDil);
   if (metin(ham.website) !== "") return { tur: "honeypot", dil };
   const ad = metin(ham.ad);
-  const eposta = metin(ham.eposta);
+  const adres = metin(ham.adres);
   const mesaj = metin(ham.mesaj);
-  const alanlar = alanHatalari(ad, eposta, mesaj);
+  const kurum = metin(ham.kurum).slice(0, SINIRLAR.kurum);
+  const alanlar = alanHatalari(ad, adres, mesaj);
   if (alanlar.length > 0) return { tur: "gecersiz", dil, alanlar };
   const jeton = metin(ham["cf-turnstile-response"]);
   return {
     tur: "tamam",
-    girdi: { ad, eposta: eposta === "" ? undefined : eposta, mesaj, jeton, dil },
+    girdi: { ad, kurum: kurum === "" ? undefined : kurum, adres, mesaj, jeton, dil },
   };
 }
 
@@ -92,11 +97,13 @@ export function ayristir(ham: Record<string, unknown>, anaDil: Dil): Ayristirma 
 const tekSatir = (m: string): string => m.replace(/[\r\n]+/g, " ");
 
 export function epostaMesaji(girdi: IletisimGirdisi): EpostaMesaji {
-  const kime = girdi.eposta === undefined ? "yanıt adresi yok" : tekSatir(girdi.eposta);
+  const adres = tekSatir(girdi.adres);
+  const kurum = girdi.kurum === undefined ? "" : `Kurum: ${tekSatir(girdi.kurum)}\n`;
   return {
     konu: `İletişim formu: ${tekSatir(girdi.ad)}`.slice(0, 150),
-    metin: `Ad: ${tekSatir(girdi.ad)}\nE-posta: ${kime}\nDil: ${girdi.dil}\n\n${girdi.mesaj}\n`,
-    yanitAdresi: girdi.eposta === undefined ? undefined : tekSatir(girdi.eposta),
+    metin: `Ad: ${tekSatir(girdi.ad)}\n${kurum}Dönüş adresi: ${adres}\n\n${girdi.mesaj}\n`,
+    // Telefon numarası yanıt adresi olamaz.
+    yanitAdresi: EPOSTA.test(adres) ? adres : undefined,
   };
 }
 

@@ -70,6 +70,14 @@ describe("Worker yanıtları", () => {
     expect(y.headers.has("set-cookie")).toBe(false);
   });
 
+  it("kök adres ana dile 302 ile yönlenir ve başlıklıdır", async () => {
+    const ortam = { ANA_DIL: "tr" } as unknown as Env;
+    const y = await worker.fetch(new Request("https://ornek.example.com/"), ortam);
+    expect(y.status).toBe(302);
+    expect(y.headers.get("location")).toBe("/tr/");
+    expect(y.headers.get("content-security-policy")).toBeTruthy();
+  });
+
   it("404 varlık yanıtı da başlıklıdır", async () => {
     const y = await worker.fetch(
       new Request("https://ornek.example.com/yok/"),

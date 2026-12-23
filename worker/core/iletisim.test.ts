@@ -12,10 +12,10 @@ import {
 
 const gecerliHam = {
   ad: "Ayşe",
-  eposta: "ayse@example.com",
+  adres: "ayse@example.com",
   mesaj: "Merhaba, bir sorum var.",
   "cf-turnstile-response": "jeton-1",
-  dil: "de",
+  dil: "tr",
   website: "",
 };
 
@@ -53,78 +53,88 @@ const girdi = (): IletisimGirdisi => {
 
 describe("dilSec", () => {
   it("bilinen dili korur, bilinmeyeni ana dile düşürür", () => {
-    expect(dilSec("de", "tr")).toBe("de");
-    expect(dilSec("fr", "en")).toBe("en");
+    expect(dilSec("tr", "tr")).toBe("tr");
+    expect(dilSec("fr", "tr")).toBe("tr");
     expect(dilSec(undefined, "tr")).toBe("tr");
   });
 });
 
 describe("ayristir", () => {
   it("geçerli girdiyi kırpılmış alanlarla döndürür", () => {
-    const a = ayristir({ ...gecerliHam, ad: "  Ayşe  " }, "tr");
+    const a = ayristir({ ...gecerliHam, ad: "  Ayşe  ", kurum: " Deneme Dershanesi " }, "tr");
     expect(a).toEqual({
       tur: "tamam",
       girdi: {
         ad: "Ayşe",
-        eposta: "ayse@example.com",
+        kurum: "Deneme Dershanesi",
+        adres: "ayse@example.com",
         mesaj: gecerliHam.mesaj,
         jeton: "jeton-1",
-        dil: "de",
+        dil: "tr",
       },
     });
   });
 
-  it("e-posta isteğe bağlıdır", () => {
-    const a = ayristir({ ...gecerliHam, eposta: "" }, "tr");
-    expect(a.tur === "tamam" && a.girdi.eposta).toBeUndefined();
+  it("kurum isteğe bağlıdır; dönüş adresi telefon da olabilir", () => {
+    const a = ayristir({ ...gecerliHam, adres: "0 (532) 000 00 00" }, "tr");
+    expect(a.tur === "tamam" && a.girdi.adres).toBe("0 (532) 000 00 00");
+    expect(a.tur === "tamam" && a.girdi.kurum).toBeUndefined();
   });
 
-  it("honeypot doluysa bot sayılır (dil korunur)", () => {
+  it("honeypot doluysa bot sayılır", () => {
     expect(ayristir({ ...gecerliHam, website: "http://spam.example" }, "tr")).toEqual({
       tur: "honeypot",
-      dil: "de",
+      dil: "tr",
     });
   });
 
-  it("geçersiz alanları adıyla bildirir", () => {
-    const a = ayristir({ ...gecerliHam, ad: "", eposta: "bozuk", mesaj: "kısa" }, "tr");
-    expect(a).toEqual({ tur: "gecersiz", dil: "de", alanlar: ["ad", "eposta", "mesaj"] });
+  it("geçersiz alanları adıyla bildirir; dönüş adresi boş bırakılamaz", () => {
+    const a = ayristir({ ...gecerliHam, ad: "", adres: "bozuk", mesaj: "kısa" }, "tr");
+    expect(a).toEqual({ tur: "gecersiz", dil: "tr", alanlar: ["ad", "adres", "mesaj"] });
+    const bos = ayristir({ ...gecerliHam, adres: "" }, "tr");
+    expect(bos.tur === "gecersiz" && bos.alanlar).toEqual(["adres"]);
   });
 
-  it("sınırları aşan alanlar geçersizdir; sınırdaki değerler geçerlidir", () => {
+  it("sınırları aşan alanlar geçersizdir; kurum kırpılır; sınırdaki değerler geçerlidir", () => {
     const uzun = ayristir({ ...gecerliHam, ad: "a".repeat(101), mesaj: "m".repeat(5001) }, "tr");
     expect(uzun.tur === "gecersiz" && uzun.alanlar).toEqual(["ad", "mesaj"]);
-    const sinir = ayristir({ ...gecerliHam, ad: "a".repeat(100), mesaj: "m".repeat(10) }, "tr");
-    expect(sinir.tur).toBe("tamam");
-    const uzunEposta = ayristir({ ...gecerliHam, eposta: `${"a".repeat(196)}@b.example` }, "tr");
-    expect(uzunEposta.tur).toBe("gecersiz");
+    const sinir = ayristir(
+      { ...gecerliHam, ad: "a".repeat(100), mesaj: "m".repeat(10), kurum: "k".repeat(200) },
+      "tr",
+    );
+    expect(sinir.tur === "tamam" && sinir.girdi.kurum?.length).toBe(150);
+    const uzunAdres = ayristir({ ...gecerliHam, adres: `${"a".repeat(196)}@b.example` }, "tr");
+    expect(uzunAdres.tur).toBe("gecersiz");
   });
 
   it("metin olmayan değerler boş sayılır", () => {
-    const a = ayristir({ ad: 5, mesaj: null, eposta: {}, dil: 1 }, "en");
-    expect(a).toEqual({ tur: "gecersiz", dil: "en", alanlar: ["ad", "mesaj"] });
+    const a = ayristir({ ad: 5, mesaj: null, adres: {}, dil: 1 }, "tr");
+    expect(a).toEqual({ tur: "gecersiz", dil: "tr", alanlar: ["ad", "adres", "mesaj"] });
   });
 });
 
 describe("epostaMesaji", () => {
   it("alanları gövdeye koyar ve yanıt adresini taşır", () => {
-    const m = epostaMesaji(girdi());
+    const m = epostaMesaji({ ...girdi(), kurum: "Deneme Dershanesi" });
     expect(m.konu).toBe("İletişim formu: Ayşe");
-    expect(m.metin).toContain("E-posta: ayse@example.com");
+    expect(m.metin).toContain("Kurum: Deneme Dershanesi");
+    expect(m.metin).toContain("Dönüş adresi: ayse@example.com");
     expect(m.metin).toContain(gecerliHam.mesaj);
     expect(m.yanitAdresi).toBe("ayse@example.com");
   });
 
-  it("başlık enjeksiyonu: satır sonları konuda ve yanıt adresinde boşluğa çevrilir", () => {
-    const m = epostaMesaji({ ...girdi(), ad: "A\r\nBcc: x", eposta: "a@b.example\nBcc: y" });
+  it("başlık enjeksiyonu: satır sonları konuda ve gövde başında boşluğa çevrilir", () => {
+    const m = epostaMesaji({ ...girdi(), ad: "A\r\nBcc: x", adres: "a@b.example\nBcc: y" });
     expect(m.konu).not.toMatch(/[\r\n]/);
-    expect(m.yanitAdresi).not.toMatch(/[\r\n]/);
+    expect(m.yanitAdresi).toBeUndefined();
+    expect(m.metin).toContain("Dönüş adresi: a@b.example Bcc: y");
   });
 
-  it("e-posta yoksa yanıt adresi tanımsız, gövde bunu söyler", () => {
-    const m = epostaMesaji({ ...girdi(), eposta: undefined });
+  it("telefon yanıt adresi olmaz, gövdede durur", () => {
+    const m = epostaMesaji({ ...girdi(), adres: "0532 000 00 00" });
     expect(m.yanitAdresi).toBeUndefined();
-    expect(m.metin).toContain("yanıt adresi yok");
+    expect(m.metin).toContain("Dönüş adresi: 0532 000 00 00");
+    expect(m.metin).not.toContain("Kurum:");
   });
 
   it("konu 150 karakterle sınırlıdır", () => {

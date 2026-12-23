@@ -1,6 +1,6 @@
 // Worker bağlama noktası (tek yer): istekleri yönlendirir, geri kalanını statik varlıklara verir ve
 // HER yanıta güvenlik başlıklarını (CSP dahil) uygular. Saf mantık worker/core/ altındadır.
-import { jsonYanit } from "./core/yanit";
+import { jsonYanit, yonlendir } from "./core/yanit";
 import type { Env } from "./env";
 import { guvenlikBasliklari } from "./guvenlik";
 import { iletisimUcu } from "./iletisim/ucu";
@@ -9,6 +9,8 @@ export type { Env } from "./env";
 
 async function yonlendirici(istek: Request, env: Env): Promise<Response> {
   const yol = new URL(istek.url).pathname;
+  // Kök adres ana dile gider; sayfalar /<dil>/ altındadır.
+  if (yol === "/") return yonlendir(`/${env.ANA_DIL}/`, 302);
   if (yol === "/saglik") return jsonYanit(200, { durum: "tamam" });
   if (yol === "/api/iletisim") return iletisimUcu(istek, env);
   return env.ASSETS.fetch(istek);

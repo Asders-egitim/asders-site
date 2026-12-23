@@ -33,10 +33,10 @@ function ortam(ek: EnvKismi = {}, ayar: { hiz?: boolean } = {}) {
 const turnstileFetch = (basari: boolean) => async () => Response.json({ success: basari });
 const formAlanlari = {
   ad: "Ayşe",
-  eposta: "ayse@example.com",
+  adres: "ayse@example.com",
   mesaj: "Merhaba, bir sorum var.",
   "cf-turnstile-response": "jeton",
-  dil: "en",
+  dil: "tr",
 };
 
 function form(alanlar: Record<string, string>, baslik: Record<string, string> = {}): Request {
@@ -74,7 +74,7 @@ describe("geçerli gönderim", () => {
     const { env } = ortam();
     const y = await iletisimUcu(form(formAlanlari), env, kur(env));
     expect(y.status).toBe(303);
-    expect(y.headers.get("location")).toBe("/en/iletisim/#gonderildi");
+    expect(y.headers.get("location")).toBe("/tr/iletisim/#gonderildi");
   });
 
   it("bilinmeyen dil ana dile (ANA_DIL) düşer", async () => {
@@ -91,7 +91,7 @@ describe("reddedilenler", () => {
     expect(y.status).toBe(403);
     expect(posta).toHaveLength(0);
     const f = await iletisimUcu(form(formAlanlari), env, kur(env, false));
-    expect(f.headers.get("location")).toBe("/en/iletisim/#dogrulama-hatasi");
+    expect(f.headers.get("location")).toBe("/tr/iletisim/#dogrulama-hatasi");
   });
 
   it("honeypot dolu: bota başarılı görünür ama e-posta gönderilmez", async () => {
@@ -121,6 +121,19 @@ describe("reddedilenler", () => {
     expect(y.status).toBe(503);
     expect(await y.json()).toEqual({ hata: "yapilandirilmamis" });
     expect(posta).toHaveLength(0);
+  });
+
+  it("sırlar yokken form gönderimi ham JSON değil, sayfadaki hata iletisine döner", async () => {
+    const { env } = ortam({ CONTACT_TO: undefined });
+    const y = await iletisimUcu(form(formAlanlari), env);
+    expect(y.status).toBe(303);
+    expect(y.headers.get("location")).toBe("/tr/iletisim/#hata");
+  });
+
+  it("form: geçersiz girdi ilk hatalı alanın iletisine döner", async () => {
+    const { env } = ortam();
+    const y = await iletisimUcu(form({ ...formAlanlari, adres: "" }), env, kur(env));
+    expect(y.headers.get("location")).toBe("/tr/iletisim/#hata-adres");
   });
 
   it("Turnstile gizli anahtarı yoksa da 503", async () => {
