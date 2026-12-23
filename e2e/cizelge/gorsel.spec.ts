@@ -3,17 +3,15 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 
-const SAYFALAR = [
-  "/tr/cizelge/",
-  "/tr/cizelge/ozellikler/",
-  "/tr/cizelge/indir/",
-  "/tr/cizelge/yardim/",
-];
+// İndir sayfasında görüntü yoktur (tek görüntüsünde uygulamanın eski adı yazıyordu).
+const SAYFALAR = ["/tr/cizelge/", "/tr/cizelge/ozellikler/", "/tr/cizelge/yardim/"];
+// Tek kırpımlı sahneler: iki genişlikte de aynı kaynak gelir.
+const TEK_KIRPIM = ["ogretmen-saat", "kagit-telefon"];
 const surum = JSON.parse(readFileSync("src/veri/surum.json", "utf8")) as { surum: string };
 
-/** Her görüntünün sayfadaki genişliğinin, seçilen kaynağın `width` ölçüsüne oranı. */
+/** Görünen her görüntünün sayfadaki genişliğinin, seçilen kaynağın `width` ölçüsüne oranı. */
 function oranlar(page: Page) {
-  return page.locator(".ekran picture img").evaluateAll((g) =>
+  return page.locator(".ekran picture img:visible").evaluateAll((g) =>
     g.map((x) => {
       const img = x as HTMLImageElement;
       const kaynak = [...(img.parentElement?.querySelectorAll("source") ?? [])].find(
@@ -46,12 +44,69 @@ for (const [ekran, boyut, dar] of [
         expect(g.oran, `${yol} ${g.ad}`).toBeLessThanOrEqual(1.01);
         // 400 piksellik dar kırpım 390'lık telefonda binde birkaç eksik kalır.
         expect(g.oran, `${yol} ${g.ad}`).toBeGreaterThanOrEqual(0.89);
-        // Müsaitlik penceresi iki genişlikte de dar kırpımıdır; öbür sahnelerde dar ekrana dar kaynak gelir.
-        if (g.ad !== "ogretmen-saat") expect(g.dar, `${yol} ${g.ad}`).toBe(dar);
+        if (!TEK_KIRPIM.includes(g.ad ?? "")) expect(g.dar, `${yol} ${g.ad}`).toBe(dar);
       }
     }
   });
 }
+
+test("her görüntü türünün çerçevesindedir; geniş ekranda tam 1:1, Büyüt çerçevenin altında", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  const kagitlar = ["carsaf", "kagit-sinif", "kagit-ogretmen"];
+  for (const yol of SAYFALAR) {
+    await page.goto(yol);
+    await page.evaluate(() => {
+      for (const d of document.querySelectorAll("details")) d.open = true;
+    });
+    for (const g of await oranlar(page)) {
+      expect(g.oran, `${yol} ${g.ad}`).toBeGreaterThanOrEqual(0.995);
+    }
+    const cerceveler = await page.locator(".ekran:visible").evaluateAll((e) =>
+      e.map((x) => {
+        const aygit = x.querySelector(".as-aygit") as HTMLElement;
+        const soz = x.querySelector(".as-buyut__soz") as HTMLElement;
+        return {
+          ad: (x as HTMLElement).dataset.sahne ?? "",
+          tur: /as-aygit--(ekran|kagit|telefon)/.exec(aygit.className)?.[1],
+          gorselSayisi: aygit.querySelectorAll("img").length,
+          sozAltta: soz.getBoundingClientRect().top >= aygit.getBoundingClientRect().bottom,
+        };
+      }),
+    );
+    for (const c of cerceveler) {
+      const tur = kagitlar.includes(c.ad)
+        ? "kagit"
+        : c.ad === "kagit-telefon"
+          ? "telefon"
+          : "ekran";
+      expect(c, `${yol} ${c.ad}`).toEqual({ ad: c.ad, tur, gorselSayisi: 1, sozAltta: true });
+    }
+  }
+});
+
+test("ana sayfada en çok altı görüntü, her birinin altında 2-3 numaralı not (18 px)", async ({
+  page,
+}) => {
+  await page.goto("/tr/cizelge/");
+  const gorseller = page.locator(".ekran");
+  expect(await gorseller.count()).toBeLessThanOrEqual(6);
+  for (const g of await gorseller.all()) {
+    const notlar = g.locator("ol.ekran__notlar > li");
+    expect(await notlar.count()).toBeGreaterThanOrEqual(2);
+    expect(await notlar.count()).toBeLessThanOrEqual(3);
+    const boy = await notlar.first().evaluate((e) => getComputedStyle(e).fontSize);
+    expect(Number.parseFloat(boy)).toBeGreaterThanOrEqual(18);
+  }
+});
+
+test("eski adın göründüğü görüntü hiçbir sayfada basılmaz", async ({ page }) => {
+  for (const yol of [...SAYFALAR, "/tr/cizelge/indir/", "/tr/cizelge/lisans/"]) {
+    await page.goto(yol);
+    await expect(page.locator('[data-sahne="kaydet-yer"], img[src*="kaydet-yer"]')).toHaveCount(0);
+  }
+});
 
 test("Büyüt sayfa içinde pencere açar; görsel o zaman iner ve Kapat kapatır", async ({ page }) => {
   await page.goto("/tr/cizelge/ozellikler/");

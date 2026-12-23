@@ -67,8 +67,9 @@ test.describe("geniş ekran", () => {
     await page.goto("/tr/cizelge/");
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator("[data-guven]")).toContainText(
-      "7 gün, Çizelge’yi ilk açtığınızda başlar",
+      "7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar",
     );
+    await expect(page.locator(".ana-sonra")).toContainText("örneğe bakmak denemeyi başlatmaz");
     const dugmeUstu = await acan(page)
       .first()
       .evaluate((e) => e.getBoundingClientRect().top);
@@ -78,8 +79,9 @@ test.describe("geniş ekran", () => {
 
   test("bütün bölüm başlıkları aynı sol kenardan başlar", async ({ page }) => {
     await page.goto("/tr/cizelge/");
-    // Örnek kartının başlığı kartın iç boşluğuyla durur; onun dışındakiler tek hizada.
-    const kenarlar = await page.locator("main :is(h1, h2):not(.demo-baslik)").evaluateAll((g) =>
+    // Örnek kartının ve telefonun başlıkları sahnenin kendi sütunlarındadır; onların dışındakiler tek hizada.
+    const basliklar = "main :is(h1, h2):not(.demo-baslik, .sahne-telefon-baslik)";
+    const kenarlar = await page.locator(basliklar).evaluateAll((g) =>
       g.map((h) => {
         const alan = document.createRange();
         alan.selectNodeContents(h);
