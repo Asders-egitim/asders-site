@@ -24,7 +24,11 @@ describe("haritaGirdileri", () => {
     ];
     const girdiler = haritaGirdileri({ ...bos, sayfalar, urun });
     expect(girdiler.map((g) => g.yol)).toEqual(["", "cizelge/", "iletisim/", "rehber/"]);
-    expect(girdiler.at(-1)?.gitYollari).toEqual(["r.astro", "src/i18n", "src/content/blog"]);
+    expect(girdiler.at(-1)?.gitYollari).toEqual([
+      "r.astro",
+      "src/i18n/tr/cizelge",
+      "src/content/blog",
+    ]);
   });
 
   it("rehber yazıları dil başına gruplanır; yazı yoksa yazı girdisi çıkmaz", () => {
@@ -38,6 +42,21 @@ describe("haritaGirdileri", () => {
     expect(girdiler[0]?.diller).toEqual(["tr"]);
     expect(girdiler[1]?.diller).toEqual(["en", "tr"]);
     expect(haritaGirdileri(bos)).toEqual([]);
+  });
+});
+
+describe("lastmod kaynakları", () => {
+  it("her sayfa kendi sözlerine bakar: birinin değişmesi öbürünün tarihini oynatmaz", () => {
+    const [ana, iletisim] = haritaGirdileri({ ...bos, sayfalar });
+    expect(ana?.gitYollari).toEqual([
+      "src/pages/[dil]/index.astro",
+      "src/i18n/tr/ana.ts",
+      "src/components/ana",
+    ]);
+    expect(iletisim?.gitYollari).toEqual([
+      "src/pages/[dil]/iletisim.astro",
+      "src/i18n/tr/iletisim.ts",
+    ]);
   });
 });
 
