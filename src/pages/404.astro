@@ -15,9 +15,7 @@ const t = ceviri(dil).yok;
         <h1>{t.baslik}</h1>
         <p class="as-giris">{t.metin}</p>
         <p>
-          <a class="as-baglanti--tek" href={cizelgeAcik ? cizelge.adres : `/${dil}/#urunler`}>
-            {cizelgeAcik ? t.urunAcik : t.urun}
-          </a>
+          <a class="as-baglanti--tek" href={cizelgeAcik ? cizelge.adres : `/${dil}/#urunler`}>{cizelgeAcik ? t.urunAcik : t.urun}</a>
         </p>
         <div class="as-dugmeler">
           <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={`/${dil}/`}>{t.anaSayfa}</a>

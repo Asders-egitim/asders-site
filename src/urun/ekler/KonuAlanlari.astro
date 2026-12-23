@@ -70,6 +70,14 @@ const yerler = Object.entries(i.takildim.yerler);
       display: none;
     }
   }
+  /* Geniş ekranda (iletisim.astro'daki iki sütunlu form) iki ek soru da yan yana. */
+  @media (min-width: 48rem) {
+    form > .takildim {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: var(--as-bosluk-5);
+    }
+  }
   form:not(:has(#iletisim-konu option[value="lisans"]:checked)) .lisans-notu {
     display: none;
   }

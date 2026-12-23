@@ -127,14 +127,8 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
       grid-column: 1 / -1;
     }
 
-    .iletisim__form form > .as-alan:has(textarea, #iletisim-konu, #iletisim-adres) {
+    .iletisim__form form > .as-alan:has(textarea, select, [autocomplete="email"]) {
       grid-column: 1 / -1;
-    }
-
-    .iletisim__form form > .takildim {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: var(--as-bosluk-5);
     }
   }
 </style>

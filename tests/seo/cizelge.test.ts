@@ -94,7 +94,7 @@ describe("ürün kapalı", () => {
   });
 
   it('genel sayfalarda sürüm numarası yerine "yakında" yazar', () => {
-    for (const [ad, icerik] of sayfalar(false)) expect(icerik, ad).not.toContain("6.1");
+    for (const [ad, icerik] of sayfalar(false)) expect(icerik, ad).not.toMatch(/\d\.\d sürüm/);
     expect(Object.fromEntries(sayfalar(false))["tr/index.html"]).toContain(
       "Üç yazılım hazırlıyoruz; ilki ASDers Çizelge, yakında bu sitede açılacak.",
     );
@@ -102,7 +102,7 @@ describe("ürün kapalı", () => {
 });
 
 describe("ürün açık", () => {
-  it("ASDers sayfalarından ürüne: genel satır, ana sayfa düğmeleri, iletişim bağlantıları", () => {
+  it("ASDers sayfalarından ürüne: ana sayfa, iletişim ve 404 içeriği; üst bilgide ürün adresi yok", () => {
     const sayfa = Object.fromEntries(sayfalar(true));
     const govde: Record<string, string[]> = {
       "tr/index.html": [
@@ -112,11 +112,14 @@ describe("ürün açık", () => {
         "/tr/cizelge/ozellikler/",
         "/tr/cizelge/#neyi-yapmaz",
       ],
-      "tr/iletisim/index.html": ["/tr/cizelge/yardim/", "/tr/cizelge/lisans/#yaz"],
+      // Dönüş bağlantısı (gizli, betik açar), Lisans formu (konu seçilince) ve Yardım.
+      "tr/iletisim/index.html": ["/tr/cizelge/", "/tr/cizelge/lisans/#yaz", "/tr/cizelge/yardim/"],
+      "404.html": ["/tr/cizelge/"],
     };
     for (const ad of ASDERS_SAYFALARI) {
       expect(baglar(bolum(sayfa[ad] ?? "", "main")), ad).toEqual(govde[ad] ?? []);
-      expect(baglar(bolum(sayfa[ad] ?? "", "header")), ad).toEqual(["/tr/cizelge/"]);
+      // Genel satır ürüne doğrudan gitmez: "Ürünler" ana sayfadaki bölümdür.
+      expect(baglar(bolum(sayfa[ad] ?? "", "header")), ad).toEqual([]);
       expect(gezintiler(sayfa[ad] ?? ""), ad).toEqual(["Ana gezinti"]);
     }
   });
