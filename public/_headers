@@ -1,0 +1,3 @@
+# Adında içerik özeti olan dosyalar değişmez: tarayıcı bir yıl yeniden sormaz.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

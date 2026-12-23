@@ -1,8 +1,7 @@
 ---
-// Canlı tarz kılavuzu: sitenin kendi parçalarıyla. Menüde yoktur (yalnız alt bilgide), dizinlenir.
-import Gorunus from "../../components/tarz/Gorunus.astro";
-import Kurallar from "../../components/tarz/Kurallar.astro";
-import Parcalar from "../../components/tarz/Parcalar.astro";
+// Tarz: paketin tarz.json dosyasındaki ilkeler. noindex; gezintide ve sitemap'te yoktur.
+import tarz from "@asders/tarz/tarz.json";
+import Satirlar from "../../components/Satirlar.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { type Dil, dilYollari } from "../../lib/site";
@@ -10,72 +9,21 @@ import { type Dil, dilYollari } from "../../lib/site";
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const t = ceviri(dil).tarz;
-const gezinti = [
-  ["ilkeler", t.ilkeler.baslik],
-  ["duzlemler", t.bolum.duzlemler],
-  ["renkler", t.bolum.renkler],
-  ["kimlik", t.bolum.kimlik],
-  ["yazi", t.bolum.yazi],
-  ["dugmeler", t.bolum.dugmeler],
-  ["kagit", t.bolum.kagit],
-  ["rozet", t.bolum.rozet],
-  ["adimlar", t.bolum.adimlar],
-  ["form", t.bolum.form],
-  ["tablo", t.bolum.tablo],
-  ["urun", t.bolum.urunBasina],
-  ["ayrilmis", t.bolum.ayrilmis],
-  ["ust-marka", t.bolum.ustMarka],
-];
 ---
-<Taban dil={dil} yol="tarz/" baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <link slot="bas" rel="stylesheet" href="/tarz-renkler.css" />
-  <section class="as-bolum as-bolum--masa">
-    <div class="as-sayfa as-yigin as-yigin--genis as-ortali">
+
+<Taban dil={dil} yol="tarz/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
+  <div class="as-sayfa-basi">
+    <div class="as-sayfa as-sayfa--dar as-yigin">
       <h1>{t.baslik}</h1>
       <p class="as-giris">{t.giris}</p>
     </div>
-  </section>
-
-  <nav class="as-bolum as-bolum--arac as-bolum--siki" aria-label={t.gezinti}>
-    <ul class="as-sayfa gezinti">
-      {gezinti.map(([kimlik, ad]) => <li><a href={`#${kimlik}`}>{ad}</a></li>)}
-    </ul>
-  </nav>
-
-  <section class="as-bolum" id="ilkeler">
-    <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
-      <h2>{t.ilkeler.baslik}</h2>
-      {t.ilkeler.maddeler.map((m) => (
-        <div class="as-yigin as-yigin--dar">
-          <h3>{m.baslik}</h3>
-          <p>{m.metin}</p>
-          {m.dipnot && <p class="as-kucuk as-soluk">{m.dipnot}</p>}
-        </div>
-      ))}
+  </div>
+  <div class="as-akis">
+    <div class="as-sayfa as-sayfa--dar">
+      <section class="as-yigin">
+        <h2>{t.ilkeler}</h2>
+        <Satirlar maddeler={tarz.ilkeler} />
+      </section>
     </div>
-  </section>
-
-  <Gorunus dil={dil} />
-  <Parcalar dil={dil} />
-  <Kurallar dil={dil} />
+  </div>
 </Taban>
-
-<style>
-  .gezinti {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--as-bosluk-1) var(--as-bosluk-5);
-    list-style: none;
-  }
-
-  .gezinti li {
-    margin: 0;
-  }
-
-  .gezinti a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-  }
-</style>

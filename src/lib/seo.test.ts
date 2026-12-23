@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { alternatifler, jsonLd, jsonLdMetni, ogYerel, sayfaUrl, tamBaslik } from "./seo";
+import {
+  alternatifler,
+  jsonLd,
+  jsonLdMetni,
+  kurumDugumu,
+  ogYerel,
+  sayfaUrl,
+  tamBaslik,
+} from "./seo";
 
 const kok = "https://ornek.example.com";
 
@@ -44,6 +52,22 @@ describe("jsonLd", () => {
     const v = jsonLd({ ...girdi, yol: "" });
     expect(v["@type"]).toBe("WebSite");
     expect(v.url).toBe(`${kok}/tr/`);
+  });
+
+  it("kuruluş verilirse ana sayfa siteyi ve Organization düğümünü birlikte taşır", () => {
+    const kurum = kurumDugumu({
+      kok,
+      ad: "Site",
+      aciklama: "Açıklama",
+      eposta: "adres",
+      kurucular: ["Bir Kişi"],
+    });
+    const v = jsonLd({ ...girdi, yol: "", kurum });
+    const [siteDugumu, org] = v["@graph"] as Record<string, unknown>[];
+    expect(siteDugumu?.["@type"]).toBe("WebSite");
+    expect(org?.["@type"]).toBe("Organization");
+    expect(org?.founder).toEqual([{ "@type": "Person", name: "Bir Kişi" }]);
+    expect(Object.keys(org ?? {})).not.toContain("telephone");
   });
 
   it("alt sayfa WebPage olur ve siteye bağlanır", () => {

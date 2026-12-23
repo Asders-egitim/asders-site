@@ -52,6 +52,8 @@ export interface JsonLdGirdisi {
   ad: string;
   baslik: string;
   aciklama: string;
+  /** Ana sayfada siteyle birlikte yazılan kuruluş düğümü. */
+  kurum?: Record<string, unknown>;
 }
 
 /** schema.org: ana sayfa WebSite, diğerleri WebPage (isPartOf ile siteye bağlı). */
@@ -64,7 +66,9 @@ export function jsonLd(g: JsonLdGirdisi): Record<string, unknown> {
     inLanguage: g.dil,
   };
   if (g.yol === "") {
-    return { "@context": "https://schema.org", ...siteDugumu, description: g.aciklama };
+    const ana = { ...siteDugumu, description: g.aciklama };
+    if (g.kurum === undefined) return { "@context": "https://schema.org", ...ana };
+    return { "@context": "https://schema.org", "@graph": [ana, g.kurum] };
   }
   return {
     "@context": "https://schema.org",
@@ -84,6 +88,29 @@ const KACIS: Record<string, string> = {
   "\u2028": "\\u2028",
   "\u2029": "\\u2029",
 };
+
+export interface KurumGirdisi {
+  kok: string;
+  ad: string;
+  aciklama: string;
+  eposta: string;
+  kurucular: readonly string[];
+}
+
+/** schema.org Organization: yalnız bilinen alanlar (kuruluş yılı, çalışan sayısı, telefon yok). */
+export function kurumDugumu(g: KurumGirdisi): Record<string, unknown> {
+  return {
+    "@type": "Organization",
+    "@id": `${g.kok}/#kurum`,
+    name: g.ad,
+    url: `${g.kok}/tr/`,
+    logo: `${g.kok}/simge-512.png`,
+    description: g.aciklama,
+    email: g.eposta,
+    address: { "@type": "PostalAddress", addressCountry: "TR" },
+    founder: g.kurucular.map((ad) => ({ "@type": "Person", name: ad })),
+  };
+}
 
 /** `<script type="application/ld+json">` içine güvenle gömülecek JSON (etiketi kapatamaz). */
 export function jsonLdMetni(veri: unknown): string {

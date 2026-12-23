@@ -1,7 +1,7 @@
 // Tek yapılandırma okuyucusu: site.config.json (alan adı, ana dil, diller, yasal bilgiler).
 // Başka hiçbir yerde alan adı ya da yasal bilgi yazılmaz.
+import { epostaAdresi, type IletisimAyari } from "@asders/tarz/form/kanallar";
 import yapilandirma from "../../site.config.json";
-import type { IletisimAyari } from "./kanallar";
 
 export type Dil = "tr";
 
@@ -15,8 +15,12 @@ export interface Urun {
   uygulama: string;
   /** Siteye götüren düğmenin sözü. */
   dugme: string;
+  /** Uygulamayı açan düğmenin sözü. */
+  uygulamaDugme: string;
   tanim: string;
   metin: string;
+  /** Deneme ve lisans koşulu. */
+  guven: string;
   /** @asders/tarz içindeki css/urun/<vurgu>.css dosyasının adı. */
   vurgu: string;
 }
@@ -34,8 +38,10 @@ export const site = {
   urunler: yapilandirma.urunler as Urun[],
 };
 
-/** İletişim formu yalnız bayrak açıkken çizilir (.env.production; sırlar verildikten sonra). */
-export const formAcik = import.meta.env.PUBLIC_ILETISIM_FORMU === "acik";
+/** Yapılandırmadaki e-posta adresi (boşsa ""). Sözlerdeki `{eposta}` yerine yazılır. */
+export const eposta = epostaAdresi(site.iletisim, site.alanAdi);
+
+export const epostaIle = (cumle: string): string => cumle.replace("{eposta}", eposta);
 
 /** Sitenin kökü (sonda eğik çizgi yok). */
 export const kok = `https://${site.alanAdi}`;

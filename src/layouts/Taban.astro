@@ -6,10 +6,12 @@ import "@asders/tarz/css/urun/asders.css";
 import AltBilgi from "@asders/tarz/astro/AltBilgi.astro";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
 import sansYolu from "@asders/tarz/yazi/ibm-plex-sans-latin-wght-normal.woff2?url";
+import sansTurkceYolu from "@asders/tarz/yazi/ibm-plex-sans-turkce-wght-normal.woff2?url";
 import serifYolu from "@asders/tarz/yazi/ibm-plex-serif-latin-500-normal.woff2?url";
+import serifTurkceYolu from "@asders/tarz/yazi/ibm-plex-serif-turkce-500-normal.woff2?url";
 import Seo from "../components/Seo.astro";
 import { ceviri } from "../i18n";
-import { type Dil, site } from "../lib/site";
+import { type Dil, eposta, site } from "../lib/site";
 
 interface Props {
   dil: Dil;
@@ -23,23 +25,30 @@ interface Props {
 
 const { dil, ...seo } = Astro.props;
 const t = ceviri(dil);
-const analitikToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? "";
 const ev = `/${dil}/`;
-// Menü ve alt bilginin ilk sütunu aynı üç bağlantıdır.
+const bizBagi = { ad: t.gezinti.biz, href: `${ev}#biz` };
+const iletisimBagi = { ad: t.gezinti.iletisim, href: `${ev}iletisim/` };
 const menu = [
   { ad: t.gezinti.urunler, href: `${ev}#urunler` },
-  { ad: t.gezinti.hakkimizda, href: `${ev}#biz` },
-  { ad: t.gezinti.iletisim, href: `${ev}iletisim/` },
+  { ad: t.gezinti.nasil, href: `${ev}#nasil` },
+  bizBagi,
+  iletisimBagi,
 ];
 const sutunlar = [
-  { baslik: site.marka, baglantilar: menu },
-  { baslik: t.altBilgi.urunler, baglantilar: site.urunler.map((u) => ({ ad: u.ad, href: u.adres })) },
   {
-    baslik: t.altBilgi.yasal,
+    baslik: t.altBilgi.urunler,
+    baglantilar: site.urunler.map((u) => ({
+      ad: `${u.ad}: ${u.tanim.toLocaleLowerCase("tr")}`,
+      href: u.adres,
+    })),
+  },
+  {
+    baslik: t.altBilgi.marka,
     baglantilar: [
+      bizBagi,
+      iletisimBagi,
       { ad: t.altBilgi.kunye, href: `${ev}kunye/` },
       { ad: t.altBilgi.gizlilik, href: `${ev}gizlilik/` },
-      { ad: t.altBilgi.tarz, href: `${ev}tarz/` },
     ],
   },
 ];
@@ -50,33 +59,31 @@ const sutunlar = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href={serifYolu} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifTurkceYolu} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sansYolu} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansTurkceYolu} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="stylesheet" href="/urunler.css" />
-    <slot name="bas" />
     <Seo dil={dil} {...seo} />
-    {
-      analitikToken !== "" && (
-        <script
-          is:inline
-          defer
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={JSON.stringify({ token: analitikToken })}
-        />
-      )
-    }
   </head>
   <body>
     <a class="as-atla" href="#icerik">{t.atla}</a>
     <UstBilgi
       ad={site.marka}
       adHref={ev}
+      adEtiketi={`${site.marka}, ${t.anaSayfaBagi}`}
       menu={menu}
       suAn={`${ev}${seo.yol ?? ""}`}
       menuAdi={t.gezinti.etiket}
     />
     <main id="icerik" tabindex="-1"><slot /></main>
     <AltBilgi ad={t.altBilgi.etiket} telif={`© ${new Date().getFullYear()} ${site.marka}`} sutunlar={sutunlar}>
-      <Fragment slot="imza">{t.altBilgi.imza}</Fragment>
+      <Fragment slot="imza">
+        {t.altBilgi.imza} <a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
+      </Fragment>
     </AltBilgi>
   </body>
 </html>
@@ -96,5 +103,10 @@ const sutunlar = [
 
   main > :last-child {
     flex: 1 0 auto;
+  }
+
+  /* İç sayfada başlık ile akış arasında tek boşluk kalır. */
+  .as-sayfa-basi + .as-akis {
+    padding-top: 0;
   }
 </style>

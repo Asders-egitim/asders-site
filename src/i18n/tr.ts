@@ -1,11 +1,11 @@
 // Türkçe sözler: yalnız birleştiricidir; metin tr/<bolum>.ts dosyalarındadır. Tip kaynağıdır (`Ceviri`):
 // ikinci bir dil eklenirse eksik anahtar `npm run tip` ile derlemeyi kırar.
+// Metnin kaynağı Mozaik-devir/site/metin/asders-v2.md'dir. `{eposta}` yapılandırmadan dolar.
 import { ana } from "./tr/ana";
 import { cerceve } from "./tr/cerceve";
 import { iletisim } from "./tr/iletisim";
-import { metin } from "./tr/metin";
-import { tarz } from "./tr/tarz";
+import { sayfalar } from "./tr/sayfalar";
 
-export const tr = { ...cerceve, ...metin, ana, iletisim, tarz };
+export const tr = { ...cerceve, ...sayfalar, ana, iletisim };
 
 export type Ceviri = typeof tr;

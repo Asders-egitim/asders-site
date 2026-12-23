@@ -1,24 +1,24 @@
-// Her sayfada görünen sözler: üst bilgi, alt bilgi ve ortak düğmeler.
+// Her sayfada görünen sözler: üst bilgi, alt bilgi, paylaşım görseli ve yapısal veri.
 export const cerceve = {
   dilAdi: "Türkçe",
   atla: "İçeriğe geç",
+  anaSayfaBagi: "ana sayfa",
   gezinti: {
     etiket: "Ana gezinti",
     urunler: "Ürünler",
-    hakkimizda: "Hakkımızda",
+    nasil: "Nasıl çalışırız",
+    biz: "Biz kimiz",
     iletisim: "İletişim",
-    dilSec: "Dil seçimi",
   },
   altBilgi: {
     etiket: "Alt bilgi",
+    imza: "ASDers, kurs, dershane ve okullar için araç yapar.",
     urunler: "Ürünler",
-    yasal: "Yasal",
+    marka: "ASDers",
     kunye: "Künye",
     gizlilik: "Gizlilik",
-    tarz: "Tarz",
-    imza: "Derzaman'ı ASDers tasarlıyor, geliştiriyor ve destekliyor.",
   },
-  urun: {
-    tarayicidaAc: "Tarayıcıda aç",
-  },
+  ogAlt: "ASDers yazısı ve altında “Dershane ve kurslar için araçlar” satırı",
+  semaAciklama:
+    "Kurs, dershane ve okullar için araç yapan marka. Kurucuları Adem Semiz ve Alparslan Semiz. İlk ürünü haftalık ders programı dizen Derzaman.",
 };

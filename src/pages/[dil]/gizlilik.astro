@@ -1,36 +1,32 @@
 ---
-// Gizlilik bildirimi: sorumlu site.config.json'dan. Form ve ölçüm bölümleri yalnız o özellik açıkken
-// yazılır (olmayan şey anlatılmaz). noindex: sitemap'te yok.
+// Gizlilik bildirimi. noindex: sitemap'te yok.
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
-import { type Dil, dilYollari, formAcik, site } from "../../lib/site";
+import { type Dil, dilYollari, epostaIle } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const t = ceviri(dil).gizlilik;
-const olcumVar = (import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? "") !== "";
-const bolumler = [
-  [t.barindirmaBaslik, t.barindirma],
-  [t.cerezBaslik, t.cerez],
-  ...(formAcik ? [[t.formBaslik, t.form]] : []),
-  ...(olcumVar ? [[t.analitikBaslik, t.analitik]] : []),
-  [t.haklarBaslik, t.haklar],
-];
 ---
+
 <Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <section class="as-bolum">
-    <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
+  <div class="as-sayfa-basi">
+    <div class="as-sayfa as-sayfa--dar as-yigin">
       <h1>{t.baslik}</h1>
-      <div class="as-yigin as-yigin--dar">
-        <h2 class="as-serit-baslik">{t.sorumluBaslik}</h2>
-        <p>{site.yasal.sorumlu}<br />{site.yasal.adres}</p>
-      </div>
-      {bolumler.map(([baslik, metin]) => (
-        <div class="as-yigin as-yigin--dar">
-          <h2 class="as-serit-baslik">{baslik}</h2>
-          <p>{metin}</p>
-        </div>
+      <p class="as-giris">{t.ozet}</p>
+    </div>
+  </div>
+  <div class="as-akis">
+    <div class="as-sayfa as-sayfa--dar">
+      {t.bolumler.map((b) => (
+        <section class="as-yigin">
+          <h2>{b.baslik}</h2>
+          <p>{epostaIle(b.metin)}</p>
+          {"baglanti" in b && b.baglanti && (
+            <p><a class="as-baglanti--tek" href={b.baglanti.href}>{b.baglanti.ad}</a></p>
+          )}
+        </section>
       ))}
     </div>
-  </section>
+  </div>
 </Taban>

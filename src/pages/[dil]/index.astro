@@ -1,63 +1,74 @@
 ---
-// Ana sayfa: ilk ekran (masa), ürünler (kâğıt), ilkeler (araç), kurucu notu (kâğıt), iletişim ve kapanış (masa).
-import IletisimKanallari from "../../components/IletisimKanallari.astro";
+// Ana sayfa: ilk ekran (masa; yalnız söz), ürünler, ilkeler, kurucu notu (kâğıt) ve kapanış (masa).
+// Sayfada iki sütun vardır: geniş ve okuma; hepsi geniş sütunun sol kenarından başlar.
+import Satirlar from "../../components/Satirlar.astro";
 import UrunKarti from "../../components/UrunKarti.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
-import { epostaAdresi } from "../../lib/kanallar";
-import { type Dil, dilYollari, formAcik, site } from "../../lib/site";
+import { jsonLd, kurumDugumu, tamBaslik } from "../../lib/seo";
+import { type Dil, dilYollari, eposta, kok, site } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const sozler = ceviri(dil);
 const t = sozler.ana;
-const i = sozler.iletisim;
-const eposta = epostaAdresi(site.iletisim, site.alanAdi);
-const postaBagi = eposta === undefined ? undefined : `mailto:${eposta}`;
-// Form açıksa düğme iletişim sayfasına, değilse (adres doluysa) e-postaya gider.
-const yazBagi = formAcik ? `/${dil}/iletisim/` : postaBagi;
+const iletisim = `/${dil}/iletisim/`;
+const kurum = kurumDugumu({
+  kok,
+  ad: site.marka,
+  aciklama: sozler.semaAciklama,
+  eposta,
+  kurucular: t.biz.imzalar.map((i) => i.ad),
+});
+const veri = jsonLd({
+  kok,
+  dil,
+  yol: "",
+  ad: site.marka,
+  baslik: tamBaslik(t.seoBaslik, site.marka),
+  aciklama: t.seoAciklama,
+  kurum,
+});
 ---
-<Taban dil={dil} yol="" baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <section class="as-bolum as-bolum--masa">
-    <div class="as-sayfa as-yigin as-yigin--genis as-ortali">
-      <h1 class="as-ilk-baslik ilk-baslik">{t.baslik}</h1>
-      <p class="as-giris">{t.alt}</p>
-      <div class="as-mozaik ilk-mozaik" aria-hidden="true">
-        {Array.from({ length: 12 }, () => <span />)}
+
+<Taban dil={dil} yol="" baslik={t.seoBaslik} aciklama={t.seoAciklama} jsonLdVeri={veri}>
+  <section class="as-bolum as-bolum--masa ilk">
+    <div class="as-sayfa as-yigin as-yigin--genis">
+      <h1 class="as-ilk-baslik">{t.ilkEkran.baslik}</h1>
+      <p class="as-giris alt">{t.ilkEkran.alt}</p>
+      <div class="as-dugmeler">
+        <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#urunler">{t.ilkEkran.dugme1}</a>
+        <a class="as-dugme as-dugme--buyuk" href={iletisim}>{t.ilkEkran.dugme2}</a>
       </div>
     </div>
   </section>
 
-  <section class="as-bolum" id="urunler" aria-label={sozler.gezinti.urunler}>
+  <section class="as-bolum" id="urunler">
     <div class="as-sayfa as-yigin as-yigin--genis">
+      <h2>{t.urunler.baslik}</h2>
+      <p>{t.urunler.giris}</p>
       {site.urunler.map((urun) => <UrunKarti dil={dil} urun={urun} />)}
     </div>
   </section>
 
-  <section class="as-bolum as-bolum--arac">
-    <div class="as-sayfa ilkeler as-yigin as-yigin--genis">
-      <h2 class="orta">{t.ilkeler.baslik}</h2>
-      <ul class="as-izgara as-izgara--2 maddeler">
-        {t.ilkeler.maddeler.map((m) => (
-          <li class="as-yigin as-yigin--dar">
-            <h3>{m.baslik}</h3>
-            <p>{m.metin}</p>
-          </li>
-        ))}
-      </ul>
+  <section class="as-bolum ayrik" id="nasil">
+    <div class="as-sayfa as-yigin as-yigin--genis">
+      <h2>{t.ilkeler.baslik}</h2>
+      <Satirlar maddeler={t.ilkeler.maddeler} />
     </div>
   </section>
 
-  <section class="as-bolum" id="biz">
-    <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
-      <h2 class="orta">{t.biz.baslik}</h2>
+  <section class="as-bolum ayrik" id="biz">
+    <div class="as-sayfa as-sayfa--sola as-yigin as-yigin--genis">
+      <h2>{t.biz.baslik}</h2>
       <div class="mektup as-yigin">
         {t.biz.not.map((paragraf) => <p>{paragraf}</p>)}
       </div>
+      <p class="as-soluk">{t.biz.ad}</p>
       <ul class="imzalar">
         {t.biz.imzalar.map((imza) => (
           <li>
-            <strong>{imza.ad}</strong>
+            <span class="ad">{imza.ad}</span>
             <span class="as-soluk">{imza.gorev}</span>
           </li>
         ))}
@@ -66,66 +77,61 @@ const yazBagi = formAcik ? `/${dil}/iletisim/` : postaBagi;
   </section>
 
   <section class="as-bolum as-bolum--masa">
-    <div class="as-sayfa as-yigin as-yigin--genis as-ortali">
-      <h2>{i.baslik}</h2>
-      <p class="as-giris">{i.metin}</p>
-      <IletisimKanallari dil={dil} />
-      {yazBagi && (
-        <div class="as-dugmeler">
-          <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={yazBagi}>{i.dugme}</a>
-        </div>
-      )}
+    <div class="as-sayfa as-sayfa--sola as-yigin as-yigin--genis">
+      <h2>{t.yaz.baslik}</h2>
+      <p class="as-giris">{t.yaz.metin}</p>
+      <div class="as-dugmeler">
+        <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={iletisim}>{t.yaz.dugme}</a>
+      </div>
+      <ul class="yollar">
+        <li><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></li>
+        <li><a class="as-baglanti--tek" href={t.yaz.derzamanAdresi}>{t.yaz.derzaman}</a></li>
+      </ul>
     </div>
   </section>
 </Taban>
 
 <style>
-  .ilk-baslik {
-    max-width: 22ch;
+  .ilk h1 {
+    max-width: 24ch;
+    /* Kısa ekranda (yakınlaştırma) düğmeler ilk ekranda kalsın diye yazı yüksekliğe de bakar. */
+    font-size: clamp(2.125rem, min(1rem + 5.6vw, 9vh), 4.25rem);
   }
 
-  .ilk-mozaik {
-    width: min(100%, 36rem);
-    height: 2rem;
-    gap: var(--as-bosluk-2);
+  .alt {
+    max-width: var(--as-sayfa-dar);
   }
 
-  .orta {
-    text-align: center;
+  @media (max-height: 40rem) {
+    .ilk {
+      padding-block: var(--as-bosluk-5);
+    }
+
+    .ilk .as-yigin {
+      --as-yigin-boslugu: var(--as-bosluk-4);
+    }
   }
 
-  .ilkeler {
-    max-width: 66rem;
+  .ayrik > div {
+    padding-top: var(--as-bosluk-7);
+    border-top: 1px solid var(--as-cizgi);
   }
 
-  .maddeler {
-    padding: 0;
-    list-style: none;
-    gap: var(--as-bosluk-7) var(--as-bosluk-8);
-  }
-
-  .maddeler li {
-    margin: 0;
-    max-width: none;
-    padding-top: var(--as-bosluk-4);
-    border-top: 2px solid var(--as-cizgi-koyu);
+  .ayrik {
+    padding-top: 0;
   }
 
   .mektup {
-    max-width: var(--as-olcu);
-    margin-inline: auto;
     font-family: var(--as-yazi-anlati);
     font-size: var(--as-boy-4);
   }
 
   .imzalar {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--as-bosluk-4);
-    padding: var(--as-bosluk-5) 0 0;
-    border-top: 1px solid var(--as-cizgi);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--as-bosluk-4) var(--as-bosluk-8);
+    padding: 0;
     list-style: none;
-    text-align: center;
   }
 
   .imzalar li {
@@ -133,8 +139,19 @@ const yazBagi = formAcik ? `/${dil}/iletisim/` : postaBagi;
     margin: 0;
   }
 
-  .imzalar strong {
+  .ad {
     font-family: var(--as-yazi-anlati);
     font-size: var(--as-boy-4);
+    font-weight: 500;
+  }
+
+  .yollar {
+    padding: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+
+  .yollar li {
+    margin: 0;
   }
 </style>

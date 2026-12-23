@@ -1,0 +1,46 @@
+---
+// Sakin iki sütunlu liste: solda başlık, sağda cümlesi. Numara, simge ve kart yoktur.
+interface Props {
+  maddeler: { baslik: string; cumle: string }[];
+}
+
+const { maddeler } = Astro.props;
+---
+
+<ul class="satirlar">
+  {
+    maddeler.map((m) => (
+      <li>
+        <h3>{m.baslik}</h3>
+        <p>{m.cumle}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .satirlar {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .satirlar li {
+    display: grid;
+    gap: var(--as-bosluk-2) var(--as-bosluk-6);
+    max-width: none;
+    margin: 0;
+    padding-block: var(--as-bosluk-5);
+    border-top: 1px solid var(--as-cizgi);
+  }
+
+  h3 {
+    font-size: var(--as-boy-4);
+  }
+
+  @media (min-width: 44rem) {
+    .satirlar li {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+</style>

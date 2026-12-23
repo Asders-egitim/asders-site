@@ -10,10 +10,10 @@ const sayfalar = [
 ];
 
 describe("haritaGirdileri", () => {
-  it("noindex sayfalar (kunye, gizlilik) haritaya girmez", () => {
+  it("noindex sayfalar (kunye, gizlilik, tarz) haritaya girmez", () => {
     const yollar = haritaGirdileri({ sayfalar, blog: [], diller }).map((g) => g.yol);
     expect(yollar).toEqual(["", "iletisim/"]);
-    expect(NOINDEX_SAYFALAR).toEqual(["kunye", "gizlilik"]);
+    expect(NOINDEX_SAYFALAR).toEqual(["kunye", "gizlilik", "tarz"]);
   });
 
   it("blog yazıları dil başına gruplanır; yazı yoksa blog girdisi çıkmaz", () => {

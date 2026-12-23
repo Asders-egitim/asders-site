@@ -1,9 +1,13 @@
 ---
-// İletişim formu: JS'siz de çalışır (POST /api/iletisim, 303 ile sayfadaki durum iletisine döner; :target CSS
-// iletiyi gösterir). Honeypot `hidden` bir sarmalayıcıdadır; Turnstile için harici betik gerekir.
+// İletişim formu: paketin ortak kabuğu ve alanları. Betiksiz gönderim 303 ile bu sayfaya döner; betikle
+// fetch + JSON gider, sunucu hatasında yazılan metin kaybolmaz.
+import Alan from "@asders/tarz/astro/Alan.astro";
+import FormKabugu from "@asders/tarz/astro/FormKabugu.astro";
+import { EN_UZUN_MESAJ } from "@asders/tarz/form/denetim";
+import type { Durum } from "@asders/tarz/form/durumlar";
 import { ceviri } from "../i18n";
-import { epostaAdresi } from "../lib/kanallar";
-import { type Dil, site } from "../lib/site";
+import { siteAnahtari } from "../lib/form-bayragi";
+import { type Dil, epostaIle } from "../lib/site";
 
 interface Props {
   dil: Dil;
@@ -11,67 +15,62 @@ interface Props {
 
 const { dil } = Astro.props;
 const t = ceviri(dil).iletisim.form;
-// Herkese açık site anahtarı (sır değil). Yoksa Cloudflare'in her zaman geçen deneme anahtarı kullanılır;
-// canlı Worker gerçek gizli anahtarla doğruladığı için deneme anahtarı canlıda gönderimi geçirmez.
-const siteAnahtari = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || "1x00000000000000000000AA";
-const { yanitSuresi } = site.iletisim;
-const eposta = epostaAdresi(site.iletisim, site.alanAdi);
-const tesekkur =
-  yanitSuresi === ""
-    ? t.tesekkur
-    : `${t.tesekkur} ${t.tesekkurSure.replace("{sure}", yanitSuresi)}`;
-const gitmedi =
-  eposta === undefined
-    ? t.hataGitmedi
-    : `${t.hataGitmedi} ${t.hataGitmediEposta.replace("{eposta}", eposta)}`;
-const durumlar = [
-  ["gonderildi", "as-not--olur", tesekkur],
-  ["hata-ad", "as-not--uyari", t.hataAd],
-  ["hata-adres", "as-not--uyari", t.hataAdres],
-  ["hata-mesaj", "as-not--uyari", t.hataMesaj],
-  ["dogrulama-hatasi", "as-not--uyari", gitmedi],
-  ["cok-fazla", "as-not--uyari", gitmedi],
-  ["hata", "as-not--uyari", gitmedi],
-] as const;
+const h = t.hata;
+const durumlar: Durum[] = [
+  ["gonderildi", t.tesekkur, true],
+  ["dogrulama-hatasi", h.dogrulama, false],
+  ["cok-fazla", h.cok, false],
+  ["hata", `${h.gitmedi} ${epostaIle(h.gitmediEposta)}`, false],
+  ["gecersiz-ad", h.ad, false],
+  ["gecersiz-iletisim-bos", h.iletisimBos, false],
+  ["gecersiz-iletisim-yanlis", h.iletisimYanlis, false],
+  ["gecersiz-mesaj", h.mesaj, false],
+  ["gecersiz-uzun", h.uzun.replace("{sinir}", String(EN_UZUN_MESAJ)), false],
+];
+const metinler = {
+  dugme: t.dugme,
+  gonderiliyor: t.gonderiliyor,
+  balKovasi: t.balKovasi,
+  jsGerekli: epostaIle(t.jsGerekli),
+};
 ---
-{durumlar.map(([kimlik, tur, metin]) => <p id={kimlik} class:list={["as-not", tur, "durum"]} role="status">{metin}</p>)}
-<form class="as-yigin as-yigin--genis" method="post" action="/api/iletisim" accept-charset="utf-8">
-  <input type="hidden" name="dil" value={dil} />
-  <div class="as-alan">
-    <label for="iletisim-ad">{t.ad}</label>
-    <input class="as-girdi" id="iletisim-ad" name="ad" type="text" autocomplete="name" required maxlength="100" />
-  </div>
-  <div class="as-alan">
-    <label for="iletisim-kurum">{t.kurum}</label>
-    <input class="as-girdi" id="iletisim-kurum" name="kurum" type="text" autocomplete="organization" maxlength="150" />
-  </div>
-  <div class="as-alan">
-    <label for="iletisim-adres">{t.adres}</label>
-    <input class="as-girdi" id="iletisim-adres" name="adres" type="text" required maxlength="200" />
-  </div>
-  <div class="as-alan">
-    <label for="iletisim-mesaj">{t.mesaj}</label>
-    <textarea class="as-girdi" id="iletisim-mesaj" name="mesaj" rows="6" required minlength="10" maxlength="5000"></textarea>
-  </div>
-  <div hidden>
-    <label for="iletisim-web">{t.balKovasi}</label>
-    <input id="iletisim-web" name="website" type="text" tabindex="-1" autocomplete="off" />
-  </div>
-  <p>{t.bilgi}</p>
-  <div class="cf-turnstile" data-sitekey={siteAnahtari} data-language={dil}></div>
-  <noscript><p class="as-not">{t.jsGerekli}</p></noscript>
-  <div class="as-dugmeler">
-    <button class="as-dugme as-dugme--birincil as-dugme--buyuk" type="submit">{t.gonder}</button>
-  </div>
-</form>
-<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
-<style>
-  .durum {
-    display: none;
-  }
+<FormKabugu
+  uc="/api/iletisim"
+  kimlik="iletisim"
+  gizli={{ dil }}
+  durumlar={durumlar}
+  siteAnahtari={siteAnahtari}
+  dil={dil}
+  metinler={metinler}
+>
+  <Alan ad="ad" kimlik="iletisim-ad" etiket={t.ad} otomatik="name" denetim="metin" bos={h.ad} enUzun={100} />
+  <Alan ad="kurum" kimlik="iletisim-kurum" etiket={t.kurum} otomatik="organization" enUzun={150} />
+  <Alan
+    ad="adres"
+    kimlik="iletisim-adres"
+    etiket={t.adres}
+    otomatik="email"
+    yardim={t.adresYardim}
+    denetim="eposta-telefon"
+    bos={h.iletisimBos}
+    yanlis={h.iletisimYanlis}
+    enUzun={200}
+  />
+  <Alan ad="mesaj" kimlik="iletisim-mesaj" etiket={t.mesaj} tur="textarea" denetim="metin" bos={h.mesaj} enUzun={EN_UZUN_MESAJ} />
+  <div data-robot-acilmadi={epostaIle(h.dogrulamaAcilmadi)}>
+    <p>{t.bilgi}</p>
+    <a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.gizlilik}</a>
+  </div>
+</FormKabugu>
 
-  .durum:target {
-    display: block;
-  }
-</style>
+<script>
+  // Turnstile betiği engellenmişse "yeniden basın" demek işe yaramaz: ileti e-posta yolunu söyler.
+  const form = document.querySelector<HTMLFormElement>(".as-formkabugu form");
+  const ileti = document.getElementById("dogrulama-hatasi");
+  const acilmadi = document.querySelector<HTMLElement>("[data-robot-acilmadi]")?.dataset.robotAcilmadi;
+  const olagan = ileti?.textContent ?? "";
+  form?.addEventListener("submit", () => {
+    if (ileti) ileti.textContent = "turnstile" in window ? olagan : (acilmadi ?? olagan);
+  });
+</script>

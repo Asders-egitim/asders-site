@@ -5,15 +5,20 @@ import { site } from "../lib/site";
 
 const t = ceviri(site.anaDil).yok;
 ---
+
 <Taban dil={site.anaDil} noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <section class="as-bolum as-bolum--masa">
-    <div class="as-sayfa as-yigin as-yigin--genis as-ortali">
+  <div class="as-sayfa-basi">
+    <div class="as-sayfa as-sayfa--dar as-yigin">
       <h1>{t.baslik}</h1>
       <p class="as-giris">{t.metin}</p>
+    </div>
+  </div>
+  <div class="as-akis">
+    <div class="as-sayfa as-sayfa--dar">
       <div class="as-dugmeler">
         <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={`/${site.anaDil}/`}>{t.anaSayfa}</a>
         <a class="as-dugme as-dugme--buyuk" href={site.urunler[0]?.adres}>{t.urun}</a>
       </div>
     </div>
-  </section>
+  </div>
 </Taban>

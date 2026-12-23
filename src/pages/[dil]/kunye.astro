@@ -1,31 +1,50 @@
 ---
-// Künye: yalnız site.config.json'daki yasal alanlardan. noindex: sitemap'te yok.
+// Künye: metin ve yapılandırmadaki yasal adres. noindex: sitemap'te yok.
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
-import { type Dil, dilYollari, site } from "../../lib/site";
+import { type Dil, dilYollari, eposta, site } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
-const sozler = ceviri(dil);
-const t = sozler.kunye;
+const t = ceviri(dil).kunye;
 ---
+
 <Taban dil={dil} yol="kunye/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <section class="as-bolum">
-    <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
+  <div class="as-sayfa-basi">
+    <div class="as-sayfa as-sayfa--dar">
       <h1>{t.baslik}</h1>
-      <div class="as-yigin as-yigin--dar">
-        <h2 class="as-serit-baslik">{t.saglayici}</h2>
-        <p>{site.yasal.sorumlu}</p>
-      </div>
-      <div class="as-yigin as-yigin--dar">
-        <h2 class="as-serit-baslik">{t.adres}</h2>
-        <p>{site.yasal.adres}</p>
-      </div>
-      <div class="as-yigin as-yigin--dar">
-        <h2 class="as-serit-baslik">{t.iletisim}</h2>
-        <p>{t.iletisimMetni} <a href={`/${dil}/iletisim/`}>{sozler.gezinti.iletisim}</a></p>
-      </div>
-      <p>{t.uyari}</p>
     </div>
-  </section>
+  </div>
+  <div class="as-akis">
+    <div class="as-sayfa as-sayfa--dar">
+      <section class="as-yigin as-yigin--genis">
+        <dl class="as-yigin as-yigin--genis">
+          <div>
+            <dt>{t.sunan}</dt>
+            <dd>{t.sunanDeger}</dd>
+          </div>
+          <div>
+            <dt>{t.adres}</dt>
+            <dd>{site.yasal.adres}</dd>
+          </div>
+          <div>
+            <dt>{t.eposta}</dt>
+            <dd><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></dd>
+          </div>
+        </dl>
+        <p>{t.not}</p>
+      </section>
+    </div>
+  </div>
 </Taban>
+
+<style>
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+</style>

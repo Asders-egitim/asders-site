@@ -1,29 +1,38 @@
 ---
+import Kanallar from "@asders/tarz/astro/Kanallar.astro";
+import { iletisimYollari } from "@asders/tarz/form/kanallar";
 import IletisimFormu from "../../components/IletisimFormu.astro";
-import IletisimKanallari from "../../components/IletisimKanallari.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
-import { kanallar } from "../../lib/kanallar";
-import { type Dil, dilYollari, formAcik, site } from "../../lib/site";
+import { formAcik } from "../../lib/form-bayragi";
+import { type Dil, dilYollari, epostaIle, site } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const t = ceviri(dil).iletisim;
-const govdeVar = formAcik || kanallar(site.iletisim, site.alanAdi).length > 0;
+const yollar = iletisimYollari(site.iletisim, site.alanAdi, t);
 ---
+
 <Taban dil={dil} yol="iletisim/" baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <section class="as-bolum as-bolum--masa">
-    <div class="as-sayfa as-yigin as-ortali">
+  <div class="as-sayfa-basi">
+    <div class="as-sayfa as-sayfa--dar as-yigin">
       <h1>{t.baslik}</h1>
-      <p class="as-giris">{t.metin}</p>
+      <p class="as-giris">{t.giris}</p>
     </div>
-  </section>
-  {govdeVar && (
-    <section class="as-bolum">
-      <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
-        {formAcik && <IletisimFormu dil={dil} />}
-        <IletisimKanallari dil={dil} />
-      </div>
-    </section>
-  )}
+  </div>
+  <div class="as-akis">
+    <div class="as-sayfa as-sayfa--dar">
+      <section class="as-yigin as-yigin--dar">
+        <Kanallar yollar={yollar} />
+        <p>{t.derzaman}</p>
+        <p><a class="as-baglanti--tek" href={t.derzamanAdresi}>{t.derzamanBaglanti}</a></p>
+      </section>
+      {formAcik && (
+        <section class="as-yigin">
+          <IletisimFormu dil={dil} />
+          <p>{epostaIle(t.form.yedekYol)}</p>
+        </section>
+      )}
+    </div>
+  </div>
 </Taban>

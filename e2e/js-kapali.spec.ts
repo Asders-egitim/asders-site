@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 test.use({ javaScriptEnabled: false });
 
-test("ana sayfa, iletişim, künye, gizlilik ve tarz JS'siz gezilir", async ({ page }) => {
+test("ana sayfa, iletişim, künye, gizlilik ve tarz JS'siz açılır", async ({ page }) => {
   await page.goto("/tr/");
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -12,26 +12,27 @@ test("ana sayfa, iletişim, künye, gizlilik ve tarz JS'siz gezilir", async ({ p
   await expect(page).toHaveURL("/tr/iletisim/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-  for (const [yol, noindex] of [
-    ["/tr/kunye/", true],
-    ["/tr/gizlilik/", true],
-    ["/tr/tarz/", false],
-  ] as const) {
+  for (const yol of ["/tr/kunye/", "/tr/gizlilik/"]) {
     await page.locator(`footer a[href="${yol}"]`).click();
     await expect(page).toHaveURL(yol);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator('meta[name="robots"]')).toHaveCount(noindex ? 1 : 0);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
   }
+
+  // Tarz sayfasına gezintiden gidilmez; adresiyle açılır ve dizine girmez.
+  await page.goto("/tr/tarz/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
 });
 
-test("tarz sayfası menüde yoktur", async ({ page }) => {
+test("tarz sayfasına hiçbir bağlantı yoktur", async ({ page }) => {
   await page.goto("/tr/");
-  await expect(page.locator('header a[href="/tr/tarz/"]')).toHaveCount(0);
+  await expect(page.locator('a[href="/tr/tarz/"]')).toHaveCount(0);
 });
 
-test("kök adres 302 ile /tr/ sayfasına gider", async ({ page, request }) => {
+test("kök adres 301 ile /tr/ sayfasına gider", async ({ page, request }) => {
   const yanit = await request.get("/", { maxRedirects: 0 });
-  expect(yanit.status()).toBe(302);
+  expect(yanit.status()).toBe(301);
   expect(yanit.headers().location).toBe("/tr/");
   await page.goto("/");
   await expect(page).toHaveURL("/tr/");

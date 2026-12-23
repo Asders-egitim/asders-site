@@ -7,19 +7,21 @@
   "iletisim": {
     "telefon": "",
     "whatsapp": "",
-    "eposta": "",
+    "eposta": "iletisim",
     "yanitSuresi": ""
   },
   "urunler": [
     {
       "kimlik": "derzaman",
       "ad": "Derzaman",
-      "adres": "https://derzaman.com/",
+      "adres": "https://derzaman.com/tr/",
       "uygulama": "https://app.derzaman.com/",
-      "dugme": "Derzaman'a git",
+      "dugme": "Derzaman'ı inceleyin",
       "tanim": "Haftalık ders programı",
-      "metin": "Öğretmenleri, sınıfları ve kapalı saatleri girersiniz, Derzaman dersleri yerleştirir. Sonra programı yazdırır ya da öğretmenlere gönderirsiniz.",
-      "vurgu": "derzaman"
+      "metin": "Öğretmenleri, dersleri ve kimin ne zaman gelemediğini yazarsınız, Derzaman haftayı yerleştirir. Bir öğretmeni aynı saatte iki sınıfa koymaz. Sonra panoya, sınıfa ve öğretmene kâğıdını basarsınız.",
+      "vurgu": "derzaman",
+      "uygulamaDugme": "Tarayıcıda aç",
+      "guven": "7 gün her şey açık, hesap da kart da istenmez. Sonrası için bir yıllık, ücretli lisans gerekir."
     }
   ],
   "yasal": {

@@ -1,0 +1,109 @@
+---
+// Okunur küçük bir ders programı kâğıdı (HTML tablo, resim değil): sınıf adı, günler, ders kutuları,
+// bir kural satırı ve resim altı.
+import { ceviri } from "../i18n";
+import type { Dil } from "../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const t = ceviri(Astro.props.dil).ana.ornek;
+const ders = (kimlik: string) => t.dersler[kimlik as keyof typeof t.dersler];
+---
+
+<figure class="program">
+  <div class="as-kagit as-kagit--yuksek">
+    <table>
+      <caption>{t.sinif}</caption>
+      <thead>
+        <tr>{t.gunler.map((gun) => <th scope="col">{gun}</th>)}</tr>
+      </thead>
+      <tbody>
+        {
+          t.satirlar.map((satir) => (
+            <tr>
+              {satir.map(ders).map((d) => (
+                <td class="as-kutu" data-renk={d.renk}>
+                  <span>{d.ad}</span>
+                  <small>{d.hoca}</small>
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="as-not">{t.kural}</p>
+  </div>
+  <figcaption class="as-soluk">{t.resimAlti}</figcaption>
+</figure>
+
+<style>
+  .program {
+    display: grid;
+    gap: var(--as-bosluk-3);
+    min-width: 0;
+  }
+
+  .as-kagit {
+    display: grid;
+    gap: var(--as-bosluk-2);
+    padding: var(--as-bosluk-2);
+  }
+
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 3px;
+  }
+
+  caption {
+    padding: var(--as-bosluk-1) 3px var(--as-bosluk-2);
+    font-size: var(--as-boy-4);
+    font-weight: 600;
+    text-align: start;
+  }
+
+  th {
+    overflow: hidden;
+    padding: 0 2px;
+    font-size: var(--as-boy-3);
+    font-weight: 600;
+    text-align: start;
+  }
+
+  /* Hücre kendisi kutudur: tablo düzeni korunur (paketin .as-kutu flex düzeni hücreye uygulanmaz). */
+  td.as-kutu {
+    display: table-cell;
+    height: 3.75rem;
+    padding: var(--as-bosluk-1) 3px;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+  }
+
+  td span,
+  td small {
+    display: block;
+  }
+
+  /* Öğretmen adı kesilmez, gerekirse alt satıra iner. */
+  td.as-kutu > small {
+    white-space: normal;
+  }
+
+  @media (min-width: 44rem) {
+    .as-kagit {
+      padding: var(--as-bosluk-5);
+    }
+
+    table {
+      border-spacing: var(--as-bosluk-1);
+    }
+
+    td.as-kutu {
+      padding-inline: var(--as-bosluk-2);
+    }
+  }
+</style>
