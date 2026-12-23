@@ -1,5 +1,5 @@
 // Künye, gizlilik, tarz ve bulunamayan sayfa. Kaynak: metin/asders-v2.md §3-6. Tarz sayfasının ilkeleri paketin
-// tarz.json dosyasından değil metin belgesinden gelir (iki yerin cümleleri henüz birleşmedi).
+// tarz.json dosyasından gelir. Künye notu ile gizliliğin ortak cümleleri derzaman-site ile aynıdır.
 export const sayfalar = {
   kunye: {
     seoBaslik: "Künye",
@@ -8,16 +8,16 @@ export const sayfalar = {
     baslik: "Künye",
     sunan: "Bu siteyi hazırlayan ve içeriğinden sorumlu olanlar",
     sunanDeger: "ASDers: Adem Semiz ve Alparslan Semiz",
-    adres: "Adres",
+    ulke: "Ülke",
     eposta: "E-posta",
-    not: "Fatura ve ödeme sorularınızı da bu adrese yazabilirsiniz.",
+    not: "ASDers, Adem Semiz ve Alparslan Semiz'in markasıdır. Mesajınızı Alparslan Semiz yanıtlar. Fatura ve ödeme sorularınızı da bu adrese yazabilirsiniz.",
   },
   gizlilik: {
     seoBaslik: "Gizlilik",
     seoAciklama:
-      "Bu site çerez bırakmaz, ziyaretinizi saymaz. Yalnız formu gönderirseniz yazdıklarınız bize ulaşır; nereye gittiğini ve nasıl sildirebileceğinizi burada anlatıyoruz.",
+      "Bu site çerez bırakmaz, ziyaretinizi saymaz. Bize yalnız kendiniz gönderdikleriniz ulaşır: form ya da e-posta. Nereye gittiğini burada anlatıyoruz.",
     baslik: "Gizlilik",
-    ozet: "Bu sitede ziyaretinizi saymıyoruz, bilgisayarınıza çerez (küçük bir kayıt dosyası) bırakmıyoruz. Yalnız formu gönderirseniz yazdıklarınız bize ulaşır.",
+    ozet: "Bu sitede ziyaretinizi saymıyoruz, bilgisayarınıza çerez (küçük bir kayıt dosyası) bırakmıyoruz. Bize yalnız kendiniz gönderdikleriniz ulaşır: form ya da e-posta.",
     bolumler: [
       {
         baslik: "Formu gönderirseniz",
@@ -27,7 +27,7 @@ export const sayfalar = {
       {
         baslik: "Mesajınız nereye gider",
         metin:
-          "Mesajınız e-posta kutumuza gelir. Mesajınızın sitede ayrıca bir kopyası tutulmaz. Site, Cloudflare adlı şirketin bilgisayarlarında çalışır. Sayfayı açtığınızda internet adresiniz (IP) ve hangi tarayıcıyı kullandığınız, bağlantı için bu bilgisayarlardan geçer. Cloudflare, gelen isteklerin kaydını (hangi sayfa, hangi tarayıcı gibi) bir süre saklar.",
+          "Mesajınız e-posta kutumuza gelir. Sitede ayrıca bir kopyası tutulmaz. Siteyi, robot denetimini ve e-postanın bize ulaşmasını Cloudflare adlı şirketin hizmetleriyle yürütürüz. Cloudflare ABD'li bir şirkettir: yazdıklarınız, internet adresiniz (IP) ve tarayıcı bilginiz yurt dışındaki bilgisayarlardan geçebilir. E-posta kutumuzu tutan hizmetin bilgisayarları da yurt dışında olabilir. Cloudflare, gelen isteklerin kaydını (hangi sayfa, hangi tarayıcı gibi) bir süre saklar.",
       },
       {
         baslik: "Robot denetimi",
@@ -35,9 +35,9 @@ export const sayfalar = {
           "Forma robotların yazmasını önlemek için Cloudflare Turnstile kullanırız. Bu denetim, İletişim sayfasını açtığınızda çalışmaya başlar; internet adresinize ve tarayıcı bilginize bakarak robot olup olmadığınızı anlamaya çalışır. Arka arkaya çok sayıda gönderimi durdurmak için de internet adresinize kısa süre bakılır.",
       },
       {
-        baslik: "Mesajınızın silinmesi",
+        baslik: "Sorma, düzeltme, silme",
         metin:
-          "Bizde hangi bilginizin olduğunu sorabilir, düzeltilmesini ya da silinmesini isteyebilirsiniz. {eposta} adresine yazın, sileriz.",
+          "Bizde hangi bilginizin olduğunu sorabilir, düzeltilmesini ya da silinmesini isteyebilirsiniz: {eposta} adresine yazın. Silinmesini isterseniz sileriz; saklamamız gereken fatura ve lisans kayıtları bunun dışındadır.",
       },
       {
         baslik: "Derzaman",
@@ -51,6 +51,7 @@ export const sayfalar = {
           "Bu bilgilerden ASDers (Adem Semiz ve Alparslan Semiz) sorumludur. Sorularınızı {eposta} adresine yazın.",
       },
     ],
+    tarih: "Bu sayfayı en son Aralık 2026'da güncelledik.",
   },
   tarz: {
     seoBaslik: "Tarz",
@@ -60,42 +61,6 @@ export const sayfalar = {
     giris:
       "Ders programı hazırlayan kişinin önünde bir masa, masanın üstünde kâğıtlar durur. Bilgisayar programlarımızı ve sitelerimizi bu düzene göre tasarlıyoruz. Bir ürünümüzü kullanan, öbüründe düğmenin yerini yeniden aramasın istiyoruz.",
     ilkelerBasligi: "Yedi ilke",
-    ilkeler: [
-      {
-        baslik: "Masa, gereç, kâğıt",
-        cumle:
-          "Ekranın zemini masa, düğmeler masadaki gereçler, okuduğunuz her şey de kâğıt gibidir.",
-      },
-      {
-        baslik: "Renk kimliktir",
-        cumle:
-          "Her ürünün tek bir ana rengi vardır. Durum bildirirken yeşil, sarı ve kırmızının yanına işaret ya da yazı koyarız.",
-      },
-      {
-        baslik: "İki yazı tipi",
-        cumle:
-          "Sitelerimizde başlıklar harf uçları çıkıntılı yazıyla (IBM Plex Serif); düğmeler, tablolar ve metinler çıkıntısız, sade yazıyla (IBM Plex Sans) yazılır.",
-      },
-      {
-        baslik: "Tek hareket",
-        cumle:
-          "Siz dokunmadan sayfada hiçbir şey oynamaz. Bilgisayarınızda hareketi azalttıysanız hareketlerin hepsi durur.",
-      },
-      {
-        baslik: "Düzen",
-        cumle: "Metinler hep aynı hizadan başlar, gözünüz bir sonraki satırı aynı yerde bulur.",
-      },
-      {
-        baslik: "Söz",
-        cumle:
-          "“Siz” deriz. Düğmeye yapacağı işin adını yazarız. Yalnız ölçtüğümüz sayıyı söyleriz.",
-      },
-      {
-        baslik: "Az gören okur",
-        cumle:
-          "Yazıyı büyük, düğmeyi geniş tutarız. Klavyeyle gezerken nerede olduğunuz her zaman görünür.",
-      },
-    ],
   },
   yok: {
     seoBaslik: "Sayfa bulunamadı",

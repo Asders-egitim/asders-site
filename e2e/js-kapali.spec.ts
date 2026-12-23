@@ -25,6 +25,20 @@ test("ana sayfa, iletişim, künye, gizlilik ve tarz JS'siz açılır", async ({
   await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
 });
 
+test("künye ülkeyi yazar; gizlilik saklanan kayıtları ayrı tutar; tarz ilkeleri paketten", async ({
+  page,
+}) => {
+  await page.goto("/tr/kunye/");
+  await expect(page.locator("main dt")).toContainText(["Ülke"]);
+  await expect(page.locator("main")).not.toContainText("Adres");
+  await page.goto("/tr/gizlilik/");
+  await expect(page.locator("main")).toContainText("fatura ve lisans kayıtları bunun dışındadır");
+  await expect(page.locator("main")).not.toContainText(/6698|11\. madde|KVKK/);
+  await page.goto("/tr/tarz/");
+  await expect(page.locator("main li h3")).toHaveCount(7);
+  await expect(page.locator("main")).toContainText("Ders kutularının renkleri ayrı bir dizidir");
+});
+
 test("tarz sayfasına hiçbir bağlantı yoktur", async ({ page }) => {
   await page.goto("/tr/");
   await expect(page.locator('a[href="/tr/tarz/"]')).toHaveCount(0);

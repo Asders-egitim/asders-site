@@ -1,5 +1,5 @@
 ---
-// Künye: metin ve yapılandırmadaki yasal adres. noindex: sitemap'te yok.
+// Künye: metin ve yapılandırmadaki yasal adres (açık adres gelene kadar yalnız ülke). noindex: sitemap'te yok.
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { type Dil, dilYollari, eposta, site } from "../../lib/site";
@@ -24,7 +24,7 @@ const t = ceviri(dil).kunye;
             <dd>{t.sunanDeger}</dd>
           </div>
           <div>
-            <dt>{t.adres}</dt>
+            <dt>{t.ulke}</dt>
             <dd>{site.yasal.adres}</dd>
           </div>
           <div>

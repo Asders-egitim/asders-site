@@ -18,4 +18,3 @@
 | 2026-12-23 | Metin belgesi geride | Kitle (okullar çıktı), yazılım için söz, ilk ekran, ilkeler ve hata sözleri tur 2 listesine göre sitede değişti; metin/asders-v2.md henüz eski. | Metin belgesi güncellenince karşılaştırılır |
 | 2026-12-23 | Örnek hafta iki yerde | Ürün kartındaki hafta derzaman-site/src/demo dizilişinden elle kopyalandı (paylaşım görselleri de); örnek veri ya da dizici değişirse kendiliğinden güncellenmez. | derzaman örneği değişince |
 | 2026-12-23 | Paket bağı `file:` | `@asders/tarz` yan klasörden bağlı: CI ve yayın derlemesi bu haliyle kırılır (derzaman-site ADR 0010). | Yayından önce etikete sabitlenir |
-| 2026-12-23 | Tarz ilkeleri iki yerde | Tarz sayfasının ilkeleri `src/i18n` içindedir; paketin `tarz.json` cümleleri ayrı. | `tarz.json` yeni cümlelerle güncellenince sayfa yine oradan okur |
