@@ -1,0 +1,116 @@
+---
+// Ana sayfanın ilk ekranı: solda söz ve düğmeler, sağda ürünün kendisi. Ürün açıkken gerçek ekran
+// görüntülerinden aygıt üçlüsü (src/urun/ekler/AnaUclu.astro); kapalıyken ekran çerçevesinde örnek hafta.
+import AnaUclu from "virtual:urun/ana-uclu";
+import Aygit from "@asders/tarz/astro/Aygit.astro";
+import { ceviri } from "../../i18n";
+import { cizelge, cizelgeAcik, type Dil } from "../../lib/site";
+import ProgramKagidi from "../ProgramKagidi.astro";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const sozler = ceviri(dil).ana;
+const t = sozler.ilkEkran;
+const iletisim = `/${dil}/iletisim/`;
+---
+<section class="as-bolum as-bolum--masa ilk">
+  <div class="as-sayfa ilk__ic">
+    <div class="ilk__soz as-yigin">
+      <h1 class="as-ilk-baslik">{t.baslik}</h1>
+      <p class="as-giris">{cizelgeAcik ? t.alt : t.altKapali}</p>
+      <div class="as-dugmeler">
+        {cizelgeAcik ? (
+          <Fragment>
+            <a class="as-dugme as-dugme--birincil as-dugme--buyuk urun--cizelge" href={`${cizelge.adres}#ornek`}>{t.dugmeDene}</a>
+            <a class="as-dugme as-dugme--buyuk" href={iletisim}>{t.dugmeYaz}</a>
+          </Fragment>
+        ) : (
+          <Fragment>
+            <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={iletisim}>{t.dugmeYaz}</a>
+            <a class="as-dugme as-dugme--buyuk" href="#urunler">{t.dugmeUrunler}</a>
+          </Fragment>
+        )}
+      </div>
+      <p class="ilk__kapsam">{cizelge.kapsam}</p>
+    </div>
+    {cizelgeAcik ? (
+      <AnaUclu dil={dil} />
+    ) : (
+      <Aygit tur="ekran" baslik={cizelge.ad} ad={sozler.ornek.resimAlti} adGorunur class="ilk__ornek urun--cizelge">
+        <ProgramKagidi dil={dil} />
+      </Aygit>
+    )}
+  </div>
+</section>
+
+<style>
+  .ilk__ic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--as-bosluk-7);
+  }
+
+  .ilk__soz {
+    --as-yigin-boslugu: var(--as-bosluk-5);
+
+    container-type: inline-size;
+  }
+
+  /* Başlık sütununa ve kısa ekrana (yakınlaştırma) göre küçülür; en çok 68 px. */
+  h1 {
+    max-width: 24ch;
+    font-size: clamp(2.125rem, min(1rem + 5.6vw, 9vh, 11.6cqi), 4.25rem);
+  }
+
+  .as-giris,
+  .ilk__kapsam {
+    max-width: 46rem;
+  }
+
+  .ilk__kapsam {
+    padding-top: var(--as-bosluk-4);
+    border-top: 1px solid var(--as-cizgi-koyu);
+  }
+
+  .ilk__ic :global(.ilk__ornek) {
+    width: 100%;
+    margin: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .ilk__ic {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+
+  /* Geniş ekranda söz sütunu büyür: yazı da sütunla büyür (yanındaki görüntüyle dengeli). */
+  @media (min-width: 96rem) {
+    .ilk__ic {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .ilk__soz {
+      --as-yigin-boslugu: var(--as-bosluk-6);
+    }
+
+    .as-giris {
+      max-width: 52rem;
+      font-size: 1.5rem;
+    }
+
+    .ilk__kapsam {
+      max-width: 52rem;
+      font-size: var(--as-boy-4);
+    }
+  }
+
+  @media (max-height: 40rem) {
+    .ilk__soz {
+      --as-yigin-boslugu: var(--as-bosluk-4);
+    }
+  }
+</style>

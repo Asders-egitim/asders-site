@@ -7,6 +7,7 @@ import { URUN_ROTALARI } from "./yollar.ts";
 
 const EKLER: Record<string, string> = {
   "virtual:urun/konu-alanlari": "./ekler/KonuAlanlari.astro",
+  "virtual:urun/ana-uclu": "./ekler/AnaUclu.astro",
 };
 
 const tamYol = (goreli: string): string => fileURLToPath(new URL(goreli, import.meta.url));
