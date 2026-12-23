@@ -44,6 +44,7 @@ const metinler = {
   dil={dil}
   metinler={metinler}
 >
+  <p class="as-not as-not--uyari" data-robot-yok hidden>{epostaIle(h.dogrulamaAcilmadi)}</p>
   <Alan ad="ad" kimlik="iletisim-ad" etiket={t.ad} otomatik="name" denetim="metin" bos={h.ad} enUzun={100} />
   <Alan ad="kurum" kimlik="iletisim-kurum" etiket={t.kurum} otomatik="organization" enUzun={150} />
   <Alan
@@ -58,19 +59,28 @@ const metinler = {
     enUzun={200}
   />
   <Alan ad="mesaj" kimlik="iletisim-mesaj" etiket={t.mesaj} tur="textarea" denetim="metin" bos={h.mesaj} enUzun={EN_UZUN_MESAJ} />
-  <div data-robot-acilmadi={epostaIle(h.dogrulamaAcilmadi)}>
+  <div>
     <p>{t.bilgi}</p>
     <a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.gizlilik}</a>
   </div>
 </FormKabugu>
 
 <script>
-  // Turnstile betiği engellenmişse "yeniden basın" demek işe yaramaz: ileti e-posta yolunu söyler.
+  // Robot denetimi betiği (Turnstile) engellendiyse form gönderilemez: bunu baştan ve doğru cümleyle söyle.
+  window.addEventListener("load", () => {
+    const uyari = document.querySelector<HTMLElement>("[data-robot-yok]");
+    if (!uyari || "turnstile" in window) return;
+    uyari.hidden = false;
+    const durum = document.getElementById("dogrulama-hatasi");
+    if (durum) durum.textContent = uyari.textContent;
+  });
+
+  // Ekran klavyesi açıkken (alçak pencere) hata cümlesi görünümün altında kalmasın: paketin odakladığı ilk
+  // hatalı alan etiketi, kutusu ve hatasıyla ortaya kaydırılır. Bu davranış pakete taşınmalı.
   const form = document.querySelector<HTMLFormElement>(".as-formkabugu form");
-  const ileti = document.getElementById("dogrulama-hatasi");
-  const acilmadi = document.querySelector<HTMLElement>("[data-robot-acilmadi]")?.dataset.robotAcilmadi;
-  const olagan = ileti?.textContent ?? "";
   form?.addEventListener("submit", () => {
-    if (ileti) ileti.textContent = "turnstile" in window ? olagan : (acilmadi ?? olagan);
+    setTimeout(() => {
+      form.querySelector('[aria-invalid="true"]')?.closest(".as-alan")?.scrollIntoView({ block: "center" });
+    });
   });
 </script>

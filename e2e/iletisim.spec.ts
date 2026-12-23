@@ -25,6 +25,7 @@ test("alanlar görünür; honeypot ve durum iletileri görünmez", async ({ page
   await expect(page.locator('button[type="submit"]')).toBeVisible();
   await expect(page.locator("#iletisim-web")).toBeHidden();
   await expect(page.locator("#gonderildi")).toBeHidden();
+  await expect(page.locator(`main a[href^="mailto:iletisim@"]`)).toHaveCount(2);
 });
 
 test("boş gönderilmez; hatalar alanların altında yazar, odak ilk hatalı alanda", async ({
@@ -37,6 +38,32 @@ test("boş gönderilmez; hatalar alanların altında yazar, odak ilk hatalı ala
   }
   await expect(page.locator("#iletisim-ad")).toBeFocused();
   await expect(page).toHaveURL(YOL);
+});
+
+// Ekran klavyesi açık telefon: görünüm alanı 400 px. İlk hatalı alan hata cümlesiyle birlikte görünür.
+for (const [ad, doluAlanlar, hatali] of [
+  ["her şey boş", [], "ad"],
+  ["yalnız mesaj boş", ["ad", "adres"], "mesaj"],
+  ["yalnız adres boş", ["ad", "mesaj"], "adres"],
+] as const) {
+  test(`klavye açıkken (${ad}): odak ilk hatalı alanda, hata cümlesi ekranda`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 400 });
+    await page.goto(YOL, { waitUntil: "domcontentloaded" });
+    await page.waitForLoadState("load");
+    for (const alan of doluAlanlar)
+      await page.locator(`#iletisim-${alan}`).fill("deneme@example.com");
+    await page.locator('button[type="submit"]').click();
+    await expect(page.locator(`#iletisim-${hatali}`)).toBeFocused();
+    for (const oge of [`#iletisim-${hatali}`, `#iletisim-${hatali}-hata`]) {
+      await expect(page.locator(oge)).toBeInViewport({ ratio: 1 });
+    }
+  });
+}
+
+test("robot denetimi engelliyse uyarı gönderimden önce çıkar", async ({ page }) => {
+  await page.goto(YOL);
+  await expect(page.locator("[data-robot-yok]")).toBeVisible();
+  await expect(page.locator("[data-robot-yok]")).toContainText("Robot denetimi açılamadı");
 });
 
 for (const [ad, yanit] of [
