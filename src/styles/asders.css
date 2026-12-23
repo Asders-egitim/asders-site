@@ -61,12 +61,7 @@ main .as-bolum.ustsuz {
   max-width: none;
 }
 
-/* Kart başlığı: bölüm değil kart; araç yazısıyla ve metnine yakın. Paketin bölüm başlığı boşluğu kartta geçmez. */
-.as-yigin > h2.kart-basligi:first-child:not(:last-child),
-.as-akis h2.kart-basligi:not(:last-child) {
-  margin-block: 0;
-}
-
+/* Kart başlığı (h3): bölüm başlığı (h2, 36 px) değil; araç yazısıyla. */
 .kart-basligi {
   font-family: var(--as-yazi-arac);
   font-size: var(--as-boy-4);

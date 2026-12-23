@@ -36,7 +36,7 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
         )}
         <noscript>
           <div class="as-kagit as-kagit--duz as-yigin">
-            <h2 class="kart-basligi">{t.betiksiz.baslik}</h2>
+            <div class="kart-basligi">{t.betiksiz.baslik}</div>
             <ul>{t.betiksiz.maddeler.map((m) => <li>{m}</li>)}</ul>
             <a class="as-baglanti--tek" href={konuluAdres}>{t.betiksiz.baglanti}</a>
           </div>
@@ -44,8 +44,9 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
       </div>
 
       <div class="iletisim__yan">
+        <h2 class="as-gorunmez">{t.bilgiBasligi}</h2>
         <div class="as-kagit as-kagit--duz as-yigin">
-          <h2 class="kart-basligi">{t.yanBaslik}</h2>
+          <h3 class="kart-basligi">{t.yanBaslik}</h3>
           <Kanallar yollar={yollar} />
           <p>{t.cizelge}</p>
           {cizelgeAcik && (
@@ -56,7 +57,7 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
           )}
         </div>
         <div class="as-kagit as-yigin">
-          <h2 class="kart-basligi">{t.ne.baslik}</h2>
+          <h3 class="kart-basligi">{t.ne.baslik}</h3>
           <ul>{t.ne.genel.map((m) => <li>{m}</li>)}</ul>
           {cizelgeAcik && (
             <dl class="as-yigin">
@@ -70,7 +71,7 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
           )}
         </div>
         <div class="as-kagit as-kagit--duz as-yigin">
-          <h2 class="kart-basligi">{mesajNereye.baslik}</h2>
+          <h3 class="kart-basligi">{mesajNereye.baslik}</h3>
           <p>{mesajNereye.metin}</p>
           <p><a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.nereyeBag}</a></p>
         </div>

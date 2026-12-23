@@ -19,6 +19,7 @@ const t = ceviri(dil).kunye;
   </div>
   <section class="as-bolum ustsuz">
     <div class="as-sayfa">
+      <h2 class="as-gorunmez">{t.ayrintiBasligi}</h2>
       <div class="kartlar">
         <div class="as-kagit as-kagit--duz">
           <dl class="as-yigin">
@@ -37,14 +38,14 @@ const t = ceviri(dil).kunye;
           </dl>
         </div>
         <div class="as-kagit as-yigin">
-          <h2 class="kart-basligi">{t.ulasBaslik}</h2>
+          <h3 class="kart-basligi">{t.ulasBaslik}</h3>
           <p><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></p>
           <div class="as-dugmeler">
             <a class="as-dugme as-dugme--birincil" href={`/${dil}/iletisim/`}>{t.ulasDugme}</a>
           </div>
         </div>
         <div class="as-kagit as-kagit--duz as-yigin">
-          <h2 class="kart-basligi">{t.ilgiliBaslik}</h2>
+          <h3 class="kart-basligi">{t.ilgiliBaslik}</h3>
           <ul class="bag-listesi">
             {t.ilgili.map((b) => (
               <li>

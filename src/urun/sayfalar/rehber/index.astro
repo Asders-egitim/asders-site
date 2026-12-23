@@ -30,11 +30,12 @@ const yazilar = (await getCollection("blog"))
   </div>
   <section class="as-bolum ustsuz">
     <div class="as-sayfa">
+      <h2 class="as-gorunmez">{ceviri(dil).cizelge.rehberListesi}</h2>
       <ul class="kartlar yazilar">
         {
           yazilar.map((y) => (
             <li class="as-kagit as-kagit--duz as-yigin">
-              <h2 class="kart-basligi"><a href={y.adres}>{y.h1}</a></h2>
+              <h3 class="kart-basligi"><a href={y.adres}>{y.h1}</a></h3>
               <p>{y.aciklama}</p>
               <p class="as-kucuk as-soluk">
                 <time datetime={y.tarih.toISOString().slice(0, 10)}>{gunAdi(y.tarih)}</time>
@@ -48,7 +49,7 @@ const yazilar = (await getCollection("blog"))
 </Taban>
 
 <style>
-  .yazilar h2 a {
+  .yazilar h3 a {
     display: block;
     min-height: 2.75rem;
   }

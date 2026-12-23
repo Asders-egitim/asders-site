@@ -125,14 +125,18 @@ test.describe("betik kapalı", () => {
       "cizelge/indir/",
       "cizelge/lisans/",
       "cizelge/yardim/",
-      "cizelge/",
       "iletisim/",
+      "#urunler",
     ]) {
       await page.goto("/tr/cizelge/");
       await page.locator(`header nav a[href="/tr/${yol}"]`).click();
       await expect(page).toHaveURL(`/tr/${yol}`);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     }
+    // Ürün sayfasına ürün satırındaki ad götürür.
+    await page.goto("/tr/cizelge/lisans/");
+    await page.locator('header a.as-ad[href="/tr/cizelge/"]').click();
+    await expect(page).toHaveURL("/tr/cizelge/");
   });
 
   test("lisans, iletişim, künye ve gizlilik betiksiz okunur; e-posta adresi görünür", async ({

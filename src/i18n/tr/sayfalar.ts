@@ -27,6 +27,8 @@ export const sayfalar = {
     ulke: "Ülke",
     eposta: "E-posta",
     not: "ASDers, Adem Semiz ve Alparslan Semiz’in markasıdır. Mesajınızı Alparslan Semiz yanıtlar. Fatura ve ödeme sorularınızı da bu adrese yazabilirsiniz.",
+    // Yalnız ekran okuyucuya: kartların bölüm başlığı.
+    ayrintiBasligi: "Ayrıntılar",
     ulasBaslik: "Bize ulaşın",
     ulasDugme: "Formla yazın",
     ilgiliBaslik: "İlgili sayfalar",
@@ -44,6 +46,7 @@ export const sayfalar = {
     acikAciklama:
       "Ders programınız bize gelmez; bu site çerez bırakmaz. Form ve e-postayla gelenleri ve tarayıcıdaki ASDers Çizelge’nin ziyaret sayımını anlatır.",
     icindekiler: "Bu sayfada",
+    bolumlerBasligi: "Bölümler",
     soru: "Sorularınız için:",
     baslik: "Gizlilik",
     ozet: "Bu sitede ziyaretinizi saymıyoruz, bilgisayarınıza çerez (küçük bir kayıt dosyası) bırakmıyoruz. Bize yalnız kendiniz gönderdikleriniz ulaşır: form ya da e-posta.",

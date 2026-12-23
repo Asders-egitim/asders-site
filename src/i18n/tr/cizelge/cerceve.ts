@@ -17,6 +17,8 @@ export const cerceve = {
     ileti: `ASDers Çizelge, haftalık ders programı: ${kok}${cizelge.adres}`,
     kopyalandi: "Bağlantı kopyalandı. Kendinize bir mesaj ya da e-posta açıp oraya yapıştırın.",
   },
+  /** Rehber listesinin yalnız ekran okuyucuya görünen bölüm başlığı. */
+  rehberListesi: "Yazılar",
   /** Rehber yazılarının sonundaki ortak çağrı (components/RehberSonu.astro). */
   rehberSonu: {
     cumle: "ASDers Çizelge bu programı sizin kurallarınızla dizer.",

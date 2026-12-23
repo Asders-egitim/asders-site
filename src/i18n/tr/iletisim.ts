@@ -13,6 +13,8 @@ export const iletisim = {
   // üründen gelen ziyaretçinin dönüş bağlantısı.
   urunKonulari: { uyar: "Kurumuma uyar mı?", cizelge: "ASDers Çizelge hakkında" },
   donus: "ASDers Çizelge’ye dönün",
+  // Yan sütunun yalnız ekran okuyucuya görünen bölüm başlığı ve ilk kartın başlığı.
+  bilgiBasligi: "Yazmadan önce",
   yanBaslik: "Başka yollar",
   // "Mesajınıza ne yazın": yanıtı kolaylaştıracak bilgiler; hiçbiri zorunlu değildir.
   ne: {

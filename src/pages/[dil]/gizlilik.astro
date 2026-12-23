@@ -24,6 +24,7 @@ const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
   </div>
   <section class="as-bolum ustsuz">
     <div class="as-sayfa">
+      <h2 class="as-gorunmez">{sayfa.bolumlerBasligi}</h2>
       <div class="gizlilik">
         <div class="as-kagit as-kagit--duz as-yigin">
           <nav aria-label={sayfa.icindekiler}>
@@ -38,7 +39,7 @@ const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
         </div>
         {bolumler.map((b) => (
           <div class="as-kagit as-yigin" id={b.kimlik}>
-            <h2 class="kart-basligi">{b.baslik}</h2>
+            <h3 class="kart-basligi">{b.baslik}</h3>
             <p>{epostaIle(b.metin)}</p>
             {b.maddeler && <ul>{b.maddeler.map((m) => <li>{m}</li>)}</ul>}
           </div>
