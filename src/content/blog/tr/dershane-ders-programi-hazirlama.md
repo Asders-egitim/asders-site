@@ -98,7 +98,7 @@ Her kâğıda geçerli olduğu tarihi yazın. İlk değişiklikten sonra hangi k
 
 <div class="ic-kutu">
 
-## Bu adımları Çizelge’de yapın
+## Bu adımları ASDers Çizelge’de yapın
 
 Günleri, saatleri, öğretmenleri, sınıfları ve dersleri girersiniz. Grubun ve öğretmenin gelemediği saatleri “Müsaitlik” tablosunda kapatırsınız. Kuralları “Şart” ya da “Mümkünse” diye işaretlersiniz; boş saat kuralı yalnız “Mümkünse” olur. “Programı diz” düğmesine basınca dersler yerleşir; sığmayan ders kalırsa Çizelge, bulabildiği önerileri gösterir. Son söz sizdedir: dersi sürükleyip başka saate götürür, yerini beğendiğinizi sabitlersiniz. Deneme sınavını ve etüdü Çizelge planlamaz; o saatleri kapatıp ayırırsınız. Derslik sınıfa yazılır, derse göre seçilmez. Öğretmenin istemediği saat için ayrı bir işaret yoktur; saati açık bırakın, dizdirdikten sonra dersi elle taşıyın.
 

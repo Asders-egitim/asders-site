@@ -78,17 +78,17 @@ Yeni kâğıdı asmak işin yarısıdır, öbür yarısı eskisini indirmektir. 
 3. Panodaki çarşafı da yenileyin.
 4. Eski kâğıtları toplayın, bir kopyasını dosyada saklayın.
 
-Aynı kâğıt birden çok yerde asılıysa yerlerini bir kez not edin. Dosyadaki eski kopya “Geçen ay bu ders hangi saatteydi?” sorusunu yanıtlar. İmzalı kopya saklamanız gerekip gerekmediğine kurumunuzun bağlı olduğu kurallara göre karar verin.
+Aynı kâğıt birden çok yerde asılıysa yerlerini bir kez not edin. Dosyadaki eski kopya “Geçen ay bu ders hangi saatteydi?” sorusunu yanıtlar. Kopyaları imzalatmanız gerekip gerekmediğine kurumunuzun bağlı olduğu kurallara göre karar verin.
 
 <div class="ic-kutu">
 
-## Bu adımları Çizelge’de yapın
+## Bu adımları ASDers Çizelge’de yapın
 
-“Yazdır ve gönder” sekmesinde sınıf, öğretmen ya da derslik programını seçersiniz. Bir kâğıda 1, 2 ya da 4 program sığar. “Çarşaf” A3 ya da A4 kâğıda yatay basılır. Kurumun adını, logosunu, geçerli olduğu tarihi ve imza yerini ekleyebilir, renkli ya da siyah beyaz baskı seçebilirsiniz. Basmadan önce kâğıdı ekranda görürsünüz. Programı daha önce Çizelge’den gönderdiyseniz, programı değişen öğretmenleri “Yalnız değişenler” ile seçip basabilirsiniz.
+“Yazdır ve gönder” sekmesinde sınıf, öğretmen ya da derslik programını seçersiniz. Bir kâğıda 1, 2 ya da 4 program sığar. “Çarşaf” A3 ya da A4 kâğıda yatay basılır. Kurumun adını, logosunu, geçerli olduğu tarihi ve imza yerini ekleyebilir, renkli ya da siyah beyaz baskı seçebilirsiniz. Basmadan önce kâğıdı ekranda görürsünüz. Programı daha önce ASDers Çizelge’den gönderdiyseniz, programı değişen öğretmenleri “Yalnız değişenler” ile seçip basabilirsiniz.
 
 Veliye göndermek için “Gönder”de sınıfın satırındaki “PDF kaydet” düğmesine basar, dosyayı siz gönderirsiniz.
 
-Girişteki günlük derslik listesi Çizelge’den hazır çıkmaz. “Excel dosyası indir” ile haftayı Excel’e alıp oradan hazırlayabilirsiniz.
+Girişteki günlük derslik listesini ASDers Çizelge hazır çıkarmaz. “Excel dosyası indir” ile haftayı Excel’e alıp oradan hazırlayabilirsiniz.
 
 - Yardım: [Kâğıda sığmıyor ya da renksiz çıkıyor](/tr/cizelge/yardim/#yazdirma)
 - Özellikler: [Yazdırma ve gönderme](/tr/cizelge/ozellikler/#yazdir)

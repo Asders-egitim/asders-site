@@ -79,11 +79,11 @@ Taşınacak dersler haftanın büyük bölümünü bulduysa ya da aynı anda bir
 
 <div class="ic-kutu">
 
-## Bu adımları Çizelge’de yapın
+## Bu adımları ASDers Çizelge’de yapın
 
 Öğretmenin yalnız günü değiştiyse “Müsaitlik” tablosunda yeni kapalı günü ya da saati işaretleyip “Başka saate diz” düğmesine basarsınız: Çizelge yalnız o saatlerde kalan dersleri açık ve boş saatlere taşır, sabit dersler (elle koyduklarınız da) yerinde kalır.
 
-Öğretmen ayrıldıysa dersi yeni öğretmene aktarırsınız: ona uyan saatler yerinde kalır, uymayanlar bekleyen derslere döner. Bekleyen dersi tuttuğunuzda konabileceği saatler işaretlenir, konamayacağı yerde nedeni yazar. Oynamasını istemediğiniz dersleri önce sabitlersiniz. Programı daha önce Çizelge’den gönderdiyseniz, bitince yeni kâğıdı yalnız programı değişen öğretmenlere gönderebilirsiniz.
+Öğretmen ayrıldıysa dersi yeni öğretmene aktarırsınız: ona uyan saatler yerinde kalır, uymayanlar bekleyen derslere döner. Bekleyen dersi tuttuğunuzda konabileceği saatler işaretlenir, konamayacağı yerde nedeni yazar. Oynamasını istemediğiniz dersleri önce sabitlersiniz. Programı daha önce ASDers Çizelge’den gönderdiyseniz, bitince yeni kâğıdı yalnız programı değişen öğretmenlere gönderebilirsiniz.
 
 Öğretmen yalnız bugün yoksa “Bugün” sekmesini kullanırsınız, haftalık programınız olduğu gibi kalır. İleriki bir gün için önceden bildirdiyse aynı sekmede tarihi o güne getirirsiniz. Telafi için ayrı bir bölüm yoktur. “Bir dersi değiştir…” ile bir dersi aynı gün içinde başka saate alabilirsiniz; başka güne telafi yazılamaz, onu kendiniz not edersiniz.
 
