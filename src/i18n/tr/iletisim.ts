@@ -31,6 +31,10 @@ export const iletisim = {
     gizlilik: "Bilgileriniz nereye gider?",
     dugme: "Gönder",
     gonderiliyor: "Gönderiliyor",
+    // "Gönder"e robot denetimi hazır olmadan basılınca; ikincisi süresinde tamamlanmayınca.
+    denetimBekleniyor: "Robot denetimi hazırlanıyor…",
+    denetimTamamlanmadi:
+      "Robot denetimi tamamlanmadı. Yukarıdaki kutuyu işaretleyip yeniden gönderin.",
     tesekkur:
       "Teşekkürler, mesajınız bize ulaştı. Verdiğiniz e-posta adresine ya da telefon numarasına yanıt vereceğiz.",
     yedekYol: "Form yerine e-posta da yazabilirsiniz:",

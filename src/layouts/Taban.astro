@@ -110,4 +110,13 @@ const sutunlar = [
   .as-sayfa-basi + .as-akis {
     padding-top: 0;
   }
+
+  /* Robot denetimi kutusunun yeri baştan ayrılır. Paket (0.2.2) yeri forma ilk dokunuşta açıyor; o dokunuş
+     "Gönder" ise düğme 65 px kayıyor ve tıklama kayboluyor. Pakette düzelince bu kural silinir. */
+  @media (scripting: enabled) {
+    .as-formkabugu .cf-turnstile {
+      min-height: 65px;
+      line-height: 0;
+    }
+  }
 </style>

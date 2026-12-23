@@ -113,8 +113,8 @@ Worker secret: `npx wrangler secret put CONTACT_TO`. Secret yenileme: aynı komu
 
 Yayından önce, sırayla:
 
-1. **Paket bağı:** `asders-tarz`'ı GitHub'a gönder, `v0.2.1` etiketini at ve etiketi de gönder. Sonra
-   `package.json` içinde `file:../asders-tarz` yerine `github:Asders-egitim/asders-tarz#v0.2.1` yaz,
+1. **Paket bağı:** `asders-tarz`'ı GitHub'a gönder, `v0.2.2` etiketini at ve etiketi de gönder. Sonra
+   `package.json` içinde `file:../asders-tarz` yerine `github:Asders-egitim/asders-tarz#v0.2.2` yaz,
    `npm install --ignore-scripts`, kilidi commit et. Yoksa CI derleyemez.
 2. **Alan adı:** `asders.net` Cloudflare hesabında olmalı (`wrangler.jsonc` `routes`, `custom_domain`: DNS kaydını
    deploy kendisi açar). `www.asders.net` için panelden `https://asders.net` adresine 301 yönlendirme kuralı

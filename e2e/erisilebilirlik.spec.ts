@@ -29,6 +29,11 @@ for (const yol of SAYFALAR) {
     test(`${yol} ${genislik}: axe ihlali yok, yana kaymıyor, hedefler 44 px`, async ({ page }) => {
       await page.setViewportSize({ width: genislik, height: 844 });
       await page.goto(yol, { waitUntil: "domcontentloaded" });
+      // Robot denetimi forma girince istenir; engelli olduğu için uyarılı hâl taranır.
+      if (yol === "/tr/iletisim/") {
+        await page.locator("#iletisim-ad").focus();
+        await expect(page.locator("[data-yedek-uyari]")).toBeVisible();
+      }
       const sonuc = await new AxeBuilder({ page }).withTags(ETIKETLER).analyze();
       expect(sonuc.violations.map((v) => `${v.id} (${v.impact})`)).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(

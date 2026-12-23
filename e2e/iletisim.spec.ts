@@ -4,11 +4,16 @@ import { expect, type Page, test } from "@playwright/test";
 const YOL = "/tr/iletisim/";
 const MESAJ = "Uzunca yazılmış bir soru.";
 const TURNSTILE = "https://challenges.cloudflare.com/**";
+// Turnstile'ın eşi: her kutuya dolu belirteç koyar (belirteç yoksa gönderim bekler ve gitmez).
+const SAHTE_API = `window.turnstile = { reset() {} };
+for (const kutu of document.querySelectorAll(".cf-turnstile")) {
+  kutu.insertAdjacentHTML("beforeend", '<input type="hidden" name="cf-turnstile-response" value="deneme">');
+}`;
 
 test.beforeEach(async ({ page }) => {
-  // Turnstile ağa bağlıdır; yerine boş bir eşi konur, testler uca giden isteği kendileri yanıtlar.
+  // Turnstile ağa bağlıdır; yerine eşi konur, testler uca giden isteği kendileri yanıtlar.
   await page.route(TURNSTILE, (yol) =>
-    yol.fulfill({ contentType: "text/javascript", body: "window.turnstile = { reset() {} };" }),
+    yol.fulfill({ contentType: "text/javascript", body: SAHTE_API }),
   );
 });
 
@@ -35,6 +40,22 @@ test("alanlar görünür; honeypot ve durum iletileri görünmez", async ({ page
     "href",
     "/tr/gizlilik/",
   );
+});
+
+test("açılışta robot denetimi betiği istenmez; alana odaklanınca bir kez istenir", async ({
+  page,
+}) => {
+  let istek = 0;
+  page.on("request", (r) => {
+    if (new URL(r.url()).hostname === "challenges.cloudflare.com") istek += 1;
+  });
+  await page.goto(YOL, { waitUntil: "networkidle" });
+  expect(istek).toBe(0);
+  await page.locator("#iletisim-ad").focus();
+  // Sahte betik çalıştı (CSP izin verdi) ve belirteci kutuya koydu.
+  await expect(page.locator('[name="cf-turnstile-response"]')).toHaveValue("deneme");
+  await page.locator("#iletisim-mesaj").fill(MESAJ);
+  expect(istek).toBe(1);
 });
 
 test("boş gönderilmez; hatalar alanların altında yazar, odak ilk hatalı alanda", async ({
@@ -83,7 +104,7 @@ for (const [ad, doluAlanlar, hatali] of [
   });
 }
 
-test("robot denetimi engelliyse: uyarı baştan, 'Gönder' gizli, e-posta yazılanlarla dolu", async ({
+test("robot denetimi engelliyse: forma girince uyarı, 'Gönder' gizli, e-posta yazılanlarla dolu", async ({
   page,
 }) => {
   await page.route(TURNSTILE, (yol) => yol.abort());
@@ -94,6 +115,8 @@ test("robot denetimi engelliyse: uyarı baştan, 'Gönder' gizli, e-posta yazıl
   });
   await page.goto(YOL);
   const uyari = page.locator("[data-yedek-uyari]");
+  await expect(uyari).toBeHidden();
+  await page.locator("#iletisim-ad").focus();
   await expect(uyari).toBeVisible();
   await expect(uyari).toContainText("Robot denetimi açılamadı");
   await expect(page.locator('button[type="submit"]')).toBeHidden();
@@ -159,7 +182,7 @@ test("başarılı gönderim JSON gider, form boşalır", async ({ page }) => {
   await doldur(page);
   await expect(page.locator("#gonderildi")).toBeFocused();
   await expect(page.locator("#iletisim-mesaj")).toHaveValue("");
-  expect(govde).toMatchObject({ dil: "tr", ad: "Deneme" });
+  expect(govde).toMatchObject({ dil: "tr", ad: "Deneme", "cf-turnstile-response": "deneme" });
 });
 
 test.describe("JS kapalı", () => {

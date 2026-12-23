@@ -19,3 +19,4 @@
 | 2026-12-23 | Örnek hafta iki yerde | Ürün kartındaki hafta derzaman-site/src/demo dizilişinden elle kopyalandı (paylaşım görselleri de); örnek veri ya da dizici değişirse kendiliğinden güncellenmez. | derzaman örneği değişince |
 | 2026-12-23 | Paket bağı `file:` | `@asders/tarz` yan klasörden bağlı: CI ve yayın derlemesi bu haliyle kırılır (derzaman-site ADR 0010). | Yayından önce etikete sabitlenir |
 | 2026-12-23 | Ara dönem ayarı | `derzamanAcik: false`: derzaman.com bağlantıları basılmıyor. 6.1 günü `derzamanAcik: true` yapılıp yeniden yayınlanmazsa site eski hâlde kalır (README "Ara dönem"). | Derzaman 6.1 açıldığı gün |
+| 2026-12-23 | Robot denetimi kutusunun yeri | @asders/tarz 0.2.2 kutunun yerini forma ilk dokunuşta açıyor; ilk dokunuş "Gönder" ise düğme kayıp tıklama kayboluyor. `Taban.astro` yeri baştan ayırır. | Paket düzeltince kural silinir |
