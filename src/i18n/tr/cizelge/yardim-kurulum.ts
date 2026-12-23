@@ -85,7 +85,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "gecis",
       soru: "Başka bir programdan ya da Excel’den geçiyorum, bilgilerimi alabilir miyim?",
       yanit: [
-        "Listelerinizi alırsınız, dizilmiş programı alamazsınız. ASDers Çizelge öğretmen, sınıf, ders ve gelemediği gün listelerini Excel dosyasından okur. Başka program kullanıyorsanız listeleri oradan Excel’e çıkarın ya da hazır Excel tablosunu (şablonu) doldurun. Kuralları yeniden yazarsınız, haftayı burada dizdirirsiniz.",
+        "Listelerinizi alırsınız, dizilmiş programı alamazsınız. ASDers Çizelge öğretmen, sınıf, ders ve gelemediği gün listelerini Excel dosyasından okur. Başka program kullanıyorsanız listeleri oradan Excel’e çıkarın ya da hazır Excel tablosunu (şablonu) doldurun. Kuralları yeniden yazarsınız, sonra haftayı dizdirirsiniz.",
       ],
       baglanti: { ad: "Excel’den alma", yol: "cizelge/ozellikler/#excel" },
     },

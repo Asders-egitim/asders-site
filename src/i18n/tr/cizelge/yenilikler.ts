@@ -2,7 +2,7 @@
 export const yenilikler = {
   seoBaslik: "Yenilikler",
   seoAciklama:
-    "ASDers Çizelge’nin 6.1 ve 6.0 sürümlerinde neler değişti: Excel’den liste alma, adım adım ilk kurulum, Bugün sekmesi, Programlarım ve yeni yazdırma görünümleri.",
+    "ASDers Çizelge’nin 6.1 ve 6.0 sürümlerinde neler değişti: Excel’den liste alma, adım adım kurulum, Bugün sekmesi, Programlarım, yeni yazdırma görünümleri.",
   baslik: "Yenilikler",
   giris: "ASDers Çizelge’nin her sürümünde işinize dokunan değişiklikleri buraya yazıyoruz.",
   surum: "Sürüm",

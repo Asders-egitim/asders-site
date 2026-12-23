@@ -1,7 +1,7 @@
 ---
 baslik: "Dershane ders programı nasıl hazırlanır"
 h1: "Dershane ders programı nasıl hazırlanır"
-aciklama: "Kurs ve dershanede haftalık ders programı adım adım nasıl hazırlanır: grupların saati, derslik ve öğretmen hesabı, kurallar, yerleştirme sırası ve son denetim."
+aciklama: "Kurs ve dershanede haftalık ders programı nasıl hazırlanır: grupların saati, derslik ve öğretmen hesabı, kurallar, yerleştirme sırası ve son denetim."
 tarih: 2026-12-23
 sira: 1
 ---
