@@ -1,8 +1,25 @@
 // Tek yapılandırma okuyucusu: site.config.json (alan adı, ana dil, diller, yasal bilgiler).
 // Başka hiçbir yerde alan adı ya da yasal bilgi yazılmaz.
 import yapilandirma from "../../site.config.json";
+import type { IletisimAyari } from "./kanallar";
 
-export type Dil = "tr" | "en" | "de";
+export type Dil = "tr";
+
+export interface Urun {
+  /** Sınıf adı ve bağlantı için kısa ad. */
+  kimlik: string;
+  ad: string;
+  /** Ürünün sitesi. */
+  adres: string;
+  /** Tarayıcıda açılan hâli. */
+  uygulama: string;
+  /** Siteye götüren düğmenin sözü. */
+  dugme: string;
+  tanim: string;
+  metin: string;
+  /** @asders/tarz içindeki css/urun/<vurgu>.css dosyasının adı. */
+  vurgu: string;
+}
 
 export const site = {
   ad: yapilandirma.ad,
@@ -12,7 +29,13 @@ export const site = {
   anaDil: yapilandirma.anaDil as Dil,
   diller: yapilandirma.diller as Dil[],
   yasal: yapilandirma.yasal,
+  /** Boş alan sitede hiç çizilmez. */
+  iletisim: yapilandirma.iletisim as IletisimAyari,
+  urunler: yapilandirma.urunler as Urun[],
 };
+
+/** İletişim formu yalnız bayrak açıkken çizilir (.env.production; sırlar verildikten sonra). */
+export const formAcik = import.meta.env.PUBLIC_ILETISIM_FORMU === "acik";
 
 /** Sitenin kökü (sonda eğik çizgi yok). */
 export const kok = `https://${site.alanAdi}`;

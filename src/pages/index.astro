@@ -13,11 +13,11 @@ const hedef = `/${site.anaDil}/`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="refresh" content={`0; url=${hedef}`} />
     <meta name="robots" content="noindex,follow" />
-    <title>{site.ad}</title>
+    <title>{site.marka}</title>
   </head>
   <body>
     <main>
-      <h1>{site.ad}</h1>
+      <h1>{site.marka}</h1>
       <ul>
         {site.diller.map((d) => <li><a href={`/${d}/`} lang={d} hreflang={d}>{ceviri(d).dilAdi}</a></li>)}
       </ul>

@@ -20,6 +20,11 @@ export interface AlternatifGirdisi {
   yol: string;
 }
 
+/** Başlığa marka eklenir; başlık markayı zaten söylüyorsa ikinci kez yazılmaz. */
+export function tamBaslik(baslik: string, marka: string): string {
+  return baslik.includes(marka) ? baslik : `${baslik} | ${marka}`;
+}
+
 /** Sayfanın mutlak ve kanonik adresi (`https://alan/dil/yol/`). */
 export function sayfaUrl({ kok, dil, yol }: SayfaKonumu): string {
   const duzgun = yol === "" || yol.endsWith("/") ? yol : `${yol}/`;

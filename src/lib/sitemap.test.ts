@@ -5,15 +5,15 @@ const diller = ["tr", "en", "de"];
 const sayfalar = [
   "./[dil]/index.astro",
   "./[dil]/iletisim.astro",
-  "./[dil]/impressum.astro",
-  "./[dil]/datenschutz.astro",
+  "./[dil]/kunye.astro",
+  "./[dil]/gizlilik.astro",
 ];
 
 describe("haritaGirdileri", () => {
-  it("noindex sayfalar (impressum, datenschutz) haritaya girmez", () => {
+  it("noindex sayfalar (kunye, gizlilik) haritaya girmez", () => {
     const yollar = haritaGirdileri({ sayfalar, blog: [], diller }).map((g) => g.yol);
     expect(yollar).toEqual(["", "iletisim/"]);
-    expect(NOINDEX_SAYFALAR).toEqual(["impressum", "datenschutz"]);
+    expect(NOINDEX_SAYFALAR).toEqual(["kunye", "gizlilik"]);
   });
 
   it("blog yazıları dil başına gruplanır; yazı yoksa blog girdisi çıkmaz", () => {
@@ -63,8 +63,8 @@ describe("urlKayitlari ve sitemapXml", () => {
     );
     expect(xml).toContain('hreflang="x-default" href="https://ornek.example.com/en/iletisim/"');
     expect(xml).toContain("<lastmod>2026-01-01</lastmod>");
-    expect(xml).not.toContain("impressum");
-    expect(xml).not.toContain("datenschutz");
+    expect(xml).not.toContain("kunye");
+    expect(xml).not.toContain("gizlilik");
     expect(xml.match(/<url>/g)).toHaveLength(6);
   });
 

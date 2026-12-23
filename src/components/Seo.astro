@@ -3,7 +3,14 @@
 // JSON-LD ve noindex. OG görseli astro:assets ile işlenir (özetli, önbelleklenebilir dosya adı).
 import { getImage } from "astro:assets";
 import ogGorsel from "../assets/og.png";
-import { alternatifler, jsonLd, jsonLdMetni, ogYerel, sayfaUrl } from "../lib/seo";
+import {
+  alternatifler,
+  jsonLd,
+  jsonLdMetni,
+  tamBaslik as markaliBaslik,
+  ogYerel,
+  sayfaUrl,
+} from "../lib/seo";
 import { type Dil, kok, site } from "../lib/site";
 
 interface Props {
@@ -20,13 +27,13 @@ interface Props {
 }
 
 const { dil, yol, baslik, aciklama, noindex = false, diller = site.diller, jsonLdVeri } = Astro.props;
-const tamBaslik = `${baslik} | ${site.ad}`;
+const tamBaslik = markaliBaslik(baslik, site.marka);
 const gorsel = await getImage({ src: ogGorsel, width: 1200, height: 630, format: "png" });
 const ogUrl = new URL(gorsel.src, `${kok}/`).href;
 const kanonik = yol === undefined ? undefined : sayfaUrl({ kok, dil, yol });
 const alternatifListesi =
   yol === undefined ? [] : alternatifler({ kok, diller, anaDil: site.anaDil, yol });
-const veri = jsonLdVeri ?? jsonLd({ kok, dil, yol: yol ?? "", ad: site.ad, baslik: tamBaslik, aciklama });
+const veri = jsonLdVeri ?? jsonLd({ kok, dil, yol: yol ?? "", ad: site.marka, baslik: tamBaslik, aciklama });
 ---
 <title>{tamBaslik}</title>
 <meta name="description" content={aciklama} />
@@ -34,7 +41,7 @@ const veri = jsonLdVeri ?? jsonLd({ kok, dil, yol: yol ?? "", ad: site.ad, basli
 {kanonik && <link rel="canonical" href={kanonik} />}
 {alternatifListesi.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content={site.ad} />
+<meta property="og:site_name" content={site.marka} />
 <meta property="og:title" content={tamBaslik} />
 <meta property="og:description" content={aciklama} />
 <meta property="og:locale" content={ogYerel(dil)} />

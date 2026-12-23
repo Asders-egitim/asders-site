@@ -1,14 +1,140 @@
 ---
+// Ana sayfa: ilk ekran (masa), ürünler (kâğıt), ilkeler (araç), kurucu notu (kâğıt), iletişim ve kapanış (masa).
+import IletisimKanallari from "../../components/IletisimKanallari.astro";
+import UrunKarti from "../../components/UrunKarti.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
-import { type Dil, dilYollari } from "../../lib/site";
+import { epostaAdresi } from "../../lib/kanallar";
+import { type Dil, dilYollari, formAcik, site } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
-const t = ceviri(dil);
+const sozler = ceviri(dil);
+const t = sozler.ana;
+const i = sozler.iletisim;
+const eposta = epostaAdresi(site.iletisim, site.alanAdi);
+const postaBagi = eposta === undefined ? undefined : `mailto:${eposta}`;
+// Form açıksa düğme iletişim sayfasına, değilse (adres doluysa) e-postaya gider.
+const yazBagi = formAcik ? `/${dil}/iletisim/` : postaBagi;
 ---
-<Taban dil={dil} yol="" baslik={t.ana.seoBaslik} aciklama={t.ana.seoAciklama}>
-  <h1>{t.ana.baslik}</h1>
-  <p>{t.ana.giris}</p>
-  <p><a href={`/${dil}/iletisim/`}>{t.ana.iletisimeGit}</a></p>
+<Taban dil={dil} yol="" baslik={t.seoBaslik} aciklama={t.seoAciklama}>
+  <section class="as-bolum as-bolum--masa">
+    <div class="as-sayfa as-yigin as-yigin--genis as-ortali">
+      <h1 class="as-ilk-baslik ilk-baslik">{t.baslik}</h1>
+      <p class="as-giris">{t.alt}</p>
+      <div class="as-mozaik ilk-mozaik" aria-hidden="true">
+        {Array.from({ length: 12 }, () => <span />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="as-bolum" id="urunler" aria-label={sozler.gezinti.urunler}>
+    <div class="as-sayfa as-yigin as-yigin--genis">
+      {site.urunler.map((urun) => <UrunKarti dil={dil} urun={urun} />)}
+    </div>
+  </section>
+
+  <section class="as-bolum as-bolum--arac">
+    <div class="as-sayfa ilkeler as-yigin as-yigin--genis">
+      <h2 class="orta">{t.ilkeler.baslik}</h2>
+      <ul class="as-izgara as-izgara--2 maddeler">
+        {t.ilkeler.maddeler.map((m) => (
+          <li class="as-yigin as-yigin--dar">
+            <h3>{m.baslik}</h3>
+            <p>{m.metin}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="as-bolum" id="biz">
+    <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
+      <h2 class="orta">{t.biz.baslik}</h2>
+      <div class="mektup as-yigin">
+        {t.biz.not.map((paragraf) => <p>{paragraf}</p>)}
+      </div>
+      <ul class="imzalar">
+        {t.biz.imzalar.map((imza) => (
+          <li>
+            <strong>{imza.ad}</strong>
+            <span class="as-soluk">{imza.gorev}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="as-bolum as-bolum--masa">
+    <div class="as-sayfa as-yigin as-yigin--genis as-ortali">
+      <h2>{i.baslik}</h2>
+      <p class="as-giris">{i.metin}</p>
+      <IletisimKanallari dil={dil} />
+      {yazBagi && (
+        <div class="as-dugmeler">
+          <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={yazBagi}>{i.dugme}</a>
+        </div>
+      )}
+    </div>
+  </section>
 </Taban>
+
+<style>
+  .ilk-baslik {
+    max-width: 18ch;
+  }
+
+  .ilk-mozaik {
+    width: min(100%, 36rem);
+    height: 2rem;
+    gap: var(--as-bosluk-2);
+  }
+
+  .orta {
+    text-align: center;
+  }
+
+  .ilkeler {
+    max-width: 66rem;
+  }
+
+  .maddeler {
+    padding: 0;
+    list-style: none;
+    gap: var(--as-bosluk-7) var(--as-bosluk-8);
+  }
+
+  .maddeler li {
+    margin: 0;
+    max-width: none;
+    padding-top: var(--as-bosluk-4);
+    border-top: 2px solid var(--as-cizgi-koyu);
+  }
+
+  .mektup {
+    max-width: var(--as-olcu);
+    margin-inline: auto;
+    font-family: var(--as-yazi-anlati);
+    font-size: var(--as-boy-4);
+  }
+
+  .imzalar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--as-bosluk-4);
+    padding: var(--as-bosluk-5) 0 0;
+    border-top: 1px solid var(--as-cizgi);
+    list-style: none;
+    text-align: center;
+  }
+
+  .imzalar li {
+    display: grid;
+    margin: 0;
+  }
+
+  .imzalar strong {
+    font-family: var(--as-yazi-anlati);
+    font-size: var(--as-boy-4);
+  }
+</style>

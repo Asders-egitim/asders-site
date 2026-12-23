@@ -1,10 +1,12 @@
 ---
-// Tek taban yerleşim: <head> (Seo), atlama bağlantısı, gezinti, dil seçimi, içerik ve yasal alt bilgi.
+// Tek taban yerleşim: <head> (Seo), atlama bağlantısı, üst bilgi, içerik ve alt bilgi.
 // Satır içi script/stil yoktur (CSP). Stiller derlemede ayrı CSS dosyasına çıkar.
 import "@asders/tarz/css/hepsi.css";
 import "@asders/tarz/css/urun/asders.css";
 import AltBilgi from "@asders/tarz/astro/AltBilgi.astro";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
+import sansYolu from "@asders/tarz/yazi/ibm-plex-sans-latin-wght-normal.woff2?url";
+import serifYolu from "@asders/tarz/yazi/ibm-plex-serif-latin-500-normal.woff2?url";
 import Seo from "../components/Seo.astro";
 import { ceviri } from "../i18n";
 import { type Dil, site } from "../lib/site";
@@ -16,36 +18,42 @@ interface Props {
   baslik: string;
   aciklama: string;
   noindex?: boolean;
-  diller?: Dil[];
   jsonLdVeri?: Record<string, unknown>;
 }
 
-const { dil, diller = site.diller, ...seo } = Astro.props;
+const { dil, ...seo } = Astro.props;
 const t = ceviri(dil);
-const aktifYol = seo.yol ?? "";
 const analitikToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? "";
-// Seçmeli modül sayfaları (yoksa glob boş döner): blog ve waitlist bağlantıları kendiliğinden görünür.
-const modulSayfalari = Object.keys(
-  import.meta.glob(["../pages/*/blog/index.astro", "../pages/*/bekleme.astro"]),
-);
-const blogVar = modulSayfalari.some((s) => s.includes("/blog/"));
-const beklemeVar = modulSayfalari.some((s) => s.endsWith("/bekleme.astro"));
-const gezinti = [
-  { yol: "", ad: t.gezinti.ana },
-  ...(blogVar ? [{ yol: "blog/", ad: t.gezinti.blog }] : []),
-  ...(beklemeVar ? [{ yol: "bekleme/", ad: t.gezinti.bekleme }] : []),
-  { yol: "iletisim/", ad: t.gezinti.iletisim },
+const ev = `/${dil}/`;
+// Menü ve alt bilginin ilk sütunu aynı üç bağlantıdır.
+const menu = [
+  { ad: t.gezinti.urunler, href: `${ev}#urunler` },
+  { ad: t.gezinti.hakkimizda, href: `${ev}#biz` },
+  { ad: t.gezinti.iletisim, href: `${ev}iletisim/` },
 ];
-const aktifMi = (yol: string): boolean =>
-  yol === aktifYol || (yol !== "" && aktifYol.startsWith(yol));
+const sutunlar = [
+  { baslik: site.marka, baglantilar: menu },
+  { baslik: t.altBilgi.urunler, baglantilar: site.urunler.map((u) => ({ ad: u.ad, href: u.adres })) },
+  {
+    baslik: t.altBilgi.yasal,
+    baglantilar: [
+      { ad: t.altBilgi.kunye, href: `${ev}kunye/` },
+      { ad: t.altBilgi.gizlilik, href: `${ev}gizlilik/` },
+      { ad: t.altBilgi.tarz, href: `${ev}tarz/` },
+    ],
+  },
+];
 ---
 <!doctype html>
 <html lang={dil}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Seo dil={dil} diller={diller} {...seo} />
-    {blogVar && <link rel="alternate" type="application/rss+xml" title={t.blog.rss} href={`/${dil}/rss.xml`} />}
+    <link rel="preload" href={serifYolu} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansYolu} as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/urunler.css" />
+    <slot name="bas" />
+    <Seo dil={dil} {...seo} />
     {
       analitikToken !== "" && (
         <script
@@ -61,67 +69,14 @@ const aktifMi = (yol: string): boolean =>
     <a class="as-atla" href="#icerik">{t.atla}</a>
     <UstBilgi
       ad={site.marka}
-      adHref={`/${dil}/`}
-      menu={gezinti.filter((g) => g.yol !== "").map((g) => ({ ad: g.ad, href: `/${dil}/${g.yol}` }))}
-      suAn={`/${dil}/${aktifYol}`}
+      adHref={ev}
+      menu={menu}
+      suAn={`${ev}${seo.yol ?? ""}`}
       menuAdi={t.gezinti.etiket}
-    >
-      {
-        diller.length > 1 && (
-          <nav slot="ust-sag" aria-label={t.gezinti.dilSec} class="diller">
-            {diller.map((d) => (
-              <a href={`/${d}/${aktifYol}`} lang={d} hreflang={d} aria-current={d === dil ? "true" : undefined}>
-                {ceviri(d).dilAdi}
-              </a>
-            ))}
-          </nav>
-        )
-      }
-    </UstBilgi>
-    <main id="icerik"><slot /></main>
-    <AltBilgi
-      ad={t.altBilgi.etiket}
-      telif={`© ${new Date().getFullYear()} ${site.marka}`}
-      sutunlar={[
-        {
-          baslik: site.marka,
-          baglantilar: gezinti.map((g) => ({ ad: g.ad, href: `/${dil}/${g.yol}` })),
-        },
-        {
-          baslik: t.altBilgi.yasal,
-          baglantilar: [
-            { ad: t.altBilgi.impressum, href: `/${dil}/impressum/` },
-            { ad: t.altBilgi.datenschutz, href: `/${dil}/datenschutz/` },
-          ],
-        },
-      ]}
-    >
+    />
+    <main id="icerik" tabindex="-1"><slot /></main>
+    <AltBilgi ad={t.altBilgi.etiket} telif={`© ${new Date().getFullYear()} ${site.marka}`} sutunlar={sutunlar}>
       <Fragment slot="imza">{t.altBilgi.imza}</Fragment>
     </AltBilgi>
   </body>
 </html>
-
-<style is:global>
-  /* Siteye özel küçük düzen. Renk, yazı ve parçalar @asders/tarz paketinden gelir. */
-  .diller {
-    display: flex;
-    gap: var(--as-bosluk-3);
-    font-size: var(--as-boy-2);
-  }
-  .diller a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--as-metin);
-  }
-  .diller [aria-current] {
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .durum {
-    display: none;
-  }
-  .durum:target {
-    display: block;
-  }
-</style>

@@ -3,7 +3,7 @@
 import { type Alternatif, alternatifler, sayfaUrl } from "./seo";
 
 /** Haritaya girmeyen (noindex) sayfa dosyaları: sayfa adları `src/pages/[dil]/<ad>.astro`. */
-export const NOINDEX_SAYFALAR: readonly string[] = ["impressum", "datenschutz"];
+export const NOINDEX_SAYFALAR: readonly string[] = ["kunye", "gizlilik"];
 
 export interface HaritaGirdisi {
   /** Dil önekinden sonraki yol ("" ya da "iletisim/"). */

@@ -1,0 +1,25 @@
+---
+// Künye: yalnız site.config.json'daki yasal alanlardan. noindex: sitemap'te yok.
+import { ceviri } from "../../i18n";
+import Taban from "../../layouts/Taban.astro";
+import { type Dil, dilYollari, site } from "../../lib/site";
+
+export const getStaticPaths = dilYollari;
+const dil = Astro.params.dil as Dil;
+const sozler = ceviri(dil);
+const t = sozler.kunye;
+---
+<Taban dil={dil} yol="kunye/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
+  <section class="as-bolum">
+    <div class="as-sayfa as-sayfa--dar as-yigin">
+      <h1>{t.baslik}</h1>
+      <h2>{t.saglayici}</h2>
+      <p>{site.yasal.sorumlu}</p>
+      <h2>{t.adres}</h2>
+      <p>{site.yasal.adres}</p>
+      <h2>{t.iletisim}</h2>
+      <p>{t.iletisimMetni} <a href={`/${dil}/iletisim/`}>{sozler.gezinti.iletisim}</a></p>
+      <p>{t.uyari}</p>
+    </div>
+  </section>
+</Taban>

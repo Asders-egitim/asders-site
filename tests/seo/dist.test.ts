@@ -80,12 +80,12 @@ describe("dist/ derlemesi", () => {
     expect(sayfalar.length).toBeGreaterThan(0);
   });
 
-  it("her dil için ana sayfa ve iletişim dizinlenir; Impressum ve Datenschutz noindex", () => {
+  it("her dil için ana sayfa ve iletişim dizinlenir; Künye ve Gizlilik noindex", () => {
     for (const dil of site.diller) {
       for (const yol of ["", "iletisim/"]) {
         expect(indekslenen.map(yolu), `${dil}/${yol} yok ya da noindex`).toContain(`${dil}/${yol}`);
       }
-      for (const yol of ["impressum/", "datenschutz/"]) {
+      for (const yol of ["kunye/", "gizlilik/"]) {
         expect(noindexSayfalar.map(yolu), `${dil}/${yol} noindex değil`).toContain(`${dil}/${yol}`);
       }
     }
@@ -190,6 +190,12 @@ describe("sitemap.xml ve robots.txt", () => {
     const metin = readFileSync(yol, "utf8");
     expect(metin).toContain(`Sitemap: ${ORIGIN}/sitemap.xml`);
     expect(metin).not.toMatch(/^Disallow:\s*\/\s*$/m);
+  });
+});
+
+describe("yer tutucu", () => {
+  it("hiçbir sayfada ‹...› yer tutucusu görünmez", () => {
+    for (const dosya of sayfalar) expect(okuHtml(dosya), yolu(dosya)).not.toContain("‹");
   });
 });
 

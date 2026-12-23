@@ -1,15 +1,29 @@
 ---
 import IletisimFormu from "../../components/IletisimFormu.astro";
+import IletisimKanallari from "../../components/IletisimKanallari.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
-import { type Dil, dilYollari } from "../../lib/site";
+import { kanallar } from "../../lib/kanallar";
+import { type Dil, dilYollari, formAcik, site } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
-const t = ceviri(dil);
+const t = ceviri(dil).iletisim;
+const govdeVar = formAcik || kanallar(site.iletisim, site.alanAdi).length > 0;
 ---
-<Taban dil={dil} yol="iletisim/" baslik={t.iletisim.seoBaslik} aciklama={t.iletisim.seoAciklama}>
-  <h1>{t.iletisim.baslik}</h1>
-  <p>{t.iletisim.giris}</p>
-  <IletisimFormu dil={dil} />
+<Taban dil={dil} yol="iletisim/" baslik={t.seoBaslik} aciklama={t.seoAciklama}>
+  <section class="as-bolum as-bolum--masa">
+    <div class="as-sayfa as-yigin as-ortali">
+      <h1>{t.baslik}</h1>
+      <p class="as-giris">{t.metin}</p>
+    </div>
+  </section>
+  {govdeVar && (
+    <section class="as-bolum">
+      <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
+        {formAcik && <IletisimFormu dil={dil} />}
+        <IletisimKanallari dil={dil} />
+      </div>
+    </section>
+  )}
 </Taban>

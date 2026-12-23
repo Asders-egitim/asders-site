@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alternatifler, jsonLd, jsonLdMetni, ogYerel, sayfaUrl } from "./seo";
+import { alternatifler, jsonLd, jsonLdMetni, ogYerel, sayfaUrl, tamBaslik } from "./seo";
 
 const kok = "https://ornek.example.com";
 
@@ -60,5 +60,12 @@ describe("jsonLdMetni", () => {
     expect(metin).not.toContain("<");
     expect(metin).not.toContain(">");
     expect(JSON.parse(metin)).toEqual({ a: "</script><b>&x", b: "\u2028" });
+  });
+});
+
+describe("tamBaslik", () => {
+  it("markayı ekler; başlık markayı zaten söylüyorsa yinelemez", () => {
+    expect(tamBaslik("İletişim", "ASDers")).toBe("İletişim | ASDers");
+    expect(tamBaslik("ASDers tarzı: masa ve kâğıt", "ASDers")).toBe("ASDers tarzı: masa ve kâğıt");
   });
 });

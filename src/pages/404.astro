@@ -3,10 +3,17 @@ import { ceviri } from "../i18n";
 import Taban from "../layouts/Taban.astro";
 import { site } from "../lib/site";
 
-const t = ceviri(site.anaDil).hata404;
+const t = ceviri(site.anaDil).yok;
 ---
 <Taban dil={site.anaDil} noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <h1>{t.baslik}</h1>
-  <p>{t.metin}</p>
-  <p><a href={`/${site.anaDil}/`}>{t.anaSayfa}</a></p>
+  <section class="as-bolum as-bolum--masa">
+    <div class="as-sayfa as-yigin as-yigin--genis as-ortali">
+      <h1>{t.baslik}</h1>
+      <p class="as-giris">{t.metin}</p>
+      <div class="as-dugmeler">
+        <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={`/${site.anaDil}/`}>{t.anaSayfa}</a>
+        <a class="as-dugme as-dugme--buyuk" href={site.urunler[0]?.adres}>{t.urun}</a>
+      </div>
+    </div>
+  </section>
 </Taban>

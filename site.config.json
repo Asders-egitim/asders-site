@@ -3,7 +3,25 @@
   "marka": "ASDers",
   "alanAdi": "asders.net",
   "anaDil": "tr",
-  "diller": ["tr", "en", "de"],
+  "diller": ["tr"],
+  "iletisim": {
+    "telefon": "",
+    "whatsapp": "",
+    "eposta": "",
+    "yanitSuresi": ""
+  },
+  "urunler": [
+    {
+      "kimlik": "derzaman",
+      "ad": "Derzaman",
+      "adres": "https://derzaman.com/",
+      "uygulama": "https://app.derzaman.com/",
+      "dugme": "Derzaman'a git",
+      "tanim": "Haftalık ders programı",
+      "metin": "Öğretmenleri, sınıfları ve kapalı saatleri girersiniz, Derzaman dersleri yerleştirir. Sonra programı yazdırır ya da öğretmenlere gönderirsiniz.",
+      "vurgu": "derzaman"
+    }
+  ],
   "yasal": {
     "sorumlu": "ASDers (Adem Semiz, Alparslan Semiz)",
     "adres": "Türkiye"

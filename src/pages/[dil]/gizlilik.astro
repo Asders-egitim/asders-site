@@ -1,0 +1,34 @@
+---
+// Gizlilik bildirimi: sorumlu site.config.json'dan. Form ve ölçüm bölümleri yalnız o özellik açıkken
+// yazılır (olmayan şey anlatılmaz). noindex: sitemap'te yok.
+import { ceviri } from "../../i18n";
+import Taban from "../../layouts/Taban.astro";
+import { type Dil, dilYollari, formAcik, site } from "../../lib/site";
+
+export const getStaticPaths = dilYollari;
+const dil = Astro.params.dil as Dil;
+const t = ceviri(dil).gizlilik;
+const olcumVar = (import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? "") !== "";
+const bolumler = [
+  [t.barindirmaBaslik, t.barindirma],
+  [t.cerezBaslik, t.cerez],
+  ...(formAcik ? [[t.formBaslik, t.form]] : []),
+  ...(olcumVar ? [[t.analitikBaslik, t.analitik]] : []),
+  [t.haklarBaslik, t.haklar],
+];
+---
+<Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
+  <section class="as-bolum">
+    <div class="as-sayfa as-sayfa--dar as-yigin">
+      <h1>{t.baslik}</h1>
+      <h2>{t.sorumluBaslik}</h2>
+      <p>{site.yasal.sorumlu}<br />{site.yasal.adres}</p>
+      {bolumler.map(([baslik, metin]) => (
+        <>
+          <h2>{baslik}</h2>
+          <p>{metin}</p>
+        </>
+      ))}
+    </div>
+  </section>
+</Taban>

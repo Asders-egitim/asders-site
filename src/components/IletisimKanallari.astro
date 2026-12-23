@@ -1,0 +1,42 @@
+---
+// Dolu iletişim alanları (e-posta, telefon, WhatsApp). Boş alan hiç çizilmez; hepsi boşsa liste de yoktur.
+import { ceviri } from "../i18n";
+import { kanallar } from "../lib/kanallar";
+import { type Dil, site } from "../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const t = ceviri(Astro.props.dil).iletisim;
+const liste = kanallar(site.iletisim, site.alanAdi);
+---
+{
+  liste.length > 0 && (
+    <ul class="kanallar">
+      {liste.map((k) => (
+        <li>
+          {t[k.tur]}: <a href={k.href}>{k.deger}</a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .kanallar {
+    padding: 0;
+    list-style: none;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .kanallar li {
+    margin-inline: auto;
+    font-size: var(--as-boy-4);
+  }
+
+  .kanallar a {
+    font-weight: 600;
+  }
+</style>
