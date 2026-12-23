@@ -4,7 +4,7 @@
 // hiçbir dosyasında geçmez.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { ACIK_KLASOR, kapaliKlasor, metinDosyalari, tumDosyalar } from "../obur-hal";
 
 const UYGULAMA = "https://cizelge.asders.net/";
@@ -47,10 +47,7 @@ function gorunenler(html: string): string[] {
   ];
 }
 
-let kapali = "";
-beforeAll(() => {
-  kapali = kapaliKlasor();
-}, 180_000);
+const kapali = kapaliKlasor();
 
 const klasor = (acik: boolean) => (acik ? ACIK_KLASOR : kapali);
 const dosyalar = (acik: boolean) => metinDosyalari(klasor(acik));

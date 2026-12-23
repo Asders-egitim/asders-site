@@ -39,6 +39,8 @@ kopyadır (`/tr/iletisim/`, `/tr/kunye/`, `/tr/gizlilik/`). Uygulama `https://ci
   Yerelde Worker'a bayrak `--define CIZELGE_ACIK_DERLEME:true` (derleme zamanı sabiti) ile verilir. Klasör
   `build/` altındadır: kapı betikleri (`mimari_denetim`) `dist`'i atlar, `dist-acik` adlı bir kök klasörü
   atlamaz ve derlenmiş sayfadaki iletişim adresini depoda gerçek e-posta sayardı; betik değiştirilmedi.
+- Yayın ayarı açıldıktan sonra da kapalı hâl sınanır: testler onu `.wrangler/kapali`'ya bir kez derler
+  (`tests/obur-hal.ts`), uçtan uca `kapali` sunucusu da öyle.
 - Yayın yalnız `dist/`'tir (`wrangler.jsonc`); `build/` yayınlanmaz ve git'e girmez.
 
 ### Kurallar ve kapılar

@@ -37,6 +37,8 @@ const seo: TestProjectInlineConfiguration = {
   test: {
     name: "seo",
     environment: "node",
+    // Yayın ayarı açıksa kapalı hâl testlerden önce bir kez derlenir.
+    globalSetup: ["tests/obur-hal.ts"],
     include: ["tests/seo/**/*.test.ts"],
   },
 };

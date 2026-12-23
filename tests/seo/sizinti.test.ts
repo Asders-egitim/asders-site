@@ -4,7 +4,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { ACIK_KLASOR, kapaliKlasor, metinDosyalari, tumDosyalar } from "../obur-hal";
 
 const EKRAN = join(import.meta.dirname, "..", "..", "src", "assets", "ekran");
@@ -46,10 +46,7 @@ function sahipsizler(klasor: string): string[] {
     .filter((ad) => !metinler.some((m) => m.includes(basename(ad))));
 }
 
-let kapali = "";
-beforeAll(() => {
-  kapali = kapaliKlasor();
-}, 180_000);
+const kapali = kapaliKlasor();
 
 describe("kapalı hâl sızdırmaz", () => {
   it("ürün, rehber ve RSS sayfası yok", () => {

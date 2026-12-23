@@ -20,7 +20,7 @@ export const ACIK_KLASOR = join(KOK, "build", "dist-acik");
 const SIZAN = /^(VITEST.*|TEST|MODE|DEV|PROD|BASE_URL|NODE_ENV)$/;
 
 /** Siteyi verilen hâlde `klasor` altına derler ve klasörün tam yolunu döner. */
-function derle(acik: boolean, klasor: string): string {
+function derle(acik: boolean, klasor: string): void {
   const ortam = Object.fromEntries(Object.entries(process.env).filter(([ad]) => !SIZAN.test(ad)));
   execFileSync(
     process.execPath,
@@ -31,12 +31,18 @@ function derle(acik: boolean, klasor: string): string {
       stdio: "pipe",
     },
   );
-  return join(KOK, klasor);
 }
 
 /** Kapalı hâlin derlemesi: ayar kapalıyken dist/ kendisidir. */
-export const kapaliKlasor = (): string =>
-  distAcik ? derle(false, ".wrangler/kapali") : join(KOK, "dist");
+export const kapaliKlasor = (): string => join(KOK, distAcik ? ".wrangler/kapali" : "dist");
+
+/**
+ * Ayar açıkken kapalı hâli bir kez derler (vitest `globalSetup`, tests/seo/kur.ts). Test dosyaları yan yana
+ * koştuğu için her biri ayrı derlerse aynı klasörü birbirinin altından siler.
+ */
+export default function kapaliHaliDerle(): void {
+  if (distAcik) derle(false, ".wrangler/kapali");
+}
 
 /** Klasördeki bütün dosyalar (klasöre göre yol, "/" ayraçlı). */
 export function tumDosyalar(klasor: string): string[] {
