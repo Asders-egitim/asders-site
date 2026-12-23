@@ -121,8 +121,6 @@ export function baslat(kok: HTMLElement, izle: HaftaIzleyici = () => undefined):
   for (const duruk of kok.querySelectorAll("[data-duruk]")) {
     duruk.remove();
   }
-  // Betiksiz hâlde yana kayan ızgara kabı odaklanabilir; canlı ızgara hiç kaymaz.
-  parca(sahne, "izgaralar").removeAttribute("tabindex");
   kok.setAttribute("data-hazir", "");
   ciz(sahne);
   gorunumuIzle(sahne, () => havuzuSigdir(sahne));

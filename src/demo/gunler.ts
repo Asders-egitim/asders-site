@@ -6,8 +6,7 @@ import { parca, type Sahne, yaz } from "./sahne";
 const GUN_SAYISI = 6;
 
 const sonGun = ({ ilkGun, gunAdedi }: Sahne): number => ilkGun + gunAdedi - 1;
-export const gorunur = (sahne: Sahne, gun: number): boolean =>
-  gun >= sahne.ilkGun && gun <= sonGun(sahne);
+const gorunur = (sahne: Sahne, gun: number): boolean => gun >= sahne.ilkGun && gun <= sonGun(sahne);
 
 /** Görünmeyen günlerdeki derslerin sayısı: hafta sayfalıdır, dizilenin yarısı arkada kalır. */
 export function sayaciYaz(sahne: Sahne): void {

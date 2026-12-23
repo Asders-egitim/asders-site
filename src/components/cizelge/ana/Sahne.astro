@@ -11,7 +11,7 @@ import "../../../styles/cizelge/sahne-telefon.css";
 
 const t = demoTr.site;
 ---
-<div class="sahne" id="ornek" data-demo role="group" aria-label={t.orneginAdi}>
+<section class="sahne" id="ornek" data-demo aria-label={t.orneginAdi}>
   <p class="sahne-davet" data-canli>{t.davet} <span class="sahne-dar">{t.kisaltmaVar}</span></p>
   <Aygit tur="ekran" class="sahne-ekran">
     <Demo />
@@ -32,7 +32,7 @@ const t = demoTr.site;
     <p>{t.not}</p>
   </div>
   <p class="as-gorunmez" role="status" data-durum></p>
-</div>
+</section>
 
 <script>
   import { baslat } from "../../../demo/kenar";

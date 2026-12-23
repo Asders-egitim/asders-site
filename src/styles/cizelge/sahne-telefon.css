@@ -54,9 +54,26 @@
   margin-block-start: 0.4375rem;
 }
 
-/* Gün bandı: PDF'teki gri dolgu ve ince siyah çerçeve. */
-.telefon-gunler > li > p,
+/* Boş hâlde soluk gün iskeleti. */
+.telefon-bos > p {
+  margin-block: 0.75rem;
+}
+
+.telefon-bos ol {
+  display: grid;
+  gap: 2.375rem;
+}
+
 .telefon-bos li {
+  padding: 0.125rem 0.375rem;
+  border: 1px solid #c4c4c4;
+  background: #f4f4f4;
+  color: #6b6b6b;
+  font-weight: 700;
+}
+
+/* Gün bandı: PDF'teki gri dolgu ve ince siyah çerçeve. */
+.telefon-gunler > li > p {
   padding: 0.125rem 0.375rem;
   border: 1px solid #000000;
   background: #e6e6e6;
@@ -74,20 +91,4 @@
 
 .telefon-gunler span {
   white-space: nowrap;
-}
-
-/* Boş hâlde soluk gün iskeleti. */
-.telefon-bos > p {
-  margin-block: 0.75rem;
-}
-
-.telefon-bos ol {
-  display: grid;
-  gap: 2.375rem;
-}
-
-.telefon-bos li {
-  border-color: #c4c4c4;
-  background: #f4f4f4;
-  color: #6b6b6b;
 }

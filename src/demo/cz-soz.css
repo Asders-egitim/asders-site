@@ -50,15 +50,16 @@
   min-width: 0;
 }
 
-.cz-cubuk:not([data-tur="sade"]) p {
+.cz-cubuk:not([data-tur="sade"]) {
   font-weight: 600;
 }
 
-.cz-cubuk[data-uzun] p {
+.cz-cubuk[data-uzun] .cz-cubuk-ic {
   font-size: calc(0.9231 * var(--cz-rem));
 }
 
 .cz-cubuk .cz-dugme {
+  font-size: calc(1.0769 * var(--cz-rem));
   min-height: 2.75rem;
   background: var(--cz-raised);
   color: inherit;

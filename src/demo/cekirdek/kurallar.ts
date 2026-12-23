@@ -10,7 +10,7 @@ export function dersBul(durum: Durum, id: string): Ders {
   return ders;
 }
 
-export const ayniYer = (a: Yer | null | undefined, b: Yer | null | undefined): boolean =>
+const ayniYer = (a: Yer | null | undefined, b: Yer | null | undefined): boolean =>
   a?.gun === b?.gun && a?.saat === b?.saat;
 
 export function gozdeki(durum: Durum, sinif: string, yer: Yer): Ders | undefined {

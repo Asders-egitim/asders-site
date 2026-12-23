@@ -2,6 +2,16 @@
    yer değişebilir göz kalın sarı halkalı ve "!", konamayan göz taralı ya da kırmızı halkalı. Renk tek başına
    anlam taşımaz: nokta, "!" ve tarama biçimdir; neden çubukta yazar. */
 
+.cz-izgara tbody td:focus-visible {
+  outline: 3px solid var(--cz-accent);
+  outline-offset: -3px;
+}
+
+.cz-izgara td:focus-visible > .cz-kart {
+  outline: 3px solid var(--cz-accent);
+  outline-offset: -3px;
+}
+
 /* Tutulan ders kendi yerinde: vurgu halkası. */
 .cz-izgara td[data-isaret="kaynak"] > .cz-kart {
   outline: 3px solid var(--cz-accent);
@@ -92,16 +102,6 @@
 
 :root[data-tema="koyu"] .sahne[data-tutuyor] .cz-izgara tbody tr:not([data-etkin]) .cz-kart {
   background: color-mix(in srgb, var(--cz-renk) 72%, var(--cz-paper));
-}
-
-.cz-izgara tbody td:focus-visible {
-  outline: 3px solid var(--cz-accent);
-  outline-offset: -3px;
-}
-
-.cz-izgara tbody td:focus-visible > .cz-kart {
-  outline: 3px solid var(--cz-accent);
-  outline-offset: -3px;
 }
 
 /* Üstte yapışan çubuk odaklanan gözü örtmesin. */
