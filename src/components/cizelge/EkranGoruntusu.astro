@@ -1,0 +1,78 @@
+---
+// Gerçek uygulama görüntüsü: akışta tek işi gösteren kırpım (EkranResmi) ve altında sözü. "Büyüt" sayfa içi
+// pencerede tam ekran hâlini gerçek boyda (1:1) açar.
+
+import { getImage } from "astro:assets";
+import Buyut from "@asders/tarz/astro/Buyut.astro";
+import { ceviri } from "../../i18n";
+import type { GorselAdi } from "../../i18n/tr/cizelge/gorseller";
+import { ekranDosyasi } from "../../lib/ekran-dosyasi";
+import type { Dil } from "../../lib/site";
+import EkranResmi from "./EkranResmi.astro";
+
+interface Props {
+  dil: Dil;
+  ad: GorselAdi;
+  /** Sayfanın ilk ekranına yakın görüntü beklemeden iner. */
+  oncelikli?: boolean;
+  /** Altına "adlar uydurmadır" notu; sayfada bir kez. */
+  not?: boolean;
+}
+
+const { dil, ad, oncelikli = false, not = false } = Astro.props;
+const { sahneler, ortakNot } = ceviri(dil).cizelge.gorseller;
+const sahne = sahneler[ad];
+
+/** Pencerede açılan tam ekran: dosya kendi genişliğinde kalır, ölçüsü yarısı olarak verilir. */
+async function tamEkran() {
+  const tam = ekranDosyasi(`${ad}-tam`);
+  if (!tam) throw new Error(`ekran görüntüsü yok: ${ad}-tam`);
+  const { src } = await getImage({ src: tam, format: "webp", quality: 82 });
+  const [width, height] = [Math.round(tam.width / 2), Math.round(tam.height / 2)];
+  return { href: src, alt: sahne.buyukAlt, width, height };
+}
+
+const buyuk = await tamEkran();
+---
+<div class="ekran" data-sahne={ad}>
+  <Buyut {...buyuk} ad={sahne.altyazi.replace(/\.$/, "")}>
+    <EkranResmi ad={ad} alt={sahne.alt} oncelikli={oncelikli} />
+    <Fragment slot="altyazi">
+      {sahne.altyazi}
+      {not && <span class="ekran__not">{ortakNot}</span>}
+    </Fragment>
+  </Buyut>
+</div>
+
+<style is:global>
+  .ekran {
+    min-width: 0;
+  }
+
+  /* Çerçeve görüntü kadar geniştir; resim altı onu genişletmez. */
+  .ekran > .as-ekran {
+    justify-items: start;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .ekran > .as-ekran > a {
+    max-width: 100%;
+  }
+
+  /* 1:1: paketin yüzde 100 genişliği geri alınır, `width` özniteliği (seçilen kaynağınki) geçerli olur. */
+  .ekran > .as-ekran picture img {
+    width: revert-layer;
+    height: auto;
+  }
+
+  .ekran > .as-ekran > figcaption {
+    width: 0;
+    min-width: 100%;
+  }
+
+  .ekran__not {
+    display: block;
+  }
+</style>

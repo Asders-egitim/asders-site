@@ -1,0 +1,41 @@
+---
+// Lisans isteği formunun çerçevesi: paket kabuğu (robot denetimi açılamazsa ve betik kapalıyken formun başında
+// e-postalı uyarı), gizlilik satırı ve e-posta yedek yolu. Alanlar yuvaya yazılır.
+import FormKabugu from "@asders/tarz/astro/FormKabugu.astro";
+import type { Durum } from "@asders/tarz/form/durumlar";
+import { ceviri } from "../../i18n";
+import { kabukOzellikleri } from "../../i18n/form-kabugu";
+import { type Dil, eposta } from "../../lib/site";
+
+interface Props {
+  dil: Dil;
+  durumlar: Durum[];
+}
+
+const { dil, durumlar } = Astro.props;
+const t = ceviri(dil).cizelge.form;
+---
+<FormKabugu {...kabukOzellikleri(dil)} durumlar={durumlar}>
+  <slot />
+  <p class="gizlilik-satiri">
+    <span>{t.bilgi}</span>
+    <a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.gizlilik}</a>
+  </p>
+</FormKabugu>
+<p class="yedek-yol">
+  <span>{t.yedekYol}</span>
+  <a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
+</p>
+
+<style>
+  .gizlilik-satiri,
+  .yedek-yol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--as-bosluk-3);
+  }
+  .yedek-yol {
+    margin-block-start: var(--as-bosluk-5);
+  }
+</style>

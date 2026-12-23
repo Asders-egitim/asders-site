@@ -1,0 +1,19 @@
+---
+// Kurucu notu: üç adımın ardından; kimin yaptığı, kimin yanıtladığı ve ASDers bağlantısı.
+import { ceviri } from "../../../i18n";
+import type { Dil } from "../../../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const k = ceviri(dil).cizelge.ana.kurucu;
+---
+<section class="as-bolum ana-bolum ana-bitisik">
+  <div class="as-sayfa as-sayfa--sola as-yigin">
+    <h2>{k.baslik}</h2>
+    <p>{k.metin}</p>
+    <p>{k.yanit} <a href={`/${dil}/#biz`}>{k.baglanti}</a></p>
+  </div>
+</section>

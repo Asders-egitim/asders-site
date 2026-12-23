@@ -1,0 +1,64 @@
+---
+// Özellikler'in bir bölümü: başlık, giriş, kalın girişli maddeler, tablo, açılır ayrıntılar, görseller
+// ve dar ekranda içindekilere dönüş.
+import type { Bolum } from "../../../i18n/tr/cizelge/ozellik-tip";
+import type { Dil } from "../../../lib/site";
+import EkranGoruntusu from "../EkranGoruntusu.astro";
+import Madde from "./Madde.astro";
+import Tablo from "./Tablo.astro";
+
+interface Props {
+  dil: Dil;
+  bolum: Bolum;
+  /** Sayfanın ilk görseli: beklemeden iner, altında not yazılır. */
+  ilkGorsel: string;
+  /** "İçindekilere dön" bağlantısının sözü. */
+  don: string;
+}
+
+const { dil, bolum, ilkGorsel, don } = Astro.props;
+---
+<section class="as-yigin" id={bolum.kimlik}>
+  <h2>{bolum.baslik}</h2>
+  {bolum.giris && <p>{bolum.giris}</p>}
+  {bolum.maddeler && <ul>{bolum.maddeler.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
+  {
+    bolum.tablo && (
+      <div class="as-yigin">
+        <h3>{bolum.tablo.baslik}</h3>
+        <Tablo
+          ad={bolum.tablo.baslik}
+          sutunlar={bolum.tablo.sutunlar}
+          satirlar={bolum.tablo.satirlar}
+          hepTablo={bolum.tablo.hepTablo}
+        />
+      </div>
+    )
+  }
+  {bolum.son?.map((p) => (<p>{p}</p>))}
+  {
+    bolum.ayrintilar && (
+      <div class="as-sss">
+        {bolum.ayrintilar.map((a) => (
+          <details>
+            <summary><h3>{a.baslik}</h3></summary>
+            <div class="as-yigin">
+              {a.maddeler && <ul>{a.maddeler.map((m) => (<li>{m}</li>))}</ul>}
+              {a.paragraflar?.map((p) => (<p>{p}</p>))}
+            </div>
+          </details>
+        ))}
+      </div>
+    )
+  }
+  {
+    bolum.gorseller && (
+      <div class="ic-gorseller">
+        {bolum.gorseller.map((ad) => (
+          <EkranGoruntusu dil={dil} ad={ad} oncelikli={ad === ilkGorsel} not={ad === ilkGorsel} />
+        ))}
+      </div>
+    )
+  }
+  <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{don}</a></p>
+</section>

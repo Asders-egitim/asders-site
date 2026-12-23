@@ -1,0 +1,22 @@
+---
+// Ana sayfanın kapanışı: masa zemini, tek başlık, iki düğme. İlk ekran gibi sola yaslıdır.
+import { ceviri } from "../../i18n";
+import type { Dil } from "../../lib/site";
+import TarayicidaAc from "./ana/TarayicidaAc.astro";
+
+interface Props {
+  dil: Dil;
+  baslik: string;
+}
+
+const { dil, baslik } = Astro.props;
+---
+<section class="as-bolum as-bolum--masa ana-kapanis">
+  <div class="as-sayfa as-sayfa--sola as-yigin as-yigin--genis">
+    <h2>{baslik}</h2>
+    <div class="as-dugmeler">
+      <TarayicidaAc dil={dil} birincil />
+      <a class="as-dugme as-dugme--buyuk" href={`/${dil}/iletisim/`}>{ceviri(dil).cizelge.eylem.bizeYazin}</a>
+    </div>
+  </div>
+</section>

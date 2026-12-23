@@ -1,0 +1,20 @@
+---
+// Üç adım: gerçek bir sıra olduğu için numaralı.
+import { ceviri } from "../../../i18n";
+import type { Dil } from "../../../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const a = ceviri(dil).cizelge.ana.adimlar;
+---
+<section class="as-bolum ana-bolum">
+  <div class="as-sayfa as-yigin as-yigin--genis">
+    <h2>{a.baslik}</h2>
+    <ol class="as-adimlar">
+      {a.liste.map((x) => (<li><h3>{x.baslik}</h3><p>{x.metin}</p></li>))}
+    </ol>
+  </div>
+</section>

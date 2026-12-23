@@ -1,0 +1,122 @@
+// Yardım: "Kurulum ve tarayıcı" ve "Listeyi girmek" soruları.
+import { yayinda } from "../../../veri/surum";
+import type { YardimBolumu } from "./yardim-tip";
+
+// Ana sayfa bu yanıtı da basar: indirme yayında değilken "indirebilirsiniz" denmez.
+const indirme = yayinda()
+  ? "İsterseniz Windows ya da Linux bilgisayarınıza da indirebilirsiniz."
+  : "Windows ve Linux için indirme dosyaları 6.1 sürümüyle gelecek.";
+
+export const kurulumVeTarayici: YardimBolumu = {
+  kimlik: "baslarken",
+  baslik: "Kurulum ve tarayıcı",
+  sorular: [
+    {
+      kimlik: "kurulum",
+      soru: "Bilgisayarıma bir şey kurmam gerekiyor mu?",
+      yanit: [
+        `Hayır. Çizelge tarayıcınızda (Chrome ya da Edge gibi, internete girdiğiniz uygulamada) açılır. ${indirme}`,
+      ],
+      baglanti: {
+        ad: "Tarayıcıda mı açmalı, Windows’a mı kurmalı?",
+        yol: "cizelge/indir/#hangisi",
+      },
+    },
+    {
+      kimlik: "hesap",
+      soru: "Hesap açmam gerekiyor mu?",
+      yanit: [
+        "Hayır. Adresi açar, çalışmaya başlarsınız. Parola ya da kart bilgisi vermeniz gerekmez.",
+      ],
+    },
+    {
+      kimlik: "tarayici",
+      soru: "Hangi tarayıcıda çalışır?",
+      yanit: [
+        "Chrome ya da Edge öneriyoruz. Yedek klasörü yalnız bunlarda seçilir. ASDers Çizelge Firefox ve Safari’de de açılır; ama Safari’nin motoruyla yaptığımız denemelerde bazı şeyler çalışmadı. İkisinde de yedeği elle dosyaya kaydedin. 7 gün uğramazsanız Safari ders programınızı silebilir.",
+      ],
+    },
+    {
+      kimlik: "telefon",
+      soru: "Telefonda çalışır mı?",
+      yanit: [
+        "Çizelge telefon için yapılmadı, telefon uygulaması da yok. Programı bilgisayarda hazırlarsınız. Öğretmenler kendi programlarını telefonda PDF olarak açar. Tablette dokunarak ders taşınabilir, ama gerçek bir iPad’de denemedik.",
+      ],
+    },
+    {
+      kimlik: "ogretmenim",
+      soru: "Ben öğretmenim. Bir şey kurmam gerekir mi?",
+      yanit: [
+        "Hayır. Kurumunuz programınızı kâğıt ya da PDF olarak ulaştırır, PDF’yi telefonunuzda açarsınız. Hesap ve lisans gerekmez. Gelemediğiniz saatleri, başka kurumda ders verdikleriniz de içinde, kurumunuza bildirin.",
+      ],
+    },
+    {
+      kimlik: "gozum-zayif",
+      soru: "Gözüm zayıf, kullanabilir miyim?",
+      yanit: [
+        "Çizelge’nin yazısını %150’ye kadar büyütürsünüz; “Yüksek karşıtlık” (yazı ile zemini daha belirgin ayırır) ve “Koyu renk” seçenekleri de vardır. Bilgisayara kurulu Çizelge, Windows ölçeği %100 iken en az 1024 × 640 ekran ister.",
+        "Windows’un kendi büyütme ayarını %150 ya da daha fazla yaptığınızda nasıl göründüğünü henüz denemedik; önce tarayıcıda açıp bakın.",
+      ],
+      baglanti: { ad: "Tuşlar ve görünüm ayarları", yol: "cizelge/ozellikler/#klavye" },
+    },
+    {
+      kimlik: "windows-uyarisi",
+      soru: "Windows “bilgisayarınızı korudu” diyor, ne yapayım?",
+      yanit: [
+        "Dosyayı bizim İndir sayfamızdan aldıysanız “Daha fazla bilgi” yazısına, sonra “Yine de çalıştır” düğmesine basın. Uyarı çıkar, çünkü dosyamızda Windows’un tanıdığı bir imza (dosyayı kimin yaptığını gösteren onay) henüz yok. Emin değilseniz kurmayın, Çizelge’yi tarayıcıda açın.",
+      ],
+      baglanti: { ad: "Windows’a kurma", yol: "cizelge/indir/#windows" },
+    },
+    {
+      kimlik: "mozaik",
+      soru: "Dosyanın adı neden Mozaik?",
+      yanit: [
+        "Çizelge’nin eski adı Mozaik’ti. İndirdiğiniz dosyaların adında ve lisans dosyasının adının sonunda (.mozaik-lisans) bu adı görürsünüz. Açılan programın adı Çizelge’dir; masaüstündeki ve Başlat menüsündeki simge ise şimdilik Mozaik adını taşır.",
+      ],
+    },
+  ],
+};
+
+export const listeyiGirmek: YardimBolumu = {
+  kimlik: "liste",
+  baslik: "Listeyi girmek",
+  sorular: [
+    {
+      kimlik: "gecis",
+      soru: "Başka bir programdan ya da Excel’den geçiyorum, bilgilerimi alabilir miyim?",
+      yanit: [
+        "Listelerinizi alırsınız, dizilmiş programı alamazsınız. Çizelge öğretmen, sınıf, ders ve gelemediği gün listelerini Excel dosyasından okur. Başka program kullanıyorsanız listeleri oradan Excel’e çıkarın ya da Çizelge’nin hazır Excel tablosunu (şablonunu) doldurun. Kuralları yeniden yazarsınız, haftayı Çizelge’de dizdirirsiniz.",
+      ],
+      baglanti: { ad: "Excel’den alma", yol: "cizelge/ozellikler/#excel" },
+    },
+    {
+      kimlik: "donem-ortasi",
+      soru: "Dönem ortasında geçiyorum, bugünkü saatler aynı kalsın istiyorum.",
+      yanit: [
+        "Hazır bir ders yerleşimi dosyadan alınmaz. Listelerinizi girin, sonra dersleri bekleyen derslerden bugünkü saatlerine elle koyun. Elle koyduğunuz ders sabitlenir; “Kalanı diz” düğmesine bastığınızda yerinden oynamaz.",
+      ],
+    },
+    {
+      kimlik: "excel",
+      soru: "Excel dosyam alınmıyor, ne yapayım?",
+      yanit: [
+        "Dosyanın türüne bakın: .xlsx, .xlsm, .xls, .ods, .csv ve .tsv okunur. Dosya en çok 5 MB (megabayt) ve 5000 satır olmalı, parolası olmamalıdır. Çizelge bir sütunu tanımazsa size sorar. Yine olmazsa “Excel’den al…” penceresinden şablonu indirin; düğmede, henüz bilgi girmediyseniz “Boş Excel şablonunu indir”, girdiyseniz “Dolu Excel şablonunu indir” yazar. Listenizi şablona yapıştırın, sonra bu dosyayı “Excel’den al…” ile seçin.",
+      ],
+    },
+    {
+      kimlik: "e-okul",
+      soru: "e-Okul’a bağlanır mı?",
+      yanit: [
+        "Hayır, e-Okul’dan bilgi almaz, oraya bilgi göndermez. Programı dizmek, yazdırmak ve öğretmenlere ulaştırmak için e-Okul gerekmez. Listelerinizi Excel’den alır ya da elle yazarsınız.",
+      ],
+    },
+    {
+      kimlik: "gelemedigi-saat",
+      soru: "Öğretmenin gelemediği günü ya da saati nasıl girerim?",
+      yanit: [
+        "“Öğretmenler” sekmesindeki “Müsaitlik” tablosunda güne basın, sonra bütün günü ya da yalnız gelemediği saatleri kapatın. Çizelge oraya ders koymaz.",
+      ],
+      baglanti: { ad: "“Müsaitlik” tablosu", yol: "cizelge/ozellikler/#musaitlik" },
+    },
+  ],
+};

@@ -1,0 +1,17 @@
+---
+// İç sayfaların başı: tek h1 ve giriş cümlesi, okuma sütununda. Sütun geniş sayfanın sol kenarına yaslanır
+// (paketin `as-sayfa--sola`sı): bütün sayfalar ana sayfayla aynı kenardan başlar.
+interface Props {
+  baslik: string;
+  giris?: string;
+}
+
+const { baslik, giris } = Astro.props;
+---
+<div class="as-sayfa-basi">
+  <div class="as-sayfa as-sayfa--sola as-yigin">
+    <h1>{baslik}</h1>
+    {giris && <p class="as-giris">{giris}</p>}
+    <slot />
+  </div>
+</div>

@@ -1,0 +1,22 @@
+---
+// İç sayfa kapanışı: masa zemini, sola yaslı başlık, tek düğme ve bir bağlantı.
+import type { Dil } from "../../../lib/site";
+import Dene from "./Dene.astro";
+
+interface Props {
+  dil: Dil;
+  baslik: string;
+  baglanti: { ad: string; yol: string };
+  /** Sayfada süre uyarısı zaten yazıldıysa false. */
+  sureNotu?: boolean;
+}
+
+const { dil, baslik, baglanti, sureNotu = true } = Astro.props;
+---
+<section class="as-bolum as-bolum--masa as-bolum--siki">
+  <div class="as-sayfa as-sayfa--sola as-yigin">
+    <h2>{baslik}</h2>
+    <Dene dil={dil} sureNotu={sureNotu} />
+    <p><a class="as-baglanti--tek" href={`/${dil}/${baglanti.yol}`}>{baglanti.ad}</a></p>
+  </div>
+</section>

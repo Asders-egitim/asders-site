@@ -1,0 +1,191 @@
+/* Canlı dizme kartının düzeni: başlık, kurallar, düğme, durum kutusu, ızgara. Darda bu sırayla alt alta;
+   geniş ekranda (64rem ve üstü) düğme ve kurallar sağ sütuna geçer. Kartın bütün ögeleri aynı sol iç
+   kenardan başlar. Durum kutusu her genişlikte
+   ızgaranın hemen üstündedir ve yeri baştan ayrılmıştır: ızgara dizerken de taşırken de oynamaz. */
+.demo-tanit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--as-bosluk-1);
+}
+
+.demo .demo-baslik {
+  margin: 0;
+  font-size: var(--as-boy-5);
+}
+
+/* İki cümle aynı yerde durur; hangisi görünürse görünsün yükseklik aynıdır. */
+.demo-cumle {
+  display: grid;
+}
+
+.demo-cumle > * {
+  grid-area: 1 / 1;
+}
+
+.demo:not([data-dizildi]) [data-dizilince],
+.demo[data-dizildi] [data-once] {
+  visibility: hidden;
+}
+
+/* Notlar okuma ölçüsünde: satır 80 harfi geçmez. */
+.demo-notlar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--as-bosluk-2);
+  max-width: 32rem;
+}
+
+.demo .demo-soluk,
+.demo .demo-notlar {
+  color: var(--as-soluk);
+}
+
+.demo-dugme {
+  align-self: flex-start;
+  min-width: 12rem;
+}
+
+/* ------------------------------------------------------------------ kurallar */
+
+.demo-kurallar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--as-bosluk-2);
+  padding: var(--as-bosluk-3);
+  border: 1px solid var(--as-cizgi);
+  border-radius: var(--as-kose-md);
+  background: var(--as-kagit-gomuk);
+  font-weight: 600;
+}
+
+.demo .demo-kurallar h3 {
+  margin: 0;
+  font-size: var(--as-boy-3);
+}
+
+.demo .demo-kurallar ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--as-bosluk-1);
+}
+
+.demo .demo-kurallar li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--as-bosluk-2);
+  padding: var(--as-bosluk-1);
+  border: 3px solid transparent;
+  border-radius: var(--as-kose-sm);
+  line-height: var(--as-satir-siki);
+}
+
+/* Reddin kuralı: kalın kenar ve zemin birlikte (renk tek başına değil). */
+.demo .demo-kurallar li[data-etkin] {
+  border-color: var(--as-engel);
+  background: var(--as-engel-zemin);
+  color: var(--as-engel-murekkep);
+}
+
+/* Dar ekranda kutularda öğretmen adı yoktur: kuralın hangi dersten söz ettiği kısaltmayla görünür. */
+.demo .demo-rozet {
+  display: none;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  min-width: 2.75rem;
+  padding-block: 0;
+}
+
+/* Kutuların kısaltmaya geçtiği ekranlarda (demo.css'teki koşulla aynı) kurallar da sıkışır. */
+@media (max-width: 47.99rem), (max-height: 30rem) {
+  .demo .demo-rozet {
+    display: inline-flex;
+  }
+
+  .demo-kurallar {
+    gap: var(--as-bosluk-1);
+    padding: var(--as-bosluk-2);
+  }
+
+  .demo .demo-kurallar ul {
+    gap: 0;
+  }
+
+  .demo .demo-kurallar li {
+    padding-block: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ geniş ekran: iki sütun */
+
+@media (min-width: 64rem) {
+  .demo.as-kagit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(15.5rem, 25vw - 0.5rem, 18rem);
+    grid-template-areas:
+      "tanit dugme"
+      "yuva kurallar"
+      "hafta kurallar"
+      "kisaltma ."
+      "sonra ."
+      "notlar notlar";
+    column-gap: var(--as-bosluk-3);
+    align-items: start;
+    padding: var(--as-bosluk-3);
+  }
+
+  .demo-tanit {
+    grid-area: tanit;
+  }
+
+  .demo-dugme {
+    grid-area: dugme;
+    justify-self: stretch;
+  }
+
+  .demo-kurallar {
+    grid-area: kurallar;
+  }
+
+  .demo-yuva {
+    grid-area: yuva;
+    align-self: stretch;
+  }
+
+  .demo-hafta {
+    grid-area: hafta;
+  }
+
+  .demo-sonra {
+    grid-area: sonra;
+  }
+
+  .demo-kisaltma {
+    grid-area: kisaltma;
+  }
+
+  .demo-notlar {
+    grid-area: notlar;
+  }
+
+  .demo-izgara {
+    --demo-aralik: 2px;
+  }
+
+  .demo-izgara .demo-saat {
+    width: 1.25rem;
+  }
+
+  /* Sütun daralır: öğretmen adı tek satıra sığsın diye kutunun yan boşluğu kısılır. */
+  .demo .demo-izgara .demo-ders {
+    padding-inline: 0;
+  }
+}
+
+/* Yazdırmada örnek basılmaz: yarım kalmış ya da boş bir ızgara kâğıtta işe yaramaz. Geniş ekran
+   bloğundan sonra durur ki onun `display` değerini geçsin. */
+@media print {
+  .demo.as-kagit {
+    display: none;
+  }
+}

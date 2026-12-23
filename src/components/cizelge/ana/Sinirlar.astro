@@ -1,0 +1,26 @@
+---
+// Kime uyar, kime uymaz: ürünün yapmadıkları (kalın girişle taranır), ölçek ve diller, öğretmenlere söz.
+// Sonunda Yardım'ın "Çizelge kurumuma uyar mı?" bölümüne bağlantı vardır (ilk ekran da oraya gider).
+import { ceviri } from "../../../i18n";
+import type { Dil } from "../../../lib/site";
+import Madde from "../ic/Madde.astro";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const { yapmaz } = ceviri(dil).cizelge.ana;
+---
+<section class="as-bolum ana-bolum">
+  <div class="as-sayfa as-yigin">
+    <h2 id="neyi-yapmaz">{yapmaz.baslik}</h2>
+    <p>{yapmaz.giris}</p>
+    <ul class="ana-liste">
+      {yapmaz.liste.map((m) => (<li><Madde madde={m} /></li>))}
+    </ul>
+    <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#uyar-mi`}>{yapmaz.uyarBaglanti}</a></p>
+    <p class="as-soluk">{yapmaz.olcek}</p>
+    <p><b>{yapmaz.ogretmen.baslik}</b> {yapmaz.ogretmen.metin}</p>
+  </div>
+</section>

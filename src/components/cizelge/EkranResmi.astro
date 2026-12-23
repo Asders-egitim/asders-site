@@ -1,0 +1,58 @@
+---
+// Bir sahnenin akıştaki kırpımı: 1:1 ölçüde (CSS genişliği pikselin yarısı), dar ekranda dar hâli.
+
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { GorselAdi } from "../../i18n/tr/cizelge/gorseller";
+import { ekranDosyasi } from "../../lib/ekran-dosyasi";
+
+interface Props {
+  ad: GorselAdi;
+  alt: string;
+  /** Sayfanın ilk ekranına yakın görüntü beklemeden iner. */
+  oncelikli: boolean;
+}
+
+const { ad, alt, oncelikli } = Astro.props;
+
+// Telefonda öğretmen kâğıdının köşesi yerine uygulamanın telefon için hazırladığı PDF gösterilir.
+const DAR_DOSYASI: Partial<Record<GorselAdi, string>> = { "kagit-ogretmen": "kagit-telefon-dar" };
+// Geniş kırpımında arkadaki tablonun yazıları harf ortasından kesilen sahne geniş ekranda da dar kırpımıyla durur.
+const YALNIZ_DAR: readonly GorselAdi[] = ["ogretmen-saat"];
+const dar = ekranDosyasi(DAR_DOSYASI[ad] ?? `${ad}-dar`);
+const genis = (YALNIZ_DAR.includes(ad) ? undefined : ekranDosyasi(`${ad}-genis`)) ?? dar;
+if (!dar || !genis) throw new Error(`ekran görüntüsü yok: ${ad}`);
+
+/** Bir kırpımın 1x ve 2x (çekimin kendisi) kopyaları. */
+async function kirpim(g: ImageMetadata) {
+  const en = Math.round(g.width / 2);
+  const ikili = async (format: "avif" | "webp", quality: number) => {
+    const [bir, iki] = await Promise.all([
+      getImage({ src: g, format, quality, width: en }),
+      getImage({ src: g, format, quality, width: g.width }),
+    ]);
+    return { src: bir.src, srcset: `${bir.src} 1x, ${iki.src} 2x` };
+  };
+  const [avif, webp] = await Promise.all([ikili("avif", 65), ikili("webp", 85)]);
+  return { en, boy: Math.round(g.height / 2), avif: avif.srcset, webp: webp.srcset, src: webp.src };
+}
+
+const g = await kirpim(genis);
+const d = dar === genis ? undefined : await kirpim(dar);
+const DAR_EKRAN = "(max-width: 39.99rem)";
+---
+<picture>
+  {d && <source media={DAR_EKRAN} type="image/avif" srcset={d.avif} width={d.en} height={d.boy} />}
+  {d && <source media={DAR_EKRAN} srcset={d.webp} width={d.en} height={d.boy} />}
+  <source type="image/avif" srcset={g.avif} width={g.en} height={g.boy} />
+  <img
+    src={g.src}
+    srcset={g.webp}
+    width={g.en}
+    height={g.boy}
+    alt={alt}
+    loading={oncelikli ? "eager" : "lazy"}
+    fetchpriority={oncelikli ? "high" : "auto"}
+    decoding="async"
+  />
+</picture>

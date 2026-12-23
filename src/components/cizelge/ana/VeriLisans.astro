@@ -1,0 +1,33 @@
+---
+// Veri sözü (okuma sütunu): verinin nerede durduğu ve yedek. Ardından deneme ve lisans (geniş): süre
+// bitince ne kapandığı ana sayfada yalnız burada yazar.
+import { ceviri } from "../../../i18n";
+import type { Dil } from "../../../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const { veri, lisansOzet } = ceviri(dil).cizelge.ana;
+---
+<section class="as-bolum as-bolum--arac ana-bolum">
+  <div class="ana-bloklar">
+    <div class="as-sayfa as-sayfa--sola as-yigin">
+      <h2>{veri.baslik}</h2>
+      <p>{veri.metin}</p>
+      <p>{veri.uyari}</p>
+      <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#yedek`}>{veri.baglanti}</a></p>
+    </div>
+    <div class="as-sayfa as-yigin">
+      <h2>{lisansOzet.baslik}</h2>
+      <div class="as-izgara as-izgara--3">
+        {lisansOzet.liste.map((x) => (<div class="as-yigin as-yigin--dar"><h3>{x.baslik}</h3><p>{x.metin}</p></div>))}
+      </div>
+      <div class="ana-eylem">
+        <a class="as-dugme as-dugme--buyuk" href={`/${dil}/cizelge/lisans/#yaz`}>{lisansOzet.dugme}</a>
+        <p>{lisansOzet.dugmeNot}</p>
+      </div>
+    </div>
+  </div>
+</section>

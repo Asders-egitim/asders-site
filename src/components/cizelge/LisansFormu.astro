@@ -1,0 +1,54 @@
+---
+// Lisans isteği formu. Bayrak kapalıyken form yerine e-posta yolu görünür.
+import Alan from "@asders/tarz/astro/Alan.astro";
+import { EN_UZUN_MESAJ } from "@asders/tarz/form/denetim";
+import { ceviri } from "../../i18n";
+import { formDurumlari } from "../../i18n/durumlar";
+import { formAcik } from "../../lib/form-bayragi";
+import { type Dil, eposta } from "../../lib/site";
+import BizeUlasin from "./BizeUlasin.astro";
+import FormCercevesi from "./FormCercevesi.astro";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const t = ceviri(dil).cizelge;
+const l = t.lisans.istek;
+const h = t.form.hata;
+const durumlar = formDurumlari({
+  form: t.form,
+  tesekkur: l.tesekkur,
+  eposta,
+  adresBos: l.epostaBos,
+  adresYanlis: l.epostaYanlis,
+  ek: [
+    ["gecersiz-kurum", t.form.kurumHatasi, false],
+    ["gecersiz-telefon", l.telefonYanlis, false],
+    ["gecersiz-ogretmen", l.sayiYanlis, false],
+    ["gecersiz-bilgisayar", l.sayiYanlis, false],
+  ],
+});
+---
+{
+  formAcik ? (
+    <Fragment>
+      <p>{l.giris}</p>
+      <FormCercevesi dil={dil} durumlar={durumlar}>
+        <Alan ad="kurum" kimlik="lisans-kurum" etiket={l.kurum} otomatik="organization" denetim="metin" bos={t.form.kurumHatasi} enUzun={150} />
+        <Alan ad="ad" kimlik="lisans-ad" etiket={l.ad} otomatik="name" denetim="metin" bos={h.ad} enUzun={100} />
+        <Alan ad="eposta" kimlik="lisans-eposta" etiket={l.eposta} tur="email" otomatik="email" yardim={l.epostaYardim} denetim="eposta" kodlar={["iletisim-bos", "iletisim-yanlis"]} bos={l.epostaBos} yanlis={l.epostaYanlis} enUzun={200} />
+        <Alan ad="telefon" kimlik="lisans-telefon" etiket={l.telefon} tur="tel" otomatik="tel" yardim={l.telefonYardim} denetim="telefon" zorunlu={false} yanlis={l.telefonYanlis} enUzun={40} />
+        <Alan ad="ogretmen" kimlik="lisans-ogretmen" etiket={l.ogretmen} tur="number" yardim={l.ogretmenYardim} denetim="sayi" zorunlu={false} yanlis={l.sayiYanlis} />
+        <Alan ad="bilgisayar" kimlik="lisans-bilgisayar" etiket={l.bilgisayar} tur="number" denetim="sayi" zorunlu={false} yanlis={l.sayiYanlis} />
+        <Alan ad="mesaj" kimlik="lisans-mesaj" etiket={l.mesaj} tur="textarea" yardim={l.mesajYardim} enUzun={EN_UZUN_MESAJ} sinirSozu={t.form.sinir} />
+      </FormCercevesi>
+    </Fragment>
+  ) : (
+    <Fragment>
+      <p>{l.not}</p>
+      <BizeUlasin dil={dil} />
+    </Fragment>
+  )
+}

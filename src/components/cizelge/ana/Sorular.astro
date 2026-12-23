@@ -1,0 +1,36 @@
+---
+// En çok sorulanlar: metin Yardım'ın sorularından okunur (tek kaynak). Betiksiz açılır. Süre bitince ne
+// olacağı burada yinelenmez: bir kez "Deneme ve lisans" bölümünde yazar.
+import { ceviri } from "../../../i18n";
+import { yardimSorulari } from "../../../i18n/tr/cizelge/yardim";
+import type { Dil } from "../../../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const s = ceviri(dil).cizelge.ana.sss;
+const sirayla = ["kurulum", "hepsi-yerlesir-mi", "gecis", "okul", "iki-kisi"];
+const sorular = sirayla.map((kimlik) => {
+  const soru = yardimSorulari.find((x) => x.kimlik === kimlik);
+  if (!soru) throw new Error(`Yardım'da soru yok: ${kimlik}`);
+  return soru;
+});
+---
+<section class="as-bolum ana-bolum">
+  <div class="as-sayfa as-sayfa--sola as-yigin">
+    <h2>{s.baslik}</h2>
+    <div class="as-sss">
+      {
+        sorular.map((x) => (
+          <details>
+            <summary><h3>{x.soru}</h3></summary>
+            <div>{x.yanit.map((p) => (<p>{p}</p>))}</div>
+          </details>
+        ))
+      }
+    </div>
+    <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/`}>{s.hepsi}</a></p>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+// Bir özellik: söz solda, gerçek ekran görüntüsü sağda. Başlıklar hep aynı sol kenardan başlar.
+// `sinir` ürünün ne yapmadığını söyler. Yuvaya verilen içerik
+// ikilinin altında, tam genişlikte durur.
+import type { GorselAdi } from "../../i18n/tr/cizelge/gorseller";
+import type { Dil } from "../../lib/site";
+import EkranGoruntusu from "./EkranGoruntusu.astro";
+
+interface Props {
+  dil: Dil;
+  baslik: string;
+  metin: string[];
+  sinir?: string;
+  gorsel: GorselAdi;
+  /** Görselin altına "adlar uydurmadır" notu. */
+  not?: boolean;
+}
+
+const { dil, baslik, metin, sinir, gorsel, not = false } = Astro.props;
+---
+<div class="ana-ozellik">
+  <div class="ana-ikili">
+    <div class="as-yigin">
+      <h2>{baslik}</h2>
+      {metin.map((p) => (<p>{p}</p>))}
+      {sinir && <p>{sinir}</p>}
+    </div>
+    <EkranGoruntusu dil={dil} ad={gorsel} not={not} />
+  </div>
+  <slot />
+</div>

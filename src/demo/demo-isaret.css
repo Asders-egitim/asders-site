@@ -1,0 +1,203 @@
+/* Canlı dizmenin işaretleri ve hareketleri. Renk hiçbir yerde tek başına anlam taşımaz:
+   olur = kalın çerçeve + ✓, engel = açık zemin (boş gözde gri tarama), ret = ✕, kaynak = kesik iz. */
+.demo .demo-ders {
+  transition:
+    scale var(--as-sure-hizli) var(--as-yay),
+    opacity var(--as-sure-hizli) var(--as-yay);
+}
+
+.demo[data-dizildi] .demo-ders {
+  cursor: grab;
+}
+
+.demo[data-dizildi][data-tutuyor] :is(.demo-goz, .demo-ders) {
+  cursor: grabbing;
+}
+
+.demo .demo-ders[data-tutulan] {
+  z-index: 3;
+  box-shadow: var(--as-kot-4);
+  scale: 1.06;
+  translate: var(--x, 0) var(--y, 0);
+}
+
+.demo-goz[data-isaret="kaynak"] {
+  border: 2px dashed var(--as-metin);
+}
+
+/* Dizmeden önce boş ızgara sessiz durur: yüklenememiş görsel gibi görünmesin. */
+.demo[data-hazir]:not([data-dizildi], [data-diziliyor]) .demo-goz {
+  border-color: var(--as-cizgi);
+  background: transparent;
+}
+
+/* Tutulan girebilir ama yer değişemez ya da aynı ders: işaret yok, yalnız zemin açılır. Yazı solmaz. */
+.demo .demo-goz:is([data-isaret="yok"], [data-isaret="engel"]) .demo-ders {
+  background: color-mix(in srgb, var(--kutu-renk) 22%, var(--as-kagit));
+  color: var(--as-metin);
+}
+
+.demo-goz[data-isaret="olur"] {
+  border-color: var(--as-olur);
+  outline: 2px solid var(--as-olur);
+  outline-offset: -1px;
+}
+
+/* Tutulan ders (ya da dizilirken yerleşen dersin öğretmeni) bu güne giremez: boş göz sakin, ince gri
+   taralıdır. Dolu kutu taranmaz, yalnız zemini açılır; neden durum satırında ve kural listesinde yazar. */
+.demo-goz:is([data-isaret="engel"], [data-kapali]):not(:has(.demo-ders)) {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 7px,
+    var(--as-cizgi-koyu) 7px 8px
+  );
+}
+
+/* İşaret gözün köşesindedir ve sürüklenen kutunun üstünde kalır. */
+.demo-goz:is([data-isaret="olur"], [data-ret])::after {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid currentcolor;
+  border-radius: var(--as-kose-tam);
+  font-size: var(--as-boy-2);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.demo-goz[data-isaret="olur"]::after {
+  background: var(--as-olur-zemin);
+  color: var(--as-olur-murekkep);
+  content: "✓" / "";
+}
+
+/* Hedef çerçevesi sürüklenen kutunun üstünde durur: kutu işareti örtmez. */
+.demo-goz[data-hedef]::before {
+  position: absolute;
+  inset: -6px;
+  z-index: 4;
+  border: 4px solid var(--as-metin);
+  border-radius: var(--as-kose-md);
+  content: "";
+  pointer-events: none;
+}
+
+.demo-goz[data-ret] {
+  outline: 4px solid var(--as-engel);
+  outline-offset: 1px;
+}
+
+.demo-goz[data-ret]::after {
+  background: var(--as-engel-zemin);
+  color: var(--as-engel-murekkep);
+  content: "✕" / "";
+}
+
+.demo-goz:focus-visible {
+  outline: var(--as-odak);
+  outline-offset: 2px;
+}
+
+.demo-goz[data-parla] {
+  animation: demo-parla 600ms var(--as-yay);
+}
+
+@keyframes demo-parla {
+  30% {
+    background: var(--as-olur-zemin);
+    box-shadow: 0 0 0 6px var(--as-olur);
+  }
+}
+
+.demo .demo-dugme[data-vurgu] {
+  outline: var(--as-odak);
+  outline-offset: 4px;
+  animation: demo-vurgu 450ms var(--as-yay);
+}
+
+@keyframes demo-vurgu {
+  50% {
+    scale: 1.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo .demo-goz[data-parla],
+  .demo .demo-dugme[data-vurgu] {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .demo-goz {
+    border: 1px solid CanvasText;
+  }
+
+  .demo-goz[data-isaret="kaynak"] {
+    border: 2px dashed CanvasText;
+  }
+
+  .demo-goz[data-isaret="olur"] {
+    outline: 3px solid Highlight;
+  }
+
+  .demo-goz:is([data-isaret="engel"], [data-kapali]):not(:has(.demo-ders)) {
+    background-color: Canvas;
+    background-image: repeating-linear-gradient(135deg, transparent 0 7px, GrayText 7px 8px);
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+
+  /* Saat sütununun saydam çizgisi bu kipte görünür olmasın. */
+  .demo-izgara thead th.demo-saat {
+    border-bottom-color: Canvas;
+  }
+
+  /* Konamayan kutu ince gri kenarla kalır; yazısı sistemin yazı rengindedir. */
+  .demo .demo-goz:is([data-isaret="yok"], [data-isaret="engel"]) .demo-ders {
+    border: 1px solid GrayText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  /* Elde tutulan ders kalın kenar ve seçim renkleriyle ayrılır (gölge bu kipte çizilmez; ✓ işaretli
+     gözlerin çerçevesiyle de karışmaz). */
+  .demo .demo-ders[data-tutulan] {
+    border: 4px solid CanvasText;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .demo .demo-kurallar li {
+    border-color: Canvas;
+  }
+
+  .demo .demo-yapiskan p {
+    border-color: CanvasText;
+  }
+
+  .demo .demo-kurallar li[data-etkin] {
+    border-color: Highlight;
+  }
+
+  .demo-goz:is([data-isaret="olur"], [data-ret])::after {
+    background: Canvas;
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .demo-goz[data-hedef]::before {
+    border: 4px solid CanvasText;
+  }
+
+  .demo-serit {
+    border-color: CanvasText;
+  }
+}
