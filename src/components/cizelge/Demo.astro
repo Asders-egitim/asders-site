@@ -36,8 +36,8 @@ const kartlar = [...new Map(ornekHafta.dersler.map((d) => [`${d.sinif.id}-${d.og
       <ul class="cz-sekmeler" aria-hidden="true">
         {u.sekmeler.map((ad, i) => <li class:list={[{ "cz-acik": i === 0 }]}>{ad}</li>)}
       </ul>
-      <button type="button" class="cz-dugme cz-simge" data-geri data-canli aria-label={u.geriAl} disabled>
-        <SahneSimge ad="geri" />
+      <button type="button" class="cz-dugme cz-geri" data-geri data-canli aria-label={u.geriAl} disabled>
+        <SahneSimge ad="geri" /><span>{u.geriAl}</span>
       </button>
     </div>
     <div class="cz-serit">
