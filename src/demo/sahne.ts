@@ -3,6 +3,7 @@ import { demoTr, type Ileti, type Kip } from "../i18n/tr/cizelge/demo";
 import { type Gecmis, gecmisKur } from "./cekirdek/gecmis";
 import { gozdeki } from "./cekirdek/kurallar";
 import type { Durum, Yer } from "./cekirdek/tipler";
+import type { HaftaIzleyici } from "./telefon";
 
 export interface Sahne {
   readonly kok: HTMLElement;
@@ -20,6 +21,8 @@ export interface Sahne {
   readonly depo: HTMLElement;
   readonly gozler: readonly HTMLElement[];
   readonly kutular: ReadonlyMap<string, HTMLElement>;
+  /** Görünen hafta değiştikçe haber alır (telefon önizlemesi). */
+  readonly izle: HaftaIzleyici;
   gecmis: Gecmis;
   /** Elde tutulan ders ve üstünde durulan göz. */
   tutulan: string | null;
@@ -38,7 +41,7 @@ function oge<T extends HTMLElement>(kok: HTMLElement, secici: string): T {
   return bulunan;
 }
 
-export function sahneKur(kok: HTMLElement, durum: Durum): Sahne {
+export function sahneKur(kok: HTMLElement, durum: Durum, izle: HaftaIzleyici): Sahne {
   const kutular = [...kok.querySelectorAll<HTMLElement>(".demo-ders")];
   return {
     kok,
@@ -50,6 +53,7 @@ export function sahneKur(kok: HTMLElement, durum: Durum): Sahne {
     yapiskan: oge(kok, "[data-yapiskan]"),
     izgara: oge(kok, "[data-izgara]"),
     depo: oge(kok, "[data-depo]"),
+    izle,
     gozler: [...kok.querySelectorAll<HTMLElement>(".demo-goz")],
     kutular: new Map(kutular.map((k) => [k.dataset.id ?? "", k])),
     gecmis: gecmisKur(durum),
@@ -177,4 +181,5 @@ export function tutulurYap(sahne: Sahne, acik: boolean): void {
       kutu.removeAttribute("aria-hidden");
     }
   }
+  sahne.izle(acik ? sahne.gecmis.simdi : null);
 }

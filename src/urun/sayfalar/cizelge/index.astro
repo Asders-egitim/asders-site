@@ -2,6 +2,7 @@
 import Adimlar from "../../../components/cizelge/ana/Adimlar.astro";
 import Kurucu from "../../../components/cizelge/ana/Kurucu.astro";
 import Ozellikler from "../../../components/cizelge/ana/Ozellikler.astro";
+import Sahne from "../../../components/cizelge/ana/Sahne.astro";
 import Sinirlar from "../../../components/cizelge/ana/Sinirlar.astro";
 import Sorular from "../../../components/cizelge/ana/Sorular.astro";
 import TarayicidaAc from "../../../components/cizelge/ana/TarayicidaAc.astro";
@@ -41,18 +42,19 @@ const veri = jsonLd({
 ---
 <CizelgeTaban dil={dil} yol={YOL} baslik={a.seoBaslik} aciklama={a.seoAciklama} jsonLdVeri={veri}>
   <section class="as-bolum as-bolum--masa ana-masa">
-    <div class="as-sayfa ana-masa-ic">
+    <div class="as-sayfa">
       <IlkEkran dil={dil} />
-      <div id="ornek">
-        <Demo>
-          <div slot="sonra" class="ana-sonra">
-            <h3>{a.ornekSonra.baslik}</h3>
-            <p>{a.ornekSonra.metin}</p>
-            <TarayicidaAc dil={dil} aciklamali />
-          </div>
-        </Demo>
-      </div>
     </div>
+    {/* Sahne `.as-sayfa`'nın içine konmaz: yan yanayken metin sütunundan geniştir. */}
+    <Sahne>
+      <Demo>
+        <div slot="sonra" class="ana-sonra">
+          <h3>{a.ornekSonra.baslik}</h3>
+          <p>{a.ornekSonra.metin}</p>
+          <TarayicidaAc dil={dil} aciklamali />
+        </div>
+      </Demo>
+    </Sahne>
   </section>
   <Adimlar dil={dil} />
   <Kurucu dil={dil} />

@@ -13,14 +13,14 @@
   min-width: 0;
 }
 
-/* Dar ekranda en uzun ileti bekleyen derslerden yüksek olabilir: yeri baştan ona göre ayrılır. */
-@media (max-width: 47.99rem) {
+/* Dar kutuda en uzun ileti bekleyen derslerden yüksek olabilir: yeri baştan ona göre ayrılır. */
+@container demo (max-width: 44.99rem) {
   .demo-yuva {
     min-height: 5.5rem;
   }
 }
 
-@media (max-width: 23.99rem) {
+@container demo (max-width: 21.99rem) {
   .demo-yuva {
     min-height: 8.5rem;
   }
@@ -89,8 +89,8 @@
   padding-inline: var(--as-bosluk-3);
 }
 
-/* Geniş ekranda iki satırlık söz daha alçak kutuya sığar: ızgara ilk ekrana yaklaşır. */
-@media (min-width: 64rem) {
+/* Geniş kutuda iki satırlık söz daha alçak kutuya sığar: ızgara ilk ekrana yaklaşır. */
+@container demo (min-width: 56rem) {
   .demo .demo-serit {
     min-height: 3.75rem;
   }

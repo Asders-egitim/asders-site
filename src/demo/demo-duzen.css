@@ -1,5 +1,5 @@
-/* Canlı dizme kartının düzeni: başlık, kurallar, düğme, durum kutusu, ızgara. Darda bu sırayla alt alta;
-   geniş ekranda (64rem ve üstü) düğme ve kurallar sağ sütuna geçer. Kartın bütün ögeleri aynı sol iç
+/* Canlı dizme kartının düzeni: başlık, kurallar, düğme, durum kutusu, ızgara. Dar kutuda bu sırayla alt alta;
+   geniş kutuda (56rem ve üstü) düğme ve kurallar sağ sütuna geçer. Kartın bütün ögeleri aynı sol iç
    kenardan başlar. Durum kutusu her genişlikte
    ızgaranın hemen üstündedir ve yeri baştan ayrılmıştır: ızgara dizerken de taşırken de oynamaz. */
 .demo-tanit {
@@ -96,8 +96,8 @@
   padding-block: 0;
 }
 
-/* Kutuların kısaltmaya geçtiği ekranlarda (demo.css'teki koşulla aynı) kurallar da sıkışır. */
-@media (max-width: 47.99rem), (max-height: 30rem) {
+/* Kutuların kısaltmaya geçtiği hâllerde (demo.css'teki koşullarla aynı) kurallar da sıkışır. */
+@container demo (max-width: 39.99rem) {
   .demo .demo-rozet {
     display: inline-flex;
   }
@@ -116,12 +116,31 @@
   }
 }
 
-/* ------------------------------------------------------------------ geniş ekran: iki sütun */
+@media (max-height: 30rem) {
+  .demo .demo-rozet {
+    display: inline-flex;
+  }
 
-@media (min-width: 64rem) {
+  .demo-kurallar {
+    gap: var(--as-bosluk-1);
+    padding: var(--as-bosluk-2);
+  }
+
+  .demo .demo-kurallar ul {
+    gap: 0;
+  }
+
+  .demo .demo-kurallar li {
+    padding-block: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ geniş kutu: iki sütun */
+
+@container demo (min-width: 56rem) {
   .demo.as-kagit {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(15.5rem, 25vw - 0.5rem, 18rem);
+    grid-template-columns: minmax(0, 1fr) clamp(15.5rem, 30cqi, 18rem);
     grid-template-areas:
       "tanit dugme"
       "yuva kurallar"
@@ -182,7 +201,7 @@
   }
 }
 
-/* Yazdırmada örnek basılmaz: yarım kalmış ya da boş bir ızgara kâğıtta işe yaramaz. Geniş ekran
+/* Yazdırmada örnek basılmaz: yarım kalmış ya da boş bir ızgara kâğıtta işe yaramaz. Geniş kutu
    bloğundan sonra durur ki onun `display` değerini geçsin. */
 @media print {
   .demo.as-kagit {
