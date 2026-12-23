@@ -10,7 +10,10 @@ const t = ceviri(site.anaDil).yok;
   <div class="as-sayfa-basi">
     <div class="as-sayfa as-sayfa--sola as-yigin">
       <h1>{t.baslik}</h1>
-      <p class="as-giris">{derzamanAcik ? t.metin : t.metinSitesiz}</p>
+      <p class="as-giris">{derzamanAcik ? t.metin : t.metinSitesiz.once}</p>
+      {!derzamanAcik && (
+        <p><a class="as-baglanti--tek" href={`/${site.anaDil}/#urunler`}>{t.metinSitesiz.bag}</a></p>
+      )}
     </div>
   </div>
   <div class="as-akis">

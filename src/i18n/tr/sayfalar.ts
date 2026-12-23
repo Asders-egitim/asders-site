@@ -59,7 +59,7 @@ export const sayfalar = {
   tarz: {
     seoBaslik: "Tarz",
     seoAciklama:
-      "Ürünlerimizi ve sitelerimizi neye göre tasarlıyoruz: masa ve kâğıt düzeni, renk, yazı, hareket, söz ve az gören okur için uyduğumuz yedi ilke.",
+      "Tasarımda uyduğumuz yedi ilke: masa ve kâğıt, renk, yazı, hareket, düzen, söz ve az gören okur.",
     baslik: "Nasıl tasarlıyoruz: masa ve kâğıt",
     giris:
       "Ders programı hazırlayan kişinin önünde bir masa, masanın üstünde kâğıtlar durur. Bilgisayar programlarımızı ve sitelerimizi bu düzene göre tasarlıyoruz. Bir ürünümüzü kullanan, öbüründe düğmenin yerini yeniden aramasın istiyoruz.",
@@ -72,8 +72,11 @@ export const sayfalar = {
     baslik: "Bu adreste bir sayfa yok",
     metin:
       "Bağlantı eski olabilir ya da adres eksik yazılmış olabilir. Derzaman’ı arıyorsanız derzaman.com adresine gidin.",
-    metinSitesiz:
-      "Bağlantı eski olabilir ya da adres eksik yazılmış olabilir. Derzaman’ı arıyorsanız ana sayfadaki Ürünler bölümüne bakın.",
+    // Derzaman'ın sitesi kapalıyken; `bag` ana sayfadaki Ürünler bölümüne bağlantıdır.
+    metinSitesiz: {
+      once: "Bağlantı eski olabilir ya da adres eksik yazılmış olabilir.",
+      bag: "Derzaman’ı arıyorsanız ana sayfadaki Ürünler bölümüne bakın.",
+    },
     anaSayfa: "Ana sayfaya dön",
     yaz: "Bize yazın",
     urun: "Derzaman’ı inceleyin",

@@ -21,6 +21,24 @@ const BEKLENEN: Record<string, string[]> = {
 const baglar = (html: string): string[] =>
   [...html.matchAll(/href="([^"]*derzaman\.com[^"]*)"/g)].map((e) => e[1] ?? "").sort();
 
+/** Okurun gördüğü ya da duyduğu yazılar: gövde, alt/title/aria-label/meta nitelikleri ve yapısal veri. */
+function gorunenler(html: string): string[] {
+  const dizeler = (v: unknown): string[] => {
+    if (typeof v === "string") return [v];
+    return v && typeof v === "object" ? Object.values(v).flatMap(dizeler) : [];
+  };
+  const veri = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  const govde = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ");
+  const nitelikler = [
+    ...govde.matchAll(/\s(?:alt|title|aria-label|placeholder|content)="([^"]*)"/g),
+  ];
+  return [
+    ...veri.flatMap((e) => dizeler(JSON.parse(e[1] ?? "null"))),
+    ...nitelikler.map((e) => e[1] ?? ""),
+    govde.replace(/<[^>]*>/g, " "),
+  ];
+}
+
 const klasorler: Record<string, string> = {};
 
 beforeAll(() => {
@@ -39,9 +57,17 @@ describe("derzaman.com kapalı", () => {
     );
   });
 
-  it("kartta cümle, iletişimde ve ana sayfada ASDers formuna yönlendirme", () => {
+  it("kartta durum, iletişimde ve ana sayfada ASDers formuna yönlendirme", () => {
     const sayfa = Object.fromEntries(dosyalar(false));
-    expect(sayfa["tr/index.html"]).toContain("6.1 sürümüyle birlikte açılacak.");
+    const kart = /<article[\s\S]*?<\/article>/.exec(sayfa["tr/index.html"] ?? "")?.[0] ?? "";
+    expect(kart).toContain("Derzaman henüz yayımlanmadı; 6.1 sürümü ve sitesi birlikte açılacak.");
+    expect(kart).toContain("Telefonda kullanılmaz.");
+    expect(kart).toContain("Açıldığında 7 gün deneyebilirsiniz");
+    expect(kart).not.toContain("7 günlük deneme,");
+    expect(kart).toContain('href="/tr/iletisim/"');
+    expect(sayfa["404.html"]).toMatch(
+      /href="\/tr\/#urunler"[^>]*>[^<]*Ürünler bölümüne bakın\.<\/a>/,
+    );
     for (const ad of ["tr/index.html", "tr/iletisim/index.html"]) {
       expect(sayfa[ad], ad).toContain("Derzaman hakkında da buradan yazabilirsiniz.");
     }
@@ -58,7 +84,22 @@ describe("derzaman.com açık", () => {
 
   it("ara dönem sözleri basılmaz", () => {
     for (const [ad, icerik] of dosyalar(true)) {
-      expect(icerik, ad).not.toMatch(/birlikte açılacak|hakkında da buradan/);
+      expect(icerik, ad).not.toMatch(
+        /birlikte açılacak|henüz yayımlanmadı|hakkında da buradan|Açıldığında/,
+      );
+    }
+    const ana = Object.fromEntries(dosyalar(true))["tr/index.html"];
+    expect(ana).toContain("7 günlük deneme, Derzaman’ı ilk açtığınızda başlar");
+  });
+});
+
+describe("ham yer tutucu yok", () => {
+  it("iki hâlde de hiçbir sayfanın görünen metninde {…} kalıbı kalmaz", () => {
+    for (const acik of [true, false]) {
+      for (const [ad, icerik] of dosyalar(acik).filter(([d]) => d.endsWith(".html"))) {
+        const kalan = gorunenler(icerik).flatMap((m) => m.match(/.{0,30}\{[^{}]*\}.{0,30}/g) ?? []);
+        expect(kalan, ad).toEqual([]);
+      }
     }
   });
 });

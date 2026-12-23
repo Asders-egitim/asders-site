@@ -32,13 +32,15 @@ describe("i18n", () => {
     const { ana, iletisim, gizlilik, yok } = ceviri("tr");
     const sitesiz = [
       ana.urunler.sitesiYok,
+      ana.urunler.sitesiYokGuven,
+      ana.urunler.sitesiYokSoru,
       ana.yaz.metinSitesiz,
       iletisim.derzamanSitesiz,
-      yok.metinSitesiz,
+      ...degerler(yok.metinSitesiz),
     ];
     for (const bolum of gizlilik.bolumler)
       if ("metinSitesiz" in bolum) sitesiz.push(bolum.metinSitesiz);
-    expect(sitesiz).toHaveLength(5);
+    expect(sitesiz).toHaveLength(8);
     for (const metin of sitesiz) expect(metin).not.toMatch(/derzaman\.com|sitesinden/);
   });
 

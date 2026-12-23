@@ -37,12 +37,18 @@ async function axe(page: Page): Promise<void> {
   expect(sonuc.violations.map((v) => v.id)).toEqual([]);
 }
 
-test("kapalı: kartta düğme yerine cümle; hiçbir sayfada derzaman.com bağlantısı yok", async ({
+test("kapalı: kartta düğme yerine durum ve iletişim; hiçbir sayfada derzaman.com bağlantısı yok", async ({
   page,
 }) => {
   await ac(page, false, "/tr/");
-  await expect(page.locator("article.urun")).toContainText("6.1 sürümüyle birlikte açılacak.");
-  await expect(page.locator("article.urun a")).toHaveCount(0);
+  const kart = page.locator("article.urun");
+  await expect(kart).toContainText("Derzaman henüz yayımlanmadı");
+  await expect(kart).toContainText("Açıldığında 7 gün deneyebilirsiniz");
+  await expect(kart.locator("a")).toHaveCount(1);
+  await expect(kart.getByRole("link", { name: "Bize yazın" })).toHaveAttribute(
+    "href",
+    "/tr/iletisim/",
+  );
   await expect(page.locator('footer a[href="/tr/#urunler"]')).toContainText("Derzaman");
   await axe(page);
   for (const adres of ["/tr/", "/tr/iletisim/", "/tr/gizlilik/", "/tr/kunye/", "/tr/yok/"]) {
@@ -56,6 +62,14 @@ test("kapalı: iletişimde Derzaman soruları için de bu sayfadaki form", async
   await expect(page.locator("main")).toContainText("Derzaman hakkında da buradan yazabilirsiniz.");
   await expect(page.locator(".as-formkabugu form")).toBeVisible();
   await axe(page);
+});
+
+test("kapalı: 404'teki Ürünler sözü ana sayfadaki bölüme götürür", async ({ page }) => {
+  await ac(page, false, "/tr/yok/");
+  await axe(page);
+  await page.getByRole("link", { name: /Ürünler bölümüne bakın/ }).click();
+  await expect(page).toHaveURL(/\/tr\/#urunler$/);
+  await expect(page.locator("#urunler h2")).toBeInViewport();
 });
 
 test("açık: kartta iki düğme (dar ekranda uygulama gizli), iletişimde Yardım ve Lisans", async ({

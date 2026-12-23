@@ -1,6 +1,7 @@
 ---
 // Bir ürün: adı, işi, anlatımı, koşulu ve iki bağlantısı; yanında ürünün örnek kâğıdı. Vurgu rengi
-// /urunler.css'ten gelir. Ürünün sitesi henüz açık değilse bağlantıların yerine bunu söyleyen cümle durur.
+// /urunler.css'ten gelir. Ürünün sitesi henüz açık değilse bağlantıların yerine ürünün durumu, gelecek
+// zamanlı deneme koşulu ve iletişim bağlantısı durur.
 import { ceviri } from "../i18n";
 import { type Dil, derzamanAcik, type Urun } from "../lib/site";
 import { urunSinifi } from "../lib/urun-renk";
@@ -12,7 +13,7 @@ interface Props {
 }
 
 const { dil, urun } = Astro.props;
-const { sitesiYok } = ceviri(dil).ana.urunler;
+const s = ceviri(dil).ana.urunler;
 ---
 
 <article class:list={["as-ikili", "urun", urunSinifi(urun.kimlik)]}>
@@ -20,14 +21,23 @@ const { sitesiYok } = ceviri(dil).ana.urunler;
     <h3>{urun.ad}</h3>
     <p class="as-giris">{urun.tanim}</p>
     <p>{urun.metin}</p>
-    <p>{urun.guven}</p>
     {derzamanAcik ? (
-      <div class="as-dugmeler">
-        <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={urun.adres}>{urun.dugme}</a>
-        <a class="as-dugme as-dugme--buyuk uygulama" href={urun.uygulama}>{urun.uygulamaDugme}</a>
-      </div>
+      <Fragment>
+        <p>{urun.guven}</p>
+        <div class="as-dugmeler">
+          <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={urun.adres}>{urun.dugme}</a>
+          <a class="as-dugme as-dugme--buyuk uygulama" href={urun.uygulama}>{urun.uygulamaDugme}</a>
+        </div>
+      </Fragment>
     ) : (
-      <p class="as-not">{sitesiYok}</p>
+      <Fragment>
+        <p class="as-not">{s.sitesiYok}</p>
+        <p>{s.sitesiYokGuven}</p>
+        <div>
+          <p>{s.sitesiYokSoru}</p>
+          <a class="as-baglanti--tek" href={`/${dil}/iletisim/`}>{s.sitesiYokBag}</a>
+        </div>
+      </Fragment>
     )}
   </div>
   {urun.kimlik === "derzaman" && <ProgramKagidi dil={dil} />}

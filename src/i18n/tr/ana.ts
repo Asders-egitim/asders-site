@@ -6,7 +6,7 @@ export const ana = {
   seoAciklama:
     "ASDers’i bir dershane sahibi ile yazılımcı oğlu kurdu. Kurs, dershane ve etüt merkezleri için bilgisayar programları yapıyoruz. İlk ürünümüz Derzaman.",
   ilkEkran: {
-    baslik: "Kurs ve dershaneler için bilgisayar programları",
+    baslik: "Kurs, dershane ve etüt merkezleri için bilgisayar programları",
     alt: "Biz baba oğuluz: biri dershane sahibi, öbürü yazılımcı. İlk ürünümüz Derzaman: haftalık ders programını dizer.",
     dugme1: "Ürünlere bakın",
     dugme2: "Bize yazın",
@@ -14,8 +14,14 @@ export const ana = {
   urunler: {
     baslik: "Ürünler",
     giris: "Şimdilik tek ürünümüz var.",
-    // Derzaman'ın sitesi açılana kadar (derzamanAcik: false) karttaki düğmelerin yerine.
-    sitesiYok: "Derzaman’ın sitesi 6.1 sürümüyle birlikte açılacak.",
+    // Derzaman'ın sitesi açılana kadar (derzamanAcik: false): düğmelerin yerine ürünün durumu, deneme
+    // koşulunun gelecek zamanlı hâli (açıkken `guven`, site.config.json) ve soru için iletişim bağlantısı.
+    sitesiYok:
+      "Derzaman henüz yayımlanmadı; 6.1 sürümü ve sitesi birlikte açılacak. Bilgisayarda çalışır: Windows’a kurulur ya da Chrome, Edge gibi bir tarayıcıda açılır. Telefonda kullanılmaz.",
+    sitesiYokGuven:
+      "Açıldığında 7 gün deneyebilirsiniz; süre Derzaman’ı ilk açtığınızda başlar, bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.",
+    sitesiYokSoru: "Derzaman hakkında sorunuz mu var?",
+    sitesiYokBag: "Bize yazın",
   },
   // Derzaman kartındaki örnek program kâğıdı. Adlar uydurmadır; renk, paketin kimlik rengi numarasıdır.
   ornek: {
@@ -50,12 +56,12 @@ export const ana = {
     baslik: "Nasıl çalışırız",
     maddeler: [
       {
-        baslik: "Gerçek bir ihtiyaç görürsek düşünürüz",
+        baslik: "Yeni ürünü gerçek bir ihtiyaç için yaparız",
         cumle: "Bir kurumda çok zaman alan bir iş varsa onun için ürün yapmayı düşünürüz.",
       },
       {
         baslik: "Açıkça söyleriz",
-        cumle: "Bir şeyi yapamıyorsak bunu yazarız, bulabilirsek nedenini de söyleriz.",
+        cumle: "Bir şeyi yapamıyorsak bunu açıkça yazarız.",
       },
       {
         baslik: "Son söz sizindir",
