@@ -5,7 +5,7 @@ import "@asders/tarz/css/hepsi.css";
 import "@asders/tarz/css/urun/asders.css";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
 import type { SayfaOzellikleri } from "../lib/seo";
-import { cizelgeAcik, type Dil } from "../lib/site";
+import type { Dil } from "../lib/site";
 import { genelSatir } from "./gezinti";
 import Kabuk from "./Kabuk.astro";
 
@@ -21,7 +21,7 @@ const suAn = seo.yol === undefined ? "" : `/${dil}/${seo.yol}`;
     <link rel="stylesheet" href="/urunler.css" />
     <slot name="head" />
   </Fragment>
-  <UstBilgi slot="ust" genel={genelSatir(dil, cizelgeAcik)} suAn={suAn} />
+  <UstBilgi slot="ust" genel={genelSatir(dil)} suAn={suAn} />
   <slot />
 </Kabuk>
 

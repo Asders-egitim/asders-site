@@ -16,8 +16,8 @@ export interface Sutun {
 
 const bag = (dil: Dil, ad: string, yol: string): Baglanti => ({ ad, href: `/${dil}/${yol}` });
 
-/** Marka satırı: ad ve üç bağlantı. Ürün yayımlanmadıysa ürün yerine ana sayfadaki Ürünler bölümü. */
-export function genelSatir(dil: Dil, acik: boolean) {
+/** Marka satırı: ad ve üç bağlantı; her sayfada ve ürünün iki hâlinde aynıdır. */
+export function genelSatir(dil: Dil) {
   const t = ceviri(dil);
   const g = t.gezinti;
   return {
@@ -26,7 +26,7 @@ export function genelSatir(dil: Dil, acik: boolean) {
     adEtiketi: `${site.marka}, ${t.anaSayfaBagi}`,
     menuAdi: g.etiket,
     menu: [
-      acik ? bag(dil, g.dersProgrami, "cizelge/") : bag(dil, g.urunler, "#urunler"),
+      bag(dil, g.urunler, "#urunler"),
       bag(dil, g.biz, "#biz"),
       bag(dil, g.iletisim, "iletisim/"),
     ],
