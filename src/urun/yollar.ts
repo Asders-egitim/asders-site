@@ -2,14 +2,9 @@
 // butunlesme.ts bunları `injectRoute` ile ekler ve site haritası yazar. Kapalıyken hiçbiri derlenmez, bu
 // yüzden ürün görselleri ve betikleri de derlemeye girmez (ADR 0011). Bu dosya yalnız veridir: sayfa
 // modüllerini içe aktarmaz (içe aktarsaydı betikleri kapalı derlemeye de sızardı).
-const KLASOR = "src/urun/sayfalar";
+import type { UrunSayfasi } from "../lib/sitemap";
 
-export interface UrunSayfasi {
-  /** Dil önekinden sonraki yol ("cizelge/ozellikler/"). */
-  yol: string;
-  /** Kaynak dosya (depo köküne göre). */
-  dosya: string;
-}
+const KLASOR = "src/urun/sayfalar";
 
 const sayfa = (yol: string, dosya: string): UrunSayfasi => ({ yol, dosya: `${KLASOR}/${dosya}` });
 
@@ -21,7 +16,7 @@ export const URUN_SAYFALARI: readonly UrunSayfasi[] = [
   sayfa("cizelge/lisans/", "cizelge/lisans.astro"),
   sayfa("cizelge/yardim/", "cizelge/yardim.astro"),
   sayfa("cizelge/yenilikler/", "cizelge/yenilikler.astro"),
-  sayfa("rehber/", "rehber/index.astro"),
+  { ...sayfa("rehber/", "rehber/index.astro"), kaynaklar: ["src/content/blog"] },
 ];
 
 export interface UrunRotasi {

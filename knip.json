@@ -1,6 +1,11 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["src/pages/**/*.{astro,ts}", "tests/**/*.{test,spec}.ts", "scripts/*.mjs"],
+  "entry": [
+    "src/pages/**/*.{astro,ts}",
+    "src/urun/{sayfalar,ekler}/**/*.{astro,ts}",
+    "tests/**/*.{test,spec}.ts",
+    "scripts/*.mjs"
+  ],
   "project": ["src/**/*.{ts,astro}", "worker/**/*.ts", "tests/**/*.ts", "scripts/*.mjs"],
   "ignoreDependencies": ["@axe-core/playwright"]
 }

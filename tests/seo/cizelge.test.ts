@@ -1,28 +1,33 @@
-// Ara dönem ayarı (site.config.json `cizelgeAcik`): kapalıyken derlenmiş sitede ürüne (/tr/cizelge/ ve uygulama)
-// giden hiçbir bağlantı ya da adres yoktur; açıkken yalnız ürün kartının iki düğmesi basılır.
-// Bırakılan ürün adı iki hâlde de derlemenin hiçbir dosyasında geçmez.
-import { readdirSync, readFileSync, statSync } from "node:fs";
+// Ara dönem ayarı (site.config.json `cizelgeAcik`): kapalıyken derlenmiş sitede ürüne (/tr/cizelge/, rehber ve
+// uygulama) giden hiçbir bağlantı ya da adres yoktur; açıkken ASDers sayfalarından ürüne karttaki iki düğme
+// ile iletişim sayfasındaki Yardım ve Lisans bağlantıları gider. Bırakılan ürün adı iki hâlde de derlemenin
+// hiçbir dosyasında geçmez.
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { derle, distAcik, metinDosyalari } from "../obur-hal";
+import { ACIK_KLASOR, kapaliKlasor, metinDosyalari, tumDosyalar } from "../obur-hal";
 
-const DIST = join(import.meta.dirname, "..", "..", "dist");
-const SAYFA = "/tr/cizelge/";
 const UYGULAMA = "https://cizelge.asders.net/";
 const ESKI_AD = /derzaman/i;
+const ASDERS_SAYFALARI = [
+  "tr/index.html",
+  "tr/iletisim/index.html",
+  "tr/kunye/index.html",
+  "tr/gizlilik/index.html",
+  "tr/tarz/index.html",
+  "404.html",
+];
 
 const baglar = (html: string): string[] =>
-  [...html.matchAll(/href="([^"]*(?:\/tr\/cizelge|cizelge\.asders\.net)[^"]*)"/g)].map(
+  [...html.matchAll(/href="([^"]*(?:\/tr\/cizelge|\/tr\/rehber|cizelge\.asders\.net)[^"]*)"/g)].map(
     (e) => e[1] ?? "",
   );
 
 /** Metin olsun olmasın her dosya: adında ya da içeriğinde bırakılan ad geçenler. */
 const eskiAdTasiyanlar = (klasor: string): string[] =>
-  readdirSync(klasor, { recursive: true, encoding: "utf8" }).filter((ad) => {
-    const yol = join(klasor, ad);
-    if (ESKI_AD.test(ad)) return true;
-    return statSync(yol).isFile() && ESKI_AD.test(readFileSync(yol, "latin1"));
-  });
+  tumDosyalar(klasor).filter(
+    (ad) => ESKI_AD.test(ad) || ESKI_AD.test(readFileSync(join(klasor, ad), "latin1")),
+  );
 
 /** Okurun gördüğü ya da duyduğu yazılar: gövde, alt/title/aria-label/meta nitelikleri ve yapısal veri. */
 function gorunenler(html: string): string[] {
@@ -42,14 +47,29 @@ function gorunenler(html: string): string[] {
   ];
 }
 
-const klasorler: Record<string, string> = {};
-
+let kapali = "";
 beforeAll(() => {
-  klasorler[String(distAcik)] = DIST;
-  klasorler[String(!distAcik)] = derle(!distAcik, ".wrangler/obur-hal");
+  kapali = kapaliKlasor();
 }, 180_000);
 
-const dosyalar = (acik: boolean) => metinDosyalari(klasorler[String(acik)] ?? "");
+const klasor = (acik: boolean) => (acik ? ACIK_KLASOR : kapali);
+const dosyalar = (acik: boolean) => metinDosyalari(klasor(acik));
+const sayfalar = (acik: boolean) => dosyalar(acik).filter(([ad]) => ad.endsWith(".html"));
+
+/** Hedefi derlemede olmayan site içi bağlantılar ("sayfa -> adres"). */
+function kirikBaglar(acik: boolean): string[] {
+  const hedefVar = (adres: string): boolean => {
+    const yol = join(klasor(acik), adres);
+    const klasorMu = existsSync(yol) && statSync(yol).isDirectory();
+    return existsSync(klasorMu ? join(yol, "index.html") : yol);
+  };
+  return sayfalar(acik).flatMap(([ad, icerik]) =>
+    [...icerik.matchAll(/\s(?:href|src)="(\/[^"#?]*)/g)]
+      .map((e) => e[1] ?? "")
+      .filter((adres) => !hedefVar(adres))
+      .map((adres) => `${ad} -> ${adres}`),
+  );
+}
 
 const kart = (html: string): string => /<article[\s\S]*?<\/article>/.exec(html)?.[0] ?? "";
 
@@ -57,7 +77,9 @@ describe("ürün kapalı", () => {
   it("hiçbir dosyada ürün adresi geçmez (bağlantı, yapısal veri, sitemap, söz)", () => {
     const hepsi = dosyalar(false);
     expect(hepsi.map(([ad]) => ad)).toContain("sitemap.xml");
-    const tasiyan = hepsi.filter(([, icerik]) => /\/tr\/cizelge|cizelge\.asders\.net/.test(icerik));
+    const tasiyan = hepsi.filter(([, icerik]) =>
+      /\/tr\/(cizelge|rehber)|cizelge\.asders\.net/.test(icerik),
+    );
     expect(tasiyan.map(([ad]) => ad)).toEqual([]);
   });
 
@@ -74,10 +96,14 @@ describe("ürün kapalı", () => {
 });
 
 describe("ürün açık", () => {
-  it("ürüne yalnız karttaki iki düğme gider; henüz olmayan alt sayfaya bağlantı yok", () => {
-    for (const [ad, icerik] of dosyalar(true).filter(([d]) => d.endsWith(".html"))) {
-      expect(baglar(icerik), ad).toEqual(ad === "tr/index.html" ? [SAYFA, UYGULAMA] : []);
-      expect(baglar(kart(icerik)), ad).toEqual(baglar(icerik));
+  it("ASDers sayfalarından ürüne yalnız karttaki iki düğme ve iletişimdeki iki bağlantı gider", () => {
+    const sayfa = Object.fromEntries(sayfalar(true));
+    const beklenen: Record<string, string[]> = {
+      "tr/index.html": ["/tr/cizelge/", UYGULAMA],
+      "tr/iletisim/index.html": ["/tr/cizelge/yardim/", "/tr/cizelge/lisans/#yaz"],
+    };
+    for (const ad of ASDERS_SAYFALARI) {
+      expect(baglar(sayfa[ad] ?? ""), ad).toEqual(beklenen[ad] ?? []);
     }
   });
 
@@ -85,6 +111,14 @@ describe("ürün açık", () => {
     const ana = kart(Object.fromEntries(dosyalar(true))["tr/index.html"] ?? "");
     expect(ana).not.toMatch(/birlikte bu sitede|henüz yayımlanmadı|hakkında sorunuz|Açıldığında/);
     expect(ana).toContain("7 günlük deneme, Çizelge’yi ilk açtığınızda başlar");
+  });
+
+  it("sekme başlığı: ürün sayfaları '| ASDers Çizelge', rehber ve ASDers sayfaları '| ASDers'", () => {
+    for (const [ad, icerik] of sayfalar(true).filter(([d]) => d !== "index.html")) {
+      const baslik = /<title>([^<]*)<\/title>/.exec(icerik)?.[1] ?? "";
+      const ek = ad.startsWith("tr/cizelge/") ? " | ASDers Çizelge" : " | ASDers";
+      expect(baslik.endsWith(ek), `${ad}: ${baslik}`).toBe(true);
+    }
   });
 });
 
@@ -104,9 +138,13 @@ describe("iki hâlde de aynı olanlar", () => {
     }
   });
 
+  it("her site içi bağlantı derlemede var olan bir dosyaya gider", () => {
+    for (const acik of [true, false]) expect(kirikBaglar(acik), `açık: ${acik}`).toEqual([]);
+  });
+
   it("bırakılan ad derlemenin hiçbir dosyasında ve dosya adında geçmez", () => {
     for (const acik of [true, false]) {
-      expect(eskiAdTasiyanlar(klasorler[String(acik)] ?? ""), `açık: ${acik}`).toEqual([]);
+      expect(eskiAdTasiyanlar(klasor(acik)), `açık: ${acik}`).toEqual([]);
     }
   });
 });
@@ -114,7 +152,7 @@ describe("iki hâlde de aynı olanlar", () => {
 describe("ham yer tutucu yok", () => {
   it("iki hâlde de hiçbir sayfanın görünen metninde {…} kalıbı kalmaz", () => {
     for (const acik of [true, false]) {
-      for (const [ad, icerik] of dosyalar(acik).filter(([d]) => d.endsWith(".html"))) {
+      for (const [ad, icerik] of sayfalar(acik)) {
         const kalan = gorunenler(icerik).flatMap((m) => m.match(/.{0,30}\{[^{}]*\}.{0,30}/g) ?? []);
         expect(kalan, ad).toEqual([]);
       }

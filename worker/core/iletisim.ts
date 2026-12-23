@@ -1,19 +1,21 @@
-// İletişim formu çekirdeği (saf): ayrıştırma, honeypot, doğrulama, hız sınırı ve gönderim sırası.
+// Form çekirdeği (saf): tür ayrımı (iletişim, lisans isteği), ürün kapalıyken lisans isteğinin reddi,
+// honeypot, hız sınırı ve gönderim sırası. Alan kuralları ve e-posta metni mesaj.ts ile lisans.ts'dedir.
 // G/Ç yok: Turnstile, e-posta ve hız sınırı PORT arkasındadır (adaptörler worker/iletisim/adaptorler.ts).
-import {
-  adHatasi,
-  adresHatasi,
-  cokSatir,
-  epostaMi,
-  mesajHatasi,
-  metin,
-  SINIRLAR,
-  tekSatir,
-} from "./alanlar";
+import { epostaMi, metin, tekSatir } from "./alanlar";
 import { hizAnahtari } from "./hiz";
+import { type LisansAlanlari, lisansAyristir, lisansMetni } from "./lisans";
+import { type MesajAlanlari, mesajAyristir, mesajMetni } from "./mesaj";
 
 export type Dil = "tr";
 const DILLER: readonly Dil[] = ["tr"];
+
+export type Tur = "iletisim" | "lisans";
+
+/** Betiksiz gönderimin döneceği sayfa (dil önekinden sonra). */
+export const DONUS_YOLU: Record<Tur, string> = {
+  iletisim: "iletisim/",
+  lisans: "cizelge/lisans/",
+};
 
 /** Spam koruması: Cloudflare Turnstile belirtecini doğrular. Ağ hatasında fırlatır. */
 export interface TurnstileDogrulayici {
@@ -42,15 +44,13 @@ export interface IletisimPortlari {
   hizSiniri: HizSiniri;
 }
 
-export interface IletisimGirdisi {
-  ad: string;
-  kurum: string | undefined;
-  /** Dönüş adresi: e-posta ya da telefon. */
-  adres: string;
-  mesaj: string;
+interface Ortak {
   jeton: string;
   dil: Dil;
 }
+
+export type FormGirdisi = Ortak &
+  (({ tur: "iletisim" } & MesajAlanlari) | ({ tur: "lisans" } & LisansAlanlari));
 
 export type Durum = "gonderildi" | "dogrulama-hatasi" | "gecersiz" | "cok-fazla" | "hata";
 
@@ -60,44 +60,50 @@ export interface Sonuc {
   alanlar?: string[];
 }
 
+export interface Yer {
+  tur: Tur;
+  dil: Dil;
+}
+
 export type Ayristirma =
-  | { tur: "tamam"; girdi: IletisimGirdisi }
-  | { tur: "honeypot"; dil: Dil }
-  | { tur: "gecersiz"; dil: Dil; alanlar: string[] };
+  | { tur: "tamam"; girdi: FormGirdisi }
+  | { tur: "red"; sonuc: "honeypot" | "gecersiz" | "kapali"; alanlar: string[]; yer: Yer };
 
 /** Bilinmeyen dil ana dile düşer (yönlendirme her zaman var olan bir sayfaya gider). */
 export function dilSec(ham: unknown, anaDil: Dil): Dil {
   return DILLER.find((d) => d === ham) ?? anaDil;
 }
 
-/** Ham alanlardan (form ya da JSON) girdi çıkarır. `website` honeypot alanıdır: doluysa bottur. */
-export function ayristir(ham: Record<string, unknown>, anaDil: Dil): Ayristirma {
-  const dil = dilSec(ham.dil, anaDil);
-  if (metin(ham.website) !== "") return { tur: "honeypot", dil };
-  const ad = metin(ham.ad);
-  const adres = metin(ham.adres);
-  const mesaj = metin(ham.mesaj);
-  const kurum = metin(ham.kurum).slice(0, SINIRLAR.kurum);
-  const alanlar = [...adHatasi(ad), ...adresHatasi(adres), ...mesajHatasi(mesaj)];
-  if (alanlar.length > 0) return { tur: "gecersiz", dil, alanlar };
-  const jeton = metin(ham["cf-turnstile-response"]);
-  return {
-    tur: "tamam",
-    girdi: { ad, kurum: kurum === "" ? undefined : kurum, adres, mesaj, jeton, dil },
-  };
+export const turSec = (ham: unknown): Tur => (ham === "lisans" ? "lisans" : "iletisim");
+
+/**
+ * Ham alanlardan (form ya da JSON) girdi çıkarır. `website` honeypot alanıdır: doluysa bottur. Ürün
+ * kapalıyken lisans isteği, Turnstile ve e-postadan önce reddedilir.
+ */
+export function ayristir(ham: Record<string, unknown>, anaDil: Dil, urunAcik: boolean): Ayristirma {
+  const yer: Yer = { tur: turSec(ham.tur), dil: dilSec(ham.dil, anaDil) };
+  if (yer.tur === "lisans" && !urunAcik) return { tur: "red", sonuc: "kapali", alanlar: [], yer };
+  if (metin(ham.website) !== "") return { tur: "red", sonuc: "honeypot", alanlar: [], yer };
+  const ortak: Ortak = { jeton: metin(ham["cf-turnstile-response"]), dil: yer.dil };
+  const cozum =
+    yer.tur === "lisans"
+      ? { ...lisansAyristir(ham), tur: "lisans" as const }
+      : { ...mesajAyristir(ham, urunAcik), tur: "iletisim" as const };
+  if (cozum.hatalar.length > 0) {
+    return { tur: "red", sonuc: "gecersiz", alanlar: cozum.hatalar, yer };
+  }
+  const girdi = { ...ortak, ...cozum.alanlar, tur: cozum.tur } as FormGirdisi;
+  return { tur: "tamam", girdi };
 }
 
-// Konu satırı kendi adresimizden gider: kullanıcının yazdığı hiçbir şey (ad, kurum, bağlantı) girmez.
-const KONU = "İletişim formu (ASDers)";
 const UYARI = "Siteden gelen yabancı ileti. Bağlantılara tıklamadan önce göndereni doğrulayın.";
 
-export function epostaMesaji(girdi: IletisimGirdisi): EpostaMesaji {
-  const adres = tekSatir(girdi.adres);
-  const kurum = girdi.kurum === undefined ? "" : `Kurum: ${tekSatir(girdi.kurum)}\n`;
-  const alanlar = `Ad: ${tekSatir(girdi.ad)}\n${kurum}Dönüş adresi: ${adres}`;
+export function epostaMesaji(girdi: FormGirdisi): EpostaMesaji {
+  const icerik = girdi.tur === "lisans" ? lisansMetni(girdi) : mesajMetni(girdi);
+  const adres = tekSatir(girdi.tur === "lisans" ? girdi.eposta : girdi.adres);
   return {
-    konu: KONU,
-    metin: `${UYARI}\n\n${alanlar}\n\n${cokSatir(girdi.mesaj)}\n`,
+    konu: icerik.konu,
+    metin: `${UYARI}\n\n${icerik.metin}`,
     // Telefon numarası yanıt adresi olamaz.
     yanitAdresi: epostaMi(adres) ? adres : undefined,
   };
@@ -105,7 +111,7 @@ export function epostaMesaji(girdi: IletisimGirdisi): EpostaMesaji {
 
 async function dogrula(
   turnstile: TurnstileDogrulayici,
-  girdi: IletisimGirdisi,
+  girdi: FormGirdisi,
   ip: string | undefined,
 ): Promise<boolean | undefined> {
   if (girdi.jeton === "") return false;
@@ -118,7 +124,7 @@ async function dogrula(
 
 /** Sıra: hız sınırı -> Turnstile -> gönderim. (Honeypot ve doğrulama `ayristir` aşamasında bitti.) */
 export async function iletisimIsle(
-  girdi: IletisimGirdisi,
+  girdi: FormGirdisi,
   ip: string | undefined,
   portlar: IletisimPortlari,
 ): Promise<Sonuc> {

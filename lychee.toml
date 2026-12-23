@@ -11,4 +11,5 @@ include_fragments = "full"
 # Klasöre giden bağlantılar (/tr/#biz gibi) içindeki index.html ile çözülür.
 index_files = ["index.html"]
 # Form alıcıları Worker'da yaşar, dist içinde dosyası yoktur.
-exclude = ['^https://asders\.net', '/api/[a-z]+$']
+# Uygulama adresi (cizelge.asders.net) henüz yayında değil; açılınca bu satır silinir (RISKS.md).
+exclude = ['^https://asders\.net', '^https://cizelge\.asders\.net', '/api/[a-z]+$']

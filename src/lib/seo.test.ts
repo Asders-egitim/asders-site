@@ -7,6 +7,7 @@ import {
   ogYerel,
   sayfaUrl,
   tamBaslik,
+  urunDugumu,
 } from "./seo";
 
 const kok = "https://ornek.example.com";
@@ -62,12 +63,28 @@ describe("jsonLd", () => {
       eposta: "adres",
       kurucular: ["Bir Kişi"],
     });
-    const v = jsonLd({ ...girdi, yol: "", kurum });
+    const v = jsonLd({ ...girdi, yol: "", ekDugumler: [kurum] });
     const [siteDugumu, org] = v["@graph"] as Record<string, unknown>[];
     expect(siteDugumu?.["@type"]).toBe("WebSite");
     expect(org?.["@type"]).toBe("Organization");
     expect(org?.founder).toEqual([{ "@type": "Person", name: "Bir Kişi" }]);
     expect(Object.keys(org ?? {})).not.toContain("telephone");
+  });
+
+  it("ürün sayfasında WebPage yanında program; yayıncı yalnız kimliğiyle, fiyat ve puan yok", () => {
+    const program = urunDugumu({
+      ad: "Ürün",
+      eskiAd: "Eski",
+      aciklama: "Açıklama",
+      adres: `${kok}/tr/urun/`,
+      yayinciKimligi: `${kok}/#kurum`,
+    });
+    const v = jsonLd({ ...girdi, yol: "urun/", ekDugumler: [program] });
+    const dugumler = v["@graph"] as Record<string, unknown>[];
+    expect(dugumler.map((d) => d["@type"])).toEqual(["WebPage", "SoftwareApplication"]);
+    expect(dugumler[1]?.publisher).toEqual({ "@id": `${kok}/#kurum` });
+    expect(dugumler[1]?.alternateName).toBe("Eski");
+    expect(JSON.stringify(v)).not.toMatch(/offers|price|aggregateRating|review/i);
   });
 
   it("alt sayfa WebPage olur ve siteye bağlanır", () => {

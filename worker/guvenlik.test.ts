@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { Env } from "./env";
 import { CSP, guvenlikBasliklari } from "./guvenlik";
 import worker from "./index";
+import { yonlendirici } from "./yonlendirici";
 
 const GEREKLI = [
   "content-security-policy",
@@ -91,6 +92,12 @@ describe("Worker yanıtları", () => {
     expect(y.headers.has("set-cookie")).toBe(false);
   });
 
+  it("/favicon.ico vardır (404 değil) ve başlıklıdır", async () => {
+    const y = await worker.fetch(new Request("https://ornek.example.com/favicon.ico"), env);
+    expect(y.status).toBe(200);
+    for (const ad of GEREKLI) expect(y.headers.get(ad), ad).toBeTruthy();
+  });
+
   it("/saglik JSON döner ve başlıklıdır (gerçek çalışma zamanı)", async () => {
     const y = await worker.fetch(new Request("https://ornek.example.com/saglik"), env);
     expect(y.status).toBe(200);
@@ -115,5 +122,28 @@ describe("asıl adres", () => {
     const y = await worker.fetch(new Request("https://asders.net/"), ortam);
     expect(y.status).toBe(301);
     expect(y.headers.get("location")).toBe("/tr/");
+  });
+});
+
+describe("ürün kapalıyken ürün adresleri", () => {
+  const ortam = () => sahteVarlik(new Response("yok", { status: 404 }));
+  const iste = (yol: string, urunAcik: boolean) =>
+    yonlendirici(
+      new Request(`https://ornek.example.com${yol}`),
+      { ...ortam(), ANA_DIL: "tr" },
+      urunAcik,
+    );
+
+  it("404 yerine geçici olarak ana sayfadaki Ürünler bölümüne gider", async () => {
+    for (const yol of ["/tr/cizelge/", "/tr/cizelge/lisans/", "/tr/rehber/bir-yazi/"]) {
+      const y = await iste(yol, false);
+      expect(y.status, yol).toBe(302);
+      expect(y.headers.get("location")).toBe("/tr/#urunler");
+    }
+  });
+
+  it("açıkken adres statik varlıklara gider; başka adresler iki hâlde de öyle", async () => {
+    expect((await iste("/tr/cizelge/", true)).status).toBe(404);
+    expect((await iste("/tr/yok/", false)).status).toBe(404);
   });
 });

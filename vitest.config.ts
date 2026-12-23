@@ -45,7 +45,7 @@ export default defineConfig({
   test: {
     coverage: {
       provider: "istanbul",
-      include: ["worker/core/**/*.ts"],
+      include: ["worker/core/**/*.ts", "src/demo/cekirdek/**/*.ts"],
       exclude: ["**/*.test.ts"],
       reporter: ["text", "json-summary"],
       // Saf çekirdekte kapsama eşiği; düşürmek yasak (docs/MIMARI.md).

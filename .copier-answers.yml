@@ -5,7 +5,8 @@ alan_adi: asders.net
 ana_dil: tr
 ci_surum: v0.6.3
 deploy: true
-moduller: []
+moduller:
+  - blog
 ozellik: iletisim
 seviye: urun
 site_adres: Türkiye

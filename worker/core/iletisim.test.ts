@@ -2,21 +2,36 @@ import { describe, expect, it } from "vitest";
 import { hizAnahtari } from "./hiz";
 import {
   ayristir,
+  DONUS_YOLU,
   dilSec,
   type EpostaMesaji,
   epostaMesaji,
-  type IletisimGirdisi,
+  type FormGirdisi,
   type IletisimPortlari,
   iletisimIsle,
+  turSec,
 } from "./iletisim";
 
 const gecerliHam = {
   ad: "Ayşe",
   adres: "ayse@example.com",
   mesaj: "Merhaba, bir sorum var.",
+  konu: "takildim",
+  nerede: "windows",
+  ekran: "Lisans gerekli",
   "cf-turnstile-response": "jeton-1",
   dil: "tr",
   website: "",
+};
+
+const lisansHam = {
+  tur: "lisans",
+  ad: "Ayşe",
+  kurum: "Örnek Kurs",
+  eposta: "ayse@example.com",
+  ogretmen: "18",
+  bilgisayar: "3",
+  "cf-turnstile-response": "jeton-1",
 };
 
 function sahtePortlar(ayar: { hiz?: boolean; turnstile?: boolean | "hata"; posta?: "hata" } = {}) {
@@ -45,131 +60,239 @@ function sahtePortlar(ayar: { hiz?: boolean; turnstile?: boolean | "hata"; posta
   return { portlar, gonderilen, sorular };
 }
 
-const girdi = (): IletisimGirdisi => {
-  const a = ayristir(gecerliHam, "tr");
+/** Ürün açık hâlde (konu zorunlu) ayrıştırılmış geçerli girdi. */
+function girdi(ham: Record<string, unknown> = gecerliHam, urunAcik = true): FormGirdisi {
+  const a = ayristir(ham, "tr", urunAcik);
   if (a.tur !== "tamam") throw new Error("geçerli ham girdi ayrıştırılamadı");
   return a.girdi;
+}
+
+const hatalar = (ham: Record<string, unknown>, urunAcik = true): string[] => {
+  const a = ayristir(ham, "tr", urunAcik);
+  return a.tur === "red" ? a.alanlar : [];
 };
 
-describe("dilSec", () => {
-  it("bilinen dili korur, bilinmeyeni ana dile düşürür", () => {
+describe("dilSec, turSec ve dönüş yolu", () => {
+  it("bilinmeyen dil ana dile, bilinmeyen tür iletişime düşer", () => {
     expect(dilSec("tr", "tr")).toBe("tr");
     expect(dilSec("fr", "tr")).toBe("tr");
     expect(dilSec(undefined, "tr")).toBe("tr");
+    expect(turSec("lisans")).toBe("lisans");
+    expect(turSec("x")).toBe("iletisim");
+  });
+
+  it("lisans formu ürün sayfasına, iletişim formu ASDers sayfasına döner", () => {
+    expect(DONUS_YOLU).toEqual({ iletisim: "iletisim/", lisans: "cizelge/lisans/" });
   });
 });
 
-describe("ayristir", () => {
+describe("ayristir: iletişim", () => {
   it("geçerli girdiyi kırpılmış alanlarla döndürür", () => {
-    const a = ayristir({ ...gecerliHam, ad: "  Ayşe  ", kurum: " Deneme Dershanesi " }, "tr");
-    expect(a).toEqual({
-      tur: "tamam",
-      girdi: {
-        ad: "Ayşe",
-        kurum: "Deneme Dershanesi",
-        adres: "ayse@example.com",
-        mesaj: gecerliHam.mesaj,
-        jeton: "jeton-1",
-        dil: "tr",
-      },
-    });
-  });
-
-  it("kurum isteğe bağlıdır; dönüş adresi telefon da olabilir", () => {
-    const a = ayristir({ ...gecerliHam, adres: "0 (532) 000 00 00" }, "tr");
-    expect(a.tur === "tamam" && a.girdi.adres).toBe("0 (532) 000 00 00");
-    expect(a.tur === "tamam" && a.girdi.kurum).toBeUndefined();
-  });
-
-  it("honeypot doluysa bot sayılır", () => {
-    expect(ayristir({ ...gecerliHam, website: "http://spam.example" }, "tr")).toEqual({
-      tur: "honeypot",
+    expect(girdi({ ...gecerliHam, ad: "  Ayşe  ", kurum: " Deneme Dershanesi " })).toEqual({
+      tur: "iletisim",
+      konu: "takildim",
+      ad: "Ayşe",
+      kurum: "Deneme Dershanesi",
+      adres: "ayse@example.com",
+      nerede: "windows",
+      ekran: "Lisans gerekli",
+      mesaj: gecerliHam.mesaj,
+      jeton: "jeton-1",
       dil: "tr",
     });
   });
 
-  it("geçersiz alanları hata koduyla bildirir; dönüş adresinde boş ile yanlış ayrılır", () => {
-    const a = ayristir({ ...gecerliHam, ad: "", adres: "bozuk", mesaj: "" }, "tr");
-    expect(a).toEqual({ tur: "gecersiz", dil: "tr", alanlar: ["ad", "iletisim-yanlis", "mesaj"] });
-    const bos = ayristir({ ...gecerliHam, adres: "" }, "tr");
-    expect(bos.tur === "gecersiz" && bos.alanlar).toEqual(["iletisim-bos"]);
+  it("kurum isteğe bağlıdır; dönüş adresi telefon da olabilir", () => {
+    const g = girdi({ ...gecerliHam, adres: "0 (532) 000 00 00" });
+    expect(g.tur === "iletisim" && [g.adres, g.kurum]).toEqual(["0 (532) 000 00 00", ""]);
+  });
+
+  it("ürün açıkken konu seçilmek zorunda: boş ve bilinmeyen değer reddedilir", () => {
+    expect(hatalar({ ...gecerliHam, konu: "" })).toEqual(["konu"]);
+    expect(hatalar({ ...gecerliHam, konu: "zzz" })).toEqual(["konu"]);
+  });
+
+  it("ürün kapalıyken konu istenmez; gelen konu ve ek sorular yok sayılır", () => {
+    expect(hatalar({ ...gecerliHam, konu: "" }, false)).toEqual([]);
+    const g = girdi(gecerliHam, false);
+    expect(g.tur === "iletisim" && [g.konu, g.nerede, g.ekran]).toEqual(["", "", ""]);
+  });
+
+  it("iki ek soru yalnız 'takıldım' konusunda taşınır; bilinmeyen yer boş sayılır", () => {
+    const baska = girdi({ ...gecerliHam, konu: "baska" });
+    expect(baska.tur === "iletisim" && [baska.nerede, baska.ekran]).toEqual(["", ""]);
+    const yabanci = girdi({ ...gecerliHam, nerede: "uzay", ekran: "e".repeat(600) });
+    expect(yabanci.tur === "iletisim" && yabanci.nerede).toBe("");
+    expect(yabanci.tur === "iletisim" && yabanci.ekran).toHaveLength(500);
+  });
+
+  it("honeypot doluysa bot sayılır (dil ve tür korunur)", () => {
+    expect(ayristir({ ...lisansHam, website: "http://spam.example" }, "tr", true)).toEqual({
+      tur: "red",
+      sonuc: "honeypot",
+      alanlar: [],
+      yer: { tur: "lisans", dil: "tr" },
+    });
+  });
+
+  it("geçersiz alanları form sırasıyla, koduyla bildirir; boş ile yanlış adres ayrılır", () => {
+    expect(hatalar({ ...gecerliHam, konu: "", ad: "", adres: "bozuk", mesaj: "" })).toEqual([
+      "konu",
+      "ad",
+      "iletisim-yanlis",
+      "mesaj",
+    ]);
+    expect(hatalar({ ...gecerliHam, adres: "" })).toEqual(["iletisim-bos"]);
   });
 
   it("telefon en az 7 rakam ister: yalnız işaretler ya da 6 rakam geçmez", () => {
-    for (const adres of ["-------", "((((()))))", "123 456", "+90 (5)"]) {
-      expect(ayristir({ ...gecerliHam, adres }, "tr").tur, adres).toBe("gecersiz");
+    for (const adres of ["123", "-------", "((((()))))", "123 456", "+90 (5)"]) {
+      expect(hatalar({ ...gecerliHam, adres }), adres).toEqual(["iletisim-yanlis"]);
     }
-    expect(ayristir({ ...gecerliHam, adres: "123 45 67" }, "tr").tur).toBe("tamam");
+    expect(hatalar({ ...gecerliHam, adres: "123 45 67" })).toEqual([]);
+  });
+
+  it("telefon 40 karakterle sınırlıdır", () => {
+    expect(hatalar({ ...gecerliHam, adres: `0${" 1".repeat(30)}` })).toEqual(["iletisim-yanlis"]);
   });
 
   it("e-posta alanına ikinci adres ya da görünen ad sığdırılamaz", () => {
     for (const adres of ['a,"x";b@kotu.example', "a@b.example,c@d.example", "a<b@c.example>"]) {
-      const a = ayristir({ ...gecerliHam, adres }, "tr");
-      expect(a.tur === "gecersiz" && a.alanlar, adres).toEqual(["iletisim-yanlis"]);
+      expect(hatalar({ ...gecerliHam, adres }), adres).toEqual(["iletisim-yanlis"]);
     }
   });
 
-  it("telefon 40 karakterle sınırlıdır", () => {
-    expect(ayristir({ ...gecerliHam, adres: `0${" 1".repeat(30)}` }, "tr").tur).toBe("gecersiz");
-  });
-
   it("sınırları aşan alanlar geçersizdir; kurum kırpılır; sınırdaki değerler geçerlidir", () => {
-    const uzun = ayristir({ ...gecerliHam, ad: "a".repeat(101), mesaj: "m".repeat(5001) }, "tr");
-    expect(uzun.tur === "gecersiz" && uzun.alanlar).toEqual(["ad", "uzun"]);
-    const sinir = ayristir(
-      { ...gecerliHam, ad: "a".repeat(100), mesaj: "m".repeat(5000), kurum: "k".repeat(200) },
-      "tr",
-    );
-    expect(sinir.tur === "tamam" && sinir.girdi.kurum?.length).toBe(150);
-    const uzunAdres = ayristir({ ...gecerliHam, adres: `${"a".repeat(196)}@b.example` }, "tr");
-    expect(uzunAdres.tur === "gecersiz" && uzunAdres.alanlar).toEqual(["iletisim-yanlis"]);
+    expect(hatalar({ ...gecerliHam, ad: "a".repeat(101), mesaj: "m".repeat(5001) })).toEqual([
+      "ad",
+      "uzun",
+    ]);
+    const sinir = girdi({
+      ...gecerliHam,
+      ad: "a".repeat(100),
+      mesaj: "m".repeat(5000),
+      kurum: "k".repeat(200),
+    });
+    expect(sinir.tur === "iletisim" && sinir.kurum.length).toBe(150);
+    expect(hatalar({ ...gecerliHam, adres: `${"a".repeat(196)}@b.example` })).toEqual([
+      "iletisim-yanlis",
+    ]);
   });
 
   it("çok uzun adres düzenli ifadeye girmeden reddedilir", () => {
     const basla = performance.now();
-    ayristir({ ...gecerliHam, adres: `a@${".".repeat(19_000)}@` }, "tr");
+    hatalar({ ...gecerliHam, adres: `a@${".".repeat(19_000)}@` });
     expect(performance.now() - basla).toBeLessThan(50);
   });
 
   it("metin olmayan değerler boş sayılır", () => {
-    const a = ayristir({ ad: 5, mesaj: null, adres: {}, dil: 1 }, "tr");
-    expect(a).toEqual({ tur: "gecersiz", dil: "tr", alanlar: ["ad", "iletisim-bos", "mesaj"] });
+    expect(hatalar({ ad: 5, mesaj: null, adres: {}, konu: 1, dil: 1 })).toEqual([
+      "konu",
+      "ad",
+      "iletisim-bos",
+      "mesaj",
+    ]);
+  });
+});
+
+describe("ayristir: lisans isteği", () => {
+  it("ürün kapalıyken reddedilir (bot alanı ya da eksik alan olsa da)", () => {
+    for (const ham of [lisansHam, { tur: "lisans", website: "x" }, { tur: "lisans" }]) {
+      expect(ayristir(ham, "tr", false)).toMatchObject({ tur: "red", sonuc: "kapali" });
+    }
+  });
+
+  it("kurum, ad ve e-posta zorunlu; telefon e-posta yerine geçmez", () => {
+    expect(hatalar({ tur: "lisans" })).toEqual(["kurum", "ad", "iletisim-bos"]);
+    expect(hatalar({ ...lisansHam, eposta: "0532 000 00 00" })).toEqual(["iletisim-yanlis"]);
+    const uzun = { ...lisansHam, kurum: "k".repeat(151), mesaj: "m".repeat(5001) };
+    expect(hatalar(uzun)).toEqual(["kurum", "uzun"]);
+  });
+
+  it("telefon isteğe bağlıdır; yazıldıysa en az 7 rakam ister", () => {
+    expect(hatalar({ ...lisansHam, telefon: "" })).toEqual([]);
+    expect(hatalar({ ...lisansHam, telefon: "0532 000 00 00" })).toEqual([]);
+    for (const telefon of ["12345", "-------", "beni arayın", `0${" 1".repeat(30)}`]) {
+      expect(hatalar({ ...lisansHam, telefon }), telefon).toEqual(["telefon"]);
+    }
+  });
+
+  it("öğretmen ve bilgisayar sayısı isteğe bağlıdır; yazıldıysa 1-9999 arası rakam olmalı", () => {
+    for (const alan of ["ogretmen", "bilgisayar"]) {
+      for (const deger of ["", "1", "18", "9999"]) {
+        expect(hatalar({ ...lisansHam, [alan]: deger }), `${alan} ${deger}`).toEqual([]);
+      }
+      for (const deger of ["0", "-3", "on iki", "100000", "2.5"]) {
+        expect(hatalar({ ...lisansHam, [alan]: deger }), `${alan} ${deger}`).toEqual([alan]);
+      }
+    }
   });
 });
 
 describe("epostaMesaji", () => {
-  it("alanları gövdeye koyar, uyarıyla başlar ve yanıt adresini taşır", () => {
-    const m = epostaMesaji({ ...girdi(), kurum: "Deneme Dershanesi" });
-    expect(m.konu).toBe("İletişim formu (ASDers)");
+  it("iletişim: konu seçimi ve programın yeri konuda; gövdede uyarı ve bütün alanlar", () => {
+    const m = epostaMesaji(girdi());
+    expect(m.konu).toBe(
+      "İletişim formu (ASDers: Kullanırken takıldım, Bilgisayara kurulu Çizelge'de)",
+    );
     expect(m.metin).toMatch(/^Siteden gelen yabancı ileti\./);
+    for (const satir of [
+      "Konu: Kullanırken takıldım",
+      "Ad: Ayşe",
+      "Dönüş adresi: ayse@example.com",
+      "Nerede açıyor: Bilgisayara kurulu Çizelge'de",
+      "Ekranda yazan: Lisans gerekli",
+      "Merhaba, bir sorum var.",
+    ]) {
+      expect(m.metin).toContain(satir);
+    }
+    expect(m.metin).not.toContain("Kurum:");
+    expect(m.yanitAdresi).toBe("ayse@example.com");
+  });
+
+  it("iletişim: ek sorular boşsa belli olur; başka konuda hiç yazılmaz", () => {
+    const bos = epostaMesaji(girdi({ ...gecerliHam, nerede: "", ekran: "" }));
+    expect(bos.konu).toBe("İletişim formu (ASDers: Kullanırken takıldım)");
+    expect(bos.metin).toContain("Nerede açıyor: seçilmedi");
+    expect(bos.metin).toContain("Ekranda yazan: yazılmadı");
+    const lisans = epostaMesaji(girdi({ ...gecerliHam, konu: "lisans" }));
+    expect(lisans.konu).toBe("İletişim formu (ASDers: Lisans ve fiyat)");
+    expect(lisans.metin).not.toContain("Nerede açıyor");
+  });
+
+  it("ürün kapalıyken konu satırı ve gövde konusuz ASDers iletisidir", () => {
+    const m = epostaMesaji(girdi({ ...gecerliHam, kurum: "Deneme Dershanesi" }, false));
+    expect(m.konu).toBe("İletişim formu (ASDers)");
     expect(m.metin).toContain("Ad: Ayşe\n");
     expect(m.metin).toContain("Kurum: Deneme Dershanesi");
-    expect(m.metin).toContain("Dönüş adresi: ayse@example.com");
-    expect(m.metin).toContain(gecerliHam.mesaj);
-    expect(m.yanitAdresi).toBe("ayse@example.com");
+    expect(m.metin).not.toMatch(/^Konu:/m);
   });
 
   it("konu satırı kullanıcının yazdığını taşımaz: ne ad ne kurum ne bağlantı", () => {
     const ad = "Kampanya https://kotu.example/x";
-    const m = epostaMesaji({ ...girdi(), ad, kurum: "www.kotu.example" });
+    const m = epostaMesaji(girdi({ ...gecerliHam, ad, kurum: "www.kotu.example" }, false));
     expect(m.konu).toBe("İletişim formu (ASDers)");
     expect(m.metin).toContain(`Ad: ${ad}`);
   });
 
   it("başlık enjeksiyonu: satır sonları gövde başında boşluğa çevrilir", () => {
-    const m = epostaMesaji({ ...girdi(), ad: "A\r\nBcc: x", adres: "a@b.example\nBcc: y" });
+    const temel = girdi();
+    if (temel.tur !== "iletisim") throw new Error("iletişim girdisi bekleniyor");
+    const m = epostaMesaji({ ...temel, ad: "A\r\nBcc: x", adres: "a@b.example\nBcc: y" });
     expect(m.yanitAdresi).toBeUndefined();
     expect(m.metin).toContain("Ad: A Bcc: x\n");
     expect(m.metin).toContain("Dönüş adresi: a@b.example Bcc: y");
   });
 
-  it("yön değiştiren ve denetim karakterleri ad, kurum ve mesajdan silinir; satır sonu kalır", () => {
-    const m = epostaMesaji({
-      ...girdi(),
-      ad: "A\u202Egpj\u2028exe\u0007\u200B",
-      kurum: "Ku\u202Erum",
-      mesaj: "bir\r\niki\u0007\u202E",
-    });
+  it("yön değiştiren ve denetim karakterleri silinir; gövdede satır sonu kalır", () => {
+    const m = epostaMesaji(
+      girdi({
+        ...gecerliHam,
+        ad: "A\u202Egpj\u2028exe\u0007\u200B",
+        kurum: "Ku\u202Erum",
+        mesaj: "bir\r\niki\u0007\u202E",
+      }),
+    );
     expect(m.metin).toContain("Ad: Agpj exe\n");
     expect(m.metin).toContain("Kurum: Kurum\n");
     expect(m.metin).toContain("bir\niki\n");
@@ -177,10 +300,34 @@ describe("epostaMesaji", () => {
   });
 
   it("telefon yanıt adresi olmaz, gövdede durur", () => {
-    const m = epostaMesaji({ ...girdi(), adres: "0532 000 00 00" });
+    const m = epostaMesaji(girdi({ ...gecerliHam, adres: "0532 000 00 00" }));
     expect(m.yanitAdresi).toBeUndefined();
     expect(m.metin).toContain("Dönüş adresi: 0532 000 00 00");
-    expect(m.metin).not.toContain("Kurum:");
+  });
+
+  it("lisans: konu sabit, yalnız öğretmen sayısı; kurum ve öbür alanlar gövdede", () => {
+    const m = epostaMesaji(
+      girdi({ ...lisansHam, telefon: "0532 000 00 00", mesaj: "İki şubemiz var." }),
+    );
+    expect(m.konu).toBe("Lisans isteği (ASDers Çizelge, 18 öğretmen)");
+    expect(m.metin).toContain("Kurum: Örnek Kurs");
+    expect(m.metin).toContain("Telefon: 0532 000 00 00");
+    expect(m.metin).toContain("Öğretmen sayısı: 18");
+    expect(m.metin).toContain("Bilgisayar sayısı: 3");
+    expect(m.metin).toContain("İki şubemiz var.");
+    expect(m.yanitAdresi).toBe("ayse@example.com");
+    const sade = epostaMesaji(girdi({ ...lisansHam, ogretmen: "", bilgisayar: "" }));
+    expect(sade.konu).toBe("Lisans isteği (ASDers Çizelge)");
+    expect(sade.metin).toContain("Telefon: yazılmadı");
+    expect(sade.metin).toContain("Öğretmen sayısı: yazılmadı");
+    expect(sade.metin).toContain("Bilgisayar sayısı: yazılmadı");
+  });
+
+  it("lisans: kurum adındaki satır sonu, yön karakteri ve bağlantı konuya girmez", () => {
+    const kurum = "A\r\nBcc: x\u202Egpj https://kotu.example/giris";
+    const m = epostaMesaji(girdi({ ...lisansHam, kurum, ogretmen: "" }));
+    expect(m.konu).toBe("Lisans isteği (ASDers Çizelge)");
+    expect(m.metin).toContain("Kurum: A Bcc: xgpj https://kotu.example/giris");
   });
 });
 

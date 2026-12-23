@@ -1,14 +1,18 @@
-// POST /api/iletisim: HTTP kenarı. İçeriği (form ya da JSON) ayrıştırır, çekirdeği (core/iletisim.ts)
-// çağırır ve sonucu JSON ya da JS'siz formlar için 303 yönlendirmesi olarak döndürür.
+// POST /api/iletisim: HTTP kenarı (iletişim formu ve lisans isteği). İçeriği (form ya da JSON) ayrıştırır,
+// çekirdeği (core/iletisim.ts) çağırır ve sonucu JSON ya da JS'siz formlar için 303 yönlendirmesi olarak
+// formun sayfasına döndürür. Ürün kapalıyken lisans isteği hiçbir yere gitmez.
 import {
   ayristir,
-  type Dil,
+  DONUS_YOLU,
   type Durum,
   dilSec,
   type IletisimPortlari,
   iletisimIsle,
   type Sonuc,
+  turSec,
+  type Yer,
 } from "../core/iletisim";
+import { urunlerBolumu } from "../core/urun";
 import { jsonYanit, yonlendir } from "../core/yanit";
 import type { Env } from "../env";
 import { type FetchIslevi, hizSiniri, postaci, turnstileDogrulayici } from "./adaptorler";
@@ -57,14 +61,22 @@ const jsonMu = (istek: Request): boolean =>
 const parca = ({ durum, alanlar }: Sonuc): string =>
   durum === "gecersiz" && alanlar?.[0] ? `${durum}-${alanlar[0]}` : durum;
 
+const sayfa = ({ dil, tur }: Yer): string => `/${dil}/${DONUS_YOLU[tur]}`;
+
 /** Yapılandırma ya da boyut hatası: form gönderen ham JSON görmez, "gönderilemedi" iletisine döner. */
-function ariza(istek: Request, kod: { durum: number; hata: string }): Response {
-  if (!jsonMu(istek)) return yonlendir("/tr/iletisim/#hata");
+function ariza(istek: Request, yer: Yer, kod: { durum: number; hata: string }): Response {
+  if (!jsonMu(istek)) return yonlendir(`${sayfa(yer)}#hata`);
   return jsonYanit(kod.durum, { hata: kod.hata });
 }
 
-function yanitla(istek: Request, dil: Dil, sonuc: Sonuc): Response {
-  if (!jsonMu(istek)) return yonlendir(`/${dil}/iletisim/#${parca(sonuc)}`);
+/** Ürün kapalıyken lisans isteği: lisans sayfası yok, form ana sayfadaki Ürünler bölümüne döner. */
+function kapali(istek: Request, yer: Yer): Response {
+  if (!jsonMu(istek)) return yonlendir(urunlerBolumu(yer.dil));
+  return jsonYanit(404, { hata: "kapali" });
+}
+
+function yanitla(istek: Request, yer: Yer, sonuc: Sonuc): Response {
+  if (!jsonMu(istek)) return yonlendir(`${sayfa(yer)}#${parca(sonuc)}`);
   const ek = sonuc.durum === "cok-fazla" ? { "retry-after": "60" } : {};
   return jsonYanit(DURUM_KODU[sonuc.durum], sonuc, ek);
 }
@@ -75,23 +87,35 @@ function kaynakUygun(istek: Request): boolean {
   return kaynak === null || kaynak === new URL(istek.url).origin;
 }
 
-export async function iletisimUcu(
-  istek: Request,
-  env: Env,
-  portlar?: IletisimPortlari,
-): Promise<Response> {
+export interface UcAyari {
+  /** Ürün sayfaları açık mı (lisans isteği yalnız açıkken kabul edilir). */
+  urunAcik: boolean;
+  portlar?: IletisimPortlari | undefined;
+}
+
+export async function iletisimUcu(istek: Request, env: Env, ayar: UcAyari): Promise<Response> {
   if (istek.method !== "POST") return jsonYanit(405, { hata: "yontem" }, { allow: "POST" });
   if (!kaynakUygun(istek)) return jsonYanit(403, { hata: "kaynak" });
-  const kurulu = portlar ?? portlariKur(env);
-  if (!kurulu) return ariza(istek, { durum: 503, hata: "yapilandirilmamis" });
-  const ham = await hamAlanlar(istek);
-  if (ham === undefined) return ariza(istek, { durum: 413, hata: "govde-cok-buyuk" });
   const anaDil = dilSec(env.ANA_DIL, "tr");
-  const ayrisma = ayristir(ham, anaDil);
-  if (ayrisma.tur === "honeypot") return yanitla(istek, ayrisma.dil, { durum: "gonderildi" });
-  if (ayrisma.tur === "gecersiz") {
-    return yanitla(istek, ayrisma.dil, { durum: "gecersiz", alanlar: ayrisma.alanlar });
+  const ham = await hamAlanlar(istek);
+  if (ham === undefined) {
+    return ariza(istek, { tur: "iletisim", dil: anaDil }, { durum: 413, hata: "govde-cok-buyuk" });
+  }
+  const ayrisma = ayristir(ham, anaDil, ayar.urunAcik);
+  if (ayrisma.tur === "red" && ayrisma.sonuc === "kapali") return kapali(istek, ayrisma.yer);
+  const kurulu = ayar.portlar ?? portlariKur(env);
+  if (!kurulu) {
+    const yer: Yer = { tur: turSec(ham.tur), dil: dilSec(ham.dil, anaDil) };
+    return ariza(istek, yer, { durum: 503, hata: "yapilandirilmamis" });
+  }
+  if (ayrisma.tur === "red") {
+    const sonuc: Sonuc =
+      ayrisma.sonuc === "honeypot"
+        ? { durum: "gonderildi" }
+        : { durum: "gecersiz", alanlar: ayrisma.alanlar };
+    return yanitla(istek, ayrisma.yer, sonuc);
   }
   const ip = istek.headers.get("cf-connecting-ip") ?? undefined;
-  return yanitla(istek, ayrisma.girdi.dil, await iletisimIsle(ayrisma.girdi, ip, kurulu));
+  const { girdi } = ayrisma;
+  return yanitla(istek, girdi, await iletisimIsle(girdi, ip, kurulu));
 }

@@ -6,7 +6,7 @@ import { yapmadiklari } from "./yapmaz";
 export const ana = {
   seoBaslik: "Dershane ve kurs ders programı hazırlama",
   seoAciklama:
-    "ASDers Çizelge; kurs, dershane ve etüt merkezinin ders programını dizer. Bir öğretmeni aynı saatte iki sınıfa koymaz. 7 gün deneyebilirsiniz, hesap açmanız gerekmez.",
+    "ASDers Çizelge; kurs, dershane ve etüt merkezinin ders programını dizer. Bir öğretmeni aynı saatte iki sınıfa koymaz. 7 gün deneyebilirsiniz, hesap gerekmez.",
   ilkEkran: {
     baslik: "Kursunuzun, dershanenizin ders programını ASDers Çizelge dizsin",
     alt: "Öğretmenleri, dersleri ve kimin ne zaman gelemediğini yazın. Çizelge dersleri haftaya yerleştirir, bir öğretmeni aynı saatte iki sınıfa koymaz.",
