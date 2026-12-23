@@ -77,6 +77,21 @@ export const ana = {
       ],
       sinir:
         "Çizelge PDF’yi kaydeder ve WhatsApp’ı ya da e-postayı açar; dosyayı ekleyip siz gönderirsiniz. Veliye de sınıfın PDF’sini siz ulaştırırsınız.",
+      /** Üç çıktı; `kime`: kâğıdın kime gittiği, tek cümle. */
+      ciktilar: {
+        carsaf: {
+          baslik: "Pano çarşafı",
+          kime: "Panoya asılır; kurumda herkes bütün sınıfların haftasına buradan bakar.",
+        },
+        sinif: {
+          baslik: "Sınıf kâğıdı",
+          kime: "O sınıfın kapısına asılır; öğrenciler kendi haftasını buradan okur.",
+        },
+        ogretmen: {
+          baslik: "Öğretmenin kâğıdı ve telefondaki PDF",
+          kime: "Öğretmene gider: kâğıdı elden verirsiniz ya da PDF’i WhatsApp veya e-postayla siz gönderirsiniz.",
+        },
+      },
     },
     excel: {
       baslik: "Excel’deki listenizi yeniden yazmayın",

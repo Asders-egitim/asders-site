@@ -1,10 +1,10 @@
 ---
-// Dört özellik bölümü; her birinin sözü en çok iki kısa paragraftır. Kâğıtlar bölümünde çarşaf sözün
-// yanında, öğretmen kâğıdı altında gönderme sözünün yanındadır.
+// Dört özellik bölümü; her birinin sözü en çok iki kısa paragraftır. Kâğıtlar bölümü üç çıktıyı
+// çerçeveleriyle ve kime gittiğiyle gösterir.
 import { ceviri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
-import EkranGoruntusu from "../EkranGoruntusu.astro";
 import Ozellik from "../Ozellik.astro";
+import Kagitlar from "./Kagitlar.astro";
 import TarayicidaAc from "./TarayicidaAc.astro";
 
 interface Props {
@@ -18,13 +18,8 @@ const o = ceviri(dil).cizelge.ana.ozellik;
   <div class="as-sayfa ana-ozellikler">
     <Ozellik dil={dil} {...o.degisiklik} gorsel="musaitlik" not />
     <Ozellik dil={dil} {...o.bugun} gorsel="bugun" />
-    <Ozellik dil={dil} baslik={o.kagit.baslik} metin={o.kagit.metin} gorsel="carsaf">
-      <div class="ana-ikili">
-        <p>{o.kagit.sinir}</p>
-        <EkranGoruntusu dil={dil} ad="kagit-ogretmen" />
-      </div>
-    </Ozellik>
-    <Ozellik dil={dil} {...o.excel} gorsel="excel-al" />
+    <Kagitlar dil={dil} />
+    <Ozellik dil={dil} {...o.excel} />
     <div class="ana-eylem">
       <a class="as-dugme as-dugme--buyuk" href={`/${dil}/cizelge/ozellikler/`}>{o.hepsi}</a>
       <TarayicidaAc dil={dil} />
