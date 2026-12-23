@@ -82,7 +82,7 @@ const sutunlar = [
     <main id="icerik" tabindex="-1"><slot /></main>
     <AltBilgi ad={t.altBilgi.etiket} telif={`© ${new Date().getFullYear()} ${site.marka}`} sutunlar={sutunlar}>
       <Fragment slot="imza">
-        {t.altBilgi.imza} <a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
+        {t.altBilgi.imza}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
       </Fragment>
     </AltBilgi>
   </body>
