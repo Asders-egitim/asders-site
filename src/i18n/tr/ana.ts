@@ -80,6 +80,7 @@ export const ana = {
       "Dershanenin işi okulunkinden ayrıdır. Hafta sonu ders vardır, öğretmen başka kurumda da çalışır, grup yalnız akşam gelebilir. Araçlarımızı bu düzeni bilerek hazırlıyoruz.",
       "İki kişilik küçük bir ekibiz. Bize yazdığınızda mesajınızı Alparslan Semiz okur ve kendisi yanıtlar.",
     ],
+    ad: "ASDers adı kurucuların baş harflerinden ve “ders” sözünden gelir.",
     imzalar: [
       { ad: "Adem Semiz", gorev: "Dershane sahibi" },
       { ad: "Alparslan Semiz", gorev: "Yazılımcı" },
