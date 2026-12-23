@@ -1,13 +1,13 @@
 ---
-// İletişim formu: paketin ortak kabuğu ve alanları. Betiksiz gönderim 303 ile bu sayfaya döner; betikle
-// fetch + JSON gider, sunucu hatasında yazılan metin kaybolmaz.
+// İletişim formu: paketin ortak kabuğu ve alanları. Betikle fetch + JSON gider, sunucu hatasında yazılan metin
+// kaybolmaz. Robot denetimi açılamazsa ya da betik kapalıysa paketin yedek yolu formun başında e-posta verir.
 import Alan from "@asders/tarz/astro/Alan.astro";
 import FormKabugu from "@asders/tarz/astro/FormKabugu.astro";
 import { EN_UZUN_MESAJ } from "@asders/tarz/form/denetim";
 import type { Durum } from "@asders/tarz/form/durumlar";
 import { ceviri } from "../i18n";
 import { siteAnahtari } from "../lib/form-bayragi";
-import { type Dil, epostaIle } from "../lib/site";
+import { type Dil, eposta, epostaIle } from "../lib/site";
 
 interface Props {
   dil: Dil;
@@ -33,6 +33,7 @@ const metinler = {
   balKovasi: t.balKovasi,
   jsGerekli: epostaIle(t.jsGerekli),
 };
+const yedek = { eposta, uyari: epostaIle(h.dogrulamaAcilmadi), konu: t.epostaKonusu };
 ---
 
 <FormKabugu
@@ -43,8 +44,8 @@ const metinler = {
   siteAnahtari={siteAnahtari}
   dil={dil}
   metinler={metinler}
+  yedek={yedek}
 >
-  <p class="as-not as-not--uyari" data-robot-yok hidden>{epostaIle(h.dogrulamaAcilmadi)}</p>
   <Alan ad="ad" kimlik="iletisim-ad" etiket={t.ad} otomatik="name" denetim="metin" bos={h.ad} enUzun={100} />
   <Alan ad="kurum" kimlik="iletisim-kurum" etiket={t.kurum} otomatik="organization" enUzun={150} />
   <Alan
@@ -54,6 +55,7 @@ const metinler = {
     otomatik="email"
     yardim={t.adresYardim}
     denetim="eposta-telefon"
+    kodlar={["iletisim-bos", "iletisim-yanlis"]}
     bos={h.iletisimBos}
     yanlis={h.iletisimYanlis}
     enUzun={200}
@@ -64,23 +66,3 @@ const metinler = {
     <a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.gizlilik}</a>
   </div>
 </FormKabugu>
-
-<script>
-  // Robot denetimi betiği (Turnstile) engellendiyse form gönderilemez: bunu baştan ve doğru cümleyle söyle.
-  window.addEventListener("load", () => {
-    const uyari = document.querySelector<HTMLElement>("[data-robot-yok]");
-    if (!uyari || "turnstile" in window) return;
-    uyari.hidden = false;
-    const durum = document.getElementById("dogrulama-hatasi");
-    if (durum) durum.textContent = uyari.textContent;
-  });
-
-  // Ekran klavyesi açıkken (alçak pencere) hata cümlesi görünümün altında kalmasın: paketin odakladığı ilk
-  // hatalı alan etiketi, kutusu ve hatasıyla ortaya kaydırılır. Bu davranış pakete taşınmalı.
-  const form = document.querySelector<HTMLFormElement>(".as-formkabugu form");
-  form?.addEventListener("submit", () => {
-    setTimeout(() => {
-      form.querySelector('[aria-invalid="true"]')?.closest(".as-alan")?.scrollIntoView({ block: "center" });
-    });
-  });
-</script>

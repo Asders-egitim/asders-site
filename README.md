@@ -48,8 +48,8 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
   `docs/adr/0003-seo-ve-i18n.md`. `tests/seo/dist.test.ts` derlenmiş `dist/` içinde bunların hepsini denetler.
 - Künye (`/tr/kunye/`) ve gizlilik (`/tr/gizlilik/`) `noindex`'tir ve haritada yoktur; metinler genel bir başlangıçtır, hukuki danışmanlık değildir:
   yayına almadan önce gözden geçirtin.
-- İletişim formu, güvenlik başlıkları ve CSP: `docs/adr/0004-worker-guvenlik-ve-form.md`. JavaScript'siz gönderim Turnstile
-  nedeniyle doğrulama hatası verir (sayfadaki not bunu söyler).
+- İletişim formu, güvenlik başlıkları ve CSP: `docs/adr/0004-worker-guvenlik-ve-form.md`. JavaScript kapalıyken ya da robot
+  denetimi açılamayınca "Gönder" gizlenir, formun başında e-posta adresi çıkar.
 - OG görseli `src/assets/og.png` (1200x630) kendi görselinle değiştirilir.
 
 ## Modüller

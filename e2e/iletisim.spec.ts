@@ -1,12 +1,15 @@
-// İletişim formu: alanlar, alanın altında hata, betiksiz dönüş ve betikli gönderimde metnin korunması.
+// İletişim formu: alanlar, alanın altında hata, yedek e-posta yolu ve betikli gönderimde metnin korunması.
 import { expect, type Page, test } from "@playwright/test";
 
 const YOL = "/tr/iletisim/";
 const MESAJ = "Uzunca yazılmış bir soru.";
+const TURNSTILE = "https://challenges.cloudflare.com/**";
 
 test.beforeEach(async ({ page }) => {
-  // Turnstile ağa bağlıdır; testler uca giden isteği kendileri yanıtlar.
-  await page.route("https://challenges.cloudflare.com/**", (yol) => yol.abort());
+  // Turnstile ağa bağlıdır; yerine boş bir eşi konur, testler uca giden isteği kendileri yanıtlar.
+  await page.route(TURNSTILE, (yol) =>
+    yol.fulfill({ contentType: "text/javascript", body: "window.turnstile = { reset() {} };" }),
+  );
 });
 
 const doldur = async (page: Page) => {
@@ -25,7 +28,13 @@ test("alanlar görünür; honeypot ve durum iletileri görünmez", async ({ page
   await expect(page.locator('button[type="submit"]')).toBeVisible();
   await expect(page.locator("#iletisim-web")).toBeHidden();
   await expect(page.locator("#gonderildi")).toBeHidden();
-  await expect(page.locator(`main a[href^="mailto:iletisim@"]`)).toHaveCount(2);
+  await expect(page.locator("[data-yedek-uyari]")).toBeHidden();
+  await expect(page.locator(`main a[href^="mailto:iletisim@"]:visible`)).toHaveCount(2);
+  await expect(page.locator(".as-formkabugu form")).toContainText("e-postayla gelir");
+  await expect(page.getByRole("link", { name: "Bilgileriniz nereye gider?" })).toHaveAttribute(
+    "href",
+    "/tr/gizlilik/",
+  );
 });
 
 test("boş gönderilmez; hatalar alanların altında yazar, odak ilk hatalı alanda", async ({
@@ -60,10 +69,30 @@ for (const [ad, doluAlanlar, hatali] of [
   });
 }
 
-test("robot denetimi engelliyse uyarı gönderimden önce çıkar", async ({ page }) => {
+test("robot denetimi engelliyse: uyarı baştan, 'Gönder' gizli, e-posta yazılanlarla dolu", async ({
+  page,
+}) => {
+  await page.route(TURNSTILE, (yol) => yol.abort());
+  let istek = 0;
+  await page.route("**/api/iletisim", (yol) => {
+    istek += 1;
+    return yol.fulfill({ status: 200, json: { durum: "gonderildi" } });
+  });
   await page.goto(YOL);
-  await expect(page.locator("[data-robot-yok]")).toBeVisible();
-  await expect(page.locator("[data-robot-yok]")).toContainText("Robot denetimi açılamadı");
+  const uyari = page.locator("[data-yedek-uyari]");
+  await expect(uyari).toBeVisible();
+  await expect(uyari).toContainText("Robot denetimi açılamadı");
+  await expect(page.locator('button[type="submit"]')).toBeHidden();
+  await page.locator("#iletisim-ad").fill("Deneme");
+  await page.locator("#iletisim-mesaj").fill(MESAJ);
+  const adres = new URL((await uyari.locator("a").getAttribute("href")) ?? "");
+  expect(adres.pathname).toMatch(/^iletisim@/);
+  expect(adres.searchParams.get("subject")).toBe("ASDers hakkında");
+  expect(adres.searchParams.get("body")).toBe(`Adınız ve soyadınız: Deneme\nMesajınız: ${MESAJ}`);
+  // Enter gizli düğmeyi de basar: istek gitmez, odak uyarıya döner.
+  await page.locator("#iletisim-ad").press("Enter");
+  await expect(uyari).toBeFocused();
+  expect(istek).toBe(0);
 });
 
 for (const [ad, yanit] of [
@@ -81,14 +110,31 @@ for (const [ad, yanit] of [
   });
 }
 
-test("robot denetimi açılamadıysa 'yeniden basın' denmez, e-posta söylenir", async ({ page }) => {
+test("sunucu robot denetimini geçirmezse ileti formun üstünde, yazılan durur", async ({ page }) => {
   await page.route("**/api/iletisim", (yol) =>
     yol.fulfill({ status: 403, json: { durum: "dogrulama-hatasi" } }),
   );
   await doldur(page);
-  await expect(page.locator("#dogrulama-hatasi")).toContainText("Robot denetimi açılamadı");
+  await expect(page.locator("#dogrulama-hatasi")).toBeFocused();
+  await expect(page.locator("#dogrulama-hatasi")).toContainText("Robot olmadığınız anlaşılamadı");
   await expect(page.locator("#iletisim-mesaj")).toHaveValue(MESAJ);
 });
+
+for (const kod of ["iletisim-bos", "iletisim-yanlis"]) {
+  test(`sunucu "${kod}" derse cümle adres alanının altında, odak alanda`, async ({ page }) => {
+    await page.route("**/api/iletisim", (yol) =>
+      yol.fulfill({ status: 400, json: { durum: "gecersiz", alanlar: [kod] } }),
+    );
+    await doldur(page);
+    await expect(page.locator("#iletisim-adres")).toBeFocused();
+    await expect(page.locator("#iletisim-adres")).toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator("#iletisim-adres-hata")).toBeVisible();
+    await expect(page.locator("#iletisim-adres-hata")).toHaveText(
+      (await page.locator(`#gecersiz-${kod}`).textContent())?.trim() ?? "",
+    );
+    await expect(page.locator(`#gecersiz-${kod}`)).toBeHidden();
+  });
+}
 
 test("başarılı gönderim JSON gider, form boşalır", async ({ page }) => {
   let govde: unknown;
@@ -102,16 +148,34 @@ test("başarılı gönderim JSON gider, form boşalır", async ({ page }) => {
   expect(govde).toMatchObject({ dil: "tr", ad: "Deneme" });
 });
 
-test.describe("JS kapalı gönderim", () => {
+test.describe("JS kapalı", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("sırlar yokken de ham JSON değil, sayfadaki ileti görünür", async ({ page }) => {
+  test("'Gönder' gizli; uyarı e-posta bağlantısını verir", async ({ page }) => {
     await page.goto(YOL);
-    await page.locator("#iletisim-ad").fill("Deneme");
-    await page.locator("#iletisim-adres").fill("0532 000 00 00");
-    await page.locator("#iletisim-mesaj").fill("Bu bir deneme mesajıdır, gönderilmemeli.");
-    await page.locator('button[type="submit"]').click();
-    await expect(page).toHaveURL(/\/tr\/iletisim\/#(hata|dogrulama-hatasi)$/);
+    await expect(page.locator('button[type="submit"]')).toBeHidden();
+    const uyari = page.locator("noscript p");
+    await expect(uyari).toContainText("JavaScript");
+    await expect(uyari.locator("a")).toHaveAttribute("href", /^mailto:iletisim@/);
+  });
+
+  test("düz POST sırlar yokken de ham JSON değil, sayfadaki iletiye döner", async ({
+    page,
+    request,
+  }) => {
+    const yanit = await request.post("/api/iletisim", {
+      form: {
+        dil: "tr",
+        ad: "Deneme",
+        adres: "0532 000 00 00",
+        mesaj: "Bu bir deneme mesajıdır, gönderilmemeli.",
+      },
+      maxRedirects: 0,
+    });
+    expect(yanit.status()).toBe(303);
+    const hedef = yanit.headers().location ?? "";
+    expect(hedef).toMatch(/\/tr\/iletisim\/#(hata|dogrulama-hatasi)$/);
+    await page.goto(hedef);
     await expect(page.locator(".as-durum:target")).toBeVisible();
   });
 });

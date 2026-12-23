@@ -27,8 +27,9 @@ yayınlamadan mesaj almak, gizliliği (adres toplayıcılar) ve operasyonu (SMTP
   başarılı görünülür ama hiçbir şey gönderilmez. Başka kaynaklı (Origin) POST 403, 20 KB üstü gövde 413'tür.
 - **Yapılandırma yoksa kapalı:** `CONTACT_TO` ya da `TURNSTILE_SECRET_KEY` yoksa uç 503 verir; yarım yapılandırmayla
   sessizce mesaj yutulmaz.
-- **JS gerektirir (bilinen sınır):** Turnstile belirteci JavaScript ile üretilir; JS kapalı tarayıcıda form görünür
-  ama gönderim doğrulama hatasıyla döner. Sayfadaki `noscript` notu bunu söyler.
+- **JS gerektirir (bilinen sınır):** Turnstile belirteci JavaScript ile üretilir. JS kapalıyken ya da denetim
+  betiği açılamadığında "Gönder" gizlenir ve formun başında e-posta adresi verilir (paketin `FormKabugu` `yedek`
+  yolu; betik açıksa bağlantı yazılanlarla dolu e-posta açar).
 - **Testler:** `@cloudflare/vitest-plugin` (workerd, ağ yok): Turnstile ve e-posta sahte, hız sınırı bağlamasının
   sahtesi; çekirdek ayrıca saf birim testlidir (kapsama eşiği `worker/core/` için).
 

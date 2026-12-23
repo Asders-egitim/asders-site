@@ -20,14 +20,17 @@ export const iletisim = {
     adres: "E-posta adresiniz ya da telefonunuz",
     adresYardim: "Yanıtı bu adrese ya da numaraya göndeririz.",
     mesaj: "Mesajınız",
-    bilgi: "Yazdıklarınızı size yanıt vermek için kullanırız.",
-    gizlilik: "Gizlilik",
+    bilgi:
+      "Yazdıklarınız ASDers'e (Adem ve Alparslan Semiz) e-postayla gelir. Size yanıt vermek için kullanırız.",
+    gizlilik: "Bilgileriniz nereye gider?",
     dugme: "Gönder",
     gonderiliyor: "Gönderiliyor",
     tesekkur:
       "Teşekkürler, mesajınız bize ulaştı. Verdiğiniz e-posta adresine ya da telefon numarasına yanıt vereceğiz.",
     yedekYol: "Form yerine e-posta da yazabilirsiniz:",
     balKovasi: "Bu alanı boş bırakın",
+    // Robot denetimi açılamayınca uyarıdaki e-posta bağlantısının konusu.
+    epostaKonusu: "ASDers hakkında",
     jsGerekli:
       "Tarayıcınızda JavaScript (sayfaların çalışması için gereken bir ayar) kapalı olduğu için form gönderilemiyor. {eposta} adresine yazın.",
     hata: {
