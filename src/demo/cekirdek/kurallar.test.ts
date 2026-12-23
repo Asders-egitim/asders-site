@@ -8,10 +8,7 @@ import { ornekHafta } from "./veri";
 
 /** Boş haftaya verilen dersleri koyar. */
 const hafta = (...yerler: [string, number, number][]): Durum =>
-  yerler.reduce<Durum>(
-    (d, [id, gun, saat]) => yerlestir(d, id, { gun, saat }),
-    bosalt(ornekHafta),
-  );
+  yerler.reduce<Durum>((d, [id, gun, saat]) => yerlestir(d, id, { gun, saat }), bosalt(ornekHafta));
 const yer = (gun: number, saat: number): Yer => ({ gun, saat });
 
 describe("engelBul", () => {

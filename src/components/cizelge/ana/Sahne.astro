@@ -1,18 +1,47 @@
 ---
-// İlk ekranın sahnesi: bilgisayar ekranında canlı örnek (yuva), yanında ya da altında öğretmenin PDF'i.
-// Yerleşim paketin `.as-sahne` düzenidir (1320 px ve üstünde yan yana); ölçekleme yoktur.
+// İlk ekranın sahnesi: ekran çerçevesinde uygulamanın canlı önizlemesi, yanında (1320 px ve üstü) ya da hemen
+// altında öğretmenin PDF'i. Çerçevenin içi yalnız uygulamadır; davet, yönerge, "Baştan başla", kurallar ve
+// notlar sitenin sesidir ve dışarıda durur. Ölçekleme yoktur.
 import Aygit from "@asders/tarz/astro/Aygit.astro";
 import { demoTr } from "../../../i18n/tr/cizelge/demo";
-import { cizelge } from "../../../lib/site";
+import Demo from "../Demo.astro";
 import Telefon from "./Telefon.astro";
 import "../../../styles/cizelge/sahne.css";
+import "../../../styles/cizelge/sahne-telefon.css";
+
+const t = demoTr.site;
 ---
-<div class="sahne as-sahne">
-  <div class="sahne-ekran" id="ornek">
-    <p class="sahne-davet">{demoTr.davet}</p>
-    <Aygit tur="ekran" baslik={cizelge.ad} ad={demoTr.ekranAdi}>
-      <slot />
-    </Aygit>
+<div class="sahne" id="ornek" data-demo role="group" aria-label={t.orneginAdi}>
+  <p class="sahne-davet" data-canli>{t.davet} <span class="sahne-dar">{t.kisaltmaVar}</span></p>
+  <Aygit tur="ekran" class="sahne-ekran">
+    <Demo />
+  </Aygit>
+  <div class="sahne-alt">
+    <p data-duruk>{t.yonerge.duruk}</p>
+    <p data-yonerge data-canli>{t.yonerge.once}</p>
+    <button type="button" class="as-dugme" data-bastan hidden>{t.bastan}</button>
   </div>
   <Telefon />
+  <div class="sahne-notlar">
+    <h3>{t.kurallarBaslik}</h3>
+    <ul class="sahne-kurallar">
+      {t.kurallar.map((k) => <li data-kural={k.tur} data-kim={k.kim}>{k.metin}</li>)}
+    </ul>
+    <p>{t.hepZaman}</p>
+    <p>{t.kisaltmalar}</p>
+    <p>{t.not}</p>
+  </div>
+  <p class="as-gorunmez" role="status" data-durum></p>
 </div>
+
+<script>
+  import { baslat } from "../../../demo/kenar";
+  import { telefonaYaz } from "../../../demo/telefon";
+
+  // Bağlama noktası: telefon önizlemesi sayfada varsa örneğin haftasını o da okur.
+  const kok = document.querySelector<HTMLElement>("[data-demo]");
+  const telefon = document.querySelector<HTMLElement>("[data-telefon]");
+  if (kok) {
+    baslat(kok, telefon ? telefonaYaz(telefon) : undefined);
+  }
+</script>

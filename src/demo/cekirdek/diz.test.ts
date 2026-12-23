@@ -38,9 +38,8 @@ const satir = (durum: Durum, sinif: string): string[] =>
   Array.from({ length: 6 }, (_, gun) =>
     BASLANGICLAR.map(
       (saat) =>
-        durum.dersler.find(
-          (d) => d.sinif.id === sinif && d.yer?.gun === gun && d.yer.saat === saat,
-        )?.ogretmen.soyad ?? "-",
+        durum.dersler.find((d) => d.sinif.id === sinif && d.yer?.gun === gun && d.yer.saat === saat)
+          ?.ogretmen.soyad ?? "-",
     ).join(" "),
   );
 
@@ -99,6 +98,15 @@ describe("diz", () => {
       "Esen Eren Acar",
       "Esen Eren -",
     ]);
+  });
+
+  it("her sınıfın günü 1. saatten başlar, iki dersin arasında boş yer kalmaz", () => {
+    const hafta = dizili();
+    for (const { id } of hafta.siniflar) {
+      for (const gun of satir(hafta, id)) {
+        expect(gun).toMatch(/^[^-]+$|^[^-]+( -)+$/);
+      }
+    }
   });
 
   it("50 ms'den kısa sürer", () => {

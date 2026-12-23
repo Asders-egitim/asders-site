@@ -1,139 +1,97 @@
 ---
-// Canlı dizme: örnek grubun haftası. Sunucu dizilmiş haftayı çizer (betiksiz hâl budur); betik dersleri
-// gizli depoya alıp kümelere sayar ve "Programı diz" düğmesini açar. Satır içi stil ve betik yoktur
-// (CSP). `sonra` yuvası kartın sonunda ürüne geçiş içindir; içeriğini sayfa verir.
+// Çerçevenin içi: ASDers Çizelge'nin "Program" ekranının (Sınıf görünümü) canlı önizlemesi. Yerleşimi,
+// renkleri ve sözleri uygulamanınkidir (ADR 0009); çalışmayan düğme çizilmez, sekme sırası süstür. Sunucu
+// dizilmiş haftayı çizer (betiksiz hâl); betik haftayı boşaltır ve "Programı diz"i açar. Satır içi stil ve
+// betik yoktur (CSP): renk `data-renk` ile gelir.
 import { diz } from "../../demo/cekirdek/diz";
-import { ornekSinif } from "../../demo/cekirdek/veri";
+import { bekleyenSaat } from "../../demo/cekirdek/kurallar";
+import { BLOK, ornekHafta } from "../../demo/cekirdek/veri";
 import { demoTr as t } from "../../i18n/tr/cizelge/demo";
-import "../../demo/demo.css";
-import "../../demo/demo-duzen.css";
-import "../../demo/demo-durum.css";
-import "../../demo/demo-isaret.css";
+import SahneIzgara from "./ana/SahneIzgara.astro";
+import SahneSimge from "./ana/SahneSimge.astro";
+import "../../demo/cz-belirtec.css";
+import "../../demo/cz-kabuk.css";
+import "../../demo/cz-soz.css";
+import "../../demo/cz-izgara.css";
+import "../../demo/cz-isaret.css";
 
-const hafta = diz(ornekSinif);
+const hafta = diz(ornekHafta);
 if (!hafta) {
-  throw new Error("örnek grup dizilemiyor");
+  throw new Error("örnek hafta dizilemiyor");
 }
-const { durum } = hafta;
-const gunler = Array.from({ length: durum.gunSayisi }, (_, gun) => gun);
-const satirlar = Array.from({ length: durum.saatSayisi }, (_, saat) => ({
-  saat,
-  gozler: gunler.map((gun) => ({
-    gun,
-    ders: durum.dersler.find((d) => d.yer?.gun === gun && d.yer.saat === saat),
-  })),
-}));
-const dersler = [...new Map(durum.dersler.map((d) => [d.ad, d])).values()].map((d) => ({
-  ...d,
-  sayi: durum.dersler.filter((x) => x.ad === d.ad).length,
-}));
-const renkler = new Map(dersler.map((d) => [d.ad, d.renk]));
+const u = t.uygulama;
+const saat = bekleyenSaat(ornekHafta);
+// Havuzda her sınıfın her dersi tek karttır; altındaki kâğıtlar haftadaki öbür saatleridir.
+const kartlar = [...new Map(ornekHafta.dersler.map((d) => [`${d.sinif.id}-${d.ogretmen.kod}`, d])).values()].map(
+  (d) => ({
+    ...d,
+    saat: BLOK * ornekHafta.dersler.filter((x) => x.sinif === d.sinif && x.ogretmen === d.ogretmen).length,
+  }),
+);
 ---
-<div class="demo-kap">
-  <div class="demo as-kagit" data-demo>
-    <div class="demo-tanit">
-      <h2 class="demo-baslik">{t.baslik}</h2>
-      <div class="demo-cumle">
-        <p data-duruk>{t.durukCumle}</p>
-        <p data-canli data-once hidden>{t.cumle}</p>
-        <p data-canli data-dizilince hidden>{t.dizildiCumle}</p>
+<div class="cz-kap">
+  <div class="cz">
+    <div class="cz-ust">
+      <p class="cz-ad" aria-hidden="true">{u.ad}</p>
+      <ul class="cz-sekmeler" aria-hidden="true">
+        {u.sekmeler.map((ad, i) => <li class:list={[{ "cz-acik": i === 0 }]}>{ad}</li>)}
+      </ul>
+      <button type="button" class="cz-dugme cz-simge" data-geri data-canli aria-label={u.geriAl} disabled>
+        <SahneSimge ad="geri" />
+      </button>
+    </div>
+    <div class="cz-serit">
+      <button type="button" class="cz-dugme cz-ana" data-dugme data-canli>
+        <SahneSimge ad="diz" />{u.diz}
+      </button>
+      <p class="cz-bitti" data-duruk><SahneSimge ad="tamam" />{u.bitti}</p>
+      <p class="cz-bitti" data-bitti data-canli hidden><SahneSimge ad="tamam" />{u.bitti}</p>
+    </div>
+    <div class="cz-cubuk" data-cubuk data-tur="sade">
+      <div class="cz-cubuk-ic">
+        <p data-duruk>{u.sonuc(saat)}</p>
+        <p data-cubuk-metni data-canli>{u.once}</p>
+        <button type="button" class="cz-dugme" data-vazgec hidden>{u.vazgec}</button>
+        <button type="button" class="cz-dugme" data-tamam hidden>{u.tamam}</button>
       </div>
     </div>
-    <div class="demo-kurallar">
-      <h3>{t.kurallarBaslik}</h3>
-      <ul>
+    <div class="cz-gunler" role="group" aria-label={u.gunSecici} data-canli>
+      <button type="button" class="cz-dugme cz-simge" data-onceki aria-label={u.onceki.yarim} aria-disabled="true">
+        <SahneSimge ad="onceki" />
+      </button>
+      <b data-aralik>{u.aralik(0, 2)}</b>
+      <button type="button" class="cz-dugme cz-simge" data-sonraki aria-label={u.sonraki.yarim}>
+        <SahneSimge ad="ileri" />
+      </button>
+      <span class="cz-gizli-sayi" data-gizli-sayi></span>
+    </div>
+    <div class="cz-izgaralar" data-izgaralar role="region" aria-label={t.site.orneginAdi} tabindex="0">
+      <SahneIzgara hafta={hafta} gunler={[0, 1, 2]} />
+      <SahneIzgara hafta={hafta} gunler={[3, 4, 5]} />
+    </div>
+    <p id="cz-klavye" class="as-gorunmez" data-canli>{t.okuyucu.klavye}</p>
+    <div class="cz-havuz">
+      <p data-duruk>{u.bitti}</p>
+      <p data-havuz-basi data-canli>{u.bekliyor(saat)}</p>
+      <ul data-bekleyen data-canli aria-label={u.havuzAdi}>
         {
-          t.kurallar.map((k) => (
-            <li data-kural={k.tur}>
-              {k.ders && (
-                <span class="as-kutu demo-rozet" data-renk={renkler.get(k.ders)} aria-hidden="true">
-                  {t.kisaltma(k.ders)}
-                </span>
-              )}
-              <span>{k.metin}</span>
+          kartlar.map((d) => (
+            <li class="cz-havuz-kart" data-renk={d.ogretmen.renk}>
+              <b>{d.ogretmen.kod}</b> {d.sinif.ad} <span>0/{d.saat}</span>
             </li>
           ))
         }
+        <li class="cz-havuz-kalan" hidden></li>
       </ul>
-    </div>
-    <button type="button" class="as-dugme as-dugme--birincil demo-dugme" data-dugme hidden>
-      {t.dugme.diz}
-    </button>
-    <div class="demo-yuva">
-      <ul class="demo-bekleyen" aria-label={t.bekleyenAdi}>
-        {
-          dersler.map((d) => (
-            <li class="as-kutu demo-kume" data-renk={d.renk} data-ad={d.ad}>
-              <span>{d.ad}</span> <span data-sayi>{d.sayi}</span>
-            </li>
-          ))
-        }
-      </ul>
-      <div class="demo-serit" data-serit>
-        <p role="status" data-durum><span data-ilk></span> <span data-sirada></span></p>
-        <button type="button" class="as-dugme" data-geri hidden>{t.dugme.geriAl}</button>
+      <div class="cz-bildirim" data-bildirim data-tur="bilgi" hidden>
+        <SahneSimge ad="bilgi" />
+        <p data-bildirim-metni></p>
+        <button type="button" class="cz-dugme" data-bildirim-geri>{u.geriAl}</button>
+        <button type="button" class="cz-dugme cz-simge" data-bildirim-kapat aria-label={u.kapat}>
+          <SahneSimge ad="kapat" />
+        </button>
       </div>
     </div>
-    <div class="demo-hafta">
-      <div class="demo-yapiskan" aria-hidden="true"><p data-yapiskan></p></div>
-      <table class="demo-izgara" data-izgara>
-        <caption class="as-gorunmez">{t.tabloAdi}</caption>
-        <thead>
-          <tr>
-            <th scope="col" class="demo-saat"><span class="as-gorunmez">{t.saatBasligi}</span></th>
-            {
-              gunler.map((gun) => (
-                <th scope="col" abbr={t.gunler[gun]}>
-                  <span class="demo-uzun">{t.gunler[gun]}</span>
-                  <span class="demo-kisa">{t.gunlerKisa[gun]}</span>
-                </th>
-              ))
-            }
-          </tr>
-        </thead>
-        <tbody>
-          {
-            satirlar.map(({ saat, gozler }) => (
-              <tr>
-                <th scope="row" class="demo-saat">{saat + 1}</th>
-                {gozler.map(({ gun, ders }) => (
-                  <td class="demo-goz" data-gun={gun} data-saat={saat}>
-                    {ders && (
-                      <div class="as-kutu demo-ders" data-renk={ders.renk} data-id={ders.id} data-ad={ders.ad}>
-                        <span class="demo-uzun">{ders.ad}</span>
-                        <span class="demo-kisa">{t.kisaltma(ders.ad)}</span>
-                        <small class="demo-uzun">{ders.ogretmen}</small>
-                      </div>
-                    )}
-                  </td>
-                ))}
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
-    {/* Kısaltmalar ızgaraya bitişiktir; ürüne geçiş çağrısı onlardan sonra gelir. */}
-    <ul class="demo-kisaltma" aria-label={t.kisaltmaAdi}>
-      {dersler.map((d) => (<li><b>{t.kisaltma(d.ad)}:</b> {d.ad}, {d.ogretmen}</li>))}
-    </ul>
-    {Astro.slots.has("sonra") && <div class="demo-sonra"><slot name="sonra" /></div>}
-    <div class="demo-notlar">
-      <p>{t.adNotu} {t.gunNotu}</p>
-      <p data-canli hidden>{t.renkNotu}</p>
-    </div>
-    <div data-depo hidden></div>
+    <div class="cz-hayalet" data-hayalet hidden aria-hidden="true"></div>
   </div>
 </div>
-
-<script>
-  import { baslat } from "../../demo/kenar";
-  import { telefonaYaz } from "../../demo/telefon";
-
-  // Bağlama noktası: telefon önizlemesi sayfada varsa örneğin haftasını o da okur.
-  const kok = document.querySelector<HTMLElement>("[data-demo]");
-  const telefon = document.querySelector<HTMLElement>("[data-telefon]");
-  if (kok) {
-    baslat(kok, telefon ? telefonaYaz(telefon) : undefined);
-  }
-</script>

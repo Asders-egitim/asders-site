@@ -1,0 +1,184 @@
+/* Bir ders eldeyken ızgaranın işaretleri. Uygulamadaki biçimler: boş ve uygun göz yeşil noktalı, dolu ve
+   yer değişebilir göz kalın sarı halkalı ve "!", konamayan göz taralı ya da kırmızı halkalı. Renk tek başına
+   anlam taşımaz: nokta, "!" ve tarama biçimdir; neden çubukta yazar. */
+
+/* Tutulan ders kendi yerinde: vurgu halkası. */
+.cz-izgara td[data-isaret="kaynak"] > .cz-kart {
+  outline: 3px solid var(--cz-accent);
+  outline-offset: -3px;
+}
+
+.cz-izgara tbody td[data-isaret="olur"] {
+  background-color: var(--cz-can-ok);
+  background-image: radial-gradient(circle, var(--cz-ok) 0 0.25rem, transparent 0.28125rem);
+  background-size: auto;
+}
+
+.cz-izgara tbody td[data-isaret="engel"] {
+  background-color: var(--cz-can-no);
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 6px,
+    color-mix(in srgb, var(--cz-bad) 28%, transparent) 6px 9px
+  );
+  background-size: auto;
+  cursor: not-allowed;
+}
+
+.cz-izgara td[data-isaret="takas"] > .cz-kart {
+  position: relative;
+  box-shadow: inset 0 0 0 3px var(--cz-warn);
+}
+
+.cz-izgara td[data-isaret="takas"] > .cz-kart::after {
+  content: "!";
+  position: absolute;
+  top: 0;
+  right: 0.375rem;
+  font-family: var(--cz-yazi);
+  font-size: calc(0.9231 * var(--cz-rem));
+  font-weight: 800;
+}
+
+.cz-izgara td[data-isaret="engel"] > .cz-kart {
+  box-shadow: inset 0 0 0 3px var(--cz-bad);
+}
+
+/* Koyu temada halka açık renktir; açık ders renginde de seçilsin diye içine ince koyu bir çizgi gelir. */
+:root[data-tema="koyu"] .cz-izgara td:is([data-isaret="takas"], [data-isaret="engel"]) > .cz-kart {
+  box-shadow:
+    inset 0 0 0 3px var(--cz-halka, var(--cz-bad)),
+    inset 0 0 0 4px var(--cz-on-color);
+}
+
+:root[data-tema="koyu"] .cz-izgara td[data-isaret="takas"] > .cz-kart {
+  --cz-halka: var(--cz-warn);
+}
+
+/* Üstünde durulan göz. */
+.cz-izgara tbody td[data-hedef]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 4px solid var(--cz-accent);
+  pointer-events: none;
+}
+
+.cz-izgara tbody td[data-hedef][data-isaret="olur"] {
+  background-color: var(--cz-drop-ok);
+}
+
+.cz-izgara tbody td[data-hedef][data-isaret="olur"]::after {
+  border-color: var(--cz-ok);
+}
+
+.cz-izgara tbody td[data-hedef][data-isaret="takas"]::after {
+  border-color: var(--cz-warn);
+}
+
+.cz-izgara tbody td[data-hedef][data-isaret="engel"] {
+  background-color: var(--cz-drop-bad);
+}
+
+.cz-izgara tbody td[data-hedef][data-isaret="engel"]::after {
+  border-color: var(--cz-bad);
+}
+
+/* Öbür sınıfların satırları bir adım geride durur: ders oraya konmaz. Yazı okunur kalır. */
+.sahne[data-tutuyor] .cz-izgara tbody tr:not([data-etkin]) .cz-kart {
+  background: color-mix(in srgb, var(--cz-renk) 55%, var(--cz-paper));
+}
+
+:root[data-tema="koyu"] .sahne[data-tutuyor] .cz-izgara tbody tr:not([data-etkin]) .cz-kart {
+  background: color-mix(in srgb, var(--cz-renk) 72%, var(--cz-paper));
+}
+
+.cz-izgara tbody td:focus-visible {
+  outline: 3px solid var(--cz-accent);
+  outline-offset: -3px;
+}
+
+.cz-izgara tbody td:focus-visible > .cz-kart {
+  outline: 3px solid var(--cz-accent);
+  outline-offset: -3px;
+}
+
+/* Üstte yapışan çubuk odaklanan gözü örtmesin. */
+.cz-izgara tbody td {
+  scroll-margin-block: calc(var(--cz-cubuk-boy) + 1rem) 1rem;
+}
+
+@media (hover: hover) {
+  .sahne[data-dizildi]:not([data-tutuyor]) .cz-izgara td:hover > .cz-kart {
+    outline: 2px solid var(--cz-accent);
+    outline-offset: 0;
+  }
+}
+
+/* Sürüklenen kartın hayaleti: imleci izler, alttaki gözü örtmez. */
+.cz-hayalet {
+  position: absolute;
+  z-index: 5;
+  inset: 0 auto auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.5rem;
+  height: 2.75rem;
+  border: 1px solid rgb(27 31 36 / 0.5);
+  background: var(--cz-renk);
+  box-shadow: var(--cz-golge);
+  color: var(--cz-on-color);
+  font-family: var(--cz-yazi-dar);
+  font-size: 1rem;
+  line-height: 1.15;
+  pointer-events: none;
+  translate: calc(var(--x, 0px) - 50%) calc(var(--y, 0px) - 50%);
+}
+
+.sahne:has(.cz-hayalet:not([hidden])) .cz {
+  cursor: grabbing;
+}
+
+/* Zorlanmış renklerde zemin ve gölge silinir: her şey kenar ve biçimle ayrılır. */
+@media (forced-colors: active) {
+  .cz-kart {
+    border: 1px solid CanvasText;
+  }
+
+  .cz-izgara tbody td {
+    border-color: GrayText;
+  }
+
+  .cz-izgara td[data-isaret="kaynak"] > .cz-kart {
+    border: 4px solid Highlight;
+  }
+
+  .cz-izgara tbody td[data-isaret="olur"]::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 0.375rem);
+    border-radius: 999px;
+    border: 0.375rem solid Highlight;
+  }
+
+  .cz-izgara td[data-isaret="takas"] > .cz-kart {
+    border: 3px solid Highlight;
+  }
+
+  .cz-izgara td[data-isaret="engel"] > .cz-kart {
+    border: 1px dashed GrayText;
+    color: GrayText;
+  }
+
+  .cz-izgara tbody td[data-hedef]::after {
+    border-color: Highlight;
+  }
+
+  .cz-hayalet {
+    border: 2px solid Highlight;
+    background: Canvas;
+  }
+}

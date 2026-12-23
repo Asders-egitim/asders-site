@@ -1,0 +1,91 @@
+/* Önizlemenin altındaki özet şeridi: üç kutu, örneğin ölçüsü ve ürüne geçiş. Sayfanın öbür bölümleriyle aynı hizadadır. */
+.as-bolum.ozet {
+  padding-block: var(--as-bosluk-6);
+}
+
+.ozet-kap {
+  display: grid;
+  gap: var(--as-bosluk-5) var(--as-bosluk-7);
+}
+
+.ozet-kutular {
+  display: grid;
+  gap: var(--as-bosluk-5);
+  padding: 0;
+  list-style: none;
+}
+
+.ozet :is(p, li) {
+  max-width: 40rem;
+  margin: 0;
+}
+
+.ozet h3 {
+  margin: 0;
+}
+
+.ozet-kutular li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--as-bosluk-2);
+  max-width: none;
+  padding-block-start: var(--as-bosluk-3);
+  border-block-start: 3px solid var(--as-vurgu);
+}
+
+/* Tek sütun: dokunmatikte düğme bloğu yazının yanına sıkışıp onu ezmesin. */
+.ozet-kendi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--as-bosluk-3);
+}
+
+.ozet-kendi h2 {
+  margin: 0;
+  font-size: var(--as-boy-5);
+}
+
+.ozet-fare [hidden] {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .ozet-fare {
+    display: none;
+  }
+}
+
+@media (min-width: 60rem) {
+  .ozet-kutular {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-column: 1 / -1;
+  }
+
+  .ozet-kap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Yan yana iki kart eşit boydadır: yarım kalan boşluk olmaz. */
+  .ozet-kap > :is(.ozet-olcek, .ozet-kendi) {
+    max-width: none;
+    padding: var(--as-bosluk-5);
+    border-radius: var(--as-kose-lg);
+    background: var(--as-arac);
+  }
+
+  .ozet-kap > .ozet-olcek {
+    align-content: center;
+  }
+}
+
+/* Hafta dizilince ürüne geçiş düğmesi dolu olur: sıradaki iş budur. */
+.ana-masa:has(.sahne[data-dizildi]) + .ozet .ozet-kendi .as-dugme {
+  --dugme-zemin: var(--as-vurgu);
+  --dugme-yazi: var(--as-vurgu-ustu);
+  --dugme-kenar: var(--as-vurgu);
+  --dugme-zemin-ustunde: var(--as-vurgu-koyu);
+  --dugme-kenar-ustunde: var(--as-vurgu-koyu);
+  --dugme-yazi-ustunde: var(--as-vurgu-ustu);
+}

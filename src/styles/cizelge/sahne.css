@@ -1,147 +1,189 @@
-/* Sahne: monitörde canlı örnek, yanında öğretmene gönderilecek PDF'in telefonu. Yerleşim ve çerçeveler
-   paketten (`.as-sahne`, `.as-aygit`); burada yalnız sütunlar, başlıklar ve telefonun içi. */
+/* Sahne: ekran çerçevesinde uygulamanın önizlemesi, yanında ya da altında öğretmenin PDF'i; çevresinde
+   sitenin sözleri. Çerçeveler paketten (`.as-aygit`), uygulamanın içi src/demo/cz-*.css'ten gelir. */
 
-/* İki sütun üstten hizalanır: telefonun başlığı "Dokunup deneyin" satırıyla aynı yerde durur, telefon
-   uzun monitörün dibine inmez. */
-.as-sahne.sahne {
-  align-items: start;
-}
-
-.sahne-ekran {
+/* İlk ekranın sözü, sahne ve özet şeridi aynı kapta, aynı sol kenarda durur. */
+.sahne-kap,
+.sahne {
   width: 100%;
-  min-width: 0;
+  max-width: var(--as-sayfa);
+  margin-inline: auto;
+  padding-inline: var(--as-kenar-boslugu);
 }
 
-/* Yüksek pencerede sahne ilk ekranın sözlerinden biraz ayrılır. */
-@media (min-height: 50rem) {
-  .as-sahne.sahne {
-    margin-block-start: var(--as-bosluk-3);
-  }
+.sahne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--as-bosluk-3) var(--as-bosluk-5);
+  margin-block-start: var(--as-bosluk-3);
+  scroll-margin-block-start: var(--as-bosluk-3);
 }
 
-/* Dar telefonda bölüm boşluğu daralır: ızgara gözü 320 px'te de 44 px'in altına inmez. */
-@media (max-width: 23.99rem) {
-  .as-sahne.sahne {
-    padding-inline: var(--as-bosluk-2);
-  }
-}
-
-/* Kutu sorgulu örnek içeriğine sarılamaz: monitör sütunun enini alır. */
-.sahne-ekran > .as-aygit {
+.sahne > .sahne-ekran {
   width: 100%;
-}
-
-.sahne-davet {
-  margin-block-end: var(--as-bosluk-1);
-  font-weight: 600;
-  line-height: var(--as-satir-siki);
-}
-
-/* Pencere çubuğu ince: ızgaranın gün başlıkları ilk ekranda kalır. */
-.sahne .as-aygit__baslik {
-  padding-block: var(--as-bosluk-1);
-}
-
-.sahne-telefon {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--as-bosluk-2);
-  width: 17.5rem;
-  max-width: 100%;
-}
-
-.sahne-telefon > .as-aygit {
-  width: 100%;
-  margin: 0;
-}
-
-/* Telefon boyunda çerçeve karta döner; kart okuma için biraz daha geniştir (paketle aynı ölçü). */
-@media (max-width: 39.99rem) {
-  .sahne-telefon {
-    width: min(100%, 20rem);
-  }
-}
-
-.sahne .sahne-telefon-baslik {
-  margin: 0;
-  font-family: var(--as-yazi-arac);
-  font-size: var(--as-boy-3);
-  font-weight: 600;
-}
-
-.sahne-telefon-soz {
   max-width: none;
+  margin: 0;
 }
 
-/* ------------------------------------------------ telefonun içi: PDF gibi düz liste */
-
-.telefon-pdf {
-  display: flex;
-  flex-direction: column;
-  gap: var(--as-bosluk-2);
-  font-size: var(--as-boy-3);
-  line-height: var(--as-satir-siki);
-}
-
-.telefon-pdf [hidden] {
+.sahne [hidden] {
   display: none;
 }
 
-.telefon-pdf :is(ol, ul) {
+.sahne-davet {
+  max-width: none;
+  margin: 0;
+  font-weight: 600;
+  line-height: var(--as-satir-siki);
+}
+
+.sahne-alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--as-bosluk-2) var(--as-bosluk-4);
+  min-height: 3rem;
+}
+
+.sahne-alt > p {
+  flex: 1 1 18rem;
+  max-width: 46rem;
+  margin: 0;
+}
+
+.sahne-notlar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--as-bosluk-2);
+}
+
+.sahne-notlar :is(h3, p, li) {
+  max-width: 52rem;
+  margin: 0;
+}
+
+.sahne-notlar h3 {
+  font-size: var(--as-boy-3);
+}
+
+.sahne-kurallar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--as-bosluk-2);
   padding: 0;
   list-style: none;
 }
 
-.telefon-pdf :is(p, li) {
-  max-width: none;
-  margin: 0;
+.sahne-kurallar li {
+  padding: var(--as-bosluk-1) var(--as-bosluk-3);
+  border: 1px solid var(--as-cizgi-koyu);
+  border-radius: var(--as-kose-md);
+  background: var(--as-kagit);
 }
 
-.telefon-ad {
-  font-weight: 700;
+/* Ret anında çiğnenecek kural: kalın kenar ve zemin (yalnız renk değil). */
+.sahne-kurallar li[data-etkin] {
+  border-color: var(--as-engel);
+  outline: 2px solid var(--as-engel);
+  background: var(--as-engel-zemin);
+  color: var(--as-engel-murekkep);
+  font-weight: 600;
 }
 
-.telefon-hafta,
-.telefon-hafta ol {
-  display: flex;
-  flex-direction: column;
-  gap: var(--as-bosluk-3);
+/* Dar telefonda bölüm boşluğu daralır: gözlere yer kalır. */
+@media (max-width: 23.99rem) {
+  .sahne {
+    padding-inline: var(--as-bosluk-2);
+  }
 }
 
-.telefon-hafta > ol > li {
-  display: flex;
-  flex-direction: column;
-  gap: var(--as-bosluk-2);
+@media (min-width: 40rem) {
+  .sahne-dar {
+    display: none;
+  }
+
+  /* Telefon ızgaranın hemen altında, sözü ve kurallar yanında. */
+  .sahne {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto 1fr;
+    grid-template-areas:
+      "davet davet"
+      "ekran ekran"
+      "alt alt"
+      "telefon tbaslik"
+      "telefon tsoz"
+      "telefon notlar";
+  }
+
+  .sahne-davet {
+    grid-area: davet;
+  }
+
+  .sahne > .sahne-ekran {
+    grid-area: ekran;
+  }
+
+  .sahne-alt {
+    grid-area: alt;
+  }
+
+  .sahne > .sahne-telefon {
+    grid-area: telefon;
+  }
+
+  .sahne-telefon-baslik {
+    grid-area: tbaslik;
+  }
+
+  .sahne-telefon-soz {
+    grid-area: tsoz;
+  }
+
+  .sahne-notlar {
+    grid-area: notlar;
+  }
 }
 
-.telefon-hafta > ol > li > p {
-  padding: var(--as-bosluk-1) var(--as-bosluk-2);
-  border: 1px solid var(--as-cizgi);
-  background: var(--as-arac);
-  font-weight: 700;
+@media (min-width: 82.5rem) {
+  .sahne-kap,
+  .sahne {
+    max-width: 82.5rem;
+    padding-inline: var(--as-bosluk-5);
+  }
+
+  /* Yan yana: telefon ekranın boyundadır, üstleri ve altları aynı hizadadır. */
+  .sahne {
+    grid-template-columns: minmax(0, 1fr) 18.75rem;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "davet tbaslik"
+      "ekran telefon"
+      "alt tsoz"
+      "notlar tsoz";
+  }
+
+  .sahne > .sahne-telefon {
+    align-self: stretch;
+  }
+
+  .sahne > .sahne-telefon > .as-aygit__govde {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .sahne > .sahne-telefon .as-aygit__ic {
+    flex: 1;
+  }
+
+  .sahne > .sahne-telefon-soz {
+    max-width: 18.75rem;
+  }
 }
 
-.telefon-hafta ul {
-  display: flex;
-  flex-direction: column;
-  gap: var(--as-bosluk-2);
-}
-
-/* Soldaki çizgi dersi ayırır; saat ve sınıf dar ekranda alt alta iner. */
-.telefon-hafta ul > li {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--as-bosluk-3);
-  padding-inline-start: var(--as-bosluk-2);
-  border-inline-start: 4px solid var(--as-vurgu);
-}
-
-/* Betik var ama henüz çalışmadı: dizilmiş hâl bir an görünüp kaybolmasın. Betiksizde dolu hâl kalır ve
-   "dokunup deneyin" denmez. */
-@media (scripting: enabled) {
-  .telefon-pdf:not([data-hazir]) .telefon-hafta {
-    visibility: hidden;
+@media (min-width: 106.25rem) {
+  .sahne-kap,
+  .sahne {
+    max-width: 97.5rem;
   }
 }
 
@@ -151,9 +193,9 @@
   }
 }
 
-/* Örnek basılmaz (demo-duzen.css): çerçeveler ve telefon da basılmaz, boş kutu kalmaz. */
+/* Örnek basılmaz: boş çerçeve kalmaz. */
 @media print {
-  .as-sahne.sahne {
+  .sahne {
     display: none;
   }
 }
