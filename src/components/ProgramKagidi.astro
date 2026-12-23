@@ -1,6 +1,7 @@
 ---
 // Okunur küçük bir ders programı kâğıdı (HTML tablo, resim değil): sınıf adı, günler, ders kutuları,
-// bir kural satırı ve resim altı.
+// bir kural satırı ve resim altı. Kâğıt dar kalınca (kapsayıcı sorgusu) günler ve dersler kısalır, öğretmen
+// adları tablonun altındaki listeye iner; tam adlar ekran okuyucuya gizli metin olarak kalır.
 import { ceviri } from "../i18n";
 import type { Dil } from "../lib/site";
 
@@ -17,7 +18,14 @@ const ders = (kimlik: string) => t.dersler[kimlik as keyof typeof t.dersler];
     <table>
       <caption>{t.sinif}</caption>
       <thead>
-        <tr>{t.gunler.map((gun) => <th scope="col">{gun}</th>)}</tr>
+        <tr>
+          {t.gunler.map((gun) => (
+            <th scope="col" abbr={gun.ad}>
+              <span class="uzun">{gun.ad}</span>
+              <span class="kisa" aria-hidden="true">{gun.kisa}</span>
+            </th>
+          ))}
+        </tr>
       </thead>
       <tbody>
         {
@@ -25,8 +33,9 @@ const ders = (kimlik: string) => t.dersler[kimlik as keyof typeof t.dersler];
             <tr>
               {satir.map(ders).map((d) => (
                 <td class="as-kutu" data-renk={d.renk}>
-                  <span>{d.ad}</span>
-                  <small>{d.hoca}</small>
+                  <span class="uzun">{d.ad}</span>
+                  <span class="kisa" aria-hidden="true">{d.kisa}</span>
+                  <small class="uzun">{d.hoca}</small>
                 </td>
               ))}
             </tr>
@@ -34,6 +43,13 @@ const ders = (kimlik: string) => t.dersler[kimlik as keyof typeof t.dersler];
         }
       </tbody>
     </table>
+    <ul class="kisaltmalar">
+      {Object.values(t.dersler).map((d) => (
+        <li>
+          <b>{d.kisa}:</b> {d.ad}, {d.hoca}
+        </li>
+      ))}
+    </ul>
     <p class="as-not">{t.kural}</p>
   </div>
   <figcaption class="as-soluk">{t.resimAlti}</figcaption>
@@ -42,6 +58,7 @@ const ders = (kimlik: string) => t.dersler[kimlik as keyof typeof t.dersler];
 <style>
   .program {
     display: grid;
+    container-type: inline-size;
     gap: var(--as-bosluk-3);
     min-width: 0;
   }
@@ -67,7 +84,7 @@ const ders = (kimlik: string) => t.dersler[kimlik as keyof typeof t.dersler];
   }
 
   th {
-    overflow: hidden;
+    position: relative;
     padding: 0 2px;
     font-size: var(--as-boy-3);
     font-weight: 600;
@@ -76,16 +93,21 @@ const ders = (kimlik: string) => t.dersler[kimlik as keyof typeof t.dersler];
 
   /* Hücre kendisi kutudur: tablo düzeni korunur (paketin .as-kutu flex düzeni hücreye uygulanmaz). */
   td.as-kutu {
+    position: relative;
     display: table-cell;
     height: 3.75rem;
     padding: var(--as-bosluk-1) 3px;
-    overflow-wrap: anywhere;
     vertical-align: middle;
   }
 
   td span,
   td small {
     display: block;
+  }
+
+  .program .kisa,
+  .kisaltmalar {
+    display: none;
   }
 
   /* Öğretmen adı kesilmez, gerekirse alt satıra iner. */
@@ -104,6 +126,44 @@ const ders = (kimlik: string) => t.dersler[kimlik as keyof typeof t.dersler];
 
     td.as-kutu {
       padding-inline: var(--as-bosluk-2);
+    }
+  }
+
+  /* Dar kâğıt: kutuda yalnız ders kısaltması; hiçbir sözcük ortasından bölünmez. */
+  @container (max-width: 27.99rem) {
+    .program .uzun {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .program .kisa {
+      display: block;
+    }
+
+    th,
+    td.as-kutu {
+      text-align: center;
+    }
+
+    td.as-kutu {
+      height: 2.75rem;
+    }
+
+    .kisaltmalar {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+      gap: var(--as-bosluk-1) var(--as-bosluk-4);
+      margin: 0;
+      padding: 0 3px;
+      list-style: none;
+    }
+
+    .kisaltmalar li {
+      margin: 0;
     }
   }
 </style>
