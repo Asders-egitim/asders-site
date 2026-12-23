@@ -135,7 +135,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Yalnız değişenler",
-        "Programı daha önce Çizelge’den gönderdiyseniz, o günden beri programı değişen öğretmenleri seçip yalnız onlara yenisini gönderebilirsiniz.",
+        "Programı daha önce ASDers Çizelge’den gönderdiyseniz, o günden beri programı değişen öğretmenleri seçip yalnız onlara yenisini gönderebilirsiniz.",
       ],
       [
         "Veliye",

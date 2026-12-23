@@ -1,17 +1,17 @@
-// Yardım: "Çizelge kurumuma uyar mı?" soruları.
+// Yardım: "ASDers Çizelge kurumuma uyar mı?" soruları.
 import { lisans } from "./lisans";
 import { yapmadiklari } from "./yapmaz";
 import type { YardimBolumu } from "./yardim-tip";
 
 export const uyarMi: YardimBolumu = {
   kimlik: "uyar-mi",
-  baslik: "Çizelge kurumuma uyar mı?",
+  baslik: "ASDers Çizelge kurumuma uyar mı?",
   giris:
     "Haftalık sabit grup dersi veren kurs, dershane ve etüt merkezine uyar; seçmeli dersi ve grup bölmesi olmayan okula da. Hafta sonu dersleri ve başka kurumda da çalışan öğretmenler sorun değil.",
   sorular: [
     {
       kimlik: "neyi-yapmaz",
-      soru: "Çizelge neyi yapmaz?",
+      soru: "ASDers Çizelge neyi yapmaz?",
       yanit: ["Denemeden önce bilin; işiniz bunlardan birine bağlıysa Çizelge size uymayabilir."],
       sirasiz: true,
       maddeler: yapmadiklari,
@@ -36,12 +36,12 @@ export const uyarMi: YardimBolumu = {
       kimlik: "okul",
       soru: "Okulda da kullanılır mı?",
       yanit: [
-        "Ders günlerini siz seçersiniz: Türkçe kullanımda yeni okul salıdan pazara hazır gelir, pazartesiden cumaya da yapabilirsiniz. Lise ve ortaokul için hazır ders saatleri vardır. Ama Çizelge sınıfları birleştirmez ve gruplara bölmez. Seçmeli ders, iki öğretmenli ders ve ortak laboratuvar düzenlemez; nöbet çizelgesi yapmaz. Okulunuzun haftası bunlara bağlıysa uygun değildir.",
+        "Ders günlerini siz seçersiniz: Türkçe kullanımda yeni okul salıdan pazara hazır gelir, pazartesiden cumaya da yapabilirsiniz. Lise ve ortaokul için hazır ders saatleri vardır. Ama ASDers Çizelge sınıfları birleştirmez ve gruplara bölmez. Seçmeli ders, iki öğretmenli ders ve ortak laboratuvar düzenlemez; nöbet listesi de hazırlamaz. Okulunuzun haftası bunlara bağlıysa size uygun değildir.",
       ],
     },
     {
       kimlik: "buyuk-okul",
-      soru: "Büyük bir okulum var, Çizelge yeter mi?",
+      soru: "Büyük bir okulum var, ASDers Çizelge yeter mi?",
       yanit: [
         "En büyük denememiz 40 öğretmen ve 24 sınıftı. Seçmeli ders, grup bölme ve nöbet yoktur; okulunuzun haftası bunlara bağlıysa Çizelge uymaz.",
       ],

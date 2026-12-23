@@ -8,16 +8,16 @@ const bolumler: readonly Bolum[] = [...dizmeBolumleri, ...kagitBolumleri];
 export const ozellikler = {
   seoBaslik: "Özellikler",
   seoAciklama:
-    "Çizelge dersleri nasıl dizer, gelmeyen öğretmenin yerine kimi önerir, Excel’den listeyi nasıl alır, hangi kâğıtları basar: hepsi bu sayfada.",
+    "ASDers Çizelge dersleri nasıl dizer, gelmeyen öğretmenin yerine kimi önerir, Excel’den listeyi nasıl alır, hangi kâğıtları basar: hepsi bu sayfada.",
   baslik: "Özellikler",
   giris:
-    "Tırnak içindekiler, Çizelge’de göreceğiniz düğmelerin ve sekmelerin (ekranın üstündeki bölüm başlıklarının) adlarıdır.",
+    "Tırnak içindekiler, ASDers Çizelge’de göreceğiniz düğmelerin ve sekmelerin (ekranın üstündeki bölüm başlıklarının) adlarıdır.",
   icindekiler: "Bu sayfadaki bölümler",
-  yapmaz: "Çizelge neyi yapmaz?",
+  yapmaz: "ASDers Çizelge neyi yapmaz?",
   don: "İçindekilere dön",
   bolumler,
   kapanis: {
     baslik: "Kendi sınıflarınızla deneyin",
-    ikinci: "Çizelge neyi yapmaz?",
+    ikinci: "ASDers Çizelge neyi yapmaz?",
   },
 };

@@ -3,7 +3,7 @@
 import type { Madde } from "./madde";
 
 export const yapmadiklari: readonly Madde[] = [
-  ["Nöbet çizelgesi", "yapmaz."],
+  ["Nöbet listesi", "hazırlamaz."],
   [
     "Grubu bölme ve seçmeli ders",
     "iki sınıfı birleştirmez, bir sınıfı gruplara bölmez, seçmeli ders düzenlemez. Her dersin bir sınıfı, bir öğretmeni olur.",
