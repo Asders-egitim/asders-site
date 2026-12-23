@@ -1,6 +1,7 @@
 // Worker bağlama noktası (tek yer): ürün ayarını okur, yönlendiriciyi çağırır ve HER yanıta güvenlik
 // başlıklarını (CSP dahil) uygular. Saf mantık worker/core/ altındadır.
 import yapilandirma from "../site.config.json";
+import { dizinDisi } from "./core/onizleme";
 import type { Env } from "./env";
 import { guvenlikBasliklari } from "./guvenlik";
 import { yonlendirici } from "./yonlendirici";
@@ -15,6 +16,7 @@ const urunAcik =
 
 export default {
   async fetch(istek: Request, env: Env): Promise<Response> {
-    return guvenlikBasliklari(await yonlendirici(istek, env, urunAcik));
+    const yanit = guvenlikBasliklari(await yonlendirici(istek, env, urunAcik));
+    return env.ONIZLEME === "evet" ? dizinDisi(yanit) : yanit;
   },
 } satisfies ExportedHandler<Env>;

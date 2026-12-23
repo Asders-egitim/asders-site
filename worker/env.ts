@@ -7,6 +7,10 @@ export interface Env {
   ALAN_ADI: string;
   /** "evet" ise http istekleri https'e çevrilir (wrangler vars; yerel `wrangler dev` için "hayir" verilir). */
   HTTPS_ZORLA?: string;
+  /** "evet" ise önizleme ortamı: her yanıt dizin dışı (core/onizleme.ts). Yalnız `env.onizleme`. */
+  ONIZLEME?: string;
+  /** E-posta göndereninin alan adı; verilmezse `ALAN_ADI` (önizlemede alt alanda Email Routing yok). */
+  POSTA_ALANI?: string;
   /** Ana dil (wrangler vars; form dönüş adresi için). */
   ANA_DIL: string;
   /** Cloudflare Email Routing `send_email` bağlaması (doğrulanmış alıcıya gönderir). */
