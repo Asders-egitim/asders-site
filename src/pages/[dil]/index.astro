@@ -50,6 +50,16 @@ const veri = jsonLd({
         <p>{t.urunler.giris}</p>
       </div>
       {site.urunler.map((urun) => <UrunKarti dil={dil} urun={urun} />)}
+      <div class="sirada">
+        <h3>{t.urunler.sirada.baslik}</h3>
+        <ul>
+          {t.urunler.sirada.adlar.map((ad) => (
+            <li>
+              <span>{ad}</span> <span class="as-soluk">{t.urunler.sirada.durum}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -71,7 +81,7 @@ const veri = jsonLd({
         {t.biz.imzalar.map((imza) => (
           <li>
             <span class="ad">{imza.ad}</span>
-            {"gorev" in imza && <span class="as-soluk">{imza.gorev}</span>}
+            <span class="as-soluk">{imza.gorev}</span>
           </li>
         ))}
       </ul>
@@ -137,6 +147,32 @@ const veri = jsonLd({
   .baslikli {
     display: grid;
     gap: var(--as-bosluk-4);
+  }
+
+  /* Hazırlanan ürünler: kart değil, düz liste. */
+  .sirada {
+    max-width: var(--as-sayfa-dar);
+  }
+
+  .sirada h3 {
+    margin-bottom: var(--as-bosluk-3);
+    font-size: var(--as-boy-4);
+  }
+
+  .sirada ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sirada li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--as-bosluk-1) var(--as-bosluk-5);
+    margin: 0;
+    padding-block: var(--as-bosluk-3);
+    border-top: 1px solid var(--as-cizgi);
   }
 
   /* Not de öbür metinler gibi sade yazıyla (tarz ilkesi "İki yazı tipi"). */

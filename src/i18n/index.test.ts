@@ -21,11 +21,19 @@ describe("i18n", () => {
     }
   });
 
-  it("tek kesme biçimi; okullar için söz verilmez", () => {
+  it("tek kesme biçimi; kurucuya sahiplik sözü ve bırakılan ad yok", () => {
     for (const metin of degerler(ceviri("tr"))) {
       expect(metin).not.toMatch(/(?<=[\p{L}\p{N}])'(?=\p{L})|‘/u);
-      expect(metin).not.toMatch(/okullar/i);
+      expect(metin).not.toMatch(/dershane sahibi|dershaneci|derzaman/i);
     }
+  });
+
+  it("marka okulları da kapsar; ürün sözü kendi dar kapsamını yazar", () => {
+    const { ana, altBilgi, semaAciklama } = ceviri("tr");
+    for (const soz of [ana.ilkEkran.baslik, ana.seoBaslik, altBilgi.imza, semaAciklama]) {
+      expect(soz).toMatch(/okullar, kurslar ve dershaneler/i);
+    }
+    expect(site.urunler[0]?.metin).toContain("seçmeli dersi ve grup bölmesi olmayan okullarda");
   });
 
   it("hiçbir söz bırakılan adı ya da ayrı bir ürün sitesini anmaz", () => {

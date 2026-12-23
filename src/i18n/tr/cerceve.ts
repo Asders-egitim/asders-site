@@ -12,14 +12,14 @@ export const cerceve = {
   },
   altBilgi: {
     etiket: "Alt bilgi",
-    imza: "ASDers; kurs, dershane ve etüt merkezleri için bilgisayar programları yapar.",
+    imza: "ASDers; okullar, kurslar ve dershaneler için bilgisayar programları yapar.",
     urunler: "Ürünler",
     marka: "ASDers",
     kunye: "Künye",
     gizlilik: "Gizlilik",
   },
   ogAlt:
-    "ASDers yazısı, altında “Kurs, dershane ve etüt merkezleri için yazılım” ve “İlk ürün: ASDers Çizelge, haftalık ders programı” satırları",
+    "ASDers yazısı, altında “Okullar, kurslar ve dershaneler için eğitim yazılımları”, “Bir öğretmen ile yazılımcı oğlu kurdu” ve “İlk ürün: ASDers Çizelge, haftalık ders programı” satırları",
   semaAciklama:
-    "Kurs, dershane ve etüt merkezleri için bilgisayar programları yapan marka. Kurucuları Adem Semiz ve Alparslan Semiz. İlk ürünü haftalık ders programı dizen ASDers Çizelge.",
+    "Okullar, kurslar ve dershaneler için bilgisayar programları yapan marka. Kurucuları Adem Semiz ve Alparslan Semiz. İlk ürünü haftalık ders programı dizen ASDers Çizelge.",
 };
