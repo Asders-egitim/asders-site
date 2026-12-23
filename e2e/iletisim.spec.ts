@@ -49,6 +49,20 @@ test("boş gönderilmez; hatalar alanların altında yazar, odak ilk hatalı ala
   await expect(page).toHaveURL(YOL);
 });
 
+test("sınır sözü boş canlı bölgeye yazılır; hatalı gönderim tek cümleyle duyurulur", async ({
+  page,
+}) => {
+  await page.goto(YOL, { waitUntil: "domcontentloaded" });
+  const soz = page.locator("#iletisim-mesaj-sinir");
+  await expect(soz).toBeHidden();
+  await expect(soz).toHaveAttribute("role", "status");
+  await page.locator("#iletisim-mesaj").fill("m".repeat(4600));
+  await expect(soz).toBeVisible();
+  await page.locator('button[type="submit"]').click();
+  await expect(page.locator("[data-ozet]")).toHaveText("2 alan eksik ya da yanlış.");
+  await expect(page.locator('[role="alert"]')).toHaveCount(0);
+});
+
 // Ekran klavyesi açık telefon: görünüm alanı 400 px. İlk hatalı alan hata cümlesiyle birlikte görünür.
 for (const [ad, doluAlanlar, hatali] of [
   ["her şey boş", [], "ad"],
