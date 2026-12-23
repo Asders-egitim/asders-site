@@ -1,7 +1,11 @@
 {
   "surum": "",
   "tarih": "",
-  "gecmis": [{ "surum": "6.1", "tarih": "" }, { "surum": "6.0", "tarih": "" }],
+  "gecmis": [
+    { "surum": "7.0", "tarih": "" },
+    { "surum": "6.0", "tarih": "2026-12-23" },
+    { "surum": "5.0", "tarih": "2026-12-22" }
+  ],
   "dosyalar": [
     {
       "kimlik": "windows",

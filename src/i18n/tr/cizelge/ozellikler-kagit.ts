@@ -1,5 +1,6 @@
 // Özellikler: listeler, gün ve saatler, kâğıtlar, saklama, erişilebilirlik, dil ve ölçek.
 import type { Bolum } from "./ozellik-tip";
+import { gelecekEki } from "./surum-sozu";
 
 export const kagitBolumleri: readonly Bolum[] = [
   {
@@ -25,7 +26,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
     ],
     son: [
-      "Bir derse iki öğretmen yazılmaz, sınıf gruplara bölünmez ve derslik derse göre seçilmez.",
+      "Bir derse iki öğretmen yazılmaz, sınıf gruplara bölünmez ve derslik derse göre seçilmez. Spor salonu ve laboratuvar gibi ortak yerler ayrıca aranmaz.",
     ],
   },
   {
@@ -198,7 +199,7 @@ export const kagitBolumleri: readonly Bolum[] = [
     baslik: "Beş dilde kullanılır",
     son: [
       "Çizelge Türkçe, İngilizce, Almanca, İspanyolca ve Fransızca çalışır. Kâğıtlar da seçtiğiniz dilde çıkar; kendi yazdığınız adlar çevrilmez. Yurt dışındaki bir kurs, haftanın istediği günlerini seçip Çizelge’yi kendi dilinde kullanabilir.",
-      "Dil, ilk açılışta cihazınızın dilidir; cihazın dili bu beşinden biri değilse İngilizce açılır. “Ayarlar” menüsünde “Dil”den değiştirirsiniz. Windows kurulum penceresi yalnız Türkçedir.",
+      `Dil, ilk açılışta cihazınızın dilidir; cihazın dili bu beşinden biri değilse İngilizce açılır. “Ayarlar” menüsünde “Dil”den değiştirirsiniz. Windows kurulum penceresi${gelecekEki} yalnız Türkçedir.`,
     ],
   },
   {

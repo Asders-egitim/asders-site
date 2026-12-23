@@ -4,6 +4,7 @@
 // gelenler, ortak bölümler, en sonda "ASDers Çizelge" başlığı altında uygulama. `{eposta}` yapılandırmadan dolar.
 import { cizelge } from "../../../lib/site";
 import { kime, mesajNereye, sayfalar, silme } from "../sayfalar";
+import { gelecekEki } from "./surum-sozu";
 
 const ortak = sayfalar.gizlilik;
 const uygulamaAlani = new URL(cizelge.uygulama).host;
@@ -43,7 +44,7 @@ export const gizlilik = {
         "Ders programınız, öğretmen ve sınıf adları, telefon numaraları kendi bilgisayarınızda durur. Bunları biz göremeyiz. Hesap açılmaz.",
       maddeler: [
         "Yedek dosyasında öğretmenlerin adları ve telefon numaraları da bulunur; e-postayla gönderirken ya da paylaşırken buna dikkat edin.",
-        "Bilgisayara kurulu Çizelge yalnız siz “Güncellemeleri denetle”ye basınca internete bağlanır. Windows’ta Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir. Ders programınız gönderilmez.",
+        `Bilgisayara kurulu Çizelge${gelecekEki} yalnız siz “Güncellemeleri denetle”ye basınca internete bağlanır. Windows’ta Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir. Ders programınız gönderilmez.`,
         `Tarayıcıda açılan sürüm (${uygulamaAlani}) ziyaretleri Cloudflare Web Analytics ile çerezsiz sayar: açılan sayfa, nereden gelindiği, tarayıcı ve ülke. Kim olduğunuz bize bildirilmez, ders programınız gönderilmez.`,
       ],
     },

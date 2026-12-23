@@ -1,0 +1,46 @@
+---
+// Başka yollar: kurmadan çalışan Windows dosyası, tek HTML dosyası ve Linux.
+import { ceviri } from "../../../i18n";
+import type { Dil } from "../../../lib/site";
+import { dosya, yayinda } from "../../../veri/surum";
+import IndirmeSatiri from "../IndirmeSatiri.astro";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const t = ceviri(dil).cizelge;
+const i = t.indir;
+const yayimda = yayinda();
+---
+<section class="as-yigin" id="baska-yollar">
+  <h2>{i.baska.baslik}</h2>
+  <p>{i.baska.giris}</p>
+  <div class="as-sss">
+    <details>
+      <summary><h3>{i.kurmadan.baslik}</h3></summary>
+      <div class="as-yigin" id="kurmadan">
+        <p>{i.kurmadan.metin}</p>
+        <IndirmeSatiri dil={dil} dosya={dosya("windows-tasinabilir")} dugme={i.kurmadan.dugme} />
+      </div>
+    </details>
+    <details>
+      <summary><h3>{i.tekDosya.baslik}</h3></summary>
+      <div class="as-yigin" id="tek-dosya">
+        <p>{i.tekDosya.metin}</p>
+        <p class="as-not as-not--uyari">{i.tekDosya.uyari}</p>
+        <IndirmeSatiri dil={dil} dosya={dosya("tek-dosya")} dugme={i.tekDosya.dugme} />
+      </div>
+    </details>
+    <details>
+      <summary><h3>{i.linux.baslik}</h3></summary>
+      <div class="as-yigin" id="linux">
+        <p>{i.linux.metin}{yayimda && ` ${i.linux.adim}`}</p>
+        <IndirmeSatiri dil={dil} dosya={dosya("linux")} dugme={t.eylem.linuxIndir} />
+        <p><strong>{i.linux.ayrintiBaslik}:</strong> {i.linux.ayrinti}</p>
+      </div>
+    </details>
+  </div>
+  <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
+</section>
