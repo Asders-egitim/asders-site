@@ -57,7 +57,8 @@ test("güvenlik başlıkları sayfada gelir, çerez yok ve CSP ihlali olmaz", as
   page.on("console", (m) => {
     if (/Content Security Policy/i.test(m.text())) ihlaller.push(m.text());
   });
-  for (const yol of ["/tr/", "/tr/tarz/", "/tr/iletisim/"]) {
+  const urun = test.info().project.name === "acik" ? ["/tr/cizelge/", "/tr/cizelge/lisans/"] : [];
+  for (const yol of ["/tr/", "/tr/tarz/", "/tr/iletisim/", ...urun]) {
     const yanit = await page.goto(yol, { waitUntil: "domcontentloaded" });
     const basliklar = yanit?.headers() ?? {};
     expect(basliklar["content-security-policy"]).toContain("frame-ancestors 'none'");

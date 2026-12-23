@@ -1,4 +1,5 @@
-// İletişim formu: alanlar, alanın altında hata, yedek e-posta yolu ve betikli gönderimde metnin korunması.
+// İletişim formu (iki hâlde de): alanlar, alanın altında hata, yedek e-posta yolu ve betikli gönderimde
+// metnin korunması. Ürün açıkken formun başında konu seçimi ve takıldım soruları vardır.
 import { expect, type Page, test } from "@playwright/test";
 
 const YOL = "/tr/iletisim/";
@@ -17,8 +18,20 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
+const acikMi = () => test.info().project.name === "acik";
+
+/** Ürün açıkken konu seçmek zorunlu; kapalıyken konu yoktur. */
+const konuSec = async (page: Page, deger = "baska") => {
+  if (acikMi()) await page.locator("#iletisim-konu").selectOption(deger);
+};
+
 const doldur = async (page: Page) => {
   await page.goto(YOL, { waitUntil: "domcontentloaded" });
+  await konuSec(page, "takildim");
+  if (acikMi()) {
+    await page.locator("#iletisim-nerede").selectOption("windows");
+    await page.locator("#iletisim-ekran").fill("Lisans gerekli");
+  }
   await page.locator("#iletisim-ad").fill("Deneme");
   await page.locator("#iletisim-adres").fill("deneme@example.com");
   await page.locator("#iletisim-mesaj").fill(MESAJ);
@@ -30,6 +43,7 @@ test("alanlar görünür; honeypot ve durum iletileri görünmez", async ({ page
   for (const ad of ["ad", "kurum", "adres", "mesaj"]) {
     await expect(page.locator(`#iletisim-${ad}`)).toBeVisible();
   }
+  await expect(page.locator("#iletisim-konu")).toHaveCount(acikMi() ? 1 : 0);
   await expect(page.locator('button[type="submit"]')).toBeVisible();
   await expect(page.locator("#iletisim-web")).toBeHidden();
   await expect(page.locator("#gonderildi")).toBeHidden();
@@ -63,10 +77,9 @@ test("boş gönderilmez; hatalar alanların altında yazar, odak ilk hatalı ala
 }) => {
   await page.goto(YOL, { waitUntil: "domcontentloaded" });
   await page.locator('button[type="submit"]').click();
-  for (const ad of ["ad", "adres", "mesaj"]) {
-    await expect(page.locator(`#iletisim-${ad}-hata`)).toBeVisible();
-  }
-  await expect(page.locator("#iletisim-ad")).toBeFocused();
+  const zorunlu = [...(acikMi() ? ["konu"] : []), "ad", "adres", "mesaj"];
+  for (const ad of zorunlu) await expect(page.locator(`#iletisim-${ad}-hata`)).toBeVisible();
+  await expect(page.locator(`#iletisim-${zorunlu[0]}`)).toBeFocused();
   await expect(page).toHaveURL(YOL);
 });
 
@@ -77,6 +90,7 @@ test("sınır sözü boş canlı bölgeye yazılır; hatalı gönderim tek cüml
   const soz = page.locator("#iletisim-mesaj-sinir");
   await expect(soz).toBeHidden();
   await expect(soz).toHaveAttribute("role", "status");
+  await konuSec(page);
   await page.locator("#iletisim-mesaj").fill("m".repeat(4600));
   await expect(soz).toBeVisible();
   await page.locator('button[type="submit"]').click();
@@ -94,11 +108,14 @@ for (const [ad, doluAlanlar, hatali] of [
     await page.setViewportSize({ width: 390, height: 400 });
     await page.goto(YOL, { waitUntil: "domcontentloaded" });
     await page.waitForLoadState("load");
+    // Her şey boş denemesinde ürün açıkken ilk hatalı alan konu seçimidir.
+    if (doluAlanlar.length > 0) await konuSec(page);
+    const ilk = acikMi() && doluAlanlar.length === 0 ? "konu" : hatali;
     for (const alan of doluAlanlar)
       await page.locator(`#iletisim-${alan}`).fill("deneme@example.com");
     await page.locator('button[type="submit"]').click();
-    await expect(page.locator(`#iletisim-${hatali}`)).toBeFocused();
-    for (const oge of [`#iletisim-${hatali}`, `#iletisim-${hatali}-hata`]) {
+    await expect(page.locator(`#iletisim-${ilk}`)).toBeFocused();
+    for (const oge of [`#iletisim-${ilk}`, `#iletisim-${ilk}-hata`]) {
       await expect(page.locator(oge)).toBeInViewport({ ratio: 1 });
     }
   });
@@ -136,13 +153,17 @@ for (const [ad, yanit] of [
   ["sunucu hatası", { status: 502, json: { durum: "hata" } }],
   ["yapılandırma hatası", { status: 503, json: { hata: "yapilandirilmamis" } }],
   ["JSON olmayan yanıt", { status: 500, body: "bozuk" }],
+  ["çok sık gönderim", { status: 429, json: { durum: "cok-fazla" } }],
 ] as const) {
   test(`${ad}: yazılan metin kaybolmaz, ileti e-posta yolunu söyler`, async ({ page }) => {
     await page.route("**/api/iletisim", (yol) => yol.fulfill(yanit));
     await doldur(page);
-    await expect(page.locator("#hata")).toBeFocused();
-    await expect(page.locator("#hata")).toContainText("adresine yazın");
+    const cokMu = yanit.status === 429;
+    const ileti = page.locator(cokMu ? "#cok-fazla" : "#hata");
+    await expect(ileti).toBeFocused();
+    await expect(ileti).toContainText(cokMu ? "Kısa sürede çok fazla mesaj" : "adresine yazın");
     await expect(page.locator("#iletisim-mesaj")).toHaveValue(MESAJ);
+    if (acikMi()) await expect(page.locator("#iletisim-ekran")).toHaveValue("Lisans gerekli");
     await expect(page.locator('button[type="submit"]')).toBeEnabled();
   });
 }
@@ -181,8 +202,42 @@ test("başarılı gönderim JSON gider, form boşalır", async ({ page }) => {
   });
   await doldur(page);
   await expect(page.locator("#gonderildi")).toBeFocused();
+  await expect(page.locator("#hata")).toBeHidden();
   await expect(page.locator("#iletisim-mesaj")).toHaveValue("");
   expect(govde).toMatchObject({ dil: "tr", ad: "Deneme", "cf-turnstile-response": "deneme" });
+  if (acikMi()) {
+    await expect(page.locator("#iletisim-nerede")).toBeHidden();
+    expect(govde).toMatchObject({ konu: "takildim", nerede: "windows", ekran: "Lisans gerekli" });
+  }
+});
+
+test("hata cümlesi alana aria-describedby ile bağlanır, düzelince çözülür", async ({ page }) => {
+  await page.goto(YOL, { waitUntil: "domcontentloaded" });
+  const alan = page.locator("#iletisim-adres");
+  await page.locator('button[type="submit"]').click();
+  await expect(alan).toHaveAttribute(
+    "aria-describedby",
+    "iletisim-adres-yardim iletisim-adres-hata",
+  );
+  await alan.fill("deneme@example.com");
+  await expect(alan).toHaveAttribute("aria-describedby", "iletisim-adres-yardim");
+});
+
+test("mesaj sınıra yaklaşınca bunu söyler; gönderilince söz kalkar", async ({ page }) => {
+  await page.route("**/api/iletisim", (yol) =>
+    yol.fulfill({ status: 200, json: { durum: "gonderildi" } }),
+  );
+  await page.goto(YOL, { waitUntil: "domcontentloaded" });
+  const soz = page.locator("#iletisim-mesaj-sinir");
+  await expect(soz).toBeEmpty();
+  await page.locator("#iletisim-mesaj").fill("m".repeat(4600));
+  await expect(soz).toHaveText("5000 harften fazlası yazılmaz.");
+  await konuSec(page);
+  await page.locator("#iletisim-ad").fill("Deneme");
+  await page.locator("#iletisim-adres").fill("ad@example.com");
+  await page.locator('button[type="submit"]').click();
+  await expect(page.locator("#gonderildi")).toBeFocused();
+  await expect(soz).toBeEmpty();
 });
 
 test.describe("JS kapalı", () => {
@@ -203,6 +258,8 @@ test.describe("JS kapalı", () => {
     const yanit = await request.post("/api/iletisim", {
       form: {
         dil: "tr",
+        // Ürün kapalıyken yok sayılır; açıkken zorunlu.
+        konu: "baska",
         ad: "Deneme",
         adres: "0532 000 00 00",
         mesaj: "Bu bir deneme mesajıdır, gönderilmemeli.",

@@ -1,0 +1,380 @@
+// Bilgi sayfaları (Özellikler, İndir, Yardım, Yenilikler, Rehber, 404): axe, yana taşma, sayfa içi
+// çapalar, soru açılması, görsel yükleme önceliği ve indirme bağlantıları.
+import { readFileSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page, test } from "@playwright/test";
+
+const ETIKETLER = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
+const SAYFALAR = [
+  "/tr/cizelge/ozellikler/",
+  "/tr/cizelge/indir/",
+  "/tr/cizelge/yardim/",
+  "/tr/cizelge/yenilikler/",
+  "/tr/rehber/",
+  "/tr/rehber/dershane-ders-programi-hazirlama/",
+  "/tr/rehber/ogretmen-degisince-ders-programi/",
+  "/tr/rehber/program-kagidi-nereye-asilir/",
+];
+const surum = JSON.parse(readFileSync("src/veri/surum.json", "utf8")) as { surum: string };
+
+/** Kimliği verilen çapayı taşıyan açılır kutu. */
+const kutu = (page: Page, kimlik: string) => page.locator(`details:has(> #${kimlik})`);
+
+const tasma = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+async function tara(page: Page, ad: string): Promise<void> {
+  const sonuc = await new AxeBuilder({ page }).withTags(ETIKETLER).analyze();
+  expect(sonuc.violations.map((v) => `${ad}: ${v.id} (${v.impact})`)).toEqual([]);
+}
+
+for (const [ekran, boyut] of [
+  ["1366", { width: 1366, height: 768 }],
+  ["390", { width: 390, height: 844 }],
+] as const) {
+  test(`${ekran}: axe ihlali yok, tek h1, yana taşma yok`, async ({ page }) => {
+    await page.setViewportSize(boyut);
+    for (const yol of [...SAYFALAR, "/yok-boyle-bir-sayfa/"]) {
+      await page.goto(yol);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await tara(page, yol);
+      expect(await tasma(page), `${yol} yana kayıyor`).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+test("rehber tabloları sözcük bölmeden kendi kabında kayar", async ({ page }) => {
+  await page.setViewportSize({ width: 260, height: 600 });
+  await page.goto("/tr/rehber/dershane-ders-programi-hazirlama/");
+  const kap = page.getByRole("region", { name: "Grupların gelebildiği saatler tablosu" });
+  expect(await kap.evaluate((k) => k.scrollWidth > k.clientWidth)).toBe(true);
+  expect(
+    await kap
+      .locator("td")
+      .first()
+      .evaluate((t) => getComputedStyle(t).overflowWrap),
+  ).toBe("normal");
+});
+
+test("320 piksel (yüzde 200 yakınlaştırma): açık sorularla bile yana taşma yok", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const yol of SAYFALAR) {
+    await page.goto(yol);
+    await page.locator("details").evaluateAll((d) => {
+      for (const e of d) e.setAttribute("open", "");
+    });
+    expect(await tasma(page), `${yol} yana kayıyor`).toBeLessThanOrEqual(0);
+  }
+});
+
+test("bu sayfaların birbirine verdiği çapalı bağlantıların hedefi vardır", async ({ page }) => {
+  const kimlikler = new Map<string, Set<string>>();
+  const hedefler = new Set<string>();
+  for (const yol of SAYFALAR) {
+    await page.goto(yol);
+    const idler = await page.locator("[id]").evaluateAll((e) => e.map((x) => x.id));
+    kimlikler.set(yol, new Set(idler));
+    const adresler = await page
+      .locator('main a[href*="#"]')
+      .evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href));
+    for (const u of adresler.map((x) => new URL(x))) {
+      if (SAYFALAR.includes(u.pathname)) hedefler.add(`${u.pathname}${u.hash}`);
+    }
+  }
+  expect(hedefler.size).toBeGreaterThanOrEqual(25);
+  for (const hedef of hedefler) {
+    const [yol = "", kimlik = ""] = hedef.split("#");
+    expect([...(kimlikler.get(yol) ?? [])], `${hedef} yok`).toContain(kimlik);
+  }
+});
+
+test("Yardım: adresteki soru açık gelir, sayfa içinde başka soruya geçince o da açılır; CSP ihlali yok", async ({
+  page,
+}) => {
+  const ihlaller: string[] = [];
+  page.on("console", (m) => {
+    if (/Content Security Policy/i.test(m.text())) ihlaller.push(m.text());
+  });
+  await page.goto("/tr/cizelge/yardim/#kayip-program");
+  await expect(kutu(page, "kayip-program")).toHaveAttribute("open", "");
+  await expect(kutu(page, "kurulum")).not.toHaveAttribute("open", "");
+  await page.evaluate(() => {
+    location.hash = "fiyat";
+  });
+  await expect(kutu(page, "fiyat")).toHaveAttribute("open", "");
+  // Bozuk çapa hata atmaz.
+  const hatalar: string[] = [];
+  page.on("pageerror", (h) => hatalar.push(h.message));
+  await page.evaluate(() => {
+    location.hash = "%";
+  });
+  expect(hatalar).toEqual([]);
+  expect(ihlaller).toEqual([]);
+});
+
+test.describe("betik kapalı", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("Yardım soruları basınca açılır; başlık bağlantıları klavyeyle çalışır", async ({
+    page,
+  }) => {
+    await page.goto("/tr/cizelge/yardim/");
+    await page.locator('.as-icindekiler a[href="#dizme"]').press("Enter");
+    await expect(page).toHaveURL("/tr/cizelge/yardim/#dizme");
+    await expect(page.locator("#dizme h2")).toBeInViewport();
+    const soru = kutu(page, "kurulum");
+    await soru.locator("summary").press("Enter");
+    await expect(soru).toHaveAttribute("open", "");
+  });
+
+  test("Yardım: soru çapası betiksiz de açık gelir; süzme kutusu görünmez", async ({ page }) => {
+    await page.goto("/tr/cizelge/yardim/#yedek");
+    await expect(kutu(page, "yedek")).toHaveAttribute("open", "");
+    await expect(page.locator("[data-suz]")).toBeHidden();
+  });
+});
+
+test("Yardım: kutuya yazdıkça sorular süzülür, boşalan bölüm gizlenir", async ({ page }) => {
+  await page.goto("/tr/cizelge/yardim/");
+  const toplam = await page.locator("main .as-sss details:visible").count();
+  await page.getByLabel("Sorularda arayın").fill("YEDEK");
+  await expect(page.locator("[data-suz-durum]")).toHaveText(/\d+ soru bulundu\./);
+  expect(await page.locator("main .as-sss details:visible").count()).toBeLessThan(toplam);
+  await expect(page.locator("#baslangic")).toBeHidden();
+  await page.getByLabel("Sorularda arayın").fill("zzzz");
+  await expect(page.locator("[data-suz-durum]")).toContainText("bulunamadı");
+  await page.getByLabel("Sorularda arayın").fill("");
+  expect(await page.locator("main .as-sss details:visible").count()).toBe(toplam);
+});
+
+test("Yardım: görünmeyen arama sözleri de sonuç verir; soru kalmayınca 'Bize yazın' yine durur", async ({
+  page,
+}) => {
+  await page.goto("/tr/cizelge/yardim/");
+  const kutuya = page.getByLabel("Sorularda arayın");
+  for (const [soz, kimlik] of [
+    ["resim atölyesi", "muzik-resim"],
+    ["grup dersi", "karma"],
+    ["veli", "veliye"],
+    ["birebir", "birebir"],
+    ["yerine kim", "ogretmen-gelmedi"],
+    ["yenilik", "guncelleme"],
+  ] as const) {
+    await kutuya.fill(soz);
+    await expect(kutu(page, kimlik), soz).toBeVisible();
+  }
+  await kutuya.fill("zzzz");
+  const olmuyorsa = page.locator("#olmuyorsa");
+  await expect(olmuyorsa.getByRole("link", { name: "Bize yazın" })).toBeVisible();
+  // Gizlenen bölümün bağlantısı listeden de çıkar; kalanınki yerine götürür.
+  await expect(page.locator('.as-icindekiler a[href="#dizme"]')).toBeHidden();
+  await page.locator('.as-icindekiler a[href="#olmuyorsa"]').click();
+  await expect(olmuyorsa.getByRole("heading", { level: 2 })).toBeInViewport();
+});
+
+test("Yardım: süzme bölüm başlığını da arar: ödeme, şube ve lisans ilgili soruları getirir", async ({
+  page,
+}) => {
+  await page.goto("/tr/cizelge/yardim/");
+  const kutuya = page.getByLabel("Sorularda arayın");
+  for (const [soz, kimlikler] of [
+    ["ödeme", ["fiyat", "deneme", "lisans-yukleme"]],
+    ["şube", ["iki-sube"]],
+    ["2 şube", ["iki-sube"]],
+    ["lisans", ["fiyat", "kac-bilgisayar", "asders-birakirsa"]],
+  ] as const) {
+    await kutuya.fill(soz);
+    for (const kimlik of kimlikler) await expect(kutu(page, kimlik), soz).toBeVisible();
+    await expect(page.locator("[data-suz-durum]"), soz).toHaveText(/\d+ soru bulundu\./);
+  }
+});
+
+test("Yardım: iki şube sorusu Lisans sayfasındaki sözlerle yanıtlar", async ({ page }) => {
+  const soz = "İki şubede ders veren öğretmenin çakışmasını Çizelge kendiliğinden görmez.";
+  await page.goto("/tr/cizelge/lisans/");
+  await expect(page.locator("#subeler")).toContainText(soz);
+  await page.goto("/tr/cizelge/yardim/#iki-sube");
+  await expect(kutu(page, "iki-sube")).toHaveAttribute("open", "");
+  await expect(page.locator("#iki-sube")).toContainText(soz);
+});
+
+test("Yardım: yanıtın içindeki çapayla gelinen soru açık ve işaretli gelir", async ({ page }) => {
+  await page.goto("/tr/cizelge/yardim/#fiyat");
+  await expect(kutu(page, "fiyat")).toHaveAttribute("open", "");
+  const zemin = (kimlik: string) =>
+    kutu(page, kimlik)
+      .locator("summary")
+      .evaluate((s) => getComputedStyle(s).backgroundColor);
+  expect(await zemin("fiyat")).not.toBe(await zemin("deneme"));
+});
+
+test("İndir: sürüm yazılı değilken bekleme sözü yalnız başta, bir kez", async ({ page }) => {
+  await page.goto("/tr/cizelge/indir/");
+  const bos = surum.surum === "";
+  await expect(page.locator("main .ic-bekliyor")).toHaveCount(bos ? 1 : 0);
+  await expect(page.locator("main")).not.toContainText("burada olacak");
+});
+
+test("İndir: baştaki not metin sütunundan geniş değildir", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/tr/cizelge/indir/");
+  const en = (secici: string) =>
+    page
+      .locator(secici)
+      .first()
+      .evaluate((e) => e.getBoundingClientRect().width);
+  expect(await en(".as-sayfa-basi .ic-bekliyor")).toBeLessThanOrEqual(await en("main h1"));
+});
+
+test("İndir'in sonunda sonraki adım: tarayıcıda açmak ve adım adım başlamak", async ({ page }) => {
+  await page.goto("/tr/cizelge/indir/");
+  const son = page.locator("main > section").last();
+  await expect(son.getByRole("link", { name: "Tarayıcıda aç" })).toBeVisible();
+  await expect(son.getByRole("link", { name: "İlk kez mi? Adım adım başlayın" })).toHaveAttribute(
+    "href",
+    "/tr/cizelge/yardim/#baslangic",
+  );
+});
+
+test("iç sayfalarda sayfa başı ve metin ana sayfanın sol kenarından başlar", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  const solKenar = (secici: string) =>
+    page
+      .locator(secici)
+      .first()
+      .evaluate((e) => Math.round(e.getBoundingClientRect().left));
+  await page.goto("/tr/cizelge/");
+  const ana = await solKenar("main h1");
+  for (const yol of [
+    ...SAYFALAR,
+    "/tr/cizelge/lisans/",
+    "/tr/iletisim/",
+    "/tr/kunye/",
+    "/tr/gizlilik/",
+  ]) {
+    await page.goto(yol);
+    expect(await solKenar("main h1"), `${yol} başlık`).toBe(ana);
+    const metin = page.locator(".as-akis");
+    if ((await metin.count()) > 0) {
+      // Yalnız ekran okuyucunun gördüğü satır (1 px) ölçüye girmez.
+      expect(await solKenar(".as-akis :is(h2, p):not(.as-gorunmez):visible"), yol).toBe(ana);
+    }
+  }
+});
+
+for (const [ekran, boyut, yanda] of [
+  ["1366", { width: 1366, height: 768 }, true],
+  ["820", { width: 820, height: 1180 }, false],
+] as const) {
+  test(`${ekran}: içindekiler geniş ekranda yanda yapışır, darda bölüm sonunda geri bağlantısı var`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(boyut);
+    await page.goto("/tr/cizelge/ozellikler/#kurallar");
+    const liste = page.locator("#icindekiler");
+    const don = page.locator("#kurallar .ic-don");
+    if (yanda) {
+      await expect(liste).toBeInViewport();
+      await expect(don).toBeHidden();
+    } else {
+      await expect(liste).not.toBeInViewport();
+      await don.getByRole("link").click();
+      await expect(liste).toBeInViewport();
+    }
+  });
+}
+
+test.describe("dokunmatik telefon", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test("bu sayfalarda 'Tarayıcıda aç' yerine 'Bağlantıyı gönder' görünür", async ({ page }) => {
+    for (const yol of [
+      "/tr/cizelge/indir/",
+      "/tr/cizelge/ozellikler/",
+      "/tr/cizelge/yardim/",
+      SAYFALAR[5] ?? "",
+    ]) {
+      await page.goto(yol);
+      await expect(
+        page.getByRole("link", { name: "Tarayıcıda aç" }).locator("visible=true"),
+      ).toHaveCount(0);
+      await expect(page.locator(".ic-dene .gonder > a").first()).toBeVisible();
+    }
+    await page.goto("/tr/cizelge/indir/");
+    await expect(page.locator('[data-cihaz="telefon"]')).toBeVisible();
+    await expect(page.locator('[data-cihaz="windows linux"]')).toBeHidden();
+  });
+});
+
+test.describe("Mac", () => {
+  test.use({ userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15" });
+
+  test("İndir başında Mac satırı gelir, kurulum yolu gizlenir", async ({ page }) => {
+    await page.goto("/tr/cizelge/indir/");
+    await expect(page.locator('[data-cihaz="mac"]')).toBeVisible();
+    await expect(page.locator('[data-cihaz="windows linux"]')).toBeHidden();
+  });
+});
+
+test("İndir: 'Başka yollar' kapalı gelir, Linux çapası açar", async ({ page }) => {
+  await page.goto("/tr/cizelge/indir/");
+  await expect(page.locator("#baska-yollar details[open]")).toHaveCount(0);
+  await page.locator('.ic-atla a[href="#linux"]').click();
+  await expect(kutu(page, "linux")).toHaveAttribute("open", "");
+});
+
+test("Yenilikler: sürüm yayımlanmadıysa başlıkta yazar", async ({ page }) => {
+  await page.goto("/tr/cizelge/yenilikler/");
+  await expect(page.getByRole("heading", { name: "(henüz yayımlanmadı)" })).toHaveCount(
+    surum.surum === "" ? 1 : 0,
+  );
+});
+
+test("Özellikler: ilk görsel beklemeden iner, öbürleri tembel ve hepsi boyutlu", async ({
+  page,
+}) => {
+  await page.goto("/tr/cizelge/ozellikler/");
+  const gorseller = await page.locator("main picture img").evaluateAll((g) =>
+    g.map((x) => ({
+      yukleme: x.getAttribute("loading"),
+      oncelik: x.getAttribute("fetchpriority"),
+      boyutlu: x.hasAttribute("width") && x.hasAttribute("height"),
+    })),
+  );
+  expect(gorseller.length).toBeGreaterThan(1);
+  expect(gorseller[0]).toEqual({ yukleme: "eager", oncelik: "high", boyutlu: true });
+  for (const g of gorseller.slice(1)) expect(g).toMatchObject({ yukleme: "lazy", boyutlu: true });
+});
+
+test("İndir: indirme bağlantısı yalnız yayımlanmış sürüm varken ve sabit sürüme", async ({
+  page,
+}) => {
+  await page.goto("/tr/cizelge/indir/");
+  const baglar = await page
+    .locator('a[href*="/releases/"]')
+    .evaluateAll((a) => a.map((x) => x.getAttribute("href") ?? ""));
+  if (surum.surum === "") expect(baglar).toEqual([]);
+  else {
+    expect(baglar.length).toBeGreaterThan(0);
+    for (const b of baglar) expect(b).toContain(`/releases/download/v${surum.surum}/`);
+  }
+  await expect(kutu(page, "linux")).not.toHaveAttribute("open", "");
+});
+
+test("rehber: liste ve RSS", async ({ page, request }) => {
+  await page.goto("/tr/rehber/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  const rss = await request.get("/tr/rss.xml");
+  expect(rss.status()).toBe(200);
+  expect(await rss.text()).toContain("<rss");
+});
+
+test("rehber yazısı: yazar satırı, sonunda kutu ve bütün yazılara dönüş", async ({ page }) => {
+  await page.goto("/tr/rehber/ogretmen-degisince-ders-programi/");
+  await expect(page.getByText("Yazanlar: Adem Semiz")).toBeVisible();
+  await expect(page.locator(".ic-kutu h2")).toHaveText("Bu adımları Çizelge’de yapın");
+  await expect(page.locator('main a[href="https://cizelge.asders.net/"]')).toBeVisible();
+  await expect(page.locator('main a[href="/tr/rehber/"]')).toHaveCount(2);
+});

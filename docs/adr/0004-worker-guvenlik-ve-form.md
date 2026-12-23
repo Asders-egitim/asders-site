@@ -48,6 +48,13 @@ Kurallar ürün sitesinin deposundakilerle aynıdır; iki depo aynı şablondan 
   metni ve kullanıcı verisi günlüğe girmez.
 - **Kök `/`** 301 ile `/tr/`'ye gider.
 
+## Lisans isteği ve konu seçimi (2026-12-23, ADR 0011)
+
+Aynı uç iki tür alır (`tur`: iletişim ya da lisans); çekirdek `core/mesaj.ts` ve `core/lisans.ts`. Ürün sayfaları
+kapalıyken lisans isteği reddedilir; açıkken iletişim formunda konu zorunludur. Konu satırı yine yalnız sabit
+listeden seçilenleri (konu, yer) ve doğrulanmış öğretmen sayısını taşır. JS'siz dönüş formun sayfasınadır
+(`/<dil>/iletisim/`, `/<dil>/cizelge/lisans/`).
+
 ## Hız sınırı sınırı (best-effort)
 
 Workers Rate Limiting bağlaması sayaçları isolate/konum bazında tutar ve kesin küresel sayaç değildir: farklı
