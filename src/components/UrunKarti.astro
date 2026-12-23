@@ -1,7 +1,8 @@
 ---
-// Bir ürün: adı, işi, anlatımı, koşulu ve iki bağlantısı; yanında ürünün örnek kâğıdı. Vurgu rengi
-// /urunler.css'ten gelir. Ürün henüz yayımlanmadıysa bağlantıların yerine ürünün durumu, gelecek
-// zamanlı deneme koşulu ve iletişim bağlantısı durur.
+// Bir ürün: adı, işi, anlatımı ve kimin için olduğu; yanında ekran çerçevesinde ürünün örnek haftası. Vurgu
+// rengi /urunler.css'ten gelir. Ürün yayımlandıysa altında ürün sayfasına giden düğme ve bağlantı, yoksa
+// ürünün durumu, gelecek zamanlı deneme koşulu ve iletişim bağlantısı durur.
+import Aygit from "@asders/tarz/astro/Aygit.astro";
 import { ceviri } from "../i18n";
 import { cizelgeAcik, type Dil, type Urun } from "../lib/site";
 import { urunSinifi } from "../lib/urun-renk";
@@ -13,21 +14,23 @@ interface Props {
 }
 
 const { dil, urun } = Astro.props;
-const s = ceviri(dil).ana.urunler;
+const t = ceviri(dil).ana;
+const s = t.urunler;
 ---
 
-<article class:list={["as-ikili", "urun", urunSinifi(urun.kimlik)]}>
+<article class:list={["urun", urunSinifi(urun.kimlik)]}>
   <div class="as-yigin">
     <h3>{urun.ad}</h3>
     <p class="as-giris">{urun.tanim}</p>
     <p>{urun.metin}</p>
+    <p>{urun.kapsam}</p>
     {cizelgeAcik ? (
       <Fragment>
-        <p>{urun.guven}</p>
         <div class="as-dugmeler">
           <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={urun.adres}>{urun.dugme}</a>
-          <a class="as-dugme as-dugme--buyuk uygulama" href={urun.uygulama}>{urun.uygulamaDugme}</a>
+          <a class="as-baglanti--tek" href={`${urun.adres}ozellikler/`}>{s.ozellikBag}</a>
         </div>
+        <p class="as-soluk">{urun.guven}</p>
       </Fragment>
     ) : (
       <Fragment>
@@ -40,18 +43,30 @@ const s = ceviri(dil).ana.urunler;
       </Fragment>
     )}
   </div>
-  {urun.kimlik === "cizelge" && <ProgramKagidi dil={dil} />}
+  {urun.kimlik === "cizelge" && (
+    <Aygit tur="ekran" baslik={urun.ad} ad={t.ornek.resimAlti} adGorunur class="ornek">
+      <ProgramKagidi dil={dil} />
+    </Aygit>
+  )}
 </article>
 
 <style>
   .urun {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
+    gap: var(--as-bosluk-6);
   }
 
-  /* Uygulama klavye ve fare ister: telefonda ve tablette düğmesi basılmaz. */
-  @media (max-width: 63.99rem), (pointer: coarse) {
-    .uygulama {
-      display: none;
+  /* Çerçeve içeriğine sarılır; program kendi genişliğini bilmez (kapsayıcı sorgusu), sütunu doldurur. */
+  .urun :global(.ornek) {
+    width: 100%;
+  }
+
+  @media (min-width: 64rem) {
+    .urun {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: var(--as-bosluk-7);
     }
   }
 </style>

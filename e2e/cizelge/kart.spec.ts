@@ -1,25 +1,27 @@
-// Ürün açıkken ASDers sayfaları: kartta iki düğme (dar ekranda uygulama gizli) ve ürüne giden bağlantılar.
+// Ürün açıkken ASDers sayfaları: ana düğme ve karttaki düğme doğrudan ürün sayfasına, ekran çerçevesinde
+// durağan hafta ve sayfa içeriğinden ürüne giden bağlantılar.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
 const urunBaglari = (page: Page) =>
-  page.locator('a[href*="/tr/cizelge"], a[href*="cizelge.asders.net"]');
+  page.locator('main a[href*="/tr/cizelge"], main a[href*="cizelge.asders.net"]');
 
-test("kartta iki düğme; iletişimde yardım ve lisans; künye, gizlilik, 404'te ürün bağlantısı yok", async ({
+test("ilk ekranda ve kartta ürün sayfasına; iletişimde yardım ve lisans; öbür sayfalarda içerikte yok", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/tr/", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("link", { name: "ASDers Çizelge’yi deneyin" })).toHaveAttribute(
+    "href",
+    "/tr/cizelge/",
+  );
   const dugmeler = page.locator("article.urun a");
-  await expect(dugmeler).toHaveText(["ASDers Çizelge’yi inceleyin", "Tarayıcıda aç"]);
+  await expect(dugmeler).toHaveText(["Çizelge’yi deneyin", "Özelliklere bakın"]);
   await expect(dugmeler.nth(0)).toHaveAttribute("href", "/tr/cizelge/");
-  await expect(dugmeler.nth(1)).toHaveAttribute("href", "https://cizelge.asders.net/");
-  await expect(dugmeler.nth(1)).toBeVisible();
-  await expect(urunBaglari(page)).toHaveCount(2);
+  await expect(dugmeler.nth(1)).toHaveAttribute("href", "/tr/cizelge/ozellikler/");
+  await expect(urunBaglari(page)).toHaveCount(3);
   const sonuc = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
   expect(sonuc.violations.map((v) => v.id)).toEqual([]);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expect(dugmeler.nth(1)).toBeHidden();
   await page.goto("/tr/iletisim/", { waitUntil: "domcontentloaded" });
   await expect(page.locator('main a[href="/tr/cizelge/yardim/"]')).toHaveCount(1);
   for (const adres of ["/tr/gizlilik/", "/tr/kunye/", "/tr/yok/"]) {
@@ -31,7 +33,7 @@ test("kartta iki düğme; iletişimde yardım ve lisans; künye, gizlilik, 404't
 
 async function dugmeyeGit(page: Page): Promise<void> {
   await page.goto("/tr/");
-  await page.getByRole("link", { name: "ASDers Çizelge’yi inceleyin" }).click();
+  await page.getByRole("link", { name: "Çizelge’yi deneyin", exact: true }).click();
   await expect(page).toHaveURL("/tr/cizelge/");
   await expect(page.locator("h1")).toContainText("Çizelge");
 }

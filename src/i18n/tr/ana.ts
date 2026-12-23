@@ -10,12 +10,15 @@ export const ana = {
   ilkEkran: {
     baslik: "Okullar, kurslar ve dershaneler için eğitim yazılımları",
     alt: "Biz baba oğuluz: biri öğretmen ve idareci, öbürü yazılımcı. İlk ürünümüz ASDers Çizelge: haftalık ders programını dizer.",
+    // Ana düğme: ürün yayımlanana kadar Ürünler bölümüne, açılınca doğrudan ürün sayfasına.
     dugme1: "Ürünlere bakın",
+    dugmeDene: "ASDers Çizelge’yi deneyin",
     dugme2: "Bize yazın",
   },
   urunler: {
     baslik: "Ürünler",
     giris: "Bugün bir ürünümüz var, ikisi hazırlanıyor.",
+    ozellikBag: "Özelliklere bakın",
     // Hazırlanan ürünlerin adından başka bilgi yok: açıklama, tarih ve bağlantı yazılmaz.
     sirada: {
       baslik: "Sırada",

@@ -32,7 +32,11 @@ export function portlariKur(env: Env, fetchIslevi?: FetchIslevi): IletisimPortla
   const alan = env.ENVIRONMENT === "production" ? env.ALAN_ADI : undefined;
   return {
     turnstile: turnstileDogrulayici(env.TURNSTILE_SECRET_KEY, fetchIslevi, alan),
-    postaci: postaci({ baglama: env.CONTACT_EMAIL, kime: env.CONTACT_TO, alanAdi: env.ALAN_ADI }),
+    postaci: postaci({
+      baglama: env.CONTACT_EMAIL,
+      kime: env.CONTACT_TO,
+      alanAdi: env.POSTA_ALANI ?? env.ALAN_ADI,
+    }),
     hizSiniri: hizSiniri(env.HIZ_SINIRI),
   };
 }

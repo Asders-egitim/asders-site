@@ -4,7 +4,7 @@ import Dene from "../../../components/cizelge/ic/Dene.astro";
 import { yaziSemasi } from "../../../components/cizelge/ic/yapisal";
 import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
-import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import Taban from "../../../layouts/Taban.astro";
 import { gunAdi } from "../../../lib/metin";
 import { type Dil, kok, site } from "../../../lib/site";
 import "../../../styles/cizelge/ic.css";
@@ -34,7 +34,8 @@ const ld = yaziSemasi({
   yayinci: { ad: site.marka, adres: `${kok}/${dil}/` },
 });
 ---
-<CizelgeTaban dil={dil} yol={`rehber/${slug}/`} diller={diller} baslik={baslik} aciklama={aciklama} jsonLdVeri={ld} baslikEki={site.marka}>
+<Taban dil={dil} yol={`rehber/${slug}/`} diller={diller} baslik={baslik} aciklama={aciklama} jsonLdVeri={ld}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title={`${site.marka} ${r.baslik}`} href={`/${dil}/rss.xml`} />
   <article>
     <SayfaBasi baslik={h1}>
       <p class="as-soluk">
@@ -51,4 +52,4 @@ const ld = yaziSemasi({
       </div>
     </div>
   </article>
-</CizelgeTaban>
+</Taban>

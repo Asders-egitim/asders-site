@@ -1,7 +1,9 @@
 ---
 // <head> SEO: title, description, canonical, hreflang (+ x-default = ana dil), Open Graph, Twitter,
 // JSON-LD ve noindex. OG görseli astro:assets ile işlenir (özetli, önbelleklenebilir dosya adı).
+
 import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import ogGorsel from "../assets/og.png";
 import { ceviri } from "../i18n";
 import {
@@ -17,13 +19,15 @@ import { type Dil, kok, site } from "../lib/site";
 
 interface Props extends SayfaOzellikleri {
   dil: Dil;
+  /** Paylaşım görseli ve tarifi (öntanım: ASDers'inki). Ürün yerleşimi kendi görselini verir. */
+  paylasim?: { gorsel: ImageMetadata; alt: string };
 }
 
 const { dil, yol, baslik, aciklama, noindex = false, diller = site.diller, jsonLdVeri } = Astro.props;
-const { baslikEki = site.marka } = Astro.props;
-const { ogAlt } = ceviri(dil);
+const { baslikEki = site.marka, paylasim = { gorsel: ogGorsel, alt: ceviri(dil).ogAlt } } = Astro.props;
+const ogAlt = paylasim.alt;
 const tamBaslik = markaliBaslik(baslik, baslikEki);
-const gorsel = await getImage({ src: ogGorsel, width: 1200, height: 630, format: "png" });
+const gorsel = await getImage({ src: paylasim.gorsel, width: 1200, height: 630, format: "png" });
 const ogUrl = new URL(gorsel.src, `${kok}/`).href;
 const kanonik = yol === undefined ? undefined : sayfaUrl({ kok, dil, yol });
 const alternatifListesi =

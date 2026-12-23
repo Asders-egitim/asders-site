@@ -14,6 +14,8 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Ara dönem (`cizelgeAcik`) | ASDers Çizelge yayımlanana kadar süren hâl: ürün sayfaları derlenmez, kartta düğme yerine durum cümlesi durur (ADR 0011). |
 | Açık derleme             | Bayrak zorla açık derleme (`build/dist-acik`); yalnız yerel deneme ve testler içindir.         |
 | Ürün sayfaları           | `/tr/cizelge/…` ve `/tr/rehber/…`; kaynakları `src/urun/sayfalar/`, yol tablosu `src/urun/yollar.ts`. |
+| Genel satır, ürün satırı | Üst bilginin her sayfada aynı kalan ASDers satırı ve yalnız ürün sayfalarındaki ikinci satırı (ADR 0012). |
+| Önizleme                 | `onizleme.asders.net`: ürün sayfaları açık hâlin arama motorlarına kapalı kopyası (ADR 0013). |
 | Rehber                   | Yazı bölümü (`/tr/rehber/`); içerik koleksiyonunun adı `blog`.                                |
 | Lisans isteği            | Formun `lisans` türü: kurum adı, ad, e-posta, isteğe bağlı telefon, öğretmen ve bilgisayar sayısı, mesaj. |
 | Konu                     | Ürün açıkken iletişim formunda seçilen başlık: lisans, takıldım, başka. `takildim` iki ek soru açar (nerede, ekran). |

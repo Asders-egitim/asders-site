@@ -1,12 +1,12 @@
 ---
-// ASDers sayfalarının yerleşimi: ortak kabuk, ASDers üst bilgisi ve alt bilgi sütunları. Vurgu mürekkeptir;
-// ürün kartının rengi /urunler.css'ten gelir.
+// ASDers sayfalarının (ve kökteki rehberin) yerleşimi: ortak kabuk ve tek satırlı üst bilgi. Vurgu
+// mürekkeptir; ürün kartının rengi /urunler.css'ten gelir.
 import "@asders/tarz/css/hepsi.css";
 import "@asders/tarz/css/urun/asders.css";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
-import { ceviri } from "../i18n";
 import type { SayfaOzellikleri } from "../lib/seo";
-import { type Dil, eposta, site } from "../lib/site";
+import { cizelgeAcik, type Dil } from "../lib/site";
+import { genelSatir } from "./gezinti";
 import Kabuk from "./Kabuk.astro";
 
 interface Props extends SayfaOzellikleri {
@@ -14,51 +14,15 @@ interface Props extends SayfaOzellikleri {
 }
 
 const { dil, ...seo } = Astro.props;
-const t = ceviri(dil);
-const ev = `/${dil}/`;
-const bizBagi = { ad: t.gezinti.biz, href: `${ev}#biz` };
-const iletisimBagi = { ad: t.gezinti.iletisim, href: `${ev}iletisim/` };
-const menu = [
-  { ad: t.gezinti.urunler, href: `${ev}#urunler` },
-  { ad: t.gezinti.nasil, href: `${ev}#nasil` },
-  bizBagi,
-  iletisimBagi,
-];
-const sutunlar = [
-  {
-    baslik: t.altBilgi.urunler,
-    baglantilar: site.urunler.map((u) => ({
-      ad: `${u.ad}: ${u.tanim.toLocaleLowerCase("tr")}`,
-      // Ürün kartı ana sayfadadır; ürün sayfasına giden gezinti sonraki adımda (iki satırlı üst bilgi).
-      href: `${ev}#urunler`,
-    })),
-  },
-  {
-    baslik: t.altBilgi.marka,
-    baglantilar: [
-      bizBagi,
-      iletisimBagi,
-      { ad: t.altBilgi.kunye, href: `${ev}kunye/` },
-      { ad: t.altBilgi.gizlilik, href: `${ev}gizlilik/` },
-    ],
-  },
-];
+const suAn = seo.yol === undefined ? "" : `/${dil}/${seo.yol}`;
 ---
-<Kabuk dil={dil} {...seo} sutunlar={sutunlar} altBilgiAdi={t.altBilgi.etiket}>
-  <link slot="head" rel="stylesheet" href="/urunler.css" />
-  <UstBilgi
-    slot="ust"
-    ad={site.marka}
-    adHref={ev}
-    adEtiketi={`${site.marka}, ${t.anaSayfaBagi}`}
-    menu={menu}
-    suAn={`${ev}${seo.yol ?? ""}`}
-    menuAdi={t.gezinti.etiket}
-  />
-  <slot />
-  <Fragment slot="imza">
-    {t.altBilgi.imza}<br /><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
+<Kabuk dil={dil} {...seo}>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/urunler.css" />
+    <slot name="head" />
   </Fragment>
+  <UstBilgi slot="ust" genel={genelSatir(dil, cizelgeAcik)} suAn={suAn} />
+  <slot />
 </Kabuk>
 
 <style is:global>

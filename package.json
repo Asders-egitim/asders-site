@@ -30,7 +30,7 @@
     "mutasyon": "stryker run",
     "tipler": "WRANGLER_SEND_METRICS=false wrangler types --include-runtime=false --strict-vars=false",
     "tipler:kontrol": "node scripts/tipler-kontrol.ts",
-    "kuru": "WRANGLER_SEND_METRICS=false wrangler deploy --dry-run --outdir .wrangler/kuru",
+    "kuru": "WRANGLER_SEND_METRICS=false wrangler deploy --env=\"\" --dry-run --outdir .wrangler/kuru",
     "e2e": "npm run build && playwright test",
     "prepare": "lefthook install || true"
   },

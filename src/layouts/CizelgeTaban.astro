@@ -1,13 +1,15 @@
 ---
-// ASDers Çizelge sayfalarının (ve rehberin) yerleşimi: ortak kabuk, ürün vurgusu, üstte "ASDers" şeridi,
-// altında "Çizelge" adı ve ürün menüsü, ürün alt bilgisi. İki satırlı ortak gezinti sonraki adımda paket
-// 0.3.0 ile gelir.
+// ASDers Çizelge sayfalarının yerleşimi: ortak kabuk, ürün vurgusu, ürünün paylaşım görseli ve iki satırlı üst
+// bilgi (üstte her sayfadaki ASDers satırı, altında ürün satırı). Yalnız ürün sayfaları kullanır: kapalı
+// derlemeye ne görseli ne betiği girer.
 import "../styles/cizelge/vurgu.css";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
+import ogGorsel from "../assets/og-cizelge.png";
 import BaglantiGonder from "../components/cizelge/BaglantiGonder.astro";
 import { ceviri } from "../i18n";
 import type { SayfaOzellikleri } from "../lib/seo";
-import { cizelge, type Dil, eposta, site } from "../lib/site";
+import { cizelge, cizelgeAcik, type Dil, site } from "../lib/site";
+import { genelSatir, urunSatiri } from "./gezinti";
 import Kabuk from "./Kabuk.astro";
 
 interface Props extends SayfaOzellikleri {
@@ -15,113 +17,20 @@ interface Props extends SayfaOzellikleri {
 }
 
 const { dil, baslikEki = cizelge.ad, ...seo } = Astro.props;
-const ortak = ceviri(dil);
-const t = ortak.cizelge;
-const aktifYol = seo.yol ?? "";
-// Ürün ana sayfasında ilk ekranın; Lisans, İndir ve Yardım'da sayfanın kendi dolu düğmesi var: üst bilgideki
-// ikincildir.
-const anaSayfa = seo.yol === "cizelge/";
-const eylemBirincil = !["cizelge/", "cizelge/lisans/", "cizelge/indir/", "cizelge/yardim/"].includes(aktifYol);
-const bag = (ad: string, yol: string) => ({ ad, href: `/${dil}/${yol}` });
-const urunBaglari = [
-  bag(t.gezinti.ozellikler, "cizelge/ozellikler/"),
-  bag(t.gezinti.indir, "cizelge/indir/"),
-  bag(t.gezinti.lisans, "cizelge/lisans/"),
-];
-const iletisimBagi = bag(t.altBilgi.iletisim, "iletisim/");
-const menu = [...urunBaglari, bag(t.gezinti.yardim, "cizelge/yardim/"), iletisimBagi];
-const sutunlar = [
-  { baslik: cizelge.ad, baglantilar: [...urunBaglari, bag(t.altBilgi.yenilikler, "cizelge/yenilikler/")] },
-  {
-    baslik: t.altBilgi.destek,
-    baglantilar: [bag(t.gezinti.yardim, "cizelge/yardim/"), bag(t.altBilgi.rehber, "rehber/"), iletisimBagi],
-  },
-  {
-    baslik: t.altBilgi.biz,
-    baglantilar: [
-      bag(t.altBilgi.asders, "#biz"),
-      bag(t.altBilgi.kunye, "kunye/"),
-      bag(t.altBilgi.gizlilik, "gizlilik/"),
-    ],
-  },
-];
+const t = ceviri(dil);
+const yol = seo.yol ?? "";
+const urun = urunSatiri(dil, yol);
 ---
-<Kabuk dil={dil} {...seo} baslikEki={baslikEki} sutunlar={sutunlar} altBilgiAdi={t.altBilgi.etiket}>
+<Kabuk dil={dil} {...seo} baslikEki={baslikEki} paylasim={{ gorsel: ogGorsel, alt: t.ogAltUrun }} urun>
   <Fragment slot="head">
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
-    <link rel="alternate" type="application/rss+xml" title={`${site.marka} ${t.rehber.baslik}`} href={`/${dil}/rss.xml`} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.marka} ${t.cizelge.rehber.baslik}`} href={`/${dil}/rss.xml`} />
   </Fragment>
-  <UstBilgi
-    slot="ust"
-    ad={cizelge.kisaAd}
-    adHref={`/${dil}/cizelge/`}
-    adEtiketi={`${cizelge.kisaAd}, ${ortak.anaSayfaBagi}`}
-    menu={menu}
-    menuSigdir
-    suAn={`/${dil}/${aktifYol}`}
-    menuAdi={t.gezinti.etiket}
-    eylem={{ ad: t.eylem.tarayicidaAc, href: cizelge.uygulama, tur: eylemBirincil ? "birincil" : "ikincil" }}
-    ustMarka={{ once: "", ad: site.marka, href: `/${dil}/`, sonra: "" }}
-  >
-    {/* Dokunmatik tablette üst bilgi düğmesinin yerine geçer; ana sayfada düğme zaten gizlidir. */}
-    {!anaSayfa && <BaglantiGonder slot="eylem-dokunmatik" dil={dil} birincil={eylemBirincil} />}
+  <UstBilgi slot="ust" genel={genelSatir(dil, cizelgeAcik)} urun={urun} suAn={`/${dil}/${yol}`}>
+    {/* Dokunmatik tablette düğmenin yerine geçer; ana sayfada düğme zaten gizlidir ve ilk ekranda durur. */}
+    {yol !== "cizelge/" && (
+      <BaglantiGonder slot="eylem-dokunmatik" dil={dil} birincil={urun.eylem.tur === "birincil"} />
+    )}
   </UstBilgi>
   <slot />
-  <Fragment slot="imza">
-    {t.altBilgi.imzaOnce}<a href={`/${dil}/`}>{site.marka}</a>{t.altBilgi.imzaSonra}
-    <span class="imza-satiri"><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></span>
-    <span class="imza-satiri">{t.altBilgi.eskiAd}</span>
-  </Fragment>
 </Kabuk>
-
-<style is:global>
-  /* Ürün sayfalarına özel küçük düzen. Renk, yazı ve parçalar @asders/tarz paketinden gelir. */
-  main:focus {
-    outline: none;
-  }
-  .imza-satiri {
-    display: block;
-  }
-  /* Sütunun doğrudan çocuğu olan not da sütunda kalır (paketin `.as-not`u genişlik sınırını kaldırıyor). */
-  .as-sayfa--sola > .as-not {
-    max-width: calc(var(--as-sayfa-dar) - 2 * var(--as-kenar-boslugu));
-  }
-  /* Alt bilgideki imzada tek sözlük son satır kalmaz. */
-  body > footer p {
-    text-wrap: pretty;
-  }
-  /* Telefonda ad kendi satırında, beş menü ögesi altında tek satırda. Paketin `menuSigdir` düzeni öğeleri adın
-     yanından akıtıp kırıyor; bu kural pakete taşınınca silinir. Ara yine sığmazsa (büyük yazı) alt satıra geçer. */
-  @media (max-width: 43.99rem) {
-    .as-ustbilgi__ic.as-ustbilgi__ic--sigdir > .as-ad {
-      float: none;
-      display: flex;
-      width: fit-content;
-    }
-    .as-ustbilgi__ic.as-ustbilgi__ic--sigdir .as-menu {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0;
-    }
-    .as-ustbilgi__ic.as-ustbilgi__ic--sigdir .as-menu li {
-      margin: 0;
-    }
-    .as-ustbilgi__ic.as-ustbilgi__ic--sigdir .as-menu a {
-      padding-inline: 0;
-    }
-  }
-  /* 360 px'ten dar: beş öge 18 px yazıyla tek satıra sığmaz. */
-  @media (max-width: 22.49rem) {
-    .as-ustbilgi__ic.as-ustbilgi__ic--sigdir .as-menu a {
-      font-size: 0.9375rem;
-    }
-  }
-  /* Kâğıtta üst ve alt bilgi paketçe gizlenir; sayfanın altındaki renkli zemin de basılmaz. */
-  @media print {
-    html,
-    body {
-      background: none;
-    }
-  }
-</style>

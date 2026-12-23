@@ -1,13 +1,12 @@
 // Ara dönem ayarı (site.config.json `cizelgeAcik`): kapalıyken derlenmiş sitede ürüne (/tr/cizelge/, rehber ve
-// uygulama) giden hiçbir bağlantı ya da adres yoktur; açıkken ASDers sayfalarından ürüne karttaki iki düğme
-// ile iletişim sayfasındaki Yardım ve Lisans bağlantıları gider. Bırakılan ürün adı iki hâlde de derlemenin
-// hiçbir dosyasında geçmez.
+// uygulama) giden hiçbir bağlantı ya da adres yoktur; açıkken ASDers sayfalarından ürüne genel satırdaki "Ders
+// programı", ana sayfadaki düğmeler, iletişimdeki Yardım ve Lisans bağlantıları ve alt bilgi gider. Ürün satırı
+// yalnız ürün sayfalarındadır. Bırakılan ürün adı iki hâlde de derlemenin hiçbir dosyasında geçmez.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ACIK_KLASOR, kapaliKlasor, metinDosyalari, tumDosyalar } from "../obur-hal";
 
-const UYGULAMA = "https://cizelge.asders.net/";
 const ESKI_AD = /derzaman/i;
 const ASDERS_SAYFALARI = [
   "tr/index.html",
@@ -69,6 +68,11 @@ function kirikBaglar(acik: boolean): string[] {
 }
 
 const kart = (html: string): string => /<article[\s\S]*?<\/article>/.exec(html)?.[0] ?? "";
+const bolum = (html: string, ad: string): string =>
+  new RegExp(`<${ad}\\b[\\s\\S]*?</${ad}>`).exec(html)?.[0] ?? "";
+/** Bir bölümdeki `aria-label`lı gezintilerin adları. */
+const gezintiler = (html: string): string[] =>
+  [...bolum(html, "header").matchAll(/<nav aria-label="([^"]*)"/g)].map((e) => e[1] ?? "");
 
 describe("ürün kapalı", () => {
   it("hiçbir dosyada ürün adresi geçmez (bağlantı, yapısal veri, sitemap, söz)", () => {
@@ -93,14 +97,25 @@ describe("ürün kapalı", () => {
 });
 
 describe("ürün açık", () => {
-  it("ASDers sayfalarından ürüne yalnız karttaki iki düğme ve iletişimdeki iki bağlantı gider", () => {
+  it("ASDers sayfalarından ürüne: genel satır, ana sayfa düğmeleri, iletişim bağlantıları", () => {
     const sayfa = Object.fromEntries(sayfalar(true));
-    const beklenen: Record<string, string[]> = {
-      "tr/index.html": ["/tr/cizelge/", UYGULAMA],
+    const govde: Record<string, string[]> = {
+      "tr/index.html": ["/tr/cizelge/", "/tr/cizelge/", "/tr/cizelge/ozellikler/"],
       "tr/iletisim/index.html": ["/tr/cizelge/yardim/", "/tr/cizelge/lisans/#yaz"],
     };
     for (const ad of ASDERS_SAYFALARI) {
-      expect(baglar(sayfa[ad] ?? ""), ad).toEqual(beklenen[ad] ?? []);
+      expect(baglar(bolum(sayfa[ad] ?? "", "main")), ad).toEqual(govde[ad] ?? []);
+      expect(baglar(bolum(sayfa[ad] ?? "", "header")), ad).toEqual(["/tr/cizelge/"]);
+      expect(gezintiler(sayfa[ad] ?? ""), ad).toEqual(["Ana gezinti"]);
+    }
+  });
+
+  it("ürün satırı yalnız ürün sayfalarında; rehber genel sayfadır, eski ad notu yalnız üründe", () => {
+    for (const [ad, icerik] of sayfalar(true).filter(([d]) => d !== "index.html")) {
+      const urun = ad.startsWith("tr/cizelge/");
+      const beklenen = urun ? ["Ana gezinti", "ASDers Çizelge"] : ["Ana gezinti"];
+      expect(gezintiler(icerik), ad).toEqual(beklenen);
+      expect(bolum(icerik, "footer").includes("eski adı Mozaik’ti"), ad).toBe(urun);
     }
   });
 
@@ -120,7 +135,7 @@ describe("ürün açık", () => {
 });
 
 describe("iki hâlde de aynı olanlar", () => {
-  it("ürün soruları ASDers formuna, 404 ve alt bilgi ana sayfadaki Ürünler bölümüne gider", () => {
+  it("ürün soruları ASDers formuna, 404 ana sayfadaki Ürünler bölümüne gider", () => {
     for (const acik of [true, false]) {
       const sayfa = Object.fromEntries(dosyalar(acik));
       for (const ad of ["tr/index.html", "tr/iletisim/index.html"]) {
@@ -129,10 +144,23 @@ describe("iki hâlde de aynı olanlar", () => {
       expect(sayfa["404.html"]).toMatch(
         /href="\/tr\/#urunler"[^>]*>[^<]*Ürünler bölümüne bakın\.<\/a>/,
       );
-      expect(sayfa["tr/kunye/index.html"]).toMatch(
-        /href="\/tr\/#urunler"[^>]*>ASDers Çizelge: haftalık ders programı<\/a>/,
-      );
     }
+  });
+
+  it("alt bilgide ürün sütunu: kapalıyken bağlantısız söz, açıkken ürün sayfaları ve rehber", () => {
+    const altBilgi = (acik: boolean) =>
+      bolum(Object.fromEntries(dosyalar(acik))["tr/kunye/index.html"] ?? "", "footer");
+    expect(altBilgi(false)).toMatch(/<a>ASDers Çizelge: haftalık ders programı<\/a>/);
+    expect(baglar(altBilgi(false))).toEqual([]);
+    expect(baglar(altBilgi(true))).toEqual([
+      "/tr/cizelge/",
+      "/tr/cizelge/ozellikler/",
+      "/tr/cizelge/indir/",
+      "/tr/cizelge/lisans/",
+      "/tr/cizelge/yardim/",
+      "/tr/cizelge/yenilikler/",
+      "/tr/rehber/",
+    ]);
   });
 
   it("her site içi bağlantı derlemede var olan bir dosyaya gider", () => {
