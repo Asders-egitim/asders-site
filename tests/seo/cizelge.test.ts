@@ -122,7 +122,7 @@ describe("ürün açık", () => {
   it("kartta ara dönem sözleri basılmaz", () => {
     const ana = kart(Object.fromEntries(dosyalar(true))["tr/index.html"] ?? "");
     expect(ana).not.toMatch(/birlikte bu sitede|henüz yayımlanmadı|hakkında sorunuz|Açıldığında/);
-    expect(ana).toContain("7 günlük deneme, Çizelge’yi ilk açtığınızda başlar");
+    expect(ana).toContain("7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar");
   });
 
   it("sekme başlığı: ürün sayfaları '| ASDers Çizelge', rehber ve ASDers sayfaları '| ASDers'", () => {

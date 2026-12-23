@@ -30,7 +30,7 @@ export const ana = {
     kapali:
       "ASDers Çizelge henüz yayımlanmadı; 6.1 sürümüyle birlikte bu sitede açılacak. Bilgisayarda çalışır: Windows’a kurulur ya da Chrome, Edge gibi bir tarayıcıda açılır. Telefonda kullanılmaz.",
     kapaliGuven:
-      "Açıldığında 7 gün deneyebilirsiniz; süre Çizelge’yi ilk açtığınızda başlar, bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.",
+      "Açıldığında 7 gün deneyebilirsiniz; süre kendi bilgilerinizi girdiğiniz ilk gün başlar, bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.",
     kapaliSoru: "Çizelge hakkında sorunuz mu var?",
     kapaliBag: "Bize yazın",
   },
