@@ -1,22 +1,20 @@
-// Hız sınırı anahtarı (saf). IPv6'da tek bir abone genellikle bütün bir /64'e sahiptir; tam adres
-// sayılırsa her istekte yeni adresle sınır aşılır. Bu yüzden IPv6 ilk dört öbeğe indirilir.
+// Hız sınırı anahtarı (saf). IPv6'da bir aboneye en az /64 verilir: adres tek tek sayılırsa sınır işlemez,
+// bu yüzden önek sayılır. IPv4 (IPv6'ya gömülü olanı da) tam adrestir.
 
-/** `::` kısaltmasını açıp ilk 64 biti verir. */
-function ipv6Onek(ip: string): string {
-  const [sol = "", sag] = ip.toLowerCase().split("::");
-  const once = sol === "" ? [] : sol.split(":");
-  const sonra = sag === undefined || sag === "" ? [] : sag.split(":");
-  const sifirlar = Array<string>(Math.max(8 - once.length - sonra.length, 0)).fill("0");
-  const obekler = [...once, ...(sag === undefined ? [] : sifirlar), ...sonra].slice(0, 4);
-  return `${obekler.map((o) => o.replace(/^0+(?=.)/, "")).join(":")}::/64`;
-}
+const GOMULU_IPV4 = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i;
 
-function kova(ip: string): string {
+function agOneki(ip: string): string {
   if (!ip.includes(":")) return ip;
-  // IPv4 eşlemeli adres (::ffff:203.0.113.7) IPv4 sayılır.
-  return ip.includes(".") ? ip.slice(ip.lastIndexOf(":") + 1) : ipv6Onek(ip);
+  const gomulu = GOMULU_IPV4.exec(ip)?.[1];
+  if (gomulu) return gomulu;
+  const [bas = "", son] = ip.split("::");
+  const sol = bas === "" ? [] : bas.split(":");
+  const sag = son ? son.split(":") : [];
+  const bosluk = son === undefined ? 0 : Math.max(0, 8 - sol.length - sag.length);
+  const ilkDort = [...sol, ...Array<string>(bosluk).fill("0"), ...sag].slice(0, 4);
+  return `${ilkDort.map((g) => Number.parseInt(g, 16).toString(16)).join(":")}::/64`;
 }
 
-/** İstemci IP'sine göre anahtar; IP yoksa ortak kova. */
+/** İstemci IP'si yoksa ortak kova. */
 export const hizAnahtari = (ip: string | undefined): string =>
-  `iletisim:${ip === undefined ? "bilinmeyen" : kova(ip)}`;
+  `iletisim:${ip === undefined ? "bilinmeyen" : agOneki(ip)}`;
