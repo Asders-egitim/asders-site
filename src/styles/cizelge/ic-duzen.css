@@ -70,10 +70,9 @@
   }
 }
 
-/* Fareyle geniş ekran: uzun liste 768 px yükseklikte kaydırmadan sığsın. Dokunmatikte 44 px kalır. */
+/* Uzun liste 768 px yükseklikte sığsın diye iç boşluk küçülür; dokunma hedefi 44 px kalır. */
 @media (min-width: 80rem) and (pointer: fine) {
   .as-yanli > .as-icindekiler a {
-    min-height: 2.25rem;
     padding-block: var(--as-bosluk-1);
   }
 }
@@ -139,6 +138,21 @@
 @media (hover: none) and (pointer: coarse) {
   .ic-fare-soz {
     display: none;
+  }
+}
+
+/* Telefon ve tablette değişen söz (İndir başlığı). */
+.ic-yalniz-dokunma {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .ic-yalniz-fare {
+    display: none;
+  }
+
+  .ic-yalniz-dokunma {
+    display: inline;
   }
 }
 

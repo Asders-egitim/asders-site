@@ -54,6 +54,14 @@ const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.
             <section class="as-yigin" id={b.kimlik} data-bolum>
               <h2>{b.baslik}</h2>
               {b.giris && <p>{b.giris}</p>}
+              {
+                b.uymaz && (
+                  <div class="as-yigin as-yigin--dar ic-uymaz">
+                    <h3>{b.uymaz.baslik}</h3>
+                    <ul>{b.uymaz.maddeler.map((m) => (<li><Madde madde={m} /></li>))}</ul>
+                  </div>
+                )
+              }
               <SoruListesi sorular={b.sorular} dil={dil} />
               <p class="ic-don"><a class="as-baglanti--tek" href="#konular">{y.don}</a></p>
             </section>

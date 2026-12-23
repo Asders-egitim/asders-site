@@ -4,15 +4,8 @@ import { yardim, yardimSorulari } from "./yardim";
 describe("yardim sorulari", () => {
   const kimlikler = yardimSorulari.map((s) => s.kimlik);
 
-  it("ana sayfanın okuduğu altı kimlik vardır", () => {
-    for (const kimlik of [
-      "kurulum",
-      "hepsi-yerlesir-mi",
-      "gecis",
-      "okul",
-      "iki-kisi",
-      "lisans-bitti",
-    ]) {
+  it("ana sayfanın okuduğu iki kimlik ile oradan çıkanlar Yardım’dadır", () => {
+    for (const kimlik of ["hepsi-yerlesir-mi", "iki-kisi", "kurulum", "okul", "gecis", "tablet"]) {
       expect(kimlikler).toContain(kimlik);
     }
   });

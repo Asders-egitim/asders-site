@@ -22,7 +22,7 @@ const yazilar = (await getCollection("blog"))
     <p><a class="as-baglanti--tek" href={`/${dil}/rss.xml`}>{r.akis}</a></p>
   </SayfaBasi>
   <div class="as-akis">
-    <div class="as-sayfa as-sayfa--sola ic-yazilar">
+    <div class="as-sayfa ic-yazilar">
       {
         yazilar.map((y) => (
           <section class="as-yigin">

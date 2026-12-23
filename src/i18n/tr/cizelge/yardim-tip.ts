@@ -14,6 +14,8 @@ export interface YardimSorusu {
   ek?: { ad: string; yol: string };
   /** Sayfada görünmeyen arama sözleri: süzme kutusuna yazılabilecek eş anlamlılar. */
   ara?: string;
+  /** Sayfa açılınca yanıtı görünen soru. */
+  acik?: boolean;
 }
 
 export interface YardimBolumu {
@@ -21,5 +23,7 @@ export interface YardimBolumu {
   baslik: string;
   /** Bölüm başlığının altında, sorulardan önce görünen paragraf. */
   giris?: string;
+  /** Girişin altında açıkça yazan "uygun değildir" listesi. */
+  uymaz?: { baslik: string; maddeler: readonly Madde[] };
   sorular: readonly YardimSorusu[];
 }
