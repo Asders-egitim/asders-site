@@ -61,6 +61,7 @@ const baslik = (html: string): string | undefined =>
 const yolu = (dosya: string): string =>
   dosya
     .slice(DIST.length + 1)
+    .replaceAll("\\", "/")
     .replace(/index\.html$/, "")
     .replace(/\.html$/, "");
 const okuHtml = (dosya: string): string => readFileSync(dosya, "utf8");
