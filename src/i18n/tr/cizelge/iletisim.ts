@@ -3,14 +3,14 @@
 import { iletisim as ortak } from "../iletisim";
 
 export const iletisim = {
-  once: "ASDers Çizelge’yi kullanırken takıldıysanız aradığınız yanıt Yardım sayfasında olabilir.",
+  once: "Çizelge’yi kullanırken takıldıysanız aradığınız yanıt Yardım sayfasında olabilir.",
   onceBaglanti: "Yardım’a bakın",
   konu: "Ne hakkında yazıyorsunuz?",
   // Anahtarlar Worker'ın tanıdığı değerlerdir (worker/core/mesaj.ts).
   konular: {
     "": "Seçin",
     lisans: "Lisans ve fiyat",
-    takildim: "Kullanırken takıldım",
+    takildim: "ASDers Çizelge’yi kullanırken takıldım",
     baska: "Başka bir konu",
   },
   konuHatasi: "Ne hakkında yazdığınızı seçin.",

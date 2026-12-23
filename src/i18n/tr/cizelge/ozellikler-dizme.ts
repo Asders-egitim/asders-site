@@ -141,7 +141,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
     },
     ayrintilar: [
       {
-        baslik: "Çizelge’nin her zaman uyduğu sekiz kural",
+        baslik: "ASDers Çizelge’nin her zaman uyduğu sekiz kural",
         maddeler: [
           "Bir öğretmen aynı saatte iki sınıfta olmaz.",
           "Bir sınıfın aynı saatte iki dersi olmaz.",

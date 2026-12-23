@@ -1,14 +1,18 @@
 // İndir sayfası. Ters tırnak arasındaki sözler sayfada `kod` olarak basılır; `{surum}` sıradaki sürümdür.
 // "adim" sözleri yalnız yayımlanmış sürüm (ve indirme düğmesi) varken basılır.
+import { cizelge } from "../../../lib/site";
 import { yayinda } from "../../../veri/surum";
+
+const uygulamaAlani = new URL(cizelge.uygulama).host;
 
 export const indir = {
   seoBaslik: "İndir",
   seoAciklama: yayinda()
-    ? "Çizelge’yi kurmadan tarayıcıda açın ya da Windows ve Linux bilgisayarınıza kurun. Windows uyarısı, Mac, yedek ve güncelleme de bu sayfada."
-    : "Çizelge’yi kurmadan tarayıcıda açın; Windows ve Linux kurulum dosyaları 6.1 sürümüyle gelecek. Windows uyarısı, Mac, yedek ve güncelleme de bu sayfada.",
+    ? "ASDers Çizelge’yi kurmadan tarayıcıda açın ya da Windows ve Linux bilgisayarınıza kurun. Windows uyarısı, Mac, yedek ve güncelleme de bu sayfada."
+    : "ASDers Çizelge’yi kurmadan tarayıcıda açın; Windows ve Linux dosyaları 6.1 sürümüyle gelecek. Windows uyarısı, Mac, yedek ve güncelleme de burada.",
   baslik: "İndir",
-  giris: "İki yol var. Kararsızsanız indirmeyin, tarayıcıda açın; isterseniz sonra kurarsınız.",
+  giris:
+    "ASDers Çizelge’yi iki yoldan kullanırsınız. Kararsızsanız indirmeyin, tarayıcıda açın; isterseniz sonra kurarsınız.",
   surum: "Sürüm",
   bekliyor:
     "Kurulum dosyaları henüz yayında değil; {surum} sürümüyle gelecek. O zamana kadar Çizelge’yi tarayıcıda açın.",
@@ -180,7 +184,7 @@ export const indir = {
       "Veri: çalışma kaydı `%LOCALAPPDATA%\\com.dersprogrami.arac` altında, yedek “Belgeler” klasöründeki “Ders Programı” klasöründedir. Yedek .json dosyasıdır ve içinde öğretmenlerin adları ve telefon numaraları bulunabilir; paylaşılan klasöre koyarken buna göre davranın.",
       "Kaldırma: Çizelge kaldırılınca çalışma kaydı ve yedekler yerinde kalır. Silmek isterseniz bu iki klasörü elle silersiniz.",
       "Ağ, bilgisayara kurulu Çizelge (Windows): yalnız “Güncellemeleri denetle”ye basılınca github.com’a bağlanır, indirme githubusercontent.com’a yönlenir. Bilgisayarda Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir. WhatsApp ve e-posta düğmeleri ilgili programı ya da siteyi açar. Lisans internetsiz doğrulanır.",
-      "Ağ, tarayıcı: cizelge.asders.net’dan açılır ve yeni sürüm var mı diye aynı adrese bakar. Ziyaretler çerezsiz Cloudflare Web Analytics ile sayılır (static.cloudflareinsights.com): açılan sayfa, nereden gelindiği, tarayıcı ve ülke. Ders programı gönderilmez.",
+      `Ağ, tarayıcıda açılan sürüm: \`${uygulamaAlani}\` adresinden açılır ve yeni sürüm var mı diye aynı adrese bakar. Ziyaretler çerezsiz Cloudflare Web Analytics ile sayılır (static.cloudflareinsights.com): açılan sayfa, nereden gelindiği, tarayıcı ve ülke. Ders programı gönderilmez.`,
       "Ağ, “Mozaik.html” dosyası: kendiliğinden hiçbir adrese bağlanmaz.",
       "Ortak çalışma: sunucu, kullanıcı hesabı ve yetki yoktur. İki bilgisayar aynı klasöre yazarsa Çizelge çakışmayı fark eder, iki hâli de saklar ve hangisiyle devam edeceğinizi sorar.",
     ],

@@ -5,7 +5,7 @@ import type { YardimBolumu } from "./yardim-tip";
 // Ana sayfa bu yanıtı da basar: indirme yayında değilken "indirebilirsiniz" denmez.
 const indirme = yayinda()
   ? "İsterseniz Windows ya da Linux bilgisayarınıza da indirebilirsiniz."
-  : "Windows ve Linux için indirme dosyaları 6.1 sürümüyle gelecek.";
+  : "Windows ve Linux kurulum dosyaları 6.1 sürümüyle gelecek.";
 
 export const kurulumVeTarayici: YardimBolumu = {
   kimlik: "baslarken",
@@ -26,7 +26,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "hesap",
       soru: "Hesap açmam gerekiyor mu?",
       yanit: [
-        "Hayır. Adresi açar, çalışmaya başlarsınız. Parola ya da kart bilgisi vermeniz gerekmez.",
+        "Hayır. “Tarayıcıda aç” düğmesine basıp çalışmaya başlarsınız. Parola ya da kart bilgisi vermeniz gerekmez.",
       ],
     },
     {
@@ -71,7 +71,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "mozaik",
       soru: "Dosyanın adı neden Mozaik?",
       yanit: [
-        "Çizelge’nin eski adı Mozaik’ti. İndirdiğiniz dosyaların adında ve lisans dosyasının adının sonunda (.mozaik-lisans) bu adı görürsünüz. Açılan programın adı Çizelge’dir; masaüstündeki ve Başlat menüsündeki simge ise şimdilik Mozaik adını taşır.",
+        "Çizelge’nin eski adı Mozaik’ti. İndirdiğiniz dosyaların adında ve lisans dosyasının adının sonunda (.mozaik-lisans) bu adı görürsünüz. Açılan programın adı ASDers Çizelge’dir; masaüstündeki ve Başlat menüsündeki simge ise şimdilik Mozaik adını taşır.",
       ],
     },
   ],
@@ -85,7 +85,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "gecis",
       soru: "Başka bir programdan ya da Excel’den geçiyorum, bilgilerimi alabilir miyim?",
       yanit: [
-        "Listelerinizi alırsınız, dizilmiş programı alamazsınız. Çizelge öğretmen, sınıf, ders ve gelemediği gün listelerini Excel dosyasından okur. Başka program kullanıyorsanız listeleri oradan Excel’e çıkarın ya da Çizelge’nin hazır Excel tablosunu (şablonunu) doldurun. Kuralları yeniden yazarsınız, haftayı Çizelge’de dizdirirsiniz.",
+        "Listelerinizi alırsınız, dizilmiş programı alamazsınız. ASDers Çizelge öğretmen, sınıf, ders ve gelemediği gün listelerini Excel dosyasından okur. Başka program kullanıyorsanız listeleri oradan Excel’e çıkarın ya da hazır Excel tablosunu (şablonu) doldurun. Kuralları yeniden yazarsınız, sonra haftayı dizdirirsiniz.",
       ],
       baglanti: { ad: "Excel’den alma", yol: "cizelge/ozellikler/#excel" },
     },

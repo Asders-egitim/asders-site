@@ -31,7 +31,7 @@ interface Adim {
 
 const adimlar: readonly Adim[] = [
   {
-    baslik: "Çizelge’yi açın",
+    baslik: "ASDers Çizelge’yi açın",
     metin:
       "İlk açılışta “Okulunuzu birlikte kuralım” penceresi gelir. Önce bakmak isterseniz “Örnek okula bak” düğmesine basın; dizilmiş ders programıyla bir örnek okul görürsünüz. Sizin bilgilerinizle karışmaz.",
     dene: true,
@@ -81,7 +81,7 @@ const adimlar: readonly Adim[] = [
 export const yardim = {
   seoBaslik: "Yardım",
   seoAciklama:
-    "Çizelge kurumunuza uyar mı, ilk adımlar, yedek alma, kaybolan programı bulma, sığmayan dersler, yazdırma ve lisans: sorular ve kısa yanıtlar.",
+    "ASDers Çizelge kurumunuza uyar mı, ilk adımlar, yedek alma, kaybolan programı bulma, sığmayan dersler, yazdırma ve lisans: sorular ve kısa yanıtlar.",
   baslik: "Yardım",
   giris: "Aradığınız başlığa basın. Sorunuzun yanıtı burada yoksa bize yazın.",
   icindekiler: "Yardım başlıkları",

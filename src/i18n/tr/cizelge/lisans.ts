@@ -5,14 +5,14 @@ export const lisans = {
     "ASDers Çizelge lisansı ücretli ve bir yıllıktır. Önce 7 gün deneyin, hesap açmanız gerekmez. Süre bitince ders programınız silinmez. Fiyat için bize yazın.",
   baslik: "Lisans",
   giris:
-    "Çizelge’nin lisansı ücretlidir ve bir yıllıktır. Fiyatı şimdilik sitede belirtmiyoruz. Bize yazın, söyleyelim. Önce 7 gün deneyebilirsiniz.",
+    "ASDers Çizelge’nin lisansı ücretlidir ve bir yıllıktır. Fiyatı şimdilik sitede belirtmiyoruz. Bize yazın, söyleyelim. Önce 7 gün deneyebilirsiniz.",
   yazinDugme: "Lisans için yazın",
   deneme: {
     baslik: "7 gün nasıl işler?",
     metin:
-      "Süre, Çizelge’yi ilk açtığınız gün başlar. 7 gün boyunca her şeyi kullanabilirsiniz. Hesap açmanız, kart bilgisi vermeniz gerekmez.",
+      "Süre, Çizelge’ye kendi bilgilerinizi girdiğiniz ya da dosyadan aldığınız ilk gün başlar. Açıp gezmek ve “Örnek okula bak” ile örneği incelemek süreyi başlatmaz. 7 gün boyunca her şeyi kullanabilirsiniz. Hesap açmanız, kart bilgisi vermeniz gerekmez.",
     ipucu:
-      "Çizelge’yi ilk kez açmadan önce öğretmenlerin gelebildiği gün ve saatleri toplayın. Böylece 7 günün hepsi denemeye kalır.",
+      "Bilgilerinizi girmeye başlamadan öğretmenlerin gelebildiği gün ve saatleri toplayın. Böylece 7 günün hepsi denemeye kalır.",
   },
   bitince: {
     baslik: "Süre bitince ne olur?",
@@ -65,7 +65,7 @@ export const lisans = {
     metin:
       "Çizelge şubeleri ortak bir ekranda toplamaz. Her şube kendi programını kendi bilgisayarında tutar. Merkezden rapor, kullanıcı hesabı ve yetki yoktur.",
     ogretmen:
-      "İki şubede ders veren öğretmenin çakışmasını Çizelge kendiliğinden görmez. Her şubenin programında, o öğretmenin öbür şubedeki saatlerini kapatırsınız.",
+      "İki şubede ders veren öğretmenin çakışması da kendiliğinden görülmez. Her şubenin programında, o öğretmenin öbür şubedeki saatlerini kapatırsınız.",
     dosya:
       "Her şube, ders programını merkeze dosya olarak gönderebilir. Merkezde “Dosyadan aç…” dosyayı ayrı bir program olarak ekler, öbürlerinin üstüne yazmaz. Bütün şubeler ASDers Çizelge’nin aynı sürümünü kullanmalıdır.",
     sonuc:
@@ -76,7 +76,7 @@ export const lisans = {
     metin:
       "Bilgisayara kurulu Çizelge ve “Mozaik.html” dosyası, lisans süreniz boyunca bize bağlanmadan çalışır; lisans internetsiz doğrulanır. Programlarınız kendi bilgisayarınızda durur.",
     tarayici:
-      "Tarayıcıdaki Çizelge bizim adresimizden (cizelge.asders.net) açılır; adres kapanırsa çalışacağına söz veremeyiz. Yeni lisans da verilemez: süreniz dolunca programı değiştiremez, yazdıramaz ve kaydettiğiniz dosyayı açamazsınız.",
+      "Tarayıcıda açılan sürüm bizim adresimizden gelir; adres kapanırsa çalışacağına söz veremeyiz. Yeni lisans da verilemez: süreniz dolunca programı değiştiremez, yazdıramaz ve kaydettiğiniz dosyayı açamazsınız.",
   },
   yazinca: {
     baslik: "Yazınca ne olur?",

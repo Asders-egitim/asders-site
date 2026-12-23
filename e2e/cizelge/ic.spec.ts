@@ -192,7 +192,7 @@ test("Yardım: süzme bölüm başlığını da arar: ödeme, şube ve lisans il
 });
 
 test("Yardım: iki şube sorusu Lisans sayfasındaki sözlerle yanıtlar", async ({ page }) => {
-  const soz = "İki şubede ders veren öğretmenin çakışmasını Çizelge kendiliğinden görmez.";
+  const soz = "İki şubede ders veren öğretmenin çakışması da kendiliğinden görülmez.";
   await page.goto("/tr/cizelge/lisans/");
   await expect(page.locator("#subeler")).toContainText(soz);
   await page.goto("/tr/cizelge/yardim/#iki-sube");
@@ -374,7 +374,7 @@ test("rehber: liste ve RSS", async ({ page, request }) => {
 test("rehber yazısı: yazar satırı, sonunda kutu ve bütün yazılara dönüş", async ({ page }) => {
   await page.goto("/tr/rehber/ogretmen-degisince-ders-programi/");
   await expect(page.getByText("Yazanlar: Adem Semiz")).toBeVisible();
-  await expect(page.locator(".ic-kutu h2")).toHaveText("Bu adımları Çizelge’de yapın");
+  await expect(page.locator(".ic-kutu h2")).toHaveText("Bu adımları ASDers Çizelge’de yapın");
   await expect(page.locator('main a[href="https://cizelge.asders.net/"]')).toBeVisible();
   await expect(page.locator('main a[href="/tr/rehber/"]')).toHaveCount(2);
 });

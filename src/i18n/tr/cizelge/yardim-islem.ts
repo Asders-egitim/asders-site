@@ -137,7 +137,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       soru: "Programı velilere nasıl ulaştırırım?",
       yanit: [
         "“Yazdır ve gönder” sekmesinde “Gönder”e geçip sınıfın satırındaki “PDF kaydet” düğmesine basın. Çizelge PDF’yi kaydeder, veliye siz gönderirsiniz.",
-        "Çizelge velilere kendiliğinden ileti göndermez ve veli bilgisi tutmaz.",
+        "Velilere kendiliğinden ileti gitmez, veli bilgisi de tutulmaz.",
       ],
       ara: "veli öğrenci sınıf kâğıdı PDF",
     },
@@ -152,7 +152,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "yalniz-degisen",
       soru: "Program değişti, herkese yeniden mi göndereceğim?",
       yanit: [
-        "Hayır. Programı daha önce Çizelge’den gönderdiyseniz Çizelge, o günden beri programı değişen öğretmenleri ayırır; yalnız onların kâğıdını basar ya da yalnız onlara gönderirsiniz. Kâğıda basıp elden verdikleriniz ve sınıflar bu ayrıma girmez. “Geçerli olduğu tarih” kutusunu doldurun ki eski kâğıtla karışmasın.",
+        "Hayır. Programı daha önce ASDers Çizelge’den gönderdiyseniz, o günden beri programı değişen öğretmenleri seçip yalnız onların kâğıdını basar ya da yalnız onlara gönderirsiniz. Kâğıda basıp elden verdikleriniz ve sınıflar bu ayrıma girmez. “Geçerli olduğu tarih” kutusunu doldurun ki eski kâğıtla karışmasın.",
       ],
     },
     {
@@ -188,7 +188,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "deneme",
       soru: "Deneme nasıl işliyor?",
       yanit: [
-        "Çizelge’yi ilk açtığınız günden başlayarak 7 gün boyunca her şeyi kullanabilirsiniz. Hesap açmanız, kart bilgisi vermeniz gerekmez.",
+        "Kendi bilgilerinizi girdiğiniz ya da dosyadan aldığınız ilk günden başlayarak 7 gün boyunca her şeyi kullanabilirsiniz. Açıp gezmek ve örneği incelemek süreyi başlatmaz. Hesap açmanız, kart bilgisi vermeniz gerekmez.",
       ],
     },
     {
