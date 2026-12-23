@@ -10,7 +10,7 @@ const ayar = JSON.parse(readFileSync(join(KOK, "site.config.json"), "utf8")) as 
 };
 
 /** `dist/` hangi hâlde derlendi (derlemede `CIZELGE_ACIK` verildiyse o geçer). */
-export const distAcik =
+const distAcik =
   process.env.CIZELGE_ACIK === undefined ? ayar.cizelgeAcik : process.env.CIZELGE_ACIK === "true";
 
 /** Açık hâlin derlemesi (`npm run build:acik`). */

@@ -16,7 +16,7 @@ export const iletisim = {
   konuHatasi: "Ne hakkında yazdığınızı seçin.",
   // "Lisans ve fiyat" seçilince: ayrıntılı form Lisans sayfasındadır.
   lisansNotu:
-    "Lisans sayfasındaki formda kurumunuzu ve kaç bilgisayarda kullanacağınızı da yazabilirsiniz. Fiyatı ve ödeme yolunu size yazarız.",
+    "Lisans sayfasındaki formda kurumunuzu ve kaç bilgisayarda kullanacağınızı da yazabilirsiniz. Fiyatı ve ödeme yolunu size yazarız. Lisans istiyorsanız e-postanızı yazın, dosya oraya gelir.",
   lisansBaglantisi: "Lisans formunu açın",
   takildim: {
     nerede: "Çizelge’yi nerede açıyorsunuz? (isterseniz)",

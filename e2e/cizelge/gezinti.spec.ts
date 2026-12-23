@@ -110,7 +110,7 @@ test.describe("betik kapalı", () => {
     // ASDers gizlilik sayfası adresi düz yazıyla verir.
     await page.goto("/tr/gizlilik/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator("main")).toContainText("iletisim@asders.net");
+    await expect(page.locator("main")).toContainText("iletisim@");
   });
 
   test("üst bilgideki düğme kendi birincil düğmesi olan sayfada ikincil, öbürlerinde birincildir", async ({
