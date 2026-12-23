@@ -3,6 +3,7 @@
 // mürekkeptir; ürün kartının rengi /urunler.css'ten gelir.
 import "@asders/tarz/css/hepsi.css";
 import "@asders/tarz/css/urun/asders.css";
+import "../styles/asders.css";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
 import type { SayfaOzellikleri } from "../lib/seo";
 import type { Dil } from "../lib/site";
@@ -16,7 +17,7 @@ interface Props extends SayfaOzellikleri {
 const { dil, ...seo } = Astro.props;
 const suAn = seo.yol === undefined ? "" : `/${dil}/${seo.yol}`;
 ---
-<Kabuk dil={dil} {...seo}>
+<Kabuk dil={dil} {...seo} genis>
   <Fragment slot="head">
     <link rel="stylesheet" href="/urunler.css" />
     <slot name="head" />

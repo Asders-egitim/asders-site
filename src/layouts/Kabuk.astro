@@ -6,6 +6,7 @@ import AltBilgi from "@asders/tarz/astro/AltBilgi.astro";
 import sansYolu from "@asders/tarz/yazi/ibm-plex-sans-latin-wght-normal.woff2?url";
 import sansTurkceYolu from "@asders/tarz/yazi/ibm-plex-sans-turkce-wght-normal.woff2?url";
 import serifYolu from "@asders/tarz/yazi/ibm-plex-serif-latin-500-normal.woff2?url";
+import serifKalinYolu from "@asders/tarz/yazi/ibm-plex-serif-latin-600-normal.woff2?url";
 import serifTurkceYolu from "@asders/tarz/yazi/ibm-plex-serif-turkce-500-normal.woff2?url";
 import type { ImageMetadata } from "astro";
 import Seo from "../components/Seo.astro";
@@ -13,6 +14,7 @@ import { ceviri } from "../i18n";
 import type { SayfaOzellikleri } from "../lib/seo";
 import { cizelgeAcik, type Dil, eposta, site } from "../lib/site";
 import { altBilgiSutunlari } from "./gezinti";
+import "../styles/genel.css";
 
 interface Props extends SayfaOzellikleri {
   dil: Dil;
@@ -20,11 +22,14 @@ interface Props extends SayfaOzellikleri {
   paylasim?: { gorsel: ImageMetadata; alt: string };
   /** Ürün sayfası: alt bilgiye eski ad satırı eklenir. */
   urun?: boolean;
+  /** Geniş ekranda kap genişler (styles/asders.css). */
+  genis?: boolean;
 }
 
-const { dil, urun = false, ...seo } = Astro.props;
+const { dil, urun = false, genis = false, ...seo } = Astro.props;
 const t = ceviri(dil);
-const fontlar = [serifYolu, serifTurkceYolu, sansYolu, sansTurkceYolu];
+// Üst bilgideki "ASDers" adı serif 600'dür ve her sayfada görünür.
+const fontlar = [serifYolu, serifTurkceYolu, serifKalinYolu, sansYolu, sansTurkceYolu];
 ---
 <!doctype html>
 <html lang={dil}>
@@ -39,7 +44,7 @@ const fontlar = [serifYolu, serifTurkceYolu, sansYolu, sansTurkceYolu];
     <slot name="head" />
     <Seo dil={dil} {...seo} />
   </head>
-  <body>
+  <body class:list={{ genis }}>
     <a class="as-atla" href="#icerik">{t.atla}</a>
     <slot name="ust" />
     <main id="icerik" tabindex="-1"><slot /></main>

@@ -1,0 +1,26 @@
+/* Her sayfanın ortak ölçüsü (Kabuk yükler; ürün sayfaları dahil).
+ * Bölüm ritmi tektir: geniş ekranda 64 px, dar ekranda 40 px. Başlık ölçeği paketindir ve ezilmez: h1 52 px
+ * (--as-boy-7), h2 36 px (--as-boy-6); 68 px (--as-boy-8) yalnız /tr/ ana başlığıdır. */
+main .as-bolum,
+main .as-bolum--siki,
+main .as-akis {
+  padding-block: 2.5rem;
+}
+
+main .as-akis section + section {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+}
+
+@media (min-width: 60rem) {
+  main .as-bolum,
+  main .as-bolum--siki,
+  main .as-akis {
+    padding-block: var(--as-bosluk-8);
+  }
+
+  main .as-akis section + section {
+    margin-top: var(--as-bosluk-6);
+    padding-top: var(--as-bosluk-6);
+  }
+}

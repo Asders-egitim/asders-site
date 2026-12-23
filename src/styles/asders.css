@@ -1,0 +1,85 @@
+/* ASDers sayfaları ve rehber (Taban yükler): geniş ekranda sayfa dolu durur. Kap 1536 px'ten itibaren genişler;
+ * başlık, yan sütun ve kart düzeni ortaktır. */
+@media (min-width: 96rem) {
+  body.genis {
+    --as-sayfa: clamp(72rem, 96vw, 120rem);
+  }
+}
+
+/* İç sayfa başı: başlık solda, giriş cümlesi yanında, dikeyde ortalı. */
+.sayfa-ustu {
+  display: grid;
+  gap: var(--as-bosluk-4) var(--as-bosluk-7);
+  align-items: center;
+}
+
+/* Sayfa başının hemen altındaki bölüm: başlığın boşluğu yeter. */
+main .as-bolum.ustsuz {
+  padding-top: 0;
+}
+
+/* Başlığı yanında duran bölüm: dar ekranda üstte, geniş ekranda solda. */
+.yan-baslikli {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--as-bosluk-6) var(--as-bosluk-7);
+}
+
+.sayfa-ustu p {
+  max-width: 46rem;
+}
+
+@media (min-width: 64rem) {
+  .sayfa-ustu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .yan-baslikli {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+}
+
+/* Kart dizisi: satır dolar, son satırdaki kart kalan yeri alır. */
+.kartlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--as-bosluk-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kartlar > * {
+  flex: 1 1 17rem;
+  max-width: none;
+  margin: 0;
+}
+
+/* Kartın içindeki metin kartı doldurur. */
+.kartlar p {
+  max-width: none;
+}
+
+/* Kart başlığı: bölüm değil kart; araç yazısıyla ve metnine yakın. Paketin bölüm başlığı boşluğu kartta geçmez. */
+.as-yigin > h2.kart-basligi:first-child:not(:last-child),
+.as-akis h2.kart-basligi:not(:last-child) {
+  margin-block: 0;
+}
+
+.kart-basligi {
+  font-family: var(--as-yazi-arac);
+  font-size: var(--as-boy-4);
+  font-weight: 600;
+}
+
+/* Kart içindeki bağlantı listesi. */
+.bag-listesi {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bag-listesi li {
+  margin: 0;
+}
