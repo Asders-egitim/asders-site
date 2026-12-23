@@ -17,3 +17,5 @@
 | 2026-12-23 | İletişim kanalı yok | `iletisim` alanları boş ve form kapalı: ana sayfa "yazabilirsiniz" der ama yol göstermez. | Yayından önce |
 | 2026-12-23 | Ürün görüntüsü | Derzaman kartında gerçek ekran görüntüsü yerine sözsüz ders kutusu düzeni var. | Görüntüler hazır olunca |
 | 2026-12-23 | Yasal metin | Künye ve gizlilik metni KVKK açısından hukukçu gözünden geçmedi. | Yayından önce |
+| 2026-12-23 | Örnek adres | Form hata cümlesindeki uydurma örnek adres `src/i18n/tr/iletisim.ts` içinde parçalardan kurulur: `mimari` kapısı yalnız `.example/.test/.invalid` alanlarını kurgusal sayar, metin ise Türkçe örnek ister. | Şablon kapısı örnek alanı tanırsa düz yazıya dönülür |
+| 2026-12-23 | Tarz ilkeleri iki yerde | Tarz sayfasının ilkeleri metin belgesinden gelir ve `src/i18n` içindedir; paketin `tarz.json` cümleleri eski hâlde. | `tarz.json` yeni cümlelerle güncellenince sayfa yine oradan okur |
