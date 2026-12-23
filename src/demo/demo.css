@@ -1,6 +1,20 @@
 /* Canlı dizmenin ızgarası ve ders kutuları (components/Demo.astro). Kartın düzeni demo-duzen.css'te,
    durum kutusu demo-durum.css'te, işaretler ve
-   hareketler demo-isaret.css'te. */
+   hareketler demo-isaret.css'te. Düzen pencereye değil örneğin kutusuna bakar (`@container demo`): örnek
+   bir aygıt çerçevesinin içinde de, dar bir sütunda da kendi enine göre dizilir. Yalnız alçak pencere
+   kuralları `@media`'dır: kutunun boyu sorulamaz. */
+.demo-kap {
+  width: 100%;
+  container: demo / inline-size;
+}
+
+/* Kâğıt kenarsız ve gölgesizdir: çevresindeki aygıt çerçevesi yeter. */
+.demo.as-kagit {
+  border: 0;
+  border-radius: inherit;
+  box-shadow: none;
+}
+
 .demo {
   display: flex;
   flex-direction: column;
@@ -165,9 +179,9 @@
   }
 }
 
-/* Dar ekran (büyütülmüş yazı dahil) ya da alçak pencere (yatay telefon): altı gün birden sığar, kutuda
-   yalnız ders kısaltması kalır. */
-@media (max-width: 47.99rem), (max-height: 30rem) {
+/* Dar kutu (büyütülmüş yazı dahil) ya da alçak pencere (yatay telefon): altı gün birden sığar, kutuda
+   yalnız ders kısaltması kalır. İki koşul tek sorguda yazılamaz; iki blok aynıdır. */
+@container demo (max-width: 39.99rem) {
   .demo.as-kagit {
     padding-inline: var(--as-bosluk-2);
   }
@@ -210,11 +224,52 @@
   }
 }
 
-/* 320 px: kâğıt sayfa boşluğuna biraz taşar, sütunlar parmak için genişler. */
-@media (max-width: 23.99rem) {
+@media (max-height: 30rem) {
   .demo.as-kagit {
-    width: calc(100% + var(--as-bosluk-4));
-    margin-inline: calc(-1 * var(--as-bosluk-2));
+    padding-inline: var(--as-bosluk-2);
+  }
+
+  .demo-izgara {
+    --demo-aralik: 2px;
+  }
+
+  .demo-izgara .demo-saat {
+    width: 1.125rem;
+  }
+
+  .demo-goz {
+    height: calc(3rem + 2px);
+  }
+
+  .demo .demo-ders {
+    height: 3rem;
+    min-height: 3rem;
+  }
+
+  .demo .demo-ders {
+    padding: 0;
+    font-weight: 700;
+    overflow-wrap: normal;
+  }
+
+  .demo .demo-izgara .demo-uzun {
+    display: none;
+  }
+
+  .demo .demo-izgara .demo-kisa {
+    display: inline;
+  }
+
+  .demo .demo-kisaltma {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--as-bosluk-1) var(--as-bosluk-4);
+  }
+}
+
+/* 320 ve 360 px: kâğıdın iç boşluğu daralır, sütunlar parmak için genişler. */
+@container demo (max-width: 21.99rem) {
+  .demo.as-kagit {
     padding-inline: var(--as-bosluk-1);
   }
 }

@@ -9,6 +9,7 @@ import { klavyeyiBagla } from "./klavye";
 import { dizildiMi, type Sahne, sahneKur, soyle } from "./sahne";
 import { surukleyiBagla } from "./surukle";
 import { vazgec } from "./tasima";
+import type { HaftaIzleyici } from "./telefon";
 
 const VURGU_MS = 900;
 const beklemede = (sahne: Sahne): boolean =>
@@ -29,8 +30,9 @@ function bas(sahne: Sahne, klavyeyle: boolean): void {
   }
 }
 
-export function baslat(kok: HTMLElement): void {
-  const sahne = sahneKur(kok, ornekSinif);
+/** `izle`: görünen haftayı okuyan yan görünüm (telefon önizlemesi); yoksa bir şey yapılmaz. */
+export function baslat(kok: HTMLElement, izle: HaftaIzleyici = () => undefined): void {
+  const sahne = sahneKur(kok, ornekSinif, izle);
   bastan(sahne);
   sahne.dugme.hidden = false;
   for (const duruk of kok.querySelectorAll("[data-duruk]")) {

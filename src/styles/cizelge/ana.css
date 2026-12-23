@@ -67,28 +67,30 @@
 /* ------------------------------------------------ ilk ekran */
 /* İki sınıflı seçici: paketin geniş ekrandaki .as-bolum boşluğunu geçer. */
 .as-bolum.ana-masa {
-  padding-block: var(--as-bosluk-3) var(--as-bosluk-6);
+  padding-block: var(--as-bosluk-2) var(--as-bosluk-6);
 }
 
 .as-bolum.ana-kapanis {
   padding-block: var(--as-bosluk-7);
 }
 
-.ana-masa-ic,
-.ana-ilk {
+.ana-masa {
   display: flex;
   flex-direction: column;
-  gap: var(--as-bosluk-3);
+  gap: var(--as-bosluk-2);
 }
 
 .ana-ilk {
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
   gap: var(--as-bosluk-2);
 }
 
+/* Başlık ölçülüdür: 1366×657 pencerede "Programı diz" ve monitörün üstü ilk ekranda kalır. */
 .ana-ilk h1 {
-  max-width: 34ch;
-  font-size: clamp(1.875rem, 1.1rem + 3vw, 3.25rem);
+  max-width: none;
+  font-size: clamp(1.875rem, 1.4rem + 1.2vw, 2.25rem);
 }
 
 .ana-ilk p {
@@ -126,8 +128,8 @@
   gap: var(--as-bosluk-3);
 }
 
-/* Geniş ekranda söz solda, düğme sağda: kartın başındaki "Programı diz" ile aynı düzen. */
-@media (min-width: 60rem) {
+/* Geniş kutuda söz solda, düğme sağda: kartın başındaki "Programı diz" ile aynı düzen. */
+@container demo (min-width: 46rem) {
   .ana-sonra {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -195,7 +197,7 @@
 }
 
 /* Söz ve görsel: geniş ekranda yan yana, görsel sütunu her bölümde aynı genişlikte. Dar ekranda alt
-   alta, aynı sol kenarda. Görsel küçültülmez. */
+   alta, aynı sol kenarda. Görsel küçültülmez: sütun en geniş görüntüyü çerçevesiyle alır. */
 .ana-ikili {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -203,9 +205,9 @@
   align-items: start;
 }
 
-@media (min-width: 68rem) {
+@media (min-width: 70rem) {
   .ana-ikili {
-    grid-template-columns: minmax(0, 1fr) 36rem;
+    grid-template-columns: minmax(0, 1fr) 40rem;
     gap: var(--as-bosluk-7);
   }
 }

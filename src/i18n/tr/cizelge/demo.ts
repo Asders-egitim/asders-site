@@ -129,6 +129,23 @@ export const demoTr = {
     { tur: "baskaKurs", ders: "Fizik", metin: "Murat Hoca hafta sonu başka kursta" },
     { tur: "gunluk", ders: null, metin: "Aynı dersten günde en çok 2 saat" },
   ],
+  /** Ana sayfanın sahnesi: örneğin üstündeki çağrı. */
+  davet: "Dokunup deneyin, kayıt gerekmez.",
+  /** Monitör çerçevesinin ekran okuyucuya adı. */
+  ekranAdi: "Bilgisayar ekranı",
+  /** Örneğin yanındaki telefon: bir öğretmenin PDF’inin önizlemesi (eşitleme değil). */
+  telefon: {
+    baslik: "Öğretmene göndereceğiniz PDF",
+    cerceveAdi: "PDF önizlemesi",
+    ogretmen: "Ayşe Hoca, haftalık ders programı",
+    brans: "Matematik. Örnek hafta.",
+    bos: "Programı dizince burada görünür.",
+    sinif: "Mezun Sayısal A",
+    saatler: (bas: number, son: number): string =>
+      bas === son ? `${bas + 1}.\u00a0saat` : `${bas + 1}.–${son + 1}.\u00a0saat`,
+    toplam: (saat: number): string => `Haftada ${saat}\u00a0saat.`,
+    soz: "ASDers Çizelge PDF’i hazırlar; WhatsApp ya da e-postayla siz gönderirsiniz.",
+  },
   gunNotu: "Bu kursta pazartesi tatil. Günleri ve saatleri siz seçersiniz.",
   adNotu: "Örnek sınıf. Adlar uydurmadır.",
   renkNotu:

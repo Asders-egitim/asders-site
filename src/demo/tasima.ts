@@ -116,6 +116,7 @@ function uygula(sahne: Sahne, eski: Durum): void {
     anlik(kutu.parentElement ?? kutu, "data-parla", PARLAMA_MS);
   });
   adlandir(sahne);
+  sahne.izle(yeni);
 }
 
 function tasimayiYaz(sahne: Sahne, id: string, sonuc: Birakma & { durum: Durum }): void {

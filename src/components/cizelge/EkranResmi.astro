@@ -15,12 +15,13 @@ interface Props {
 
 const { ad, alt, oncelikli } = Astro.props;
 
-// Telefonda öğretmen kâğıdının köşesi yerine uygulamanın telefon için hazırladığı PDF gösterilir.
-const DAR_DOSYASI: Partial<Record<GorselAdi, string>> = { "kagit-ogretmen": "kagit-telefon-dar" };
 // Geniş kırpımında arkadaki tablonun yazıları harf ortasından kesilen sahne geniş ekranda da dar kırpımıyla durur.
 const YALNIZ_DAR: readonly GorselAdi[] = ["ogretmen-saat"];
-const dar = ekranDosyasi(DAR_DOSYASI[ad] ?? `${ad}-dar`);
-const genis = (YALNIZ_DAR.includes(ad) ? undefined : ekranDosyasi(`${ad}-genis`)) ?? dar;
+// Bazı sahnelerin tek kırpımı vardır (telefondaki PDF yalnız dar, öğretmen kâğıdı yalnız geniş).
+const darDosya = ekranDosyasi(`${ad}-dar`);
+const genisDosya = YALNIZ_DAR.includes(ad) ? undefined : ekranDosyasi(`${ad}-genis`);
+const dar = darDosya ?? genisDosya;
+const genis = genisDosya ?? darDosya;
 if (!dar || !genis) throw new Error(`ekran görüntüsü yok: ${ad}`);
 
 /** Bir kırpımın 1x ve 2x (çekimin kendisi) kopyaları. */

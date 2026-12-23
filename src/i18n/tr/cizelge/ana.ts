@@ -13,7 +13,7 @@ export const ana = {
     acilir: "Kurmadan, Chrome gibi bir tarayıcıda açılır.",
     kurulanBekliyor: "Bilgisayara kurulan sürüm {surum} ile gelecek.",
     guven:
-      "7 gün, Çizelge’yi ilk açtığınızda başlar; bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.",
+      "7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar; bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.",
     ilkKez: "İlk kez mi? Adım adım başlayın",
     kimeUyar: "Kimlere uyar, kimlere uymaz?",
     mac: "Mac’te tarayıcıdan kullanılır.",
@@ -25,7 +25,7 @@ export const ana = {
   ornekSonra: {
     baslik: "Şimdi kendi sınıflarınızla deneyin",
     metin:
-      "Bilgisayarda bilgilerinizi girin ya da önce hazır örnek okula bakın; bakarken de süre işler. Öğretmenlerin gelebildiği gün ve saatleri önceden toplayın.",
+      "Bilgisayarda bilgilerinizi girin ya da önce hazır örnek okula bakın; örneğe bakmak denemeyi başlatmaz. Öğretmenlerin gelebildiği gün ve saatleri önceden toplayın.",
   },
   adimlar: {
     baslik: "Çizelge’de 3 adım",
@@ -77,6 +77,21 @@ export const ana = {
       ],
       sinir:
         "Çizelge PDF’yi kaydeder ve WhatsApp’ı ya da e-postayı açar; dosyayı ekleyip siz gönderirsiniz. Veliye de sınıfın PDF’sini siz ulaştırırsınız.",
+      /** Üç çıktı; `kime`: kâğıdın kime gittiği, tek cümle. */
+      ciktilar: {
+        carsaf: {
+          baslik: "Pano çarşafı",
+          kime: "Panoya asılır; kurumda herkes bütün sınıfların haftasına buradan bakar.",
+        },
+        sinif: {
+          baslik: "Sınıf kâğıdı",
+          kime: "O sınıfın kapısına asılır; öğrenciler kendi haftasını buradan okur.",
+        },
+        ogretmen: {
+          baslik: "Öğretmenin kâğıdı ve telefondaki PDF",
+          kime: "Öğretmene gider: kâğıdı elden verirsiniz ya da PDF’i WhatsApp veya e-postayla siz gönderirsiniz.",
+        },
+      },
     },
     excel: {
       baslik: "Excel’deki listenizi yeniden yazmayın",

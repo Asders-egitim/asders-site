@@ -1,6 +1,5 @@
 ---
 import BaglantiGonder from "../../../components/cizelge/BaglantiGonder.astro";
-import EkranGoruntusu from "../../../components/cizelge/EkranGoruntusu.astro";
 import IndirmeSatiri from "../../../components/cizelge/IndirmeSatiri.astro";
 import Dene from "../../../components/cizelge/ic/Dene.astro";
 import Icindekiler from "../../../components/cizelge/ic/Icindekiler.astro";
@@ -145,7 +144,6 @@ const bolumler = [
           <p class="as-not as-not--uyari">{i.yedek.uyari}</p>
           <p>{i.yedek.telefonUyarisi}</p>
           <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#kayip-program`}>{i.yedek.baglanti}</a></p>
-          <EkranGoruntusu dil={dil} ad="kaydet-yer" />
           <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
         </section>
 

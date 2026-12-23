@@ -1,0 +1,18 @@
+---
+// İlk ekranın sahnesi: bilgisayar ekranında canlı örnek (yuva), yanında ya da altında öğretmenin PDF'i.
+// Yerleşim paketin `.as-sahne` düzenidir (1320 px ve üstünde yan yana); ölçekleme yoktur.
+import Aygit from "@asders/tarz/astro/Aygit.astro";
+import { demoTr } from "../../../i18n/tr/cizelge/demo";
+import { cizelge } from "../../../lib/site";
+import Telefon from "./Telefon.astro";
+import "../../../styles/cizelge/sahne.css";
+---
+<div class="sahne as-sahne">
+  <div class="sahne-ekran" id="ornek">
+    <p class="sahne-davet">{demoTr.davet}</p>
+    <Aygit tur="ekran" baslik={cizelge.ad} ad={demoTr.ekranAdi}>
+      <slot />
+    </Aygit>
+  </div>
+  <Telefon />
+</div>

@@ -64,10 +64,19 @@ taşıma yalnız sürükleme ve klavyeyle yapılıyordu.
 - Hepsi yerleşince bekleyen dersler görünmez olur ("Baştan" ile döner), yerleri kalır. Başlığın altındaki
   iki cümle aynı yerde durur, haftanın hâline göre biri görünür.
 - Yazdırmada örnek basılmaz.
-- 48rem'den dar ya da 30rem'den alçak pencerede altı gün birden sığar, kutuda ders kısaltması yazar,
-  açıklaması kartta aşağıdadır, kuralların başında aynı kısaltma durur. Izgara hiçbir genişlikte yana
+- Düzen pencereye değil örneğin kutusuna bakar (`@container demo`): örnek aygıt çerçevesinin içinde
+  durur. Kutu 40rem'den darsa (ya da pencere 30rem'den alçaksa) altı gün birden sığar, kutuda ders
+  kısaltması yazar, açıklaması kartta aşağıdadır, kuralların başında aynı kısaltma durur. Izgara hiçbir genişlikte yana
   kaymaz; bu yüzden kaydırma kabı yoktur.
 - Hareketi azalt ayarında süre belirteçleri 0'dır: anında yerleşir, söz ve renk aynı kalır.
+
+### Sahne
+
+- İlk ekranda örnek, paketin monitör çerçevesinde ve ölçeklenmeden durur; yanında (1320 px ve üstü) ya da
+  altında telefon, bir öğretmene (Ayşe Hoca) gönderilecek PDF'in önizlemesini gösterir.
+- Telefon örneğin haftasını salt okunur alır: kenar (`kenar.ts`) görünen hafta değiştikçe bir dinleyiciye
+  düz veri verir; programı çekirdekteki saf işlev (`cekirdek/program.ts`) çıkarır. Telefonda canlı bölge ve
+  odaklanılacak öge yoktur. Uygulamada eşitleme olmadığı için PDF'i kullanıcının gönderdiği yazılır.
 
 ## Sonuçlar
 
