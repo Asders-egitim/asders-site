@@ -28,20 +28,14 @@ describe("i18n", () => {
     }
   });
 
-  it("ara dönem sözleri (metinSitesiz ve eşleri) derzaman.com'a yollamaz", () => {
-    const { ana, iletisim, gizlilik, yok } = ceviri("tr");
-    const sitesiz = [
-      ana.urunler.sitesiYok,
-      ana.urunler.sitesiYokGuven,
-      ana.urunler.sitesiYokSoru,
-      ana.yaz.metinSitesiz,
-      iletisim.derzamanSitesiz,
-      ...degerler(yok.metinSitesiz),
-    ];
-    for (const bolum of gizlilik.bolumler)
-      if ("metinSitesiz" in bolum) sitesiz.push(bolum.metinSitesiz);
-    expect(sitesiz).toHaveLength(8);
-    for (const metin of sitesiz) expect(metin).not.toMatch(/derzaman\.com|sitesinden/);
+  it("hiçbir söz bırakılan adı ya da ayrı bir ürün sitesini anmaz", () => {
+    for (const metin of [...degerler(ceviri("tr")), ...site.urunler.flatMap(degerler)]) {
+      expect(metin).not.toMatch(/sitesinden|kendi sitesi|sitesine gidin|derzaman\.com/i);
+    }
+  });
+
+  it("ürünün kısa adı tam adının içindedir", () => {
+    for (const urun of site.urunler) expect(urun.ad).toContain(urun.kisaAd);
   });
 
   it("örnek hafta kural satırıyla tutar: Ayşe Hoca'nın dersi salı sütununda yok", () => {

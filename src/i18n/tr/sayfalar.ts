@@ -1,5 +1,5 @@
 // Künye, gizlilik, tarz ve bulunamayan sayfa. Kaynak: metin/asders-v2.md §3-6. Tarz sayfasının ilkeleri paketin
-// tarz.json dosyasından gelir. Künye notu ile gizliliğin ortak cümleleri derzaman-site ile aynıdır.
+// tarz.json dosyasından gelir. Künye notu ile gizliliğin ortak cümleleri ürün sitesiyle aynıdır.
 export const sayfalar = {
   kunye: {
     seoBaslik: "Künye",
@@ -41,12 +41,9 @@ export const sayfalar = {
           "Bizde hangi bilginizin olduğunu sorabilir, düzeltilmesini ya da silinmesini isteyebilirsiniz: {eposta} adresine yazın. Silinmesini isterseniz sileriz; saklamamız gereken fatura ve lisans kayıtları bunun dışındadır.",
       },
       {
-        baslik: "Derzaman",
+        baslik: "ASDers Çizelge",
         metin:
-          "Bu sayfa yalnız asders.net içindir. Derzaman’ın gizlilik bilgisi kendi sitesindedir.",
-        baglanti: { ad: "Derzaman’ın Gizlilik sayfası", href: "https://derzaman.com/tr/gizlilik/" },
-        metinSitesiz:
-          "Bu sayfa yalnız asders.net içindir. Derzaman’ın gizlilik bilgisi, kendi sitesi açıldığında orada olacak.",
+          "Bu sayfa bugün yalnız bu siteyi ve formunu anlatır. ASDers Çizelge’nin gizlilik bilgisi, 6.1 sürümüyle birlikte bu sitede yayımlanacak.",
       },
       {
         baslik: "Kime soracaksınız?",
@@ -70,15 +67,10 @@ export const sayfalar = {
     seoAciklama:
       "Aradığınız sayfa bu adreste yok. Bağlantı eski ya da adres eksik olabilir. Ana sayfaya dönebilir ya da bize yazabilirsiniz.",
     baslik: "Bu adreste bir sayfa yok",
-    metin:
-      "Bağlantı eski olabilir ya da adres eksik yazılmış olabilir. Derzaman’ı arıyorsanız derzaman.com adresine gidin.",
-    // Derzaman'ın sitesi kapalıyken; `bag` ana sayfadaki Ürünler bölümüne bağlantıdır.
-    metinSitesiz: {
-      once: "Bağlantı eski olabilir ya da adres eksik yazılmış olabilir.",
-      bag: "Derzaman’ı arıyorsanız ana sayfadaki Ürünler bölümüne bakın.",
-    },
+    metin: "Bağlantı eski olabilir ya da adres eksik yazılmış olabilir.",
+    // Ana sayfadaki Ürünler bölümüne bağlantının sözü.
+    urun: "ASDers Çizelge’yi arıyorsanız ana sayfadaki Ürünler bölümüne bakın.",
     anaSayfa: "Ana sayfaya dön",
     yaz: "Bize yazın",
-    urun: "Derzaman’ı inceleyin",
   },
 };

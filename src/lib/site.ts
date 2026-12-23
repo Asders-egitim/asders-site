@@ -8,12 +8,15 @@ export type Dil = "tr";
 export interface Urun {
   /** Sınıf adı ve bağlantı için kısa ad. */
   kimlik: string;
+  /** Tam ad. */
   ad: string;
-  /** Ürünün sitesi. */
+  /** Cümle içinde, karışmayacağı yerde kullanılan kısa ad. */
+  kisaAd: string;
+  /** Ürünün bu sitedeki ana sayfası; yalnız `cizelgeAcik` iken basılır. */
   adres: string;
   /** Tarayıcıda açılan hâli. */
   uygulama: string;
-  /** Siteye götüren düğmenin sözü. */
+  /** Ürün sayfasına götüren düğmenin sözü. */
   dugme: string;
   /** Uygulamayı açan düğmenin sözü. */
   uygulamaDugme: string;
@@ -39,13 +42,13 @@ export const site = {
 };
 
 /**
- * derzaman.com yayında mı. Kapalıyken siteden oraya giden hiçbir bağlantı basılmaz (README "6.1 günü").
- * `DERZAMAN_ACIK` yalnız testlerin öbür hâli derlemesi içindir; yayında `site.config.json` geçer.
+ * ASDers Çizelge yayımlandı mı. Kapalıyken siteden ürüne giden hiçbir bağlantı basılmaz (README "6.1 günü").
+ * `CIZELGE_ACIK` yalnız testlerin öbür hâli derlemesi içindir; yayında `site.config.json` geçer.
  */
-export const derzamanAcik: boolean =
-  import.meta.env.DERZAMAN_ACIK === undefined
-    ? yapilandirma.derzamanAcik
-    : import.meta.env.DERZAMAN_ACIK === "true";
+export const cizelgeAcik: boolean =
+  import.meta.env.CIZELGE_ACIK === undefined
+    ? yapilandirma.cizelgeAcik
+    : import.meta.env.CIZELGE_ACIK === "true";
 
 /** Yapılandırmadaki e-posta adresi (boşsa ""). Sözlerdeki `{eposta}` yerine yazılır. */
 export const eposta = epostaAdresi(site.iletisim, site.alanAdi);

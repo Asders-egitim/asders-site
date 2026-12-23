@@ -30,36 +30,40 @@ async function ac(page: Page, acik: boolean, adres: string): Promise<void> {
   await page.goto(adres, { waitUntil: "domcontentloaded" });
 }
 
-const derzamanBaglari = (page: Page) => page.locator('a[href*="derzaman.com"]');
+const urunBaglari = (page: Page) =>
+  page.locator('a[href*="/tr/cizelge"], a[href*="cizelge.asders.net"]');
+const SAYFALAR = ["/tr/", "/tr/iletisim/", "/tr/gizlilik/", "/tr/kunye/", "/tr/yok/"];
 
 async function axe(page: Page): Promise<void> {
   const sonuc = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
   expect(sonuc.violations.map((v) => v.id)).toEqual([]);
 }
 
-test("kapalı: kartta düğme yerine durum ve iletişim; hiçbir sayfada derzaman.com bağlantısı yok", async ({
+test("kapalı: kartta düğme yerine durum ve iletişim; hiçbir sayfada ürün bağlantısı yok", async ({
   page,
 }) => {
   await ac(page, false, "/tr/");
   const kart = page.locator("article.urun");
-  await expect(kart).toContainText("Derzaman henüz yayımlanmadı");
+  await expect(kart).toContainText("ASDers Çizelge henüz yayımlanmadı");
   await expect(kart).toContainText("Açıldığında 7 gün deneyebilirsiniz");
   await expect(kart.locator("a")).toHaveCount(1);
   await expect(kart.getByRole("link", { name: "Bize yazın" })).toHaveAttribute(
     "href",
     "/tr/iletisim/",
   );
-  await expect(page.locator('footer a[href="/tr/#urunler"]')).toContainText("Derzaman");
+  await expect(page.locator('footer a[href="/tr/#urunler"]')).toContainText("ASDers Çizelge");
   await axe(page);
-  for (const adres of ["/tr/", "/tr/iletisim/", "/tr/gizlilik/", "/tr/kunye/", "/tr/yok/"]) {
+  for (const adres of SAYFALAR) {
     await page.goto(adres, { waitUntil: "domcontentloaded" });
-    await expect(derzamanBaglari(page), adres).toHaveCount(0);
+    await expect(urunBaglari(page), adres).toHaveCount(0);
   }
 });
 
-test("kapalı: iletişimde Derzaman soruları için de bu sayfadaki form", async ({ page }) => {
+test("kapalı: iletişimde ürün soruları için de bu sayfadaki form", async ({ page }) => {
   await ac(page, false, "/tr/iletisim/");
-  await expect(page.locator("main")).toContainText("Derzaman hakkında da buradan yazabilirsiniz.");
+  await expect(page.locator("main")).toContainText(
+    "ASDers Çizelge hakkında da buradan yazabilirsiniz.",
+  );
   await expect(page.locator(".as-formkabugu form")).toBeVisible();
   await axe(page);
 });
@@ -72,18 +76,22 @@ test("kapalı: 404'teki Ürünler sözü ana sayfadaki bölüme götürür", asy
   await expect(page.locator("#urunler h2")).toBeInViewport();
 });
 
-test("açık: kartta iki düğme (dar ekranda uygulama gizli), iletişimde Yardım ve Lisans", async ({
+test("açık: kartta iki düğme (dar ekranda uygulama gizli), başka sayfada ürün bağlantısı yok", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await ac(page, true, "/tr/");
   const dugmeler = page.locator("article.urun a");
-  await expect(dugmeler).toHaveText(["Derzaman’ı inceleyin", "Tarayıcıda aç"]);
+  await expect(dugmeler).toHaveText(["ASDers Çizelge’yi inceleyin", "Tarayıcıda aç"]);
+  await expect(dugmeler.nth(0)).toHaveAttribute("href", "/tr/cizelge/");
+  await expect(dugmeler.nth(1)).toHaveAttribute("href", "https://cizelge.asders.net/");
   await expect(dugmeler.nth(1)).toBeVisible();
+  await expect(urunBaglari(page)).toHaveCount(2);
   await axe(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(dugmeler.nth(1)).toBeHidden();
-  await page.goto("/tr/iletisim/", { waitUntil: "domcontentloaded" });
-  await expect(derzamanBaglari(page)).toHaveCount(3);
-  await axe(page);
+  for (const adres of SAYFALAR.slice(1)) {
+    await page.goto(adres, { waitUntil: "domcontentloaded" });
+    await expect(urunBaglari(page), adres).toHaveCount(0);
+  }
 });

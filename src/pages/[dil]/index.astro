@@ -6,7 +6,7 @@ import UrunKarti from "../../components/UrunKarti.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { jsonLd, kurumDugumu, tamBaslik } from "../../lib/seo";
-import { type Dil, derzamanAcik, dilYollari, eposta, kok, site } from "../../lib/site";
+import { type Dil, dilYollari, eposta, kok, site } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
@@ -75,7 +75,6 @@ const veri = jsonLd({
           </li>
         ))}
       </ul>
-      {derzamanAcik && <p><a class="as-baglanti--tek" href={site.urunler[0]?.adres}>{t.biz.donus}</a></p>}
     </div>
   </section>
 
@@ -83,14 +82,13 @@ const veri = jsonLd({
     <div class="as-sayfa as-sayfa--sola as-yigin as-yigin--genis">
       <div class="baslikli">
         <h2>{t.yaz.baslik}</h2>
-        <p class="as-giris">{derzamanAcik ? t.yaz.metin : t.yaz.metinSitesiz}</p>
+        <p class="as-giris">{t.yaz.metin}</p>
       </div>
       <div class="as-dugmeler">
         <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={iletisim}>{t.yaz.dugme}</a>
       </div>
       <ul class="yollar">
         <li><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></li>
-        {derzamanAcik && <li><a class="as-baglanti--tek" href={t.yaz.derzamanAdresi}>{t.yaz.derzaman}</a></li>}
       </ul>
     </div>
   </section>

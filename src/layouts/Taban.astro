@@ -11,7 +11,7 @@ import serifYolu from "@asders/tarz/yazi/ibm-plex-serif-latin-500-normal.woff2?u
 import serifTurkceYolu from "@asders/tarz/yazi/ibm-plex-serif-turkce-500-normal.woff2?url";
 import Seo from "../components/Seo.astro";
 import { ceviri } from "../i18n";
-import { type Dil, derzamanAcik, eposta, site } from "../lib/site";
+import { type Dil, eposta, site } from "../lib/site";
 
 interface Props {
   dil: Dil;
@@ -39,8 +39,8 @@ const sutunlar = [
     baslik: t.altBilgi.urunler,
     baglantilar: site.urunler.map((u) => ({
       ad: `${u.ad}: ${u.tanim.toLocaleLowerCase("tr")}`,
-      // Sitesi açık değilken satır ana sayfadaki ürün kartına gider.
-      href: derzamanAcik ? u.adres : `${ev}#urunler`,
+      // Ürün sayfaları bu siteye gelene kadar satır ana sayfadaki ürün kartına gider.
+      href: `${ev}#urunler`,
     })),
   },
   {

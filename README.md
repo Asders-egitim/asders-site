@@ -52,18 +52,24 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
   denetimi açılamayınca "Gönder" gizlenir, formun başında e-posta adresi çıkar.
 - OG görseli `src/assets/og.png` (1200x630) kendi görselinle değiştirilir.
 
-## Ara dönem: `derzamanAcik`
+## Ara dönem: `cizelgeAcik`
 
-derzaman.com, Derzaman 6.1 ile açılacak; asders.net ondan önce yayına girer. `site.config.json` içinde
-`derzamanAcik: false` iken siteden derzaman.com ve app.derzaman.com'a hiçbir bağlantı basılmaz: ürün kartında
-düğmelerin yerine "sitesi 6.1 sürümüyle birlikte açılacak" cümlesi durur, iletişim formu Derzaman sorularını da
-alır, alt bilgideki ürün satırı ana sayfadaki karta gider. Sözlerin kapalı hâli `src/i18n/tr/` içinde
-`sitesiYok`, `metinSitesiz` ve `derzamanSitesiz` anahtarlarındadır.
+Ders programı ürünü ASDers Çizelge, uygulamanın 6.1 sürümüyle yayımlanacak; asders.net ondan önce yayında. Ürünün
+ayrı bir sitesi yoktur: sayfaları bu sitede `/tr/cizelge/` altında açılacak (henüz yok). `site.config.json` içinde
+`cizelgeAcik: false` iken siteden ürün sayfasına ve uygulamaya hiçbir bağlantı basılmaz: ürün kartında düğmelerin
+yerine ürünün durumu, deneme koşulu ve iletişim bağlantısı durur. `true` iken değişen yalnız karttır: iki düğme
+(`urunler[].adres` ve `urunler[].uygulama`). Alt bilgi ve 404 iki hâlde de ana sayfadaki Ürünler bölümüne gider,
+ürün soruları iki hâlde de ASDers iletişim formuna gelir.
 
-**6.1 günü:** derzaman.com ve app.derzaman.com açıldıktan sonra `derzamanAcik: true` yap, `npm run kontrol`,
-commit et ve `main`'e gönder (yeniden yayınlanır); canlıda karttaki iki düğmeyi dene.
+**6.1 günü, sırayla:**
 
-İki hâl de sınanır: `tests/seo/derzaman.test.ts` ve `e2e/ara-donem.spec.ts` öbür hâli `DERZAMAN_ACIK` ortam
+1. Ürün sayfaları bu siteye taşınmış olmalı (`/tr/cizelge/`); yoksa karttaki "inceleyin" düğmesi 404'e gider.
+2. Uygulama `urunler[].uygulama` adresinde açılmış olmalı (adres henüz kesin değil, `RISKS.md`).
+3. `site.config.json` içinde `cizelgeAcik: true` yap, `npm run kontrol`, commit et ve `main`'e gönder (yeniden
+   yayınlanır).
+4. Canlıda karttaki iki düğmeyi dene.
+
+İki hâl de sınanır: `tests/seo/cizelge.test.ts` ve `e2e/ara-donem.spec.ts` öbür hâli `CIZELGE_ACIK` ortam
 değişkeniyle ayrıca derler. Bu değişken yalnız testler içindir; yayın ortamında verilmez.
 
 ## Modüller
@@ -126,8 +132,8 @@ Yayından önce, sırayla:
    `localhost` kalmasın.
 5. **Sırlar** (değerler hiçbir dosyaya yazılmaz): `npx wrangler secret put CONTACT_TO` ve
    `npx wrangler secret put TURNSTILE_SECRET_KEY`.
-6. Yasal bilgiler ve alan adı gerçek değerlerle dolu olmalı (`mimari_denetim` yeşil); `derzamanAcik` derzaman.com'un
-   o günkü hâliyle tutmalı (yukarıda).
+6. Yasal bilgiler ve alan adı gerçek değerlerle dolu olmalı (`mimari_denetim` yeşil); `cizelgeAcik` ürünün o günkü
+   hâliyle tutmalı (yukarıda).
 7. GitHub'da `production` Environment'ı (onay kuralıyla); Secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`;
    değişken `CF_ENABLED=true`. Deploy yalnız `main`'e push'ta ve kontrol, sır taraması, site denetimi yeşilse çalışır.
 8. **Panel:** Always Use HTTPS açık; Bot Fight Mode ve otomatik Web Analytics kapalı ("çerez yok, sayım yok" sözü);

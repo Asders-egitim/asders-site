@@ -10,6 +10,8 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Künye                    | Sağlayıcı ve sorumlu sayfası (`/tr/kunye/`); `noindex`, sitemap dışı.                          |
 | Gizlilik                 | Gizlilik bildirimi sayfası (`/tr/gizlilik/`); `noindex`, sitemap dışı.                         |
 | Ürün                     | `urunler` listesindeki bir satır; ana sayfada kendi vurgu rengiyle bir kart.                   |
+| ASDers Çizelge           | Ders programı ürününün adı; cümle içinde, karışmayacağı yerde "Çizelge" (`urunler[].ad`, `kisaAd`). "ders programı" sözünün olduğu cümlede tam ad yazılır. |
+| Ara dönem (`cizelgeAcik`) | ASDers Çizelge yayımlanana kadar kartta düğme yerine durum cümlesi duran hâl.              |
 | Tarz                     | `@asders/tarz` ortak tasarım dili ve onu gösteren `/tr/tarz/` sayfası.                         |
 | Worker                   | Cloudflare Worker (`worker/`): statik varlıkları ve form ucunu sunar, güvenlik başlıklarını ekler. |
 | Core                     | `worker/core/`: saf kurallar; framework, ağ ve dosya sistemi bilmez.                          |

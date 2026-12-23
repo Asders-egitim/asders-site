@@ -1,4 +1,4 @@
-// İletişim sayfası ve formu. Kaynak: metin/asders-v2.md §2; hata sözleri derzaman-site ile aynıdır
+// İletişim sayfası ve formu. Kaynak: metin/asders-v2.md §2; hata sözleri ürün sitesiyle aynıdır
 // (tur 2 listesi J5). `{...}` yerleri yapılandırmadan dolar.
 
 export const iletisim = {
@@ -7,14 +7,8 @@ export const iletisim = {
     "ASDers’e soru sormak ya da kurumunuzda çok zaman alan bir işi anlatmak için yazın. Mesajınızı Alparslan Semiz yanıtlar.",
   baslik: "İletişim",
   giris: "Mesajınızı Alparslan Semiz yanıtlar.",
-  derzaman:
-    "Derzaman’ı kullanırken takıldıysanız aradığınız yanıt Derzaman’ın Yardım sayfasında olabilir.",
-  derzamanBaglanti: "Derzaman’ın Yardım sayfasına bakın",
-  derzamanAdresi: "https://derzaman.com/tr/yardim/",
-  lisansBaglanti: "Lisans ve fiyat için Derzaman’ın Lisans sayfasından yazın",
-  lisansAdresi: "https://derzaman.com/tr/lisans/",
-  // Derzaman'ın sitesi açılana kadar yukarıdaki yönlendirmenin yerine.
-  derzamanSitesiz: "Derzaman hakkında da buradan yazabilirsiniz.",
+  // Ürünün Yardım ve Lisans sayfaları gelene kadar ürün soruları da bu sayfadan.
+  cizelge: "ASDers Çizelge hakkında da buradan yazabilirsiniz.",
   eposta: "E-posta",
   telefon: "Telefon",
   whatsapp: "WhatsApp",

@@ -1,9 +1,9 @@
 ---
 // Bir ürün: adı, işi, anlatımı, koşulu ve iki bağlantısı; yanında ürünün örnek kâğıdı. Vurgu rengi
-// /urunler.css'ten gelir. Ürünün sitesi henüz açık değilse bağlantıların yerine ürünün durumu, gelecek
+// /urunler.css'ten gelir. Ürün henüz yayımlanmadıysa bağlantıların yerine ürünün durumu, gelecek
 // zamanlı deneme koşulu ve iletişim bağlantısı durur.
 import { ceviri } from "../i18n";
-import { type Dil, derzamanAcik, type Urun } from "../lib/site";
+import { cizelgeAcik, type Dil, type Urun } from "../lib/site";
 import { urunSinifi } from "../lib/urun-renk";
 import ProgramKagidi from "./ProgramKagidi.astro";
 
@@ -21,7 +21,7 @@ const s = ceviri(dil).ana.urunler;
     <h3>{urun.ad}</h3>
     <p class="as-giris">{urun.tanim}</p>
     <p>{urun.metin}</p>
-    {derzamanAcik ? (
+    {cizelgeAcik ? (
       <Fragment>
         <p>{urun.guven}</p>
         <div class="as-dugmeler">
@@ -31,16 +31,16 @@ const s = ceviri(dil).ana.urunler;
       </Fragment>
     ) : (
       <Fragment>
-        <p class="as-not">{s.sitesiYok}</p>
-        <p>{s.sitesiYokGuven}</p>
+        <p class="as-not">{s.kapali}</p>
+        <p>{s.kapaliGuven}</p>
         <div>
-          <p>{s.sitesiYokSoru}</p>
-          <a class="as-baglanti--tek" href={`/${dil}/iletisim/`}>{s.sitesiYokBag}</a>
+          <p>{s.kapaliSoru}</p>
+          <a class="as-baglanti--tek" href={`/${dil}/iletisim/`}>{s.kapaliBag}</a>
         </div>
       </Fragment>
     )}
   </div>
-  {urun.kimlik === "derzaman" && <ProgramKagidi dil={dil} />}
+  {urun.kimlik === "cizelge" && <ProgramKagidi dil={dil} />}
 </article>
 
 <style>

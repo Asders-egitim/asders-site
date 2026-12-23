@@ -14,7 +14,7 @@ Tür: Türkçe üst marka sitesi (ADR 0008) · Seviye: urun (`docs/adr/0001-sevi
 
 | Soru                             | Cevap                                                           | Etkilediği karar          |
 | -------------------------------- | --------------------------------------------------------------- | ------------------------- |
-| Site tek cümlede ne anlatıyor?   | ASDers kurs, dershane ve etüt merkezleri için yazılım yapar; ilk ürünü Derzaman                                                  | Sayfa ve içerik yapısı    |
+| Site tek cümlede ne anlatıyor?   | ASDers kurs, dershane ve etüt merkezleri için yazılım yapar; ilk ürünü ASDers Çizelge                                                | Sayfa ve içerik yapısı    |
 | Tür                              | Statik çok dilli site + küçük Worker (şablon sabit)             | Yığın (ADR 0002)          |
 | Ziyaretçi kim, ilk yıl kaç kişi? | Kurs, dershane ve etüt merkezi yöneticisi; sayı bilinmiyor (ölçüm yok)                                                     | Kota, analitik            |
 | Sıralı ilk 3 kalite hedefi?      | erişilebilirlik, doğru ve sade söz, hız                              | Test çıtası               |

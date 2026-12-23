@@ -1,6 +1,6 @@
 // İletişim formu alanlarının saf denetimleri. Hata kodları sayfadaki durum iletisinin kimliğine dönüşür
 // (`#gecersiz-<kod>`). Uzunluk her zaman düzenli ifadeden ÖNCE denetlenir: aşırı uzun girdi işlemci süresi
-// harcatamasın. Kurallar derzaman-site ile aynıdır (ADR 0004 "Sertleştirme").
+// harcatamasın. Kurallar ürün sitesiyle aynıdır (ADR 0004 "Sertleştirme").
 
 export const SINIRLAR = { ad: 100, kurum: 150, adres: 200, telefon: 40, mesaj: 5000 } as const;
 

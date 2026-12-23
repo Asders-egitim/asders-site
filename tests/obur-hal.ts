@@ -1,18 +1,16 @@
-// `derzamanAcik` ayarının iki hâli de sınanır. `dist/` ayardaki hâldir; öbür hâl burada ayrı bir klasöre derlenir.
+// `cizelgeAcik` ayarının iki hâli de sınanır. `dist/` ayardaki hâldir; öbür hâl burada ayrı bir klasöre derlenir.
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const KOK = join(import.meta.dirname, "..");
 const ayar = JSON.parse(readFileSync(join(KOK, "site.config.json"), "utf8")) as {
-  derzamanAcik: boolean;
+  cizelgeAcik: boolean;
 };
 
-/** `dist/` hangi hâlde derlendi (derlemede `DERZAMAN_ACIK` verildiyse o geçer). */
+/** `dist/` hangi hâlde derlendi (derlemede `CIZELGE_ACIK` verildiyse o geçer). */
 export const distAcik =
-  process.env.DERZAMAN_ACIK === undefined
-    ? ayar.derzamanAcik
-    : process.env.DERZAMAN_ACIK === "true";
+  process.env.CIZELGE_ACIK === undefined ? ayar.cizelgeAcik : process.env.CIZELGE_ACIK === "true";
 
 /** Test koşucusunun Vite değişkenleri derlemeye sızarsa Astro geliştirme kipinde derler. */
 const SIZAN = /^(VITEST.*|TEST|MODE|DEV|PROD|BASE_URL|NODE_ENV)$/;
@@ -25,7 +23,7 @@ export function derle(acik: boolean, klasor: string): string {
     [join(KOK, "node_modules/astro/bin/astro.mjs"), "build", "--outDir", klasor],
     {
       cwd: KOK,
-      env: { ...ortam, DERZAMAN_ACIK: String(acik) },
+      env: { ...ortam, CIZELGE_ACIK: String(acik) },
       stdio: "pipe",
     },
   );

@@ -35,7 +35,7 @@ yayınlamadan mesaj almak, gizliliği (adres toplayıcılar) ve operasyonu (SMTP
 
 ## Sertleştirme (2026-12-23)
 
-Kurallar derzaman-site ile aynıdır; iki depo aynı şablondan çıktı.
+Kurallar ürün sitesinin deposundakilerle aynıdır; iki depo aynı şablondan çıktı.
 
 - **Uzunluk düzenli ifadeden önce** denetlenir; `content-length` büyükse gövde hiç okunmaz.
 - **E-posta alanı** virgül, noktalı virgül, tırnak ve ayraç kabul etmez (tek alana ikinci adres sığmaz);
