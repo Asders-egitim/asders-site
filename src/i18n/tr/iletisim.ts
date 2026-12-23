@@ -9,6 +9,42 @@ export const iletisim = {
   giris: "Mesajınızı Alparslan Semiz yanıtlar.",
   // Ürünün Yardım ve Lisans sayfaları gelene kadar ürün soruları da bu sayfadan.
   cizelge: "ASDers Çizelge hakkında da buradan yazabilirsiniz.",
+  // Yalnız ürün açıkken: ürünün sözlerindeki konu seçeneklerine eklenen ikisi (sıra KonuAlanlari.astro'da) ve
+  // üründen gelen ziyaretçinin dönüş bağlantısı.
+  urunKonulari: { uyar: "Kurumuma uyar mı?", cizelge: "ASDers Çizelge hakkında" },
+  donus: "ASDers Çizelge’ye dönün",
+  // Yan sütunun yalnız ekran okuyucuya görünen bölüm başlığı ve ilk kartın başlığı.
+  bilgiBasligi: "Yazmadan önce",
+  yanBaslik: "Başka yollar",
+  // "Mesajınıza ne yazın": yanıtı kolaylaştıracak bilgiler; hiçbiri zorunlu değildir.
+  ne: {
+    baslik: "Mesajınıza ne yazın",
+    genel: [
+      "Kurumunuzun türünü ve adını",
+      "Size hangi yoldan döneceğimizi: e-posta ya da telefon",
+      "Sorunuzu bir iki cümleyle",
+    ],
+    urun: [
+      { konu: "Lisans ve fiyat", cumle: "Kaç öğretmen ve kaç bilgisayar olduğunu yazın." },
+      { konu: "Kurumuma uyar mı?", cumle: "Günlerinizi, sınıf ve öğretmen sayınızı yazın." },
+      { konu: "Kullanırken takıldım", cumle: "Nerede açtığınızı ve ekranda ne yazdığını yazın." },
+    ],
+  },
+  // Gizlilik kartı; cümlelerin tamamı Gizlilik sayfasındadır.
+  nereyeBag: "Gizlilik sayfasını okuyun",
+  // Betik kapalıyken form yoktur: e-postaya ne yazılacağı ve konusu yazılı bağlantı.
+  betiksiz: {
+    baslik: "E-postaya şunları yazın:",
+    maddeler: [
+      "Adınızı ve soyadınızı",
+      "Kurumunuzun adını (isterseniz)",
+      "Sorunuzu; lisans için öğretmen ve bilgisayar sayısını",
+    ],
+    baglanti: "Konusu yazılı e-posta açın",
+    // Lisans formunun betiksiz uyarısına eklenen cümle (i18n/form-kabugu.ts).
+    lisans:
+      "E-postaya kurumunuzun adını, adınızı, kaç öğretmeniniz olduğunu ve kaç bilgisayarda kullanacağınızı yazın.",
+  },
   eposta: "E-posta",
   telefon: "Telefon",
   whatsapp: "WhatsApp",

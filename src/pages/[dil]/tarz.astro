@@ -13,17 +13,15 @@ const t = ceviri(dil).tarz;
 
 <Taban dil={dil} yol="tarz/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
   <div class="as-sayfa-basi">
-    <div class="as-sayfa as-sayfa--sola as-yigin">
+    <div class="as-sayfa sayfa-ustu">
       <h1>{t.baslik}</h1>
       <p class="as-giris">{t.giris}</p>
     </div>
   </div>
   <div class="as-akis">
-    <div class="as-sayfa as-sayfa--sola">
-      <section class="as-yigin">
-        <h2>{t.ilkelerBasligi}</h2>
-        <Satirlar maddeler={tarz.ilkeler} />
-      </section>
+    <div class="as-sayfa as-yigin">
+      <h2>{t.ilkelerBasligi}</h2>
+      <Satirlar maddeler={tarz.ilkeler} />
     </div>
   </div>
 </Taban>

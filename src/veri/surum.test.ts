@@ -52,7 +52,7 @@ describe("surum.json", () => {
   });
 
   it("Yenilikler sürümlerinin tarihi okunur, bilinmeyen sürüm boştur", () => {
-    expect(surumTarihi("7.0")).toBe(surum.gecmis[0]?.tarih);
+    expect(surumTarihi(siradakiSurum)).toBe(surum.gecmis[0]?.tarih);
     expect(surumTarihi("1.0")).toBe("");
   });
 });

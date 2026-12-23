@@ -15,7 +15,7 @@ describe("metin yardımcıları", () => {
 
   it("sürüm satırı yalnız bilinen parçaları yazar", () => {
     expect(surumSatiri("Sürüm", "", "", "")).toBe("");
-    expect(surumSatiri("Sürüm", "6.1", "", "17 MB")).toBe("Sürüm 6.1, 17 MB");
+    expect(surumSatiri("Sürüm", "7.0", "", "17 MB")).toBe("Sürüm 7.0, 17 MB");
     expect(surumSatiri("Sürüm", "", "3 Ocak 2027")).toBe("3 Ocak 2027");
   });
 

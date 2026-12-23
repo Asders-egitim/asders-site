@@ -1,8 +1,11 @@
 ---
+// İletişim: solda başlık ve form kâğıdı, yanda o an gereken bilgi (e-posta, ne yazılacağı, mesajın nereye
+// gittiği). Geniş ekranda form alanları ikişerlidir. Betik kapalıyken form yerine e-posta yolu durur.
 import Kanallar from "@asders/tarz/astro/Kanallar.astro";
 import { iletisimYollari } from "@asders/tarz/form/kanallar";
 import IletisimFormu from "../../components/IletisimFormu.astro";
 import { ceviri } from "../../i18n";
+import { mesajNereye } from "../../i18n/tr/sayfalar";
 import Taban from "../../layouts/Taban.astro";
 import { formAcik } from "../../lib/form-bayragi";
 import { cizelgeAcik, type Dil, dilYollari, eposta, site } from "../../lib/site";
@@ -12,35 +15,121 @@ const dil = Astro.params.dil as Dil;
 const t = ceviri(dil).iletisim;
 const cizelge = ceviri(dil).cizelge.iletisim;
 const yollar = iletisimYollari(site.iletisim, site.alanAdi, t);
+const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.epostaKonusu)}`;
 ---
 
 <Taban dil={dil} yol="iletisim/" baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <div class="as-sayfa-basi">
-    <div class="as-sayfa as-sayfa--sola as-yigin">
-      <h1>{t.baslik}</h1>
-      <p class="as-giris">{t.giris}</p>
-    </div>
-  </div>
-  <div class="as-akis">
-    <div class="as-sayfa as-sayfa--sola">
-      <section class="as-yigin as-yigin--dar">
-        <Kanallar yollar={yollar} />
-        <p>{t.cizelge}</p>
-        {cizelgeAcik && (
-          <p class="yardim">
-            <span>{cizelge.once}</span>
-            <a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/`}>{cizelge.onceBaglanti}</a>
-          </p>
+  <section class="as-bolum">
+    <div class="as-sayfa iletisim">
+      <div class="iletisim__form as-yigin as-yigin--genis">
+        <div class="as-yigin">
+          <h1>{t.baslik}</h1>
+          <p class="as-giris">{t.giris}</p>
+        </div>
+        {formAcik && (
+          <div class="as-kagit as-yigin">
+            <IletisimFormu dil={dil} />
+            <p>
+              {t.form.yedekYol}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
+            </p>
+          </div>
         )}
-      </section>
-      {formAcik && (
-        <section class="as-yigin">
-          <IletisimFormu dil={dil} />
-          <p>
-            {t.form.yedekYol}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
-          </p>
-        </section>
-      )}
+        <noscript>
+          <div class="as-kagit as-kagit--duz as-yigin">
+            <div class="kart-basligi">{t.betiksiz.baslik}</div>
+            <ul>{t.betiksiz.maddeler.map((m) => <li>{m}</li>)}</ul>
+            <a class="as-baglanti--tek" href={konuluAdres}>{t.betiksiz.baglanti}</a>
+          </div>
+        </noscript>
+      </div>
+
+      <div class="iletisim__yan">
+        <h2 class="as-gorunmez">{t.bilgiBasligi}</h2>
+        <div class="as-kagit as-kagit--duz as-yigin">
+          <h3 class="kart-basligi">{t.yanBaslik}</h3>
+          <Kanallar yollar={yollar} />
+          <p>{t.cizelge}</p>
+          {cizelgeAcik && (
+            <p class="yardim">
+              <span>{cizelge.once}</span>
+              <a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/`}>{cizelge.onceBaglanti}</a>
+            </p>
+          )}
+        </div>
+        <div class="as-kagit as-yigin">
+          <h3 class="kart-basligi">{t.ne.baslik}</h3>
+          <ul>{t.ne.genel.map((m) => <li>{m}</li>)}</ul>
+          {cizelgeAcik && (
+            <dl class="as-yigin">
+              {t.ne.urun.map((u) => (
+                <div>
+                  <dt>{u.konu}</dt>
+                  <dd>{u.cumle}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+        <div class="as-kagit as-kagit--duz as-yigin">
+          <h3 class="kart-basligi">{mesajNereye.baslik}</h3>
+          <p>{mesajNereye.metin}</p>
+          <p><a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.nereyeBag}</a></p>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 </Taban>
+
+<style>
+  .iletisim {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--as-bosluk-7);
+  }
+
+  .iletisim__yan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--as-bosluk-5);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .iletisim__yan p,
+  .iletisim__yan li {
+    max-width: 46rem;
+  }
+
+  @media (min-width: 64rem) {
+    .iletisim {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+</style>
+
+<style is:global>
+  /* Geniş ekranda form alanları ikişerli: konu, dönüş bağlantısı, mesaj ve düğme satırı boydan boya. */
+  @media (min-width: 48rem) {
+    .iletisim__form form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      column-gap: var(--as-bosluk-5);
+    }
+
+    .iletisim__form form > :not(.as-alan) {
+      grid-column: 1 / -1;
+    }
+
+    .iletisim__form form > .as-alan:has(textarea, select, [autocomplete="email"]) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

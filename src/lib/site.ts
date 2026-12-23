@@ -57,7 +57,7 @@ function urunBul(kimlik: string): Urun {
 export const cizelge: Urun = urunBul("cizelge");
 
 /**
- * ASDers Çizelge yayımlandı mı. Kapalıyken siteden ürüne giden hiçbir bağlantı basılmaz (README "6.1 günü").
+ * ASDers Çizelge yayımlandı mı. Kapalıyken siteden ürüne giden hiçbir bağlantı basılmaz (README "7.0 günü").
  * `CIZELGE_ACIK` yalnız testlerin öbür hâli derlemesi içindir; yayında `site.config.json` geçer.
  */
 export const cizelgeAcik: boolean =

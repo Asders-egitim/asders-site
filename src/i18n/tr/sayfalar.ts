@@ -27,11 +27,27 @@ export const sayfalar = {
     ulke: "Ülke",
     eposta: "E-posta",
     not: "ASDers, Adem Semiz ve Alparslan Semiz’in markasıdır. Mesajınızı Alparslan Semiz yanıtlar. Fatura ve ödeme sorularınızı da bu adrese yazabilirsiniz.",
+    // Yalnız ekran okuyucuya: kartların bölüm başlığı.
+    ayrintiBasligi: "Ayrıntılar",
+    ulasBaslik: "Bize ulaşın",
+    ulasDugme: "Formla yazın",
+    ilgiliBaslik: "İlgili sayfalar",
+    ilgili: [
+      { ad: "Biz kimiz", yol: "#biz", soz: "ASDers’i kimin kurduğu ve adının nereden geldiği." },
+      { ad: "Gizlilik", yol: "gizlilik/", soz: "Form ve e-postayla gelenlerin nereye gittiği." },
+      { ad: "İletişim", yol: "iletisim/", soz: "Sorunuzu yazın." },
+    ],
   },
   gizlilik: {
     seoBaslik: "Gizlilik",
     seoAciklama:
       "Bu site çerez bırakmaz, ziyaretinizi saymaz. Bize yalnız kendiniz gönderdikleriniz ulaşır: form ya da e-posta. Nereye gittiğini burada anlatıyoruz.",
+    // Ürün sayfaları açıkken aynı sayfa lisans formunu ve uygulamayı da anlatır (tr/cizelge/yasal.ts).
+    acikAciklama:
+      "Ders programınız bize gelmez; bu site çerez bırakmaz. Form ve e-postayla gelenleri ve tarayıcıdaki ASDers Çizelge’nin ziyaret sayımını anlatır.",
+    icindekiler: "Bu sayfada",
+    bolumlerBasligi: "Bölümler",
+    soru: "Sorularınız için:",
     baslik: "Gizlilik",
     ozet: "Bu sitede ziyaretinizi saymıyoruz, bilgisayarınıza çerez (küçük bir kayıt dosyası) bırakmıyoruz. Bize yalnız kendiniz gönderdikleriniz ulaşır: form ya da e-posta.",
     bolumler: [
@@ -51,7 +67,7 @@ export const sayfalar = {
       {
         baslik: "ASDers Çizelge",
         metin:
-          "Bu sayfa bugün yalnız bu siteyi ve formunu anlatır. ASDers Çizelge’nin gizlilik bilgisi, 6.1 sürümüyle birlikte bu sayfaya eklenecek.",
+          "Bu sayfa bugün yalnız bu siteyi ve formunu anlatır. ASDers Çizelge yayımlanınca gizlilik bilgisi de bu sayfaya eklenecek.",
       },
       kime,
     ],
@@ -72,8 +88,16 @@ export const sayfalar = {
       "Aradığınız sayfa bu adreste yok. Bağlantı eski ya da adres eksik olabilir. Ana sayfaya dönebilir ya da bize yazabilirsiniz.",
     baslik: "Bu adreste bir sayfa yok",
     metin: "Bağlantı eski olabilir ya da adres eksik yazılmış olabilir.",
-    // Ana sayfadaki Ürünler bölümüne bağlantının sözü.
+    // Ürün açıkken doğrudan ürüne, kapalıyken ana sayfadaki Ürünler bölümüne bağlantının sözü.
+    urunAcik: "ASDers Çizelge’yi arıyorsanız ürün sayfasına gidin.",
     urun: "ASDers Çizelge’yi arıyorsanız ana sayfadaki Ürünler bölümüne bakın.",
+    sayfalarBaslik: "Bu sitedeki sayfalar",
+    sayfalar: [
+      { ad: "Biz kimiz", yol: "#biz", soz: "ASDers’i kimin kurduğu." },
+      { ad: "İletişim", yol: "iletisim/", soz: "Aradığınızı bulamadıysanız yazın." },
+      { ad: "Künye", yol: "kunye/", soz: "Siteden kimin sorumlu olduğu." },
+      { ad: "Gizlilik", yol: "gizlilik/", soz: "Yazdıklarınızın nereye gittiği." },
+    ],
     anaSayfa: "Ana sayfaya dön",
     yaz: "Bize yazın",
   },

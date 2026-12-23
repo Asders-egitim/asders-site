@@ -86,26 +86,40 @@ describe("ürün kapalı", () => {
 
   it("kartta durum ve iletişim bağlantısı, koşul gelecek zamanla", () => {
     const ana = kart(Object.fromEntries(dosyalar(false))["tr/index.html"] ?? "");
-    expect(ana).toContain(
-      "ASDers Çizelge henüz yayımlanmadı; 6.1 sürümüyle birlikte bu sitede açılacak.",
-    );
+    expect(ana).toContain("ASDers Çizelge henüz yayında değil.");
     expect(ana).toContain("Telefonda kullanılmaz.");
     expect(ana).toContain("Açıldığında 7 gün deneyebilirsiniz");
     expect(ana).not.toContain("7 günlük deneme,");
     expect(ana).toContain('href="/tr/iletisim/"');
   });
+
+  it('genel sayfalarda sürüm numarası yerine "yakında" yazar', () => {
+    for (const [ad, icerik] of sayfalar(false)) expect(icerik, ad).not.toMatch(/\d\.\d sürüm/);
+    expect(Object.fromEntries(sayfalar(false))["tr/index.html"]).toContain(
+      "Üç yazılım hazırlıyoruz; ilki ASDers Çizelge, yakında bu sitede açılacak.",
+    );
+  });
 });
 
 describe("ürün açık", () => {
-  it("ASDers sayfalarından ürüne: genel satır, ana sayfa düğmeleri, iletişim bağlantıları", () => {
+  it("ASDers sayfalarından ürüne: ana sayfa, iletişim ve 404 içeriği; üst bilgide ürün adresi yok", () => {
     const sayfa = Object.fromEntries(sayfalar(true));
     const govde: Record<string, string[]> = {
-      "tr/index.html": ["/tr/cizelge/", "/tr/cizelge/", "/tr/cizelge/ozellikler/"],
-      "tr/iletisim/index.html": ["/tr/cizelge/yardim/", "/tr/cizelge/lisans/#yaz"],
+      "tr/index.html": [
+        "/tr/cizelge/#ornek",
+        "/tr/cizelge/",
+        "/tr/cizelge/",
+        "/tr/cizelge/ozellikler/",
+        "/tr/cizelge/#neyi-yapmaz",
+      ],
+      // Dönüş bağlantısı (gizli, betik açar), Lisans formu (konu seçilince) ve Yardım.
+      "tr/iletisim/index.html": ["/tr/cizelge/", "/tr/cizelge/lisans/#yaz", "/tr/cizelge/yardim/"],
+      "404.html": ["/tr/cizelge/"],
     };
     for (const ad of ASDERS_SAYFALARI) {
       expect(baglar(bolum(sayfa[ad] ?? "", "main")), ad).toEqual(govde[ad] ?? []);
-      expect(baglar(bolum(sayfa[ad] ?? "", "header")), ad).toEqual(["/tr/cizelge/"]);
+      // Genel satır ürüne doğrudan gitmez: "Ürünler" ana sayfadaki bölümdür.
+      expect(baglar(bolum(sayfa[ad] ?? "", "header")), ad).toEqual([]);
       expect(gezintiler(sayfa[ad] ?? ""), ad).toEqual(["Ana gezinti"]);
     }
   });
@@ -121,7 +135,7 @@ describe("ürün açık", () => {
 
   it("kartta ara dönem sözleri basılmaz", () => {
     const ana = kart(Object.fromEntries(dosyalar(true))["tr/index.html"] ?? "");
-    expect(ana).not.toMatch(/birlikte bu sitede|henüz yayımlanmadı|hakkında sorunuz|Açıldığında/);
+    expect(ana).not.toMatch(/yakında bu sitede|henüz yayında|hakkında sorunuz|Açıldığında/);
     expect(ana).toContain("7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar");
   });
 
@@ -135,14 +149,21 @@ describe("ürün açık", () => {
 });
 
 describe("iki hâlde de aynı olanlar", () => {
-  it("ürün soruları ASDers formuna, 404 ana sayfadaki Ürünler bölümüne gider", () => {
+  it("ana sayfanın çapa verdiği yerler ürün sayfasında vardır", () => {
+    const urun = Object.fromEntries(sayfalar(true))["tr/cizelge/index.html"] ?? "";
+    for (const capa of ["ornek", "neyi-yapmaz"]) expect(urun, capa).toContain(`id="${capa}"`);
+  });
+
+  it("ürün soruları ASDers formuna; 404 açıkken ürüne, kapalıyken Ürünler bölümüne gider", () => {
     for (const acik of [true, false]) {
       const sayfa = Object.fromEntries(dosyalar(acik));
       for (const ad of ["tr/index.html", "tr/iletisim/index.html"]) {
         expect(sayfa[ad], ad).toContain("ASDers Çizelge hakkında da buradan yazabilirsiniz.");
       }
       expect(sayfa["404.html"]).toMatch(
-        /href="\/tr\/#urunler"[^>]*>[^<]*Ürünler bölümüne bakın\.<\/a>/,
+        acik
+          ? /href="\/tr\/cizelge\/"[^>]*>[^<]*ürün sayfasına gidin\.<\/a>/
+          : /href="\/tr\/#urunler"[^>]*>[^<]*Ürünler bölümüne bakın\.<\/a>/,
       );
     }
   });

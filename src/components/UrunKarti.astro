@@ -1,12 +1,10 @@
 ---
-// Bir ürün: adı, işi, anlatımı ve kimin için olduğu; yanında ekran çerçevesinde ürünün örnek haftası. Vurgu
-// rengi /urunler.css'ten gelir. Ürün yayımlandıysa altında ürün sayfasına giden düğme ve bağlantı, yoksa
-// ürünün durumu, gelecek zamanlı deneme koşulu ve iletişim bağlantısı durur.
-import Aygit from "@asders/tarz/astro/Aygit.astro";
+// Bir ürünün kartı (yalnız söz; ürünün görüntüsü ilk ekrandadır): adı, işi, anlatımı ve kimin için olduğu;
+// yanında ürün yayımlandıysa ürün sayfasına giden düğme ve deneme koşulu, yoksa ürünün durumu, gelecek zamanlı
+// deneme koşulu ve iletişim bağlantısı. Vurgu rengi /urunler.css'ten gelir.
 import { ceviri } from "../i18n";
 import { cizelgeAcik, type Dil, type Urun } from "../lib/site";
 import { urunSinifi } from "../lib/urun-renk";
-import ProgramKagidi from "./ProgramKagidi.astro";
 
 interface Props {
   dil: Dil;
@@ -14,16 +12,17 @@ interface Props {
 }
 
 const { dil, urun } = Astro.props;
-const t = ceviri(dil).ana;
-const s = t.urunler;
+const s = ceviri(dil).ana.urunler;
 ---
 
-<article class:list={["urun", urunSinifi(urun.kimlik)]}>
+<article class:list={["urun", "as-kagit", urunSinifi(urun.kimlik)]}>
   <div class="as-yigin">
     <h3>{urun.ad}</h3>
     <p class="as-giris">{urun.tanim}</p>
     <p>{urun.metin}</p>
     <p>{urun.kapsam}</p>
+  </div>
+  <div class="as-yigin">
     {cizelgeAcik ? (
       <Fragment>
         <div class="as-dugmeler">
@@ -43,30 +42,33 @@ const s = t.urunler;
       </Fragment>
     )}
   </div>
-  {urun.kimlik === "cizelge" && (
-    <Aygit tur="ekran" baslik={urun.ad} ad={t.ornek.resimAlti} adGorunur class="ornek">
-      <ProgramKagidi dil={dil} />
-    </Aygit>
-  )}
 </article>
 
 <style>
   .urun {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
+    align-content: start;
     gap: var(--as-bosluk-6);
+    border-top: 4px solid var(--as-vurgu);
   }
 
-  /* Çerçeve içeriğine sarılır; program kendi genişliğini bilmez (kapsayıcı sorgusu), sütunu doldurur. */
-  .urun :global(.ornek) {
-    width: 100%;
-  }
-
-  @media (min-width: 64rem) {
+  /* Dar telefonda düğmenin sözü daha az satıra bölünsün. */
+  @media (max-width: 24rem) {
     .urun {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      gap: var(--as-bosluk-7);
+      padding: var(--as-bosluk-4);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .urun {
+      padding: var(--as-bosluk-7);
+    }
+  }
+
+  @media (min-width: 52rem) {
+    .urun {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
 </style>

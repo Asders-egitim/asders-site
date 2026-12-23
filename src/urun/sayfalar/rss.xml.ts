@@ -5,6 +5,7 @@ import type { APIRoute } from "astro";
 import { ceviri } from "../../i18n";
 import { rssXml } from "../../lib/rss";
 import { type Dil, dilYollari, kok, site } from "../../lib/site";
+import { yayinTarihi } from "../../lib/yayin-tarihi";
 
 export const getStaticPaths = dilYollari;
 
@@ -24,7 +25,7 @@ export const GET: APIRoute = async ({ params }) => {
       baslik: y.data.h1,
       aciklama: y.data.aciklama,
       baglanti: `${kok}/${dil}/rehber/${y.id.split("/")[1]}/`,
-      tarih: y.data.tarih,
+      tarih: yayinTarihi(y.data.tarih),
     })),
   );
   return new Response(xml, { headers: { "content-type": "application/rss+xml; charset=utf-8" } });

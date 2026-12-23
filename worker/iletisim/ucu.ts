@@ -36,6 +36,7 @@ export function portlariKur(env: Env, fetchIslevi?: FetchIslevi): IletisimPortla
       baglama: env.CONTACT_EMAIL,
       kime: env.CONTACT_TO,
       alanAdi: env.POSTA_ALANI ?? env.ALAN_ADI,
+      ...(env.ONIZLEME === "evet" ? { konuOnEki: "[Önizleme] " } : {}),
     }),
     hizSiniri: hizSiniri(env.HIZ_SINIRI),
   };

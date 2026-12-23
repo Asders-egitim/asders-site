@@ -30,7 +30,7 @@ test("vurgu rengi ürün sayfalarında çivit, ASDers sayfalarında ve rehberde 
 async function satirlariSina(page: Page, boy: number): Promise<void> {
   const satirlar = page.locator("body > header nav");
   await expect(satirlar).toHaveCount(2);
-  await expect(satirlar.nth(0).locator("a")).toHaveText(["Ders programı", "Biz kimiz", "İletişim"]);
+  await expect(satirlar.nth(0).locator("a")).toHaveText(["Ürünler", "Biz kimiz", "İletişim"]);
   await expect(satirlar.nth(1).locator("a")).toHaveText([
     "Özellikler",
     "İndir",
@@ -75,15 +75,11 @@ test.describe("üst bilgi", () => {
     await expect(adlar.nth(1)).toHaveAttribute("href", "/tr/cizelge/");
     const ust = page.locator("body > header");
     await expect(ust.getByRole("link", { name: "Lisans" })).toHaveAttribute("aria-current", "page");
-    await expect(ust.getByRole("link", { name: "Ders programı" })).toHaveAttribute(
-      "aria-current",
-      "true",
-    );
+    const urunler = ust.getByRole("link", { name: "Ürünler" });
+    await expect(urunler).toHaveAttribute("aria-current", "true");
+    await expect(urunler).toHaveAttribute("href", "/tr/#urunler");
     await page.goto("/tr/cizelge/");
-    await expect(ust.getByRole("link", { name: "Ders programı" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await expect(urunler).toHaveAttribute("aria-current", "true");
     await expect(ust.locator("[aria-current]")).toHaveCount(1);
   });
 
@@ -129,14 +125,18 @@ test.describe("betik kapalı", () => {
       "cizelge/indir/",
       "cizelge/lisans/",
       "cizelge/yardim/",
-      "cizelge/",
       "iletisim/",
+      "#urunler",
     ]) {
       await page.goto("/tr/cizelge/");
       await page.locator(`header nav a[href="/tr/${yol}"]`).click();
       await expect(page).toHaveURL(`/tr/${yol}`);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     }
+    // Ürün sayfasına ürün satırındaki ad götürür.
+    await page.goto("/tr/cizelge/lisans/");
+    await page.locator('header a.as-ad[href="/tr/cizelge/"]').click();
+    await expect(page).toHaveURL("/tr/cizelge/");
   });
 
   test("lisans, iletişim, künye ve gizlilik betiksiz okunur; e-posta adresi görünür", async ({

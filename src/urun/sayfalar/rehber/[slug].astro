@@ -1,12 +1,15 @@
 ---
+import { getImage } from "astro:assets";
 import { getCollection, render } from "astro:content";
-import Dene from "../../../components/cizelge/ic/Dene.astro";
+import ogGorsel from "../../../assets/og.png";
 import { yaziSemasi } from "../../../components/cizelge/ic/yapisal";
 import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
+import RehberSonu from "../../../components/RehberSonu.astro";
 import { ceviri } from "../../../i18n";
 import Taban from "../../../layouts/Taban.astro";
 import { gunAdi } from "../../../lib/metin";
 import { type Dil, kok, site } from "../../../lib/site";
+import { yayinTarihi } from "../../../lib/yayin-tarihi";
 import "../../../styles/cizelge/ic.css";
 
 export async function getStaticPaths() {
@@ -23,8 +26,9 @@ const dil = Astro.params.dil as Dil;
 const slug = Astro.params.slug as string;
 const r = ceviri(dil).cizelge.rehber;
 const { Content } = await render(yazi);
-const { h1, baslik, aciklama, tarih } = yazi.data;
-const ld = yaziSemasi({
+const { h1, baslik, aciklama } = yazi.data;
+const tarih = yayinTarihi(yazi.data.tarih);
+const sema = yaziSemasi({
   baslik: h1,
   aciklama,
   tarih,
@@ -33,6 +37,19 @@ const ld = yaziSemasi({
   yazarlar: r.yazarlar,
   yayinci: { ad: site.marka, adres: `${kok}/${dil}/` },
 });
+// Yayıncı ana sayfadaki kuruluş düğümüyle aynıdır (@id); görsel paylaşım görselidir.
+const gorsel = await getImage({ src: ogGorsel, width: 1200, height: 630, format: "png" });
+const ld = {
+  ...sema,
+  image: new URL(gorsel.src, `${kok}/`).href,
+  publisher: {
+    "@type": "Organization",
+    "@id": `${kok}/#kurum`,
+    name: site.marka,
+    url: `${kok}/${dil}/`,
+    logo: `${kok}/simge-512.png`,
+  },
+};
 ---
 <Taban dil={dil} yol={`rehber/${slug}/`} diller={diller} baslik={baslik} aciklama={aciklama} jsonLdVeri={ld}>
   <link slot="head" rel="alternate" type="application/rss+xml" title={`${site.marka} ${r.baslik}`} href={`/${dil}/rss.xml`} />
@@ -47,7 +64,7 @@ const ld = yaziSemasi({
     <div class="as-akis">
       <div class="as-sayfa as-sayfa--sola">
         <div class="ic-yazi"><Content /></div>
-        <Dene dil={dil} />
+        <RehberSonu dil={dil} />
         <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
       </div>
     </div>

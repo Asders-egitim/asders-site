@@ -1,0 +1,133 @@
+---
+// ASDers ana sayfasının ilk ekranındaki aygıt üçlüsü: uygulamanın hafta ekranı, sınıfın kâğıdı ve öğretmenin
+// telefonundaki PDF, gerçek ekran görüntüleriyle (src/assets/ekran). Üçlü bütünüyle ürün sayfasına bağlantıdır.
+// Yalnız ürün açıkken derlenir (butunlesme.ts): kapalı hâlde görüntüler derlemeye girmez.
+
+import { Picture } from "astro:assets";
+import Aygit from "@asders/tarz/astro/Aygit.astro";
+import hafta from "../../assets/ekran/hafta-genis.png";
+import kagit from "../../assets/ekran/kagit-sinif-genis.png";
+import telefon from "../../assets/ekran/kagit-telefon-dar.png";
+import { ceviri } from "../../i18n";
+import { cizelge, type Dil } from "../../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const t = ceviri(dil).ana.uclu;
+const bicim = ["avif", "webp"] as const;
+---
+<a class="uclu urun--cizelge" href={cizelge.adres}>
+  <span class="uclu__sahne">
+    <Aygit tur="ekran" baslik={cizelge.ad} class="uclu__ekran">
+      <Picture src={hafta} alt="" formats={[...bicim]} widths={[480, 720, 960, 1156]} sizes="(min-width: 64rem) 45vw, 90vw" loading="eager" fetchpriority="high" />
+    </Aygit>
+    <Aygit tur="kagit" yatay class="uclu__kagit">
+      <Picture src={kagit} alt="" formats={[...bicim]} widths={[360, 560, 840]} sizes="(min-width: 64rem) 30vw, 60vw" loading="eager" />
+    </Aygit>
+    <Aygit tur="telefon" kaydir={false} class="uclu__telefon">
+      <Picture src={telefon} alt="" formats={[...bicim]} widths={[240, 360, 540]} sizes="(min-width: 64rem) 14vw, 28vw" loading="eager" />
+    </Aygit>
+  </span>
+  <span class="uclu__soz">{t.altyazi} <span class="uclu__git">{t.baglanti}</span></span>
+</a>
+
+<style>
+  .uclu {
+    display: grid;
+    gap: var(--as-bosluk-4);
+    color: var(--as-metin);
+    text-decoration: none;
+  }
+
+  .uclu:visited,
+  .uclu:hover {
+    color: var(--as-metin);
+  }
+
+  .uclu__git {
+    color: var(--as-vurgu);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  /* Üst üste binen üç parça: ekran arkada, kâğıt sol altta, telefon sağ altta. */
+  .uclu__sahne {
+    display: grid;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .uclu__sahne :global(.as-aygit) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .uclu__sahne :global(.uclu__ekran) {
+    grid-area: 1 / 1 / 2 / 19;
+    align-self: start;
+  }
+
+  .uclu__sahne :global(.uclu__kagit) {
+    z-index: 1;
+    grid-area: 2 / 1 / 3 / 14;
+    margin-top: -16%;
+  }
+
+  .uclu__sahne :global(.uclu__telefon) {
+    z-index: 2;
+    grid-area: 1 / 15 / 3 / 21;
+  }
+
+  .uclu__sahne :global(.as-aygit__ic) {
+    padding: 0;
+  }
+
+  .uclu__sahne :global(.uclu__kagit .as-aygit__ic) {
+    padding: var(--as-bosluk-2);
+  }
+
+  .uclu__sahne :global(.uclu__telefon) {
+    --aygit-kalinlik: 0.375rem;
+    --aygit-kose: 1.5rem;
+  }
+
+  /* Telefon PDF'in başını gösterir. */
+  .uclu__sahne :global(.uclu__telefon .as-aygit__ic) {
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 9 / 17;
+    overflow: hidden;
+    padding: var(--as-bosluk-1);
+    border-radius: 1rem;
+  }
+
+  .uclu__sahne :global(.as-aygit__ayak) {
+    display: none;
+  }
+
+  .uclu__sahne :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Geniş ekranda üçlü yatayda açılır: yanındaki söz sütunundan çok uzamasın. */
+  @media (min-width: 96rem) {
+    .uclu__sahne :global(.uclu__ekran) {
+      grid-area: 1 / 1 / 2 / 15;
+    }
+
+    .uclu__sahne :global(.uclu__kagit) {
+      grid-area: 2 / 5 / 3 / 16;
+      margin-top: -34%;
+    }
+
+    .uclu__sahne :global(.uclu__telefon) {
+      grid-area: 1 / 15 / 3 / 21;
+    }
+  }
+</style>

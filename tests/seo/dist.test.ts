@@ -1,4 +1,5 @@
-// SEO denetimi: derlenmiş sitenin her sayfasını iki hâlde de inceler (kapalı: dist/; açık: build/dist-acik).
+// SEO denetimi: derlenmiş sitenin her sayfasını iki hâlde de inceler (kapalı: dist/; açık: build/dist-acik ve
+// sürüm bilgisi dolu prova build/dist-prova).
 // Eşikler .kapi-esikler.toml'dan (kaynak: ortak/esikler.toml) okunur; elle yazılmış sayı yoktur.
 // Derleme: `npm run build`.
 // Kapsam: canonical, hreflang (+ x-default), title/description sınırı, OG/Twitter, geçerli JSON-LD (application/ld+json),
@@ -7,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ACIK_KLASOR, kapaliKlasor } from "../obur-hal";
+import { ACIK_KLASOR, kapaliKlasor, PROVA_KLASOR } from "../obur-hal";
 
 const KOK = join(import.meta.dirname, "..", "..");
 const site = JSON.parse(readFileSync(join(KOK, "site.config.json"), "utf8")) as {
@@ -85,6 +86,7 @@ function oku(DIST: string) {
 for (const [hal, klasor] of [
   ["kapalı", kapaliKlasor()],
   ["açık", ACIK_KLASOR],
+  ["prova", PROVA_KLASOR],
 ] as const) {
   describe(hal, () => denetle(klasor));
 }

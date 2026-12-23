@@ -5,7 +5,9 @@ import { adHatasi, adresHatasi, cokSatir, mesajHatasi, metin, SINIRLAR, tekSatir
 
 const KONULAR = {
   lisans: "Lisans ve fiyat",
+  uyar: "Kurumuma uyar mı?",
   takildim: "Kullanırken takıldım",
+  cizelge: "ASDers Çizelge hakkında",
   baska: "Başka bir konu",
 } as const;
 

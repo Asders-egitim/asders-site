@@ -13,12 +13,14 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | ASDers Çizelge           | Ders programı ürününün adı; cümle içinde, karışmayacağı yerde "Çizelge" (`urunler[].ad`, `kisaAd`). "ders programı" sözünün olduğu cümlede tam ad yazılır. |
 | Ara dönem (`cizelgeAcik`) | ASDers Çizelge yayımlanana kadar süren hâl: ürün sayfaları derlenmez, kartta düğme yerine durum cümlesi durur (ADR 0011). |
 | Açık derleme             | Bayrak zorla açık derleme (`build/dist-acik`); yalnız yerel deneme ve testler içindir.         |
+| Prova derlemesi          | Açık ve sürüm bilgisi dolu derleme (`build/dist-prova`, deneme verisi `tests/prova/surum.json`): açılış gününün hâli. |
+| Aygıt üçlüsü             | ASDers ana sayfasının ilk ekranındaki ekran, kâğıt ve telefon çerçeveleri (gerçek görüntüler). |
 | Ürün sayfaları           | `/tr/cizelge/…` ve `/tr/rehber/…`; kaynakları `src/urun/sayfalar/`, yol tablosu `src/urun/yollar.ts`. |
 | Genel satır, ürün satırı | Üst bilginin her sayfada aynı kalan ASDers satırı ve yalnız ürün sayfalarındaki ikinci satırı (ADR 0012). |
 | Önizleme                 | `onizleme.asders.net`: ürün sayfaları açık hâlin arama motorlarına kapalı kopyası (ADR 0013). |
 | Rehber                   | Yazı bölümü (`/tr/rehber/`); içerik koleksiyonunun adı `blog`.                                |
 | Lisans isteği            | Formun `lisans` türü: kurum adı, ad, e-posta, isteğe bağlı telefon, öğretmen ve bilgisayar sayısı, mesaj. |
-| Konu                     | Ürün açıkken iletişim formunda seçilen başlık: lisans, takıldım, başka. `takildim` iki ek soru açar (nerede, ekran). |
+| Konu                     | Ürün açıkken iletişim formunda seçilen başlık: lisans, uyar (kurumuma uyar mı), takıldım, cizelge, başka. `takildim` iki ek soru açar (nerede, ekran). Üründen gelen bağlantı `?konu=cizelge` taşır. |
 | Canlı örnek              | Ürün ana sayfasında örnek haftayı dizen ve dersleri taşıtan parça (`src/demo`, ADR 0009).     |
 | Tarz                     | `@asders/tarz` ortak tasarım dili ve onu gösteren `/tr/tarz/` sayfası.                         |
 | Worker                   | Cloudflare Worker (`worker/`): statik varlıkları ve form ucunu sunar, güvenlik başlıklarını ekler. |

@@ -6,29 +6,40 @@
 export const ana = {
   seoBaslik: "Okullar, kurslar ve dershaneler için yazılım",
   seoAciklama:
-    "ASDers’i bir öğretmen ile yazılımcı oğlu kurdu. Okullar, kurslar ve dershaneler için bilgisayar programları yapıyoruz. İlk ürünümüz ASDers Çizelge.",
+    "ASDers’i bir öğretmen ve idareci ile yazılımcı oğlu kurdu. Okul, kurs ve dershaneler için yazılım yapıyoruz. İlk ürünümüz ASDers Çizelge.",
   ilkEkran: {
     baslik: "Okullar, kurslar ve dershaneler için eğitim yazılımları",
-    alt: "Biz baba oğuluz: biri öğretmen ve idareci, öbürü yazılımcı. İlk ürünümüz ASDers Çizelge: haftalık ders programını dizer.",
-    // Ana düğme: ürün yayımlanana kadar Ürünler bölümüne, açılınca doğrudan ürün sayfasına.
-    dugme1: "Ürünlere bakın",
-    dugmeDene: "ASDers Çizelge’yi deneyin",
-    dugme2: "Bize yazın",
+    alt: "İlk ürünümüz ASDers Çizelge haftalık ders programını dizer; hesap açmadan örnek bir haftada deneyebilirsiniz. Biz baba oğuluz: biri öğretmen ve idareci, öbürü yazılımcı.",
+    altKapali:
+      "İlk ürünümüz ASDers Çizelge haftalık ders programını dizer; henüz yayında değil, açıldığında bu sayfadan deneyebileceksiniz. Biz baba oğuluz: biri öğretmen ve idareci, öbürü yazılımcı.",
+    // Açıkken ana düğme canlı örneğe gider; kapalıyken asıl iş yazmaktır.
+    dugmeDene: "Örnek haftayı deneyin",
+    dugmeYaz: "Bize yazın",
+    dugmeUrunler: "Ürünlere bakın",
+  },
+  // İlk ekrandaki aygıt üçlüsünün altındaki söz (ürün açıkken); üçlü bütünüyle ürün sayfasına bağlantıdır.
+  uclu: {
+    altyazi:
+      "Uygulamanın gerçek ekranı, sınıfın kâğıdı ve öğretmenin telefonundaki PDF. Adlar uydurmadır.",
+    baglanti: "ASDers Çizelge sayfasını açın",
   },
   urunler: {
     baslik: "Ürünler",
     giris: "Bugün bir ürünümüz var, ikisi hazırlanıyor.",
+    girisKapali: "Üç yazılım hazırlıyoruz; ilki ASDers Çizelge, yakında bu sitede açılacak.",
     ozellikBag: "Özelliklere bakın",
     // Hazırlanan ürünlerin adından başka bilgi yok: açıklama, tarih ve bağlantı yazılmaz.
     sirada: {
-      baslik: "Sırada",
+      baslik: "Hazırlanan iki yazılım",
       durum: "hazırlanıyor",
       adlar: ["Akıllı tahta uygulaması", "Soru üretim atölyesi"],
+      not: "Ayrıntı ve tarih henüz vermiyoruz.",
+      yaz: "Bu konularda bir ihtiyacınız varsa yazın.",
     },
     // Ürün yayımlanana kadar (cizelgeAcik: false): düğmelerin yerine ürünün durumu, deneme
     // koşulunun gelecek zamanlı hâli (açıkken `guven`, site.config.json) ve soru için iletişim bağlantısı.
     kapali:
-      "ASDers Çizelge henüz yayımlanmadı; 6.1 sürümüyle birlikte bu sitede açılacak. Bilgisayarda çalışır: Windows’a kurulur ya da Chrome, Edge gibi bir tarayıcıda açılır. Telefonda kullanılmaz.",
+      "ASDers Çizelge henüz yayında değil. Bilgisayarda çalışır: Windows’a kurulur ya da Chrome, Edge gibi bir tarayıcıda açılır. Telefonda kullanılmaz.",
     kapaliGuven:
       "Açıldığında 7 gün deneyebilirsiniz; süre kendi bilgilerinizi girdiğiniz ilk gün başlar, bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.",
     kapaliSoru: "Çizelge hakkında sorunuz mu var?",
@@ -67,21 +78,19 @@ export const ana = {
     baslik: "Nasıl çalışırız",
     maddeler: [
       {
-        baslik: "Yeni ürünü gerçek bir ihtiyaç için yaparız",
-        cumle: "Bir eğitim kurumunda çok zaman alan bir iş varsa onun için ürün yapmayı düşünürüz.",
-      },
-      {
-        baslik: "Açıkça söyleriz",
-        cumle: "Bir şeyi yapamıyorsak bunu açıkça yazarız.",
+        baslik: "Bilgileriniz sizde kalır",
+        cumle:
+          "Ders programı bilgilerinizi bizim görmemiz gerekmez. ASDers Çizelge onları sizin bilgisayarınızda tutar.",
       },
       {
         baslik: "Son söz sizindir",
         cumle: "Ürünümüz önerir, siz karar verirsiniz. Sizin yerinize kimseye mesaj göndermeyiz.",
       },
       {
-        baslik: "Bilgileriniz sizde kalır",
-        cumle:
-          "Ders programı bilgilerinizi bizim görmemiz gerekmez. ASDers Çizelge onları sizin bilgisayarınızda tutar.",
+        baslik: "Yapamadığımızı yazarız",
+        cumle: "Bir şeyi yapamıyorsak bunu açıkça yazarız.",
+        // Yalnız ürün açıkken: ürün sayfasındaki liste.
+        baglanti: { ad: "ASDers Çizelge neyi yapmaz", yol: "cizelge/#neyi-yapmaz" },
       },
       {
         baslik: "Herkes okuyabilsin isteriz",
@@ -94,8 +103,8 @@ export const ana = {
     baslik: "Biz kimiz",
     // İki kurucu bu notu henüz onaylamadı; onaysız yayımlanmaz (RISKS.md).
     not: [
-      "ASDers’i bir öğretmen ile yazılımcı oğlu kurdu: Adem Semiz ve Alparslan Semiz.",
-      "Dershanede her dönem başında aynı iş masaya gelir: haftalık ders programı. Bir öğretmenin günü değişir, yerleşmiş dersler oynar. İlk ürünümüz ASDers Çizelge’yi bu iş için yaptık.",
+      "ASDers’i bir öğretmen ve idareci ile yazılımcı oğlu kurdu: Adem Semiz ve Alparslan Semiz.",
+      "Kurslarda, dershanelerde, okullarda her dönem başında aynı iş masaya gelir: haftalık ders programı. Bir öğretmenin günü değişir, yerleşmiş dersler oynar. İlk ürünümüz ASDers Çizelge’yi bu iş için yaptık.",
       "Bize yazarsanız mesajınızı Alparslan Semiz yanıtlar.",
     ],
     ad: "ASDers adı kurucuların baş harflerinden ve “ders” sözünden gelir.",
@@ -109,5 +118,12 @@ export const ana = {
     metin:
       "Bir sorunuz mu var, kurumunuzda çok zaman alan bir iş mi var? Yazın, yanıtlayalım. ASDers Çizelge hakkında da buradan yazabilirsiniz.",
     dugme: "Bize yazın",
+    // Yan kartlar: başka yollar ve yazdıklarınızın nereye gittiği.
+    eposta: "E-posta",
+    formSozu:
+      "Formla yazmak isterseniz İletişim sayfasında ad, kurum ve e-posta ya da telefon sorulur.",
+    nereyeBaslik: "Yazdıklarınız nereye gider",
+    nereye: "Mesajınız e-posta kutumuza gelir. Sitede ayrıca bir kopyası tutulmaz.",
+    nereyeBag: "Gizlilik sayfasını okuyun",
   },
 };

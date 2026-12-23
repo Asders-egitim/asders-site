@@ -1,18 +1,26 @@
 ---
-// ASDers ana sayfası (genel): ilk ekran (masa; yalnız söz), ürünler, ilkeler, kurucu mektubu ve kapanış (masa).
-// Sayfada iki sütun vardır: geniş ve okuma; hepsi geniş sütunun sol kenarından başlar.
+// ASDers ana sayfası (genel): ilk ekran (masa: söz ve ürünün görüntüsü), ürünler, ilkeler, kurucu mektubu ve
+// kapanış (masa). Parçaları src/components/ana/ altındadır.
+import Biz from "../../components/ana/Biz.astro";
+import IlkEkran from "../../components/ana/IlkEkran.astro";
+import Urunler from "../../components/ana/Urunler.astro";
+import Yazin from "../../components/ana/Yazin.astro";
 import Satirlar from "../../components/Satirlar.astro";
-import UrunKarti from "../../components/UrunKarti.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { jsonLd, kurumDugumu, tamBaslik } from "../../lib/seo";
-import { cizelge, cizelgeAcik, type Dil, dilYollari, eposta, kok, site } from "../../lib/site";
+import { cizelgeAcik, type Dil, dilYollari, eposta, kok, site } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const sozler = ceviri(dil);
 const t = sozler.ana;
-const iletisim = `/${dil}/iletisim/`;
+// "ASDers Çizelge neyi yapmaz" bağlantısı yalnız ürün sayfaları varken basılır.
+const ilkeler = t.ilkeler.maddeler.map(({ baslik, cumle, baglanti }) => ({
+  baslik,
+  cumle,
+  ...(cizelgeAcik && baglanti ? { baglanti: { ad: baglanti.ad, href: `/${dil}/${baglanti.yol}` } } : {}),
+}));
 const kurum = kurumDugumu({
   kok,
   ad: site.marka,
@@ -32,107 +40,60 @@ const veri = jsonLd({
 ---
 
 <Taban dil={dil} yol="" baslik={t.seoBaslik} aciklama={t.seoAciklama} jsonLdVeri={veri}>
-  <section class="as-bolum as-bolum--masa ilk">
-    <div class="as-sayfa as-yigin as-yigin--genis">
-      <h1 class="as-ilk-baslik">{t.ilkEkran.baslik}</h1>
-      <p class="as-giris alt">{t.ilkEkran.alt}</p>
-      <div class="as-dugmeler">
-        <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={cizelgeAcik ? cizelge.adres : "#urunler"}>
-          {cizelgeAcik ? t.ilkEkran.dugmeDene : t.ilkEkran.dugme1}
-        </a>
-        <a class="as-dugme as-dugme--buyuk" href={iletisim}>{t.ilkEkran.dugme2}</a>
+  <IlkEkran dil={dil} />
+  <Urunler dil={dil} />
+  <section class="as-bolum ayrik">
+    <div class="as-sayfa ilke-biz">
+      <div class="as-yigin as-yigin--genis" id="nasil">
+        <h2>{t.ilkeler.baslik}</h2>
+        <Satirlar maddeler={ilkeler} />
       </div>
+      <Biz dil={dil} />
     </div>
   </section>
-
-  <section class="as-bolum" id="urunler">
-    <div class="as-sayfa as-yigin as-yigin--genis">
-      <div class="baslikli">
-        <h2>{t.urunler.baslik}</h2>
-        <p>{t.urunler.giris}</p>
-      </div>
-      {site.urunler.map((urun) => <UrunKarti dil={dil} urun={urun} />)}
-      <div class="sirada">
-        <h3>{t.urunler.sirada.baslik}</h3>
-        <ul>
-          {t.urunler.sirada.adlar.map((ad) => (
-            <li>
-              <span>{ad}</span> <span class="as-soluk">{t.urunler.sirada.durum}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="as-bolum ayrik" id="nasil">
-    <div class="as-sayfa as-yigin as-yigin--genis">
-      <h2>{t.ilkeler.baslik}</h2>
-      <Satirlar maddeler={t.ilkeler.maddeler} />
-    </div>
-  </section>
-
-  <section class="as-bolum ayrik" id="biz">
-    <div class="as-sayfa as-sayfa--sola as-yigin as-yigin--genis">
-      <h2>{t.biz.baslik}</h2>
-      <div class="mektup as-kagit as-yigin">
-        {t.biz.not.map((paragraf) => <p>{paragraf}</p>)}
-        <ul class="imzalar">
-          {t.biz.imzalar.map((imza) => (
-            <li>
-              <span class="ad">{imza.ad}</span>
-              <span class="as-soluk">{imza.gorev}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <p class="as-soluk">{t.biz.ad}</p>
-    </div>
-  </section>
-
-  <section class="as-bolum as-bolum--masa">
-    <div class="as-sayfa as-sayfa--sola as-yigin as-yigin--genis">
-      <div class="baslikli">
-        <h2>{t.yaz.baslik}</h2>
-        <p class="as-giris">{t.yaz.metin}</p>
-      </div>
-      <div class="as-dugmeler">
-        <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={iletisim}>{t.yaz.dugme}</a>
-      </div>
-      <ul class="yollar">
-        <li><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></li>
-      </ul>
-    </div>
-  </section>
+  <Yazin dil={dil} />
 </Taban>
 
-<style>
-  .ilk h1 {
-    max-width: 24ch;
-    /* Kısa ekranda (yakınlaştırma) düğmeler ilk ekranda kalsın diye yazı yüksekliğe de bakar. */
-    font-size: clamp(2.125rem, min(1rem + 5.6vw, 9vh), 4.25rem);
+<style is:global>
+  /* İlkeler ve mektup geniş ekranda yan yana; dar ekranda araları çizgiyle ayrılır. */
+  .ilke-biz {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 2.5rem var(--as-bosluk-7);
   }
 
-  .alt {
-    max-width: var(--as-sayfa-dar);
+  .ilke-biz > #biz {
+    padding-top: var(--as-bosluk-6);
+    border-top: 1px solid var(--as-cizgi);
   }
 
-  @media (max-height: 40rem) {
-    .ilk {
-      padding-block: var(--as-bosluk-5);
+  @media (min-width: 75rem) {
+    .ilke-biz {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 
-    .ilk .as-yigin {
-      --as-yigin-boslugu: var(--as-bosluk-4);
+    .ilke-biz > #biz {
+      padding-top: 0;
+      border-top: 0;
     }
+  }
+
+  /* Çizgiyle ayrılan iki beyaz bölüm arasında da aynı ritim: çizginin iki yanı yarım boşluktur. Çizgi içerik
+     genişliğindedir: sütunun kenar boşluğuna taşmaz. */
+  main section.ayrik {
+    padding-top: 0;
+  }
+
+  main section.as-bolum:has(+ .ayrik) {
+    padding-bottom: 1.25rem;
   }
 
   .ayrik > div {
     position: relative;
-    padding-top: var(--as-bosluk-7);
+    padding-top: 1.25rem;
   }
 
-  /* Bölüm çizgisi içerik genişliğindedir: sütunun kenar boşluğuna taşmaz. */
   .ayrik > div::before {
     content: "";
     position: absolute;
@@ -141,82 +102,13 @@ const veri = jsonLd({
     border-top: 1px solid var(--as-cizgi);
   }
 
-  .ayrik {
-    padding-top: 0;
-  }
-
-  /* Başlık kendi cümlesine yakın durur. */
-  .baslikli {
-    display: grid;
-    gap: var(--as-bosluk-4);
-  }
-
-  /* Hazırlanan ürünler: kart değil, düz liste. */
-  .sirada {
-    max-width: var(--as-sayfa-dar);
-  }
-
-  .sirada h3 {
-    margin-bottom: var(--as-bosluk-3);
-    font-size: var(--as-boy-4);
-  }
-
-  .sirada ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .sirada li {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--as-bosluk-1) var(--as-bosluk-5);
-    margin: 0;
-    padding-block: var(--as-bosluk-3);
-    border-top: 1px solid var(--as-cizgi);
-  }
-
-  /* İmzalı kısa mektup: kâğıt üstünde; yazı öbür metinler gibi sade (tarz ilkesi "İki yazı tipi"). */
-  .mektup {
-    padding: var(--as-bosluk-5);
-    font-size: var(--as-boy-4);
-  }
-
-  @media (min-width: 44rem) {
-    .mektup {
-      padding: var(--as-bosluk-7);
+  @media (min-width: 60rem) {
+    main section.as-bolum:has(+ .ayrik) {
+      padding-bottom: var(--as-bosluk-6);
     }
-  }
 
-  .imzalar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--as-bosluk-4) var(--as-bosluk-8);
-    margin: 0;
-    padding: var(--as-bosluk-4) 0 0;
-    border-top: 1px solid var(--as-cizgi);
-    list-style: none;
-  }
-
-  .imzalar li {
-    display: grid;
-    margin: 0;
-  }
-
-  .ad {
-    font-family: var(--as-yazi-anlati);
-    font-size: var(--as-boy-4);
-    font-weight: 500;
-  }
-
-  .yollar {
-    padding: 0;
-    list-style: none;
-    overflow-wrap: anywhere;
-  }
-
-  .yollar li {
-    margin: 0;
+    .ayrik > div {
+      padding-top: var(--as-bosluk-6);
+    }
   }
 </style>

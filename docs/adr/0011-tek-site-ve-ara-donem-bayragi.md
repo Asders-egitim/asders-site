@@ -7,7 +7,7 @@ Kapı: 1Y
 ## Bağlam
 
 Ders programı ürününün adı "ASDers Çizelge" oldu; ayrı bir ürün sitesi olmayacak. Ürün sitesinin kodu
-(`derzaman-site`, hiç yayımlanmadı) bu depoya taşındı. asders.net yayında; ürün sayfaları uygulamanın 6.1
+(`derzaman-site`, hiç yayımlanmadı) bu depoya taşındı. asders.net yayında; ürün sayfaları uygulamanın 7.0
 sürümüyle birlikte açılacak. O güne kadar canlı site bugünkü gibi kalmalı, ama ürün sayfaları her değişiklikte
 denetlenebilmeli ve denenebilmeli.
 
@@ -67,7 +67,7 @@ ADR 0004 korunur: e-posta konusuna kullanıcının yazdığı hiçbir şey girme
 ## Sonuçlar
 
 - \+ Canlı sitede ürünün hiçbir izi yok; açık hâl her kapı koşusunda derlenir ve sınanır.
-- \+ Açılış tek satırdır: `cizelgeAcik: true` (README "6.1 günü").
+- \+ Açılış tek satırdır: `cizelgeAcik: true` (README "7.0 günü").
 - − Her derleme iki kez koşar; bazı ASDers sayfaları iki hâllidir (iletişim, gizlilik).
 - − Depo herkese açık: bayrak ürün metnini ve görüntülerini canlı sitede gizler, GitHub'da gizlemez.
 

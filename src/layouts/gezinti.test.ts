@@ -4,23 +4,11 @@ import { altBilgiSutunlari, genelSatir, urunSatiri } from "./gezinti";
 const adresler = (liste: { href?: string }[]) => liste.map((b) => b.href);
 
 describe("genel satır", () => {
-  it("açıkken Ders programı, kapalıyken Ürünler; dar ekrana üç bağlantı sığar", () => {
-    expect(genelSatir("tr", true).menu.map((m) => m.ad)).toEqual([
-      "Ders programı",
-      "Biz kimiz",
-      "İletişim",
-    ]);
-    expect(adresler(genelSatir("tr", true).menu)).toEqual([
-      "/tr/cizelge/",
-      "/tr/#biz",
-      "/tr/iletisim/",
-    ]);
-    expect(adresler(genelSatir("tr", false).menu)).toEqual([
-      "/tr/#urunler",
-      "/tr/#biz",
-      "/tr/iletisim/",
-    ]);
-    expect(genelSatir("tr", false).adHref).toBe("/tr/");
+  it("üç bağlantı: Ürünler, Biz kimiz, İletişim; ürünün iki hâlinde de aynı", () => {
+    const satir = genelSatir("tr");
+    expect(satir.menu.map((m) => m.ad)).toEqual(["Ürünler", "Biz kimiz", "İletişim"]);
+    expect(adresler(satir.menu)).toEqual(["/tr/#urunler", "/tr/#biz", "/tr/iletisim/"]);
+    expect(satir.adHref).toBe("/tr/");
   });
 });
 

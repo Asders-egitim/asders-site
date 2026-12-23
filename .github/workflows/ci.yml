@@ -1,7 +1,8 @@
 # Yeniden kullanılır iş akışları şablon reposundan, etiketle çağrılır (v0.6.3, sabit etiket; @main değil).
 # Seviye: urun. Derleme sitemap lastmod için git geçmişi ister: her checkout fetch-depth 0.
-# İki hâl (ADR 0011): `npm run build` hem dist/ (yayın ayarı) hem build/dist-acik (ürün açık) üretir; kontrol
-# ve e2e ikisini de sınar (package.json). site-denetim ve deploy yalnız dist/'e bakar.
+# Üç hâl (ADR 0011): `npm run build` dist/ (yayın ayarı), build/dist-acik (ürün açık) ve build/dist-prova (açık
+# ve sürüm bilgisi dolu deneme) üretir; kontrol ve e2e üçünü de sınar. site-denetim ve deploy dist/'e bakar,
+# site-denetim-prova açılış gününün hâline.
 name: ci
 
 on:
@@ -30,6 +31,33 @@ jobs:
   site-denetim:
     if: github.event_name != 'schedule'
     uses: AlparslanSemiz/sablonlar/.github/workflows/site-denetim.yml@v0.6.3 # zizmor: ignore[unpinned-uses] kendi şablon deposu, sabit etiket (SHA her sürümde değişir)
+
+  # Açılış gününün provası: ortak site-denetim bütçe dosyasını (dist/) sabit okur; prova aynı araç sürümleriyle
+  # kendi bütçesinde koşar. İndirme bağlantıları deneme sürümünü gösterdiği için bağlantı denetiminin dışındadır.
+  # Yayını engellemez (deploy buna bağlı değil): açılıştan önce görülsün diye vardır.
+  site-denetim-prova:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npx --yes @lhci/cli@0.16.1 autorun --config=lighthouserc.prova.json
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --config lychee.toml --no-progress --exclude '^https://github\.com/AlparslanSemiz/Mozaik/releases'
+            --root-dir "${{ github.workspace }}/build/dist-prova" "build/dist-prova/**/*.html"
+          fail: true
+          jobSummary: true
 
   # Haftalık; PR'ı kırmaz. Mutasyon puanı < %60 ise kırmızı.
   mutasyon:

@@ -11,7 +11,7 @@ export function ekCumle(ana: string, sablon: string, degerler: Record<string, st
   return `${ana} ${doldur(sablon, degerler)}`;
 }
 
-/** "Sürüm 6.1, 3 Ocak 2027, 17 MB"; bilinen parça yoksa boş metin. */
+/** "Sürüm 7.0, 3 Ocak 2027, 17 MB"; bilinen parça yoksa boş metin. */
 export function surumSatiri(etiket: string, surum: string, ...digerleri: string[]): string {
   return [surum && `${etiket} ${surum}`, ...digerleri].filter(Boolean).join(", ");
 }

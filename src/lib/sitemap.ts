@@ -39,6 +39,12 @@ function sayfaAdi(anahtar: string): string | undefined {
   return /\/([^/]+)\.astro$/.exec(anahtar)?.[1];
 }
 
+/** Sayfanın sözleri ve parçaları: biri değişince öbür sayfaların tarihi oynamaz. */
+const SAYFA_KAYNAKLARI: Record<string, readonly string[]> = {
+  index: ["src/i18n/tr/ana.ts", "src/components/ana"],
+  iletisim: ["src/i18n/tr/iletisim.ts"],
+};
+
 function duzSayfalar(anahtarlar: DosyaAnahtarlari): HaritaGirdisi[] {
   const adlar = anahtarlar.sayfalar
     .map(sayfaAdi)
@@ -46,7 +52,7 @@ function duzSayfalar(anahtarlar: DosyaAnahtarlari): HaritaGirdisi[] {
   return adlar.map((ad) => ({
     yol: ad === "index" ? "" : `${ad}/`,
     diller: anahtarlar.diller,
-    gitYollari: [`src/pages/[dil]/${ad}.astro`, "src/i18n"],
+    gitYollari: [`src/pages/[dil]/${ad}.astro`, ...(SAYFA_KAYNAKLARI[ad] ?? ["src/i18n"])],
   }));
 }
 
@@ -54,7 +60,7 @@ function urunGirdileri(anahtarlar: DosyaAnahtarlari): HaritaGirdisi[] {
   return anahtarlar.urun.map((s) => ({
     yol: s.yol,
     diller: anahtarlar.diller,
-    gitYollari: [s.dosya, "src/i18n", ...(s.kaynaklar ?? [])],
+    gitYollari: [s.dosya, "src/i18n/tr/cizelge", ...(s.kaynaklar ?? [])],
   }));
 }
 

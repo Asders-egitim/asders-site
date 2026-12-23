@@ -112,6 +112,17 @@ describe("ayristir: iletişim", () => {
     expect(hatalar({ ...gecerliHam, konu: "zzz" })).toEqual(["konu"]);
   });
 
+  it("ürün sayfalarından gelen iki konu tanınır ve e-posta konusuna yazılır", () => {
+    for (const [konu, ad] of [
+      ["uyar", "Kurumuma uyar mı?"],
+      ["cizelge", "ASDers Çizelge hakkında"],
+    ]) {
+      const g = girdi({ ...gecerliHam, konu });
+      expect(g.tur === "iletisim" && g.konu).toBe(konu);
+      expect(epostaMesaji(g).konu).toBe(`İletişim formu (ASDers: ${ad})`);
+    }
+  });
+
   it("ürün kapalıyken konu istenmez; gelen konu ve ek sorular yok sayılır", () => {
     expect(hatalar({ ...gecerliHam, konu: "" }, false)).toEqual([]);
     const g = girdi(gecerliHam, false);

@@ -1,46 +1,32 @@
 ---
-// Sakin iki sütunlu liste: solda başlık, sağda cümlesi. Numara, simge ve kart yoktur.
+// İlkeler kart dizisi: başlık, cümlesi ve varsa tek bağlantı. Numara ve simge yoktur.
 interface Props {
-  maddeler: { baslik: string; cumle: string }[];
+  maddeler: { baslik: string; cumle: string; baglanti?: { ad: string; href: string } }[];
 }
 
 const { maddeler } = Astro.props;
 ---
 
-<ul class="satirlar">
+<ul class="kartlar satirlar">
   {
     maddeler.map((m) => (
-      <li>
+      <li class="as-kagit as-kagit--duz">
         <h3>{m.baslik}</h3>
         <p>{m.cumle}</p>
+        {m.baglanti && <a class="as-baglanti--tek" href={m.baglanti.href}>{m.baglanti.ad}</a>}
       </li>
     ))
   }
 </ul>
 
 <style>
-  .satirlar {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
   .satirlar li {
     display: grid;
-    gap: var(--as-bosluk-2) var(--as-bosluk-6);
-    max-width: none;
-    margin: 0;
-    padding-block: var(--as-bosluk-5);
-    border-top: 1px solid var(--as-cizgi);
+    align-content: start;
+    gap: var(--as-bosluk-3);
   }
 
   h3 {
     font-size: var(--as-boy-4);
-  }
-
-  @media (min-width: 44rem) {
-    .satirlar li {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    }
   }
 </style>
