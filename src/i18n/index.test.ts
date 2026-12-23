@@ -28,6 +28,20 @@ describe("i18n", () => {
     }
   });
 
+  it("ara dönem sözleri (metinSitesiz ve eşleri) derzaman.com'a yollamaz", () => {
+    const { ana, iletisim, gizlilik, yok } = ceviri("tr");
+    const sitesiz = [
+      ana.urunler.sitesiYok,
+      ana.yaz.metinSitesiz,
+      iletisim.derzamanSitesiz,
+      yok.metinSitesiz,
+    ];
+    for (const bolum of gizlilik.bolumler)
+      if ("metinSitesiz" in bolum) sitesiz.push(bolum.metinSitesiz);
+    expect(sitesiz).toHaveLength(5);
+    for (const metin of sitesiz) expect(metin).not.toMatch(/derzaman\.com|sitesinden/);
+  });
+
   it("örnek hafta kural satırıyla tutar: Ayşe Hoca'nın dersi salı sütununda yok", () => {
     const { dersler, satirlar, gunler } = ceviri("tr").ana.ornek;
     expect(gunler[0]?.ad).toBe("Salı");

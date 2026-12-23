@@ -1,0 +1,75 @@
+// Ara dönem ayarı tarayıcıda: ayardaki hâl sunucudan, öbür hâl ayrıca derlenip aynı adreslere konur.
+import { existsSync, statSync } from "node:fs";
+import { join } from "node:path";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page, test } from "@playwright/test";
+import { derle, distAcik } from "../tests/obur-hal";
+
+/** Tek işçi: öbür hâl bir kez derlenir. */
+test.describe.configure({ mode: "serial" });
+
+let obur = "";
+test.beforeAll(() => {
+  obur = derle(!distAcik, ".wrangler/obur-hal-e2e");
+});
+
+/** Sayfaları `obur` klasöründen verir (Worker başlıkları olmadan; onlar ayrı sınanır). */
+async function oburHal(page: Page): Promise<void> {
+  await page.route("**/*", (yol) => {
+    const { hostname, pathname } = new URL(yol.request().url());
+    if (hostname !== "127.0.0.1") return yol.abort();
+    let dosya = join(obur, pathname);
+    if (existsSync(dosya) && statSync(dosya).isDirectory()) dosya = join(dosya, "index.html");
+    return existsSync(dosya) ? yol.fulfill({ path: dosya }) : yol.fulfill({ status: 404 });
+  });
+}
+
+async function ac(page: Page, acik: boolean, adres: string): Promise<void> {
+  await page.route("https://challenges.cloudflare.com/**", (yol) => yol.abort());
+  if (acik !== distAcik) await oburHal(page);
+  await page.goto(adres, { waitUntil: "domcontentloaded" });
+}
+
+const derzamanBaglari = (page: Page) => page.locator('a[href*="derzaman.com"]');
+
+async function axe(page: Page): Promise<void> {
+  const sonuc = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(sonuc.violations.map((v) => v.id)).toEqual([]);
+}
+
+test("kapalı: kartta düğme yerine cümle; hiçbir sayfada derzaman.com bağlantısı yok", async ({
+  page,
+}) => {
+  await ac(page, false, "/tr/");
+  await expect(page.locator("article.urun")).toContainText("6.1 sürümüyle birlikte açılacak.");
+  await expect(page.locator("article.urun a")).toHaveCount(0);
+  await expect(page.locator('footer a[href="/tr/#urunler"]')).toContainText("Derzaman");
+  await axe(page);
+  for (const adres of ["/tr/", "/tr/iletisim/", "/tr/gizlilik/", "/tr/kunye/", "/tr/yok/"]) {
+    await page.goto(adres, { waitUntil: "domcontentloaded" });
+    await expect(derzamanBaglari(page), adres).toHaveCount(0);
+  }
+});
+
+test("kapalı: iletişimde Derzaman soruları için de bu sayfadaki form", async ({ page }) => {
+  await ac(page, false, "/tr/iletisim/");
+  await expect(page.locator("main")).toContainText("Derzaman hakkında da buradan yazabilirsiniz.");
+  await expect(page.locator(".as-formkabugu form")).toBeVisible();
+  await axe(page);
+});
+
+test("açık: kartta iki düğme (dar ekranda uygulama gizli), iletişimde Yardım ve Lisans", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await ac(page, true, "/tr/");
+  const dugmeler = page.locator("article.urun a");
+  await expect(dugmeler).toHaveText(["Derzaman’ı inceleyin", "Tarayıcıda aç"]);
+  await expect(dugmeler.nth(1)).toBeVisible();
+  await axe(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(dugmeler.nth(1)).toBeHidden();
+  await page.goto("/tr/iletisim/", { waitUntil: "domcontentloaded" });
+  await expect(derzamanBaglari(page)).toHaveCount(3);
+  await axe(page);
+});

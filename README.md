@@ -52,6 +52,20 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
   denetimi açılamayınca "Gönder" gizlenir, formun başında e-posta adresi çıkar.
 - OG görseli `src/assets/og.png` (1200x630) kendi görselinle değiştirilir.
 
+## Ara dönem: `derzamanAcik`
+
+derzaman.com, Derzaman 6.1 ile açılacak; asders.net ondan önce yayına girer. `site.config.json` içinde
+`derzamanAcik: false` iken siteden derzaman.com ve app.derzaman.com'a hiçbir bağlantı basılmaz: ürün kartında
+düğmelerin yerine "sitesi 6.1 sürümüyle birlikte açılacak" cümlesi durur, iletişim formu Derzaman sorularını da
+alır, alt bilgideki ürün satırı ana sayfadaki karta gider. Sözlerin kapalı hâli `src/i18n/tr/` içinde
+`sitesiYok`, `metinSitesiz` ve `derzamanSitesiz` anahtarlarındadır.
+
+**6.1 günü:** derzaman.com ve app.derzaman.com açıldıktan sonra `derzamanAcik: true` yap, `npm run kontrol`,
+commit et ve `main`'e gönder (yeniden yayınlanır); canlıda karttaki iki düğmeyi dene.
+
+İki hâl de sınanır: `tests/seo/derzaman.test.ts` ve `e2e/ara-donem.spec.ts` öbür hâli `DERZAMAN_ACIK` ortam
+değişkeniyle ayrıca derler. Bu değişken yalnız testler içindir; yayın ortamında verilmez.
+
 ## Modüller
 
 Seçilen modüller `.copier-answers.yml` içinde `moduller` olarak durur (bu üründe modül yok); ayrıntı `docs/adr/0005-moduller.md`.
@@ -72,7 +86,7 @@ Sitenin herkese açık değerleri derleme zamanında `.env.production` dosyasın
 | Ad                         | Ne için                                                                                   |
 | -------------------------- | ----------------------------------------------------------------------------------------- |
 | `PUBLIC_ILETISIM_FORMU`    | `acik` ise iletişim formu çizilir. Worker sırları verilmeden açılmaz.                       |
-| `PUBLIC_TURNSTILE_SITEKEY` | Turnstile site anahtarı (herkese açık). Yoksa Cloudflare deneme anahtarı kullanılır; canlıda gönderim geçmez. |
+| `PUBLIC_TURNSTILE_SITEKEY` | Turnstile site anahtarı (herkese açık). Form açıkken anahtar yoksa ya da Cloudflare deneme anahtarıysa derleme kırılır (`npm run dev` deneme anahtarını kullanır). |
 
 ## Sırlar ve değişkenler
 
@@ -95,10 +109,29 @@ Worker secret: `npx wrangler secret put CONTACT_TO`. Secret yenileme: aynı komu
 ## Deploy
 
 `.github/workflows/ci.yml` içindeki `deploy` işi hazırdır ama repo değişkeni `CF_ENABLED=true` olana dek kendini atlar
-(GitHub > Settings > Secrets and variables > Actions > Variables). Açmadan önce:
+(GitHub > Settings > Secrets and variables > Actions > Variables).
 
-1. GitHub'da `production` Environment'ını oluştur (onay kuralı ekle).
-2. Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; Worker secret'ları (yukarıdaki tablo).
-3. Yasal bilgiler ve alan adı gerçek değerlerle dolu olmalı (`mimari_denetim` yeşil).
-4. Değişken: `CF_ENABLED=true`. Deploy yalnız `main`'e push'ta ve kontrol, sır taraması, site denetimi yeşilse çalışır.
-5. İlk deploy'dan sonra canlıda `/saglik` ve sayfaları elle doğrula.
+Yayından önce, sırayla:
+
+1. **Paket bağı:** `asders-tarz`'ı GitHub'a gönder, `v0.2.1` etiketini at ve etiketi de gönder. Sonra
+   `package.json` içinde `file:../asders-tarz` yerine `github:Asders-egitim/asders-tarz#v0.2.1` yaz,
+   `npm install --ignore-scripts`, kilidi commit et. Yoksa CI derleyemez.
+2. **Alan adı:** `asders.net` Cloudflare hesabında olmalı (`wrangler.jsonc` `routes`, `custom_domain`: DNS kaydını
+   deploy kendisi açar). `www.asders.net` için panelden `https://asders.net` adresine 301 yönlendirme kuralı
+   (ve o ada vekilli bir DNS kaydı) ekle.
+3. **E-posta:** alan adında Email Routing'i aç (MX ve SPF kayıtları), sitedeki iletişim adresini (`site.config.json`
+   `iletisim.eposta` + alan adı) bir kutuya yönlendir, hedef adresi doğrula. Gönderen `iletisim-formu@<alan adı>`
+   aynı alan adındadır.
+4. **Turnstile:** `.env.production` içindeki site anahtarının bileşeninde izinli alan adı `asders.net` olsun,
+   `localhost` kalmasın.
+5. **Sırlar** (değerler hiçbir dosyaya yazılmaz): `npx wrangler secret put CONTACT_TO` ve
+   `npx wrangler secret put TURNSTILE_SECRET_KEY`.
+6. Yasal bilgiler ve alan adı gerçek değerlerle dolu olmalı (`mimari_denetim` yeşil); `derzamanAcik` derzaman.com'un
+   o günkü hâliyle tutmalı (yukarıda).
+7. GitHub'da `production` Environment'ı (onay kuralıyla); Secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`;
+   değişken `CF_ENABLED=true`. Deploy yalnız `main`'e push'ta ve kontrol, sır taraması, site denetimi yeşilse çalışır.
+8. **Panel:** Always Use HTTPS açık; Bot Fight Mode ve otomatik Web Analytics kapalı ("çerez yok, sayım yok" sözü);
+   Workers Logs süresi Gizlilik metniyle tutarlı mı; HSTS `includeSubDomains` yazar, her alt alanın sertifikası
+   hazır olsun.
+9. **Canlıda dene:** `/saglik`, `/` (301), formdan bir gerçek gönderim ve kutuya düşen ileti; sonra Search
+   Console'a `sitemap.xml`.

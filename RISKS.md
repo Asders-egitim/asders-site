@@ -14,7 +14,8 @@
 | 2026-11-19 | Sitemap tarihi           | `lastmod` git geçmişinden gelir; sığ klonda tarih eksik olur, bu yüzden CI'da derleme açık mesajla kırılır, git yoksa yerelde yazılmaz. | CI'da `fetch-depth: 0` kontrolü                           |
 | 2026-11-19 | e2e kapsamı            | knip `@axe-core/playwright` bağımlılığını yok sayar (`knip.json` `ignoreDependencies`): e2e testleri bu bağımlılığı içe aktarmaya başlayınca satır kaldırılır.            | e2e testleri eklenince                                    |
 | 2026-12-23 | Yasal metin | Künye ve gizlilik metni KVKK açısından hukukçu gözünden geçmedi. | Yayından önce |
-| 2026-12-23 | Kurucu notu | Ana sayfadaki "Biz kimiz" notu, adlar ve görevler iki kurucuca onaylanmadı (metin/asders-v2.md, "Sahibinden bekleyen yerler"); tur 2 listesiyle üç paragrafa indirildi. | Yayından önce |
+| 2026-12-23 | Kurucu notu | Ana sayfadaki "Biz kimiz" notu, adlar ve görevler iki kurucuca onaylanmadı (metin/asders-v2.md, "Sahibinden bekleyen yerler"); tur 2 listesiyle kısaltıldı (tur 3: dört kısa paragraf). | Yayından önce |
 | 2026-12-23 | Metin belgesi geride | Kitle (okullar çıktı), yazılım için söz, ilk ekran, ilkeler ve hata sözleri tur 2 listesine göre sitede değişti; metin/asders-v2.md henüz eski. | Metin belgesi güncellenince karşılaştırılır |
 | 2026-12-23 | Örnek hafta iki yerde | Ürün kartındaki hafta derzaman-site/src/demo dizilişinden elle kopyalandı (paylaşım görselleri de); örnek veri ya da dizici değişirse kendiliğinden güncellenmez. | derzaman örneği değişince |
 | 2026-12-23 | Paket bağı `file:` | `@asders/tarz` yan klasörden bağlı: CI ve yayın derlemesi bu haliyle kırılır (derzaman-site ADR 0010). | Yayından önce etikete sabitlenir |
+| 2026-12-23 | Ara dönem ayarı | `derzamanAcik: false`: derzaman.com bağlantıları basılmıyor. 6.1 günü `derzamanAcik: true` yapılıp yeniden yayınlanmazsa site eski hâlde kalır (README "Ara dönem"). | Derzaman 6.1 açıldığı gün |

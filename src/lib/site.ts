@@ -38,6 +38,15 @@ export const site = {
   urunler: yapilandirma.urunler as Urun[],
 };
 
+/**
+ * derzaman.com yayında mı. Kapalıyken siteden oraya giden hiçbir bağlantı basılmaz (README "6.1 günü").
+ * `DERZAMAN_ACIK` yalnız testlerin öbür hâli derlemesi içindir; yayında `site.config.json` geçer.
+ */
+export const derzamanAcik: boolean =
+  import.meta.env.DERZAMAN_ACIK === undefined
+    ? yapilandirma.derzamanAcik
+    : import.meta.env.DERZAMAN_ACIK === "true";
+
 /** Yapılandırmadaki e-posta adresi (boşsa ""). Sözlerdeki `{eposta}` yerine yazılır. */
 export const eposta = epostaAdresi(site.iletisim, site.alanAdi);
 

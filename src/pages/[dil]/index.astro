@@ -6,7 +6,7 @@ import UrunKarti from "../../components/UrunKarti.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { jsonLd, kurumDugumu, tamBaslik } from "../../lib/seo";
-import { type Dil, dilYollari, eposta, kok, site } from "../../lib/site";
+import { type Dil, derzamanAcik, dilYollari, eposta, kok, site } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
@@ -45,8 +45,10 @@ const veri = jsonLd({
 
   <section class="as-bolum" id="urunler">
     <div class="as-sayfa as-yigin as-yigin--genis">
-      <h2>{t.urunler.baslik}</h2>
-      <p>{t.urunler.giris}</p>
+      <div class="baslikli">
+        <h2>{t.urunler.baslik}</h2>
+        <p>{t.urunler.giris}</p>
+      </div>
       {site.urunler.map((urun) => <UrunKarti dil={dil} urun={urun} />)}
     </div>
   </section>
@@ -73,20 +75,22 @@ const veri = jsonLd({
           </li>
         ))}
       </ul>
-      <p><a class="as-baglanti--tek" href={site.urunler[0]?.adres}>{t.biz.donus}</a></p>
+      {derzamanAcik && <p><a class="as-baglanti--tek" href={site.urunler[0]?.adres}>{t.biz.donus}</a></p>}
     </div>
   </section>
 
   <section class="as-bolum as-bolum--masa">
     <div class="as-sayfa as-sayfa--sola as-yigin as-yigin--genis">
-      <h2>{t.yaz.baslik}</h2>
-      <p class="as-giris">{t.yaz.metin}</p>
+      <div class="baslikli">
+        <h2>{t.yaz.baslik}</h2>
+        <p class="as-giris">{derzamanAcik ? t.yaz.metin : t.yaz.metinSitesiz}</p>
+      </div>
       <div class="as-dugmeler">
         <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={iletisim}>{t.yaz.dugme}</a>
       </div>
       <ul class="yollar">
         <li><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></li>
-        <li><a class="as-baglanti--tek" href={t.yaz.derzamanAdresi}>{t.yaz.derzaman}</a></li>
+        {derzamanAcik && <li><a class="as-baglanti--tek" href={t.yaz.derzamanAdresi}>{t.yaz.derzaman}</a></li>}
       </ul>
     </div>
   </section>
@@ -131,8 +135,14 @@ const veri = jsonLd({
     padding-top: 0;
   }
 
+  /* Başlık kendi cümlesine yakın durur. */
+  .baslikli {
+    display: grid;
+    gap: var(--as-bosluk-4);
+  }
+
+  /* Not de öbür metinler gibi sade yazıyla (tarz ilkesi "İki yazı tipi"). */
   .mektup {
-    font-family: var(--as-yazi-anlati);
     font-size: var(--as-boy-4);
   }
 

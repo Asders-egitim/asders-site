@@ -4,16 +4,18 @@
 export const ana = {
   seoBaslik: "Kurs, dershane ve etüt merkezleri için yazılım",
   seoAciklama:
-    "ASDers’i bir dershane sahibi ile yazılımcı oğlu kurdu. Kurs, dershane ve etüt merkezleri için bilgisayar programları yapıyoruz. İlki ders programı: Derzaman.",
+    "ASDers’i bir dershane sahibi ile yazılımcı oğlu kurdu. Kurs, dershane ve etüt merkezleri için bilgisayar programları yapıyoruz. İlk ürünümüz Derzaman.",
   ilkEkran: {
     baslik: "Kurs ve dershaneler için bilgisayar programları",
-    alt: "Biz bir dershane sahibi ile yazılımcı oğluyuz. İlki Derzaman: haftalık ders programını dizer.",
+    alt: "Biz baba oğuluz: biri dershane sahibi, öbürü yazılımcı. İlk ürünümüz Derzaman: haftalık ders programını dizer.",
     dugme1: "Ürünlere bakın",
     dugme2: "Bize yazın",
   },
   urunler: {
     baslik: "Ürünler",
     giris: "Şimdilik tek ürünümüz var.",
+    // Derzaman'ın sitesi açılana kadar (derzamanAcik: false) karttaki düğmelerin yerine.
+    sitesiYok: "Derzaman’ın sitesi 6.1 sürümüyle birlikte açılacak.",
   },
   // Derzaman kartındaki örnek program kâğıdı. Adlar uydurmadır; renk, paketin kimlik rengi numarasıdır.
   ornek: {
@@ -42,15 +44,14 @@ export const ana = {
       ["kim", "biy", "biy", "kim"],
     ],
     kural: "Ayşe Hoca salı gelmiyor",
-    resimAlti: "Derzaman’da dizilmiş bir haftadan dört gün. Örnek sınıf, adlar uydurmadır.",
+    resimAlti: "Örnek bir haftadan dört gün, ilk beş saat. Sınıf ve adlar uydurmadır.",
   },
   ilkeler: {
     baslik: "Nasıl çalışırız",
     maddeler: [
       {
-        baslik: "Gerçek bir ihtiyaç görürsek yaparız",
-        cumle:
-          "Bir kurumda gerçekten çok zaman alan bir iş görürsek onun için ürün yapmayı düşünürüz.",
+        baslik: "Gerçek bir ihtiyaç görürsek düşünürüz",
+        cumle: "Bir kurumda çok zaman alan bir iş varsa onun için ürün yapmayı düşünürüz.",
       },
       {
         baslik: "Açıkça söyleriz",
@@ -61,9 +62,9 @@ export const ana = {
         cumle: "Ürünümüz önerir, siz karar verirsiniz. Sizin yerinize kimseye mesaj göndermeyiz.",
       },
       {
-        baslik: "Bilginiz sizde kalır",
+        baslik: "Bilgileriniz sizde kalır",
         cumle:
-          "Ders programı bilgilerinizi bize göndermenizi istemeyiz. Derzaman onları sizin bilgisayarınızda tutar.",
+          "Ders programı bilgilerinizi bizim görmemiz gerekmez. Derzaman onları sizin bilgisayarınızda tutar.",
       },
       {
         baslik: "Herkes okuyabilsin isteriz",
@@ -78,19 +79,22 @@ export const ana = {
     not: [
       "ASDers’i bir dershane sahibi ile yazılımcı oğlu kurdu: Adem Semiz ve Alparslan Semiz.",
       "Dershanede her dönem başında aynı iş masaya gelir: haftalık ders programı. Bir öğretmenin günü değişir, yerleşmiş dersler oynar. İlk ürünümüz Derzaman’ı bu iş için yaptık.",
-      "Dershanenin işi okulunkinden ayrıdır: hafta sonu ders vardır, öğretmen başka kurumda da çalışır. Mesajınızı Alparslan Semiz yanıtlar.",
+      "Dershanenin işi okulunkinden ayrıdır: hafta sonu ders vardır, öğretmen başka kurumda da çalışır.",
+      "Bize yazarsanız mesajınızı Alparslan Semiz yanıtlar.",
     ],
     ad: "ASDers adı kurucuların baş harflerinden ve “ders” sözünden gelir.",
     imzalar: [
       { ad: "Adem Semiz", gorev: "Dershane sahibi" },
       { ad: "Alparslan Semiz", gorev: "Yazılımcı" },
     ],
-    donus: "Derzaman’a dönün",
+    donus: "Derzaman’ın sitesine gidin",
   },
   yaz: {
     baslik: "Bize yazın",
     metin:
       "Bir sorunuz mu var, kurumunuzda çok zaman alan bir iş mi var? Yazın, yanıtlayalım. Derzaman’ın lisansı ya da kullanımı için Derzaman’ın sitesinden yazın.",
+    metinSitesiz:
+      "Bir sorunuz mu var, kurumunuzda çok zaman alan bir iş mi var? Yazın, yanıtlayalım. Derzaman hakkında da buradan yazabilirsiniz.",
     dugme: "Bize yazın",
     derzaman: "Derzaman’la ilgili yazın",
     derzamanAdresi: "https://derzaman.com/tr/iletisim/",

@@ -3,6 +3,7 @@
   "marka": "ASDers",
   "alanAdi": "asders.net",
   "anaDil": "tr",
+  "derzamanAcik": false,
   "diller": ["tr"],
   "iletisim": {
     "telefon": "",
@@ -20,7 +21,7 @@
       "metin": "Öğretmenleri, dersleri ve kimin ne zaman gelemediğini yazarsınız, Derzaman dersleri haftaya yerleştirir. Bir öğretmeni aynı saatte iki sınıfa koymaz. Sonra panoya, her sınıfa ve her öğretmene ayrı kâğıt basarsınız.",
       "vurgu": "derzaman",
       "uygulamaDugme": "Tarayıcıda aç",
-      "guven": "7 gün boyunca her şeyi kullanabilirsiniz. Hesap açmanız, kart bilgisi vermeniz gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir."
+      "guven": "7 günlük deneme, Derzaman’ı ilk açtığınızda başlar; bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir."
     }
   ],
   "yasal": {

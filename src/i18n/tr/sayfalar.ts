@@ -20,9 +20,10 @@ export const sayfalar = {
     ozet: "Bu sitede ziyaretinizi saymıyoruz, bilgisayarınıza çerez (küçük bir kayıt dosyası) bırakmıyoruz. Bize yalnız kendiniz gönderdikleriniz ulaşır: form ya da e-posta.",
     bolumler: [
       {
-        baslik: "Formu gönderirseniz",
+        // \u2060: "e-posta" dar ekranda tireden bölünmesin.
+        baslik: "Form ya da e-\u2060posta gönderirseniz",
         metin:
-          "Forma yazdıklarınız bize gelir: adınız, yazdıysanız kurumunuz, e-posta adresiniz ya da telefonunuz ve mesajınız. Bunları size yanıt vermek için kullanırız. Satmayız, reklam için kullanmayız.",
+          "Forma yazdıklarınız bize gelir: adınız, yazdıysanız kurumunuz, e-posta adresiniz ya da telefonunuz ve mesajınız. E-posta yazarsanız adresiniz ve yazdıklarınız gelir. Bunları size yanıt vermek için kullanırız. Satmayız, reklam için kullanmayız.",
       },
       {
         baslik: "Mesajınız nereye gider",
@@ -44,6 +45,8 @@ export const sayfalar = {
         metin:
           "Bu sayfa yalnız asders.net içindir. Derzaman’ın gizlilik bilgisi kendi sitesindedir.",
         baglanti: { ad: "Derzaman’ın Gizlilik sayfası", href: "https://derzaman.com/tr/gizlilik/" },
+        metinSitesiz:
+          "Bu sayfa yalnız asders.net içindir. Derzaman’ın gizlilik bilgisi, kendi sitesi açıldığında orada olacak.",
       },
       {
         baslik: "Kime soracaksınız?",
@@ -65,11 +68,14 @@ export const sayfalar = {
   yok: {
     seoBaslik: "Sayfa bulunamadı",
     seoAciklama:
-      "Aradığınız sayfa bu adreste yok. Bağlantı eski ya da adres eksik olabilir. Ana sayfaya dönebilir, Derzaman’a gidebilir ya da bize yazabilirsiniz.",
+      "Aradığınız sayfa bu adreste yok. Bağlantı eski ya da adres eksik olabilir. Ana sayfaya dönebilir ya da bize yazabilirsiniz.",
     baslik: "Bu adreste bir sayfa yok",
     metin:
       "Bağlantı eski olabilir ya da adres eksik yazılmış olabilir. Derzaman’ı arıyorsanız derzaman.com adresine gidin.",
+    metinSitesiz:
+      "Bağlantı eski olabilir ya da adres eksik yazılmış olabilir. Derzaman’ı arıyorsanız ana sayfadaki Ürünler bölümüne bakın.",
     anaSayfa: "Ana sayfaya dön",
+    yaz: "Bize yazın",
     urun: "Derzaman’ı inceleyin",
   },
 };

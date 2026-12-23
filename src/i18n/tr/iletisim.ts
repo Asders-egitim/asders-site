@@ -11,6 +11,10 @@ export const iletisim = {
     "Derzaman’ı kullanırken takıldıysanız aradığınız yanıt Derzaman’ın Yardım sayfasında olabilir.",
   derzamanBaglanti: "Derzaman’ın Yardım sayfasına bakın",
   derzamanAdresi: "https://derzaman.com/tr/yardim/",
+  lisansBaglanti: "Lisans ve fiyat için Derzaman’ın Lisans sayfasından yazın",
+  lisansAdresi: "https://derzaman.com/tr/lisans/",
+  // Derzaman'ın sitesi açılana kadar yukarıdaki yönlendirmenin yerine.
+  derzamanSitesiz: "Derzaman hakkında da buradan yazabilirsiniz.",
   eposta: "E-posta",
   telefon: "Telefon",
   whatsapp: "WhatsApp",

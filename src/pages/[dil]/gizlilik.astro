@@ -2,23 +2,27 @@
 // Gizlilik bildirimi. noindex: sitemap'te yok.
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
-import { type Dil, dilYollari, epostaIle } from "../../lib/site";
+import { type Dil, derzamanAcik, dilYollari, epostaIle } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const t = ceviri(dil).gizlilik;
+// Derzaman'ın sitesi açılana kadar o bölümün cümlesi bağlantısızdır.
+const bolumler = t.bolumler.map((b) =>
+  !derzamanAcik && "metinSitesiz" in b ? { baslik: b.baslik, metin: b.metinSitesiz } : b,
+);
 ---
 
 <Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
   <div class="as-sayfa-basi">
-    <div class="as-sayfa as-sayfa--dar as-yigin">
+    <div class="as-sayfa as-sayfa--sola as-yigin">
       <h1>{t.baslik}</h1>
       <p class="as-giris">{t.ozet}</p>
     </div>
   </div>
   <div class="as-akis">
-    <div class="as-sayfa as-sayfa--dar">
-      {t.bolumler.map((b) => (
+    <div class="as-sayfa as-sayfa--sola">
+      {bolumler.map((b) => (
         <section class="as-yigin">
           <h2>{b.baslik}</h2>
           <p>{epostaIle(b.metin)}</p>

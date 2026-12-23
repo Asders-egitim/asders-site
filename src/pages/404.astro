@@ -1,23 +1,24 @@
 ---
 import { ceviri } from "../i18n";
 import Taban from "../layouts/Taban.astro";
-import { site } from "../lib/site";
+import { derzamanAcik, site } from "../lib/site";
 
 const t = ceviri(site.anaDil).yok;
 ---
 
 <Taban dil={site.anaDil} noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
   <div class="as-sayfa-basi">
-    <div class="as-sayfa as-sayfa--dar as-yigin">
+    <div class="as-sayfa as-sayfa--sola as-yigin">
       <h1>{t.baslik}</h1>
-      <p class="as-giris">{t.metin}</p>
+      <p class="as-giris">{derzamanAcik ? t.metin : t.metinSitesiz}</p>
     </div>
   </div>
   <div class="as-akis">
-    <div class="as-sayfa as-sayfa--dar">
+    <div class="as-sayfa as-sayfa--sola">
       <div class="as-dugmeler">
         <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={`/${site.anaDil}/`}>{t.anaSayfa}</a>
-        <a class="as-dugme as-dugme--buyuk" href={site.urunler[0]?.adres}>{t.urun}</a>
+        {derzamanAcik && <a class="as-dugme as-dugme--buyuk" href={site.urunler[0]?.adres}>{t.urun}</a>}
+        <a class="as-dugme as-dugme--buyuk" href={`/${site.anaDil}/iletisim/`}>{t.yaz}</a>
       </div>
     </div>
   </div>
