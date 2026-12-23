@@ -51,7 +51,7 @@ export const sayfalar = {
       {
         baslik: "ASDers Çizelge",
         metin:
-          "Bu sayfa bugün yalnız bu siteyi ve formunu anlatır. ASDers Çizelge’nin gizlilik bilgisi, 6.1 sürümüyle birlikte bu sitede yayımlanacak.",
+          "Bu sayfa bugün yalnız bu siteyi ve formunu anlatır. ASDers Çizelge’nin gizlilik bilgisi, 6.1 sürümüyle birlikte bu sayfaya eklenecek.",
       },
       kime,
     ],
@@ -63,7 +63,7 @@ export const sayfalar = {
       "Tasarımda uyduğumuz yedi ilke: masa ve kâğıt, renk, yazı, hareket, düzen, söz ve az gören okur.",
     baslik: "Nasıl tasarlıyoruz: masa ve kâğıt",
     giris:
-      "Ders programı hazırlayan kişinin önünde bir masa, masanın üstünde kâğıtlar durur. Bilgisayar programlarımızı ve sitelerimizi bu düzene göre tasarlıyoruz. Bir ürünümüzü kullanan, öbüründe düğmenin yerini yeniden aramasın istiyoruz.",
+      "Ders programı hazırlayan kişinin önünde bir masa, masanın üstünde kâğıtlar durur. Bilgisayar programlarımızı ve sitemizi bu düzene göre tasarlıyoruz. Bir ürünümüzü kullanan, öbüründe düğmenin yerini yeniden aramasın istiyoruz.",
     ilkelerBasligi: "Yedi ilke",
   },
   yok: {
