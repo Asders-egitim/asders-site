@@ -1,8 +1,8 @@
 // `cizelgeAcik` ayarının iki hâli de sınanır. `npm run build` iki derleme üretir: dist/ (ayardaki hâl, yayına
 // giden) ve build/dist-acik (ürün sayfaları açık). Ayar açıldıktan sonra kapalı hâl burada ayrıca derlenir.
-import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { derle, KLASORLER } from "../scripts/derle.ts";
 
 const KOK = join(import.meta.dirname, "..");
 const ayar = JSON.parse(readFileSync(join(KOK, "site.config.json"), "utf8")) as {
@@ -13,35 +13,19 @@ const ayar = JSON.parse(readFileSync(join(KOK, "site.config.json"), "utf8")) as 
 const distAcik =
   process.env.CIZELGE_ACIK === undefined ? ayar.cizelgeAcik : process.env.CIZELGE_ACIK === "true";
 
-/** Açık hâlin derlemesi (`npm run build:acik`). */
-export const ACIK_KLASOR = join(KOK, "build", "dist-acik");
-
-/** Test koşucusunun Vite değişkenleri derlemeye sızarsa Astro geliştirme kipinde derler. */
-const SIZAN = /^(VITEST.*|TEST|MODE|DEV|PROD|BASE_URL|NODE_ENV)$/;
-
-/** Siteyi verilen hâlde `klasor` altına derler ve klasörün tam yolunu döner. */
-function derle(acik: boolean, klasor: string): void {
-  const ortam = Object.fromEntries(Object.entries(process.env).filter(([ad]) => !SIZAN.test(ad)));
-  execFileSync(
-    process.execPath,
-    [join(KOK, "node_modules/astro/bin/astro.mjs"), "build", "--outDir", klasor],
-    {
-      cwd: KOK,
-      env: { ...ortam, CIZELGE_ACIK: String(acik) },
-      stdio: "pipe",
-    },
-  );
-}
+/** Açık hâlin derlemesi (`npm run build:acik`) ve sürüm bilgisi dolu prova derlemesi (`npm run build`). */
+export const ACIK_KLASOR = KLASORLER.acik;
+export const PROVA_KLASOR = KLASORLER.prova;
 
 /** Kapalı hâlin derlemesi: ayar kapalıyken dist/ kendisidir. */
-export const kapaliKlasor = (): string => join(KOK, distAcik ? ".wrangler/kapali" : "dist");
+export const kapaliKlasor = (): string => (distAcik ? KLASORLER.kapali : KLASORLER.yayin);
 
 /**
- * Ayar açıkken kapalı hâli bir kez derler (vitest `globalSetup`, tests/seo/kur.ts). Test dosyaları yan yana
+ * Ayar açıkken kapalı hâli bir kez derler (vitest `globalSetup`). Test dosyaları yan yana
  * koştuğu için her biri ayrı derlerse aynı klasörü birbirinin altından siler.
  */
 export default function kapaliHaliDerle(): void {
-  if (distAcik) derle(false, ".wrangler/kapali");
+  if (distAcik) derle("kapali", "pipe");
 }
 
 /** Klasördeki bütün dosyalar (klasöre göre yol, "/" ayraçlı). */

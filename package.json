@@ -9,8 +9,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && npm run build:acik",
-    "build:acik": "CIZELGE_ACIK=true astro build --outDir build/dist-acik",
+    "build": "node scripts/derle.ts yayin acik prova",
+    "build:acik": "node scripts/derle.ts acik",
     "preview": "wrangler dev --local --var HTTPS_ZORLA:hayir",
     "kur": "npm ci --ignore-scripts && npx lefthook install",
     "kontrol": "node scripts/kontrol.ts kapi iz mimari lint tip tipler:kontrol uzunluk kopya sinir is-akisi araclar olu-kod build test kuru",
@@ -30,7 +30,7 @@
     "mutasyon": "stryker run",
     "tipler": "WRANGLER_SEND_METRICS=false wrangler types --include-runtime=false --strict-vars=false",
     "tipler:kontrol": "node scripts/tipler-kontrol.ts",
-    "kuru": "WRANGLER_SEND_METRICS=false wrangler deploy --env=\"\" --dry-run --outdir .wrangler/kuru",
+    "kuru": "WRANGLER_SEND_METRICS=false wrangler deploy --env=\"\" --dry-run --outdir .wrangler/kuru && WRANGLER_SEND_METRICS=false wrangler deploy --env onizleme --dry-run --outdir .wrangler/kuru-onizleme",
     "e2e": "npm run build && playwright test",
     "prepare": "lefthook install || true"
   },

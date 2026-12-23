@@ -1,0 +1,44 @@
+{
+  "surum": "7.0.0",
+  "tarih": "2027-01-04",
+  "gecmis": [
+    {
+      "surum": "7.0",
+      "tarih": "2027-01-04"
+    },
+    {
+      "surum": "6.0",
+      "tarih": ""
+    }
+  ],
+  "dosyalar": [
+    {
+      "kimlik": "windows",
+      "ad": "Mozaik-Kurulum.exe",
+      "sistem": "Windows",
+      "boyut": "17 MB",
+      "sha256": "dededededededededededededededededededededededededededededededede"
+    },
+    {
+      "kimlik": "windows-tasinabilir",
+      "ad": "Mozaik.exe",
+      "sistem": "Windows",
+      "boyut": "17 MB",
+      "sha256": "dededededededededededededededededededededededededededededededede"
+    },
+    {
+      "kimlik": "linux",
+      "ad": "Mozaik-linux-x86_64.AppImage",
+      "sistem": "Linux",
+      "boyut": "17 MB",
+      "sha256": "dededededededededededededededededededededededededededededededede"
+    },
+    {
+      "kimlik": "tek-dosya",
+      "ad": "Mozaik.html",
+      "sistem": "Her bilgisayar",
+      "boyut": "17 MB",
+      "sha256": "dededededededededededededededededededededededededededededededede"
+    }
+  ]
+}

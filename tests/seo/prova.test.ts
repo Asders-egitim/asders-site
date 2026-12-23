@@ -1,0 +1,47 @@
+// "Açık + sürüm dolu" prova (build/dist-prova; deneme verisi tests/prova/surum.json): açılış gününün indirme
+// dalı derlenir ve sınanır; deneme verisi gerçek derlemelere sızmaz.
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { PROVA_SURUM } from "../../scripts/derle";
+import { surumSemasi } from "../../src/veri/surum";
+import { ACIK_KLASOR, kapaliKlasor, metinDosyalari, PROVA_KLASOR } from "../obur-hal";
+
+const prova = surumSemasi.parse(JSON.parse(readFileSync(PROVA_SURUM, "utf8")));
+const sayfa = (yol: string): string =>
+  readFileSync(join(PROVA_KLASOR, "tr", yol, "index.html"), "utf8");
+const metinler = (klasor: string): string =>
+  metinDosyalari(klasor)
+    .filter(([ad]) => /\.(html|xml|js)$/.test(ad))
+    .map(([, icerik]) => icerik)
+    .join("\n");
+
+describe("prova derlemesi", () => {
+  it("deneme verisi şemaya uyar ve dolu (yayındaki sürüm gibi)", () => {
+    expect(prova.surum).not.toBe("");
+    expect(prova.dosyalar.every((d) => d.sha256 !== "" && d.boyut !== "")).toBe(true);
+    expect(existsSync(PROVA_KLASOR), "önce npm run build").toBe(true);
+  });
+
+  it("İndir: dört dosya sabit sürüme bağlanır, sürüm satırı ve özet görünür", () => {
+    const indir = sayfa("cizelge/indir");
+    for (const d of prova.dosyalar) {
+      expect(indir, d.ad).toContain(`/releases/download/v${prova.surum}/${d.ad}`);
+      expect(indir, d.ad).toContain(d.sha256);
+    }
+    expect(indir).toContain(`Sürüm ${prova.surum}, 4 Ocak 2027, 17 MB`);
+  });
+
+  it('sürüm çıkınca "ile gelecek" ve "henüz yayımlanmadı" sözü kalmaz', () => {
+    expect(metinler(PROVA_KLASOR)).not.toMatch(/ile gelecek|henüz yayımlanmadı/);
+    expect(sayfa("rehber")).toContain("4 Ocak 2027");
+  });
+
+  it("deneme verisi yayın, açık ve kapalı derlemelerde geçmez", () => {
+    const ozet = prova.dosyalar[0]?.sha256 ?? "";
+    for (const klasor of [kapaliKlasor(), ACIK_KLASOR]) {
+      expect(metinler(klasor), klasor).not.toContain(ozet);
+      expect(metinler(klasor), klasor).not.toContain("4 Ocak 2027");
+    }
+  });
+});
