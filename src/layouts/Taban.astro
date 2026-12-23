@@ -1,6 +1,10 @@
 ---
 // Tek taban yerleşim: <head> (Seo), atlama bağlantısı, gezinti, dil seçimi, içerik ve yasal alt bilgi.
 // Satır içi script/stil yoktur (CSP). Stiller derlemede ayrı CSS dosyasına çıkar.
+import "@asders/tarz/css/hepsi.css";
+import "@asders/tarz/css/urun/asders.css";
+import AltBilgi from "@asders/tarz/astro/AltBilgi.astro";
+import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
 import Seo from "../components/Seo.astro";
 import { ceviri } from "../i18n";
 import { type Dil, site } from "../lib/site";
@@ -54,55 +58,70 @@ const aktifMi = (yol: string): boolean =>
     }
   </head>
   <body>
-    <a class="atla" href="#icerik">{t.atla}</a>
-    <header>
-      <nav aria-label={t.gezinti.etiket}>
-        {gezinti.map((g) => <a href={`/${dil}/${g.yol}`} aria-current={aktifMi(g.yol) ? "page" : undefined}>{g.ad}</a>)}
-      </nav>
-      <nav aria-label={t.gezinti.dilSec} class="diller">
-        {diller.map((d) => <a href={`/${d}/${aktifYol}`} lang={d} hreflang={d} aria-current={d === dil ? "true" : undefined}>{ceviri(d).dilAdi}</a>)}
-      </nav>
-    </header>
+    <a class="as-atla" href="#icerik">{t.atla}</a>
+    <UstBilgi
+      ad={site.marka}
+      adHref={`/${dil}/`}
+      menu={gezinti.filter((g) => g.yol !== "").map((g) => ({ ad: g.ad, href: `/${dil}/${g.yol}` }))}
+      suAn={`/${dil}/${aktifYol}`}
+      menuAdi={t.gezinti.etiket}
+    >
+      {
+        diller.length > 1 && (
+          <nav slot="ust-sag" aria-label={t.gezinti.dilSec} class="diller">
+            {diller.map((d) => (
+              <a href={`/${d}/${aktifYol}`} lang={d} hreflang={d} aria-current={d === dil ? "true" : undefined}>
+                {ceviri(d).dilAdi}
+              </a>
+            ))}
+          </nav>
+        )
+      }
+    </UstBilgi>
     <main id="icerik"><slot /></main>
-    <footer>
-      <nav aria-label={t.altBilgi.etiket}>
-        <a href={`/${dil}/impressum/`}>{t.altBilgi.impressum}</a>
-        <a href={`/${dil}/datenschutz/`}>{t.altBilgi.datenschutz}</a>
-      </nav>
-    </footer>
+    <AltBilgi
+      ad={t.altBilgi.etiket}
+      telif={`© ${new Date().getFullYear()} ${site.marka}`}
+      sutunlar={[
+        {
+          baslik: site.marka,
+          baglantilar: gezinti.map((g) => ({ ad: g.ad, href: `/${dil}/${g.yol}` })),
+        },
+        {
+          baslik: t.altBilgi.yasal,
+          baglantilar: [
+            { ad: t.altBilgi.impressum, href: `/${dil}/impressum/` },
+            { ad: t.altBilgi.datenschutz, href: `/${dil}/datenschutz/` },
+          ],
+        },
+      ]}
+    >
+      <Fragment slot="imza">{t.altBilgi.imza}</Fragment>
+    </AltBilgi>
   </body>
 </html>
 
 <style is:global>
-  :root {
-    color-scheme: light;
-    --metin: #1a1a1a;
-    --zemin: #ffffff;
-    --vurgu: #0b4fa8;
-    --cizgi: #595959;
+  /* Siteye özel küçük düzen. Renk, yazı ve parçalar @asders/tarz paketinden gelir. */
+  .diller {
+    display: flex;
+    gap: var(--as-bosluk-3);
+    font-size: var(--as-boy-2);
   }
-  body {
-    margin: 0 auto;
-    max-width: 46rem;
-    padding: 1rem;
-    font: 1.0625rem/1.6 system-ui, sans-serif;
-    color: var(--metin);
-    background: var(--zemin);
+  .diller a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--as-metin);
   }
-  a { color: var(--vurgu); }
-  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-    outline: 3px solid var(--vurgu);
-    outline-offset: 2px;
+  .diller [aria-current] {
+    font-weight: 600;
+    text-decoration: none;
   }
-  header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
-  nav { display: flex; flex-wrap: wrap; gap: 1rem; }
-  footer { margin-top: 3rem; border-top: 1px solid var(--cizgi); padding-top: 1rem; }
-  .atla { position: absolute; left: -10000px; }
-  .atla:focus { position: static; }
-  [aria-current] { font-weight: 700; }
-  label { display: block; margin-top: 1rem; font-weight: 600; }
-  input, textarea { box-sizing: border-box; width: 100%; padding: 0.5rem; border: 1px solid var(--cizgi); font: inherit; }
-  button { margin-top: 1rem; padding: 0.6rem 1.2rem; border: 0; color: #fff; background: var(--vurgu); font: inherit; cursor: pointer; }
-  .durum { display: none; margin-top: 1rem; padding: 0.75rem; border: 2px solid var(--cizgi); }
-  .durum:target { display: block; }
+  .durum {
+    display: none;
+  }
+  .durum:target {
+    display: block;
+  }
 </style>

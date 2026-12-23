@@ -12,6 +12,8 @@ export const en = {
     bekleme: "Waiting list",
   },
   altBilgi: {
+    yasal: "Legal",
+    imza: "ASDers designs, builds and supports its tools.",
     etiket: "Legal links",
     impressum: "Impressum (legal notice)",
     datenschutz: "Privacy (Datenschutz)",

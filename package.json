@@ -34,6 +34,7 @@
     "prepare": "lefthook install || true"
   },
   "dependencies": {
+    "@asders/tarz": "file:../asders-tarz",
     "astro": "^7.4.13"
   },
   "devDependencies": {

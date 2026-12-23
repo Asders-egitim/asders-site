@@ -12,6 +12,8 @@ export const de = {
     bekleme: "Warteliste",
   },
   altBilgi: {
+    yasal: "Rechtliches",
+    imza: "ASDers entwirft, entwickelt und betreut seine Werkzeuge.",
     etiket: "Rechtliche Hinweise",
     impressum: "Impressum",
     datenschutz: "Datenschutz",

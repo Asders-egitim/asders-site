@@ -6,6 +6,8 @@ export type Dil = "tr" | "en" | "de";
 
 export const site = {
   ad: yapilandirma.ad,
+  /** Görünen marka adı (üst bilgi, alt bilgi, telif). */
+  marka: yapilandirma.marka,
   alanAdi: yapilandirma.alanAdi,
   anaDil: yapilandirma.anaDil as Dil,
   diller: yapilandirma.diller as Dil[],

@@ -12,6 +12,8 @@ export const tr = {
     bekleme: "Bekleme listesi",
   },
   altBilgi: {
+    yasal: "Yasal",
+    imza: "Derzaman gibi araçları ASDers tasarlıyor, geliştiriyor ve destekliyor.",
     etiket: "Yasal bağlantılar",
     impressum: "Impressum (yasal bilgi)",
     datenschutz: "Gizlilik (Datenschutz)",
