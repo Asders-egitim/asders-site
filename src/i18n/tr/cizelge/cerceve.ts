@@ -1,4 +1,5 @@
 // Ürün sayfalarının her birinde duran sözler: üst ve alt bilgi, ortak eylem adları, paylaşma.
+import { cizelge, kok } from "../../../lib/site";
 import { yayinda } from "../../../veri/surum";
 
 export const cerceve = {
@@ -13,7 +14,7 @@ export const cerceve = {
   },
   paylas: {
     konu: "ASDers Çizelge",
-    ileti: "ASDers Çizelge, haftalık ders programı: https://asders.net/tr/cizelge/",
+    ileti: `ASDers Çizelge, haftalık ders programı: ${kok}${cizelge.adres}`,
     kopyalandi: "Bağlantı kopyalandı. Kendinize bir mesaj ya da e-posta açıp oraya yapıştırın.",
   },
   /** Rehber yazılarının sonundaki ortak çağrı (components/RehberSonu.astro). */
@@ -31,5 +32,5 @@ export const cerceve = {
   // Yapısal veride programın tarifi.
   programTarifi: yayinda()
     ? "ASDers Çizelge, özel öğretim kursu, dershane ve etüt merkezi için haftalık ders programını dizer; seçmeli dersi ve grup bölmesi olmayan okullarda da kullanılır. Tarayıcıda açılır ya da Windows ve Linux’a indirilir."
-    : "ASDers Çizelge, özel öğretim kursu, dershane ve etüt merkezi için haftalık ders programını dizer; seçmeli dersi ve grup bölmesi olmayan okullarda da kullanılır. Tarayıcıda açılır; Windows ve Linux kurulum dosyaları 6.1 sürümüyle gelecek.",
+    : "ASDers Çizelge, özel öğretim kursu, dershane ve etüt merkezi için haftalık ders programını dizer; seçmeli dersi ve grup bölmesi olmayan okullarda da kullanılır. Tarayıcıda açılır; Windows ve Linux kurulum dosyaları 7.0 sürümüyle gelecek.",
 };

@@ -48,7 +48,7 @@ export function yayinda(etiket: string = surum.surum): boolean {
 /** Sıradaki sürümün kısa adı (Yenilikler listesinin ilki). */
 export const siradakiSurum: string = surum.gecmis[0]?.surum ?? "";
 
-/** Bu sürüm sıradaki sürüm ve henüz yayımlanmadı mı? (`etiket`: yayımlanmış "6.1.0" ya da boş.) */
+/** Bu sürüm sıradaki sürüm ve henüz yayımlanmadı mı? (`etiket`: yayımlanmış "7.0.0" ya da boş.) */
 export function bekleyenSurum(ad: string, etiket: string = surum.surum): boolean {
   return ad === siradakiSurum && !etiket.startsWith(`${ad}.`);
 }

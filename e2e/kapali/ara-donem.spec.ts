@@ -23,7 +23,7 @@ test("kartta düğme yerine durum ve iletişim; hiçbir sayfada ürün bağlant�
   const kart = page.locator("article.urun");
   await expect(kart).toContainText("ASDers Çizelge henüz yayında değil.");
   await expect(page.locator("#urunler")).toContainText("yakında bu sitede açılacak");
-  await expect(page.locator("main")).not.toContainText("6.1");
+  await expect(page.locator("main")).not.toContainText(/\d\.\d sürüm/);
   await expect(kart).toContainText("Açıldığında 7 gün deneyebilirsiniz");
   await expect(kart.locator("a")).toHaveCount(1);
   await expect(kart.getByRole("link", { name: "Bize yazın" })).toHaveAttribute(
