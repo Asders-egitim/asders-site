@@ -1,0 +1,31 @@
+---
+import Icindekiler from "../../../components/cizelge/ic/Icindekiler.astro";
+import OzellikBolumu from "../../../components/cizelge/ic/OzellikBolumu.astro";
+import SonCagri from "../../../components/cizelge/ic/SonCagri.astro";
+import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
+import { ceviri } from "../../../i18n";
+import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import { type Dil, dilYollari } from "../../../lib/site";
+import "../../../styles/cizelge/ic.css";
+
+export const getStaticPaths = dilYollari;
+const dil = Astro.params.dil as Dil;
+const s = ceviri(dil).cizelge.ozellikler;
+const ilkGorsel = s.bolumler.flatMap((b) => b.gorseller ?? [])[0] ?? "";
+const baglar = [
+  { yol: `/${dil}/cizelge/yardim/#neyi-yapmaz`, ad: s.yapmaz },
+  ...s.bolumler.map((b) => ({ yol: `#${b.kimlik}`, ad: b.baslik })),
+];
+---
+<CizelgeTaban dil={dil} yol="cizelge/ozellikler/" baslik={s.seoBaslik} aciklama={s.seoAciklama}>
+  <SayfaBasi baslik={s.baslik} giris={s.giris} />
+  <div class="as-akis">
+    <div class="as-sayfa as-yanli">
+      <Icindekiler kimlik="icindekiler" ad={s.icindekiler} baglar={baglar} />
+      <div class="ic-yanli__metin">
+        {s.bolumler.map((b) => (<OzellikBolumu dil={dil} bolum={b} ilkGorsel={ilkGorsel} don={s.don} />))}
+      </div>
+    </div>
+  </div>
+  <SonCagri dil={dil} baslik={s.kapanis.baslik} baglanti={{ ad: s.kapanis.ikinci, yol: "cizelge/yardim/#neyi-yapmaz" }} />
+</CizelgeTaban>

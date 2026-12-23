@@ -1,5 +1,21 @@
 // Künye, gizlilik, tarz ve bulunamayan sayfa. Kaynak: metin/asders-v2.md §3-6. Tarz sayfasının ilkeleri paketin
 // tarz.json dosyasından gelir. Künye notu ile gizliliğin ortak cümleleri ürün sitesiyle aynıdır.
+// Gizliliğin ürün sayfaları açıkken de aynı kalan bölümleri (tr/cizelge/yasal.ts yeniden kullanır).
+export const mesajNereye = {
+  baslik: "Mesajınız nereye gider",
+  metin:
+    "Mesajınız e-posta kutumuza gelir. Sitede ayrıca bir kopyası tutulmaz. Siteyi, robot denetimini ve e-postanın bize ulaşmasını Cloudflare adlı şirketin hizmetleriyle yürütürüz. Cloudflare ABD’li bir şirkettir: yazdıklarınız, internet adresiniz (IP) ve tarayıcı bilginiz yurt dışındaki bilgisayarlardan geçebilir. E-posta kutumuzu tutan hizmetin bilgisayarları da yurt dışında olabilir. Cloudflare, gelen isteklerin kaydını (hangi sayfa, hangi tarayıcı gibi) bir süre saklar.",
+};
+export const silme = {
+  baslik: "Sorma, düzeltme, silme",
+  metin:
+    "Bizde hangi bilginizin olduğunu sorabilir, düzeltilmesini ya da silinmesini isteyebilirsiniz: {eposta} adresine yazın. Silinmesini isterseniz sileriz; saklamamız gereken fatura ve lisans kayıtları bunun dışındadır.",
+};
+export const kime = {
+  baslik: "Kime soracaksınız?",
+  metin:
+    "Bu bilgilerden ASDers (Adem Semiz ve Alparslan Semiz) sorumludur. Sorularınızı {eposta} adresine yazın.",
+};
 export const sayfalar = {
   kunye: {
     seoBaslik: "Künye",
@@ -25,31 +41,19 @@ export const sayfalar = {
         metin:
           "Forma yazdıklarınız bize gelir: adınız, yazdıysanız kurumunuz, e-posta adresiniz ya da telefonunuz ve mesajınız. E-posta yazarsanız adresiniz ve yazdıklarınız gelir. Bunları size yanıt vermek için kullanırız. Satmayız, reklam için kullanmayız.",
       },
-      {
-        baslik: "Mesajınız nereye gider",
-        metin:
-          "Mesajınız e-posta kutumuza gelir. Sitede ayrıca bir kopyası tutulmaz. Siteyi, robot denetimini ve e-postanın bize ulaşmasını Cloudflare adlı şirketin hizmetleriyle yürütürüz. Cloudflare ABD’li bir şirkettir: yazdıklarınız, internet adresiniz (IP) ve tarayıcı bilginiz yurt dışındaki bilgisayarlardan geçebilir. E-posta kutumuzu tutan hizmetin bilgisayarları da yurt dışında olabilir. Cloudflare, gelen isteklerin kaydını (hangi sayfa, hangi tarayıcı gibi) bir süre saklar.",
-      },
+      mesajNereye,
       {
         baslik: "Robot denetimi",
         metin:
           "Forma robotların yazmasını önlemek için Cloudflare Turnstile kullanırız. Bu denetim, İletişim sayfasındaki formu kullanmaya başladığınızda (forma dokunduğunuzda, tıkladığınızda ya da bir kutuya geçtiğinizde) çalışmaya başlar; internet adresinize ve tarayıcı bilginize bakarak robot olup olmadığınızı anlamaya çalışır. Arka arkaya çok sayıda gönderimi durdurmak için de internet adresinize kısa süre bakılır.",
       },
-      {
-        baslik: "Sorma, düzeltme, silme",
-        metin:
-          "Bizde hangi bilginizin olduğunu sorabilir, düzeltilmesini ya da silinmesini isteyebilirsiniz: {eposta} adresine yazın. Silinmesini isterseniz sileriz; saklamamız gereken fatura ve lisans kayıtları bunun dışındadır.",
-      },
+      silme,
       {
         baslik: "ASDers Çizelge",
         metin:
           "Bu sayfa bugün yalnız bu siteyi ve formunu anlatır. ASDers Çizelge’nin gizlilik bilgisi, 6.1 sürümüyle birlikte bu sitede yayımlanacak.",
       },
-      {
-        baslik: "Kime soracaksınız?",
-        metin:
-          "Bu bilgilerden ASDers (Adem Semiz ve Alparslan Semiz) sorumludur. Sorularınızı {eposta} adresine yazın.",
-      },
+      kime,
     ],
     tarih: "Bu sayfayı en son Aralık 2026’da güncelledik.",
   },

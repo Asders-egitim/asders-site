@@ -1,5 +1,20 @@
 // Saf SEO yardımcıları: kanonik URL, hreflang karşılıkları, JSON-LD. Astro'ya bağımlı değildir.
 
+/** Bir sayfanın `<head>`'i için yerleşimlerin Seo'ya verdiği özellikler. */
+export interface SayfaOzellikleri {
+  /** Dil önekinden sonraki yol ("" ya da "iletisim/"). Verilmezse canonical ve hreflang yazılmaz (404). */
+  yol?: string;
+  baslik: string;
+  aciklama: string;
+  noindex?: boolean;
+  /** Sayfanın var olduğu diller (öntanım: hepsi). */
+  diller?: "tr"[];
+  /** Hazır JSON-LD (öntanım: ana sayfa WebSite, diğerleri WebPage). */
+  jsonLdVeri?: Record<string, unknown>;
+  /** Başlığın sonuna eklenen ad (öntanım: marka). Ürün sayfaları ürün adını verir. */
+  baslikEki?: string;
+}
+
 export interface Alternatif {
   hreflang: string;
   href: string;
@@ -52,9 +67,17 @@ export interface JsonLdGirdisi {
   ad: string;
   baslik: string;
   aciklama: string;
-  /** Ana sayfada siteyle birlikte yazılan kuruluş düğümü. */
-  kurum?: Record<string, unknown>;
+  /** Sayfayla birlikte yazılan düğümler (ana sayfada kuruluş, ürün sayfasında program). */
+  ekDugumler?: Record<string, unknown>[];
 }
+
+const baglam = "https://schema.org";
+
+/** Düğüm tek başınaysa düz, yanında başka düğüm varsa `@graph` olarak yazılır. */
+const belge = (dugum: Record<string, unknown>, ek: Record<string, unknown>[] | undefined) =>
+  ek === undefined
+    ? { "@context": baglam, ...dugum }
+    : { "@context": baglam, "@graph": [dugum, ...ek] };
 
 /** schema.org: ana sayfa WebSite, diğerleri WebPage (isPartOf ile siteye bağlı). */
 export function jsonLd(g: JsonLdGirdisi): Record<string, unknown> {
@@ -65,19 +88,39 @@ export function jsonLd(g: JsonLdGirdisi): Record<string, unknown> {
     url: `${g.kok}/${g.dil}/`,
     inLanguage: g.dil,
   };
-  if (g.yol === "") {
-    const ana = { ...siteDugumu, description: g.aciklama };
-    if (g.kurum === undefined) return { "@context": "https://schema.org", ...ana };
-    return { "@context": "https://schema.org", "@graph": [ana, g.kurum] };
-  }
-  return {
-    "@context": "https://schema.org",
+  if (g.yol === "") return belge({ ...siteDugumu, description: g.aciklama }, g.ekDugumler);
+  const sayfa = {
     "@type": "WebPage",
     name: g.baslik,
     description: g.aciklama,
     url,
     inLanguage: g.dil,
     isPartOf: siteDugumu,
+  };
+  return belge(sayfa, g.ekDugumler);
+}
+
+export interface UrunGirdisi {
+  ad: string;
+  eskiAd: string;
+  aciklama: string;
+  /** Ürün ana sayfasının adresi. */
+  adres: string;
+  /** Yayıncının (ana sayfadaki Organization) `@id`'si. */
+  yayinciKimligi: string;
+}
+
+/** schema.org SoftwareApplication; yayıncı yalnız `@id` ile bağlanır. Fiyat, teklif ve puan YAZILMAZ. */
+export function urunDugumu(g: UrunGirdisi): Record<string, unknown> {
+  return {
+    "@type": "SoftwareApplication",
+    name: g.ad,
+    alternateName: g.eskiAd,
+    description: g.aciklama,
+    url: g.adres,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web, Windows, Linux",
+    publisher: { "@id": g.yayinciKimligi },
   };
 }
 

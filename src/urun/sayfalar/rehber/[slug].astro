@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from "astro:content";
+import Dene from "../../../components/cizelge/ic/Dene.astro";
+import { yaziSemasi } from "../../../components/cizelge/ic/yapisal";
+import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
+import { ceviri } from "../../../i18n";
+import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import { gunAdi } from "../../../lib/metin";
+import { type Dil, kok, site } from "../../../lib/site";
+import "../../../styles/cizelge/ic.css";
+
+export async function getStaticPaths() {
+  const hepsi = await getCollection("blog");
+  return hepsi.map((yazi) => {
+    const [dil, slug] = yazi.id.split("/") as [Dil, string];
+    const diller = hepsi.filter((y) => y.id.endsWith(`/${slug}`)).map((y) => y.id.split("/")[0] as Dil);
+    return { params: { dil, slug }, props: { yazi, diller } };
+  });
+}
+
+const { yazi, diller } = Astro.props;
+const dil = Astro.params.dil as Dil;
+const slug = Astro.params.slug as string;
+const r = ceviri(dil).cizelge.rehber;
+const { Content } = await render(yazi);
+const { h1, baslik, aciklama, tarih } = yazi.data;
+const ld = yaziSemasi({
+  baslik: h1,
+  aciklama,
+  tarih,
+  dil,
+  url: `${kok}/${dil}/rehber/${slug}/`,
+  yazarlar: r.yazarlar,
+  yayinci: { ad: site.marka, adres: `${kok}/${dil}/` },
+});
+---
+<CizelgeTaban dil={dil} yol={`rehber/${slug}/`} diller={diller} baslik={baslik} aciklama={aciklama} jsonLdVeri={ld} baslikEki={site.marka}>
+  <article>
+    <SayfaBasi baslik={h1}>
+      <p class="as-soluk">
+        {r.yazar}<br />
+        <time datetime={tarih.toISOString().slice(0, 10)}>{gunAdi(tarih)}</time>
+      </p>
+      <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
+    </SayfaBasi>
+    <div class="as-akis">
+      <div class="as-sayfa as-sayfa--sola">
+        <div class="ic-yazi"><Content /></div>
+        <Dene dil={dil} />
+        <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
+      </div>
+    </div>
+  </article>
+</CizelgeTaban>

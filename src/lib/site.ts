@@ -12,6 +12,8 @@ export interface Urun {
   ad: string;
   /** Cümle içinde, karışmayacağı yerde kullanılan kısa ad. */
   kisaAd: string;
+  /** Yayındaki uygulamanın bugünkü adı; yalnız yapısal veride (`alternateName`). */
+  eskiAd: string;
   /** Ürünün bu sitedeki ana sayfası; yalnız `cizelgeAcik` iken basılır. */
   adres: string;
   /** Tarayıcıda açılan hâli. */
@@ -40,6 +42,18 @@ export const site = {
   iletisim: yapilandirma.iletisim as IletisimAyari,
   urunler: yapilandirma.urunler as Urun[],
 };
+
+function urunBul(kimlik: string): Urun {
+  const urun = site.urunler.find((u) => u.kimlik === kimlik);
+  if (urun === undefined) throw new Error(`site.config.json urunler içinde ${kimlik} yok`);
+  return urun;
+}
+
+/**
+ * Ürün sayfalarının adı, kısa adı ve uygulama adresi. Marka (`site.marka`) her sayfada ASDers'tir; ürün kodu
+ * ürünün adını buradan okur.
+ */
+export const cizelge: Urun = urunBul("cizelge");
 
 /**
  * ASDers Çizelge yayımlandı mı. Kapalıyken siteden ürüne giden hiçbir bağlantı basılmaz (README "6.1 günü").

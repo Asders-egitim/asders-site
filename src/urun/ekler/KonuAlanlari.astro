@@ -1,0 +1,68 @@
+---
+// ASDers iletişim formunun başına, ürün sayfaları açıkken eklenen alanlar: konu seçimi, "Lisans ve fiyat"
+// seçilince Lisans formuna bağlantı, "Kullanırken takıldım" seçilince iki ek soru (CSS :has). Betik
+// kapalıyken ek sorular hep açıktır: `?konu=` okunamaz.
+import Alan from "@asders/tarz/astro/Alan.astro";
+import { ceviri } from "../../i18n";
+import type { Dil } from "../../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const i = ceviri(dil).cizelge.iletisim;
+const konular = Object.entries(i.konular);
+const yerler = Object.entries(i.takildim.yerler);
+---
+<Alan ad="konu" kimlik="iletisim-konu" etiket={i.konu} tur="secim" secenekler={konular} denetim="metin" bos={i.konuHatasi} />
+<p class="lisans-notu">
+  {i.lisansNotu}
+  <a class="as-baglanti--tek" href={`/${dil}/cizelge/lisans/#yaz`}>{i.lisansBaglantisi}</a>
+</p>
+<div class="takildim as-yigin">
+  <Alan ad="nerede" kimlik="iletisim-nerede" etiket={i.takildim.nerede} tur="secim" secenekler={yerler} />
+  <Alan ad="ekran" kimlik="iletisim-ekran" etiket={i.takildim.ekran} yardim={i.takildim.ekranYardim} enUzun={500} />
+</div>
+
+<script>
+  // İki küçük iş: adresteki `?konu=` seçimi (ör. Yardım'daki "Bize yazın") ve yalnız "takıldım" konusunda
+  // görünen yardım sözünün alana bağlanması.
+  const konu = document.getElementById("iletisim-konu") as HTMLSelectElement | null;
+  const mesaj = document.getElementById("iletisim-mesaj");
+  const YARDIM = "iletisim-mesaj-yardim";
+
+  function yardimiBagla(): void {
+    const liste = (mesaj?.getAttribute("aria-describedby") ?? "")
+      .split(" ")
+      .filter((k) => k !== "" && k !== YARDIM);
+    if (konu?.value === "takildim") liste.unshift(YARDIM);
+    if (liste.length > 0) mesaj?.setAttribute("aria-describedby", liste.join(" "));
+    else mesaj?.removeAttribute("aria-describedby");
+  }
+
+  const istenen = new URLSearchParams(location.search).get("konu");
+  if (konu && istenen && [...konu.options].some((o) => o.value === istenen)) konu.value = istenen;
+  konu?.addEventListener("change", yardimiBagla);
+  konu?.form?.addEventListener("reset", () => setTimeout(yardimiBagla));
+  yardimiBagla();
+</script>
+
+<style is:global>
+  /* :has ya da `scripting` bilmeyen tarayıcıda kural düşer ve iki soru hep görünür: hiçbir şey kaybolmaz. */
+  @media (scripting: enabled) {
+    form:not(:has(#iletisim-konu option[value="takildim"]:checked)) :is(.takildim, #iletisim-mesaj-yardim) {
+      display: none;
+    }
+  }
+  form:not(:has(#iletisim-konu option[value="lisans"]:checked)) .lisans-notu {
+    display: none;
+  }
+  /* Sayfa başındaki "takıldıysanız Yardım'a bakın" satırı (iletisim.astro). */
+  .yardim {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--as-bosluk-3);
+  }
+</style>

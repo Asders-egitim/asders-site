@@ -5,11 +5,12 @@ import IletisimFormu from "../../components/IletisimFormu.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { formAcik } from "../../lib/form-bayragi";
-import { type Dil, dilYollari, eposta, site } from "../../lib/site";
+import { cizelgeAcik, type Dil, dilYollari, eposta, site } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const t = ceviri(dil).iletisim;
+const cizelge = ceviri(dil).cizelge.iletisim;
 const yollar = iletisimYollari(site.iletisim, site.alanAdi, t);
 ---
 
@@ -25,6 +26,12 @@ const yollar = iletisimYollari(site.iletisim, site.alanAdi, t);
       <section class="as-yigin as-yigin--dar">
         <Kanallar yollar={yollar} />
         <p>{t.cizelge}</p>
+        {cizelgeAcik && (
+          <p class="yardim">
+            <span>{cizelge.once}</span>
+            <a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/`}>{cizelge.onceBaglanti}</a>
+          </p>
+        )}
       </section>
       {formAcik && (
         <section class="as-yigin">

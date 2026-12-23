@@ -10,39 +10,35 @@ import {
   jsonLdMetni,
   tamBaslik as markaliBaslik,
   ogYerel,
+  type SayfaOzellikleri,
   sayfaUrl,
 } from "../lib/seo";
 import { type Dil, kok, site } from "../lib/site";
 
-interface Props {
+interface Props extends SayfaOzellikleri {
   dil: Dil;
-  /** Dil önekinden sonraki yol ("" ya da "iletisim/"). Verilmezse canonical ve hreflang yazılmaz (404). */
-  yol?: string;
-  baslik: string;
-  aciklama: string;
-  noindex?: boolean;
-  /** Sayfanın var olduğu diller (öntanım: hepsi). */
-  diller?: Dil[];
-  /** Hazır JSON-LD (öntanım: ana sayfa WebSite, diğerleri WebPage). */
-  jsonLdVeri?: Record<string, unknown>;
 }
 
 const { dil, yol, baslik, aciklama, noindex = false, diller = site.diller, jsonLdVeri } = Astro.props;
+const { baslikEki = site.marka } = Astro.props;
 const { ogAlt } = ceviri(dil);
-const tamBaslik = markaliBaslik(baslik, site.marka);
+const tamBaslik = markaliBaslik(baslik, baslikEki);
 const gorsel = await getImage({ src: ogGorsel, width: 1200, height: 630, format: "png" });
 const ogUrl = new URL(gorsel.src, `${kok}/`).href;
 const kanonik = yol === undefined ? undefined : sayfaUrl({ kok, dil, yol });
 const alternatifListesi =
   yol === undefined ? [] : alternatifler({ kok, diller, anaDil: site.anaDil, yol });
 const veri = jsonLdVeri ?? jsonLd({ kok, dil, yol: yol ?? "", ad: site.marka, baslik: tamBaslik, aciklama });
+// Rehber yazısı (yapısal verisi Article) paylaşımda da yazı olarak tanıtılır.
+const yayinTarihi = veri["@type"] === "Article" ? String(veri.datePublished) : undefined;
 ---
 <title>{tamBaslik}</title>
 <meta name="description" content={aciklama} />
 {noindex && <meta name="robots" content="noindex,follow" />}
 {kanonik && <link rel="canonical" href={kanonik} />}
 {alternatifListesi.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
-<meta property="og:type" content="website" />
+<meta property="og:type" content={yayinTarihi ? "article" : "website"} />
+{yayinTarihi && <meta property="article:published_time" content={yayinTarihi} />}
 <meta property="og:site_name" content={site.marka} />
 <meta property="og:title" content={tamBaslik} />
 <meta property="og:description" content={aciklama} />

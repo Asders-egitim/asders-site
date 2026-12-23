@@ -2,11 +2,13 @@
 // Gizlilik bildirimi. noindex: sitemap'te yok.
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
-import { type Dil, dilYollari, epostaIle } from "../../lib/site";
+import { cizelgeAcik, type Dil, dilYollari, epostaIle } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
-const t = ceviri(dil).gizlilik;
+// Ürün sayfaları açıkken lisans formu ve uygulama da anlatılır.
+const t = cizelgeAcik ? ceviri(dil).cizelge.gizlilik : ceviri(dil).gizlilik;
+const bolumler: readonly { baslik: string; metin: string; maddeler?: readonly string[] }[] = t.bolumler;
 ---
 
 <Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
@@ -18,10 +20,11 @@ const t = ceviri(dil).gizlilik;
   </div>
   <div class="as-akis">
     <div class="as-sayfa as-sayfa--sola">
-      {t.bolumler.map((b) => (
+      {bolumler.map((b) => (
         <section class="as-yigin">
           <h2>{b.baslik}</h2>
           <p>{epostaIle(b.metin)}</p>
+          {b.maddeler && <ul>{b.maddeler.map((m) => <li>{m}</li>)}</ul>}
         </section>
       ))}
       <section>

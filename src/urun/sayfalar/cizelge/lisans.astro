@@ -1,0 +1,116 @@
+---
+// Lisans: başta iki düğme, sonra tek kâğıt akışı. #yaz başlığın altında tek cümle ve hemen form; "Yazınca ne
+// olur" formun altında. Fiyat yazılmaz.
+import TarayicidaAc from "../../../components/cizelge/ana/TarayicidaAc.astro";
+import LisansFormu from "../../../components/cizelge/LisansFormu.astro";
+import { ceviri } from "../../../i18n";
+import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import { type Dil, dilYollari } from "../../../lib/site";
+
+export const getStaticPaths = dilYollari;
+const dil = Astro.params.dil as Dil;
+const t = ceviri(dil).cizelge;
+const l = t.lisans;
+---
+<CizelgeTaban dil={dil} yol="cizelge/lisans/" baslik={l.seoBaslik} aciklama={l.seoAciklama}>
+  <div class="as-sayfa-basi">
+    <div class="as-sayfa as-sayfa--sola as-yigin">
+      <h1>{l.baslik}</h1>
+      <p class="as-giris">{l.giris}</p>
+      <div class="as-dugmeler lisans-eylem">
+        <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#yaz">{l.yazinDugme}</a>
+        <TarayicidaAc dil={dil} aciklamali />
+      </div>
+    </div>
+  </div>
+
+  <div class="as-akis">
+    <div class="as-sayfa as-sayfa--sola">
+      <section id="deneme" class="as-yigin">
+        <h2>{l.deneme.baslik}</h2>
+        <p>{l.deneme.metin}</p>
+        <p>{l.deneme.ipucu}</p>
+      </section>
+
+      <section id="sure-bitince" class="as-yigin">
+        <h2>{l.bitince.baslik}</h2>
+        <p>{l.bitince.giris}</p>
+        <div class="as-izgara as-izgara--2">
+          <div class="as-yigin as-yigin--dar">
+            <h3>{l.bitince.acikBaslik}</h3>
+            <ul>{l.bitince.acik.map((m) => (<li>{m}</li>))}</ul>
+          </div>
+          <div class="as-yigin as-yigin--dar">
+            <h3>{l.bitince.kapaliBaslik}</h3>
+            <ul>{l.bitince.kapali.map((m) => (<li>{m}</li>))}</ul>
+          </div>
+        </div>
+        <p class="as-not as-not--uyari">{l.bitince.uyari}</p>
+      </section>
+
+      <section id="lisans-nedir" class="as-yigin">
+        <h2>{l.nedir.baslik}</h2>
+        <p>{l.nedir.metin}</p>
+        <p>{l.nedir.yenileme}</p>
+      </section>
+
+      <section id="yukleme" class="as-yigin">
+        <h2>{l.yukle.baslik}</h2>
+        <ol>{l.yukle.adimlar.map((m) => (<li>{m}</li>))}</ol>
+        <p>{l.yukle.bitmisse}</p>
+        <p>{l.yukle.not}</p>
+      </section>
+
+      <section id="kapsam" class="as-yigin">
+        <h2>{l.kapsam.baslik}</h2>
+        <p>{l.kapsam.metin}</p>
+      </section>
+
+      <section id="subeler" class="as-yigin">
+        <h2>{l.subeler.baslik}</h2>
+        <p>{l.subeler.metin}</p>
+        <p>{l.subeler.ogretmen}</p>
+        <p>{l.subeler.dosya}</p>
+        <p>{l.subeler.sonuc}</p>
+      </section>
+
+      <section id="birakirsa" class="as-yigin">
+        <h2>{l.birakirsa.baslik}</h2>
+        <p>{l.birakirsa.metin}</p>
+        <p>{l.birakirsa.tarayici}</p>
+      </section>
+
+      <section id="yaz" class="as-yigin">
+        <h2>{l.istek.baslik}</h2>
+        <LisansFormu dil={dil} />
+        <div id="yazinca" class="as-yigin">
+          <h3>{l.yazinca.baslik}</h3>
+          <ol>{l.yazinca.adimlar.map((m) => (<li>{m}</li>))}</ol>
+          <p>{l.yazinca.sure}</p>
+          <p>{l.yazinca.resmi}</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</CizelgeTaban>
+
+<style>
+  h3 {
+    font-size: var(--as-boy-4);
+  }
+  /* Dokunmatikte "Bağlantıyı gönder" bu sayfada sola yaslı durur, satırı ortalamaz; telefonda üstteki
+     düğmeyle aynı genişliktedir. */
+  .lisans-eylem :global(.ana-dokunma) {
+    flex: 0 1 auto;
+    align-items: stretch;
+    text-align: start;
+  }
+  @media (max-width: 43.99rem) {
+    .lisans-eylem :global(.ana-dokunma) {
+      flex: 1 1 100%;
+    }
+    .lisans-eylem :global(.ana-dokunma .gonder) {
+      max-width: none;
+    }
+  }
+</style>

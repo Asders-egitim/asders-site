@@ -1,0 +1,37 @@
+---
+import Dene from "../../../components/cizelge/ic/Dene.astro";
+import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
+import { ceviri } from "../../../i18n";
+import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import { gunAdi, surumSatiri } from "../../../lib/metin";
+import { type Dil, dilYollari } from "../../../lib/site";
+import { bekleyenSurum, surumTarihi } from "../../../veri/surum";
+import "../../../styles/cizelge/ic.css";
+
+export const getStaticPaths = dilYollari;
+const dil = Astro.params.dil as Dil;
+const y = ceviri(dil).cizelge.yenilikler;
+const baslik = (ad: string) =>
+  `${surumSatiri(y.surum, ad, gunAdi(surumTarihi(ad)))}${bekleyenSurum(ad) ? ` (${y.bekliyor})` : ""}`;
+---
+<CizelgeTaban dil={dil} yol="cizelge/yenilikler/" baslik={y.seoBaslik} aciklama={y.seoAciklama}>
+  <SayfaBasi baslik={y.baslik} giris={y.giris} />
+  <div class="as-akis">
+    <div class="as-sayfa as-sayfa--sola">
+      {
+        y.surumler.map((s) => (
+          <section class="as-yigin" id={s.surum.replace(".", "-")}>
+            <h2>{baslik(s.surum)}</h2>
+            <ul>{s.maddeler.map((m) => (<li>{m}</li>))}</ul>
+          </section>
+        ))
+      }
+      <section class="as-yigin" id="guncellemeden-once">
+        <h2>{y.onemli.baslik}</h2>
+        <p class="as-not as-not--uyari">{y.onemli.metin}</p>
+        <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/indir/#guncelleme`}>{y.onemli.baglanti}</a></p>
+        <Dene dil={dil} />
+      </section>
+    </div>
+  </div>
+</CizelgeTaban>

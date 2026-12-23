@@ -1,0 +1,62 @@
+---
+// Ortak kabuk: <head> (yazı ön yüklemesi, simgeler, Seo), atlama bağlantısı, içerik ve alt bilgi. ASDers
+// sayfaları (Taban) ve ürün sayfaları (CizelgeTaban) bunu sarar; her sarmal kendi stilini, üst bilgisini ve
+// alt bilgi sütunlarını verir. Satır içi script/stil yoktur (CSP).
+import AltBilgi from "@asders/tarz/astro/AltBilgi.astro";
+import sansYolu from "@asders/tarz/yazi/ibm-plex-sans-latin-wght-normal.woff2?url";
+import sansTurkceYolu from "@asders/tarz/yazi/ibm-plex-sans-turkce-wght-normal.woff2?url";
+import serifYolu from "@asders/tarz/yazi/ibm-plex-serif-latin-500-normal.woff2?url";
+import serifTurkceYolu from "@asders/tarz/yazi/ibm-plex-serif-turkce-500-normal.woff2?url";
+import Seo from "../components/Seo.astro";
+import { ceviri } from "../i18n";
+import type { SayfaOzellikleri } from "../lib/seo";
+import { type Dil, site } from "../lib/site";
+
+interface Props extends SayfaOzellikleri {
+  dil: Dil;
+  /** Alt bilgi sütunları. */
+  sutunlar: { baslik: string; baglantilar: { ad: string; href: string }[] }[];
+  altBilgiAdi: string;
+}
+
+const { dil, sutunlar, altBilgiAdi, ...seo } = Astro.props;
+const fontlar = [serifYolu, serifTurkceYolu, sansYolu, sansTurkceYolu];
+---
+<!doctype html>
+<html lang={dil}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {fontlar.map((yol) => <link rel="preload" href={yol} as="font" type="font/woff2" crossorigin />)}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <slot name="head" />
+    <Seo dil={dil} {...seo} />
+  </head>
+  <body>
+    <a class="as-atla" href="#icerik">{ceviri(dil).atla}</a>
+    <slot name="ust" />
+    <main id="icerik" tabindex="-1"><slot /></main>
+    <AltBilgi ad={altBilgiAdi} telif={`© ${new Date().getFullYear()} ${site.marka}`} sutunlar={sutunlar}>
+      <Fragment slot="imza"><slot name="imza" /></Fragment>
+    </AltBilgi>
+  </body>
+</html>
+
+<style is:global>
+  /* İç sayfada başlık ile akış arasında tek boşluk kalır. */
+  .as-sayfa-basi + .as-akis {
+    padding-top: 0;
+  }
+
+  /* Robot denetimi kutusunun yeri baştan ayrılır. Paket (0.2.2) yeri forma ilk dokunuşta açıyor; o dokunuş
+     "Gönder" ise düğme 65 px kayıyor ve tıklama kayboluyor. Pakette düzelince bu kural silinir. */
+  @media (scripting: enabled) {
+    .as-formkabugu .cf-turnstile {
+      min-height: 65px;
+      line-height: 0;
+    }
+  }
+</style>

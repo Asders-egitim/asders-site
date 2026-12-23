@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
+import { ceviri } from "../../../i18n";
+import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import { gunAdi } from "../../../lib/metin";
+import { type Dil, dilYollari, site } from "../../../lib/site";
+import "../../../styles/cizelge/ic.css";
+
+export const getStaticPaths = dilYollari;
+const dil = Astro.params.dil as Dil;
+const r = ceviri(dil).cizelge.rehber;
+const yazilar = (await getCollection("blog"))
+  .filter((y) => y.id.startsWith(`${dil}/`))
+  .sort((a, b) => a.data.sira - b.data.sira)
+  .map((y) => ({ ...y.data, adres: `/${dil}/rehber/${y.id.split("/")[1]}/` }));
+---
+<CizelgeTaban dil={dil} yol="rehber/" baslik={r.seoBaslik} aciklama={r.seoAciklama} baslikEki={site.marka}>
+  <SayfaBasi baslik={r.baslik} giris={r.giris}>
+    <p class="as-soluk">{r.yazar}</p>
+    <p><a class="as-baglanti--tek" href={`/${dil}/rss.xml`}>{r.akis}</a></p>
+  </SayfaBasi>
+  <div class="as-akis">
+    <div class="as-sayfa as-sayfa--sola ic-yazilar">
+      {
+        yazilar.map((y) => (
+          <section class="as-yigin">
+            <h2><a href={y.adres}>{y.h1}</a></h2>
+            <p>{y.aciklama}</p>
+            <p class="as-kucuk as-soluk">
+              <time datetime={y.tarih.toISOString().slice(0, 10)}>{gunAdi(y.tarih)}</time>
+            </p>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</CizelgeTaban>

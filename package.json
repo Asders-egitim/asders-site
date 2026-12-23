@@ -9,7 +9,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && npm run build:acik",
+    "build:acik": "CIZELGE_ACIK=true astro build --outDir build/dist-acik",
     "preview": "wrangler dev --local --var HTTPS_ZORLA:hayir",
     "kur": "npm ci --ignore-scripts && npx lefthook install",
     "kontrol": "node scripts/kontrol.ts kapi iz mimari lint tip tipler:kontrol uzunluk kopya sinir is-akisi araclar olu-kod build test kuru",
