@@ -10,7 +10,7 @@ export type { Env } from "./env";
 async function yonlendirici(istek: Request, env: Env): Promise<Response> {
   const yol = new URL(istek.url).pathname;
   // Kök adres ana dile gider; sayfalar /<dil>/ altındadır.
-  if (yol === "/") return yonlendir(`/${env.ANA_DIL}/`, 302);
+  if (yol === "/") return yonlendir(`/${env.ANA_DIL}/`, 301);
   if (yol === "/saglik") return jsonYanit(200, { durum: "tamam" });
   if (yol === "/api/iletisim") return iletisimUcu(istek, env);
   return env.ASSETS.fetch(istek);

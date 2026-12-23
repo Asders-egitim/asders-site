@@ -10,6 +10,7 @@ export type FetchIslevi = (girdi: string, secenek: RequestInit) => Promise<Respo
 export function turnstileDogrulayici(
   gizliAnahtar: string,
   fetchIslevi: FetchIslevi = (g, s) => fetch(g, s),
+  beklenenAlan?: string,
 ): TurnstileDogrulayici {
   return {
     async dogrula(jeton, ip) {
@@ -21,7 +22,9 @@ export function turnstileDogrulayici(
         signal: AbortSignal.timeout(5000),
       });
       if (!yanit.ok) throw new Error(`siteverify ${yanit.status}`);
-      const sonuc = (await yanit.json()) as { success?: boolean };
+      const sonuc = (await yanit.json()) as { success?: boolean; hostname?: string };
+      // Canlıda belirteç yalnız kendi alan adımızda çözülmüşse geçer (başka sitede üretilmiş olmasın).
+      if (beklenenAlan !== undefined && sonuc.hostname !== beklenenAlan) return false;
       return sonuc.success === true;
     },
   };

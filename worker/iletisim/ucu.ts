@@ -25,14 +25,17 @@ const DURUM_KODU: Record<Durum, number> = {
 /** Env'den gerçek portlar; yapılandırma eksikse undefined (503). */
 export function portlariKur(env: Env, fetchIslevi?: FetchIslevi): IletisimPortlari | undefined {
   if (!env.CONTACT_TO || !env.TURNSTILE_SECRET_KEY) return undefined;
+  const alan = env.ENVIRONMENT === "production" ? env.ALAN_ADI : undefined;
   return {
-    turnstile: turnstileDogrulayici(env.TURNSTILE_SECRET_KEY, fetchIslevi),
+    turnstile: turnstileDogrulayici(env.TURNSTILE_SECRET_KEY, fetchIslevi, alan),
     postaci: postaci({ baglama: env.CONTACT_EMAIL, kime: env.CONTACT_TO, alanAdi: env.ALAN_ADI }),
     hizSiniri: hizSiniri(env.HIZ_SINIRI),
   };
 }
 
 async function hamAlanlar(istek: Request): Promise<Record<string, unknown> | undefined> {
+  // Bildirilen boyut büyükse gövde hiç okunmaz.
+  if (Number(istek.headers.get("content-length")) > EN_BUYUK_GOVDE) return undefined;
   const bayt = await istek.arrayBuffer();
   if (bayt.byteLength > EN_BUYUK_GOVDE) return undefined;
   const metin = new TextDecoder().decode(bayt);
@@ -51,13 +54,13 @@ const jsonMu = (istek: Request): boolean =>
   (istek.headers.get("content-type") ?? "").includes("application/json");
 
 /** JS'siz formun döneceği sayfa parçası; geçersiz girdide ilk hatalı alan söylenir. */
-const parca = (sonuc: Sonuc): string =>
-  sonuc.durum === "gecersiz" ? `hata-${sonuc.alanlar?.[0] ?? "mesaj"}` : sonuc.durum;
+const parca = ({ durum, alanlar }: Sonuc): string =>
+  durum === "gecersiz" && alanlar?.[0] ? `${durum}-${alanlar[0]}` : durum;
 
-/** Sırlar yokken: form gönderen okur ham JSON görmez, sayfaya hata iletisiyle döner. */
-function kurulmamis(istek: Request): Response {
+/** Yapılandırma ya da boyut hatası: form gönderen ham JSON görmez, "gönderilemedi" iletisine döner. */
+function ariza(istek: Request, kod: { durum: number; hata: string }): Response {
   if (!jsonMu(istek)) return yonlendir("/tr/iletisim/#hata");
-  return jsonYanit(503, { hata: "yapilandirilmamis" });
+  return jsonYanit(kod.durum, { hata: kod.hata });
 }
 
 function yanitla(istek: Request, dil: Dil, sonuc: Sonuc): Response {
@@ -80,9 +83,9 @@ export async function iletisimUcu(
   if (istek.method !== "POST") return jsonYanit(405, { hata: "yontem" }, { allow: "POST" });
   if (!kaynakUygun(istek)) return jsonYanit(403, { hata: "kaynak" });
   const kurulu = portlar ?? portlariKur(env);
-  if (!kurulu) return kurulmamis(istek);
+  if (!kurulu) return ariza(istek, { durum: 503, hata: "yapilandirilmamis" });
   const ham = await hamAlanlar(istek);
-  if (ham === undefined) return jsonYanit(413, { hata: "govde-cok-buyuk" });
+  if (ham === undefined) return ariza(istek, { durum: 413, hata: "govde-cok-buyuk" });
   const anaDil = dilSec(env.ANA_DIL, "tr");
   const ayrisma = ayristir(ham, anaDil);
   if (ayrisma.tur === "honeypot") return yanitla(istek, ayrisma.dil, { durum: "gonderildi" });

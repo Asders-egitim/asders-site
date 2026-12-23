@@ -133,7 +133,7 @@ describe("reddedilenler", () => {
   it("form: geçersiz girdi ilk hatalı alanın iletisine döner", async () => {
     const { env } = ortam();
     const y = await iletisimUcu(form({ ...formAlanlari, adres: "" }), env, kur(env));
-    expect(y.headers.get("location")).toBe("/tr/iletisim/#hata-adres");
+    expect(y.headers.get("location")).toBe("/tr/iletisim/#gecersiz-iletisim-bos");
   });
 
   it("Turnstile gizli anahtarı yoksa da 503", async () => {
@@ -143,9 +143,26 @@ describe("reddedilenler", () => {
 
   it("geçersiz alanlar: 422 ve alan adları", async () => {
     const { env } = ortam();
-    const y = await iletisimUcu(json({ ...formAlanlari, mesaj: "kısa" }), env, kur(env));
+    const y = await iletisimUcu(json({ ...formAlanlari, mesaj: "" }), env, kur(env));
     expect(y.status).toBe(422);
     expect(await y.json()).toEqual({ durum: "gecersiz", alanlar: ["mesaj"] });
+  });
+
+  it("çok büyük form gönderimi ham JSON değil, sayfadaki hata iletisine döner", async () => {
+    const { env } = ortam();
+    const y = await iletisimUcu(
+      form({ ...formAlanlari, mesaj: "x".repeat(30_000) }),
+      env,
+      kur(env),
+    );
+    expect(y.headers.get("location")).toBe("/tr/iletisim/#hata");
+  });
+
+  it("bildirilen boyut sınırı aşıyorsa gövde okunmadan 413", async () => {
+    const { env } = ortam();
+    const istek = json(formAlanlari);
+    istek.headers.set("content-length", "900000");
+    expect((await iletisimUcu(istek, env, kur(env))).status).toBe(413);
   });
 
   it("e-posta gönderimi patlarsa 502", async () => {
@@ -174,7 +191,7 @@ describe("reddedilenler", () => {
     );
     expect(yabanci.status).toBe(403);
     const buyuk = await iletisimUcu(
-      form({ ...formAlanlari, mesaj: "x".repeat(30_000) }),
+      json({ ...formAlanlari, mesaj: "x".repeat(30_000) }),
       env,
       portlar,
     );
@@ -238,6 +255,15 @@ describe("adaptörler", () => {
     });
     await kaydedici.dogrula("J", undefined);
     expect(govde).not.toContain("remoteip");
+  });
+
+  it("canlıda Turnstile başka alan adında çözülmüş belirteci kabul etmez", async () => {
+    const yanitla = (hostname: string) => async () => Response.json({ success: true, hostname });
+    const { env } = ortam({ ENVIRONMENT: "production" });
+    const baska = portlariKur(env, yanitla("baska.example"));
+    expect((await iletisimUcu(json(formAlanlari), env, baska)).status).toBe(403);
+    const bizim = portlariKur(env, yanitla("ornek.example.com"));
+    expect((await iletisimUcu(json(formAlanlari), env, bizim)).status).toBe(200);
   });
 
   it("postaci yanıt adresi yoksa replyTo yazmaz; hizSiniri bağlamanın sonucunu döndürür", async () => {

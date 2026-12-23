@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { hizAnahtari } from "./hiz";
 import {
   ayristir,
   dilSec,
   type EpostaMesaji,
   epostaMesaji,
-  hizAnahtari,
   type IletisimGirdisi,
   type IletisimPortlari,
   iletisimIsle,
@@ -88,28 +88,41 @@ describe("ayristir", () => {
     });
   });
 
-  it("geçersiz alanları adıyla bildirir; dönüş adresi boş bırakılamaz", () => {
-    const a = ayristir({ ...gecerliHam, ad: "", adres: "bozuk", mesaj: "kısa" }, "tr");
-    expect(a).toEqual({ tur: "gecersiz", dil: "tr", alanlar: ["ad", "adres", "mesaj"] });
+  it("geçersiz alanları hata koduyla bildirir; dönüş adresinde boş ile yanlış ayrılır", () => {
+    const a = ayristir({ ...gecerliHam, ad: "", adres: "bozuk", mesaj: "" }, "tr");
+    expect(a).toEqual({ tur: "gecersiz", dil: "tr", alanlar: ["ad", "iletisim-yanlis", "mesaj"] });
     const bos = ayristir({ ...gecerliHam, adres: "" }, "tr");
-    expect(bos.tur === "gecersiz" && bos.alanlar).toEqual(["adres"]);
+    expect(bos.tur === "gecersiz" && bos.alanlar).toEqual(["iletisim-bos"]);
+  });
+
+  it("telefon en az 7 rakam ister: yalnız işaretler ya da 6 rakam geçmez", () => {
+    for (const adres of ["-------", "((((()))))", "123 456", "+90 (5)"]) {
+      expect(ayristir({ ...gecerliHam, adres }, "tr").tur, adres).toBe("gecersiz");
+    }
+    expect(ayristir({ ...gecerliHam, adres: "123 45 67" }, "tr").tur).toBe("tamam");
   });
 
   it("sınırları aşan alanlar geçersizdir; kurum kırpılır; sınırdaki değerler geçerlidir", () => {
     const uzun = ayristir({ ...gecerliHam, ad: "a".repeat(101), mesaj: "m".repeat(5001) }, "tr");
-    expect(uzun.tur === "gecersiz" && uzun.alanlar).toEqual(["ad", "mesaj"]);
+    expect(uzun.tur === "gecersiz" && uzun.alanlar).toEqual(["ad", "uzun"]);
     const sinir = ayristir(
-      { ...gecerliHam, ad: "a".repeat(100), mesaj: "m".repeat(10), kurum: "k".repeat(200) },
+      { ...gecerliHam, ad: "a".repeat(100), mesaj: "m".repeat(5000), kurum: "k".repeat(200) },
       "tr",
     );
     expect(sinir.tur === "tamam" && sinir.girdi.kurum?.length).toBe(150);
     const uzunAdres = ayristir({ ...gecerliHam, adres: `${"a".repeat(196)}@b.example` }, "tr");
-    expect(uzunAdres.tur).toBe("gecersiz");
+    expect(uzunAdres.tur === "gecersiz" && uzunAdres.alanlar).toEqual(["iletisim-yanlis"]);
+  });
+
+  it("çok uzun adres düzenli ifadeye girmeden reddedilir", () => {
+    const basla = performance.now();
+    ayristir({ ...gecerliHam, adres: `a@${".".repeat(19_000)}@` }, "tr");
+    expect(performance.now() - basla).toBeLessThan(50);
   });
 
   it("metin olmayan değerler boş sayılır", () => {
     const a = ayristir({ ad: 5, mesaj: null, adres: {}, dil: 1 }, "tr");
-    expect(a).toEqual({ tur: "gecersiz", dil: "tr", alanlar: ["ad", "adres", "mesaj"] });
+    expect(a).toEqual({ tur: "gecersiz", dil: "tr", alanlar: ["ad", "iletisim-bos", "mesaj"] });
   });
 });
 
@@ -130,6 +143,12 @@ describe("epostaMesaji", () => {
     expect(m.metin).toContain("Dönüş adresi: a@b.example Bcc: y");
   });
 
+  it("denetim ve biçim karakterleri konudan ve gövde başından silinir", () => {
+    const m = epostaMesaji({ ...girdi(), ad: "A\u202Egpj\u2028exe\u0007\u200B" });
+    expect(m.konu).toBe("İletişim formu: Agpj exe");
+    expect(m.metin).toContain("Ad: Agpj exe\n");
+  });
+
   it("telefon yanıt adresi olmaz, gövdede durur", () => {
     const m = epostaMesaji({ ...girdi(), adres: "0532 000 00 00" });
     expect(m.yanitAdresi).toBeUndefined();
@@ -143,9 +162,19 @@ describe("epostaMesaji", () => {
 });
 
 describe("hizAnahtari", () => {
-  it("IP'yi anahtara koyar, yoksa ortak kova kullanır", () => {
+  it("IPv4'ü olduğu gibi alır, yoksa ortak kova kullanır", () => {
     expect(hizAnahtari("1.2.3.4")).toBe("iletisim:1.2.3.4");
     expect(hizAnahtari(undefined)).toBe("iletisim:bilinmeyen");
+    expect(hizAnahtari("::ffff:203.0.113.7")).toBe("iletisim:203.0.113.7");
+  });
+
+  it("IPv6'yı /64'e indirir: aynı ağdaki adresler aynı kovaya düşer", () => {
+    const kova = "iletisim:2001:db8:1:2::/64";
+    expect(hizAnahtari("2001:db8:1:2::1")).toBe(kova);
+    expect(hizAnahtari("2001:0DB8:0001:0002:ffff:eeee:dddd:cccc")).toBe(kova);
+    expect(hizAnahtari("2001:db8:1:3::1")).not.toBe(kova);
+    expect(hizAnahtari("2001:db8::5")).toBe("iletisim:2001:db8:0:0::/64");
+    expect(hizAnahtari("::1")).toBe("iletisim:0:0:0:0::/64");
   });
 });
 

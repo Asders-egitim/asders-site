@@ -26,14 +26,11 @@ describe("guvenlikBasliklari", () => {
     expect(y.headers.get("x-content-type-options")).toBe("nosniff");
   });
 
-  it("CSP: Turnstile ve çerezsiz analitik alanları izinli, satır içi script/stil ve eval yok", () => {
-    expect(CSP).toContain(
-      "script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com",
-    );
+  it("CSP: yalnız Turnstile alanı izinli; ölçüm, satır içi script/stil ve eval yok", () => {
+    expect(CSP).toContain("script-src 'self' https://challenges.cloudflare.com;");
     expect(CSP).toContain("frame-src https://challenges.cloudflare.com");
-    expect(CSP).toContain(
-      "connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com",
-    );
+    expect(CSP).toContain("connect-src 'self' https://challenges.cloudflare.com;");
+    expect(CSP).not.toContain("cloudflareinsights");
     expect(CSP).not.toMatch(/unsafe-inline|unsafe-eval/);
     expect(CSP).toContain("default-src 'none'");
     expect(CSP).toContain("object-src 'none'");
@@ -70,10 +67,10 @@ describe("Worker yanıtları", () => {
     expect(y.headers.has("set-cookie")).toBe(false);
   });
 
-  it("kök adres ana dile 302 ile yönlenir ve başlıklıdır", async () => {
+  it("kök adres ana dile 301 ile yönlenir ve başlıklıdır", async () => {
     const ortam = { ANA_DIL: "tr" } as unknown as Env;
     const y = await worker.fetch(new Request("https://ornek.example.com/"), ortam);
-    expect(y.status).toBe(302);
+    expect(y.status).toBe(301);
     expect(y.headers.get("location")).toBe("/tr/");
     expect(y.headers.get("content-security-policy")).toBeTruthy();
   });

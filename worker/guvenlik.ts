@@ -1,19 +1,16 @@
 // Güvenlik başlıkları ve CSP: Worker'dan geçen HER yanıta (statik varlıklar dahil) uygulanır.
-// Çerez yoktur: yanıttaki Set-Cookie bile atılır. Turnstile ve (isteğe bağlı) Cloudflare Web Analytics
-// alanları izinlidir; satır içi script/stil izni yoktur (astro.config: inlineStylesheets "never").
+// Çerez yoktur: yanıttaki Set-Cookie bile atılır. yalnız Turnstile alanı izinlidir (ölçüm yoktur); satır içi script/stil izni yoktur (astro.config: inlineStylesheets "never").
 
 const TURNSTILE = "https://challenges.cloudflare.com";
-const ANALITIK_BETIK = "https://static.cloudflareinsights.com";
-const ANALITIK_UC = "https://cloudflareinsights.com";
 
 export const CSP = [
   "default-src 'none'",
-  `script-src 'self' ${TURNSTILE} ${ANALITIK_BETIK}`,
+  `script-src 'self' ${TURNSTILE}`,
   "style-src 'self'",
   "img-src 'self'",
   "font-src 'self'",
   "manifest-src 'self'",
-  `connect-src 'self' ${TURNSTILE} ${ANALITIK_UC}`,
+  `connect-src 'self' ${TURNSTILE}`,
   `frame-src ${TURNSTILE}`,
   "form-action 'self'",
   "base-uri 'none'",
