@@ -1,0 +1,98 @@
+---
+// Tarz sayfası: paketin parçaları (düğme, kâğıt, rozet, not, adımlar, form alanları, tablo) örnek sözlerle.
+import { ceviri } from "../../i18n";
+import type { Dil } from "../../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const t = ceviri(Astro.props.dil).tarz;
+const o = t.ornek;
+const kagitTurleri = ["", "as-kagit--yuksek", "as-kagit--genis", "as-kagit--duz"];
+const rozetler = ["", "as-rozet--olur", "as-rozet--uyari", "as-rozet--engel"];
+---
+<section class="as-bolum" id="dugmeler">
+  <div class="as-sayfa as-yigin as-yigin--genis">
+    <h2>{t.bolum.dugmeler}</h2>
+    <div class="as-dugmeler">
+      <button type="button" class="as-dugme as-dugme--birincil">{o.birincil}</button>
+      <button type="button" class="as-dugme">{o.ikincil}</button>
+      <button type="button" class="as-dugme as-dugme--birincil as-dugme--buyuk">{o.buyuk}</button>
+      <button type="button" class="as-dugme" disabled>{o.kapali}</button>
+    </div>
+  </div>
+</section>
+
+<section class="as-bolum as-bolum--arac" id="kagit">
+  <div class="as-sayfa as-yigin as-yigin--genis">
+    <h2>{t.bolum.kagit}</h2>
+    <div class="as-izgara as-izgara--4">
+      {o.kagitlar.map((ad, i) => (
+        <div class:list={["as-kagit", kagitTurleri[i], "as-yigin", "as-yigin--dar"]}>
+          <h3>{ad}</h3>
+          <p><code>.as-kagit {kagitTurleri[i]}</code></p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="as-bolum" id="rozet">
+  <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
+    <h2>{t.bolum.rozet}</h2>
+    <div class="as-dugmeler">
+      {o.rozetler.map((ad, i) => <span class:list={["as-rozet", rozetler[i]]}>{ad}</span>)}
+    </div>
+    <p class="as-not"><strong>{o.notlar.bilgi[0]}</strong> {o.notlar.bilgi[1]}</p>
+    <p class="as-not as-not--olur"><strong>{o.notlar.olur[0]}</strong> {o.notlar.olur[1]}</p>
+    <p class="as-not as-not--uyari"><strong>{o.notlar.uyari[0]}</strong> {o.notlar.uyari[1]}</p>
+  </div>
+</section>
+
+<section class="as-bolum as-bolum--arac" id="adimlar">
+  <div class="as-sayfa as-yigin as-yigin--genis">
+    <h2>{t.bolum.adimlar}</h2>
+    <ol class="as-adimlar">
+      {o.adimlar.map((a) => (
+        <li>
+          <h3>{a.baslik}</h3>
+          <p>{a.metin}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="as-bolum" id="form">
+  <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
+    <h2>{t.bolum.form}</h2>
+    <div class="as-alan">
+      <label for="ornek-ad">{o.form.ad}</label>
+      <input class="as-girdi" id="ornek-ad" placeholder={o.form.adIpucu} aria-describedby="ornek-ad-yardim" />
+      <small id="ornek-ad-yardim">{o.form.adYardim}</small>
+    </div>
+    <div class="as-alan">
+      <label for="ornek-eposta">{o.form.eposta}</label>
+      <input class="as-girdi" id="ornek-eposta" value={o.form.epostaYarim} aria-invalid="true" aria-describedby="ornek-eposta-hata" />
+      <span class="as-hata" id="ornek-eposta-hata">{o.form.epostaHata}</span>
+    </div>
+    <div class="as-alan">
+      <label for="ornek-kurum">{o.form.kurum}</label>
+      <select class="as-girdi" id="ornek-kurum">
+        {o.form.kurumlar.map((k) => <option>{k}</option>)}
+      </select>
+    </div>
+    <h2 id="tablo">{t.bolum.tablo}</h2>
+    <table class="as-tablo">
+      <thead>
+        <tr>{o.tablo.basliklar.map((b) => <th scope="col">{b}</th>)}</tr>
+      </thead>
+      <tbody>
+        {o.tablo.satirlar.map((satir) => (
+          <tr>{satir.map((h) => <td>{h}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
