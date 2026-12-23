@@ -1,0 +1,20 @@
+# Commit öncesi: hızlı kapılar (saniyeler). Tam kontrol: `npm run kontrol`.
+pre-commit:
+  parallel: true
+  commands:
+    biome:
+      glob: "*.{ts,tsx,js,mjs,cjs,json,jsonc,css}"
+      run: npx biome check --staged --no-errors-on-unmatched --files-ignore-unknown=true
+    kalinti:
+      # Cakisma kalintisi: satir basi cakisma isaretleri, *.rej ve *.orig (scripts/kapi_ek.py)
+      run: python3 scripts/kapi_ek.py kalinti {staged_files}
+    gitleaks:
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+# Push öncesi: kapı uyumu (taban git'teki önceki tabanla da karşılaştırılır) ve şablon uyumu.
+# CI yoksa `CI_YOK=1 git push` ci.yml etiket denetimini atlar; kalan kurallar yine koşar.
+pre-push:
+  commands:
+    kapi:
+      run: python3 scripts/check_gates.py
+    mimari:
+      run: python3 scripts/mimari_denetim.py

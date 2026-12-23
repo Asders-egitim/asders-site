@@ -1,0 +1,10 @@
+{
+  "ad": "asders-site",
+  "alanAdi": "asders.net",
+  "anaDil": "tr",
+  "diller": ["tr", "en", "de"],
+  "yasal": {
+    "sorumlu": "ASDers (Adem Semiz, Alparslan Semiz)",
+    "adres": "Türkiye"
+  }
+}

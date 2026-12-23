@@ -1,0 +1,22 @@
+{
+  "mode": "strict",
+  "minTokens": 60,
+  "minLines": 6,
+  "threshold": 0,
+  "format": ["typescript", "tsx"],
+  "path": ["src"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/.venv/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "**/reports/**",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "tests/**",
+    "test/**",
+    "e2e/**"
+  ],
+  "gitignore": true,
+  "reporters": ["console"]
+}

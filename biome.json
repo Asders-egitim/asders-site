@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["./biome.taban.json"],
+  "files": {
+    "includes": [
+      "**",
+      "!!coverage",
+      "!!reports",
+      "!!node_modules",
+      "!!iz",
+      "!!dist",
+      "!package-lock.json",
+      "!**/*.md"
+    ]
+  },
+  "html": { "experimentalFullSupportEnabled": true },
+  "overrides": [
+    {
+      "includes": ["worker-configuration.d.ts"],
+      "formatter": { "enabled": false }
+    },
+    {
+      "includes": ["tests/**"],
+      "linter": {
+        "rules": {
+          "complexity": { "noExcessiveLinesPerFunction": "off" },
+          "style": { "noExcessiveLinesPerFile": "off" }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+_commit: v0.6.3
+_src_path: C:/Users/Alp/Documents/dev/AlparslanSemiz/sablonlar
+ad: asders-site
+alan_adi: asders.net
+ana_dil: tr
+ci_surum: v0.6.3
+deploy: true
+moduller: []
+ozellik: iletisim
+seviye: urun
+site_adres: Türkiye
+site_sorumlu: ASDers (Adem Semiz, Alparslan Semiz)
+yigin: astro-site
