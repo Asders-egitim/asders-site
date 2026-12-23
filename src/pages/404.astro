@@ -45,9 +45,22 @@ const t = ceviri(dil).yok;
     gap: var(--as-bosluk-7);
   }
 
+  /* Dört sayfa kartı iki sıra, iki sütun. */
+  @media (min-width: 44rem) {
+    .kartlar > li {
+      flex-basis: 40%;
+    }
+  }
+
   @media (min-width: 64rem) {
     .yok {
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+
+  @media (min-width: 96rem) {
+    .yok {
+      grid-template-columns: minmax(0, 35rem) minmax(0, 1fr);
     }
   }
 </style>

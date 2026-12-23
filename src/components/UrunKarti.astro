@@ -15,7 +15,7 @@ const { dil, urun } = Astro.props;
 const s = ceviri(dil).ana.urunler;
 ---
 
-<article class:list={["urun", "as-kagit", "as-kagit--genis", urunSinifi(urun.kimlik)]}>
+<article class:list={["urun", "as-kagit", urunSinifi(urun.kimlik)]}>
   <div class="as-yigin">
     <h3>{urun.ad}</h3>
     <p class="as-giris">{urun.tanim}</p>
@@ -51,6 +51,19 @@ const s = ceviri(dil).ana.urunler;
     align-content: start;
     gap: var(--as-bosluk-6);
     border-top: 4px solid var(--as-vurgu);
+  }
+
+  /* Dar telefonda düğmenin sözü daha az satıra bölünsün. */
+  @media (max-width: 24rem) {
+    .urun {
+      padding: var(--as-bosluk-4);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .urun {
+      padding: var(--as-bosluk-7);
+    }
   }
 
   @media (min-width: 52rem) {
