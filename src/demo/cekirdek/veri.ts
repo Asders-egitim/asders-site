@@ -19,6 +19,9 @@ const DERSLER = [
   ["Felsefe", "Derya Hoca", 1, 2],
 ] as const;
 
+/** Telefondaki PDF önizlemesinin öğretmeni: haftası en dolu olan. */
+export const telefonOgretmeni = "Ayşe Hoca";
+
 function dersSaatleri(): Ders[] {
   return DERSLER.flatMap(([ad, ogretmen, saatSayisi, renk], sira) =>
     Array.from({ length: saatSayisi }, (_, i) => ({
