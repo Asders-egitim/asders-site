@@ -13,7 +13,7 @@ export const ana = {
     acilir: "Kurmadan, Chrome gibi bir tarayıcıda açılır.",
     kurulanBekliyor: "Bilgisayara kurulan sürüm {surum} ile gelecek.",
     guven:
-      "7 gün, Çizelge’yi ilk açtığınızda başlar; bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.",
+      "7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar; bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.",
     ilkKez: "İlk kez mi? Adım adım başlayın",
     kimeUyar: "Kimlere uyar, kimlere uymaz?",
     mac: "Mac’te tarayıcıdan kullanılır.",
@@ -25,7 +25,7 @@ export const ana = {
   ornekSonra: {
     baslik: "Şimdi kendi sınıflarınızla deneyin",
     metin:
-      "Bilgisayarda bilgilerinizi girin ya da önce hazır örnek okula bakın; bakarken de süre işler. Öğretmenlerin gelebildiği gün ve saatleri önceden toplayın.",
+      "Bilgisayarda bilgilerinizi girin ya da önce hazır örnek okula bakın; örneğe bakmak denemeyi başlatmaz. Öğretmenlerin gelebildiği gün ve saatleri önceden toplayın.",
   },
   adimlar: {
     baslik: "Çizelge’de 3 adım",
