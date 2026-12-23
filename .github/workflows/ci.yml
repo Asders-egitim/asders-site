@@ -1,5 +1,7 @@
 # Yeniden kullanılır iş akışları şablon reposundan, etiketle çağrılır (v0.6.3, sabit etiket; @main değil).
 # Seviye: urun. Derleme sitemap lastmod için git geçmişi ister: her checkout fetch-depth 0.
+# İki hâl (ADR 0011): `npm run build` hem dist/ (yayın ayarı) hem build/dist-acik (ürün açık) üretir; kontrol
+# ve e2e ikisini de sınar (package.json). site-denetim ve deploy yalnız dist/'e bakar.
 name: ci
 
 on:

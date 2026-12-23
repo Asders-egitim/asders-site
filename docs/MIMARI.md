@@ -1,6 +1,6 @@
 # Mimari Karar Belgesi: asders-site
 
-Tür: Türkçe üst marka sitesi (ADR 0008) · Seviye: urun (`docs/adr/0001-seviye-ve-kapilar.md`) · Kademe: 1 (tek geliştirici)
+Tür: Türkçe marka ve ürün sitesi (ADR 0008, 0011) · Seviye: urun (`docs/adr/0001-seviye-ve-kapilar.md`) · Kademe: 1 (tek geliştirici)
 
 > Üretimden sonra önce "Adım 0" doldurulur; `<...>` yer tutucuları gerçek değerlerle değişir. Yasal bilgiler (sorumlu, adres) bu belgede değil `site.config.json` içindedir. Kurallar: `temiz-mimari.md`, `kod-kalitesi.md`.
 
@@ -20,7 +20,7 @@ Tür: Türkçe üst marka sitesi (ADR 0008) · Seviye: urun (`docs/adr/0001-sevi
 | Sıralı ilk 3 kalite hedefi?      | erişilebilirlik, doğru ve sade söz, hız                              | Test çıtası               |
 | Neler yapılmayacak?              | Giriş, ödeme, CMS, ölçüm ve çerez bandı yok | Kapsam                    |
 | Diller                           | TR (ADR 0008)                                                   | i18n, hreflang            |
-| Kişisel veri?                    | İletişim formu (ad, kurum, e-posta ya da telefon; yönlendirilir, saklanmaz) | Gizlilik               |
+| Kişisel veri?                    | İletişim formu (ad, kurum, e-posta ya da telefon) ve, ürün açıkken, lisans isteği (ayrıca öğretmen ve bilgisayar sayısı); yönlendirilir, saklanmaz | Gizlilik               |
 | Yasal sorumlu (künye)            | `site.config.json` içinde; şablonda gerçek bilgi yoktur         | Künye, KVKK               |
 | Aylık bütçe?                     | 0 € (Cloudflare Workers ücretsiz katman)                        | Barındırma                |
 | Haftalık saat, ilk sürüm?        | Belirlenmedi                                                | —                         |
@@ -47,11 +47,13 @@ Tür: Türkçe üst marka sitesi (ADR 0008) · Seviye: urun (`docs/adr/0001-sevi
 
 ## Adım 3: Modüller ve temiz mimari
 
-Yön: `worker/index.ts → worker/core/`; `src/` (site) ile `worker/` birbirini import etmez; tek bağ derleme çıktısı `dist/`.
+Yön: `worker/index.ts → worker/yonlendirici.ts → worker/iletisim → worker/core/`; `src/demo` kenarı → `src/demo/cekirdek` (saf, ADR 0009); `src/` (site) ile `worker/` birbirini import etmez; tek bağ derleme çıktısı `dist/`.
 
 | Modül          | Sorumluluk (tek cümle)                                           | Bağımlı olduğu modüller |
 | -------------- | ---------------------------------------------------------------- | ----------------------- |
 | `src/`         | Sayfalar, bileşenler, içerik; derlemede statik HTML üretir        | Yok (worker'a bağımsız) |
+| `src/urun/`    | Ürün sayfaları ve bunları bayrağa göre ekleyen Astro bütünleşmesi (ADR 0011) | `src/` |
+| `src/demo/cekirdek/` | Canlı örneğin kuralları; DOM yok                              | Yok                     |
 | `worker/index.ts` | İstekleri yönlendirir, statik varlıkları sunar, G/Ç bağlar    | `worker/core`           |
 | `worker/core/` | Saf kurallar (yanıt, doğrulama, hız sınırı kararı); G/Ç ve framework yok | Yok              |
 
