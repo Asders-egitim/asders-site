@@ -4,13 +4,13 @@ export const sayfalar = {
   kunye: {
     seoBaslik: "Künye",
     seoAciklama:
-      "ASDers'i kim kurdu, bu sitenin içeriğinden kim sorumlu ve bize nasıl ulaşırsınız: kurucuların adları, ülke ve e-posta adresi bu sayfada yazar.",
+      "ASDers’i kim kurdu, bu sitenin içeriğinden kim sorumlu ve bize nasıl ulaşırsınız: kurucuların adları, ülke ve e-posta adresi bu sayfadadır.",
     baslik: "Künye",
     sunan: "Bu siteyi hazırlayan ve içeriğinden sorumlu olanlar",
     sunanDeger: "ASDers: Adem Semiz ve Alparslan Semiz",
     ulke: "Ülke",
     eposta: "E-posta",
-    not: "ASDers, Adem Semiz ve Alparslan Semiz'in markasıdır. Mesajınızı Alparslan Semiz yanıtlar. Fatura ve ödeme sorularınızı da bu adrese yazabilirsiniz.",
+    not: "ASDers, Adem Semiz ve Alparslan Semiz’in markasıdır. Mesajınızı Alparslan Semiz yanıtlar. Fatura ve ödeme sorularınızı da bu adrese yazabilirsiniz.",
   },
   gizlilik: {
     seoBaslik: "Gizlilik",
@@ -22,12 +22,12 @@ export const sayfalar = {
       {
         baslik: "Formu gönderirseniz",
         metin:
-          "Forma yazdıklarınız bize gelir: adınız, yazdıysanız kurumunuz, e-posta adresiniz ya da telefonunuz ve mesajınız. Bunları size yanıt vermek için kullanırız. Başkasına satmaz, reklam için kullanmayız.",
+          "Forma yazdıklarınız bize gelir: adınız, yazdıysanız kurumunuz, e-posta adresiniz ya da telefonunuz ve mesajınız. Bunları size yanıt vermek için kullanırız. Satmayız, reklam için kullanmayız.",
       },
       {
         baslik: "Mesajınız nereye gider",
         metin:
-          "Mesajınız e-posta kutumuza gelir. Sitede ayrıca bir kopyası tutulmaz. Siteyi, robot denetimini ve e-postanın bize ulaşmasını Cloudflare adlı şirketin hizmetleriyle yürütürüz. Cloudflare ABD'li bir şirkettir: yazdıklarınız, internet adresiniz (IP) ve tarayıcı bilginiz yurt dışındaki bilgisayarlardan geçebilir. E-posta kutumuzu tutan hizmetin bilgisayarları da yurt dışında olabilir. Cloudflare, gelen isteklerin kaydını (hangi sayfa, hangi tarayıcı gibi) bir süre saklar.",
+          "Mesajınız e-posta kutumuza gelir. Sitede ayrıca bir kopyası tutulmaz. Siteyi, robot denetimini ve e-postanın bize ulaşmasını Cloudflare adlı şirketin hizmetleriyle yürütürüz. Cloudflare ABD’li bir şirkettir: yazdıklarınız, internet adresiniz (IP) ve tarayıcı bilginiz yurt dışındaki bilgisayarlardan geçebilir. E-posta kutumuzu tutan hizmetin bilgisayarları da yurt dışında olabilir. Cloudflare, gelen isteklerin kaydını (hangi sayfa, hangi tarayıcı gibi) bir süre saklar.",
       },
       {
         baslik: "Robot denetimi",
@@ -42,8 +42,8 @@ export const sayfalar = {
       {
         baslik: "Derzaman",
         metin:
-          "Bu sayfa yalnız asders.net içindir. Derzaman'ın gizlilik bilgisi kendi sitesindedir.",
-        baglanti: { ad: "Derzaman'ın Gizlilik sayfası", href: "https://derzaman.com/tr/gizlilik/" },
+          "Bu sayfa yalnız asders.net içindir. Derzaman’ın gizlilik bilgisi kendi sitesindedir.",
+        baglanti: { ad: "Derzaman’ın Gizlilik sayfası", href: "https://derzaman.com/tr/gizlilik/" },
       },
       {
         baslik: "Kime soracaksınız?",
@@ -51,7 +51,7 @@ export const sayfalar = {
           "Bu bilgilerden ASDers (Adem Semiz ve Alparslan Semiz) sorumludur. Sorularınızı {eposta} adresine yazın.",
       },
     ],
-    tarih: "Bu sayfayı en son Aralık 2026'da güncelledik.",
+    tarih: "Bu sayfayı en son Aralık 2026’da güncelledik.",
   },
   tarz: {
     seoBaslik: "Tarz",
@@ -65,11 +65,11 @@ export const sayfalar = {
   yok: {
     seoBaslik: "Sayfa bulunamadı",
     seoAciklama:
-      "Aradığınız sayfa bu adreste yok. Bağlantı eski ya da adres eksik olabilir. Ana sayfaya dönebilir, Derzaman'a gidebilir ya da bize yazabilirsiniz.",
+      "Aradığınız sayfa bu adreste yok. Bağlantı eski ya da adres eksik olabilir. Ana sayfaya dönebilir, Derzaman’a gidebilir ya da bize yazabilirsiniz.",
     baslik: "Bu adreste bir sayfa yok",
     metin:
-      "Bağlantı eski olabilir ya da adres eksik yazılmış olabilir. Derzaman'ı arıyorsanız derzaman.com adresine gidin.",
+      "Bağlantı eski olabilir ya da adres eksik yazılmış olabilir. Derzaman’ı arıyorsanız derzaman.com adresine gidin.",
     anaSayfa: "Ana sayfaya dön",
-    urun: "Derzaman'ı inceleyin",
+    urun: "Derzaman’ı inceleyin",
   },
 };

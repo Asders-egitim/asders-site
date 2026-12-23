@@ -4,7 +4,7 @@
 export const ana = {
   seoBaslik: "Kurs, dershane ve etüt merkezleri için yazılım",
   seoAciklama:
-    "ASDers'i bir dershane sahibi ile yazılımcı oğlu kurdu. Kurs, dershane ve etüt merkezleri için bilgisayar programları yapıyoruz. İlki ders programı: Derzaman.",
+    "ASDers’i bir dershane sahibi ile yazılımcı oğlu kurdu. Kurs, dershane ve etüt merkezleri için bilgisayar programları yapıyoruz. İlki ders programı: Derzaman.",
   ilkEkran: {
     baslik: "Kurs ve dershaneler için bilgisayar programları",
     alt: "Biz bir dershane sahibi ile yazılımcı oğluyuz. İlki Derzaman: haftalık ders programını dizer.",
@@ -42,7 +42,7 @@ export const ana = {
       ["kim", "biy", "biy", "kim"],
     ],
     kural: "Ayşe Hoca salı gelmiyor",
-    resimAlti: "Derzaman'da dizilmiş bir haftadan dört gün. Örnek sınıf, adlar uydurmadır.",
+    resimAlti: "Derzaman’da dizilmiş bir haftadan dört gün. Örnek sınıf, adlar uydurmadır.",
   },
   ilkeler: {
     baslik: "Nasıl çalışırız",
@@ -76,8 +76,8 @@ export const ana = {
     baslik: "Biz kimiz",
     // İki kurucu bu notu henüz onaylamadı; onaysız yayımlanmaz (RISKS.md).
     not: [
-      "ASDers'i bir dershane sahibi ile yazılımcı oğlu kurdu: Adem Semiz ve Alparslan Semiz.",
-      "Dershanede her dönem başında aynı iş masaya gelir: haftalık ders programı. Bir öğretmenin günü değişir, yerleşmiş dersler oynar. İlk ürünümüz Derzaman'ı bu iş için yaptık.",
+      "ASDers’i bir dershane sahibi ile yazılımcı oğlu kurdu: Adem Semiz ve Alparslan Semiz.",
+      "Dershanede her dönem başında aynı iş masaya gelir: haftalık ders programı. Bir öğretmenin günü değişir, yerleşmiş dersler oynar. İlk ürünümüz Derzaman’ı bu iş için yaptık.",
       "Dershanenin işi okulunkinden ayrıdır: hafta sonu ders vardır, öğretmen başka kurumda da çalışır. Mesajınızı Alparslan Semiz yanıtlar.",
     ],
     ad: "ASDers adı kurucuların baş harflerinden ve “ders” sözünden gelir.",
@@ -85,14 +85,14 @@ export const ana = {
       { ad: "Adem Semiz", gorev: "Dershane sahibi" },
       { ad: "Alparslan Semiz", gorev: "Yazılımcı" },
     ],
-    donus: "Derzaman'a dönün",
+    donus: "Derzaman’a dönün",
   },
   yaz: {
     baslik: "Bize yazın",
     metin:
-      "Bir sorunuz mu var, kurumunuzda çok zaman alan bir iş mi var? Yazın, yanıtlayalım. Derzaman'ın lisansı ya da kullanımı için Derzaman'ın sitesinden yazın.",
+      "Bir sorunuz mu var, kurumunuzda çok zaman alan bir iş mi var? Yazın, yanıtlayalım. Derzaman’ın lisansı ya da kullanımı için Derzaman’ın sitesinden yazın.",
     dugme: "Bize yazın",
-    derzaman: "Derzaman'la ilgili yazın",
+    derzaman: "Derzaman’la ilgili yazın",
     derzamanAdresi: "https://derzaman.com/tr/iletisim/",
   },
 };

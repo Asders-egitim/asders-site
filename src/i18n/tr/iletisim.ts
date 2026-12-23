@@ -4,12 +4,12 @@
 export const iletisim = {
   seoBaslik: "İletişim",
   seoAciklama:
-    "ASDers'e soru sormak ya da kurumunuzda çok zaman alan bir işi anlatmak için yazın. Mesajınızı Alparslan Semiz yanıtlar.",
+    "ASDers’e soru sormak ya da kurumunuzda çok zaman alan bir işi anlatmak için yazın. Mesajınızı Alparslan Semiz yanıtlar.",
   baslik: "İletişim",
   giris: "Mesajınızı Alparslan Semiz yanıtlar.",
   derzaman:
-    "Derzaman'ı kullanırken takıldıysanız aradığınız yanıt Derzaman'ın Yardım sayfasında olabilir.",
-  derzamanBaglanti: "Derzaman'ın Yardım sayfasına bakın",
+    "Derzaman’ı kullanırken takıldıysanız aradığınız yanıt Derzaman’ın Yardım sayfasında olabilir.",
+  derzamanBaglanti: "Derzaman’ın Yardım sayfasına bakın",
   derzamanAdresi: "https://derzaman.com/tr/yardim/",
   eposta: "E-posta",
   telefon: "Telefon",
@@ -20,8 +20,10 @@ export const iletisim = {
     adres: "E-posta adresiniz ya da telefonunuz",
     adresYardim: "Yanıtı bu adrese ya da numaraya göndeririz.",
     mesaj: "Mesajınız",
+    // Mesaj kutusu sınıra yaklaşınca görünür.
+    sinir: "5000 harften fazlası yazılmaz.",
     bilgi:
-      "Yazdıklarınız ASDers'e (Adem ve Alparslan Semiz) e-postayla gelir. Size yanıt vermek için kullanırız.",
+      "Yazdıklarınız ASDers’e (Adem ve Alparslan Semiz) e-postayla gelir. Size yanıt vermek için kullanırız.",
     gizlilik: "Bilgileriniz nereye gider?",
     dugme: "Gönder",
     gonderiliyor: "Gönderiliyor",
@@ -35,7 +37,7 @@ export const iletisim = {
       "Tarayıcınızda JavaScript (sayfaların çalışması için gereken bir ayar) kapalı olduğu için form gönderilemiyor. {eposta} adresine yazın.",
     hata: {
       ad: "Adınızı yazmadınız. Adınızı ve soyadınızı yazın.",
-      iletisimBos: "E-posta ya da telefon alanı boş kaldı. Size ulaşabilmemiz için birini yazın.",
+      iletisimBos: "E-posta ya da telefon yazmadınız. Size ulaşabilmemiz için birini yazın.",
       iletisimYanlis:
         "Bu e-posta ya da telefon eksik görünüyor. E-postayı ad@example.com biçiminde, telefonu alan koduyla yazın.",
       mesaj: "Mesajınızı yazmadınız. Sorunuzu bir iki cümleyle yazın.",

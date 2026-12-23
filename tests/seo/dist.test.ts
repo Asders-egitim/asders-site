@@ -194,8 +194,10 @@ describe("sitemap.xml ve robots.txt", () => {
 });
 
 describe("yazım", () => {
-  it("görünen metinde tek kesme biçimi: düz ' (eğik kesme yok)", () => {
-    for (const dosya of sayfalar) expect(okuHtml(dosya), yolu(dosya)).not.toMatch(/[‘’]/);
+  it("görünen metinde tek kesme biçimi: eğik ’ (harfler arasında düz kesme yok)", () => {
+    for (const dosya of sayfalar) {
+      expect(kacis(okuHtml(dosya)), yolu(dosya)).not.toMatch(/(?<=[\p{L}\p{N}])'(?=\p{L})|‘/u);
+    }
   });
 });
 

@@ -60,7 +60,7 @@ const yedek = { eposta, uyari: epostaIle(h.dogrulamaAcilmadi), konu: t.epostaKon
     yanlis={h.iletisimYanlis}
     enUzun={200}
   />
-  <Alan ad="mesaj" kimlik="iletisim-mesaj" etiket={t.mesaj} tur="textarea" denetim="metin" bos={h.mesaj} enUzun={EN_UZUN_MESAJ} />
+  <Alan ad="mesaj" kimlik="iletisim-mesaj" etiket={t.mesaj} tur="textarea" denetim="metin" bos={h.mesaj} enUzun={EN_UZUN_MESAJ} sinirSozu={t.sinir} />
   <div>
     <p>{t.bilgi}</p>
     <a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.gizlilik}</a>

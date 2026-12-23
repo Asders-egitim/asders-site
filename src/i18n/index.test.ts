@@ -23,7 +23,7 @@ describe("i18n", () => {
 
   it("tek kesme biçimi; okullar için söz verilmez", () => {
     for (const metin of degerler(ceviri("tr"))) {
-      expect(metin).not.toMatch(/[‘’]/);
+      expect(metin).not.toMatch(/(?<=[\p{L}\p{N}])'(?=\p{L})|‘/u);
       expect(metin).not.toMatch(/okullar/i);
     }
   });
