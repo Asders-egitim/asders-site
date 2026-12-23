@@ -5,7 +5,7 @@ import IletisimFormu from "../../components/IletisimFormu.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { formAcik } from "../../lib/form-bayragi";
-import { type Dil, dilYollari, epostaIle, site } from "../../lib/site";
+import { type Dil, dilYollari, eposta, site } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
@@ -30,7 +30,9 @@ const yollar = iletisimYollari(site.iletisim, site.alanAdi, t);
       {formAcik && (
         <section class="as-yigin">
           <IletisimFormu dil={dil} />
-          <p>{epostaIle(t.form.yedekYol)}</p>
+          <p>
+            {t.form.yedekYol}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
+          </p>
         </section>
       )}
     </div>

@@ -1,12 +1,13 @@
-// Ana sayfa. Kaynak: metin/asders-v2.md §1. İki sapma: kitle "kurs, dershane ve etüt merkezi"dir (okullar için
-// söz verilmez, KARARLAR Ç6) ve yazılıma "program" denmez (ders programıyla karışır); Derzaman "ürün"dür.
+// Ana sayfa. Kaynak: metin/asders-v2.md §1; üstüne tur 2 listesi ve kararları (tur2/metin2-asders.md). Kitle
+// "kurs, dershane ve etüt merkezi"dir (okullar için söz verilmez, Ç7). Yazılıma adıyla "Derzaman" denir; genel
+// söz gerekince ilk geçişte "bilgisayar programı", sonra "ürün"; tek başına "program" ders programıdır (Ç6).
 export const ana = {
   seoBaslik: "Kurs, dershane ve etüt merkezleri için yazılım",
   seoAciklama:
-    "ASDers'i bir dershane sahibi ile yazılımcı oğlu kurdu. Kurs, dershane ve etüt merkezleri için yazılım yapıyoruz. İlk ürünümüz, ders programını dizen Derzaman.",
+    "ASDers'i bir dershane sahibi ile yazılımcı oğlu kurdu. Kurs, dershane ve etüt merkezleri için bilgisayar programları yapıyoruz. İlki ders programı: Derzaman.",
   ilkEkran: {
-    baslik: "Bir dershaneci ile yazılımcı oğlundan kurs ve dershaneler için yazılım",
-    alt: "Birimiz dershane işletiyor, birimiz yazılım yapıyor. Kurumunuzun masa başı işleri için ürün hazırlıyoruz. İlki haftalık ders programını diziyor.",
+    baslik: "Kurs ve dershaneler için bilgisayar programları",
+    alt: "Biz bir dershane sahibi ile yazılımcı oğluyuz. İlki Derzaman: haftalık ders programını dizer.",
     dugme1: "Ürünlere bakın",
     dugme2: "Bize yazın",
   },
@@ -41,29 +42,28 @@ export const ana = {
       ["kim", "biy", "biy", "kim"],
     ],
     kural: "Ayşe Hoca salı gelmiyor",
-    resimAlti: "Derzaman'da dizilmiş bir hafta. Örnek sınıf, adlar uydurmadır.",
+    resimAlti: "Derzaman'da dizilmiş bir haftadan dört gün. Örnek sınıf, adlar uydurmadır.",
   },
   ilkeler: {
     baslik: "Nasıl çalışırız",
     maddeler: [
       {
-        baslik: "Gördüğümüz iş için ürün yaparız",
+        baslik: "Gerçek bir ihtiyaç görürsek yaparız",
         cumle:
-          "Bir kurumda gerçekten çok zaman alan bir iş görürsek onun için ürün yapmaya başlarız.",
+          "Bir kurumda gerçekten çok zaman alan bir iş görürsek onun için ürün yapmayı düşünürüz.",
       },
       {
         baslik: "Açıkça söyleriz",
-        cumle:
-          "Ürünlerimiz bir şeyi yapamıyorsa bunu açıkça yazar, bulabilirse nedenini de söyler. Biz de bir işi yapmıyorsak sitemizde açıkça söyleriz.",
+        cumle: "Bir şeyi yapamıyorsak bunu yazarız, bulabilirsek nedenini de söyleriz.",
       },
       {
         baslik: "Son söz sizindir",
-        cumle: "Ürünümüz önerir, siz karar verirsiniz. Sizin yerinize kimseye ileti göndermeyiz.",
+        cumle: "Ürünümüz önerir, siz karar verirsiniz. Sizin yerinize kimseye mesaj göndermeyiz.",
       },
       {
         baslik: "Bilginiz sizde kalır",
         cumle:
-          "Ders programı bilgilerinizi bize göndermenizi istemeyiz. Ürünümüz onları sizin bilgisayarınızda tutar.",
+          "Ders programı bilgilerinizi bize göndermenizi istemeyiz. Derzaman onları sizin bilgisayarınızda tutar.",
       },
       {
         baslik: "Herkes okuyabilsin isteriz",
@@ -76,16 +76,16 @@ export const ana = {
     baslik: "Biz kimiz",
     // İki kurucu bu notu henüz onaylamadı; onaysız yayımlanmaz (RISKS.md).
     not: [
-      "ASDers'i bir baba ile oğlu kurdu. Adem Semiz dershane sahibi, Alparslan Semiz yazılımcı.",
-      "Dershanede her dönem başında aynı iş masaya gelir: haftalık ders programı. Bir öğretmenin günü değişir, yerleşmiş dersler oynar. İlk ürünümüz Derzaman'ı bu iş için yaptık. Birimiz işin nasıl yürüdüğünü biliyor, öbürümüz Derzaman'ı buna göre geliştiriyor.",
-      "Dershanenin işi okulunkinden ayrıdır. Hafta sonu ders vardır, öğretmen başka kurumda da çalışır, grup yalnız akşam gelebilir. Ürünlerimizi bu düzeni bilerek hazırlıyoruz.",
-      "İki kişilik küçük bir ekibiz. Bize yazdığınızda mesajınızı Alparslan Semiz okur ve kendisi yanıtlar.",
+      "ASDers'i bir dershane sahibi ile yazılımcı oğlu kurdu: Adem Semiz ve Alparslan Semiz.",
+      "Dershanede her dönem başında aynı iş masaya gelir: haftalık ders programı. Bir öğretmenin günü değişir, yerleşmiş dersler oynar. İlk ürünümüz Derzaman'ı bu iş için yaptık.",
+      "Dershanenin işi okulunkinden ayrıdır: hafta sonu ders vardır, öğretmen başka kurumda da çalışır. Mesajınızı Alparslan Semiz yanıtlar.",
     ],
     ad: "ASDers adı kurucuların baş harflerinden ve “ders” sözünden gelir.",
     imzalar: [
       { ad: "Adem Semiz", gorev: "Dershane sahibi" },
       { ad: "Alparslan Semiz", gorev: "Yazılımcı" },
     ],
+    donus: "Derzaman'a dönün",
   },
   yaz: {
     baslik: "Bize yazın",

@@ -21,10 +21,10 @@ describe("i18n", () => {
     }
   });
 
-  it("tek kesme biçimi; yazılıma 'program' denmez, okullar için söz verilmez", () => {
+  it("tek kesme biçimi; okullar için söz verilmez", () => {
     for (const metin of degerler(ceviri("tr"))) {
       expect(metin).not.toMatch(/[‘’]/);
-      expect(metin).not.toMatch(/bilgisayar program|okullar için/i);
+      expect(metin).not.toMatch(/okullar/i);
     }
   });
 

@@ -40,10 +40,10 @@ export const sayfalar = {
           "Bizde hangi bilginizin olduğunu sorabilir, düzeltilmesini ya da silinmesini isteyebilirsiniz. {eposta} adresine yazın, sileriz.",
       },
       {
-        baslik: "Ürünlerimiz",
+        baslik: "Derzaman",
         metin:
           "Bu sayfa yalnız asders.net içindir. Derzaman'ın gizlilik bilgisi kendi sitesindedir.",
-        baglanti: { ad: "Derzaman Gizlilik", href: "https://derzaman.com/tr/gizlilik/" },
+        baglanti: { ad: "Derzaman'ın Gizlilik sayfası", href: "https://derzaman.com/tr/gizlilik/" },
       },
       {
         baslik: "Kime soracaksınız?",
@@ -58,7 +58,7 @@ export const sayfalar = {
       "Ürünlerimizi ve sitelerimizi neye göre tasarlıyoruz: masa ve kâğıt düzeni, renk, yazı, hareket, söz ve az gören okur için uyduğumuz yedi ilke.",
     baslik: "Nasıl tasarlıyoruz: masa ve kâğıt",
     giris:
-      "Ders programı hazırlayan kişinin önünde bir masa, masanın üstünde kâğıtlar durur. Ürünlerimizi ve sitelerimizi bu düzene göre tasarlıyoruz. Bir ürünümüzü kullanan, öbüründe düğmenin yerini yeniden aramasın istiyoruz.",
+      "Ders programı hazırlayan kişinin önünde bir masa, masanın üstünde kâğıtlar durur. Bilgisayar programlarımızı ve sitelerimizi bu düzene göre tasarlıyoruz. Bir ürünümüzü kullanan, öbüründe düğmenin yerini yeniden aramasın istiyoruz.",
     ilkelerBasligi: "Yedi ilke",
     ilkeler: [
       {
@@ -69,12 +69,12 @@ export const sayfalar = {
       {
         baslik: "Renk kimliktir",
         cumle:
-          "Her ürünün tek bir ana rengi vardır. Yeşil, sarı ve kırmızıyı yalnız “olur”, “dikkat” ve “olmaz” anlamında kullanırız. Yanlarına işaret ya da yazı koyarız.",
+          "Her ürünün tek bir ana rengi vardır. Durum bildirirken yeşil, sarı ve kırmızının yanına işaret ya da yazı koyarız.",
       },
       {
-        baslik: "İki yazı",
+        baslik: "İki yazı tipi",
         cumle:
-          "Başlıklar ve mektuplar harf uçları çıkıntılı yazıyla (IBM Plex Serif); düğmeler, tablolar ve metinler çıkıntısız, sade yazıyla (IBM Plex Sans) yazılır.",
+          "Sitelerimizde başlıklar harf uçları çıkıntılı yazıyla (IBM Plex Serif); düğmeler, tablolar ve metinler çıkıntısız, sade yazıyla (IBM Plex Sans) yazılır.",
       },
       {
         baslik: "Tek hareket",

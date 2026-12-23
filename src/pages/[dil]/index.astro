@@ -73,6 +73,7 @@ const veri = jsonLd({
           </li>
         ))}
       </ul>
+      <p><a class="as-baglanti--tek" href={site.urunler[0]?.adres}>{t.biz.donus}</a></p>
     </div>
   </section>
 
@@ -94,9 +95,8 @@ const veri = jsonLd({
 <style>
   .ilk h1 {
     max-width: 24ch;
-    /* Telefonda (390 px) en çok dört satır; kısa ekranda (yakınlaştırma) düğmeler ilk ekranda kalsın diye
-       yazı yüksekliğe de bakar. */
-    font-size: clamp(1.875rem, min(0.5rem + 6.2vw, 9vh), 4.25rem);
+    /* Kısa ekranda (yakınlaştırma) düğmeler ilk ekranda kalsın diye yazı yüksekliğe de bakar. */
+    font-size: clamp(2.125rem, min(1rem + 5.6vw, 9vh), 4.25rem);
   }
 
   .alt {
@@ -114,7 +114,16 @@ const veri = jsonLd({
   }
 
   .ayrik > div {
+    position: relative;
     padding-top: var(--as-bosluk-7);
+  }
+
+  /* Bölüm çizgisi içerik genişliğindedir: sütunun kenar boşluğuna taşmaz. */
+  .ayrik > div::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: var(--as-kenar-boslugu);
     border-top: 1px solid var(--as-cizgi);
   }
 
