@@ -14,16 +14,16 @@ Tür: Türkçe üst marka sitesi (ADR 0008) · Seviye: urun (`docs/adr/0001-sevi
 
 | Soru                             | Cevap                                                           | Etkilediği karar          |
 | -------------------------------- | --------------------------------------------------------------- | ------------------------- |
-| Site tek cümlede ne anlatıyor?   | <SİTE_CÜMLESİ>                                                  | Sayfa ve içerik yapısı    |
+| Site tek cümlede ne anlatıyor?   | ASDers kurs, dershane ve etüt merkezleri için yazılım yapar; ilk ürünü Derzaman                                                  | Sayfa ve içerik yapısı    |
 | Tür                              | Statik çok dilli site + küçük Worker (şablon sabit)             | Yığın (ADR 0002)          |
-| Ziyaretçi kim, ilk yıl kaç kişi? | <ZİYARETÇİ>                                                     | Kota, analitik            |
-| Sıralı ilk 3 kalite hedefi?      | <KALİTE_1>, <KALİTE_2>, <KALİTE_3>                              | Test çıtası               |
-| Neler yapılmayacak?              | <YAPILMAYACAKLAR> (şablonda: giriş, ödeme, CMS, çerez bandı yok) | Kapsam                    |
+| Ziyaretçi kim, ilk yıl kaç kişi? | Kurs, dershane ve etüt merkezi yöneticisi; sayı bilinmiyor (ölçüm yok)                                                     | Kota, analitik            |
+| Sıralı ilk 3 kalite hedefi?      | erişilebilirlik, doğru ve sade söz, hız                              | Test çıtası               |
+| Neler yapılmayacak?              | Giriş, ödeme, CMS, ölçüm ve çerez bandı yok | Kapsam                    |
 | Diller                           | TR (ADR 0008)                                                   | i18n, hreflang            |
 | Kişisel veri?                    | İletişim formu (ad, kurum, e-posta ya da telefon; yönlendirilir, saklanmaz) | Gizlilik               |
 | Yasal sorumlu (künye)            | `site.config.json` içinde; şablonda gerçek bilgi yoktur         | Künye, KVKK               |
 | Aylık bütçe?                     | 0 € (Cloudflare Workers ücretsiz katman)                        | Barındırma                |
-| Haftalık saat, ilk sürüm?        | <SAAT> / <HAFTA>                                                | —                         |
+| Haftalık saat, ilk sürüm?        | Belirlenmedi                                                | —                         |
 
 ## Adım 1: Tek yönlü kapılar
 

@@ -13,9 +13,9 @@
 | 2026-11-19 | Deploy kapalı            | Cloudflare deploy işi `CF_ENABLED=true` olana dek kendini atlar; ilk üründe açılıp çalıştığı doğrulanmadı.                           | Her üründe ilk deploy                                     |
 | 2026-11-19 | Sitemap tarihi           | `lastmod` git geçmişinden gelir; sığ klonda tarih eksik olur, bu yüzden CI'da derleme açık mesajla kırılır, git yoksa yerelde yazılmaz. | CI'da `fetch-depth: 0` kontrolü                           |
 | 2026-11-19 | e2e kapsamı            | knip `@axe-core/playwright` bağımlılığını yok sayar (`knip.json` `ignoreDependencies`): e2e testleri bu bağımlılığı içe aktarmaya başlayınca satır kaldırılır.            | e2e testleri eklenince                                    |
-| 2026-12-23 | Kurucu notu | Ana sayfadaki "Biz kimiz" notu, adlar ve görevler Alp ve babasınca onaylanmadı (metin/asders.md "Alp'in doldurması gerekenler"). | Yayından önce |
-| 2026-12-23 | İletişim kanalı yok | `iletisim` alanları boş ve form kapalı: ana sayfa "yazabilirsiniz" der ama yol göstermez. | Yayından önce |
-| 2026-12-23 | Ürün görüntüsü | Derzaman kartında gerçek ekran görüntüsü yerine sözsüz ders kutusu düzeni var. | Görüntüler hazır olunca |
 | 2026-12-23 | Yasal metin | Künye ve gizlilik metni KVKK açısından hukukçu gözünden geçmedi. | Yayından önce |
-| 2026-12-23 | Örnek adres | Form hata cümlesindeki uydurma örnek adres `src/i18n/tr/iletisim.ts` içinde parçalardan kurulur: `mimari` kapısı yalnız `.example/.test/.invalid` alanlarını kurgusal sayar, metin ise Türkçe örnek ister. | Şablon kapısı örnek alanı tanırsa düz yazıya dönülür |
-| 2026-12-23 | Tarz ilkeleri iki yerde | Tarz sayfasının ilkeleri metin belgesinden gelir ve `src/i18n` içindedir; paketin `tarz.json` cümleleri eski hâlde. | `tarz.json` yeni cümlelerle güncellenince sayfa yine oradan okur |
+| 2026-12-23 | Kurucu notu | Ana sayfadaki "Biz kimiz" notu, adlar ve görevler iki kurucuca onaylanmadı (metin/asders-v2.md, "Sahibinden bekleyen yerler"); tur 2 listesiyle üç paragrafa indirildi. | Yayından önce |
+| 2026-12-23 | Metin belgesi geride | Kitle (okullar çıktı), yazılım için söz, ilk ekran, ilkeler ve hata sözleri tur 2 listesine göre sitede değişti; metin/asders-v2.md henüz eski. | Metin belgesi güncellenince karşılaştırılır |
+| 2026-12-23 | Örnek hafta iki yerde | Ürün kartındaki hafta derzaman-site/src/demo dizilişinden elle kopyalandı (paylaşım görselleri de); örnek veri ya da dizici değişirse kendiliğinden güncellenmez. | derzaman örneği değişince |
+| 2026-12-23 | Paket bağı `file:` | `@asders/tarz` yan klasörden bağlı: CI ve yayın derlemesi bu haliyle kırılır (derzaman-site ADR 0010). | Yayından önce etikete sabitlenir |
+| 2026-12-23 | Tarz ilkeleri iki yerde | Tarz sayfasının ilkeleri `src/i18n` içindedir; paketin `tarz.json` cümleleri ayrı. | `tarz.json` yeni cümlelerle güncellenince sayfa yine oradan okur |
