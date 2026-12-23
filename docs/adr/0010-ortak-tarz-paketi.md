@@ -27,7 +27,9 @@ ayrışıyor.
   yazılması, robot denetimi açılamayınca yedek yol, hatalı gönderimin tek cümlelik duyurusu, dar ekranda
   "Tamamını gör" ve Turnstile anahtarı kuralı paketten gelir.
 - Ürün vurgusu paketin `css/urun/derzaman.css` dosyasıdır (eski ad); 0.3.0'da `cizelge` olunca yalnız
-  `src/layouts/CizelgeTaban.astro` içindeki içe aktarma ve `site.config.json` `vurgu` değişir.
+  `src/styles/cizelge/vurgu.css` içindeki içe aktarma ve `site.config.json` `vurgu` değişir. Ürün sayfaları
+  paketin stilini ve vurguyu bu tek modülden alır: ayrı içe aktarmada Vite paketin varsayılan (mürekkep)
+  belirteçlerini ortak parçaya ayırıp vurgudan sonra bağlayabiliyordu.
 - Sitede kalan küçük betik ve biçem: adresteki `?konu=`, koşullu yardım sözü (`src/urun/ekler/`), telefonda
   ürün üst bilgisinin iki sıra düzeni (`CizelgeTaban.astro`, pakete taşınacak), ürün iç sayfalarında başlık
   listesinin metnin sağında durması (`src/styles/cizelge/ic-duzen.css`), robot denetimi kutusunun yerinin baştan

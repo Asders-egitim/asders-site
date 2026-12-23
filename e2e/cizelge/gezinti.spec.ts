@@ -3,6 +3,25 @@ import { expect, test } from "@playwright/test";
 
 const LISANS = "/tr/cizelge/lisans/";
 
+// Ürün sayfaları çivit, ASDers sayfaları mürekkep: stil parçalarının bağlanma sırası vurguyu bozmasın.
+test("vurgu rengi her ürün sayfasında çivit, ASDers sayfalarında mürekkep", async ({ page }) => {
+  const vurgu = async (yol: string) => {
+    await page.goto(yol);
+    return page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue("--as-vurgu").trim(),
+    );
+  };
+  for (const yol of ["", "ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"]) {
+    expect(await vurgu(`/tr/cizelge/${yol}`), yol).toBe("#373bdb");
+  }
+  for (const yol of ["/tr/rehber/", "/tr/rehber/program-kagidi-nereye-asilir/"]) {
+    expect(await vurgu(yol), yol).toBe("#373bdb");
+  }
+  for (const yol of ["/tr/", "/tr/iletisim/", "/tr/gizlilik/", "/tr/kunye/"]) {
+    expect(await vurgu(yol), yol).toBe("#131a25");
+  }
+});
+
 test.describe("üst bilgi", () => {
   for (const genislik of [320, 360, 390]) {
     test(`${genislik} px: beş menü ögesi görünür, üst bilgi 140 px'i geçmez`, async ({ page }) => {

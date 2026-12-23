@@ -1,0 +1,5 @@
+/* Ürün sayfalarının paket stili ve vurgusu TEK modülde: ayrı ayrı içe aktarılınca Vite paketin ortak parçasını
+   iki yerleşim arasında bölüyor ve varsayılan mürekkep vurgusu ürün vurgusundan sonra bağlanabiliyor.
+   Vurgu adı paket 0.2.2'de eski ürün adıdır; 0.3.0'da "cizelge" olunca yalnız ikinci satır değişir (RISKS.md). */
+@import "@asders/tarz/css/hepsi.css";
+@import "@asders/tarz/css/urun/derzaman.css";
