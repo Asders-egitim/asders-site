@@ -7,11 +7,12 @@ import { basename, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ACIK_KLASOR, kapaliKlasor, metinDosyalari, tumDosyalar } from "../obur-hal";
 
-const EKRAN = join(import.meta.dirname, "..", "..", "src", "assets", "ekran");
-const ekranlar = readdirSync(EKRAN).map((ad) => ({
-  govde: ad.replace(/\.png$/, ""),
-  ozet: ozet(join(EKRAN, ad)),
-}));
+const VARLIK = join(import.meta.dirname, "..", "..", "src", "assets");
+/** Uygulama ekran görüntüleri ve ürünün paylaşım görseli. */
+const ekranlar = [
+  ...readdirSync(join(VARLIK, "ekran")).map((ad) => join(VARLIK, "ekran", ad)),
+  join(VARLIK, "og-cizelge.png"),
+].map((yol) => ({ govde: basename(yol, ".png"), ozet: ozet(yol) }));
 
 function ozet(dosya: string): string {
   return createHash("sha256").update(readFileSync(dosya)).digest("hex");
@@ -53,7 +54,7 @@ describe("kapalı hâl sızdırmaz", () => {
     expect(urunSayfalari(kapali)).toEqual([]);
   });
 
-  it("uygulama ekran görüntüsünden gelen hiçbir dosya yok", () => {
+  it("ekran görüntülerinden ve ürünün paylaşım görselinden gelen hiçbir dosya yok", () => {
     expect(ekranKokenliler(kapali)).toEqual([]);
   });
 

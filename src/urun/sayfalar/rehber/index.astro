@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
-import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import Taban from "../../../layouts/Taban.astro";
 import { gunAdi } from "../../../lib/metin";
 import { type Dil, dilYollari, site } from "../../../lib/site";
 import "../../../styles/cizelge/ic.css";
@@ -15,7 +15,8 @@ const yazilar = (await getCollection("blog"))
   .sort((a, b) => a.data.sira - b.data.sira)
   .map((y) => ({ ...y.data, adres: `/${dil}/rehber/${y.id.split("/")[1]}/` }));
 ---
-<CizelgeTaban dil={dil} yol="rehber/" baslik={r.seoBaslik} aciklama={r.seoAciklama} baslikEki={site.marka}>
+<Taban dil={dil} yol="rehber/" baslik={r.seoBaslik} aciklama={r.seoAciklama}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title={`${site.marka} ${r.baslik}`} href={`/${dil}/rss.xml`} />
   <SayfaBasi baslik={r.baslik} giris={r.giris}>
     <p class="as-soluk">{r.yazar}</p>
     <p><a class="as-baglanti--tek" href={`/${dil}/rss.xml`}>{r.akis}</a></p>
@@ -35,4 +36,4 @@ const yazilar = (await getCollection("blog"))
       }
     </div>
   </div>
-</CizelgeTaban>
+</Taban>

@@ -1,12 +1,12 @@
 ---
-// Ana sayfa: ilk ekran (masa; yalnız söz), ürünler, ilkeler, kurucu notu (kâğıt) ve kapanış (masa).
+// ASDers ana sayfası (genel): ilk ekran (masa; yalnız söz), ürünler, ilkeler, kurucu mektubu ve kapanış (masa).
 // Sayfada iki sütun vardır: geniş ve okuma; hepsi geniş sütunun sol kenarından başlar.
 import Satirlar from "../../components/Satirlar.astro";
 import UrunKarti from "../../components/UrunKarti.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { jsonLd, kurumDugumu, tamBaslik } from "../../lib/seo";
-import { type Dil, dilYollari, eposta, kok, site } from "../../lib/site";
+import { cizelge, cizelgeAcik, type Dil, dilYollari, eposta, kok, site } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
@@ -37,7 +37,9 @@ const veri = jsonLd({
       <h1 class="as-ilk-baslik">{t.ilkEkran.baslik}</h1>
       <p class="as-giris alt">{t.ilkEkran.alt}</p>
       <div class="as-dugmeler">
-        <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#urunler">{t.ilkEkran.dugme1}</a>
+        <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={cizelgeAcik ? cizelge.adres : "#urunler"}>
+          {cizelgeAcik ? t.ilkEkran.dugmeDene : t.ilkEkran.dugme1}
+        </a>
         <a class="as-dugme as-dugme--buyuk" href={iletisim}>{t.ilkEkran.dugme2}</a>
       </div>
     </div>
@@ -73,18 +75,18 @@ const veri = jsonLd({
   <section class="as-bolum ayrik" id="biz">
     <div class="as-sayfa as-sayfa--sola as-yigin as-yigin--genis">
       <h2>{t.biz.baslik}</h2>
-      <div class="mektup as-yigin">
+      <div class="mektup as-kagit as-yigin">
         {t.biz.not.map((paragraf) => <p>{paragraf}</p>)}
+        <ul class="imzalar">
+          {t.biz.imzalar.map((imza) => (
+            <li>
+              <span class="ad">{imza.ad}</span>
+              <span class="as-soluk">{imza.gorev}</span>
+            </li>
+          ))}
+        </ul>
       </div>
       <p class="as-soluk">{t.biz.ad}</p>
-      <ul class="imzalar">
-        {t.biz.imzalar.map((imza) => (
-          <li>
-            <span class="ad">{imza.ad}</span>
-            <span class="as-soluk">{imza.gorev}</span>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 
@@ -175,16 +177,25 @@ const veri = jsonLd({
     border-top: 1px solid var(--as-cizgi);
   }
 
-  /* Not de öbür metinler gibi sade yazıyla (tarz ilkesi "İki yazı tipi"). */
+  /* İmzalı kısa mektup: kâğıt üstünde; yazı öbür metinler gibi sade (tarz ilkesi "İki yazı tipi"). */
   .mektup {
+    padding: var(--as-bosluk-5);
     font-size: var(--as-boy-4);
+  }
+
+  @media (min-width: 44rem) {
+    .mektup {
+      padding: var(--as-bosluk-7);
+    }
   }
 
   .imzalar {
     display: flex;
     flex-wrap: wrap;
     gap: var(--as-bosluk-4) var(--as-bosluk-8);
-    padding: 0;
+    margin: 0;
+    padding: var(--as-bosluk-4) 0 0;
+    border-top: 1px solid var(--as-cizgi);
     list-style: none;
   }
 

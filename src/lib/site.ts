@@ -20,10 +20,11 @@ export interface Urun {
   uygulama: string;
   /** Ürün sayfasına götüren düğmenin sözü. */
   dugme: string;
-  /** Uygulamayı açan düğmenin sözü. */
-  uygulamaDugme: string;
   tanim: string;
+  /** Ne yaptığını anlatan tek cümle. */
   metin: string;
+  /** Kimin için olduğu; ürünün dar kapsamı. */
+  kapsam: string;
   /** Deneme ve lisans koşulu. */
   guven: string;
   /** @asders/tarz içindeki css/urun/<vurgu>.css dosyasının adı. */

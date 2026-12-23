@@ -23,20 +23,6 @@ export const cerceve = {
     lisans: "Lisans",
     yardim: "Yardım",
   },
-  altBilgi: {
-    etiket: "Alt bilgi",
-    imzaOnce: "ASDers Çizelge bir ",
-    imzaSonra: " ürünüdür: bir öğretmen ve idareci ile yazılımcı oğlunun işi.",
-    eskiAd: "Çizelge’nin eski adı Mozaik’ti; dosya adlarında bu adı görürsünüz.",
-    yenilikler: "Yenilikler",
-    rehber: "Rehber",
-    iletisim: "İletişim",
-    destek: "Destek",
-    biz: "ASDers",
-    asders: "Biz kimiz",
-    kunye: "Künye",
-    gizlilik: "Gizlilik",
-  },
   // Yapısal veride programın tarifi.
   programTarifi: yayinda()
     ? "ASDers Çizelge, özel öğretim kursu, dershane, etüt merkezi ve okullar için haftalık ders programını dizer. Tarayıcıda açılır ya da Windows ve Linux’a indirilir."

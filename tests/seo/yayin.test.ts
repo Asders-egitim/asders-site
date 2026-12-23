@@ -122,8 +122,20 @@ describe("simgeler, paylaşım görseli ve yapısal veri (açık hâl)", () => {
     }
   });
 
-  it("paylaşım görselinin tarifi yazılır", () => {
-    expect(sayfa("cizelge")).toMatch(/<meta property="og:image:alt" content="[^"]{20,}"/);
+  it("ürün sayfaları kendi paylaşım görselini ve tarifini taşır, öbürleri ASDers'inkini", () => {
+    const gorsel = (yol: string) =>
+      /<meta property="og:image" content="([^"]+)"/.exec(sayfa(yol))?.[1] ?? "";
+    for (const yol of ["cizelge", "cizelge/lisans", "cizelge/yardim"]) {
+      expect(gorsel(yol), yol).toContain("/_astro/og-cizelge.");
+      expect(sayfa(yol)).toContain('og:image:alt" content="ASDers Çizelge yazısı,');
+    }
+    for (const yol of ["", "iletisim", "rehber"]) {
+      expect(gorsel(yol), yol).toContain("/_astro/og.");
+      expect(sayfa(yol)).toContain('og:image:alt" content="ASDers yazısı,');
+    }
+    expect(
+      existsSync(join(ACIK_KLASOR, gorsel("cizelge").replace(`https://${site.alanAdi}`, ""))),
+    ).toBe(true);
   });
 
   it("ürün ana sayfası programı tarif eder, yayıncıyı ASDers'e bağlar; fiyat ve puan yazmaz", () => {

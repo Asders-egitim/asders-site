@@ -33,7 +33,7 @@ describe("i18n", () => {
     for (const soz of [ana.ilkEkran.baslik, ana.seoBaslik, altBilgi.imza, semaAciklama]) {
       expect(soz).toMatch(/okullar, kurslar ve dershaneler/i);
     }
-    expect(site.urunler[0]?.metin).toContain("seçmeli dersi ve grup bölmesi olmayan okullarda");
+    expect(site.urunler[0]?.kapsam).toContain("seçmeli dersi ve grup bölmesi olmayan okullarda");
   });
 
   it("hiçbir söz bırakılan adı ya da ayrı bir ürün sitesini anmaz", () => {
