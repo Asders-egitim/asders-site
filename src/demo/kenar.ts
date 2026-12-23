@@ -5,11 +5,12 @@ import { gecmisKur, kaydet } from "./cekirdek/gecmis";
 import { ornekHafta } from "./cekirdek/veri";
 import { ciz, havuzuSigdir, toplamSaat } from "./ciz";
 import { bildirimiKapat, cubuguTazele, duyur } from "./cubuk";
+import { geriAlVeOdaklan, izgarayaOdaklan } from "./geri";
 import { gorunumuIzle, gunuGoster, sayfaCevir } from "./gunler";
 import { klavyeyiBagla } from "./klavye";
 import { dizildiMi, parca, type Sahne, sahneKur } from "./sahne";
 import { surukleyiBagla } from "./surukle";
-import { geriAlAdim, vazgec } from "./tasima";
+import { vazgec } from "./tasima";
 import type { HaftaIzleyici } from "./telefon";
 
 const VURGU_MS = 900;
@@ -27,10 +28,6 @@ function gorunumeAl(sahne: Sahne): void {
     window.scrollBy({ top: fark, behavior: azalt ? "instant" : "smooth" });
   }
 }
-
-/** Izgaranın Tab durağı; düğme yok olunca odak oraya geçer. */
-const izgarayaOdaklan = (sahne: Sahne): void =>
-  sahne.gozler.find((g) => g.oge.tabIndex === 0)?.oge.focus({ preventScroll: true });
 
 function programiDiz(sahne: Sahne, klavyeyle: boolean): void {
   const hafta = diz(sahne.gecmis.simdi);
@@ -57,18 +54,6 @@ function bastan(sahne: Sahne): void {
   ciz(sahne);
   havuzuSigdir(sahne);
   duyur(sahne, demoTr.okuyucu.bosaldi);
-}
-
-/** Geri alınca basılan düğme yok olabilir: odak ızgaraya, hafta boşaldıysa "Programı diz"e geçer. */
-function geriAlVeOdaklan(sahne: Sahne): void {
-  vazgec(sahne);
-  geriAlAdim(sahne);
-  if (dizildiMi(sahne)) {
-    izgarayaOdaklan(sahne);
-  } else {
-    havuzuSigdir(sahne);
-    parca(sahne, "dugme").focus({ preventScroll: true });
-  }
 }
 
 function dugmeleriBagla(sahne: Sahne): void {

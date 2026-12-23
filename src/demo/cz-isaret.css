@@ -101,7 +101,7 @@
 }
 
 :root[data-tema="koyu"] .sahne[data-tutuyor] .cz-izgara tbody tr:not([data-etkin]) .cz-kart {
-  background: color-mix(in srgb, var(--cz-renk) 72%, var(--cz-paper));
+  background: color-mix(in srgb, var(--cz-renk) 84%, var(--cz-paper));
 }
 
 /* Üstte yapışan çubuk odaklanan gözü örtmesin. */

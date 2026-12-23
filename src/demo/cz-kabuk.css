@@ -14,6 +14,7 @@
   --cz-cubuk-boy: 4rem;
   --cz-havuz-boy: 9rem;
   --cz-kart-en: 12.5rem;
+  --cz-aralik-en: 2.25em;
 
   position: relative;
   border-radius: inherit;
@@ -191,7 +192,7 @@
 }
 
 .cz-gunler b {
-  min-width: 4.2em;
+  min-width: var(--cz-aralik-en);
   text-align: center;
   font-weight: 700;
 }
@@ -199,7 +200,8 @@
 .cz-gizli-sayi {
   margin-inline-start: auto;
   color: var(--cz-muted);
-  font-size: calc(0.9231 * var(--cz-rem));
+  font-size: min(calc(0.9231 * var(--cz-rem)), 1.125rem);
+  text-align: end;
 }
 
 /* ------------------------------------------------ kutunun genişliği */
@@ -221,6 +223,7 @@
 @container cz (min-width: 43rem) {
   .cz {
     --cz-gun: 3;
+    --cz-aralik-en: 4.2em;
   }
 }
 

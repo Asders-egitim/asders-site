@@ -5,9 +5,10 @@ import { demoTr } from "../i18n/tr/cizelge/demo";
 import { birakmaSonucu } from "./cekirdek/birak";
 import { gozdeki } from "./cekirdek/kurallar";
 import { cubuguTazele, cubukYaz } from "./cubuk";
+import { geriAlVeOdaklan } from "./geri";
 import { gunuGoster } from "./gunler";
 import { dizildiMi, type Goz, ogeninGozu, type Sahne } from "./sahne";
-import { birak, geriAlAdim, hedefle, tut, tutulanDers, vazgec } from "./tasima";
+import { birak, hedefle, tut, tutulanDers, vazgec } from "./tasima";
 
 /** Bir günde kaç göz var: üç iki saatlik yer ve son saat. */
 const GUNDEKI_GOZ = 4;
@@ -102,7 +103,7 @@ function belgeTusu(sahne: Sahne, olay: KeyboardEvent): void {
   if (olay.key === "Escape" && sahne.tutulan) {
     vazgec(sahne);
   } else if (geri && !yazida && dizildiMi(sahne)) {
-    geriAlAdim(sahne);
+    geriAlVeOdaklan(sahne);
   } else {
     return;
   }

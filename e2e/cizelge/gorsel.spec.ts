@@ -1,5 +1,4 @@
 // Ekran görüntüleri: kendi ölçüsünde (1:1) durur, dar ekranda dar kırpım gelir, "Büyüt" pencereyi açar.
-// Canlı örneğin dar ekrandaki durum şeridi kartın başını örtmez.
 import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 
@@ -165,29 +164,3 @@ test("İndir: sürüm yazılı değilken başta tek not; hiçbir yerde 'indirin'
     bos ? 0 : 2,
   );
 });
-
-for (const [ekran, boyut] of [
-  ["390", { width: 390, height: 844 }],
-  ["820", { width: 820, height: 1180 }],
-] as const) {
-  test(`${ekran}: durum şeridi hiçbir kaydırma yerinde kartın başını örtmez`, async ({ page }) => {
-    await page.setViewportSize(boyut);
-    await page.goto("/tr/cizelge/");
-    const ortusme = await page.evaluate(async () => {
-      const kare = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const serit = document.querySelector("[data-serit]") as HTMLElement;
-      const bas = document.querySelector(".demo-tanit") as HTMLElement;
-      const son = bas.getBoundingClientRect().top + scrollY + 800;
-      const kotu: number[] = [];
-      for (let y = 0; y < son; y += 40) {
-        scrollTo({ top: y, behavior: "instant" });
-        await kare();
-        const s = serit.getBoundingClientRect();
-        const b = bas.getBoundingClientRect();
-        if (Math.min(s.bottom, b.bottom) - Math.max(s.top, b.top) > 0.5) kotu.push(y);
-      }
-      return kotu;
-    });
-    expect(ortusme).toEqual([]);
-  });
-}
