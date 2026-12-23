@@ -14,7 +14,12 @@
   // Değişkenler sır değildir. SECRET'lar (değer depoda YOK; `wrangler secret put <AD>`, yerelde .dev.vars):
   //   CONTACT_TO            iletişim mesajlarının gideceği, Email Routing'de DOĞRULANMIŞ adres
   //   TURNSTILE_SECRET_KEY  Cloudflare Turnstile gizli anahtarı
-  "vars": { "ENVIRONMENT": "production", "ALAN_ADI": "asders.net", "ANA_DIL": "tr" },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "ALAN_ADI": "asders.net",
+    "ANA_DIL": "tr",
+    "HTTPS_ZORLA": "evet"
+  },
   // E-posta: Cloudflare Email Routing `send_email` bağlaması (alıcı CONTACT_TO; gönderen alan adı etkin olmalı).
   "send_email": [{ "name": "CONTACT_EMAIL" }],
   // Hız sınırı: IP başına dakikada 5 gönderim. Workers Rate Limiting isolate'lar/konumlar arası kesin
@@ -24,5 +29,8 @@
   ],
   "observability": { "enabled": true, "head_sampling_rate": 1 },
   // Yayın alan adı (site.config.json alanAdi ile aynı). Alan adı Cloudflare'de bu hesapta olmalı.
-  "routes": [{ "pattern": "asders.net", "custom_domain": true }]
+  "routes": [
+    { "pattern": "asders.net", "custom_domain": true },
+    { "pattern": "www.asders.net", "custom_domain": true }
+  ]
 }

@@ -5,6 +5,8 @@ export interface Env {
   ENVIRONMENT?: string;
   /** Yayın alan adı (wrangler vars; gönderen adresinin alan kısmı). */
   ALAN_ADI: string;
+  /** "evet" ise http istekleri https'e çevrilir (wrangler vars; yerel `wrangler dev` için "hayir" verilir). */
+  HTTPS_ZORLA?: string;
   /** Ana dil (wrangler vars; form dönüş adresi için). */
   ANA_DIL: string;
   /** Cloudflare Email Routing `send_email` bağlaması (doğrulanmış alıcıya gönderir). */

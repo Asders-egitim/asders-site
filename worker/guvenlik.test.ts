@@ -99,3 +99,21 @@ describe("Worker yanıtları", () => {
     expect(y.headers.has("set-cookie")).toBe(false);
   });
 });
+
+describe("asıl adres", () => {
+  const ortam = { ANA_DIL: "tr", ALAN_ADI: "asders.net", HTTPS_ZORLA: "evet" } as unknown as Env;
+  it("http isteği https'e, www isteği ön eksiz adrese 301 ile gider; başlıklar yazılır", async () => {
+    const http = await worker.fetch(new Request("http://asders.net/tr/iletisim/"), ortam);
+    expect(http.status).toBe(301);
+    expect(http.headers.get("location")).toBe("https://asders.net/tr/iletisim/");
+    expect(http.headers.get("strict-transport-security")).toBeTruthy();
+    const www = await worker.fetch(new Request("https://www.asders.net/"), ortam);
+    expect(www.status).toBe(301);
+    expect(www.headers.get("location")).toBe("https://asders.net/");
+  });
+  it("asıl adresteki kök istek yine ana dile gider", async () => {
+    const y = await worker.fetch(new Request("https://asders.net/"), ortam);
+    expect(y.status).toBe(301);
+    expect(y.headers.get("location")).toBe("/tr/");
+  });
+});

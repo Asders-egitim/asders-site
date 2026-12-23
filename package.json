@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "wrangler dev --local",
+    "preview": "wrangler dev --local --var HTTPS_ZORLA:hayir",
     "kur": "npm ci --ignore-scripts && npx lefthook install",
     "kontrol": "node scripts/kontrol.ts kapi iz mimari lint tip tipler:kontrol uzunluk kopya sinir is-akisi araclar olu-kod build test kuru",
     "iz": "node iz/cli.ts defter-dogrula iz/defter.jsonl",

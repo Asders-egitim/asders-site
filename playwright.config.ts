@@ -13,7 +13,7 @@ export default defineConfig({
   use: { baseURL: `http://127.0.0.1:${port}`, trace: "retain-on-failure" },
   projects: [{ name: "chromium", use: { browserName: "chromium" } }],
   webServer: {
-    command: `npx wrangler dev --local --port ${port} --ip 127.0.0.1`,
+    command: `npx wrangler dev --local --var HTTPS_ZORLA:hayir --port ${port} --ip 127.0.0.1`,
     url: `http://127.0.0.1:${port}/saglik`,
     reuseExistingServer: false,
     timeout: 120_000,
