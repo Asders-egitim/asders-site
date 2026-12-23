@@ -71,7 +71,7 @@ const veri = jsonLd({
         {t.biz.imzalar.map((imza) => (
           <li>
             <span class="ad">{imza.ad}</span>
-            <span class="as-soluk">{imza.gorev}</span>
+            {"gorev" in imza && <span class="as-soluk">{imza.gorev}</span>}
           </li>
         ))}
       </ul>

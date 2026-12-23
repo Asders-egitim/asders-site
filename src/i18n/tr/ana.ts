@@ -5,10 +5,10 @@
 export const ana = {
   seoBaslik: "Kurs, dershane ve etüt merkezleri için yazılım",
   seoAciklama:
-    "ASDers’i bir dershane sahibi ile yazılımcı oğlu kurdu. Kurs, dershane ve etüt merkezleri için bilgisayar programları yapıyoruz. İlk ürünümüz ASDers Çizelge.",
+    "ASDers’i baba oğul kurduk. Kurs, dershane ve etüt merkezleri için bilgisayar programları yapıyoruz. İlk ürünümüz ASDers Çizelge.",
   ilkEkran: {
     baslik: "Kurs, dershane ve etüt merkezleri için bilgisayar programları",
-    alt: "Biz baba oğuluz: biri dershane sahibi, öbürü yazılımcı. İlk ürünümüz ASDers Çizelge: haftalık ders programını dizer.",
+    alt: "Biz baba oğuluz. İlk ürünümüz ASDers Çizelge: haftalık ders programını dizer.",
     dugme1: "Ürünlere bakın",
     dugme2: "Bize yazın",
   },
@@ -84,16 +84,13 @@ export const ana = {
     baslik: "Biz kimiz",
     // İki kurucu bu notu henüz onaylamadı; onaysız yayımlanmaz (RISKS.md).
     not: [
-      "ASDers’i bir dershane sahibi ile yazılımcı oğlu kurdu: Adem Semiz ve Alparslan Semiz.",
+      "ASDers’i baba oğul kurduk: Adem Semiz ve Alparslan Semiz.",
       "Dershanede her dönem başında aynı iş masaya gelir: haftalık ders programı. Bir öğretmenin günü değişir, yerleşmiş dersler oynar. İlk ürünümüz ASDers Çizelge’yi bu iş için yaptık.",
       "Dershanenin işi okulunkinden ayrıdır: hafta sonu ders vardır, öğretmen başka kurumda da çalışır.",
       "Bize yazarsanız mesajınızı Alparslan Semiz yanıtlar.",
     ],
     ad: "ASDers adı kurucuların baş harflerinden ve “ders” sözünden gelir.",
-    imzalar: [
-      { ad: "Adem Semiz", gorev: "Dershane sahibi" },
-      { ad: "Alparslan Semiz", gorev: "Yazılımcı" },
-    ],
+    imzalar: [{ ad: "Adem Semiz" }, { ad: "Alparslan Semiz", gorev: "Yazılımcı" }],
   },
   yaz: {
     baslik: "Bize yazın",
