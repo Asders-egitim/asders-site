@@ -1,10 +1,10 @@
 ---
-// ASDers iletişim formunun başına, ürün sayfaları açıkken eklenen alanlar: konu seçimi, "Lisans ve fiyat"
-// seçilince Lisans formuna bağlantı, "Kullanırken takıldım" seçilince iki ek soru (CSS :has). Betik
-// kapalıyken ek sorular hep açıktır: `?konu=` okunamaz.
+// ASDers iletişim formunun başına, ürün sayfaları açıkken eklenen alanlar: üründen gelene dönüş bağlantısı,
+// konu seçimi, "Lisans ve fiyat" seçilince Lisans formuna bağlantı, "Kullanırken takıldım" seçilince iki ek
+// soru (CSS :has). Betik kapalıyken ek sorular hep açıktır: `?konu=` okunamaz.
 import Alan from "@asders/tarz/astro/Alan.astro";
 import { ceviri } from "../../i18n";
-import type { Dil } from "../../lib/site";
+import { cizelge, type Dil } from "../../lib/site";
 
 interface Props {
   dil: Dil;
@@ -12,9 +12,20 @@ interface Props {
 
 const { dil } = Astro.props;
 const i = ceviri(dil).cizelge.iletisim;
-const konular = Object.entries(i.konular);
+const ek = ceviri(dil).iletisim;
+const k = i.konular;
+// Değerler Worker'ın tanıdıklarıdır (worker/core/mesaj.ts).
+const konular: [string, string][] = [
+  ["", k[""]],
+  ["lisans", k.lisans],
+  ["uyar", ek.urunKonulari.uyar],
+  ["takildim", k.takildim],
+  ["cizelge", ek.urunKonulari.cizelge],
+  ["baska", k.baska],
+];
 const yerler = Object.entries(i.takildim.yerler);
 ---
+<p class="donus" data-donus hidden><a class="as-baglanti--tek" href={cizelge.adres}>{ek.donus}</a></p>
 <Alan ad="konu" kimlik="iletisim-konu" etiket={i.konu} tur="secim" secenekler={konular} denetim="metin" bos={i.konuHatasi} />
 <p class="lisans-notu">
   {i.lisansNotu}
@@ -26,8 +37,8 @@ const yerler = Object.entries(i.takildim.yerler);
 </div>
 
 <script>
-  // İki küçük iş: adresteki `?konu=` seçimi (ör. Yardım'daki "Bize yazın") ve yalnız "takıldım" konusunda
-  // görünen yardım sözünün alana bağlanması.
+  // Üç küçük iş: adresteki `?konu=` seçimi (ör. Yardım'daki "Bize yazın"), üründen gelene dönüş bağlantısı ve
+  // yalnız "takıldım" konusunda görünen yardım sözünün alana bağlanması.
   const konu = document.getElementById("iletisim-konu") as HTMLSelectElement | null;
   const mesaj = document.getElementById("iletisim-mesaj");
   const YARDIM = "iletisim-mesaj-yardim";
@@ -42,7 +53,11 @@ const yerler = Object.entries(i.takildim.yerler);
   }
 
   const istenen = new URLSearchParams(location.search).get("konu");
-  if (konu && istenen && [...konu.options].some((o) => o.value === istenen)) konu.value = istenen;
+  if (konu && istenen && [...konu.options].some((o) => o.value === istenen)) {
+    konu.value = istenen;
+    // "Başka bir konu" dışındaki konular ürün sayfalarından gelir.
+    if (istenen !== "baska") document.querySelector("[data-donus]")?.removeAttribute("hidden");
+  }
   konu?.addEventListener("change", yardimiBagla);
   konu?.form?.addEventListener("reset", () => setTimeout(yardimiBagla));
   yardimiBagla();

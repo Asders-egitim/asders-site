@@ -1,35 +1,67 @@
 ---
-// Gizlilik bildirimi. noindex: sitemap'te yok.
+// Gizlilik bildirimi: içindekiler kartı ve bölüm kartları genişliğe göre bir ile dört sütuna akar (sütun
+// boyları dengelenir; okuma sırası sütun içinde yukarıdan aşağıyadır). noindex: sitemap'te yok.
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
-import { cizelgeAcik, type Dil, dilYollari, epostaIle } from "../../lib/site";
+import { cizelgeAcik, type Dil, dilYollari, eposta, epostaIle } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
+const sayfa = ceviri(dil).gizlilik;
 // Ürün sayfaları açıkken lisans formu ve uygulama da anlatılır.
-const t = cizelgeAcik ? ceviri(dil).cizelge.gizlilik : ceviri(dil).gizlilik;
-const bolumler: readonly { baslik: string; metin: string; maddeler?: readonly string[] }[] = t.bolumler;
+const t = cizelgeAcik ? ceviri(dil).cizelge.gizlilik : sayfa;
+const liste: readonly { baslik: string; metin: string; maddeler?: readonly string[] }[] = t.bolumler;
+const bolumler = liste.map((b, sira) => ({ ...b, kimlik: `bolum-${sira + 1}` }));
+const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
 ---
 
-<Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
+<Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={aciklama}>
   <div class="as-sayfa-basi">
-    <div class="as-sayfa as-sayfa--sola as-yigin">
+    <div class="as-sayfa sayfa-ustu">
       <h1>{t.baslik}</h1>
       <p class="as-giris">{t.ozet}</p>
     </div>
   </div>
-  <div class="as-akis">
-    <div class="as-sayfa as-sayfa--sola">
-      {bolumler.map((b) => (
-        <section class="as-yigin">
-          <h2>{b.baslik}</h2>
-          <p>{epostaIle(b.metin)}</p>
-          {b.maddeler && <ul>{b.maddeler.map((m) => <li>{m}</li>)}</ul>}
-        </section>
-      ))}
-      <section>
-        <p class="as-soluk">{t.tarih}</p>
-      </section>
+  <section class="as-bolum ustsuz">
+    <div class="as-sayfa">
+      <div class="gizlilik">
+        <div class="as-kagit as-kagit--duz as-yigin">
+          <nav aria-label={sayfa.icindekiler}>
+            <ul class="bag-listesi">
+              {bolumler.map((b) => (
+                <li><a class="as-baglanti--tek" href={`#${b.kimlik}`}>{b.baslik}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <p>{sayfa.soru}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></p>
+          <p class="as-soluk">{t.tarih}</p>
+        </div>
+        {bolumler.map((b) => (
+          <div class="as-kagit as-yigin" id={b.kimlik}>
+            <h2 class="kart-basligi">{b.baslik}</h2>
+            <p>{epostaIle(b.metin)}</p>
+            {b.maddeler && <ul>{b.maddeler.map((m) => <li>{m}</li>)}</ul>}
+          </div>
+        ))}
+      </div>
     </div>
-  </div>
+  </section>
 </Taban>
+
+<style>
+  .gizlilik {
+    columns: 28rem;
+    column-gap: var(--as-bosluk-5);
+  }
+
+  .gizlilik > div {
+    break-inside: avoid;
+    margin-block-end: var(--as-bosluk-5);
+  }
+
+  p,
+  li {
+    max-width: none;
+    overflow-wrap: break-word;
+  }
+</style>

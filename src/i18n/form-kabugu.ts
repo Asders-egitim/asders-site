@@ -20,7 +20,7 @@ export function kabukOzellikleri(dil: Dil) {
       balKovasi,
       denetimBekleniyor: form.denetimBekleniyor,
       denetimTamamlanmadi: form.denetimTamamlanmadi,
-      jsGerekli: doldur(jsGerekli, { eposta }),
+      jsGerekli: `${doldur(jsGerekli, { eposta })} ${ceviri(dil).iletisim.betiksiz.lisans}`,
       // Gönder'in hemen üstündeki söz: yazmak sipariş değildir.
       bilgi: lisans.istek.not,
     },

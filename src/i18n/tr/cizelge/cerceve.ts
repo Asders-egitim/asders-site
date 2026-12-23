@@ -16,6 +16,11 @@ export const cerceve = {
     ileti: "ASDers Çizelge, haftalık ders programı: https://asders.net/tr/cizelge/",
     kopyalandi: "Bağlantı kopyalandı. Kendinize bir mesaj ya da e-posta açıp oraya yapıştırın.",
   },
+  /** Rehber yazılarının sonundaki ortak çağrı (components/RehberSonu.astro). */
+  rehberSonu: {
+    cumle: "ASDers Çizelge bu programı sizin kurallarınızla dizer.",
+    dene: "Örnek haftayı deneyin",
+  },
   gezinti: {
     etiket: "Ana gezinti",
     ozellikler: "Özellikler",

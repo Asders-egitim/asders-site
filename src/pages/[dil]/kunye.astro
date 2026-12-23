@@ -1,5 +1,6 @@
 ---
-// Künye: metin ve yapılandırmadaki yasal adres (açık adres gelene kadar yalnız ülke). noindex: sitemap'te yok.
+// Künye: kim sorumlu (yapılandırmadaki yasal adresle; açık adres gelene kadar yalnız ülke), nasıl ulaşılır ve
+// ilgili sayfalar; üç kart yan yana. noindex: sitemap'te yok.
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { type Dil, dilYollari, eposta, site } from "../../lib/site";
@@ -11,31 +12,51 @@ const t = ceviri(dil).kunye;
 
 <Taban dil={dil} yol="kunye/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
   <div class="as-sayfa-basi">
-    <div class="as-sayfa as-sayfa--sola">
+    <div class="as-sayfa sayfa-ustu">
       <h1>{t.baslik}</h1>
+      <p class="as-giris">{t.not}</p>
     </div>
   </div>
-  <div class="as-akis">
-    <div class="as-sayfa as-sayfa--sola">
-      <section class="as-yigin as-yigin--genis">
-        <dl class="as-yigin as-yigin--genis">
-          <div>
-            <dt>{t.sunan}</dt>
-            <dd>{t.sunanDeger}</dd>
+  <section class="as-bolum ustsuz">
+    <div class="as-sayfa">
+      <div class="kartlar">
+        <div class="as-kagit as-kagit--duz">
+          <dl class="as-yigin">
+            <div>
+              <dt>{t.sunan}</dt>
+              <dd>{t.sunanDeger}</dd>
+            </div>
+            <div>
+              <dt>{t.ulke}</dt>
+              <dd>{site.yasal.adres}</dd>
+            </div>
+            <div>
+              <dt>{t.eposta}</dt>
+              <dd><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="as-kagit as-yigin">
+          <h2 class="kart-basligi">{t.ulasBaslik}</h2>
+          <p><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></p>
+          <div class="as-dugmeler">
+            <a class="as-dugme as-dugme--birincil" href={`/${dil}/iletisim/`}>{t.ulasDugme}</a>
           </div>
-          <div>
-            <dt>{t.ulke}</dt>
-            <dd>{site.yasal.adres}</dd>
-          </div>
-          <div>
-            <dt>{t.eposta}</dt>
-            <dd><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></dd>
-          </div>
-        </dl>
-        <p>{t.not}</p>
-      </section>
+        </div>
+        <div class="as-kagit as-kagit--duz as-yigin">
+          <h2 class="kart-basligi">{t.ilgiliBaslik}</h2>
+          <ul class="bag-listesi">
+            {t.ilgili.map((b) => (
+              <li>
+                <a class="as-baglanti--tek" href={`/${dil}/${b.yol}`}>{b.ad}</a>
+                <p>{b.soz}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 </Taban>
 
 <style>
