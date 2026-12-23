@@ -29,8 +29,8 @@ tutarlılığı ve sitemap tarihleri hiçbir kapıda yoktu.
 - **Yasal sayfalar:** Impressum ve Datenschutz yalnız `site.config.json` (`copier`: `site_sorumlu`, `site_adres`)
   alanlarını kullanır. Şablonda gerçek kişi bilgisi yoktur; öntanım `‹...›` yer tutucusudur ve
   `scripts/mimari_denetim.py` bunu kırmızı sayar. Metinler genel bir başlangıçtır, hukuki danışmanlık değildir.
-- **Analitik:** yalnız `PUBLIC_CF_ANALYTICS_TOKEN` derleme değişkeni doluysa harici Cloudflare Web Analytics
-  betiği eklenir (çerezsiz); CSP buna izin verir (ADR 0004). Boşsa hiçbir analitik yüklenmez.
+- **Analitik:** yoktur. Ziyaret sayımı yapılmaz, CSP ölçüm kaynağına izin vermez (ADR 0004); eklenecekse
+  gizlilik metni ve CSP birlikte değişir. (Şablonun `PUBLIC_CF_ANALYTICS_TOKEN` yolu bu üründe kullanılmıyor.)
 - **SEO testi:** `tests/seo/dist.test.ts` derlenmiş `dist/` içinde her indekslenen sayfada canonical, hreflang
   (+ x-default ve hedeflerin varlığı), `title` ve `description` sınırı (`esikler.toml`: `seo_title`,
   `seo_aciklama`), og:image dosyası ve geçerli JSON-LD'yi; sitemap'te noindex sayfa olmadığını ve her

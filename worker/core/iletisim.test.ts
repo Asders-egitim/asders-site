@@ -102,6 +102,17 @@ describe("ayristir", () => {
     expect(ayristir({ ...gecerliHam, adres: "123 45 67" }, "tr").tur).toBe("tamam");
   });
 
+  it("e-posta alanına ikinci adres ya da görünen ad sığdırılamaz", () => {
+    for (const adres of ['a,"x";b@kotu.example', "a@b.example,c@d.example", "a<b@c.example>"]) {
+      const a = ayristir({ ...gecerliHam, adres }, "tr");
+      expect(a.tur === "gecersiz" && a.alanlar, adres).toEqual(["iletisim-yanlis"]);
+    }
+  });
+
+  it("telefon 40 karakterle sınırlıdır", () => {
+    expect(ayristir({ ...gecerliHam, adres: `0${" 1".repeat(30)}` }, "tr").tur).toBe("gecersiz");
+  });
+
   it("sınırları aşan alanlar geçersizdir; kurum kırpılır; sınırdaki değerler geçerlidir", () => {
     const uzun = ayristir({ ...gecerliHam, ad: "a".repeat(101), mesaj: "m".repeat(5001) }, "tr");
     expect(uzun.tur === "gecersiz" && uzun.alanlar).toEqual(["ad", "uzun"]);
@@ -127,26 +138,42 @@ describe("ayristir", () => {
 });
 
 describe("epostaMesaji", () => {
-  it("alanları gövdeye koyar ve yanıt adresini taşır", () => {
+  it("alanları gövdeye koyar, uyarıyla başlar ve yanıt adresini taşır", () => {
     const m = epostaMesaji({ ...girdi(), kurum: "Deneme Dershanesi" });
-    expect(m.konu).toBe("İletişim formu: Ayşe");
+    expect(m.konu).toBe("İletişim formu (ASDers)");
+    expect(m.metin).toMatch(/^Siteden gelen yabancı ileti\./);
+    expect(m.metin).toContain("Ad: Ayşe\n");
     expect(m.metin).toContain("Kurum: Deneme Dershanesi");
     expect(m.metin).toContain("Dönüş adresi: ayse@example.com");
     expect(m.metin).toContain(gecerliHam.mesaj);
     expect(m.yanitAdresi).toBe("ayse@example.com");
   });
 
-  it("başlık enjeksiyonu: satır sonları konuda ve gövde başında boşluğa çevrilir", () => {
+  it("konu satırı kullanıcının yazdığını taşımaz: ne ad ne kurum ne bağlantı", () => {
+    const ad = "Kampanya https://kotu.example/x";
+    const m = epostaMesaji({ ...girdi(), ad, kurum: "www.kotu.example" });
+    expect(m.konu).toBe("İletişim formu (ASDers)");
+    expect(m.metin).toContain(`Ad: ${ad}`);
+  });
+
+  it("başlık enjeksiyonu: satır sonları gövde başında boşluğa çevrilir", () => {
     const m = epostaMesaji({ ...girdi(), ad: "A\r\nBcc: x", adres: "a@b.example\nBcc: y" });
-    expect(m.konu).not.toMatch(/[\r\n]/);
     expect(m.yanitAdresi).toBeUndefined();
+    expect(m.metin).toContain("Ad: A Bcc: x\n");
     expect(m.metin).toContain("Dönüş adresi: a@b.example Bcc: y");
   });
 
-  it("denetim ve biçim karakterleri konudan ve gövde başından silinir", () => {
-    const m = epostaMesaji({ ...girdi(), ad: "A\u202Egpj\u2028exe\u0007\u200B" });
-    expect(m.konu).toBe("İletişim formu: Agpj exe");
+  it("yön değiştiren ve denetim karakterleri ad, kurum ve mesajdan silinir; satır sonu kalır", () => {
+    const m = epostaMesaji({
+      ...girdi(),
+      ad: "A\u202Egpj\u2028exe\u0007\u200B",
+      kurum: "Ku\u202Erum",
+      mesaj: "bir\r\niki\u0007\u202E",
+    });
     expect(m.metin).toContain("Ad: Agpj exe\n");
+    expect(m.metin).toContain("Kurum: Kurum\n");
+    expect(m.metin).toContain("bir\niki\n");
+    for (const k of ["\u202E", "\u200B", "\u0007", "\r"]) expect(m.metin).not.toContain(k);
   });
 
   it("telefon yanıt adresi olmaz, gövdede durur", () => {
@@ -154,10 +181,6 @@ describe("epostaMesaji", () => {
     expect(m.yanitAdresi).toBeUndefined();
     expect(m.metin).toContain("Dönüş adresi: 0532 000 00 00");
     expect(m.metin).not.toContain("Kurum:");
-  });
-
-  it("konu 150 karakterle sınırlıdır", () => {
-    expect(epostaMesaji({ ...girdi(), ad: "x".repeat(100) }).konu.length).toBeLessThanOrEqual(150);
   });
 });
 

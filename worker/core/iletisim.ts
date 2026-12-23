@@ -1,6 +1,15 @@
 // İletişim formu çekirdeği (saf): ayrıştırma, honeypot, doğrulama, hız sınırı ve gönderim sırası.
 // G/Ç yok: Turnstile, e-posta ve hız sınırı PORT arkasındadır (adaptörler worker/iletisim/adaptorler.ts).
-import { adHatasi, adresHatasi, epostaMi, mesajHatasi, metin, SINIRLAR, tekSatir } from "./alanlar";
+import {
+  adHatasi,
+  adresHatasi,
+  cokSatir,
+  epostaMi,
+  mesajHatasi,
+  metin,
+  SINIRLAR,
+  tekSatir,
+} from "./alanlar";
 import { hizAnahtari } from "./hiz";
 
 export type Dil = "tr";
@@ -78,12 +87,17 @@ export function ayristir(ham: Record<string, unknown>, anaDil: Dil): Ayristirma 
   };
 }
 
+// Konu satırı kendi adresimizden gider: kullanıcının yazdığı hiçbir şey (ad, kurum, bağlantı) girmez.
+const KONU = "İletişim formu (ASDers)";
+const UYARI = "Siteden gelen yabancı ileti. Bağlantılara tıklamadan önce göndereni doğrulayın.";
+
 export function epostaMesaji(girdi: IletisimGirdisi): EpostaMesaji {
   const adres = tekSatir(girdi.adres);
   const kurum = girdi.kurum === undefined ? "" : `Kurum: ${tekSatir(girdi.kurum)}\n`;
+  const alanlar = `Ad: ${tekSatir(girdi.ad)}\n${kurum}Dönüş adresi: ${adres}`;
   return {
-    konu: `İletişim formu: ${tekSatir(girdi.ad)}`.slice(0, 150),
-    metin: `Ad: ${tekSatir(girdi.ad)}\n${kurum}Dönüş adresi: ${adres}\n\n${girdi.mesaj}\n`,
+    konu: KONU,
+    metin: `${UYARI}\n\n${alanlar}\n\n${cokSatir(girdi.mesaj)}\n`,
     // Telefon numarası yanıt adresi olamaz.
     yanitAdresi: epostaMi(adres) ? adres : undefined,
   };
@@ -98,7 +112,7 @@ async function dogrula(
   try {
     return await turnstile.dogrula(girdi.jeton, ip);
   } catch {
-    return undefined; // Turnstile'a ulaşılamadı: kullanıcı hatası değil, geçici hata
+    return undefined; // Turnstile'a ulaşılamadı: geçici hata (nedeni adaptör günlüğe yazar)
   }
 }
 
@@ -115,7 +129,7 @@ export async function iletisimIsle(
   try {
     await portlar.postaci.gonder(epostaMesaji(girdi));
   } catch {
-    return { durum: "hata" };
+    return { durum: "hata" }; // nedeni adaptör günlüğe yazar (worker/iletisim/adaptorler.ts)
   }
   return { durum: "gonderildi" };
 }

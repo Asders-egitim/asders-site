@@ -12,7 +12,7 @@ dershane ve okul yöneticileridir; bütün metin Türkçedir. Yol adları yayın
 ## Karar
 
 - **Yalnız Türkçe yayınlanır.** `diller: ["tr"]`, `en.ts` ve `de.ts` silindi, Worker dil listesi tek dildir, dil
-  seçici çizilmez. Sayfalar `/tr/...` altında kalır (ikinci dil gelirse adres taşınmaz); kök `/` Worker'da 302
+  seçici çizilmez. Sayfalar `/tr/...` altında kalır (ikinci dil gelirse adres taşınmaz); kök `/` Worker'da 301
   ile `/tr/` adresine gider.
 - **Yol adları:** `impressum` -> `kunye`, `datenschutz` -> `gizlilik` (ikisi de `noindex`, haritada yok).
 - **Sözler bölüm dosyalarında:** `src/i18n/tr.ts` yalnız birleştirir, metin `src/i18n/tr/<bolum>.ts` içindedir.

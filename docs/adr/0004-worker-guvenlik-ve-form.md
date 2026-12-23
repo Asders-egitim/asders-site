@@ -16,8 +16,7 @@ yayınlamadan mesaj almak, gizliliği (adres toplayıcılar) ve operasyonu (SMTP
   `object-src 'none'`, `base-uri 'none'`), HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`,
   `Permissions-Policy`, COOP. `Set-Cookie` her zaman atılır: site çerezsizdir. Script ve stil yalnız `'self'`
   kaynaklıdır (satır içi yok; Astro ayarı ADR 0002). Turnstile (`challenges.cloudflare.com`: script, frame,
-  connect) ve isteğe bağlı Cloudflare Web Analytics (`static.cloudflareinsights.com`, `cloudflareinsights.com`)
-  izinlidir; analitik token'ı yoksa kullanılmaz (ADR 0003).
+  connect) izinlidir; başka dış kaynak yoktur, ölçüm yapılmaz (ADR 0003).
 - **Form ucu `POST /api/iletisim`:** saf çekirdek `worker/core/iletisim.ts` (ayrıştırma, honeypot, doğrulama,
   sıra: hız sınırı -> Turnstile -> gönderim) üç porta bağlıdır: `TurnstileDogrulayici`, `Postaci`, `HizSiniri`.
   Adaptörler `worker/iletisim/adaptorler.ts` içindedir: Turnstile `siteverify` (`fetch`), Email Routing
@@ -32,6 +31,21 @@ yayınlamadan mesaj almak, gizliliği (adres toplayıcılar) ve operasyonu (SMTP
   ama gönderim doğrulama hatasıyla döner. Sayfadaki `noscript` notu bunu söyler.
 - **Testler:** `@cloudflare/vitest-plugin` (workerd, ağ yok): Turnstile ve e-posta sahte, hız sınırı bağlamasının
   sahtesi; çekirdek ayrıca saf birim testlidir (kapsama eşiği `worker/core/` için).
+
+## Sertleştirme (2026-12-23)
+
+Kurallar derzaman-site ile aynıdır; iki depo aynı şablondan çıktı.
+
+- **Uzunluk düzenli ifadeden önce** denetlenir; `content-length` büyükse gövde hiç okunmaz.
+- **E-posta alanı** virgül, noktalı virgül, tırnak ve ayraç kabul etmez (tek alana ikinci adres sığmaz);
+  telefon 7 rakamdan az, 40 karakterden uzun olamaz.
+- **Konu satırı** sabittir (`İletişim formu (ASDers)`): ad, kurum ya da bağlantı taşımaz. Gövde "yabancı ileti"
+  uyarısıyla başlar; satır sonu, denetim ve yön değiştirme karakterleri temizlenir.
+- **Turnstile:** `ENVIRONMENT=production` iken yanıttaki `hostname` `ALAN_ADI` olmalıdır.
+- **Hız sınırı anahtarı:** IPv4 tam adres, IPv6 /64 öneki (`worker/core/hiz.ts`).
+- **Hata kaydı:** Turnstile ve e-posta hataları adım, hata adı, varsa kodu ve siteverify durumuyla yazılır; ileti
+  metni ve kullanıcı verisi günlüğe girmez.
+- **Kök `/`** 301 ile `/tr/`'ye gider.
 
 ## Hız sınırı sınırı (best-effort)
 

@@ -1,6 +1,6 @@
 // Kenar testleri (workerd, ağ yok): POST /api/iletisim. Turnstile ve e-posta sahte; hız sınırı Workers
 // Rate Limiting bağlamasının sahtesiyle denenir. JS'siz form gönderimi 303 ile döner.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { IletisimPortlari } from "../core/iletisim";
 import type { Env } from "../env";
 import { hizSiniri, postaci, turnstileDogrulayici } from "./adaptorler";
@@ -165,13 +165,19 @@ describe("reddedilenler", () => {
     expect((await iletisimUcu(istek, env, kur(env))).status).toBe(413);
   });
 
-  it("e-posta gönderimi patlarsa 502", async () => {
-    const { env } = ortam({
-      CONTACT_EMAIL: {
-        send: async () => Promise.reject(new Error("kapalı")),
-      } as unknown as SendEmail,
+  it("e-posta gönderimi patlarsa 502; günlükte adım ve neden var, kişisel veri yok", async () => {
+    const hata = Object.assign(new Error("ayse@example.com reddedildi"), {
+      code: "E_SENDER_NOT_VERIFIED",
     });
+    const { env } = ortam({
+      CONTACT_EMAIL: { send: async () => Promise.reject(hata) } as unknown as SendEmail,
+    });
+    const kayit = vi.spyOn(console, "error").mockImplementation(() => {});
     expect((await iletisimUcu(json(formAlanlari), env, kur(env))).status).toBe(502);
+    expect(kayit.mock.calls).toEqual([
+      ["iletisim: e-posta başarısız (Error, E_SENDER_NOT_VERIFIED)"],
+    ]);
+    kayit.mockRestore();
   });
 
   it("GET 405 (Allow: POST); başka kaynaktan POST 403; çok büyük gövde 413; bozuk JSON 422", async () => {
@@ -242,12 +248,10 @@ describe("adaptörler", () => {
     expect(govde).toContain("remoteip=198.51.100.1");
   });
 
-  it("Turnstile: success false false döner; HTTP hatası fırlatır; remoteip yoksa gönderilmez", async () => {
+  it("Turnstile: success false false döner; remoteip yoksa gönderilmez", async () => {
     expect(await turnstileDogrulayici("S", turnstileFetch(false)).dogrula("J", undefined)).toBe(
       false,
     );
-    const bozuk = turnstileDogrulayici("S", async () => new Response("x", { status: 500 }));
-    await expect(bozuk.dogrula("J", undefined)).rejects.toThrow(/siteverify 500/);
     let govde = "";
     const kaydedici = turnstileDogrulayici("S", async (_g, s) => {
       govde = String(s.body);
@@ -255,6 +259,19 @@ describe("adaptörler", () => {
     });
     await kaydedici.dogrula("J", undefined);
     expect(govde).not.toContain("remoteip");
+  });
+
+  it("Turnstile hatası günlüğe nedeniyle yazılır (HTTP durumu ya da hata adı)", async () => {
+    const kayit = vi.spyOn(console, "error").mockImplementation(() => {});
+    const bozuk = turnstileDogrulayici("S", async () => new Response("x", { status: 500 }));
+    await expect(bozuk.dogrula("J", "198.51.100.1")).rejects.toThrow(/siteverify 500/);
+    const kopuk = turnstileDogrulayici("S", async () => Promise.reject(new TypeError("ağ yok")));
+    await expect(kopuk.dogrula("J", undefined)).rejects.toThrow(TypeError);
+    expect(kayit.mock.calls).toEqual([
+      ["iletisim: turnstile başarısız (Error, siteverify 500)"],
+      ["iletisim: turnstile başarısız (TypeError)"],
+    ]);
+    kayit.mockRestore();
   });
 
   it("canlıda Turnstile başka alan adında çözülmüş belirteci kabul etmez", async () => {
