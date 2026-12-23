@@ -1,4 +1,6 @@
 // Lisans sayfası: deneme, süre bitince, lisans dosyası, kapsam, şubeler ve istek formunun sözleri.
+import { gelecekEki } from "./surum-sozu";
+
 export const lisans = {
   seoBaslik: "Lisans",
   seoAciklama:
@@ -7,6 +9,7 @@ export const lisans = {
   giris:
     "ASDers Çizelge’nin lisansı ücretlidir ve bir yıllıktır. Fiyatı şimdilik sitede belirtmiyoruz. Bize yazın, söyleyelim. Önce 7 gün deneyebilirsiniz.",
   yazinDugme: "Lisans için yazın",
+  icindekiler: "Bu sayfadaki bölümler",
   deneme: {
     baslik: "7 gün nasıl işler?",
     metin:
@@ -35,7 +38,7 @@ export const lisans = {
       "Kaydettiğiniz dosyayı yeniden açmak",
     ],
     uyari:
-      "Süre bitince kaydettiğiniz dosya yalnız yedektir. Excel onu açamaz. Çizelge’de yeniden açmak için süren bir deneme ya da lisans gerekir. Kâğıt, PDF ve Excel çıktınızı süre bitmeden alın.",
+      "Süre bitince kaydettiğiniz dosya yalnız yedektir. Bu dosya Excel dosyası değildir, Excel’de açılmaz. Çizelge’de yeniden açmak için süren bir deneme ya da lisans gerekir. Kâğıt, PDF ve Excel çıktınızı süre bitmeden alın.",
   },
   nedir: {
     baslik: "Lisans nedir?",
@@ -69,12 +72,11 @@ export const lisans = {
     dosya:
       "Her şube, ders programını merkeze dosya olarak gönderebilir. Merkezde “Dosyadan aç…” dosyayı ayrı bir program olarak ekler, öbürlerinin üstüne yazmaz. Bütün şubeler ASDers Çizelge’nin aynı sürümünü kullanmalıdır.",
     sonuc:
-      "Her şube kendi programını yapacaksa Çizelge size uyar. Merkezden yönetim arıyorsanız uymaz.",
+      "Her şube kendi programını yapacaksa Çizelge size uyar. Merkezden yönetim arıyorsanız size uygun değildir.",
   },
   birakirsa: {
     baslik: "ASDers bu işi bırakırsa ne olur?",
-    metin:
-      "Bilgisayara kurulu Çizelge ve “Mozaik.html” dosyası, lisans süreniz boyunca bize bağlanmadan çalışır; lisans internetsiz doğrulanır. Programlarınız kendi bilgisayarınızda durur.",
+    metin: `Bilgisayara kurulu Çizelge ve “Mozaik.html” dosyası${gelecekEki}, lisans süreniz boyunca bize bağlanmadan çalışır; lisans internetsiz doğrulanır. Programlarınız kendi bilgisayarınızda durur.`,
     tarayici:
       "Tarayıcıda açılan sürüm bizim adresimizden gelir; adres kapanırsa çalışacağına söz veremeyiz. Yeni lisans da verilemez: süreniz dolunca programı değiştiremez, yazdıramaz ve kaydettiğiniz dosyayı açamazsınız.",
   },

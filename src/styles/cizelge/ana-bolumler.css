@@ -1,0 +1,210 @@
+/* Ürün ana sayfasında sahnenin altındaki bölümler. Başlıklar aynı sol kenardan başlar; geniş ekranda söz ve
+   görsel, başlık ve metin yan yanadır. Bölüm arası tek ritim: geniş ekranda 64, dar ekranda 40 px. */
+
+.as-bolum.ana-bolum,
+.as-bolum.ana-kapanis {
+  padding-block: var(--as-bosluk-6);
+}
+
+@media (max-width: 39.99rem) {
+  .as-bolum.ana-bolum,
+  .as-bolum.ana-kapanis {
+    padding-block: 1.25rem;
+  }
+}
+
+/* Okuma ölçüsü: satır 80 harfi geçmez. */
+.ana-bolum :is(p, li, dd),
+.ana-kapanis p {
+  max-width: 36rem;
+}
+
+/* Başlık kendi metnine yakın durur. */
+.ana-bolum .as-yigin > h2:first-child:not(:last-child),
+.ana-kapanis .as-yigin > h2:first-child:not(:last-child) {
+  margin-bottom: 0;
+}
+
+/* İki sütun: solda başlık (ya da bir konu), sağda metni (ya da öbür konu). */
+.ana-yanyana {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--as-bosluk-4);
+  align-items: start;
+}
+
+@media (min-width: 60rem) {
+  .ana-yanyana {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--as-bosluk-7);
+  }
+}
+
+/* Söz ve görsel: geniş ekranda yan yana, görsel sütunu tek genişlikte; görsel 1:1 kalır. */
+.ana-ikili {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--as-bosluk-5);
+  align-items: start;
+}
+
+@media (min-width: 70rem) {
+  .ana-ikili {
+    grid-template-columns: minmax(0, 1fr) 40rem;
+    gap: var(--as-bosluk-7);
+  }
+}
+
+/* Üç kâğıt tek satırda (dik tablet de içinde); küçük önizlemeler aynı hizada biter. */
+.ana-kagitlar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--as-bosluk-6);
+}
+
+@media (min-width: 48rem) {
+  .ana-kagitlar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--as-bosluk-4);
+  }
+}
+
+@media (min-width: 60rem) {
+  .ana-kagitlar {
+    gap: var(--as-bosluk-6);
+  }
+}
+
+.ana-cikti {
+  display: flex;
+  flex-direction: column;
+  gap: var(--as-bosluk-2);
+}
+
+/* Dar ekranda alt alta duran kâğıtların çerçevesi tableti doldurup uzamasın. */
+@media (max-width: 47.99rem) {
+  .ana-cikti {
+    max-width: 28rem;
+  }
+}
+
+.ana-cikti > h3 {
+  font-size: var(--as-boy-4);
+}
+
+.ana-cikti > p {
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .ana-cikti > p {
+    flex: 1 1 auto;
+  }
+}
+
+/* Telefonda öğretmen kâğıdı yerine telefondaki PDF; önizleme kısa kalır. */
+.ana-cikti__dar {
+  display: none;
+}
+
+@media (max-width: 39.99rem) {
+  .ana-cikti__genis {
+    display: none;
+  }
+
+  .ana-cikti__dar {
+    display: block;
+  }
+
+  .ana-cikti__dar .ekran .as-aygit--telefon .as-aygit__ic {
+    max-height: 12.5rem;
+  }
+}
+
+.ana-eylem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--as-bosluk-3) var(--as-bosluk-5);
+}
+
+/* Dar ekranda alt alta duran düğmeler aynı genişliktedir. */
+@media (max-width: 39.99rem) {
+  .ana-eylem,
+  .ana-kapanis .as-dugmeler {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 22rem;
+  }
+
+  .ana-eylem > .as-dugme,
+  .ana-kapanis .as-dugmeler > .as-dugme,
+  .ana-eylem > .ana-fare > .as-dugme,
+  .ana-kapanis .as-dugmeler > .ana-fare > .as-dugme {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* "Neyi yapmaz": iki öbek, geniş ekranda iki sütun. */
+.ana-liste {
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+
+.ana-liste li {
+  margin: 0 0 var(--as-bosluk-2);
+  break-inside: avoid;
+}
+
+@media (min-width: 60rem) {
+  .ana-liste {
+    columns: 2;
+    column-gap: var(--as-bosluk-7);
+  }
+}
+
+.ana-liste--sik li {
+  margin-bottom: var(--as-bosluk-1);
+  line-height: var(--as-satir-siki);
+}
+
+.ana-bolum h3 {
+  font-size: var(--as-boy-4);
+}
+
+/* Deneme ve lisans koşulları: üç kısa madde. */
+.ana-kosullar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--as-bosluk-3);
+  margin: 0;
+}
+
+.ana-kosullar dt {
+  font-weight: 600;
+}
+
+.ana-kosullar dd {
+  margin: 0;
+}
+
+/* Telefonda adım numarası başlığın yanında durur: üç adım kısalır. */
+@media (max-width: 39.99rem) {
+  .ana-adimlar .as-adimlar > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--as-bosluk-3);
+  }
+
+  .ana-adimlar .as-adimlar > li::before,
+  .ana-adimlar .as-adimlar h3 {
+    margin: 0;
+  }
+
+  .ana-adimlar .as-adimlar > li > p {
+    grid-column: 1 / -1;
+    margin-block: var(--as-bosluk-2) 0;
+  }
+}

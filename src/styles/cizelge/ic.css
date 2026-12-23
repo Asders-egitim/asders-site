@@ -116,6 +116,25 @@
   max-width: 22rem;
 }
 
+/* Rehber listesi: geniş ekranda üç sütun. */
+@media (min-width: 60rem) {
+  .ic-yazilar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--as-bosluk-7);
+    align-items: start;
+  }
+
+  .as-akis .ic-yazilar > section {
+    padding-top: var(--as-bosluk-5);
+    border-top: 2px solid var(--as-cizgi-koyu);
+  }
+
+  .as-akis .ic-yazilar > section + section {
+    margin-top: 0;
+  }
+}
+
 /* Rehber listesi: başlık ve açıklama birbirine yakın durur. */
 .as-akis .ic-yazilar h2:not(:last-child) {
   margin-block-end: 0;

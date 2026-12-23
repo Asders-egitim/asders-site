@@ -1,20 +1,27 @@
-// Ürünün yapmadıkları. Ana sayfanın "Çizelge neyi yapmaz" listesi ile Yardım'daki "Çizelge neyi yapmaz?"
-// yanıtı aynı sözleri buradan okur.
+// Ürünün yapmadıkları. Ana sayfanın "Çizelge neyi yapmaz" bölümü ile Yardım'daki yanıtlar aynı sözleri
+// buradan okur. İki öbek: biri gerekiyorsa ürün kuruma uygun değildir; öbürü yalnız yapılmayan işlerdir.
 import type { Madde } from "./madde";
 
-export const yapmadiklari: readonly Madde[] = [
-  ["Nöbet listesi", "hazırlamaz."],
+export const uygunDegil: readonly Madde[] = [
   [
     "Grubu bölme ve seçmeli ders",
     "iki sınıfı birleştirmez, bir sınıfı gruplara bölmez, seçmeli ders düzenlemez. Her dersin bir sınıfı, bir öğretmeni olur.",
   ],
   [
+    "Derse göre salon",
+    "odayı derse göre seçmez, her gruba tek derslik yazılır. Laboratuvar, spor salonu, atölye ya da piyano odası aramaz.",
+  ],
+  ["Nöbet listesi", "hazırlamaz."],
+  [
+    "Ortak çalışma",
+    "iki kişi aynı anda çalışamaz. Şubeler tek ekranda toplanmaz; ders programı bir yerden öbürüne dosyayla taşınır.",
+  ],
+];
+
+export const yapmaz: readonly Madde[] = [
+  [
     "Birebir ve telafi",
     "birebir ders için ayrı bir bölümü yoktur. Telafiyi başka güne yazmaz; bir dersi yalnız aynı gün içinde başka saate alırsınız.",
-  ],
-  [
-    "Derslik",
-    "odayı derse göre seçmez, her gruba tek derslik yazılır. Laboratuvar, atölye ya da piyano odası aramaz.",
   ],
   [
     "Ders süresi",
@@ -28,12 +35,11 @@ export const yapmadiklari: readonly Madde[] = [
   ["Ek ders ücreti", "hesaplamaz. “Ay raporu”, kimin kaç kez başkasının dersine girdiğini sayar."],
   ["Başka programlar", "e-Okul’a ya da başka bir uygulamaya bağlanmaz."],
   [
-    "Ortak çalışma",
-    "iki kişi aynı anda çalışamaz. Şubeler tek ekranda toplanmaz; ders programı bir yerden öbürüne dosyayla taşınır.",
-  ],
-  [
     "Mesaj gönderme",
-    "öğretmene ya da veliye kendiliğinden mesaj göndermez. WhatsApp’ta ya da e-postada “Gönder”e siz basarsınız.",
+    "öğretmene ya da veliye kendiliğinden mesaj göndermez; WhatsApp’ı ya da e-postayı açar.",
   ],
   ["Telefon uygulaması", "yoktur. Çizelge bilgisayar ekranı için yapıldı."],
 ];
+
+/** Yardım'daki tek liste: önce uygun olmadığı durumlar. */
+export const yapmadiklari: readonly Madde[] = [...uygunDegil, ...yapmaz];

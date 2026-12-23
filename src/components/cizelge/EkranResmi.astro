@@ -11,9 +11,11 @@ interface Props {
   alt: string;
   /** Sayfanın ilk ekranına yakın görüntü beklemeden iner. */
   oncelikli: boolean;
+  /** Dar ekranda da geniş (yatık) kırpım: küçük önizlemede dikey kırpım kartı uzatır. */
+  yatik?: boolean;
 }
 
-const { ad, alt, oncelikli } = Astro.props;
+const { ad, alt, oncelikli, yatik = false } = Astro.props;
 
 // Geniş kırpımında arkadaki tablonun yazıları harf ortasından kesilen sahne geniş ekranda da dar kırpımıyla durur.
 const YALNIZ_DAR: readonly GorselAdi[] = ["ogretmen-saat"];
@@ -39,7 +41,7 @@ async function kirpim(g: ImageMetadata) {
 }
 
 const g = await kirpim(genis);
-const d = dar === genis ? undefined : await kirpim(dar);
+const d = dar === genis || yatik ? undefined : await kirpim(dar);
 const DAR_EKRAN = "(max-width: 39.99rem)";
 ---
 <picture>

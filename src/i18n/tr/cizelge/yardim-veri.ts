@@ -1,4 +1,5 @@
 // Yardım: "Bilgilerim ve yedek" soruları.
+import { gelecekEki } from "./surum-sozu";
 import type { YardimBolumu } from "./yardim-tip";
 
 export const veriVeYedek: YardimBolumu = {
@@ -24,7 +25,7 @@ export const veriVeYedek: YardimBolumu = {
         "“Dosyayı hazırla” düğmesine basın.",
         "Çıkan dosyayı USB belleğe kopyalayın ya da e-postayla kendinize gönderin.",
       ],
-      son: "Yedek dosyasında öğretmenlerin adları ve telefon numaraları da bulunur; kime gönderdiğinize dikkat edin. Dosyayı yeniden açmak için süren bir deneme ya da lisans gerekir. Bilgisayara kurulu ASDers Çizelge ayrıca “Belgeler” klasöründeki “Ders Programı” klasörüne kendiliğinden yedek yazar. Chrome ve Edge’de “Programlarım…” ekranında “Yerini değiştir…”, sonra “Klasör seç…” derseniz seçtiğiniz klasöre de yazılır; son 10 günün yedeği durur. Tarayıcı izni yeniden sorarsa “İzin ver” düğmesine basın; basmazsanız klasöre yazılmaz.",
+      son: `Yedek dosyasında öğretmenlerin adları ve telefon numaraları da bulunur; kime gönderdiğinize dikkat edin. Dosyayı yeniden açmak için süren bir deneme ya da lisans gerekir. Bilgisayara kurulu ASDers Çizelge${gelecekEki} ayrıca “Belgeler” klasöründeki “Ders Programı” klasörüne kendiliğinden yedek yazar. Chrome ve Edge’de “Programlarım…” ekranında “Yerini değiştir…”, sonra “Klasör seç…” derseniz seçtiğiniz klasöre de yazılır; son 10 günün yedeği durur. Tarayıcı izni yeniden sorarsa “İzin ver” düğmesine basın; basmazsanız klasöre yazılmaz.`,
     },
     {
       kimlik: "kayip-program",
@@ -71,7 +72,7 @@ export const veriVeYedek: YardimBolumu = {
       kimlik: "kaydettigim-dosya",
       soru: "Kaydettiğim dosyayı bulamıyorum.",
       yanit: [
-        "Dosyayı hazırlarken açılan pencerede seçtiğiniz klasöre bakın. ASDers Çizelge’yi tarayıcıda kullanıyorsanız ve pencere açılmadıysa dosya bilgisayarınızdaki “İndirilenler” klasöründedir. Adı .json ile biter ve içinde programın adı ve tarih geçer. Bilgisayara kurulu Çizelge’nin yedekleri “Belgeler” klasöründeki “Ders Programı” klasöründedir. Yedek klasörü seçtiyseniz dosyanın adı “ders-programi-tumu.json”dur.",
+        `Dosyayı hazırlarken açılan pencerede seçtiğiniz klasöre bakın. ASDers Çizelge’yi tarayıcıda kullanıyorsanız ve pencere açılmadıysa dosya bilgisayarınızdaki “İndirilenler” klasöründedir. Adı .json ile biter ve içinde programın adı ve tarih geçer. Bilgisayara kurulu Çizelge’nin${gelecekEki} yedekleri “Belgeler” klasöründeki “Ders Programı” klasöründedir. Yedek klasörü seçtiyseniz dosyanın adı “ders-programi-tumu.json”dur.`,
       ],
     },
     {

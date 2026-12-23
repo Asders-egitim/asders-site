@@ -7,10 +7,7 @@ const surum = JSON.parse(readFileSync("src/veri/surum.json", "utf8")) as { surum
 const yayimda = surum.surum !== "";
 
 const SORULAR = [
-  "Bilgisayarıma bir şey kurmam gerekiyor mu?",
   "Bütün dersler kendiliğinden yerleşir mi?",
-  "Başka bir programdan ya da Excel’den geçiyorum, bilgilerimi alabilir miyim?",
-  "Okulda da kullanılır mı?",
   "İki kişi aynı programı nasıl kullanır?",
 ];
 
@@ -79,12 +76,12 @@ test.describe("geniş ekran", () => {
 
   test("bütün bölüm başlıkları aynı sol kenardan başlar", async ({ page }) => {
     await page.goto("/tr/cizelge/");
-    // Örnek kartının ve telefonun başlıkları sahnenin kendi sütunlarındadır; onların dışındakiler tek hizada.
-    const basliklar = "main :is(h1, h2):not(.demo-baslik, .sahne-telefon-baslik)";
-    const kenarlar = await page.locator(basliklar).evaluateAll((g) =>
-      g.map((h) => {
+    // Her bölümün ilk başlığı; yan sütundaki ikinci başlıklar kendi sütununda durur.
+    const kenarlar = await page.locator("main > section").evaluateAll((b) =>
+      b.map((bolum) => {
+        const h = bolum.querySelector("h1, h2:not(.demo-baslik, .sahne-telefon-baslik)");
         const alan = document.createRange();
-        alan.selectNodeContents(h);
+        alan.selectNodeContents(h as Element);
         return Math.round(alan.getBoundingClientRect().left);
       }),
     );
@@ -98,6 +95,9 @@ test.describe("geniş ekran", () => {
     await page.goto("/tr/cizelge/");
     await expect(page.getByText("Grubu bölme ve seçmeli ders:")).toBeVisible();
     await expect(page.getByText("her grubunuz Çizelge’de bir sınıftır")).toHaveCount(1);
+    await expect(
+      page.getByRole("heading", { name: "Bunlar gerekiyorsa size uygun değildir" }),
+    ).toBeVisible();
     await expect(page.getByRole("link", { name: /Çizelge kurumuma uyar mı/ })).toHaveAttribute(
       "href",
       "/tr/cizelge/yardim/#uyar-mi",
@@ -140,7 +140,19 @@ test.describe("geniş ekran", () => {
     await expect(bekliyor(page)).toHaveCount(0);
   });
 
-  test("beş soru sırayla ve açılır; yanıt Yardım'dan gelir", async ({ page }) => {
+  test("'siz gönder' en çok iki kez; sahne dışındaki bölümler 5.000 pikseli geçmez", async ({
+    page,
+  }) => {
+    await page.goto("/tr/cizelge/");
+    const metin = (await page.locator("main").textContent()) ?? "";
+    expect((metin.match(/siz gönder/gi) ?? []).length).toBeLessThanOrEqual(2);
+    const boy = await page
+      .locator("main > section")
+      .evaluateAll((b) => b.slice(1).reduce((t, s) => t + s.getBoundingClientRect().height, 0));
+    expect(boy).toBeLessThanOrEqual(5000);
+  });
+
+  test("iki soru sırayla ve açılır; yanıt Yardım'dan gelir", async ({ page }) => {
     await page.goto("/tr/cizelge/");
     const sorular = page.locator(".as-sss summary");
     await expect(sorular).toHaveText(SORULAR);

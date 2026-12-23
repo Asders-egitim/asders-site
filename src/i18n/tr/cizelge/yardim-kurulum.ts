@@ -1,11 +1,12 @@
 // Yardım: "Kurulum ve tarayıcı" ve "Listeyi girmek" soruları.
-import { yayinda } from "../../../veri/surum";
+import { siradakiSurum, yayinda } from "../../../veri/surum";
+import { gelecekEki, surumeGore } from "./surum-sozu";
 import type { YardimBolumu } from "./yardim-tip";
 
 // Ana sayfa bu yanıtı da basar: indirme yayında değilken "indirebilirsiniz" denmez.
 const indirme = yayinda()
   ? "İsterseniz Windows ya da Linux bilgisayarınıza da indirebilirsiniz."
-  : "Windows ve Linux kurulum dosyaları 6.1 sürümüyle gelecek.";
+  : `Windows ve Linux kurulum dosyaları ${siradakiSurum} sürümüyle gelecek.`;
 
 export const kurulumVeTarayici: YardimBolumu = {
   kimlik: "baslarken",
@@ -40,8 +41,17 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "telefon",
       soru: "Telefonda çalışır mı?",
       yanit: [
-        "Çizelge telefon için yapılmadı, telefon uygulaması da yok. Programı bilgisayarda hazırlarsınız. Öğretmenler kendi programlarını telefonda PDF olarak açar. Tablette dokunarak ders taşınabilir, ama gerçek bir iPad’de denemedik.",
+        "Çizelge telefon için yapılmadı, telefon uygulaması da yok. Programı bilgisayarda hazırlarsınız. Öğretmenler kendi programlarını telefonda PDF olarak açar.",
       ],
+    },
+    {
+      kimlik: "tablet",
+      soru: "Tablette çalışır mı?",
+      yanit: [
+        "Çizelge bilgisayar ekranı için yapıldı; dar ekranda haftanın yalnız bir kısmı görünür. Tablette dokunarak ders taşınabilir, ama gerçek bir iPad’de denemedik. Programı bilgisayarda hazırlamanızı öneririz: bağlantıyı kendinize gönderin, bilgisayarınızda açın.",
+      ],
+      baglanti: { ad: "Telefondan ya da tabletten bakıyorsanız", yol: "cizelge/indir/#telefon" },
+      ara: "tablet ipad android dokunmatik",
     },
     {
       kimlik: "ogretmenim",
@@ -54,16 +64,18 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "gozum-zayif",
       soru: "Gözüm zayıf, kullanabilir miyim?",
       yanit: [
-        "Çizelge’nin yazısını %150’ye kadar büyütürsünüz; “Yüksek karşıtlık” (yazı ile zemini daha belirgin ayırır) ve “Koyu renk” seçenekleri de vardır. Bilgisayara kurulu Çizelge, Windows ölçeği %100 iken en az 1024 × 640 ekran ister.",
+        `Çizelge’nin yazısını %150’ye kadar büyütürsünüz; “Yüksek karşıtlık” (yazı ile zemini daha belirgin ayırır) ve “Koyu renk” seçenekleri de vardır. Bilgisayara kurulu Çizelge${gelecekEki}, Windows ölçeği %100 iken en az 1024 × 640 ekran ister.`,
         "Windows’un kendi büyütme ayarını %150 ya da daha fazla yaptığınızda nasıl göründüğünü henüz denemedik; önce tarayıcıda açıp bakın.",
       ],
       baglanti: { ad: "Tuşlar ve görünüm ayarları", yol: "cizelge/ozellikler/#klavye" },
+      ara: "gözlük büyütme büyütmek yakınlaştırma küçük yazı zor okuyorum",
     },
     {
       kimlik: "windows-uyarisi",
       soru: "Windows “bilgisayarınızı korudu” diyor, ne yapayım?",
       yanit: [
-        "Dosyayı bizim İndir sayfamızdan aldıysanız “Daha fazla bilgi” yazısına, sonra “Yine de çalıştır” düğmesine basın. Uyarı çıkar, çünkü dosyamızda Windows’un tanıdığı bir imza (dosyayı kimin yaptığını gösteren onay) henüz yok. Emin değilseniz kurmayın, Çizelge’yi tarayıcıda açın.",
+        surumeGore("", `Kurulum dosyaları henüz yayında değil${gelecekEki}. `) +
+          "Dosyayı bizim İndir sayfamızdan aldıysanız “Daha fazla bilgi” yazısına, sonra “Yine de çalıştır” düğmesine basın. Uyarı çıkar, çünkü dosyamızda Windows’un tanıdığı bir imza (dosyayı kimin yaptığını gösteren onay) henüz yok. Emin değilseniz kurmayın, Çizelge’yi tarayıcıda açın.",
       ],
       baglanti: { ad: "Windows’a kurma", yol: "cizelge/indir/#windows" },
     },
@@ -71,7 +83,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "mozaik",
       soru: "Dosyanın adı neden Mozaik?",
       yanit: [
-        "Çizelge’nin eski adı Mozaik’ti. İndirdiğiniz dosyaların adında ve lisans dosyasının adının sonunda (.mozaik-lisans) bu adı görürsünüz. Açılan programın adı ASDers Çizelge’dir; masaüstündeki ve Başlat menüsündeki simge ise şimdilik Mozaik adını taşır.",
+        `Çizelge’nin eski adı Mozaik’ti. ${surumeGore("İndirdiğiniz", "İndireceğiniz")} dosyaların adında ve lisans dosyasının adının sonunda (.mozaik-lisans) bu adı görürsünüz. Açılan programın adı ASDers Çizelge’dir; masaüstündeki ve Başlat menüsündeki simge ise şimdilik Mozaik adını taşır.`,
       ],
     },
   ],
@@ -117,6 +129,7 @@ export const listeyiGirmek: YardimBolumu = {
         "“Öğretmenler” sekmesindeki “Müsaitlik” tablosunda güne basın, sonra bütün günü ya da yalnız gelemediği saatleri kapatın. Çizelge oraya ders koymaz.",
       ],
       baglanti: { ad: "“Müsaitlik” tablosu", yol: "cizelge/ozellikler/#musaitlik" },
+      ara: "izin günü izinli gelemiyor gelmiyor raporlu müsait kapalı gün",
     },
   ],
 };

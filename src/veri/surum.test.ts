@@ -25,7 +25,7 @@ describe("surum.json", () => {
 
   it("yanlış sürüm, tarih, ad ya da özet reddedilir", () => {
     const bozuk = (d: object) => ({ ...ham, ...d });
-    expect(surumSemasi.safeParse(bozuk({ surum: "v6.1" })).success).toBe(false);
+    expect(surumSemasi.safeParse(bozuk({ surum: "v7.0" })).success).toBe(false);
     expect(surumSemasi.safeParse(bozuk({ tarih: "yarın" })).success).toBe(false);
     const [ilk, ...kalan] = ham.dosyalar;
     for (const d of [{ ad: "../baska.exe" }, { sha256: "abc" }, { baglanti: "https://x" }]) {
@@ -36,15 +36,15 @@ describe("surum.json", () => {
   });
 
   it("bağlantı sabit sürüme gider; sürüm boşsa bağlantı yoktur", () => {
-    expect(indirmeBaglantisi(dosya("windows"), "6.1.0")).toBe(
-      "https://github.com/AlparslanSemiz/Mozaik/releases/download/v6.1.0/Mozaik-Kurulum.exe",
+    expect(indirmeBaglantisi(dosya("windows"), "7.0.0")).toBe(
+      "https://github.com/AlparslanSemiz/Mozaik/releases/download/v7.0.0/Mozaik-Kurulum.exe",
     );
     expect(indirmeBaglantisi(dosya("windows"), "")).toBeUndefined();
   });
 
   it("sürüm boşken yayında değildir; sıradaki sürüm yayımlanana kadar bekler", () => {
     expect(yayinda("")).toBe(false);
-    expect(yayinda("6.1.0")).toBe(true);
+    expect(yayinda("7.0.0")).toBe(true);
     expect(bekleyenSurum(siradakiSurum, "")).toBe(true);
     expect(bekleyenSurum(siradakiSurum, "6.0.0")).toBe(true);
     expect(bekleyenSurum(siradakiSurum, `${siradakiSurum}.0`)).toBe(false);
@@ -52,7 +52,7 @@ describe("surum.json", () => {
   });
 
   it("Yenilikler sürümlerinin tarihi okunur, bilinmeyen sürüm boştur", () => {
-    expect(surumTarihi("6.1")).toBe(surum.gecmis[0]?.tarih);
+    expect(surumTarihi("7.0")).toBe(surum.gecmis[0]?.tarih);
     expect(surumTarihi("1.0")).toBe("");
   });
 });

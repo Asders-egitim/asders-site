@@ -1,17 +1,19 @@
 ---
 import BaglantiGonder from "../../../components/cizelge/BaglantiGonder.astro";
-import IndirmeSatiri from "../../../components/cizelge/IndirmeSatiri.astro";
+import BaskaYollar from "../../../components/cizelge/ic/BaskaYollar.astro";
 import Dene from "../../../components/cizelge/ic/Dene.astro";
 import Icindekiler from "../../../components/cizelge/ic/Icindekiler.astro";
+import KapaliKurulum from "../../../components/cizelge/ic/KapaliKurulum.astro";
 import Kodlu from "../../../components/cizelge/ic/Kodlu.astro";
 import SonCagri from "../../../components/cizelge/ic/SonCagri.astro";
 import Tablo from "../../../components/cizelge/ic/Tablo.astro";
+import WindowsKurma from "../../../components/cizelge/ic/WindowsKurma.astro";
 import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { doldur } from "../../../lib/metin";
 import { type Dil, dilYollari } from "../../../lib/site";
-import { dosya, siradakiSurum, surum, yayinda } from "../../../veri/surum";
+import { siradakiSurum, surum, yayinda } from "../../../veri/surum";
 import "../../../styles/cizelge/ic.css";
 
 export const getStaticPaths = dilYollari;
@@ -24,10 +26,10 @@ const sirada = (s: string) => doldur(s, { surum: siradakiSurum });
 const ozetler = surum.dosyalar.filter((d) => d.sha256 !== "");
 const bolumler = [
   ["hangisi", i.hangisi.baslik],
-  ["windows", i.windows.baslik],
+  ...(yayimda ? [["windows", i.windows.baslik]] : [["kurulum", i.kapali.baslik]]),
   ["mac", i.mac.baslik],
   ["telefon", i.telefon.baslik],
-  ["baska-yollar", i.baska.baslik],
+  ...(yayimda ? [["baska-yollar", i.baska.baslik]] : []),
   ["gerekenler", i.gerekenler.baslik],
   ["yedek", i.yedek.baslik],
   ["guncelleme", i.guncelleme.baslik],
@@ -41,7 +43,10 @@ const bolumler = [
     <p class="ic-cihaz" data-cihaz="telefon" hidden>{i.cihaz.telefon}</p>
     <div class="ic-yollar">
       <div class="as-yigin">
-        <h2>{i.yollar.tarayici.baslik}</h2>
+        <h2>
+          <span class="ic-yalniz-fare">{i.yollar.tarayici.baslik}</span>
+          <span class="ic-yalniz-dokunma">{i.yollar.tarayici.baslikDokunma}</span>
+        </h2>
         <p>{i.yollar.tarayici.metin}</p>
         <Dene dil={dil} />
       </div>
@@ -73,19 +78,16 @@ const bolumler = [
           <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
         </section>
 
-        <section class="as-yigin" id="windows">
-          <h2>{i.windows.baslik}</h2>
-          <p>{i.windows.anlatim}</p>
-          <p>{i.windows.once}</p>
-          <IndirmeSatiri dil={dil} dosya={dosya("windows")} dugme={e.windowsIndir} />
-          {yayimda && <ol>{i.windows.adimlar.map((a) => (<li>{a}</li>))}</ol>}
-          <p>{i.windows.eskiAd}</p>
-          <h3>{i.windows.zararliSoru}</h3>
-          <p>{i.windows.zararliCevap}{yayimda && ` ${i.windows.zararliDugme}`}</p>
-          <p>{ozetler.length > 0 ? i.windows.ozet : i.windows.ozetBekliyor}</p>
-          <p>{i.windows.kurumPc}</p>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
-        </section>
+        {
+          yayimda ? (
+            <WindowsKurma dil={dil} />
+          ) : (
+            <KapaliKurulum dil={dil}>
+              <WindowsKurma dil={dil} />
+              <BaskaYollar dil={dil} />
+            </KapaliKurulum>
+          )
+        }
 
         <section class="as-yigin" id="mac">
           <h2>{i.mac.baslik}</h2>
@@ -101,36 +103,7 @@ const bolumler = [
           <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
         </section>
 
-        <section class="as-yigin" id="baska-yollar">
-          <h2>{i.baska.baslik}</h2>
-          <p>{i.baska.giris}</p>
-          <div class="as-sss">
-            <details>
-              <summary><h3>{i.kurmadan.baslik}</h3></summary>
-              <div class="as-yigin" id="kurmadan">
-                <p>{i.kurmadan.metin}</p>
-                <IndirmeSatiri dil={dil} dosya={dosya("windows-tasinabilir")} dugme={i.kurmadan.dugme} />
-              </div>
-            </details>
-            <details>
-              <summary><h3>{i.tekDosya.baslik}</h3></summary>
-              <div class="as-yigin" id="tek-dosya">
-                <p>{i.tekDosya.metin}</p>
-                <p class="as-not as-not--uyari">{i.tekDosya.uyari}</p>
-                <IndirmeSatiri dil={dil} dosya={dosya("tek-dosya")} dugme={i.tekDosya.dugme} />
-              </div>
-            </details>
-            <details>
-              <summary><h3>{i.linux.baslik}</h3></summary>
-              <div class="as-yigin" id="linux">
-                <p>{i.linux.metin}{yayimda && ` ${i.linux.adim}`}</p>
-                <IndirmeSatiri dil={dil} dosya={dosya("linux")} dugme={e.linuxIndir} />
-                <p><strong>{i.linux.ayrintiBaslik}:</strong> {i.linux.ayrinti}</p>
-              </div>
-            </details>
-          </div>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
-        </section>
+        {yayimda && <BaskaYollar dil={dil} />}
 
         <section class="as-yigin" id="gerekenler">
           <h2>{i.gerekenler.baslik}</h2>

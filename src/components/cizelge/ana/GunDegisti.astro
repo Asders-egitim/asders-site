@@ -1,0 +1,24 @@
+---
+// Öğretmenin günü değişti ya da gelmedi: tek bölüm, tek görsel ("Bugün" sekmesi).
+import { ceviri } from "../../../i18n";
+import type { Dil } from "../../../lib/site";
+import EkranGoruntusu from "../EkranGoruntusu.astro";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const g = ceviri(dil).cizelge.ana.gun;
+---
+<section class="as-bolum as-bolum--arac ana-bolum">
+  <div class="as-sayfa ana-ikili">
+    <div class="as-yigin">
+      <h2>{g.baslik}</h2>
+      {g.degisti.map((p) => (<p>{p}</p>))}
+      <h3>{g.gelmediBaslik}</h3>
+      <p>{g.gelmedi}</p>
+    </div>
+    <EkranGoruntusu dil={dil} ad="bugun" not notlu />
+  </div>
+</section>

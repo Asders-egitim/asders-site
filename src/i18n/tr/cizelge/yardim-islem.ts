@@ -76,7 +76,7 @@ export const dizme: YardimBolumu = {
       yanit: [
         "“Bugün” sekmesinde adına basarsınız. Boş kalan her ders için girebilecek öğretmenler, nedeniyle birlikte sıralanır. Seçtikten sonra günün listesini siz gönderirsiniz. Haftalık program değişmez.",
       ],
-      ara: "yerine kim girecek gelemiyor raporlu hasta vekil",
+      ara: "yerine kim girecek gelemiyor gelmiyor gelmedi izin günü izinli raporlu hasta vekil",
     },
     {
       kimlik: "onceden-izin",
@@ -84,7 +84,7 @@ export const dizme: YardimBolumu = {
       yanit: [
         "Evet. “Bugün” sekmesinde tarihi o güne getirin (oklarla, haftanın günlerinden ya da “Tarih seç” ile), sonra öğretmenin adına basın. O günkü derslere girecekleri önceden seçersiniz. Haftalık program değişmez.",
       ],
-      ara: "izin raporlu mazeret yerine kim gelemiyor vekil",
+      ara: "izin günü izinli raporlu mazeret yerine kim gelemiyor gelmiyor vekil",
     },
     {
       kimlik: "tek-hafta",
@@ -116,6 +116,7 @@ export const dizme: YardimBolumu = {
         "Klavyeyle kullanılır: dersi T tuşuyla alır, ok tuşlarıyla götürür, Enter ile bırakır, P ile sabitlersiniz. Ders sabitse T’den önce P ile sabitliğini kaldırın. “?” tuşuna basınca bütün tuşların listesi açılır. Düğmeleri ve ekrandaki uyarıları, ekran okuyucunun (ekranı sesli okuyan program) söyleyebileceği biçimde hazırladık. Ama gerçek bir ekran okuyucuyla henüz denemedik. Kullanıyorsanız 7 günlük denemede bakın ve bize yazın.",
       ],
       baglanti: { ad: "Tuşlar ve görünüm ayarları", yol: "cizelge/ozellikler/#klavye" },
+      ara: "büyütme büyütmek yakınlaştırma",
     },
   ],
 };

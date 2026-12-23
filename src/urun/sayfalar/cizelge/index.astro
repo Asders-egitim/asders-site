@@ -1,7 +1,9 @@
 ---
 import Adimlar from "../../../components/cizelge/ana/Adimlar.astro";
+import Excel from "../../../components/cizelge/ana/Excel.astro";
+import GunDegisti from "../../../components/cizelge/ana/GunDegisti.astro";
+import Kagitlar from "../../../components/cizelge/ana/Kagitlar.astro";
 import Kurucu from "../../../components/cizelge/ana/Kurucu.astro";
-import Ozellikler from "../../../components/cizelge/ana/Ozellikler.astro";
 import Sahne from "../../../components/cizelge/ana/Sahne.astro";
 import Sinirlar from "../../../components/cizelge/ana/Sinirlar.astro";
 import Sorular from "../../../components/cizelge/ana/Sorular.astro";
@@ -15,6 +17,7 @@ import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { jsonLd, sayfaUrl, tamBaslik, urunDugumu } from "../../../lib/seo";
 import { cizelge, type Dil, dilYollari, kok, site } from "../../../lib/site";
 import "../../../styles/cizelge/ana.css";
+import "../../../styles/cizelge/ana-bolumler.css";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
@@ -57,10 +60,13 @@ const veri = jsonLd({
     </Sahne>
   </section>
   <Adimlar dil={dil} />
-  <Kurucu dil={dil} />
-  <Ozellikler dil={dil} />
+  <GunDegisti dil={dil} />
+  <Kagitlar dil={dil} />
+  <Excel dil={dil} />
   <Sinirlar dil={dil} />
   <VeriLisans dil={dil} />
   <Sorular dil={dil} />
-  <Kapanis dil={dil} baslik={a.kapanis.baslik} />
+  <Kapanis dil={dil} baslik={a.kapanis.baslik}>
+    <Kurucu dil={dil} />
+  </Kapanis>
 </CizelgeTaban>

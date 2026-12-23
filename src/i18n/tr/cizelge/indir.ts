@@ -1,7 +1,8 @@
 // İndir sayfası. Ters tırnak arasındaki sözler sayfada `kod` olarak basılır; `{surum}` sıradaki sürümdür.
 // "adim" sözleri yalnız yayımlanmış sürüm (ve indirme düğmesi) varken basılır.
 import { cizelge } from "../../../lib/site";
-import { yayinda } from "../../../veri/surum";
+import { siradakiSurum, yayinda } from "../../../veri/surum";
+import { gelecekEki, surumeGore } from "./surum-sozu";
 
 const uygulamaAlani = new URL(cizelge.uygulama).host;
 
@@ -9,13 +10,13 @@ export const indir = {
   seoBaslik: "İndir",
   seoAciklama: yayinda()
     ? "ASDers Çizelge’yi kurmadan tarayıcıda açın ya da Windows ve Linux bilgisayarınıza kurun. Windows uyarısı, Mac, yedek ve güncelleme de bu sayfada."
-    : "ASDers Çizelge’yi kurmadan tarayıcıda açın; Windows ve Linux dosyaları 6.1 sürümüyle gelecek. Windows uyarısı, Mac, yedek ve güncelleme de burada.",
+    : `ASDers Çizelge’yi kurmadan tarayıcıda açın; Windows ve Linux dosyaları ${siradakiSurum} sürümüyle gelecek. Windows uyarısı, Mac, yedek ve güncelleme de burada.`,
   baslik: "İndir",
   giris:
     "ASDers Çizelge’yi iki yoldan kullanırsınız. Kararsızsanız indirmeyin, tarayıcıda açın; isterseniz sonra kurarsınız.",
   surum: "Sürüm",
   bekliyor:
-    "Kurulum dosyaları henüz yayında değil; {surum} sürümüyle gelecek. O zamana kadar Çizelge’yi tarayıcıda açın.",
+    "Kurulum dosyaları henüz yayında değil; {surum} sürümüyle gelecek. O zamana kadar Çizelge’yi bilgisayarınızda, tarayıcıda açın.",
   son: {
     baslik: "Şimdilik tarayıcıda açın",
     baslikYayinda: "Ya da önce tarayıcıda deneyin",
@@ -29,12 +30,13 @@ export const indir = {
   yollar: {
     tarayici: {
       baslik: "Kurmadan tarayıcıda açın",
+      /** Telefon ve tablette: açılacağı yer bilgisayardır. */
+      baslikDokunma: "Bilgisayarınızda, kurmadan açın",
       metin: "Önerdiğimiz yol budur. Kurulum ve hesap istemez.",
     },
     kurulum: {
       baslik: "Bilgisayarınıza kurun",
-      metin:
-        "Bilgisayara kurulu Çizelge internet olmadan açılır ve yedeği kendiliğinden bir klasöre yazar. Yedeği unutmaktan çekiniyorsanız bunu seçin.",
+      metin: `Bilgisayara kurulu Çizelge${gelecekEki} internet olmadan açılır ve yedeği kendiliğinden bir klasöre yazar.${surumeGore(" Yedeği unutmaktan çekiniyorsanız bunu seçin.", "")}`,
       bekliyor: "Windows kurulumu ({surum} ile gelecek)",
     },
   },
@@ -52,7 +54,7 @@ export const indir = {
   hangisi: {
     baslik: "Tarayıcıda mı açmalı, Windows’a mı kurmalı?",
     giris: "Tarayıcı, internete girdiğiniz uygulamadır: Chrome ya da Edge gibi.",
-    sutunlar: ["Tarayıcıda", "Bilgisayara kurulu"],
+    sutunlar: ["Tarayıcıda", `Bilgisayara kurulu${gelecekEki}`],
     satirlar: [
       ["Kurulum", "Yok", "Dosya iner, kurarsınız"],
       ["İnternet", "İlk açılışta gerekir, sonra gerekmez", "Çalışırken gerekmez"],
@@ -71,6 +73,12 @@ export const indir = {
     ],
     not: "Tarayıcıdaki ve bilgisayara kurulu Çizelge birbirinin programını görmez. Geçmek için “Dosya” menüsünde “Başka bilgisayara götür…” düğmesine (yedek almanın düğmesi de budur) basıp dosyaya kaydedin, öbüründe “Dosyadan aç…” düğmesine basın. Aynı bilgisayarda geçerken de yol budur.",
   },
+  /** Dosyalar yayımlanmadan kurulum anlatımının tamamı bu kapalı başlığın altındadır. */
+  kapali: {
+    baslik: "Kurulum dosyaları geldiğinde",
+    giris:
+      "Windows kurulumu, kurmadan çalışan dosyalar ve Linux dosyası {surum} sürümüyle gelecek. Nasıl olacağını şimdiden okumak isterseniz açın.",
+  },
   windows: {
     baslik: "Windows bilgisayara kurma",
     once: "Kurarken Windows bir uyarı gösterebilir. Bunun nedeni, kurulum dosyamızda Windows’un tanıdığı bir imzanın henüz olmamasıdır. İmza, dosyayı kimin yaptığını gösteren bir onaydır. Uyarı çıkarsa “Daha fazla bilgi” yazısına, sonra “Yine de çalıştır” düğmesine basın.",
@@ -85,9 +93,9 @@ export const indir = {
       "Dosyaların adında “Mozaik” yazar, çünkü Çizelge’nin eski adı Mozaik’ti. Masaüstündeki ve Başlat menüsündeki simge de şimdilik bu adı taşır; lisans dosyasının adı .mozaik-lisans ile biter.",
     zararliSoru: "Bu dosya zararlı mı?",
     zararliCevap:
-      "Hayır. Dosyayı biz hazırlıyoruz. İçiniz rahat değilse kurmayın, Çizelge’yi tarayıcıda açın.",
+      "Dosyayı biz hazırlıyoruz; dosyalarımız GitHub’daki hesabımızdan (github.com/AlparslanSemiz/Mozaik) iner. İçiniz rahat değilse kurmayın, Çizelge’yi tarayıcıda açın.",
     zararliDugme: "Kuracaksanız yalnız bu sayfadaki bağlantıdan indirin.",
-    ozet: "Her dosyanın SHA-256 özeti (dosyanın değişmediğini gösteren parmak izi) “Bilgi işlem sorumlusu için” bölümünde yazar; indirdiğiniz dosyayı onunla karşılaştırabilirsiniz.",
+    ozet: "İndirdiğiniz dosyanın değişmediğini denetleyebilirsiniz: her dosyanın SHA-256 özeti (dosyanın parmak izi) “Bilgi işlem sorumlusu için” bölümünde yazar.",
     ozetBekliyor:
       "Sürüm yayımlanınca her dosyanın SHA-256 özeti (dosyanın değişmediğini gösteren parmak izi) “Bilgi işlem sorumlusu için” bölümünde yazacak.",
     kurumPc: "Kurumun bilgisayarı kurulumlara izin vermiyorsa Çizelge’yi tarayıcıda kullanın.",
@@ -124,7 +132,10 @@ export const indir = {
   },
   linux: {
     baslik: "Linux kullanıyorsanız",
-    metin: "Linux’ta Çizelge kurulmadan, tek bir dosyayla çalışır.",
+    metin: surumeGore(
+      "Linux’ta Çizelge kurulmadan, tek bir dosyayla çalışır.",
+      `Linux’ta Çizelge kurulmadan, tek bir dosyayla çalışacak${gelecekEki}.`,
+    ),
     adim: "Dosyayı indirin, dosyanın özelliklerinden çalışmasına izin verin, sonra çift tıklayın.",
     ayrintiBaslik: "Teknik bilgi",
     ayrinti:
@@ -134,7 +145,7 @@ export const indir = {
     baslik: "Bilgisayarım yeter mi?",
     maddeler: [
       "Tarayıcıda: güncel bir Chrome ya da Edge. Firefox’ta da açılır, ama yedek klasörü seçilemez.",
-      "Bilgisayara kurulu Çizelge’de: Windows ölçeği %100 iken ekran çözünürlüğü (ekrandaki nokta sayısı) en az 1024 × 640 olmalı.",
+      `Bilgisayara kurulu Çizelge’de${gelecekEki}: Windows ölçeği %100 iken ekran çözünürlüğü (ekrandaki nokta sayısı) en az 1024 × 640 olmalı.`,
       "Hangi eski Windows sürümlerinde çalıştığını henüz söyleyemiyoruz. Bilgisayarınız eskiyse önce tarayıcıda açın; orada çalışıyorsa kurmanız gerekmez.",
     ],
   },
@@ -148,7 +159,7 @@ export const indir = {
         "“Başka bilgisayara götür…” ile dosyaya kaydedersiniz. Chrome ve Edge’de ayrıca “Programlarım…” ekranında “Yerini değiştir…”, sonra “Klasör seç…” deyin: bütün programlar oraya yazılır, son 10 günün yedeği durur. Tarayıcı izni yeniden sorarsa “İzin ver”e basın; basmazsanız klasöre yazılmaz",
       ],
       [
-        "Bilgisayara kurulu",
+        `Bilgisayara kurulu${gelecekEki}`,
         "Bilgisayardaki kullanıcı hesabınızda",
         "“Belgeler” klasöründeki “Ders Programı” klasörüne kendiliğinden yazılır",
       ],
@@ -164,7 +175,7 @@ export const indir = {
     baslik: "Yeni sürüm nasıl gelir?",
     maddeler: [
       "Tarayıcıda “Yeni sürüm hazır” yazınca “Yenile”ye basın; açık duran sayfa kendiliğinden yenilenmez.",
-      "Bilgisayara kurulu Çizelge’de ve Linux dosyasında “Ayarlar” menüsünden “Hakkında”yı açıp “Güncellemeleri denetle” düğmesine basın. Yeni sürüm varsa “Yeni sürümü indir”, sonra “Şimdi kur” ya da “Şimdi yeniden başlat” düğmesine basın.",
+      `Bilgisayara kurulu Çizelge’de ve Linux dosyasında${gelecekEki} “Ayarlar” menüsünden “Hakkında”yı açıp “Güncellemeleri denetle” düğmesine basın. Yeni sürüm varsa “Yeni sürümü indir”, sonra “Şimdi kur” ya da “Şimdi yeniden başlat” düğmesine basın.`,
     ],
     tekDosya: "“Mozaik.html” dosyasını kullanıyorsanız yenisini bu sayfadan indirirsiniz.",
     tekDosyaBekliyor: "“Mozaik.html” dosyasının yeni sürümü de bu sayfada yayımlanacak.",
@@ -177,15 +188,16 @@ export const indir = {
     giris:
       "Kurulumdan önce sorulan teknik bilgiler. Kendi bilgisayarınıza kuruyorsanız okumanız gerekmez.",
     ac: "Teknik bilgileri gösterin",
-    imza: "İmza: Windows dosyaları imzasızdır, SmartScreen uyarı verir.",
+    imza: `İmza: Windows dosyaları${gelecekEki} imzasızdır, SmartScreen uyarı verir.`,
     ozet: "{ad}, SHA-256: {sha256}. PowerShell’de `Get-FileHash` ile karşılaştırabilirsiniz.",
     maddeler: [
-      "Kurulum: yalnız o Windows kullanıcısı için kurulur, yönetici hakkı istemez.",
-      "Veri: çalışma kaydı `%LOCALAPPDATA%\\com.dersprogrami.arac` altında, yedek “Belgeler” klasöründeki “Ders Programı” klasöründedir. Yedek .json dosyasıdır ve içinde öğretmenlerin adları ve telefon numaraları bulunabilir; paylaşılan klasöre koyarken buna göre davranın.",
-      "Kaldırma: Çizelge kaldırılınca çalışma kaydı ve yedekler yerinde kalır. Silmek isterseniz bu iki klasörü elle silersiniz.",
-      "Ağ, bilgisayara kurulu Çizelge (Windows): yalnız “Güncellemeleri denetle”ye basılınca github.com’a bağlanır, indirme githubusercontent.com’a yönlenir. Bilgisayarda Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir. WhatsApp ve e-posta düğmeleri ilgili programı ya da siteyi açar. Lisans internetsiz doğrulanır.",
+      `Kurulum${gelecekEki}: yalnız o Windows kullanıcısı için kurulur, yönetici hakkı istemez.`,
+      `Veri${gelecekEki}: çalışma kaydı \`%LOCALAPPDATA%\\com.dersprogrami.arac\` altında, yedek “Belgeler” klasöründeki “Ders Programı” klasöründedir. Yedek .json dosyasıdır ve içinde öğretmenlerin adları ve telefon numaraları bulunabilir; paylaşılan klasöre koyarken buna göre davranın.`,
+      `Kaldırma${gelecekEki}: Çizelge kaldırılınca çalışma kaydı ve yedekler yerinde kalır. Silmek isterseniz bu iki klasörü elle silersiniz.`,
+      `Ağ, bilgisayara kurulu Çizelge (Windows)${gelecekEki}: yalnız “Güncellemeleri denetle”ye basılınca github.com’a bağlanır, indirme githubusercontent.com’a yönlenir. Bilgisayarda Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir. WhatsApp ve e-posta düğmeleri ilgili programı ya da siteyi açar. Lisans internetsiz doğrulanır.`,
       `Ağ, tarayıcıda açılan sürüm: \`${uygulamaAlani}\` adresinden açılır ve yeni sürüm var mı diye aynı adrese bakar. Ziyaretler çerezsiz Cloudflare Web Analytics ile sayılır (static.cloudflareinsights.com): açılan sayfa, nereden gelindiği, tarayıcı ve ülke. Ders programı gönderilmez.`,
-      "Ağ, “Mozaik.html” dosyası: kendiliğinden hiçbir adrese bağlanmaz.",
+      `Ağ, “Mozaik.html” dosyası${gelecekEki}: kendiliğinden hiçbir adrese bağlanmaz.`,
+      `Linux dosyası (AppImage)${gelecekEki}: yedek “Belgeler” klasöründeki “Ders Programı” klasörüne yazılır. Güncelleme “Güncellemeleri denetle” ile yapılır, ağa o zaman bağlanır. Kaldırmak için indirdiğiniz dosyayı silersiniz; yedek klasörü yerinde kalır.`,
       "Ortak çalışma: sunucu, kullanıcı hesabı ve yetki yoktur. İki bilgisayar aynı klasöre yazarsa Çizelge çakışmayı fark eder, iki hâli de saklar ve hangisiyle devam edeceğinizi sorar.",
     ],
   },

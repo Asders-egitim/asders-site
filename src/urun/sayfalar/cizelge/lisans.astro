@@ -2,15 +2,27 @@
 // Lisans: başta iki düğme, sonra tek kâğıt akışı. #yaz başlığın altında tek cümle ve hemen form; "Yazınca ne
 // olur" formun altında. Fiyat yazılmaz.
 import TarayicidaAc from "../../../components/cizelge/ana/TarayicidaAc.astro";
+import Icindekiler from "../../../components/cizelge/ic/Icindekiler.astro";
 import LisansFormu from "../../../components/cizelge/LisansFormu.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { type Dil, dilYollari } from "../../../lib/site";
+import "../../../styles/cizelge/ic.css";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const t = ceviri(dil).cizelge;
 const l = t.lisans;
+const baglar = [
+  ["deneme", l.deneme.baslik],
+  ["sure-bitince", l.bitince.baslik],
+  ["lisans-nedir", l.nedir.baslik],
+  ["yukleme", l.yukle.baslik],
+  ["kapsam", l.kapsam.baslik],
+  ["subeler", l.subeler.baslik],
+  ["birakirsa", l.birakirsa.baslik],
+  ["yaz", l.istek.baslik],
+].map(([kimlik, ad]) => ({ yol: `#${kimlik}`, ad: ad as string }));
 ---
 <CizelgeTaban dil={dil} yol="cizelge/lisans/" baslik={l.seoBaslik} aciklama={l.seoAciklama}>
   <div class="as-sayfa-basi">
@@ -25,7 +37,9 @@ const l = t.lisans;
   </div>
 
   <div class="as-akis">
-    <div class="as-sayfa as-sayfa--sola">
+    <div class="as-sayfa as-yanli">
+      <Icindekiler kimlik="icindekiler" ad={l.icindekiler} baglar={baglar} yalnizGenis />
+      <div class="ic-yanli__metin">
       <section id="deneme" class="as-yigin">
         <h2>{l.deneme.baslik}</h2>
         <p>{l.deneme.metin}</p>
@@ -90,6 +104,7 @@ const l = t.lisans;
           <p>{l.yazinca.resmi}</p>
         </div>
       </section>
+      </div>
     </div>
   </div>
 </CizelgeTaban>

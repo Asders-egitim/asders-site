@@ -1,6 +1,7 @@
 // Ekran görüntüleri: kendi ölçüsünde (1:1) durur, dar ekranda dar kırpım gelir, "Büyüt" pencereyi açar.
 // Canlı örneğin dar ekrandaki durum şeridi kartın başını örtmez.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { basename, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 
 // İndir sayfasında görüntü yoktur (tek görüntüsünde uygulamanın eski adı yazıyordu).
@@ -10,8 +11,8 @@ const TEK_KIRPIM = ["ogretmen-saat", "kagit-telefon"];
 const surum = JSON.parse(readFileSync("src/veri/surum.json", "utf8")) as { surum: string };
 
 /** Görünen her görüntünün sayfadaki genişliğinin, seçilen kaynağın `width` ölçüsüne oranı. */
-function oranlar(page: Page) {
-  return page.locator(".ekran picture img:visible").evaluateAll((g) =>
+function oranlar(page: Page, secici = ".ekran:not(.ekran--kucuk)") {
+  return page.locator(`${secici} picture img:visible`).evaluateAll((g) =>
     g.map((x) => {
       const img = x as HTMLImageElement;
       const kaynak = [...(img.parentElement?.querySelectorAll("source") ?? [])].find(
@@ -86,43 +87,103 @@ test("her görüntü türünün çerçevesindedir; geniş ekranda tam 1:1, Büy�
   }
 });
 
-test("ana sayfada en çok altı görüntü, her birinin altında 2-3 numaralı not (18 px)", async ({
+test("ana sayfada en çok dört iri görüntü ve üç küçük kâğıt; notlar numarasız, Büyüt en sonda", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/tr/cizelge/");
-  const gorseller = page.locator(".ekran");
-  expect(await gorseller.count()).toBeLessThanOrEqual(6);
-  for (const g of await gorseller.all()) {
-    const notlar = g.locator("ol.ekran__notlar > li");
-    expect(await notlar.count()).toBeGreaterThanOrEqual(2);
-    expect(await notlar.count()).toBeLessThanOrEqual(3);
-    const boy = await notlar.first().evaluate((e) => getComputedStyle(e).fontSize);
-    expect(Number.parseFloat(boy)).toBeGreaterThanOrEqual(18);
+  const iri = page.locator("main .ekran:not(.ekran--kucuk):visible");
+  expect(await iri.count()).toBeLessThanOrEqual(4);
+  await expect(page.locator("main .ekran--kucuk:visible")).toHaveCount(3);
+  for (const g of await oranlar(page, ".ekran--kucuk")) {
+    expect(g.oran, g.ad).toBeLessThanOrEqual(1.01);
   }
+  await expect(page.locator("main .as-aygit__tutturma")).toHaveCount(0);
+  await expect(page.locator("main ol.ekran__notlar")).toHaveCount(0);
+  const not = page.locator("main ul.ekran__notlar > li");
+  expect(await not.count()).toBeGreaterThanOrEqual(2);
+  expect(
+    await not.first().evaluate((e) => Number.parseFloat(getComputedStyle(e).fontSize)),
+  ).toBeGreaterThanOrEqual(18);
+  // Büyüt, kutunun en sonundadır: sözün ve notların altında.
+  const sira = await page.locator("main .ekran").evaluateAll((e) =>
+    e.map((x) => {
+      // Astro bileşenin betiğini ilk örneğin içine koyar; o görünmez.
+      const gorunen = [...x.children].filter((c) => c.tagName !== "SCRIPT");
+      return gorunen.at(-1)?.classList.contains("as-buyut");
+    }),
+  );
+  expect(sira.every(Boolean)).toBe(true);
+  // Kâğıtlar tek satırda, aynı genişlikte.
+  const kutular = await page.locator("main .ekran--kucuk:visible .as-aygit").evaluateAll((a) =>
+    a.map((x) => {
+      const k = x.getBoundingClientRect();
+      return { en: Math.round(k.width), sol: Math.round(k.left), ust: Math.round(k.top) };
+    }),
+  );
+  expect(new Set(kutular.map((k) => k.en)).size).toBe(1);
+  expect(new Set(kutular.map((k) => k.sol)).size).toBe(3);
 });
 
-test("eski adın göründüğü görüntü hiçbir sayfada basılmaz", async ({ page }) => {
-  for (const yol of [...SAYFALAR, "/tr/cizelge/indir/", "/tr/cizelge/lisans/"]) {
+test("Büyüt'ün adı kısa; görüntü bağlantının dışında, ona basmak da açar", async ({ page }) => {
+  for (const yol of SAYFALAR) {
     await page.goto(yol);
-    await expect(page.locator('[data-sahne="kaydet-yer"], img[src*="kaydet-yer"]')).toHaveCount(0);
+    await expect(page.locator(".as-buyut > a img")).toHaveCount(0);
+    const adlar = await page
+      .locator(".as-buyut > a")
+      .evaluateAll((a) => a.map((x) => x.getAttribute("aria-label") ?? ""));
+    for (const ad of adlar) expect(ad, yol).toMatch(/^.{3,40} görseli: büyüt$/);
   }
+  await page.goto("/tr/cizelge/");
+  const kutu = page.locator('.ekran[data-sahne="carsaf"]');
+  await kutu.locator(".ekran__resim").click();
+  await expect(kutu.locator("dialog")).toBeVisible();
 });
 
-test("Büyüt sayfa içinde pencere açar; görsel o zaman iner ve Kapat kapatır", async ({ page }) => {
-  await page.goto("/tr/cizelge/ozellikler/");
-  const kutu = page.locator('.ekran[data-sahne="hafta"]');
-  const buyuk = kutu.locator("dialog img");
-  expect(await buyuk.evaluate((i: HTMLImageElement) => i.currentSrc)).toBe("");
-  await kutu.locator(".as-buyut__soz").click();
-  await expect(kutu.locator("dialog")).toBeVisible();
-  await expect.poll(() => buyuk.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(2400);
-  // Gerçek boy (2x dosyanın yarısı); pencereye sığdıran düğme de vardır.
-  expect((await buyuk.boundingBox())?.width).toBe(1200);
-  await kutu.getByRole("button", { name: "Sığdır" }).click();
-  expect((await buyuk.boundingBox())?.width).toBeLessThan(1200);
-  await kutu.getByRole("button", { name: "Kapat" }).click();
-  await expect(kutu.locator("dialog")).toBeHidden();
-  await expect(page).toHaveURL("/tr/cizelge/ozellikler/");
+for (const [en, boy] of [
+  [1366, 768],
+  [1920, 1080],
+] as const) {
+  test(`${en}: pencere geniş ve sığdırılmış açılır, görsel kesilmez; Büyüt ikinci adım`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: en, height: boy });
+    await page.goto("/tr/cizelge/ozellikler/");
+    const kutu = page.locator('.ekran[data-sahne="hafta"]');
+    const buyuk = kutu.locator("dialog img");
+    expect(await buyuk.evaluate((i: HTMLImageElement) => i.currentSrc)).toBe("");
+    await kutu.locator(".as-buyut__soz").click();
+    await expect(kutu.locator("dialog")).toBeVisible();
+    await expect.poll(() => buyuk.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(2400);
+    const pencere = await kutu.locator("dialog").boundingBox();
+    expect((pencere?.width ?? 0) / en).toBeGreaterThan(0.94);
+    const sigmis = await buyuk.boundingBox();
+    const kap = await kutu.locator(".as-pencere__ic").boundingBox();
+    expect(sigmis?.width ?? 0).toBeLessThanOrEqual((kap?.width ?? 0) + 1);
+    expect(sigmis?.height ?? 0).toBeLessThanOrEqual((kap?.height ?? 0) + 1);
+    await kutu.getByRole("button", { name: "Büyüt" }).click();
+    expect((await buyuk.boundingBox())?.width ?? 0).toBeGreaterThan((sigmis?.width ?? 0) * 1.2);
+    await kutu.getByRole("button", { name: "Sığdır" }).click();
+    expect((await buyuk.boundingBox())?.width).toBe(sigmis?.width);
+    await kutu.getByRole("button", { name: "Kapat" }).click();
+    await expect(kutu.locator("dialog")).toBeHidden();
+    await expect(page).toHaveURL("/tr/cizelge/ozellikler/");
+  });
+}
+
+test("açık derlemede sahipsiz görsel yok; eski adın okunduğu görüntüler derlemeye girmez", () => {
+  const kok = "build/dist-acik";
+  const dosyalar = readdirSync(kok, { recursive: true, encoding: "utf8" }).map((a) =>
+    a.replaceAll("\\", "/"),
+  );
+  const metinler = dosyalar
+    .filter((a) => /\.(html|css|js|xml|json|webmanifest)$/.test(a))
+    .map((a) => readFileSync(join(kok, a), "utf8"));
+  const gorseller = dosyalar.filter((a) => /^_astro\/.+\.(png|jpe?g|webp|avif)$/.test(a));
+  expect(gorseller.length).toBeGreaterThan(40);
+  expect(gorseller.filter((g) => !metinler.some((m) => m.includes(basename(g))))).toEqual([]);
+  // Üstünde uygulamanın eski adı ("Derzaman") okunan sahnelerin dosya adları.
+  expect(gorseller.filter((g) => /\/(kaydet-yer|excel-al)[-.]/.test(g))).toEqual([]);
 });
 
 test("Özellikler: her bölümde en çok bir görüntü, toplam en çok on", async ({ page }) => {
@@ -147,7 +208,7 @@ test.describe("dar ekran", () => {
     const buyuk = kutu.locator("dialog img");
     await expect.poll(() => buyuk.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(2400);
     expect((await buyuk.boundingBox())?.width).toBeLessThanOrEqual(390);
-    await expect(kutu.getByRole("button", { name: "Gerçek boy" })).toBeVisible();
+    await expect(kutu.getByRole("button", { name: "Büyüt" })).toBeVisible();
   });
 });
 
