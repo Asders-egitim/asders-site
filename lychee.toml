@@ -5,6 +5,7 @@ timeout = 20
 max_retries = 2
 retry_wait_time = 5
 accept = ["200..=299", "429"]
-include_fragments = true
+# lychee 0.24: mantıksal değer yerine dize ("full": çapalar ve metin parçaları).
+include_fragments = "full"
 # Henüz yayında olmayabilecek kendi alan adımız (canonical, hreflang, sitemap) ağdan denetlenmez.
 exclude = ['^https://asders\.net']
