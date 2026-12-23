@@ -188,7 +188,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "deneme",
       soru: "Deneme nasıl işliyor?",
       yanit: [
-        "Çizelge’yi ilk açtığınız günden başlayarak 7 gün boyunca her şeyi kullanabilirsiniz. Hesap açmanız, kart bilgisi vermeniz gerekmez.",
+        "Kendi bilgilerinizi girdiğiniz ya da dosyadan aldığınız ilk günden başlayarak 7 gün boyunca her şeyi kullanabilirsiniz. Açıp gezmek ve örneği incelemek süreyi başlatmaz. Hesap açmanız, kart bilgisi vermeniz gerekmez.",
       ],
     },
     {

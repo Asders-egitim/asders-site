@@ -10,9 +10,9 @@ export const lisans = {
   deneme: {
     baslik: "7 gün nasıl işler?",
     metin:
-      "Süre, Çizelge’yi ilk açtığınız gün başlar. 7 gün boyunca her şeyi kullanabilirsiniz. Hesap açmanız, kart bilgisi vermeniz gerekmez.",
+      "Süre, Çizelge’ye kendi bilgilerinizi girdiğiniz ya da dosyadan aldığınız ilk gün başlar. Açıp gezmek ve “Örnek okula bak” ile örneği incelemek süreyi başlatmaz. 7 gün boyunca her şeyi kullanabilirsiniz. Hesap açmanız, kart bilgisi vermeniz gerekmez.",
     ipucu:
-      "İlk açılıştan önce öğretmenlerin gelebildiği gün ve saatleri toplayın. Böylece 7 günün hepsi denemeye kalır.",
+      "Bilgilerinizi girmeye başlamadan öğretmenlerin gelebildiği gün ve saatleri toplayın. Böylece 7 günün hepsi denemeye kalır.",
   },
   bitince: {
     baslik: "Süre bitince ne olur?",
