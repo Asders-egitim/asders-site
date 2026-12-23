@@ -21,6 +21,23 @@ describe("i18n", () => {
     }
   });
 
+  it("tek kesme biçimi; yazılıma 'program' denmez, okullar için söz verilmez", () => {
+    for (const metin of degerler(ceviri("tr"))) {
+      expect(metin).not.toMatch(/[‘’]/);
+      expect(metin).not.toMatch(/bilgisayar program|okullar için/i);
+    }
+  });
+
+  it("örnek hafta kural satırıyla tutar: Ayşe Hoca'nın dersi salı sütununda yok", () => {
+    const { dersler, satirlar, gunler } = ceviri("tr").ana.ornek;
+    expect(gunler[0]?.ad).toBe("Salı");
+    for (const satir of satirlar) {
+      expect(satir).toHaveLength(gunler.length);
+      for (const kimlik of satir) expect(Object.keys(dersler)).toContain(kimlik);
+      expect(dersler[satir[0] as keyof typeof dersler].hoca).not.toBe("Ayşe Hoca");
+    }
+  });
+
   it("her ürünün bütün alanları dolu", () => {
     for (const urun of site.urunler) {
       for (const alan of degerler(urun)) expect(alan.trim()).not.toBe("");

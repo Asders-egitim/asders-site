@@ -55,10 +55,10 @@ export const sayfalar = {
   tarz: {
     seoBaslik: "Tarz",
     seoAciklama:
-      "Araçlarımızı ve sitelerimizi neye göre tasarlıyoruz: masa ve kâğıt düzeni, renk, yazı, hareket, söz ve az gören okur için uyduğumuz yedi ilke.",
+      "Ürünlerimizi ve sitelerimizi neye göre tasarlıyoruz: masa ve kâğıt düzeni, renk, yazı, hareket, söz ve az gören okur için uyduğumuz yedi ilke.",
     baslik: "Nasıl tasarlıyoruz: masa ve kâğıt",
     giris:
-      "Ders programı hazırlayan kişinin önünde bir masa, masanın üstünde kâğıtlar durur. Araçlarımızı ve sitelerimizi bu düzene göre tasarlıyoruz. Bir aracımızı kullanan, öbüründe düğmenin yerini yeniden aramasın istiyoruz.",
+      "Ders programı hazırlayan kişinin önünde bir masa, masanın üstünde kâğıtlar durur. Ürünlerimizi ve sitelerimizi bu düzene göre tasarlıyoruz. Bir ürünümüzü kullanan, öbüründe düğmenin yerini yeniden aramasın istiyoruz.",
     ilkelerBasligi: "Yedi ilke",
     ilkeler: [
       {

@@ -94,8 +94,9 @@ const veri = jsonLd({
 <style>
   .ilk h1 {
     max-width: 24ch;
-    /* Kısa ekranda (yakınlaştırma) düğmeler ilk ekranda kalsın diye yazı yüksekliğe de bakar. */
-    font-size: clamp(2.125rem, min(1rem + 5.6vw, 9vh), 4.25rem);
+    /* Telefonda (390 px) en çok dört satır; kısa ekranda (yakınlaştırma) düğmeler ilk ekranda kalsın diye
+       yazı yüksekliğe de bakar. */
+    font-size: clamp(1.875rem, min(0.5rem + 6.2vw, 9vh), 4.25rem);
   }
 
   .alt {

@@ -193,6 +193,12 @@ describe("sitemap.xml ve robots.txt", () => {
   });
 });
 
+describe("yazım", () => {
+  it("görünen metinde tek kesme biçimi: düz ' (eğik kesme yok)", () => {
+    for (const dosya of sayfalar) expect(okuHtml(dosya), yolu(dosya)).not.toMatch(/[‘’]/);
+  });
+});
+
 describe("yer tutucu", () => {
   it("hiçbir sayfada ‹...› yer tutucusu görünmez", () => {
     for (const dosya of sayfalar) expect(okuHtml(dosya), yolu(dosya)).not.toContain("‹");
@@ -204,14 +210,16 @@ describe("iletişim formu yayına hazır", () => {
   const ortam = join(KOK, ".env.production");
   const acik = existsSync(ortam) && /^PUBLIC_ILETISIM_FORMU=acik\s*$/m.test(okuHtml(ortam));
 
-  it("form açıkken iletişim sayfasında form ve gerçek Turnstile site anahtarı var", () => {
-    if (!acik) return;
-    const html = okuHtml(join(DIST, site.anaDil, "iletisim", "index.html"));
-    expect(etiketler(html, "form")[0]?.action).toBe("/api/iletisim");
-    const anahtarlar = etiketler(html, "div").flatMap((d) => d["data-sitekey"] ?? []);
-    expect(anahtarlar).toHaveLength(1);
-    expect(anahtarlar[0], "deneme ya da boş anahtar").toMatch(/^0x[\w-]{10,}$/);
-  });
+  it.runIf(acik)(
+    "form açıkken iletişim sayfasında form ve gerçek Turnstile site anahtarı var",
+    () => {
+      const html = okuHtml(join(DIST, site.anaDil, "iletisim", "index.html"));
+      expect(etiketler(html, "form")[0]?.action).toBe("/api/iletisim");
+      const anahtarlar = etiketler(html, "div").flatMap((d) => d["data-sitekey"] ?? []);
+      expect(anahtarlar).toHaveLength(1);
+      expect(anahtarlar[0], "deneme ya da boş anahtar").toMatch(/^0x[\w-]{10,}$/);
+    },
+  );
 
   it("e-posta ana sayfada, iletişimde ve künyede görünür", () => {
     for (const yol of ["", "iletisim", "kunye"]) {

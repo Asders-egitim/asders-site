@@ -1,11 +1,12 @@
-// Ana sayfa. Kaynak: metin/asders-v2.md §1.
+// Ana sayfa. Kaynak: metin/asders-v2.md §1. İki sapma: kitle "kurs, dershane ve etüt merkezi"dir (okullar için
+// söz verilmez, KARARLAR Ç6) ve yazılıma "program" denmez (ders programıyla karışır); Derzaman "ürün"dür.
 export const ana = {
-  seoBaslik: "Kurs, dershane ve okullar için yazılım",
+  seoBaslik: "Kurs, dershane ve etüt merkezleri için yazılım",
   seoAciklama:
-    "ASDers'i bir dershane sahibi ile yazılımcı oğlu kurdu. Kurs, dershane ve okullar için bilgisayar programları yapıyoruz. İlki, ders programını dizen Derzaman.",
+    "ASDers'i bir dershane sahibi ile yazılımcı oğlu kurdu. Kurs, dershane ve etüt merkezleri için yazılım yapıyoruz. İlk ürünümüz, ders programını dizen Derzaman.",
   ilkEkran: {
-    baslik: "Bir dershaneci ile yazılımcı oğlundan kurs ve dershaneler için bilgisayar programları",
-    alt: "Birimiz dershane işletiyor, birimiz yazılım yapıyor. Kurumunuzun masa başı işleri için bilgisayar programları hazırlıyoruz. İlki haftalık ders programını diziyor.",
+    baslik: "Bir dershaneci ile yazılımcı oğlundan kurs ve dershaneler için yazılım",
+    alt: "Birimiz dershane işletiyor, birimiz yazılım yapıyor. Kurumunuzun masa başı işleri için ürün hazırlıyoruz. İlki haftalık ders programını diziyor.",
     dugme1: "Ürünlere bakın",
     dugme2: "Bize yazın",
   },
@@ -25,19 +26,19 @@ export const ana = {
     ],
     dersler: {
       mat: { ad: "Matematik", kisa: "Mat", hoca: "Ayşe Hoca", renk: 8 },
-      fiz: { ad: "Fizik", kisa: "Fiz", hoca: "Murat Hoca", renk: 4 },
-      tur: { ad: "Türkçe", kisa: "Tür", hoca: "Elif Hoca", renk: 1 },
-      geo: { ad: "Geometri", kisa: "Geo", hoca: "Can Hoca", renk: 7 },
-      kim: { ad: "Kimya", kisa: "Kim", hoca: "Zeynep Hoca", renk: 6 },
-      biy: { ad: "Biyoloji", kisa: "Biy", hoca: "Deniz Hoca", renk: 2 },
+      tur: { ad: "Türkçe", kisa: "Tür", hoca: "Hasan Hoca", renk: 6 },
+      fiz: { ad: "Fizik", kisa: "Fiz", hoca: "Murat Hoca", renk: 3 },
+      kim: { ad: "Kimya", kisa: "Kim", hoca: "Zeynep Hoca", renk: 7 },
+      biy: { ad: "Biyoloji", kisa: "Biy", hoca: "Elif Hoca", renk: 11 },
     },
-    // Salı sütununda Matematik yoktur: kural satırı bunu söyler.
+    // Satır ders saati, sütun gün. Derzaman canlı örneğinin dizilmiş haftasının ilk dört günü ve ilk beş saati
+    // (derzaman-site/src/demo; aynı öğretmenler ve renkler). Salı sütununda Matematik yoktur: kural satırı.
     satirlar: [
-      ["tur", "mat", "fiz", "mat"],
-      ["tur", "mat", "fiz", "mat"],
-      ["fiz", "geo", "kim", "biy"],
-      ["kim", "geo", "tur", "biy"],
-      ["biy", "tur", "mat", "kim"],
+      ["tur", "mat", "mat", "mat"],
+      ["tur", "mat", "mat", "mat"],
+      ["fiz", "tur", "fiz", "fiz"],
+      ["fiz", "tur", "fiz", "kim"],
+      ["kim", "biy", "biy", "kim"],
     ],
     kural: "Ayşe Hoca salı gelmiyor",
     resimAlti: "Derzaman'da dizilmiş bir hafta. Örnek sınıf, adlar uydurmadır.",
@@ -46,23 +47,23 @@ export const ana = {
     baslik: "Nasıl çalışırız",
     maddeler: [
       {
-        baslik: "Gördüğümüz işe araç yaparız",
+        baslik: "Gördüğümüz iş için ürün yaparız",
         cumle:
-          "Bir kurumda gerçekten çok zaman alan bir iş görürsek onun için araç yapmaya başlarız.",
+          "Bir kurumda gerçekten çok zaman alan bir iş görürsek onun için ürün yapmaya başlarız.",
       },
       {
         baslik: "Açıkça söyleriz",
         cumle:
-          "Araçlarımız bir şeyi yapamıyorsa bunu açıkça yazar, bulabilirse nedenini de söyler. Biz de bir işi yapmıyorsak sitemizde açıkça söyleriz.",
+          "Ürünlerimiz bir şeyi yapamıyorsa bunu açıkça yazar, bulabilirse nedenini de söyler. Biz de bir işi yapmıyorsak sitemizde açıkça söyleriz.",
       },
       {
         baslik: "Son söz sizindir",
-        cumle: "Araç önerir, siz karar verirsiniz. Sizin yerinize kimseye ileti göndermeyiz.",
+        cumle: "Ürünümüz önerir, siz karar verirsiniz. Sizin yerinize kimseye ileti göndermeyiz.",
       },
       {
         baslik: "Bilginiz sizde kalır",
         cumle:
-          "Ders programı bilgilerinizi bize göndermenizi istemeyiz. Aracımız onları sizin bilgisayarınızda tutar.",
+          "Ders programı bilgilerinizi bize göndermenizi istemeyiz. Ürünümüz onları sizin bilgisayarınızda tutar.",
       },
       {
         baslik: "Herkes okuyabilsin isteriz",
@@ -76,8 +77,8 @@ export const ana = {
     // İki kurucu bu notu henüz onaylamadı; onaysız yayımlanmaz (RISKS.md).
     not: [
       "ASDers'i bir baba ile oğlu kurdu. Adem Semiz dershane sahibi, Alparslan Semiz yazılımcı.",
-      "Dershanede her dönem başında aynı iş masaya gelir: haftalık ders programı. Bir öğretmenin günü değişir, yerleşmiş dersler oynar. İlk aracımız Derzaman'ı bu iş için yaptık. Birimiz işin nasıl yürüdüğünü biliyor, öbürümüz Derzaman'ı buna göre geliştiriyor.",
-      "Dershanenin işi okulunkinden ayrıdır. Hafta sonu ders vardır, öğretmen başka kurumda da çalışır, grup yalnız akşam gelebilir. Araçlarımızı bu düzeni bilerek hazırlıyoruz.",
+      "Dershanede her dönem başında aynı iş masaya gelir: haftalık ders programı. Bir öğretmenin günü değişir, yerleşmiş dersler oynar. İlk ürünümüz Derzaman'ı bu iş için yaptık. Birimiz işin nasıl yürüdüğünü biliyor, öbürümüz Derzaman'ı buna göre geliştiriyor.",
+      "Dershanenin işi okulunkinden ayrıdır. Hafta sonu ders vardır, öğretmen başka kurumda da çalışır, grup yalnız akşam gelebilir. Ürünlerimizi bu düzeni bilerek hazırlıyoruz.",
       "İki kişilik küçük bir ekibiz. Bize yazdığınızda mesajınızı Alparslan Semiz okur ve kendisi yanıtlar.",
     ],
     ad: "ASDers adı kurucuların baş harflerinden ve “ders” sözünden gelir.",
