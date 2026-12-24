@@ -15,14 +15,20 @@
   margin: 0;
 }
 
-@media (max-width: 43.99rem) {
+/* Betik gelene kadar basılacak bir şey yoktur: "basın" denmez, durağan söz yazar. */
+.sahne:not([data-hazir]) [data-denenir],
+.sahne[data-hazir] [data-durgun] {
+  display: none;
+}
+
+@container sayfa (max-width: 42.99rem) {
   .sahne-alt > p {
     max-width: 19rem;
   }
 }
 
 /* Bilgisayarda söz iki yan cihazın arasında durur; iki satırlık yeri baştan ayrılıdır: söz değişince düğme oynamaz. */
-@media (min-width: 64rem) {
+@container sayfa (min-width: 63rem) {
   .sahne-alt {
     height: 3rem;
     margin-block-start: var(--as-bosluk-2);

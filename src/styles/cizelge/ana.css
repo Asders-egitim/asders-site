@@ -27,29 +27,3 @@
     max-width: 22rem;
   }
 }
-
-/* İlk düğmenin altındaki tek satır. */
-.ana-deneme {
-  max-width: 40rem;
-  margin: var(--as-bosluk-2) 0 0;
-  line-height: 1.35;
-  text-align: center;
-}
-
-/* Sahnenin altında gönderme kutusu da ortadadır. */
-.ilk__eylem .ana-dokunma {
-  flex: none;
-  width: 100%;
-  align-items: center;
-  gap: var(--as-bosluk-2);
-  text-align: center;
-}
-
-.ilk__eylem .ana-dokunma p {
-  margin: 0;
-}
-
-.ilk__eylem .as-gonder__adres {
-  align-self: center;
-  text-align: center;
-}

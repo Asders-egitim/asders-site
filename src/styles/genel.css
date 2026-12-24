@@ -25,12 +25,26 @@ main h3 {
   font-size: var(--as-boy-4);
 }
 
-/* Okur telefonda yazıyı büyüttüyse (eşik em'dir; 16 px'te hiçbir telefon bu kadar dar değildir) uzun söz ve e-posta
-   satır ortasından kırılır: sayfa yana kaymaz. */
-@media (max-width: 19.5rem) {
-  main,
-  body > footer {
+/* Sayfanın eni kök yazı boyuyla ölçülür: `@media`daki rem tarayıcının öntanımlı yazı boyudur, kap sorgusundaki ise sayfanın
+   gerçek yazı boyu. Okur yazıyı hangi yoldan büyütürse büyütsün düzen aynı eşikte sarar (WCAG 1.4.4, 1.4.10). Eşikler
+   `@media`dakinden 1rem küçüktür: kap, kaydırma çubuğunu saymaz. */
+main,
+body > footer {
+  container: sayfa / inline-size;
+}
+
+/* Okur telefonda yazıyı büyüttüyse (16 px'te hiçbir telefon bu kadar dar değildir) uzun söz ve e-posta satır ortasından
+   kırılır: sayfa yana kaymaz. */
+@container sayfa (max-width: 19.5rem) {
+  main > *,
+  main :is(.as-akis, .konular, h1, h2, h3, p, li, a, label, small),
+  body > footer > * {
     overflow-wrap: anywhere;
+  }
+
+  main :is(summary > *, .as-alan > *, .form-karti form > *, .soz-bag > *) {
+    min-width: 0;
+    max-width: 100%;
   }
 
   main .as-baglanti--tek {
@@ -188,29 +202,31 @@ main .as-icindekiler a {
   column-gap: var(--as-bosluk-3);
 }
 
-/* Kart yeterince genişse alanlar ikişerlidir. Etiket, kutu, yardım ve hata satırları iki alanda ortaktır (subgrid):
-   etiketi iki satıra kıran alanın kutusu yanındakinden aşağı kaymaz. */
+/* Kart yeterince genişse alanlar ikişerlidir; kapalı kutudan önceki alan satırı doldurur. Etiket, kutu, yardım ve hata
+   satırları iki alanda ortaktır (subgrid): etiketi iki satıra kıran alanın kutusu yanındakinden aşağı kaymaz. */
 @container (min-width: 34rem) {
-  .form-karti form {
+  .form-karti :is(form, .ikili) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: 0 var(--as-bosluk-5);
   }
 
-  .form-karti form > * {
+  .form-karti :is(form, .ikili) > * {
     grid-column: 1 / -1;
     margin-block-end: var(--as-bosluk-4);
   }
 
-  .form-karti form > .as-alan:not(:has(textarea, select, #iletisim-adres)) {
+  .form-karti
+    :is(form, .ikili)
+    > .as-alan:not(:has(textarea, select, #iletisim-adres), :has(+ details)) {
     grid-column: auto;
     grid-row: span 4;
     grid-template-rows: subgrid;
   }
 
   /* Mesajdan önce tek kalan alan satırı doldurur. */
-  .form-karti form > .as-alan:nth-child(odd of .as-alan):has(+ .as-alan > textarea) {
+  .form-karti :is(form, .ikili) > .as-alan:nth-child(odd of .as-alan):has(+ .as-alan > textarea) {
     grid-column: 1 / -1;
   }
 }

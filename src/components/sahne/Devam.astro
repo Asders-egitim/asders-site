@@ -1,0 +1,48 @@
+---
+// Izgaranın altındaki soluk satırlar: uygulamada sınıf listesi böyle sürer. Süstür: basılmaz, odak almaz, ekran okuyucu
+// görmez; yan cihazlar bunların önüne biner (ADR 0014).
+import { YARIM_HAFTA } from "../../demo/ayna-cizim";
+import { SOLUK_SINIFLAR, solukDers } from "../../demo/cekirdek/devam";
+import { ARA, BLOK, GUNDEKI_SAAT } from "../../demo/cekirdek/veri";
+import { demoTr as t } from "../../i18n/tr/cizelge/demo";
+import Sutunlar from "./Sutunlar.astro";
+
+interface Props {
+  gunSayisi: number;
+}
+
+const { gunSayisi } = Astro.props;
+const gozler = (satir: number) =>
+  Array.from({ length: gunSayisi * GUNDEKI_SAAT }, (_, i) => {
+    const [gun, saat] = [Math.floor(i / GUNDEKI_SAAT), i % GUNDEKI_SAAT];
+    return { gun, saat, ders: solukDers(satir, gun, saat), ortulu: !!solukDers(satir, gun, saat - 1) };
+  });
+---
+<div class="cz-devam" aria-hidden="true" data-devam>
+  <table class="cz-izgara">
+    <Sutunlar gunSayisi={gunSayisi} />
+    <tbody>
+      {
+        SOLUK_SINIFLAR.map(({ ad, renk, derslik }, satir) => (
+          <tr>
+            <th scope="row" class="cz-satir-basi">
+              <span class="cz-nokta" data-renk={renk} />{t.telefon.kisaSinif(ad)}
+              <span class="cz-derslik">{t.uygulama.derslik(derslik)}</span>
+            </th>
+            {gozler(satir).map(({ gun, saat, ders, ortulu }) => (
+              <>
+                {saat === ARA && <td class="cz-ara" data-gun={gun} hidden={gun >= YARIM_HAFTA} />}
+                {!ortulu && (
+                  <td colspan={ders && BLOK} data-gun={gun} data-ilk={saat === 0 ? "" : undefined} data-tek={gun % 2 === 1 ? "" : undefined} hidden={gun >= YARIM_HAFTA}>
+                    {ders && <span class="cz-kart" data-renk={ders.renk}><b>{ders.soyad}</b><span>{t.kisaltma(ders.brans)}</span></span>}
+                  </td>
+                )}
+              </>
+            ))}
+            <td class="cz-yan" />
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

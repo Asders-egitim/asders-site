@@ -11,6 +11,8 @@
   /* Izgarada kaç gün görünür: betik bunu okur (src/demo/gunler.ts). */
   --cz-gun: 1;
   --cz-kenar: 0.625rem;
+  /* Izgaranın ad sütunu (cz-izgara.css). */
+  --cz-ad-en: 4.75rem;
 
   position: relative;
   display: flex;

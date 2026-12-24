@@ -10,7 +10,7 @@ const KONULAR = {
   takildim: "Kullanırken takıldım",
   cizelge: "ASDers Çizelge hakkında",
   tahta: "Akıllı tahta ya da soru üretim atölyesi",
-  // Ürün kapalıyken ana sayfadaki "Açılınca haber isterseniz yazın" bağlantısından.
+  // Ürün kapalıyken ana sayfadaki "Açılınca haber verin" düğmesinden: mesajı isteğe bağlıdır.
   haber: "ASDers Çizelge’nin açılışı",
   baska: "Başka bir konu",
 } as const;
@@ -23,6 +23,9 @@ const YERLER = {
   linux: "Linux'ta",
   bilmiyorum: "Bilmiyorum",
 } as const;
+
+/** Yalnız "haber" konusunda mesaj boş gelebilir. */
+const MESAJSIZ = "Mesaj yazmadı; açılınca haber istiyor.";
 
 export interface MesajAlanlari {
   konu: keyof typeof KONULAR | "";
@@ -59,7 +62,8 @@ export function mesajAyristir(
     ...(urunAcik && konu === "" ? ["konu"] : []),
     ...adHatasi(alanlar.ad),
     ...adresHatasi(alanlar.adres, true),
-    ...mesajHatasi(alanlar.mesaj),
+    // Haber isteyenin sorusu olmayabilir; yazdıysa uzunluk sınırı aynıdır.
+    ...(konu === "haber" && alanlar.mesaj === "" ? [] : mesajHatasi(alanlar.mesaj)),
   ];
   return { alanlar, hatalar };
 }
@@ -72,6 +76,7 @@ export function mesajMetni(a: MesajAlanlari): { konu: string; metin: string } {
   const konu = a.konu === "" ? "" : KONULAR[a.konu];
   const yer = a.nerede === "" ? "" : YERLER[a.nerede];
   const secilen = [konu, yer].filter(Boolean).join(", ");
+  const haber = a.konu === "haber";
   const satirlar = [
     ...(konu ? [`Konu: ${konu}`] : []),
     `Ad: ${tekSatir(a.ad)}`,
@@ -85,7 +90,9 @@ export function mesajMetni(a: MesajAlanlari): { konu: string; metin: string } {
       : []),
   ];
   return {
-    konu: `İletişim formu (${secilen ? `ASDers: ${secilen}` : "ASDers"})`,
-    metin: `${satirlar.join("\n")}\n\n${cokSatir(a.mesaj)}\n`,
+    konu: haber
+      ? "Açılış haberi isteği (ASDers Çizelge)"
+      : `İletişim formu (${secilen ? `ASDers: ${secilen}` : "ASDers"})`,
+    metin: `${satirlar.join("\n")}\n\n${cokSatir(a.mesaj) || MESAJSIZ}\n`,
   };
 }

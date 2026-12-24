@@ -74,7 +74,7 @@ test("iki form aynı kartta: en çok 46rem, aynı en ve düğme yeri; yan yana k
     expect(Math.abs(iletisim.en - lisans.en)).toBeLessThanOrEqual(1);
     expect(iletisim.dugmeSolu).toBe(lisans.dugmeSolu);
     expect(iletisim).toMatchObject({ kayan: 0, satir: 1 });
-    expect(lisans).toMatchObject({ kayan: 0, satir: 3 });
+    expect(lisans).toMatchObject({ kayan: 0, satir: 1 });
   }
 });
 

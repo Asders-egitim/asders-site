@@ -81,10 +81,12 @@ test.describe("üst bilgi", () => {
     await expect(page).toHaveURL("/tr/cizelge/");
   });
 
-  test("menüde olmayan dört sayfa ürün ana sayfasının sonunda ve alt bilgide", async ({ page }) => {
+  test("menüde olmayan sayfalar ürün ana sayfasının ilk ekranında ve alt bilgide", async ({
+    page,
+  }) => {
     await page.goto("/tr/cizelge/");
     const dort = ["Özellikler", "İndir", "Lisans", "Yenilikler"];
-    await expect(page.locator("main .ana-son nav a")).toHaveText(dort);
+    await expect(page.locator("main .urun-ilk nav a")).toHaveText([...dort.slice(0, 3), "Yardım"]);
     await expect(page.locator("body > footer nav > div").first().locator("a")).toHaveText([
       ...dort,
       "Yardım",

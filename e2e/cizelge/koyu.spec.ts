@@ -4,7 +4,6 @@ import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { ac, goz, SALI, sahne } from "../sahne-yollari";
 
-const URUN = "/tr/cizelge/";
 const koyuDugmesi = (page: Page) =>
   page.locator("body > header").getByRole("button", { name: "Koyu renk" });
 
@@ -48,7 +47,7 @@ const zemin = (page: Page, secici: string) =>
 test.use({ viewport: { width: 1366, height: 900 }, reducedMotion: "reduce" });
 
 test("belirteçler iki temada ölçülen tabloya eşit", async ({ page }) => {
-  await ac(page, URUN);
+  await ac(page);
   expect(await cozulen(page)).toEqual(TABLO.map(([ad, acik]) => `${ad} ${rgb(acik)}`));
   await koyuDugmesi(page).click();
   expect(await cozulen(page)).toEqual(TABLO.map(([ad, , k]) => `${ad} ${rgb(k)}`));
@@ -57,7 +56,7 @@ test("belirteçler iki temada ölçülen tabloya eşit", async ({ page }) => {
 test("tema düğmesi üç cihazı da sayfa yenilenmeden koyuya döndürür; ders renkleri aynı kalır", async ({
   page,
 }) => {
-  await ac(page, URUN);
+  await ac(page);
   const kart = () => zemin(page, 'td[data-saat="0"] .cz-kart');
   const acikKart = await kart();
   expect(await zemin(page, ".cz-satir-basi")).toBe(rgb("#ffffff"));
@@ -82,6 +81,6 @@ test("tema düğmesi üç cihazı da sayfa yenilenmeden koyuya döndürür; ders
 
 test("sistem koyu tercih etse de sahne açık başlar", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
-  await ac(page, URUN);
+  await ac(page);
   expect(await zemin(page, ".cz-satir-basi")).toBe(rgb("#ffffff"));
 });

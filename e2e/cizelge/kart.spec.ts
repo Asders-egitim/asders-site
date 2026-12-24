@@ -1,8 +1,8 @@
 // Ürün açıkken ASDers sayfaları: ana düğme ürün sayfasına, Ürünler satırı özelliklere gider; öbür sayfalarda içerikten
-// ürüne giden bağlantılar. Ürün ana sayfasında aynı sahne vardır.
+// ürüne giden bağlantılar. Denenen sahne yalnız ASDers ana sayfasındadır.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { ac, gorunenKartlar, goz, ihlaller, kart, SALI, sahne } from "../sahne-yollari";
+import { ac, ihlaller, sahne } from "../sahne-yollari";
 
 const urunBaglari = (page: Page) =>
   page.locator('main a[href*="/tr/cizelge"], main a[href*="cizelge.asders.net"]');
@@ -27,7 +27,7 @@ test("ana sayfadan ürüne iki yol; iletişimde yardım; öbür sayfalarda içer
   ]);
 });
 
-test("ana düğme ürün vurgusunda ve ürün sayfasına gider; orada aynı sahne çalışır", async ({
+test("ana düğme ürün vurgusunda ve ürün sayfasına gider; orada sahne değil uygulamanın ekranı vardır", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
@@ -36,12 +36,10 @@ test("ana düğme ürün vurgusunda ve ürün sayfasına gider; orada aynı sahn
   await expect(dugme).toHaveCSS("background-color", "rgb(55, 59, 219)");
   await dugme.click();
   await expect(page).toHaveURL("/tr/cizelge/");
-  await expect(page.locator("h1")).toHaveText("Dershane ve kurs programını Çizelge dizsin.");
-  await expect(sahne(page)).toHaveAttribute("data-hazir", "");
-  await expect(gorunenKartlar(page)).toHaveCount(22);
-  await goz(page, "A", SALI, 0).click();
-  await goz(page, "A", SALI, 4).click();
-  await expect(kart(goz(page, "A", SALI, 4))).toHaveText("Avcı Biy");
+  await expect(page.locator("h1")).toHaveText("Kurs, dershane ve okul programını Çizelge dizsin.");
+  // Aynı şey ikinci kez gösterilmez.
+  await expect(sahne(page)).toHaveCount(0);
+  await expect(page.locator('.urun-ilk .ekran[data-sahne="hafta"] img:visible')).toHaveCount(1);
   expect(await ihlaller(page)).toEqual([]);
 });
 

@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { sureBitince } from "../../src/i18n/tr/cizelge/lisans";
 import { maddeMetni } from "../../src/i18n/tr/cizelge/madde";
-import { yapmadiklari, yapmazKisa } from "../../src/i18n/tr/cizelge/yapmaz";
+import { uygunDegil, yapmaz, yapmazKisa } from "../../src/i18n/tr/cizelge/yapmaz";
 import { ACIK_KLASOR, kapaliKlasor, metinDosyalari, tumDosyalar } from "../obur-hal";
 
 const ESKI_AD = /derzaman/i;
@@ -148,8 +148,9 @@ describe("ürün ana sayfasından taşınan sözler yeni yerlerinde", () => {
 
   it("neyi yapmaz: bütün maddeler Yardım'da; ürün sayfasında tek cümle ve oraya bağlantı", () => {
     const yardim = yazi("yardim/");
-    expect(yapmadiklari).toHaveLength(11);
-    for (const m of yapmadiklari) expect(yardim).toContain(maddeMetni(m));
+    const hepsi = [...uygunDegil, ...yapmaz];
+    expect(hepsi).toHaveLength(11);
+    for (const m of hepsi) expect(yardim).toContain(maddeMetni(m));
     const ana = yazi("");
     expect(ana).toContain(yapmazKisa);
     expect(ana).not.toContain("Ek ders ücreti");

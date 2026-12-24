@@ -53,7 +53,7 @@ const yedek = { eposta, uyari: epostaIle(h.dogrulamaAcilmadi), konu: t.epostaKon
   yedek={yedek}
 >
   <KonuAlanlari dil={dil} />
-  {!cizelgeAcik && <HaberKonusu konu={t.konuAdi} ad={t.haberKonusu} />}
+  {!cizelgeAcik && <HaberKonusu konu={t.konuAdi} ad={t.haberKonusu} mesaj={t.mesajIstegeBagli} />}
   <Alan ad="ad" kimlik="iletisim-ad" etiket={t.ad} otomatik="name" denetim="metin" bos={h.ad} enUzun={100} />
   <Alan ad="kurum" kimlik="iletisim-kurum" etiket={t.kurum} otomatik="organization" enUzun={150} />
   <Alan

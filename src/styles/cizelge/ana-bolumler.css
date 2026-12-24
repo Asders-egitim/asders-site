@@ -1,4 +1,4 @@
-/* Ürün ana sayfasının sahneden sonraki bölümleri: her birinde tek fikir, bölüm arası ASDers ana sayfasındaki bant kadar.
+/* Ürün ana sayfasının ilk ekrandan sonraki bölümleri: her birinde tek fikir, bölüm arası ASDers ana sayfasındaki bant kadar.
    Üç eş parça `uc-es`, söz ve görüntü `bes-yedi` ızgarasındadır (styles/izgara.css). */
 section.ana-bolum.as-bolum {
   padding-block: 1.75rem;
@@ -31,21 +31,19 @@ section.ana-bolum.as-bolum {
   margin-block-end: var(--as-bosluk-3);
 }
 
-/* Telefonda kâğıdın köşesi doğal boyunda görünür (yazısı okunur); tamamı "Tamamını gör"dedir. */
+/* Telefonda kâğıtlar tam genişlikte alt altadır: kâğıt parçasına oturur, altında boş yer kalmaz. */
 @media (max-width: 39.99rem) {
-  .ana-kagitlar .ekran.ekran--kucuk picture img {
-    height: 11.5rem;
-    object-fit: none;
-    object-position: left top;
+  .ana-kagitlar .ekran .as-aygit--kagit {
+    max-width: 392px;
   }
 
-  .ana-kagitlar .ekran[data-sahne="kagit-sinif"] picture img {
-    object-position: top;
+  .ana-kagitlar .ekran .as-aygit--kagit .as-aygit__govde {
+    aspect-ratio: auto;
   }
 
-  /* Öğretmen kâğıdının adı ortadadır, yarım görünmesin: tablosu görünür. */
-  .ana-kagitlar .ekran[data-sahne="kagit-ogretmen"] picture img {
-    object-position: left bottom;
+  /* Kenar payı görüntünün içindedir. */
+  .ana-kagitlar .ekran.ekran--kucuk .as-aygit--kagit .as-aygit__ic:has(> picture) {
+    padding: 0;
   }
 }
 
@@ -113,7 +111,7 @@ section.ana-bolum.as-bolum {
   }
 }
 
-/* ------------------------------------------------ sayfanın sonu: tek düğme ve ürünün öbür sayfaları */
+/* ------------------------------------------------ sayfanın sonu: tek düğme */
 .ana-son {
   display: flex;
   flex-direction: column;
@@ -126,26 +124,6 @@ section.ana-bolum.as-bolum {
   flex: none;
   align-items: center;
   text-align: center;
-}
-
-.ana-son ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 clamp(var(--as-bosluk-2), 3vw, var(--as-bosluk-5));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ana-son li {
-  margin: 0;
-}
-
-.ana-son li a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
 }
 
 /* “Size uyar mı?” bağlantısı iki satıra bölünmez. */

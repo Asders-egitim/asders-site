@@ -65,7 +65,7 @@ const sahneler = {
   "bugun-gonder": {
     ad: "Günün listesi görseli",
     cerceve: "ekran",
-    alt: "“Listeyi gönder” penceresi: “Hasan Kaya yerine Sevgi Işık” gibi satırlar, “Yazdır…”, “E-posta”, “WhatsApp için kopyala” düğmeleri ve yerine girecek öğretmenler.",
+    alt: "“Listeyi gönder” penceresi: “Hasan Kaya yerine Sevgi Işık” gibi satırlar, “Yazdır…”, “E-posta” ve “WhatsApp için kopyala” düğmeleri.",
     altyazi: "Günün listesini WhatsApp için kopyalar, e-postayla gönderir ya da yazdırırsınız.",
     buyukAlt:
       "“Bugün” ekranının üstünde “Listeyi gönder” penceresi: dört dersin listesi ve gönderme düğmeleri.",
@@ -73,7 +73,7 @@ const sahneler = {
   "kagit-ogretmen": {
     ad: "Öğretmen kâğıdı görseli",
     cerceve: "kagit",
-    alt: "Ayşe Uçar’ın haftalık ders programı: çarşamba 10:00–11:40 Mezun Sayısal A, 101 dersliği; 11:50–13:30 Mezun Sayısal B, 102 dersliği; 14:20’de soru çözümü.",
+    alt: "Ayşe Uçar’ın haftalık ders programı: çarşamba 10:00–11:40 Mezun Sayısal A, 101 dersliği; 11:50–13:30 Mezun Sayısal B, 102 dersliği.",
     altyazi: "Öğretmenin eline geçen kâğıt: gün, saat, sınıf ve derslik.",
     buyukAlt:
       "Ayşe Uçar’ın haftalık ders kâğıdının tamamı; altında “Ders saatinden 10 dakika önce sınıfta olun” notu.",
@@ -81,7 +81,7 @@ const sahneler = {
   "kagit-sinif": {
     ad: "Sınıf kâğıdı görseli",
     cerceve: "kagit",
-    alt: "Sınıfın ders kâğıdı: salı 10:00–11:40 Türkçe, 11:50–13:30 Tarih; çarşamba 10:00–11:40 Matematik. Ders adlarının altında öğretmen kısaltmaları.",
+    alt: "Sınıfın ders kâğıdı: 10:00–11:40 arasında salı Türkçe, çarşamba Matematik, perşembe Fizik. Ders adlarının altında öğretmen kısaltmaları.",
     altyazi: "Sınıfın kapısına asılacak haftalık program. Resimde Mezun Sayısal A sınıfı.",
     buyukAlt:
       "Mezun Sayısal A sınıfının haftalık ders kâğıdının tamamı; altta öğretmen adları açık yazılı.",
@@ -89,7 +89,7 @@ const sahneler = {
   carsaf: {
     ad: "Pano çarşafı görseli",
     cerceve: "kagit",
-    alt: "Bütün sınıfların kâğıdının köşesi: satırlarda yedi sınıf, sütunlarda gün ve ders saatleri. Salı günü Mezun Sayısal A’da “Trk HK”, “Tar NE”, “Fzk MÜ”, “Kim ZK”.",
+    alt: "Bütün sınıfların kâğıdı: satırlarda sınıflar, sütunlarda gün ve ders saatleri. Salı günü Mezun Sayısal A’da “Trk HK”, “Tar NE”, “Fzk MÜ”, “Kim ZK”.",
     altyazi: "Bütün sınıfların haftası tek sayfada.",
     buyukAlt:
       "“Bütün sınıflar · Haftalık ders programı” kâğıdı: yedi sınıfın salıdan pazara dersleri tek sayfada.",

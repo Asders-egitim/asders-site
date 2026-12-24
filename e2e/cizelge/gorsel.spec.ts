@@ -69,7 +69,8 @@ for (const width of [1366, 1920, 390]) {
 for (const en of [1366, 1920]) {
   test(`${en}: büyük görüntüler sayfada tek genişlikte`, async ({ page }) => {
     await page.setViewportSize({ width: en, height: 900 });
-    for (const yol of SAYFALAR) {
+    // Özellikler'in görüntüleri karttadır (ic.spec.ts).
+    for (const yol of [ANA, "/tr/cizelge/yardim/"]) {
       await page.goto(yol);
       await kutulariAc(page);
       const enler = await page
@@ -98,7 +99,10 @@ test("her görüntü türünün çerçevesindedir, Büyüt çerçevenin altında
           // İki temanın görüntüsünden yalnız biri görünür.
           gorselSayisi: [...aygit.querySelectorAll("img")].filter((i) => i.checkVisibility())
             .length,
-          sozAltta: soz.getBoundingClientRect().top >= aygit.getBoundingClientRect().bottom,
+          // Geniş kartta (Özellikler'in sonuncusu) söz görüntünün sağındadır; hiçbir yerde üstüne binmez.
+          sozAltta: x.closest(".ozellik:nth-child(7)")
+            ? soz.getBoundingClientRect().left >= aygit.getBoundingClientRect().right
+            : soz.getBoundingClientRect().top >= aygit.getBoundingClientRect().bottom,
         };
       }),
     );
@@ -109,12 +113,12 @@ test("her görüntü türünün çerçevesindedir, Büyüt çerçevenin altında
   }
 });
 
-test("ana sayfada bir iri görüntü, üç adım görüntüsü ve üç eş kâğıt; hepsi aynı hizada", async ({
+test("ana sayfada ilk ekran ve bir iri görüntü, üç adım görüntüsü ve üç eş kâğıt; hepsi aynı hizada", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto(ANA);
-  await expect(page.locator("main .ekran:not(.ekran--kucuk, .ekran--adim):visible")).toHaveCount(1);
+  await expect(page.locator("main .ekran:not(.ekran--kucuk, .ekran--adim):visible")).toHaveCount(2);
   // Büyüt, kutunun en sonundadır.
   const sira = await page.locator("main .ekran").evaluateAll((e) =>
     e.map((x) => {
@@ -159,6 +163,40 @@ test("ana sayfada bir iri görüntü, üç adım görüntüsü ve üç eş kâğ
   }
   await expect(page.locator(".ana-adimlar .as-buyut > a")).toHaveCount(3);
 });
+
+for (const en of [1366, 390]) {
+  test(`${en}: üç kâğıt kesiksizdir${en === 390 ? ", alt alta ve tam genişlikte" : ", kâğıdın bütünü"}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: en, height: 800 });
+    await page.goto(ANA);
+    const kagitlar = await page.locator(".ana-kagitlar .as-aygit").evaluateAll((a) =>
+      a.map((x) => {
+        const img = x.querySelector("img") as HTMLImageElement;
+        const kaynak = [...x.querySelectorAll("source")].find(
+          (s) => !s.media || matchMedia(s.media).matches,
+        ) as HTMLSourceElement;
+        const oran = Number(kaynak.getAttribute("width")) / Number(kaynak.getAttribute("height"));
+        const { left, width, top } = x.getBoundingClientRect();
+        return {
+          sigdirma: getComputedStyle(img).objectFit,
+          sapma: Math.abs(img.clientWidth / img.clientHeight - oran),
+          kaynak: kaynak.srcset.match(/-(dar|tam)\./)?.[1],
+          sol: Math.round(left),
+          en: Math.round(width),
+          ust: Math.round(top),
+        };
+      }),
+    );
+    expect(kagitlar).toHaveLength(3);
+    for (const k of kagitlar) {
+      expect(k).toMatchObject({ sigdirma: "fill", kaynak: en === 390 ? "dar" : "tam" });
+      expect(k.sapma).toBeLessThan(0.03);
+      if (en === 390) expect(k).toMatchObject({ sol: 16, en: 358 });
+    }
+    if (en === 390) expect(new Set(kagitlar.map((k) => k.ust)).size).toBe(3);
+  });
+}
 
 test("Büyüt'ün adı kısa; görüntü bağlantının dışında, ona basmak da açar", async ({ page }) => {
   for (const yol of SAYFALAR) {

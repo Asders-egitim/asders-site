@@ -57,8 +57,11 @@ const uygunSaatler = (yerler: readonly Yer[]): string => {
 const site = {
   orneginAdi: "Deneme örneği: aynı program ekranda, tablette ve telefonda",
   /** Sahnenin altındaki tek satır; ürün yayımlanana kadar ikinci cümle durumudur (ilk ekran en çok 25 sözcük). */
-  ornek: "Deneyin: derse basın, sonra yeşil saate. Hiçbir şey kaydedilmez.",
-  ornekKapali: "Derse basın, sonra yeşil saate. Çizelge henüz yayında değil.",
+  ornek: "Derse basın, sonra noktalı saate.",
+  ornekSonu: "Hiçbir şey kaydedilmez.",
+  ornekKapali: "Çizelge henüz yayında değil.",
+  /** Betik yokken: basınca bir şey olmaz, basın denmez. */
+  ornekDurgun: "Örnek bir haftalık program.",
   isaretlerBaslik: "İşaretler",
   /** Ders eldeyken tek satırın yerine geçer. */
   isaretler: [
@@ -132,8 +135,8 @@ export const demoTr = {
     ders: (saat: number, sinif: string): string => `${uygulama.zilBasi(saat)} ${kisaSinif(sinif)}`,
     sinifKolu: SINIF_KOLU,
     kisaSinif,
-    /** Yalnız okuyucuya: "Ayşe Uçar, Matematik öğretmeni, haftası". */
-    haftasi: "haftası",
+    /** Kartın üstündeki küçük ad: kimin, neden burada olduğu bilinsin. */
+    haftasi: "Öğretmenin haftası",
     dersYok: "Ders yok",
     kapali: "Kapalı",
   },

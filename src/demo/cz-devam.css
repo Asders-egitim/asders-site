@@ -1,0 +1,80 @@
+/* Ekranda ve tablette hafta kenarda bitmez (süs): ızgaranın altında soluk sınıf satırları, sağında öbür günün ucu. Yan
+   cihazlar bunların önüne biner; basılan hiçbir göz örtülmez (ADR 0014). */
+
+/* ------------------------------------------------ altta süren soluk satırlar */
+/* Kalan boyu doldurur, alt kenarda kesilir. Basılmaz: işaretçi alttaki kâğıda geçer. Soluklaşma saydamlıkla değil
+   renkledir: süs de olsa yazının karşıtlığı 7:1'in altına inmez (koyuda renk bu yüzden daha az). */
+.cz-devam {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: clip;
+  background: var(--cz-paper);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Dizerken bütün hafta birlikte boşalır. */
+.cz-devam .cz-kart {
+  transition: opacity 260ms;
+}
+
+.cz:has([data-cubuk][data-tur="eksik"]) .cz-devam .cz-kart {
+  opacity: 0;
+}
+
+.sahne .cz .cz-devam .cz-izgara tbody tr > * {
+  border-color: color-mix(in srgb, var(--cz-line) 60%, var(--cz-paper));
+  color: var(--cz-muted);
+}
+
+:root[data-tema="koyu"] .cz-devam {
+  --cz-soluk-oran: 9%;
+}
+
+.sahne .cz .cz-devam .cz-izgara tbody tr .cz-kart {
+  background: color-mix(in srgb, var(--cz-renk) var(--cz-soluk-oran, 18%), var(--cz-paper));
+  color: var(--cz-muted);
+}
+
+.sahne .cz .cz-devam .cz-izgara tbody tr :is(.cz-kart > b, .cz-satir-basi) {
+  font-weight: 600;
+}
+
+.sahne .cz .cz-devam .cz-nokta {
+  opacity: 0.4;
+}
+
+/* Sağ kenarda öbür günün ucu (`--cz-pay`, styles/sahne.css). */
+.cz-k-yan {
+  width: var(--cz-pay, 0);
+}
+
+.cz-izgara td.cz-yan {
+  overflow: clip;
+  border-inline-start: 3px solid var(--cz-day-edge);
+  border-block-end: 1px solid var(--cz-line);
+  cursor: default;
+}
+
+.cz-izgara tbody .cz-yan {
+  background: var(--cz-band);
+}
+
+.cz-yan > span {
+  display: block;
+  height: calc(var(--cz-satir) - 1px);
+  margin-inline-start: 1px;
+  border-start-start-radius: 5px;
+  border-end-start-radius: 5px;
+  background: var(--cz-renk);
+  opacity: 0.45;
+}
+
+/* Telefonda tek gün vardır: öbür günün ucu da soluk satırlar da çizilmez. */
+@container cz (max-width: 37.99rem) {
+  .cz-devam,
+  .cz-izgara .cz-yan,
+  .cz-k-yan {
+    display: none;
+  }
+}

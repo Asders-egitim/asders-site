@@ -32,6 +32,11 @@
   padding-block-end: 0.125em;
 }
 
+.kisi-etiket {
+  grid-column: 1 / -1;
+  color: var(--cz-muted);
+}
+
 .kisi-kod {
   display: grid;
   grid-row: span 2;

@@ -297,7 +297,9 @@ test("iç sayfalarda sayfa başı ve metin ana sayfanın sol kenarından başlar
     expect(await solKenar("main h1"), `${yol} başlık`).toBe(ana);
     const metin = page.locator(".as-akis");
     if ((await metin.count()) > 0) {
-      expect(await solKenar(".as-akis :is(h2, p):visible"), yol).toBe(ana);
+      // Özellikler'de kenardaki, yazı değil karttır.
+      const ilk = yol.endsWith("/ozellikler/") ? ".ozellik" : ".as-akis :is(h2, p):visible";
+      expect(await solKenar(ilk), yol).toBe(ana);
     }
   }
 });
@@ -319,7 +321,7 @@ test("konu listesi ve içindekiler başlığın sağında, sayfanın sağ kenar�
   await expect(page.locator(".as-icindekiler")).toHaveCount(0);
 });
 
-test("Özellikler: görüntülü yedi başlık, en çok iki cümle ve kapalı kutu; öbür on konu tek kapalı bölümde", async ({
+test("Özellikler: görüntülü yedi kart, tek cümle ve kapalı kutu; öbür on konu tek kapalı bölümde", async ({
   page,
 }) => {
   await page.goto("/tr/cizelge/ozellikler/");
@@ -338,7 +340,7 @@ test("Özellikler: görüntülü yedi başlık, en çok iki cümle ve kapalı ku
   expect(bolumler).toHaveLength(7);
   for (const b of bolumler) {
     expect(b).toMatchObject({ p: 1, goruntu: 1, kutu: 1 });
-    expect(b.cumle).toBeLessThanOrEqual(2);
+    expect(b.cumle).toBe(1);
   }
   const daha = page.locator(".ozellikler__daha");
   await expect(daha.locator("> summary")).toHaveText("Daha fazlası");
@@ -425,13 +427,58 @@ test.describe("betik kapalı rehber", () => {
   });
 });
 
-test("Özellikler 1366'da en çok 3.900 px", async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 768 });
-  await page.goto("/tr/cizelge/ozellikler/");
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
-    3900,
-  );
-});
+for (const [en, sutun] of [
+  [1366, 2],
+  [820, 2],
+  [390, 1],
+] as const) {
+  test(`${en}: Özellikler kartları ${sutun} sütunda; görüntü kartın içinde ve kesiksiz, başlık altında`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: en, height: 800 });
+    await page.goto("/tr/cizelge/ozellikler/");
+    const kartlar = await page.locator("section.ozellik").evaluateAll((k) =>
+      k.map((x) => {
+        const kutu = (e: Element | null | undefined) =>
+          (e as Element).getBoundingClientRect().toJSON() as DOMRect;
+        const resim = [...x.querySelectorAll<HTMLImageElement>(".as-aygit img")].find((i) =>
+          i.checkVisibility(),
+        );
+        const [gorunenEn, gorunenBoy] = [resim?.clientWidth ?? 0, resim?.clientHeight ?? 1];
+        const kaynak =
+          [...(resim?.parentElement?.querySelectorAll("source") ?? [])].find(
+            (s) => !s.media || matchMedia(s.media).matches,
+          ) ?? resim;
+        return {
+          kart: kutu(x),
+          resim: kutu(resim),
+          alan: kutu(x.querySelector(".ekran__resim")),
+          baslik: kutu(x.querySelector("h2")),
+          sapma: Math.abs(
+            gorunenEn / gorunenBoy -
+              Number(kaynak?.getAttribute("width")) / Number(kaynak?.getAttribute("height")),
+          ),
+        };
+      }),
+    );
+    expect(new Set(kartlar.map((k) => Math.round(k.kart.left))).size).toBe(sutun);
+    for (const [i, k] of kartlar.entries()) {
+      // Kırpma yok: oranı kaynağınkidir ve bütünü görüntü alanındadır.
+      expect(k.sapma, `${i}`).toBeLessThan(0.02);
+      expect(k.resim.top, `${i}`).toBeGreaterThanOrEqual(k.alan.top - 1);
+      expect(k.resim.bottom, `${i}`).toBeLessThanOrEqual(k.alan.bottom + 1);
+      expect(k.resim.right, `${i}`).toBeLessThanOrEqual(k.kart.right + 1);
+      if (sutun === 1) expect(k.baslik.top, `${i}`).toBeGreaterThanOrEqual(k.alan.bottom);
+    }
+    if (sutun === 2) {
+      // Yan yana iki kart aynı boydadır; tek kalan sonuncusu iki sütunu kaplar.
+      for (const i of [0, 2, 4]) {
+        expect(kartlar[i]?.kart.height).toBeCloseTo(kartlar[i + 1]?.kart.height ?? 0, 0);
+      }
+      expect(kartlar[6]?.kart.width).toBeGreaterThan((kartlar[0]?.kart.width ?? 0) * 2);
+    }
+  });
+}
 
 test.describe("dokunmatik telefon", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

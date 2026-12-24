@@ -5,7 +5,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "program",
     baslik: "Haftayı dizdirin",
-    ozet: "“Programı diz” düğmesine basın; Çizelge dersleri kurallarınıza göre dizer. Sabitlediğiniz dersler yerinden oynamaz.",
+    ozet: "“Programı diz” düğmesine basın; Çizelge dersleri kurallarınıza göre dizer.",
     gorsel: "hafta",
     maddeler: [
       [
@@ -34,7 +34,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "elle",
     baslik: "Dersi elle taşıyın",
-    ozet: "Dersi sürükleyin ya da önce derse, sonra yeni saatine basın. Konamayacağı yerde nedeni yazar.",
+    ozet: "Dersi sürükleyin; konamayacağı yerde nedeni yazar.",
     gorsel: "tasi-neden",
     maddeler: [
       ["Taşıma", "Dersi sürükleyin ya da önce derse, sonra yeni saatine basın."],
@@ -59,7 +59,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "sigmayan",
     baslik: "Ders sığmayınca ne olur?",
-    ozet: "Çizelge kaç saatin dizilmediğini yazar, bulabildiyse nedenini ve önerisini gösterir. “Dene” ile haftanın nasıl olacağını görürsünüz.",
+    ozet: "Çizelge kaç saatin dizilmediğini yazar, bulabildiyse nedenini ve önerisini gösterir.",
     gorsel: "sigmayinca",
     maddeler: [
       [
@@ -79,7 +79,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "musaitlik",
     baslik: "“Müsaitlik”: kim ne zaman gelemiyor",
-    ozet: "Öğretmenin gelemediği günü ya da saati kapatırsınız. O saate ders konmaz.",
+    ozet: "Öğretmenin gelemediği günü ya da saati kapatırsınız; oraya ders konmaz.",
     gorsel: "musaitlik",
     maddeler: [
       [
@@ -120,7 +120,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "kurallar",
     baslik: "Kurallar: “Şart” mı, “Mümkünse” mi?",
-    ozet: "“Şart” dediğiniz kural bozulmaz. “Mümkünse” dediğiniz kural gerekirse bozulur; Çizelge bunu sayar.",
+    ozet: "“Şart” dediğiniz kural bozulmaz; “Mümkünse” dediğiniz gerekirse bozulur.",
     gorsel: "kurallar",
     tablo: {
       baslik: "Sizin açıp kapattığınız kurallar",
@@ -170,7 +170,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "bugun",
     baslik: "“Bugün”: gelmeyenin dersine kim girecek",
-    ozet: "Öğretmenin adına basın; boş kalan her derse girebilecekler, nedeniyle sıralanır. Günün listesini siz gönderirsiniz.",
+    ozet: "Öğretmenin adına basın; boş kalan her derse girebilecekler, nedeniyle sıralanır.",
     gorsel: "bugun-gonder",
     maddeler: [
       [

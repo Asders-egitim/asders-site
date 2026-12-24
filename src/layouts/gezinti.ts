@@ -41,8 +41,8 @@ export function genelSatir(dil: Dil, acik: boolean, yol = "") {
   };
 }
 
-/** Ürünün menüde yer almayan alt sayfaları: alt bilgide ve ürün ana sayfasının sonunda durur. */
-export const urunBaglari = (dil: Dil): Baglanti[] => {
+/** Ürünün menüde yer almayan alt sayfaları: alt bilgide durur. */
+const urunBaglari = (dil: Dil): Baglanti[] => {
   const g = ceviri(dil).cizelge.gezinti;
   return [
     bag(dil, g.ozellikler, "cizelge/ozellikler/"),
@@ -51,6 +51,12 @@ export const urunBaglari = (dil: Dil): Baglanti[] => {
     bag(dil, g.yenilikler, "cizelge/yenilikler/"),
   ];
 };
+
+/** Ürün ana sayfasının ilk ekranındaki satır: ne nerede, baştan görünür. Yenilikler alt bilgidedir. */
+export const ilkEkranBaglari = (dil: Dil): Baglanti[] => [
+  ...urunBaglari(dil).slice(0, 3),
+  bag(dil, ceviri(dil).cizelge.gezinti.yardim, YARDIM),
+];
 
 /** Alt bilgide bağlantı olmayan söz: paket `href`siz `<a>` çizer (HTML'de yer tutucu bağlantı). */
 const soz = (ad: string) => ({ ad }) as Baglanti;

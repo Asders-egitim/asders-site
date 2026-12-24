@@ -1,5 +1,4 @@
 // Lisans sayfası: deneme, süre bitince, lisans dosyası, kapsam, şubeler ve istek formunun sözleri.
-import { surumNotu } from "./surum-sozu";
 
 /** Süre bitince ne olduğu tek sözdür: Lisans sayfası ve Yardım aynısını yazar. */
 export const sureBitince =
@@ -10,9 +9,7 @@ export const lisans = {
   seoAciklama:
     "ASDers Çizelge lisansı ücretli ve bir yıllıktır. Önce 7 gün deneyin, hesap açmanız gerekmez. Süre bitince ders programınız silinmez. Fiyat için bize yazın.",
   baslik: "Lisans",
-  giris:
-    "Önce 7 gün deneyin. Lisans ücretlidir ve bir yıllıktır; fiyatı şimdilik sitede belirtmiyoruz, bize yazın, söyleyelim." +
-    surumNotu(),
+  giris: "7 gün deneyin. Lisans bir yıllıktır; fiyatı için bize yazın.",
   yazinDugme: "Lisans için yazın",
   deneme: {
     baslik: "7 gün nasıl işler?",
@@ -98,7 +95,9 @@ export const lisans = {
   istek: {
     baslik: "Lisans için yazın",
     not: "Bu form sipariş değildir; yazmak sizi bağlamaz.",
-    giris: "Ad, kurum ve e-posta yeter. Öbür alanları isterseniz doldurun.",
+    giris: "Ad, kurum ve e-posta yeter.",
+    /** Kapalı kutu: isteğe bağlı beş alan. */
+    ekle: "İsterseniz telefon, sayı ve mesaj ekleyin",
     // Betik kapalıyken form yoktur: konusu yazılı e-posta bağlantısının konusu.
     epostaKonusu: "ASDers Çizelge lisansı",
     kurum: "Kurumunuzun adı (yoksa kendi adınız)",

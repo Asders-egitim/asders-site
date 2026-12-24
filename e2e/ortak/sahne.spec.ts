@@ -6,8 +6,8 @@ import { ac, axe, goz, koyuSec, kucuk, parca, SALI, sahne } from "../sahne-yolla
 
 const CIHAZLAR = ["ekran", "tablet", "telefon"] as const;
 
-/** Küçük cihazlarla ve adlarıyla kesişen etkileşimli ögeler, gözler, başlıklar, söz ve düğme. Izgaranın altındaki ve
- * sağındaki boş kâğıt payı sayılmaz: yan cihazlar oraya biner. */
+/** Küçük cihazlarla ve adlarıyla kesişen etkileşimli ögeler, gözler, başlıklar, söz ve düğme. Izgaranın altındaki soluk
+ * satırlar ve sağındaki öbür günün ucu sayılmaz: süstür, yan cihazlar oraya biner. */
 const ortulen = (page: Page) =>
   sahne(page).evaluate((kok) => {
     const kutu = (e: Element) => e.getBoundingClientRect();
@@ -17,11 +17,11 @@ const ortulen = (page: Page) =>
     const eylem = [...(kok.parentElement?.querySelectorAll(".ilk__eylem :is(a, button, p)") ?? [])];
     return [
       ...kok.querySelectorAll(
-        ".cz :is(th, td, button), .cz-ust, .cz-cubuk, .cz-kisi, .sahne-alt > *",
+        ".cz :is(th, td, button), .cz-ust, .cz-cubuk, .cz-kisi, .on-ad > span, .sahne-alt > *",
       ),
       ...eylem,
     ]
-      .filter((e) => e.getClientRects().length > 0)
+      .filter((e) => e.getClientRects().length > 0 && !e.closest("[data-devam], .cz-yan"))
       .filter((e) => {
         const o = kutu(e);
         return kasalar.some(
@@ -129,6 +129,87 @@ for (const [width, height] of [
 }
 
 for (const [width, height] of [
+  [1920, 1080],
+  [1440, 900],
+  [1366, 768],
+  [1280, 720],
+  [820, 1180],
+] as const) {
+  test(`${width}: ızgaranın altında ve sağında boş pay yok; soluk satırlar süstür`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await ac(page);
+    for (const onde of ["ekran", "tablet"] as const) {
+      if (onde !== "ekran") await kucuk(page, onde).click();
+      const o = await sahne(page)
+        .locator(".cz")
+        .evaluate((cz) => {
+          const kutu = (s: string) => (cz.querySelector(s) as HTMLElement).getBoundingClientRect();
+          const devam = cz.querySelector<HTMLElement>("[data-devam]");
+          return {
+            cz: cz.getBoundingClientRect().toJSON() as DOMRect,
+            hafta: kutu("[data-izgaralar] table").toJSON() as DOMRect,
+            devam: kutu("[data-devam]").toJSON() as DOMRect,
+            satirlar: kutu("[data-devam] table").toJSON() as DOMRect,
+            sutun: [0, 1, 2].map((gun) =>
+              Math.abs(
+                kutu(`[data-izgaralar] td[data-gun="${gun}"][data-saat="0"]`).left -
+                  kutu(`[data-devam] td[data-gun="${gun}"][data-ilk]`).left,
+              ),
+            ),
+            // Aynı öğretmen rengi: haftada dolu, altta soluk.
+            renkler: ["[data-izgaralar]", "[data-devam]"].map(
+              (s) =>
+                getComputedStyle(cz.querySelector(`${s} .cz-kart[data-renk="2"]`) as Element)
+                  .backgroundColor,
+            ),
+            basilir: getComputedStyle(devam as HTMLElement).pointerEvents,
+            odaklanan: devam?.querySelectorAll("[tabindex], [id], a, button, [data-saat]").length,
+          };
+        });
+      // Soluk satırlar haftanın hemen altından ekranın altına kadar iner; hafta sağ kenara dayanır.
+      expect(o.devam.top, onde).toBeCloseTo(o.hafta.bottom, 0);
+      expect(o.devam.bottom, onde).toBeCloseTo(o.cz.bottom, 0);
+      expect(o.satirlar.bottom, onde).toBeGreaterThanOrEqual(o.cz.bottom);
+      expect(o.hafta.right, onde).toBeCloseTo(o.cz.right, 0);
+      for (const kayma of o.sutun) expect(kayma, onde).toBeLessThan(1);
+      expect(o.renkler[1], onde).not.toBe(o.renkler[0]);
+      expect(o).toMatchObject({ basilir: "none", odaklanan: 0 });
+      await expect(sahne(page).locator("[data-devam]")).toHaveAttribute("aria-hidden", "true");
+    }
+  });
+}
+
+test("tablet bilgisayardan biçimiyle ayrılır; öndeki cihazın adı da yazar", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await ac(page);
+  const kasa = () =>
+    sahne(page).evaluate((k) => {
+      const [dis, ic] = [".on-kasa", ".cz"].map((s) =>
+        (k.querySelector(s) as HTMLElement).getBoundingClientRect(),
+      ) as [DOMRect, DOMRect];
+      return {
+        kenar: Math.round(ic.left - dis.left),
+        ust: Math.round(ic.top - dis.top),
+        kamera: getComputedStyle(k.querySelector(".on-kasa") as Element, "::after").display,
+      };
+    });
+  const ekran = await kasa();
+  await expect(sahne(page).locator(".on-ayak")).toBeVisible();
+  await expect(sahne(page).locator(".on-ad")).toHaveText("Bilgisayar", { useInnerText: true });
+  await kucuk(page, "tablet").click();
+  const tablet = await kasa();
+  expect(tablet.kenar).toBeGreaterThanOrEqual(ekran.kenar * 1.5);
+  expect(tablet.ust).toBe(tablet.kenar);
+  expect([ekran.kamera, tablet.kamera]).toEqual(["none", "block"]);
+  await expect(sahne(page).locator(".on-ayak")).toBeHidden();
+  await expect(sahne(page).locator(".on-ad")).toHaveText("Tablet", { useInnerText: true });
+  await kucuk(page, "telefon").click();
+  await expect(sahne(page).locator(".on-ad")).toHaveText("Telefon", { useInnerText: true });
+});
+
+for (const [width, height] of [
   [390, 844],
   [360, 740],
   [320, 640],
@@ -140,8 +221,13 @@ for (const [width, height] of [
     await ac(page);
     for (const c of CIHAZLAR) await expect(kucuk(page, c)).toBeHidden();
     await expect(sahne(page).locator("th.cz-gun:visible")).toHaveText("Salı");
-    await expect(sahne(page).locator(".cz [data-ad]")).toHaveText("Ayşe Uçar");
-    await expect(sahne(page).locator(".cz [data-hafta-gunu]").first()).toHaveText("Kapalı");
+    // İlk görünen öğretmenin o gün dersi vardır ve kartın ne olduğu üstünde yazar.
+    await expect(sahne(page).locator(".cz .kisi-etiket")).toHaveText(/^Öğretmenin haftası/);
+    await expect(sahne(page).locator(".cz [data-ad]")).toHaveText("Elif Avcı");
+    await expect(sahne(page).locator(".cz [data-hafta-gunu]").first()).toHaveText(
+      "10:00 Say\u00a0A",
+    );
+    await expect(sahne(page).locator("[data-devam]")).toBeHidden();
     // Üstte durum sözü ve "Geri al", altta gün okları ve "Programı diz".
     const orta = (secici: string) =>
       sahne(page)
@@ -171,7 +257,7 @@ for (const [width, height] of [
     const dugme = page.locator(".ilk__eylem .as-dugme");
     for (const cihaz of ["ekran", "telefon", "tablet"] as const) {
       if (cihaz !== "ekran") await kucuk(page, cihaz).click();
-      for (const secici of ["main h1", ".on", ".sahne-alt > p"]) {
+      for (const secici of ["main h1", ".on", ".on-ad", ".sahne-alt > p"]) {
         await expect(page.locator(secici), `${cihaz}, ${secici}`).toBeInViewport({ ratio: 1 });
       }
       // CI yazıyı geniş dizer: düğmenin altında her hâlde pay kalır.
@@ -190,7 +276,7 @@ test("390×844: başlık tam, telefonun ızgarası kaydırmadan görünür", asy
   await page.setViewportSize({ width: 390, height: 844 });
   await ac(page);
   await expect(page.locator("main h1")).toBeInViewport({ ratio: 1 });
-  await expect(page.locator(".cz-izgara")).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("[data-izgaralar]")).toBeInViewport({ ratio: 1 });
 });
 
 /** Öndeki cihazda en küçük yazı ve hedefler; kutusundan taşan yazılar. */

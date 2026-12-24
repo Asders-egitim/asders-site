@@ -19,7 +19,13 @@ const t = demoTr.site;
 <section class="sahne" id="ornek" data-demo data-onde="ekran" aria-label={t.orneginAdi}>
   <div class="sahne-cihazlar">
     <div class="on" data-cerceve>
-      <div class="on-kasa"><Ekran hafta={baslangicHaftasi} /></div>
+      <div class="on-kasa">
+        <Ekran hafta={baslangicHaftasi} />
+        {/* Öndekinin adı da yazar; hangisinin göründüğünü `data-onde` seçer. */}
+        <span class="on-ad" aria-hidden="true">
+          {Object.entries(t.cihazlar).map(([cihaz, ad]) => <span data-cihaz={cihaz}>{ad}</span>)}
+        </span>
+      </div>
       <span class="on-ayak" aria-hidden="true"></span>
     </div>
     <Kucuk tur="tablet" hafta={baslangicHaftasi} />
@@ -27,7 +33,11 @@ const t = demoTr.site;
     <Kucuk tur="telefon" hafta={baslangicHaftasi} />
   </div>
   <div class="sahne-alt">
-    <p>{cizelgeAcik ? t.ornek : t.ornekKapali}</p>
+    {/* Betik yokken basılacak bir şey yoktur: söz de öyle der. */}
+    <p>
+      <span data-denenir>{t.ornek}</span><span data-durgun>{t.ornekDurgun}</span>
+      {cizelgeAcik ? <span data-denenir>{t.ornekSonu}</span> : t.ornekKapali}
+    </p>
     <ul class="sahne-isaretler" aria-label={t.isaretlerBaslik}>
       {t.isaretler.map(({ im, simge, metin }) => (
         <li><span class="sahne-im" data-im={im} aria-hidden="true">{simge}</span>{metin}</li>

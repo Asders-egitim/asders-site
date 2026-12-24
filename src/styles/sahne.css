@@ -1,6 +1,7 @@
 /* Cihaz sahnesi (ADR 0014): öndeki cihazın kasası, üç cihazın yerleri ve geçişleri. Kasalar burada çizilir (ince kenar,
    yumuşak gölge); içlerinin görünüşü src/demo/cz-*.css'tedir. Yan cihazlar öndekinin alt köşelerinin önüne biner:
-   ızgaranın altında ve sağında boş kâğıt payı durur, hiçbir ders gözü, başlık ya da düğme örtülmez (e2e/sahne).
+   ızgaranın altında soluk satırlar, sağında öbür günün ucu durur (cz-devam.css); basılan hiçbir göz, başlık ya da
+   düğme örtülmez (e2e/sahne).
    Pencereye göre ölçüler sahne-olcu.css'tedir. */
 .sahne {
   /* Öndeki kasa: kenar kalınlığı, köşesi, çentik payı, çenesi ve ayağı. */
@@ -11,6 +12,7 @@
   --ayak: 2.25rem;
   --cz-satir: var(--satir);
   --kasa-rengi: var(--as-cerceve);
+  --kasa-yazisi: var(--as-arac);
 
   width: 100%;
   max-width: 108rem;
@@ -22,6 +24,7 @@
 /* Koyuda kasa zeminden bir ton açıktır; ayıran, ince açık kenarıdır. */
 :root[data-tema="koyu"] .sahne {
   --kasa-rengi: color-mix(in srgb, var(--as-cerceve) 45%, var(--as-masa));
+  --kasa-yazisi: var(--as-metin);
 }
 
 .sahne-cihazlar {
@@ -53,6 +56,34 @@
   border-radius: calc(var(--kose) - var(--kasa) * 0.6);
 }
 
+/* Öndeki cihazın adı: bilgisayarda ve tablette alt kenarın üstünde (marka yazısı gibi), telefonda altındadır. */
+.on-ad {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  place-items: center;
+  height: calc(var(--kasa) + var(--cene));
+  color: var(--kasa-yazisi);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sahne[data-onde="ekran"] .on-ad > :not([data-cihaz="ekran"]),
+.sahne[data-onde="tablet"] .on-ad > :not([data-cihaz="tablet"]),
+.sahne[data-onde="telefon"] .on-ad > :not([data-cihaz="telefon"]) {
+  display: none;
+}
+
+.sahne[data-onde="telefon"] .on-ad {
+  inset-block: 100% auto;
+  height: auto;
+  padding-block-start: 0.25rem;
+  color: var(--as-metin);
+  font-size: var(--as-boy-3);
+  line-height: 1.2;
+}
+
 /* Ekranın ayağı: boyun ve taban. */
 .on-ayak,
 .kucuk-ayak {
@@ -78,16 +109,18 @@
 }
 
 /* ------------------------------------------------ öndeki tablet ve telefon */
-@media (min-width: 44rem) {
-  /* Izgaranın sağındaki kâğıt payı: yandaki telefon (öne tablet geçince de) oraya biner. */
+@container sayfa (min-width: 43rem) {
+  /* Izgaranın sağında öbür günün ucu: yandaki telefon (öne tablet geçince de) oraya biner. */
   .sahne:not([data-onde="telefon"]) {
     --cz-pay: 1.25rem;
   }
 
   .sahne[data-onde="tablet"] {
-    --kasa: 0.875rem;
-    --kose: 1.5rem;
+    /* Tablet bilgisayardan biçimiyle ayrılır: her yanı eşit kalın kasa, kamera noktası, ayak yok. */
+    --kasa: 1.5rem;
+    --kose: 2.25rem;
     --cene: 0rem;
+    --kamera-hali: block;
     --on-en: min(var(--tablet-on-en), var(--ekran-en));
   }
 
@@ -118,7 +151,7 @@
 /* ------------------------------------------------ yerler */
 /* Üç sütun: ortada öndeki cihaz, yanlarda küçüklerin dışarıda kalan parçası (`--dis`). Küçük cihaz ortadaki sütuna
    taşar, tabanı ekranınkinden `--sarkma` kadar aşağıdadır; sahnenin sözü ve düğmesi ikisinin arasında durur. */
-@media (min-width: 64rem) {
+@container sayfa (min-width: 63rem) {
   .sahne {
     --dis: calc(var(--telefon-en) - var(--kasa) - var(--cz-pay) + 0.25rem);
   }
@@ -147,8 +180,8 @@
   }
 
   .sahne[data-onde="telefon"] .on {
-    height: calc(var(--on-boy) + var(--alt-boy));
-    margin-block-end: calc(-1 * var(--alt-boy));
+    height: calc(var(--on-boy) + var(--alt-boy) - var(--ad-payi));
+    margin-block-end: calc(var(--ad-payi) - var(--alt-boy));
   }
 
   .sahne[data-onde="telefon"] .kucuk {
@@ -157,7 +190,7 @@
 }
 
 /* Tablet boyu: ekran bütün eni alır, öbür ikisi alt köşelerinden aşağı sarkar. */
-@media (min-width: 44rem) and (max-width: 63.99rem) {
+@container sayfa (min-width: 43rem) and (max-width: 62.99rem) {
   .sahne-cihazlar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-items: center;
@@ -169,8 +202,9 @@
     grid-area: 1 / 1 / 2 / 3;
   }
 
-  .sahne:not([data-onde="telefon"]) .cz {
-    padding-block-end: 6rem;
+  /* Soluk satırların boyu: yan cihazlar bunların önüne biner. */
+  .sahne:not([data-onde="telefon"]) .cz-devam {
+    flex-basis: 6rem;
   }
 
   .sahne:not([data-onde="telefon"]) .kucuk {
@@ -178,7 +212,10 @@
   }
 
   .sahne[data-onde="tablet"] {
+    --kasa: 1.25rem;
     --ayak: 0rem;
+
+    padding-inline: 1rem;
   }
 
   .sahne[data-onde="telefon"] .kucuk {
@@ -191,7 +228,7 @@
 }
 
 /* Telefonda yalnız telefon: aynı ekran, telefon kasasında. */
-@media (max-width: 43.99rem) {
+@container sayfa (max-width: 42.99rem) {
   .sahne {
     --kasa: 0.5rem;
     --kose: 2.25rem;
@@ -214,26 +251,29 @@
   }
 
   .on-ayak,
+  .on-ad,
   .kucuk {
     display: none;
   }
 }
 
 /* ------------------------------------------------ öne alma geçişi */
-@media (min-width: 44rem) and (prefers-reduced-motion: no-preference) {
-  .sahne[data-onde="ekran"] .on-kasa,
-  .kucuk--ekran .kucuk-kasa {
-    view-transition-name: cihaz-ekran;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  @container sayfa (min-width: 43rem) {
+    .sahne[data-onde="ekran"] .on-kasa,
+    .kucuk--ekran .kucuk-kasa {
+      view-transition-name: cihaz-ekran;
+    }
 
-  .sahne[data-onde="tablet"] .on-kasa,
-  .kucuk--tablet .kucuk-kasa {
-    view-transition-name: cihaz-tablet;
-  }
+    .sahne[data-onde="tablet"] .on-kasa,
+    .kucuk--tablet .kucuk-kasa {
+      view-transition-name: cihaz-tablet;
+    }
 
-  .sahne[data-onde="telefon"] .on-kasa,
-  .kucuk--telefon .kucuk-kasa {
-    view-transition-name: cihaz-telefon;
+    .sahne[data-onde="telefon"] .on-kasa,
+    .kucuk--telefon .kucuk-kasa {
+      view-transition-name: cihaz-telefon;
+    }
   }
 }
 

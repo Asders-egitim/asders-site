@@ -144,8 +144,8 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "ogretmene-gonderme",
       soru: "Programı öğretmenlere nasıl ulaştırırım?",
       yanit: [
-        "Kâğıda basar ya da PDF olarak gönderirsiniz. “Yazdır ve gönder” sekmesinde “Gönder”e geçin. Telefon numarası ya da e-posta adresi yazılı öğretmenin satırındaki WhatsApp ya da E-posta düğmesine basın. Çizelge PDF’yi kaydeder, sohbeti ya da e-postayı açar. Dosyayı ekleyip siz gönderirsiniz. “Sırayla gönder” öğretmenleri tek tek önünüze getirir.",
-        "WhatsApp için bilgisayarınızda WhatsApp uygulaması ya da WhatsApp Web açık olmalıdır.",
+        "Kâğıda basar ya da PDF olarak gönderirsiniz. “Yazdır ve gönder” sekmesinde “Gönder”e geçin. Telefon numarası ya da e-posta adresi yazılı öğretmenin satırındaki WhatsApp ya da E-posta düğmesine basın. Çizelge PDF’yi kaydeder, sohbeti ya da e-postayı açar; dosyayı siz ekleyip gönderirsiniz. “Sırayla gönder” öğretmenleri tek tek getirir.",
+        "Bilgisayarınızda WhatsApp uygulaması ya da WhatsApp Web açık olmalıdır.",
       ],
     },
     {

@@ -1,4 +1,4 @@
-// Cihaz sahnesi testlerinin ortak yolları (ADR 0014). Sahne iki ana sayfada aynıdır; öntanım ASDers ana sayfasıdır.
+// Cihaz sahnesi testlerinin ortak yolları (ADR 0014). Sahne yalnız ASDers ana sayfasındadır.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Locator, type Page } from "@playwright/test";
 
@@ -11,7 +11,7 @@ export const cubuk = (page: Page) => parca(page, "cubuk-metni");
 export const goz = (page: Page, sinif: "A" | "B" | "E", gun: number, saat: number) =>
   sahne(page).locator(`td[data-sinif="${sinif}"][data-gun="${gun}"][data-saat="${saat}"]`);
 export const kart = (hedef: Locator) => hedef.locator(".cz-kart");
-export const gorunenKartlar = (page: Page) => sahne(page).locator(".cz-izgara .cz-kart:visible");
+export const gorunenKartlar = (page: Page) => parca(page, "izgaralar").locator(".cz-kart:visible");
 export const kucuk = (page: Page, cihaz: "ekran" | "tablet" | "telefon") =>
   sahne(page).locator(`[data-one-al="${cihaz}"]`);
 /** Bir görünümde (küçük ızgara, öğretmenin haftası) dizili dersin yazısı. */

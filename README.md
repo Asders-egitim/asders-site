@@ -83,7 +83,8 @@ ayrı bir sitesi yoktur: sayfaları bu depodadır (`/tr/cizelge/…`, rehber `/t
 `site.config.json` içinde `cizelgeAcik: false` iken (bugün):
 
 - Ürün, rehber ve RSS sayfaları **derlenmez**; ekran görüntüleri `dist/`'e girmez.
-- ASDers ana sayfasında cihaz sahnesi vardır (ADR 0014); altında ürünün durumu yazar, tek düğme "Bize yazın"dır.
+- ASDers ana sayfasında cihaz sahnesi vardır (ADR 0014); altında ürünün durumu yazar, tek düğme "Açılınca haber verin"dir (İletişim'e, konusu
+  seçili; o konuda mesaj isteğe bağlıdır).
   Alt bilgide ürünün adı bağlantısızdır.
 - `/tr/cizelge` ve `/tr/rehber` altındaki adresler 302 ile `/tr/#urunler`'e gider; lisans isteği kabul edilmez.
 - İletişim formu konu sormaz; gizlilik yalnız siteyi ve formunu anlatır.

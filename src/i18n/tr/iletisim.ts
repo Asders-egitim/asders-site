@@ -73,6 +73,8 @@ export const iletisim = {
     adres: "E-posta adresiniz ya da telefonunuz",
     adresYardim: "Yanıtı bu adrese ya da numaraya göndeririz.",
     mesaj: "Mesajınız",
+    /** "Açılınca haber" isteğinde: sorusu olmayan da yazabilsin. */
+    mesajIstegeBagli: "Mesajınız (isterseniz)",
     // Mesaj kutusu sınıra yaklaşınca görünür.
     sinir: "5000 harften fazlası yazılmaz.",
     bilgi:

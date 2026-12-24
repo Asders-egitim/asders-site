@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ana as cizelgeAna } from "./ana";
+import { maddeMetni } from "./madde";
 import { yardim, yardimSorulari } from "./yardim";
 
 describe("yardim sorulari", () => {
@@ -23,5 +24,14 @@ describe("yardim sorulari", () => {
     ];
     expect(new Set(capalar).size).toBe(capalar.length);
     for (const s of yardimSorulari) expect(s.yanit.join("").length).toBeGreaterThan(0);
+  });
+
+  it("hiçbir yanıt 60 sözcüğü geçmez (maddeleri ve son cümlesiyle)", () => {
+    const ayir = new Intl.Segmenter("tr", { granularity: "word" });
+    const say = (m: string) => [...ayir.segment(m)].filter((s) => s.isWordLike).length;
+    for (const { kimlik, yanit, maddeler = [], son = "" } of yardimSorulari) {
+      const adet = say([...yanit, ...maddeler.map(maddeMetni), son].join(" "));
+      expect(adet, kimlik).toBeLessThanOrEqual(60);
+    }
   });
 });

@@ -1,5 +1,5 @@
 /* Bilgi sayfalarının düzeni. İndir, Lisans, Yardım ve Yenilikler tek kalıptır: solda başlık, söz ve tek eylem; sağda
-   kapalı konular (components/cizelge/ic/Konu.astro). Özellikler'de her başlık bir satır, ayrıntısı kapalı kutudadır. */
+   kapalı konular (components/cizelge/ic/Konu.astro). Özellikler kart ızgarasıdır (ozellik-kart.css). */
 
 /* Betikle gizlenen (süzme, cihaz satırı) her şey gerçekten gizli kalır. */
 .as-akis [hidden],
@@ -72,18 +72,6 @@ main .as-sayfa-basi:has(.konular, .rehber-listesi) {
 }
 
 /* ------------------------------------------------ Özellikler */
-.ozellikler {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
-}
-
-@media (min-width: 60rem) {
-  .ozellikler {
-    gap: 1.25rem;
-  }
-}
-
 .as-sayfa-basi .bes-yedi:has(.ozellikler__yapmaz) {
   row-gap: var(--as-bosluk-2);
 }
@@ -103,26 +91,6 @@ main .as-sayfa-basi:has(.ozellikler__yapmaz) {
   }
 }
 
-/* Paketin bölüm çizgisi ve boşluğu burada ızgaranın aralığıdır. */
-.as-akis .ozellik:nth-child(n) {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.ozellik.bes-yedi {
-  gap: var(--as-bosluk-4) var(--as-bosluk-7);
-}
-
-.ozellik p {
-  margin: 0;
-}
-
-.ozellik h3 {
-  margin-block-start: var(--as-bosluk-3);
-  font-size: var(--as-boy-3);
-}
-
 /* Görüntüsü olmayan konular: tek satır, içinde konu listesi. */
 .ozellikler__daha {
   border-block: var(--as-hat-ayirir) solid var(--as-cizgi);
@@ -138,17 +106,6 @@ main .as-sayfa-basi:has(.ozellikler__yapmaz) {
 
 .ozellikler__daha > .konular {
   margin-block-end: var(--as-bosluk-4);
-}
-
-@media (min-width: 60rem) {
-  .ozellik.bes-yedi {
-    align-items: center;
-  }
-
-  /* Ayrıntılar açılınca görüntü sözün yanından uzaklaşmaz. */
-  .ozellik.bes-yedi:has(details[open]) {
-    align-items: start;
-  }
 }
 
 /* Dar sütunda tablo sık durur. */

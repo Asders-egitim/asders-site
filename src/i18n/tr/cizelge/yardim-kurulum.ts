@@ -129,7 +129,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "excel",
       soru: "Excel dosyam alınmıyor, ne yapayım?",
       yanit: [
-        "Dosyanın türüne bakın: .xlsx, .xlsm, .xls, .ods, .csv ve .tsv okunur. Dosya en çok 5 MB (megabayt) ve 5000 satır olmalı, parolası olmamalıdır. Çizelge bir sütunu tanımazsa size sorar. Yine olmazsa “Öğretmenler” sekmesinde “Excel’den al”a basıp şablonu indirin. Henüz bilgi girmediyseniz bağlantıda “Boş Excel şablonunu indir” yazar. Girdiyseniz “Listelerinizi Excel olarak indir” yazar. Listenizi şablona yapıştırın, sonra bu dosyayı “Excel’den al” ile seçin.",
+        "Dosyanın türüne bakın: .xlsx, .xlsm, .xls, .ods, .csv ve .tsv okunur. Dosya en çok 5 MB (megabayt) ve 5000 satır olmalı, parolası olmamalıdır. Çizelge bir sütunu tanımazsa size sorar. Yine olmazsa “Öğretmenler” sekmesinde “Excel’den al”a basıp şablonu indirin. Listenizi şablona yapıştırın, sonra bu dosyayı “Excel’den al” ile seçin.",
       ],
     },
     {
