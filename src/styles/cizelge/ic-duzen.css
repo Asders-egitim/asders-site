@@ -41,7 +41,7 @@
 
 /* Çapa cevabın içinde: soru satırı da görünsün ve işaretlensin. */
 .as-akis .as-sss [id] {
-  scroll-margin-block-start: 5.5rem;
+  scroll-margin-block-start: var(--as-bosluk-9);
 }
 
 @media (max-width: 79.99rem) {
@@ -161,6 +161,14 @@
 /* Yardım: süzme kutusu ve adımlar. */
 .ic-suz {
   max-width: 30rem;
+}
+
+/* Kutu betikle görünür olur: yeri baştan ayrılır, sayfa sonradan aşağı kaymaz (betiksizken yer de yoktur). */
+@media (scripting: enabled) {
+  .as-sayfa-basi .ic-suz[hidden] {
+    display: grid;
+    visibility: hidden;
+  }
 }
 
 .ic-adimlar {

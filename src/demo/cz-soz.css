@@ -122,6 +122,11 @@
   cursor: default;
 }
 
+/* Uygulamadaki ad kalındır (700); gövdenin 600'ü ayrı bir dar yazı dosyası daha indirtirdi. */
+.cz-havuz-kart b {
+  font-weight: 700;
+}
+
 .cz-havuz-kart > span {
   margin-inline-start: auto;
 }
