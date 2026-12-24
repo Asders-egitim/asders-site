@@ -1,7 +1,7 @@
 ---
 baslik: "Dershane ders programı nasıl hazırlanır"
 h1: "Dershane ders programı nasıl hazırlanır"
-aciklama: "Kurs ve dershanede haftalık ders programı nasıl hazırlanır: grupların saati, derslik ve öğretmen hesabı, kurallar, yerleştirme sırası ve son denetim."
+aciklama: "Kurs ve dershanede haftalık ders programı nasıl hazırlanır: grupların saati, derslik ve öğretmen hesabı, kurallar, dizme sırası ve son denetim."
 tarih: 2026-12-23
 sira: 1
 ---
@@ -13,7 +13,7 @@ sira: 1
 - Her sınıfın haftalık ders saatlerini toplayın. Toplam, sınıfın gelebildiği saatten çoksa azaltın.
 - Öğretmenin gelemediği saat ile istemediği saati ayrı yazın.
 - Öğretmenin ve dersliklerin saati yetiyor mu, dizmeden önce hesaplayın.
-- Seçeneği en az olan dersi önce yerleştirin.
+- Seçeneği en az olan dersi önce dizin.
 - Bitince programı sınıfa, öğretmene ve dersliğe göre üç kez okuyun.
 
 Ders programı hazırlarken işi en çok uzatan şey eksik bilgidir. Son gün “Ben perşembe gelemiyorum” diyen bir öğretmen, bitmiş haftayı bozar. Bu yüzden işe boş bir haftayla değil, listelerle başlayın.
@@ -37,13 +37,13 @@ Bütün hesap bu son sütunun üstüne kurulur.
 
 ## 2. Ders konmayacak saatleri ayırın
 
-Deneme sınavı, etüt ve soru çözüm saatlerini dersleri yerleştirmeden önce ayırın. Sona bırakırsanız ya yer kalmaz ya da yerleşmiş dersleri oynatırsınız. Ayırdığınız saatleri grubun haftalık saatinden çıkarın. 20 saati olan grubun 4 ders saati deneme sınavına giderse derslere 16 saat kalır.
+Deneme sınavı, etüt ve soru çözüm saatlerini dersleri dizmeden önce ayırın. Sona bırakırsanız ya yer kalmaz ya da dizilmiş dersleri oynatırsınız. Ayırdığınız saatleri grubun haftalık saatinden çıkarın. 20 saati olan grubun 4 ders saati deneme sınavına giderse derslere 16 saat kalır.
 
 ## 3. Her sınıfın derslerini çıkarın
 
-Her sınıf için dersi, öğretmeni ve haftalık saati yazın, sonra saatleri toplayın. Toplam, sınıfın gelebildiği saatten çoksa program hiçbir yolla kurulamaz: 16 saati olan gruba 18 saat ders sığmaz.
+Her sınıf için dersi, öğretmeni ve haftalık saati yazın, sonra saatleri toplayın. Toplam, sınıfın gelebildiği saatten çoksa program hiçbir yolla dizilemez: 16 saati olan gruba 18 saat ders sığmaz.
 
-Aynı listede dersin nasıl bölüneceğini de belirtin. Haftada 5 saat matematik 2+2+1 mi olacak, 2+3 mü? Bunu baştan yazmazsanız her yerleştirmede yeniden düşünürsünüz.
+Aynı listede dersin nasıl bölüneceğini de belirtin. Haftada 5 saat matematik 2+2+1 mi olacak, 2+3 mü? Bunu baştan yazmazsanız her dizişte yeniden düşünürsünüz.
 
 ## 4. Öğretmenlerin gelemediği saatleri toplayın
 
@@ -53,7 +53,7 @@ Başka kurumda da çalışan öğretmenlerle başlayın, onların gününü değ
 
 ## 5. Sığıyor mu, önce hesaplayın
 
-**Öğretmen hesabı.** Her öğretmen için iki sayı yazın: vereceği ders ve gelebildiği saat. Haftada 3 gün gelen, günde 7 ders verebilen öğretmenin en çok 21 saati vardır. Ona 24 saat yazdıysanız sorun yerleştirmede değil, dağıtımdadır. Ya bir gün daha isteyin ya da bir sınıfı başka öğretmene verin.
+**Öğretmen hesabı.** Her öğretmen için iki sayı yazın: vereceği ders ve gelebildiği saat. Haftada 3 gün gelen, günde 7 ders verebilen öğretmenin en çok 21 saati vardır. Ona 24 saat yazdıysanız sorun dizmede değil, dağıtımdadır. Ya bir gün daha isteyin ya da bir sınıfı başka öğretmene verin.
 
 **Derslik hesabı.** Hafta sonu bütün gruplar aynı anda gelir, derslik yetmeyebilir. Derslik sayısını, kurumun açık olduğu ders saati sayısıyla çarpın. 4 dersliğiniz varsa ve hafta sonu iki günde toplam 12 ders saati açıksanız en çok 48 saatlik ders sığar. Hafta sonuna 52 saat ders yazdıysanız 4 saati başka güne almanız gerekir.
 
@@ -67,9 +67,9 @@ Sık kullanılanlar şunlardır:
 - Aynı ders bir sınıfa günde en çok kaç saat konur?
 - Öğretmenin dersleri arasında kaç boş saat kabul edilir?
 
-Her kuralın yanına “Şart” ya da “Mümkünse” yazın. Hepsi “Şart” olursa program büyük olasılıkla kurulamaz.
+Her kuralın yanına “Şart” ya da “Mümkünse” yazın. Hepsi “Şart” olursa program büyük olasılıkla dizilemez.
 
-## 7. Seçeneği en az olanı önce yerleştirin
+## 7. Seçeneği en az olanı önce dizin
 
 Bir dersin konabileceği yer ne kadar azsa sırası o kadar öndedir:
 
@@ -100,9 +100,9 @@ Her kâğıda geçerli olduğu tarihi yazın. İlk değişiklikten sonra hangi k
 
 ## Bu adımları ASDers Çizelge’de yapın
 
-Günleri, saatleri, öğretmenleri, sınıfları ve dersleri girersiniz. Grubun ve öğretmenin gelemediği saatleri “Müsaitlik” tablosunda kapatırsınız. Kuralları “Şart” ya da “Mümkünse” diye işaretlersiniz; boş saat kuralı yalnız “Mümkünse” olur. “Programı diz” düğmesine basınca dersler yerleşir; sığmayan ders kalırsa Çizelge, bulabildiği önerileri gösterir. Son söz sizdedir: dersi sürükleyip başka saate götürür, yerini beğendiğinizi sabitlersiniz. Deneme sınavını ve etüdü Çizelge planlamaz; o saatleri kapatıp ayırırsınız. Derslik sınıfa yazılır, derse göre seçilmez. Öğretmenin istemediği saat için ayrı bir işaret yoktur; saati açık bırakın, dizdirdikten sonra dersi elle taşıyın.
+Günleri, saatleri, öğretmenleri, sınıfları ve dersleri girersiniz. Grubun ve öğretmenin gelemediği saatleri “Müsaitlik” tablosunda kapatırsınız. Kuralları “Şart” ya da “Mümkünse” diye işaretlersiniz; boş saat kuralı yalnız “Mümkünse” olur. “Programı diz” düğmesine basınca dersler dizilir; sığmayan ders kalırsa Çizelge, bulabildiği önerileri gösterir. Son söz sizdedir: dersi sürükleyip başka saate götürür, yerini beğendiğinizi sabitlersiniz. Deneme sınavını ve etüdü Çizelge planlamaz; o saatleri kapatıp ayırırsınız. Derslik sınıfa yazılır, derse göre seçilmez. Öğretmenin istemediği saat için ayrı bir işaret yoktur; saati açık bırakın, dizdirdikten sonra dersi elle taşıyın.
 
-- Yardım: [Dersler sığmıyor, bazıları bekliyor](/tr/cizelge/yardim/#dersler-sigmiyor)
+- Yardım: [Dersler sığmıyor, bazıları dizilmedi](/tr/cizelge/yardim/#dersler-sigmiyor)
 - Özellikler: [Kurallar](/tr/cizelge/ozellikler/#kurallar)
 - Yazı: [Öğretmen değişince ders programı nasıl düzeltilir](/tr/rehber/ogretmen-degisince-ders-programi/)
 - Yazı: [Program kâğıdı: kime ne verilir, nereye ne asılır](/tr/rehber/program-kagidi-nereye-asilir/)

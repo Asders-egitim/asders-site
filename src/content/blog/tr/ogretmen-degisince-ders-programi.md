@@ -15,7 +15,7 @@ sira: 2
 - Önce boş saate taşıyın, olmazsa iki dersin yerini değiştirin.
 - Yalnız programı değişen öğretmene, sınıfa ve veliye haber verin.
 
-Dönem ortasında bir öğretmen ayrılır, yerine gelenin günleri başkadır. İlk akla gelen, haftayı silip yeniden kurmaktır. Oysa yeni bir hafta, dersi değişmeyen öğretmenlerin ve sınıfların da düzenini bozar. Doğru soru şudur: en az kaç ders oynarsa program yeniden tutar?
+Dönem ortasında bir öğretmen ayrılır, yerine gelenin günleri başkadır. İlk akla gelen, haftayı silip baştan dizmektir. Oysa yeni bir hafta, dersi değişmeyen öğretmenlerin ve sınıfların da düzenini bozar. Doğru soru şudur: en az kaç ders oynarsa program yeniden tutar?
 
 ## Önce değişikliğin türünü ayırın
 
@@ -75,7 +75,7 @@ Kâğıda geçerli olduğu tarihi yazın ve eskisini toplayın. Panodaki çarşa
 
 ## Ne zaman baştan yapmalı?
 
-Taşınacak dersler haftanın büyük bölümünü bulduysa ya da aynı anda birkaç öğretmen değiştiyse yeniden dizmek daha doğru olabilir. O zaman da herkesin memnun olduğu dersleri yerinde tutun, gerisini yeniden yerleştirin.
+Taşınacak dersler haftanın büyük bölümünü bulduysa ya da aynı anda birkaç öğretmen değiştiyse yeniden dizmek daha doğru olabilir. O zaman da herkesin memnun olduğu dersleri yerinde tutun, gerisini yeniden dizin.
 
 <div class="ic-kutu as-kagit">
 
@@ -83,11 +83,11 @@ Taşınacak dersler haftanın büyük bölümünü bulduysa ya da aynı anda bir
 
 Öğretmenin yalnız günü değiştiyse “Müsaitlik” tablosunda yeni kapalı günü ya da saati işaretleyip “Başka saate diz” düğmesine basarsınız. Çizelge yalnız o saatlerde kalan dersleri açık ve boş saatlere taşır. Sabit dersler (elle koyduklarınız da) yerinde kalır.
 
-Öğretmen ayrıldıysa dersi yeni öğretmene aktarırsınız: ona uyan saatler yerinde kalır, uymayanlar bekleyen derslere döner. Bekleyen dersi tuttuğunuzda konabileceği saatler işaretlenir, konamayacağı yerde nedeni yazar. Oynamasını istemediğiniz dersleri önce sabitlersiniz. Programı daha önce ASDers Çizelge’den gönderdiyseniz, bitince yeni kâğıdı yalnız programı değişen öğretmenlere gönderebilirsiniz.
+Öğretmen ayrıldıysa dersi yeni öğretmene aktarırsınız: ona uyan saatler yerinde kalır, uymayanlar dizilmeyen derslere döner. Dizilmeyen dersi tuttuğunuzda konabileceği saatler işaretlenir, konamayacağı yerde nedeni yazar. Oynamasını istemediğiniz dersleri önce sabitlersiniz. Programı daha önce ASDers Çizelge’den gönderdiyseniz, bitince yeni kâğıdı yalnız programı değişen öğretmenlere gönderebilirsiniz.
 
 Öğretmen yalnız bugün yoksa “Bugün” sekmesini kullanırsınız, haftalık programınız olduğu gibi kalır. İleriki bir gün için önceden bildirdiyse aynı sekmede tarihi o güne getirirsiniz. Telafi için ayrı bir bölüm yoktur. “Bir dersi değiştir…” ile bir dersi aynı gün içinde başka saate alabilirsiniz; başka güne telafi yazılamaz, onu kendiniz not edersiniz.
 
-Veliye dersin yeni saatini bildirmek için “Gönder”de sınıfın “PDF kaydet” düğmesine basar, dosyayı siz gönderirsiniz.
+Veliye dersin yeni saatini bildirmek için “Gönder”de sınıfın “PDF” düğmesine basar, dosyayı siz gönderirsiniz.
 
 - Yardım: [Bir öğretmen ayrıldı ya da günü değişti, baştan mı dizeceğim?](/tr/cizelge/yardim/#ogretmen-degisti)
 - Özellikler: [Gelmeyenin dersine kim girecek](/tr/cizelge/ozellikler/#bugun)
