@@ -51,10 +51,11 @@
   }
 
   .urun-seridi > .as-serit {
-    --as-serit-gorunen: 1.75rem;
+    /* px: okur yazıyı büyütünce boşluk büyümez, yer yazıya kalır. */
+    --as-serit-gorunen: 28px;
     --as-serit-ara: var(--as-bosluk-2);
-    --as-serit-ic: 0.75rem;
-    --onceki-pay: 0.75rem;
+    --as-serit-ic: 12px;
+    --onceki-pay: 12px;
   }
 }
 
