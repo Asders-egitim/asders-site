@@ -1,5 +1,6 @@
 // Cihaz sahnesinin görünüşü (ADR 0014; iki hâlde de ana sayfada): üç cihaz, telefonda tek telefon; küçük cihazlar
 // etkileşimli hiçbir şeyi örtmez (dikdörtgen kesişimi); ızgara kaydırmadan görünür; ölçüler, axe, düzen kayması.
+// Yazı ya da ölçü değişince LINUX_PAYI yerelde 0,045em (%9) ile de denenmeli: CI'ın yazısı zaten %3-4 geniştir.
 import { expect, type Page, test } from "@playwright/test";
 import { ac, axe, goz, koyuSec, kucuk, parca, SALI, sahne } from "../sahne-yollari";
 

@@ -29,7 +29,7 @@ const { baslik, alt } = Astro.props;
   .ilk__soz {
     max-width: none;
     margin-block-end: var(--as-bosluk-5);
-    padding-inline: 1rem;
+    padding-inline: 0.5rem;
     text-align: center;
   }
 
@@ -38,10 +38,10 @@ const { baslik, alt } = Astro.props;
     text-wrap: balance;
   }
 
-  /* Geniş ekranda başlık tek satırdır: 52 px'ten başlar, sığmadığı yerde küçülür (metin 23,9 em; %5 pay). */
+  /* Geniş ekranda başlık tek satırdır: 52 px'ten başlar, sığmadığı yerde küçülür (metin 23,6 em; %10 pay: Linux yazıyı geniş dizer). */
   @media (min-width: 60rem) {
     h1 {
-      font-size: min(var(--as-boy-7), (100vw - 2rem) / 25.1);
+      font-size: min(var(--as-boy-7), (100vw - 1rem) / 25.95);
     }
   }
 
