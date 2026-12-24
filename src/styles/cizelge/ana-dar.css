@@ -15,7 +15,7 @@
 
     .dar-ac::after {
       content: "+" / "";
-      margin-inline-start: 0.5em;
+      margin-inline-start: var(--as-bosluk-2);
       font-weight: 600;
     }
 

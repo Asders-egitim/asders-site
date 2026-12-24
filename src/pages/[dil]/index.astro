@@ -60,7 +60,7 @@ const veri = jsonLd({
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: 2.5rem var(--as-bosluk-7);
+    gap: var(--as-bosluk-7);
   }
 
   .ilke-biz > #biz {
@@ -79,19 +79,15 @@ const veri = jsonLd({
     }
   }
 
-  /* Çizgiyle ayrılan iki beyaz bölüm arasında da aynı ritim: çizginin iki yanı yarım boşluktur. Çizgi içerik
-     genişliğindedir: sütunun kenar boşluğuna taşmaz. */
+  /* Çizgiyle ayrılan iki beyaz bölüm: çizginin üstünde bölüm boşluğu, altında 32 px. Çizgi içerik genişliğindedir:
+     sütunun kenar boşluğuna taşmaz. */
   main section.ayrik {
     padding-top: 0;
   }
 
-  main section.as-bolum:has(+ .ayrik) {
-    padding-bottom: 1.25rem;
-  }
-
   .ayrik > div {
     position: relative;
-    padding-top: 1.25rem;
+    padding-top: var(--as-bosluk-6);
   }
 
   .ayrik > div::before {
@@ -100,15 +96,5 @@ const veri = jsonLd({
     top: 0;
     inset-inline: var(--as-kenar-boslugu);
     border-top: 1px solid var(--as-cizgi);
-  }
-
-  @media (min-width: 60rem) {
-    main section.as-bolum:has(+ .ayrik) {
-      padding-bottom: var(--as-bosluk-6);
-    }
-
-    .ayrik > div {
-      padding-top: var(--as-bosluk-6);
-    }
   }
 </style>

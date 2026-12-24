@@ -51,7 +51,7 @@
 }
 
 .telefon-pdf .telefon-ad {
-  margin-block-end: 0.25rem;
+  margin-block-end: var(--as-bosluk-1);
   font-size: 1.1875rem;
   font-weight: 700;
 }
@@ -62,7 +62,7 @@
 
 /* Boş hâlde soluk gün iskeleti. */
 .telefon-bos > p {
-  margin-block: 0.75rem;
+  margin-block: var(--as-bosluk-3);
 }
 
 .telefon-bos ol {
@@ -90,7 +90,7 @@
   display: grid;
   grid-template-columns: 5.75rem minmax(0, 1fr);
   gap: 0.375rem;
-  margin-block-start: 0.25rem;
+  margin-block-start: var(--as-bosluk-1);
   padding-inline-start: 0.375rem;
   border-inline-start: 5px solid var(--cz-renk);
 }

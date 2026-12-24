@@ -29,7 +29,7 @@
   align-items: start;
 }
 
-@media (min-width: 70rem) {
+@media (min-width: 75rem) {
   .ana-ikili {
     grid-template-columns: minmax(0, 1fr) 40rem;
     gap: var(--as-bosluk-7);
@@ -43,7 +43,7 @@
   gap: var(--as-bosluk-6);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 44rem) {
   .ana-kagitlar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--as-bosluk-4);
@@ -63,7 +63,7 @@
 }
 
 /* Dar ekranda alt alta duran kâğıtların çerçevesi tableti doldurup uzamasın. */
-@media (max-width: 47.99rem) {
+@media (max-width: 43.99rem) {
   .ana-cikti {
     max-width: 28rem;
   }
@@ -77,7 +77,7 @@
   margin: 0;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 44rem) {
   .ana-cikti > p {
     flex: 1 1 auto;
   }
@@ -127,7 +127,6 @@
 /* "Neyi yapmaz": iki öbek, geniş ekranda iki sütun. */
 .ana-liste {
   margin: 0;
-  padding-inline-start: 1.25em;
 }
 
 .ana-liste li {
