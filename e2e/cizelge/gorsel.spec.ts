@@ -210,6 +210,7 @@ test.describe("dar ekran", () => {
     await expect.poll(() => buyuk.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(2400);
     expect((await buyuk.boundingBox())?.width).toBeLessThanOrEqual(390);
     await expect(kutu.getByRole("button", { name: "Büyüt" })).toBeVisible();
+    await expect(kutu.getByText("Telefonu yan çevirin")).toBeVisible();
   });
 });
 

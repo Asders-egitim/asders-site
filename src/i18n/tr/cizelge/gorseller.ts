@@ -139,5 +139,7 @@ export type GorselAdi = keyof typeof sahneler;
 export const gorseller = {
   /** Sayfanın ilk görüntüsünün altında bir kez yazılır. */
   ortakNot: "Ekranlardaki adlar örnektir.",
+  /** Dokunmatikte geniş görselin penceresinde: sığdırılmış hâli küçük kalır. */
+  yanCevir: "Telefonu yan çevirin ya da büyütüp parmağınızla kaydırın.",
   sahneler,
 };

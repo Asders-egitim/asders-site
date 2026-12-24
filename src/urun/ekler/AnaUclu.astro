@@ -20,7 +20,8 @@ interface Props {
 
 const { dil } = Astro.props;
 const { ana, cizelge } = ceviri(dil);
-const { hafta: ekran, "kagit-telefon": pdf } = cizelge.gorseller.sahneler;
+const { sahneler, yanCevir } = cizelge.gorseller;
+const { hafta: ekran, "kagit-telefon": pdf } = sahneler;
 const bicim = ["avif", "webp"] as const;
 const { src } = await getImage({ src: tam, format: "webp", quality: 82 });
 const buyuk = { href: src, alt: ekran.buyukAlt, width: tam.width / 2, height: tam.height / 2 };
@@ -35,7 +36,7 @@ const buyuk = { href: src, alt: ekran.buyukAlt, width: tam.width / 2, height: ta
     </Aygit>
   </div>
   <p class="uclu__soz">{ana.gorsel}</p>
-  <Buyut {...buyuk} ad={ekran.ad} buyut="Tamamını gör" gercekBoy="Büyüt" />
+  <Buyut {...buyuk} ad={ekran.ad} buyut="Tamamını gör" gercekBoy="Büyüt" kaydirSozu={yanCevir} />
 </div>
 
 <script>

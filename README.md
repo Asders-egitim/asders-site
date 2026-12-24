@@ -57,7 +57,7 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
 - **Alt bilgi** tek: ürün sütunu, ASDers sütunu ve (ürün açıkken) Rehber. Yeni bağlantı `gezinti.ts`'e yazılır.
 - **Geniş ekran:** ASDers, rehber ve ürün sayfalarında (`genis`) kap 1320 px'ten itibaren 82,5rem, 1536 px'ten
   itibaren pencereyle büyür (`styles/genel.css`); üst bilgi, gövde ve alt bilgi aynı kenardadır. Sütunlar: ürün
-  ana sayfası `styles/cizelge/ana-genis.css`, ürün bilgi sayfaları `ic-genis.css`, rehber yazısı `ic-makale.css`.
+  ana sayfası `styles/cizelge/ana-bolumler.css`, ürün bilgi sayfaları `ic-genis.css`, rehber yazısı `ic-makale.css`.
   Bölüm ritmi her sayfada 64 px (dar ekranda 40 px). Ürün ana sayfasının telefon sıkılaştırması `ana-dar.css`'te.
 - **Koyu görünüm** (paket 0.4.0): site açık renkle başlar, makinenin tercihini izlemez; "Açık renk / Koyu renk"
   düğmesi alt bilgide ve geniş ekranda üst bilgide. Seçim `localStorage` (`asders-tema`) içindedir; erken betik
@@ -90,7 +90,7 @@ ayrı bir sitesi yoktur: sayfaları bu depodadır (`/tr/cizelge/…`, rehber `/t
 - `/tr/cizelge` ve `/tr/rehber` altındaki adresler 302 ile `/tr/#urunler`'e gider; lisans isteği kabul edilmez.
 - İletişim formu konu sormaz; gizlilik yalnız siteyi ve formunu anlatır.
 
-`true` iken: ürün sayfaları ve rehber açılır; ana sayfanın ilk ekranında aygıt üçlüsü (gerçek görüntüler) ve
+`true` iken: ürün sayfaları ve rehber açılır; ana sayfanın ilk ekranında ekran ve telefon (gerçek görüntüler) ve
 canlı örneğe düğme, karttan ürün sayfasına yol; alt bilgiye ürün sayfaları ve rehber; iletişim formuna konu
 seçimi ve takıldım soruları; gizlilik lisans formunu ve uygulamayı da anlatır.
 

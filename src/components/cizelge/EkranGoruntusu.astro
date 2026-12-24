@@ -30,7 +30,7 @@ interface Props {
 }
 
 const { dil, ad, oncelikli = false, not = false, notlu = false, altyazisiz = false, kucuk = false } = Astro.props;
-const { sahneler, ortakNot } = ceviri(dil).cizelge.gorseller;
+const { sahneler, ortakNot, yanCevir } = ceviri(dil).cizelge.gorseller;
 const sahne = sahneler[ad];
 
 /** Pencerede açılan tam ekran: dosya kendi genişliğinde kalır, ölçüsü yarısı olarak verilir. */
@@ -40,7 +40,8 @@ async function tamEkran() {
   if (!tam) throw new Error(`ekran görüntüsü yok: ${ad}-tam`);
   const { src } = await getImage({ src: tam, format: "webp", quality: 82 });
   const [width, height] = [Math.round(tam.width / 2), Math.round(tam.height / 2)];
-  return { href: src, alt: sahne.buyukAlt, width, height };
+  const ipucu = width > height ? { kaydirSozu: yanCevir } : {};
+  return { href: src, alt: sahne.buyukAlt, width, height, ...ipucu };
 }
 
 const buyuk = await tamEkran();

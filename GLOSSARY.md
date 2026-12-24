@@ -19,7 +19,7 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Genel satır, ürün satırı | Üst bilginin her sayfada aynı kalan ASDers satırı ve yalnız ürün sayfalarındaki ikinci satırı (ADR 0012). |
 | Önizleme                 | `onizleme.asders.net`: ürün sayfaları açık hâlin arama motorlarına kapalı kopyası (ADR 0013). |
 | Rehber                   | Yazı bölümü (`/tr/rehber/`); içerik koleksiyonunun adı `blog`.                                |
-| Lisans isteği            | Formun `lisans` türü: kurum adı, ad, e-posta, isteğe bağlı telefon, öğretmen ve bilgisayar sayısı, mesaj. |
+| Lisans isteği            | Formun `lisans` türü: kurum adı, ad, e-posta, isteğe bağlı telefon; öğretmen, şube, bilgisayar sayısı; mesaj. |
 | Konu                     | Ürün açıkken iletişim formunda seçilen başlık: lisans, uyar (kurumuma uyar mı), takıldım, cizelge, başka. `takildim` iki ek soru açar (nerede, ekran). Üründen gelen bağlantı `?konu=cizelge` taşır. |
 | Canlı örnek (uygulama önizlemesi) | Ürün ana sayfasında ekran çerçevesinin içi: uygulamanın Program ekranının çalışan, yeniden yazılmış bir bölümü (`src/demo`, ADR 0009). |
 | Sahne                    | Canlı örnek, yanındaki ya da altındaki öğretmen PDF'i (telefon) ve çerçevelerin dışındaki sözler. |

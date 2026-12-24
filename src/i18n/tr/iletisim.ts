@@ -42,7 +42,7 @@ export const iletisim = {
     maddeler: [
       "Adınızı ve soyadınızı",
       "Kurumunuzun adını (isterseniz)",
-      "Sorunuzu; lisans için öğretmen ve bilgisayar sayısını",
+      "Sorunuzu; lisans için öğretmen, şube ve bilgisayar sayısını",
     ],
     baglanti: "Konusu yazılı e-posta açın",
     // Lisans formunun betiksiz uyarısına eklenen cümle (i18n/form-kabugu.ts).
