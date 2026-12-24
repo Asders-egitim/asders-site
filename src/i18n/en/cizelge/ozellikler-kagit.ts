@@ -145,7 +145,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ["How much fits", basimOlcusu],
       [
         "Look",
-        "There are four looks: “Classic”, “Plain”, “Wall” and “Cards”. The colour is “Full”, “Open” or “Black and white”. You can hide empty days and periods.",
+        "There are four looks: “Classic”, “Plain”, “Wall” and “Cards”. The colour is “Full”, “Light” or “Black and white”. You can hide empty days and periods.",
       ],
       [
         "Top and foot of the sheet",

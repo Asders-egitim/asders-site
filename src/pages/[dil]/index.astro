@@ -1,5 +1,5 @@
 ---
-// ASDers ana sayfası (ADR 0016): marka tek cümleyle kendini tanıtır, hemen altında ürünler yana kayar; sonra Biz kimiz,
+// ASDers ana sayfası (ADR 0016): marka kendini tanıtır (tek cümle ve kimin kurduğu), hemen altında ürünler yana kayar; sonra Biz kimiz,
 // en altta tek satır iletişim. Az söz: uzun metin alt sayfalardadır.
 import Biz from "../../components/ana/Biz.astro";
 import Tanitim from "../../components/ana/Tanitim.astro";
@@ -33,9 +33,9 @@ const veri = jsonLd({
 });
 ---
 
-<Taban dil={dil} yol="" baslik={t.seoBaslik} aciklama={t.seoAciklama} jsonLdVeri={veri} imzasiz>
+<Taban dil={dil} yol="" baslik={t.seoBaslik} aciklama={t.seoAciklama} jsonLdVeri={veri} sade>
   <section class="as-bolum ilk">
-    <Tanitim soz={t.tanitim} />
+    <Tanitim soz={t.tanitim} kimlik={t.kimlik} />
     <UrunSeridi dil={dil} />
   </section>
   <Biz dil={dil} />

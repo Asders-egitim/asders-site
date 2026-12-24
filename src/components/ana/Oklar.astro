@@ -1,0 +1,48 @@
+---
+// Şeridin ok düğmeleri: kartın kenarında, 48 px. Adı gidilecek kartı söyler. Kayma işini şeridin adlı düğmesi yapar: ok
+// ona basar, hangisinin görüneceğini onun `aria-current`ından okur. Betik yoksa görünmez. Simge Lucide'dandır (THIRD-PARTY.md).
+interface Props {
+  /** Erişilebilir adlar: "Sonraki: Sıradaki ürünler", "Önceki: ASDers Çizelge". */
+  sonraki: string;
+  onceki: string;
+}
+
+const oklar = [
+  { yon: "sonraki", ad: Astro.props.sonraki, git: 1, yollar: ["M5 12h14", "m12 5 7 7-7 7"] },
+  { yon: "onceki", ad: Astro.props.onceki, git: 0, yollar: ["m12 19-7-7 7-7", "M19 12H5"] },
+];
+---
+{
+  oklar.map(({ yon, ad, git, yollar }) => (
+    <button type="button" class:list={["serit-ok", `serit-ok--${yon}`]} aria-label={ad} data-serit-ok={git} hidden>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        {yollar.map((d) => <path d={d} />)}
+      </svg>
+    </button>
+  ))
+}
+
+<script>
+  const oklar = [...document.querySelectorAll<HTMLButtonElement>("[data-serit-ok]")];
+
+  for (const ok of oklar) {
+    const dugme = document.querySelector<HTMLButtonElement>(
+      `[data-serit-git="${ok.dataset.seritOk}"]`,
+    );
+    if (!dugme) continue;
+    const isaretle = () => {
+      const gizlenecek = dugme.getAttribute("aria-current") === "true";
+      const odakta = document.activeElement === ok;
+      ok.hidden = gizlenecek;
+      // Basılan ok kaybolunca klavye odağı öbür oka geçer.
+      if (gizlenecek && odakta) {
+        const obur = oklar.find((o) => o !== ok);
+        if (obur) obur.hidden = false;
+        obur?.focus({ preventScroll: true });
+      }
+    };
+    ok.addEventListener("click", () => dugme.click());
+    new MutationObserver(isaretle).observe(dugme, { attributeFilter: ["aria-current"] });
+    isaretle();
+  }
+</script>

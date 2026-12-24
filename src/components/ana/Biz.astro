@@ -1,5 +1,6 @@
 ---
-// Biz kimiz: iki kurucu, ad ve görev; bir cümle. Resim, daire ya da kutu yoktur.
+// Biz kimiz: iki kurucu, ad ve görev. Her biri uygulamadaki ders kutusu gibi kendi renginde bir alandır; baş harfli kare
+// yoktur: ikisi de "AS"tır, "Ad / Al" ise kısaltma değil sözcük gibi okunur (ADR 0016).
 import { ceviri } from "../../i18n";
 import type { Dil } from "../../lib/site";
 
@@ -11,10 +12,7 @@ const t = ceviri(Astro.props.dil).ana.biz;
 ---
 <section class="as-bolum biz" id="biz">
   <div class="as-sayfa bes-yedi">
-    <div class="as-yigin">
-      <h2>{t.baslik}</h2>
-      <p class="as-giris">{t.cumle}</p>
-    </div>
+    <h2>{t.baslik}</h2>
     <ul>
       {t.kurucular.map(({ ad, gorev }) => <li><b>{ad}</b> <span>{gorev}</span></li>)}
     </ul>
@@ -22,33 +20,52 @@ const t = ceviri(Astro.props.dil).ana.biz;
 </section>
 
 <style>
+  h2 {
+    margin: 0;
+  }
+
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: var(--as-bosluk-5) var(--as-bosluk-7);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--as-bosluk-4) var(--as-bosluk-5);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   li {
+    --renk: var(--as-kimlik-12);
+
     display: grid;
     align-content: start;
     gap: var(--as-bosluk-1);
     max-width: none;
     margin: 0;
-    padding-block-start: var(--as-bosluk-3);
-    border-block-start: var(--as-hat-secili) solid var(--as-metin);
+    padding: var(--as-bosluk-5);
+    border-radius: var(--as-kose-lg);
+    background: var(--renk);
+    color: var(--as-renk-ustu);
+  }
+
+  li + li {
+    --renk: var(--as-kimlik-5);
   }
 
   b {
     font-family: var(--as-yazi-anlati);
-    font-size: var(--as-boy-5);
+    font-size: 2rem;
     font-weight: 600;
-    line-height: var(--as-satir-siki);
+    line-height: 1.2;
   }
 
-  span {
-    color: var(--as-soluk);
+  /* Koyuda zemin koyulaşır, renk adda ve kenarda kalır (Sırada kartlarındaki gibi). */
+  :root[data-tema="koyu"] li {
+    border: 2px solid var(--renk);
+    background: var(--as-kagit);
+    color: var(--as-metin);
+
+    & b {
+      color: var(--renk);
+    }
   }
 </style>

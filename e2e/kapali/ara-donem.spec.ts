@@ -28,7 +28,7 @@ test("ürünün durumu bir kez yazar; hiçbir sayfada ürün bağlantısı yok",
   const urunler = page.locator("#urunler");
   await expect(urunler.locator("h2")).toHaveText([
     "ASDers Çizelge: Haftalık ders programı",
-    "Sırada",
+    "Sıradaki ürünler",
   ]);
   await expect(urunler.locator("h3")).toHaveText([
     "Akıllı tahta uygulaması",
@@ -36,7 +36,13 @@ test("ürünün durumu bir kez yazar; hiçbir sayfada ürün bağlantısı yok",
   ]);
   await expect(urunler.getByText("Hazırlanıyor")).toHaveCount(2);
   await expect(urunler.locator("a")).toHaveCount(1);
-  // Alt bilgideki ürün sözü bağlantı değildir.
+  // Ana sayfanın alt bilgisi sadedir; öbür sayfalardaki ürün sözü bağlantı değildir.
+  await expect(page.locator("body > footer nav").first().locator("a")).toHaveText([
+    "Künye",
+    "Gizlilik",
+    /@/,
+  ]);
+  await page.goto("/tr/iletisim/", { waitUntil: "domcontentloaded" });
   const altBilgi = page.locator("body > footer");
   await expect(altBilgi).toContainText("ASDers Çizelge: haftalık ders programı");
   await expect(altBilgi.getByRole("link", { name: /Çizelge/ })).toHaveCount(0);
@@ -155,7 +161,8 @@ test("ana sayfa: tek eylem Açılınca haber verin; ürünün görüntüsü değ
     "/tr/iletisim/",
   );
   await expect(page.getByText(/dershanelere yazılım yapar/)).toHaveCount(1);
-  // Renkli şerit yok; yazılı görünüm düğmesi alttadır.
-  await expect(page.locator(".as-mozaik")).toBeHidden();
-  await expect(page.locator("[data-tema-dugmesi]")).toHaveCount(1);
+  // Yakınlık yalnız tanıtımın altında yazar. Renkli şerit ve yazılı görünüm düğmesi yok.
+  await expect(page.locator(".tanitim p")).toHaveText("Bir öğretmen ile yazılımcı oğlu kurdu.");
+  await expect(page.locator("#biz")).not.toContainText(/baba|oğ[ul]/i);
+  await expect(page.locator(".as-mozaik, [data-tema-dugmesi]")).toHaveCount(0);
 });

@@ -255,7 +255,7 @@ for (const [width, height] of [
   });
 }
 
-/** Marka tanıtımı ve uygulama birlikte (ADR 0016): başlık en çok iki satır, ızgaranın üç sınıf satırı kaydırmadan
+/** Marka tanıtımı ve uygulama birlikte (ADR 0016): başlık en çok iki satır (yüksek telefonda üç), ızgaranın üç sınıf satırı kaydırmadan
  * görünür. CI yazıyı geniş dizer: altında en az 24 px pay kalır. */
 for (const [width, height] of [
   [1440, 900],
@@ -265,7 +265,7 @@ for (const [width, height] of [
   [390, 664],
 ] as const) {
   for (const dil of DILLER) {
-    test(`${dil} ${width}×${height}: tanıtım en çok iki satır, üç sınıf satırı ilk ekranda; öne alınan cihaz kesilmez`, async ({
+    test(`${dil} ${width}×${height}: tanıtım en çok ${width < 704 ? "üç" : "iki"} satır, üç sınıf satırı ilk ekranda; öne alınan cihaz kesilmez`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height });
@@ -275,7 +275,7 @@ for (const [width, height] of [
       const satir = await h1.evaluate(
         (h) => h.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(h).lineHeight),
       );
-      expect(Math.round(satir)).toBeLessThanOrEqual(2);
+      expect(Math.round(satir)).toBeLessThanOrEqual(width < 704 ? 3 : 2);
       expect((await kutu(page, "[data-ilk-ekran]:has(h1)")).height).toBeLessThanOrEqual(170);
       const satirlar = sahne(page).locator("[data-izgaralar] tbody tr");
       await expect(satirlar).toHaveCount(3);

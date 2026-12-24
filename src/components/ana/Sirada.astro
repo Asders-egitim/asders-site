@@ -1,6 +1,7 @@
 ---
-// Şeridin ikinci kartı: hazırlanan iki yazılım, iki renk alanında. Yalnız adları ve "Hazırlanıyor" yazar; ekran çizilmez.
-// Alttaki işaret yazıdan ve çizgiden ibarettir (kalem izi, şık harfleri), ekran okuyucu görmez.
+// Şeridin ikinci kartı: hazırlanan iki yazılım, iki renk alanında. Yalnız adları ve "Hazırlanıyor" yazar. Altlarındaki
+// çizim simgedir, sitenindir ve ekran okuyucuya kapalıdır: tahtada kalem izi, kâğıtta soru ve şıkları. Ürün ekranı ya da
+// özellik göstermez. Harfler yazı değil çizgidir.
 import { ceviri } from "../../i18n";
 import type { Dil } from "../../lib/site";
 
@@ -10,19 +11,53 @@ interface Props {
 
 const t = ceviri(Astro.props.dil).ana.urunler;
 const [tahta, soru] = t.hazirlanan;
+/** A-E: kendi kutusunun ortasına göre çizgiler. */
+const HARFLER = [
+  "M-8 11 0-11 8 11M-5 4H5",
+  "M-6-11V11H1a6 6 0 0 0 0-12H-6M-6-11H0a5 5 0 0 1 0 10",
+  "M8-7A10 11 0 1 0 8 7",
+  "M-7-11V11H-2a9 11 0 0 0 0-22Z",
+  "M7-11H-6V11H7M-6 0H5",
+];
 ---
 <div class="sirada">
   <h2 class="as-gorunmez">{t.sirada}</h2>
   <div class="sirada__alan">
     <h3>{tahta}</h3>
     <p>{t.durum}</p>
-    <svg class="sirada__iz" viewBox="0 0 320 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-      <path d="M6 96C34 20 62 8 74 34s-26 70-6 74 44-84 66-88-6 80 16 84 40-62 58-64-2 54 16 56 34-34 44-34 6 28 46 14" />
+    <svg class="cizim" viewBox="0 0 480 284" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">
+      <rect class="cizim__kasa" x="2" y="2" width="476" height="264" rx="18" />
+      <rect class="cizim__yuzey" x="16" y="16" width="448" height="228" rx="8" />
+      <rect class="cizim__kasa" x="150" y="262" width="180" height="14" rx="6" />
+      <g class="cizim__cizgi">
+        <path class="cizim__vurgu" d="M64 206c92-14 190-16 268-6" />
+        <path d="M58 158C82 84 108 60 118 84s-24 82-4 86 42-94 64-98-8 92 14 96 38-70 56-72-4 62 14 64 32-40 44-40 8 34 38 18" />
+      </g>
+      <g class="cizim__kalem" transform="translate(344 138) rotate(38)">
+        <path class="cizim__uc" d="M0 0-9-24H9Z" />
+        <rect x="-9" y="-92" width="18" height="68" />
+        <path class="cizim__vurgu-dolu" d="M-9-92v-9a9 9 0 0 1 18 0v9Z" />
+      </g>
     </svg>
   </div>
   <div class="sirada__alan">
     <h3>{soru}</h3>
     <p>{t.durum}</p>
-    <div class="sirada__siklar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="cizim" viewBox="0 0 480 284" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">
+      <rect class="cizim__arka" x="22" y="12" width="446" height="250" rx="10" transform="rotate(2.5 245 137)" />
+      <rect class="cizim__yuzey cizim__kagit" x="10" y="8" width="446" height="262" rx="10" />
+      <circle class="cizim__vurgu-dolu" cx="54" cy="54" r="15" />
+      <g class="cizim__satir">
+        <path d="M88 54H412M42 94H412M42 126H270" />
+      </g>
+      <g class="cizim__siklar">
+        {HARFLER.map((d, i) => (
+          <g transform={`translate(${69 + i * 82} 206)`} class:list={{ secili: i === 2 }}>
+            <circle r="31" />
+            <path d={d} />
+          </g>
+        ))}
+      </g>
+    </svg>
   </div>
 </div>

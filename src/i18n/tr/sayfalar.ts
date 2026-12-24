@@ -2,7 +2,7 @@
 // tarz.json dosyasından gelir. Künye notu ile gizliliğin ortak cümleleri ürün sitesiyle aynıdır.
 // Gizliliğin ürün sayfaları açıkken de aynı kalan bölümleri (tr/cizelge/yasal.ts yeniden kullanır).
 export const gorunumSecimi =
-  "Görünüm seçiminiz (“Açık renk” ya da “Koyu renk”) yalnız tarayıcınızda saklanır; çerez değildir, bize gelmez.";
+  "Görünüm seçiminiz (açık ya da koyu) yalnız tarayıcınızda saklanır; çerez değildir, bize gelmez.";
 export const mesajNereye = {
   baslik: "Mesajınız nereye gider?",
   metin:
@@ -107,7 +107,7 @@ export const tarz = {
     {
       baslik: "Açık renk, koyu renk",
       cumle:
-        "Sayfalar açık renkle başlar; bilgisayarınızın ya da telefonunuzun renk ayarını kendiliğinden izlemez. “Koyu renk” düğmesine basarsanız koyuya geçer ve seçiminiz tarayıcınızda hatırlanır. Yazdırırken sayfa yine açık renktir.",
+        "Sayfalar açık renkle başlar; bilgisayarınızın ya da telefonunuzun renk ayarını kendiliğinden izlemez. Üstteki güneş simgesine basarsanız koyuya geçer ve seçiminiz tarayıcınızda hatırlanır. Yazdırırken sayfa yine açık renktir.",
     },
     {
       baslik: "Aygıt çerçeveleri",

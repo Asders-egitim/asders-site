@@ -1,0 +1,75 @@
+---
+// Ana sayfanın alt bilgisi (ADR 0016): yasal sayfalar ve e-posta, dil adları, telif; geniş ekranda tek satır. Öbür
+// sayfalarda ürün bağlantılarını da taşıyan ortak alt bilgi vardır (@asders/tarz AltBilgi). Görünüşü ondandır.
+import Diller from "@asders/tarz/astro/Diller.astro";
+import { ceviri } from "../i18n";
+import { type dilBaglari, sadeBaglar } from "../layouts/gezinti";
+import type { Dil } from "../lib/site";
+
+interface Props {
+  dil: Dil;
+  telif: string;
+  /** Kâğıdın sonuna basılacak künye. */
+  baski: { adres: string; eposta: string };
+  diller: ReturnType<typeof dilBaglari>;
+}
+
+const { dil, telif, baski, diller } = Astro.props;
+const t = ceviri(dil);
+---
+<footer class="as-altbilgi">
+  <div class="as-sayfa sade">
+    <nav aria-label={t.altBilgi.etiket}>
+      <ul>
+        {sadeBaglar(dil).map((b) => <li><a href={b.href}>{b.ad}</a></li>)}
+      </ul>
+    </nav>
+    <Diller liste={diller} ad={t.dilSecimi.alt} uzun />
+    <p>{telif}</p>
+  </div>
+</footer>
+<p class="as-baski-kunye"><span>{baski.adres}</span><span>{baski.eposta}</span></p>
+
+<script>
+  import "@asders/tarz/js/yazdir.js";
+</script>
+
+<style>
+  .sade {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--as-bosluk-2) var(--as-bosluk-6);
+    padding-block: var(--as-bosluk-5);
+  }
+
+  .sade ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--as-bosluk-5);
+  }
+
+  .sade :global(.as-diller ul) {
+    column-gap: var(--as-bosluk-4);
+  }
+
+  .sade a {
+    white-space: nowrap;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .sade > p {
+    color: var(--as-soluk);
+  }
+
+  @container sayfa (max-width: 15rem) {
+    .sade a {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+</style>

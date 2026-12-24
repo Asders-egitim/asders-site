@@ -1,27 +1,36 @@
 ---
-// İlk ekranın başı: marka kendini tek cümleyle tanıtır (en çok iki satır). Hemen altında ürünler başlar; düğme, süs ve
-// kurucu satırı yoktur (ADR 0016).
+// İlk ekranın başı: marka kendini tek cümleyle tanıtır, altında kimin kurduğu yazar. Hemen altında ürünler başlar;
+// düğme ve süs yoktur (ADR 0016).
 interface Props {
   soz: string;
+  kimlik: string;
 }
 ---
 <div class="as-sayfa tanitim" data-ilk-ekran>
   <h1>{Astro.props.soz}</h1>
+  <p>{Astro.props.kimlik}</p>
 </div>
 
 <style>
   .tanitim {
-    padding-block: var(--as-bosluk-5);
+    padding-block: var(--as-bosluk-4) 0;
+  }
+
+  p {
+    max-width: 40rem;
+    margin: var(--as-bosluk-2) 0 0;
+    color: var(--as-soluk);
+    font-size: 1.25rem;
+    line-height: 1.35;
+    text-wrap: balance;
   }
 
   /* En uzun satır 15,2 em'dir: boylar %9 geniş dizilen yazıda da iki satırda kalır. rem'dir: okurun yazı ayarıyla büyür. */
-  h1:lang(de) {
-    --uzun-sozcuk: 9.4;
-  }
-
   h1 {
     max-width: none;
+    margin: 0;
     font-size: 3.25rem;
+    line-height: 1.12;
     text-wrap: balance;
   }
 
@@ -33,52 +42,98 @@ interface Props {
 
   @media (max-height: 47rem) {
     @container sayfa (min-width: 63rem) {
-      .tanitim {
-        padding-block: var(--as-bosluk-4) var(--as-bosluk-3);
-      }
-
       h1 {
         font-size: 2.5rem;
       }
     }
   }
 
+  /* Telefonda en çok üç satır. Okur yazıyı büyütünce en uzun sözcük sığana dek büyür ("Nachhilfeinstitute." bölünmez). */
   @container sayfa (max-width: 42.99rem) {
     .tanitim {
-      padding-block: var(--as-bosluk-4);
+      padding-block-start: var(--as-bosluk-3);
     }
 
-    /* Okur yazıyı büyütünce en uzun sözcük sığana dek büyür (em; "Nachhilfeschulen." bölünmez). */
     h1 {
-      font-size: min(1.3125rem, (100cqw - 2rem) / var(--uzun-sozcuk, 6.6));
+      font-size: min(var(--boy, 1.625rem), (100cqw - 2rem) / var(--uzun-sozcuk, 6.6));
       font-weight: 600;
       line-height: 1.2;
     }
-  }
-
-  /* 360 px'te de iki satır; eşikler px'tir: okurun yazısı büyüdükçe başlık küçülmesin. */
-  @container sayfa (min-width: 352px) and (max-width: 383px) {
-    h1 {
-      font-size: min(1.1875rem, (100cqw - 2rem) / var(--uzun-sozcuk, 6.6));
-    }
-  }
-
-  /* 320 px'te İngilizce ve Almanca da iki satır (%9 geniş yazıyla). */
-  @container sayfa (max-width: 351px) {
-    h1:lang(en) {
-      font-size: min(1.125rem, (100cqw - 2rem) / 6.6);
-    }
 
     h1:lang(de) {
-      font-size: min(1.0625rem, (100cqw - 2rem) / var(--uzun-sozcuk));
+      --uzun-sozcuk: 9.4;
+    }
+
+    p {
+      margin-block-start: var(--as-bosluk-1);
+      font-size: var(--as-boy-3);
     }
   }
 
-  /* Alçak telefon: üç sınıf satırı ilk ekranda kalsın (styles/sahne-olcu.css). */
-  @media (max-height: 47rem) {
+  /* Dar telefonda da üç satır; eşikler px'tir: okurun yazısı büyüdükçe başlık küçülmesin. */
+  @container sayfa (max-width: 383px) {
+    h1 {
+      --boy: 1.5rem;
+    }
+  }
+
+  @container sayfa (max-width: 351px) {
+    h1 {
+      --boy: 1.375rem;
+    }
+  }
+
+  /* Alçak telefon (390×664): üç sınıf satırı ilk ekranda kalsın diye başlık iki satıra iner (styles/sahne-olcu.css).
+     Eşik px'tir: yazısını büyüten okurun telefonu alçak sayılmaz. */
+  @media (max-height: 752px) {
     @container sayfa (max-width: 42.99rem) {
       .tanitim {
-        padding-block: var(--as-bosluk-2);
+        padding-block-start: 0.25rem;
+      }
+
+      /* Almanca satır geniş dizilen yazıda ikiye iner: ızgara yine sığar. */
+      p {
+        margin-block-start: 0.125rem;
+      }
+
+      h1 {
+        --boy: 1.375rem;
+      }
+
+      h1:lang(en) {
+        --boy: 1.375rem;
+      }
+
+      h1:lang(de) {
+        --boy: 1.3125rem;
+      }
+    }
+
+    @container sayfa (max-width: 383px) {
+      h1 {
+        --boy: 1.25rem;
+      }
+
+      h1:lang(en) {
+        --boy: 1.25rem;
+      }
+
+      h1:lang(de) {
+        --boy: 1.1875rem;
+      }
+    }
+
+    @container sayfa (max-width: 351px) {
+      h1 {
+        --boy: 1.1875rem;
+      }
+
+      h1:lang(en) {
+        --boy: 1.125rem;
+      }
+
+      h1:lang(de) {
+        --boy: 1.0625rem;
       }
     }
   }

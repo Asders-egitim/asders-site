@@ -42,8 +42,11 @@
   }
 
   .sahne-kabi:has(.sahne:not([data-onde="telefon"])) .sahne-eylem {
+    flex-flow: column nowrap;
+    justify-content: flex-start;
     width: 50%;
-    min-height: 5.5rem;
+    min-height: 6.75rem;
+    margin-block-start: var(--as-bosluk-2);
   }
 }
 
@@ -89,7 +92,7 @@
 }
 
 /* 1280 px: yan cihazların arası dardır, durum düğmenin üstüne çıkar. */
-@container kart (min-width: 57.5rem) and (max-width: 68rem) {
+@container kart (min-width: 57.5rem) and (max-width: 66rem) {
   .sahne-eylem {
     flex-direction: column;
     margin-block-start: var(--as-bosluk-2);

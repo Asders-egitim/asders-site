@@ -57,13 +57,13 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
   itibaren pencereyle büyür (`styles/genel.css`); üst bilgi, gövde ve alt bilgi aynı kenardadır. Sütunlar: ürün
   ana sayfası `styles/cizelge/ana-bolumler.css`, ürün bilgi sayfaları `ic-duzen.css`, rehber yazısı `ic-makale.css`.
   Bölüm ritmi her sayfada 48 px (dar ekranda 32 px). Ürün ana sayfasının telefon sıkılaştırması `ana-dar.css`'te.
-- **Ana sayfa** (ADR 0016): tek cümlelik tanıtım, ziyaretçinin kaydırdığı ürün şeridi (`components/ana/UrunSeridi.astro`),
+- **Ana sayfa** (ADR 0016): iki satırlık tanıtım, ziyaretçinin kaydırdığı ürün şeridi (`components/ana/UrunSeridi.astro`),
   Biz kimiz, tek satır iletişim. Yeni ürün hazır olunca kartı şeride eklenir.
 - **Diller** (ADR 0017): üstte "TR EN DE", altta tam adlar; bağlantı aynı sayfanın karşılığına gider, karşılığı yoksa
   çizilmez (`dilBaglari`). Ürün sayfaları da üç dildedir, rehber yalnız Türkçe (ADR 0018). Tırnak içindeki arayüz
   adları `tests/veri/arayuz-adlari.json` ile sınanır: uygulamanın sözleri değişince o dosya yenilenir. Yeni sayfa: yol tablosuna satır, `src/sayfalar/<ad>.astro`, her dilin sözü.
 - **Koyu görünüm** (paket 0.6.0): site açık renkle başlar, makinenin tercihini izlemez; üst bilgide yalnız güneş / ay
-  düğmesi, alt bilgide yazılı "Açık renk / Koyu renk". Seçim `localStorage` (`asders-tema`) içindedir; erken betik
+  düğmesi vardır. Seçim `localStorage` (`asders-tema`) içindedir; erken betik
   `Kabuk.astro`'da stillerden önce gelir. Sitenin CSS'inde sabit renk yazılmaz: `--as-…` belirteci kullanılır
   (uçtan uca denetim `e2e/ortak/tema.spec.ts`: axe ve 7:1).
 - **Paylaşım görselleri:** `src/assets/og.png` (ASDers ve rehber; `og-en.png`, `og-de.png` öbür diller), `src/assets/og-cizelge.png` (ürün sayfaları; `og-cizelge-en.png`, `og-cizelge-de.png`).
