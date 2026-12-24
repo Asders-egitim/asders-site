@@ -67,6 +67,12 @@
   margin: 0;
 }
 
+@media (min-width: 40rem) {
+  .ozet-kurum h2 {
+    margin-block-end: calc(var(--as-bosluk-4) - var(--as-bosluk-5));
+  }
+}
+
 .ozet-kurum h3 {
   margin-block-end: var(--as-bosluk-1);
 }

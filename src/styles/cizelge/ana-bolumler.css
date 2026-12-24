@@ -49,7 +49,18 @@
 }
 
 .ana-kap h2 + p {
-  margin-block: var(--as-bosluk-3) 0;
+  margin-block: var(--as-bosluk-4) 0;
+}
+
+/* Bölüm başlığının altı 16 px (ızgaranın aralığı 24'tür). */
+@media (min-width: 40rem) {
+  .ana-sorular-basi {
+    row-gap: var(--as-bosluk-4);
+  }
+
+  .ana-kap > h2 {
+    margin-block-end: calc(var(--as-bosluk-4) - var(--as-bosluk-5));
+  }
 }
 
 /* 5 | 3 | 4 (genel.css'teki on iki sütun); iki parçalı bölümler 5 | 7. */

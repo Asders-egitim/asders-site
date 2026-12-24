@@ -25,6 +25,11 @@ main h3 {
   font-size: var(--as-boy-4);
 }
 
+/* Bölüm başlığının altı her sayfada 16 px'tir (öbek başlığı .kart-basligi 8 px). */
+main .as-yigin > h2:not(.kart-basligi, :last-child) {
+  margin-bottom: calc(var(--as-bosluk-4) - var(--as-yigin-boslugu));
+}
+
 /* Hiçbir satır 80 harfi geçmez (e2e/yerlesim-olcu.ts ölçer): paragraf ve madde 33,5rem, kendi dolgusu olan not ve form
    sözü 40rem. Geniş alan satır uzatarak değil sütunla dolar. */
 main {
