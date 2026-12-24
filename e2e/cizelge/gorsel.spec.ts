@@ -129,7 +129,9 @@ test("ana sayfada en çok dört iri görüntü ve üç küçük kâğıt; notlar
   await page.goto("/tr/cizelge/");
   const iri = page.locator("main .ekran:not(.ekran--kucuk):visible");
   expect(await iri.count()).toBeLessThanOrEqual(4);
-  await expect(page.locator("main .ekran--kucuk:visible")).toHaveCount(3);
+  await expect(page.locator("main .ana-kagitlar .ekran--kucuk:visible")).toHaveCount(3);
+  // Gelemediği saatin girildiği pencere küçük önizlemedir.
+  await expect(page.locator("main .ana-gun .ekran--kucuk:visible")).toHaveCount(1);
   for (const g of await oranlar(page, ".ekran--kucuk")) {
     expect(g.oran, g.ad).toBeLessThanOrEqual(1.01);
   }
@@ -150,12 +152,14 @@ test("ana sayfada en çok dört iri görüntü ve üç küçük kâğıt; notlar
   );
   expect(sira.every(Boolean)).toBe(true);
   // Kâğıtlar tek satırda, aynı genişlikte.
-  const kutular = await page.locator("main .ekran--kucuk:visible .as-aygit").evaluateAll((a) =>
-    a.map((x) => {
-      const k = x.getBoundingClientRect();
-      return { en: Math.round(k.width), sol: Math.round(k.left), ust: Math.round(k.top) };
-    }),
-  );
+  const kutular = await page
+    .locator("main .ana-kagitlar .ekran--kucuk:visible .as-aygit")
+    .evaluateAll((a) =>
+      a.map((x) => {
+        const k = x.getBoundingClientRect();
+        return { en: Math.round(k.width), sol: Math.round(k.left), ust: Math.round(k.top) };
+      }),
+    );
   expect(new Set(kutular.map((k) => k.en)).size).toBe(1);
   expect(new Set(kutular.map((k) => k.sol)).size).toBe(3);
 });

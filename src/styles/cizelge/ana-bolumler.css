@@ -134,6 +134,22 @@
   }
 }
 
+/* Küçük önizleme ve yanında "Büyüt": bölümü uzatmaz. */
+.ana-saat .ekran {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.ana-saat .ekran__resim {
+  flex: 0 1 12rem;
+  align-self: flex-end;
+}
+
+.ana-saat .ekran .as-aygit--ekran {
+  width: 100%;
+}
+
 /* ------------------------------------------------ üç kâğıt tek satırda; küçük önizlemeler aynı hizada biter */
 .ana-kagitlar {
   display: grid;
