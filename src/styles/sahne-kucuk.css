@@ -7,7 +7,7 @@
   grid-row: 1;
   flex-direction: column;
   align-items: center;
-  width: min(100% + var(--kasa), 17rem);
+  width: min(100% + var(--binme), 17rem);
   margin: 0;
   padding: 0;
   border: 0;
@@ -26,14 +26,14 @@
 .sahne[data-onde="tablet"] .kucuk--ekran {
   grid-column: 1;
   justify-self: end;
-  margin-inline: 0 calc(-1 * var(--kasa));
+  margin-inline: 0 calc(-1 * var(--binme));
 }
 
 .kucuk--telefon,
 .sahne[data-onde="telefon"] .kucuk--ekran {
   grid-column: 3;
   justify-self: start;
-  margin-inline: calc(-1 * var(--kasa)) 0;
+  margin-inline: calc(-1 * var(--binme)) 0;
 }
 
 .kucuk-kasa {
@@ -63,7 +63,7 @@
 }
 
 .kucuk--telefon {
-  width: min(100% + var(--kasa), 9.75rem);
+  width: min(100% + var(--binme), 9.75rem);
 }
 
 .kucuk--telefon .kucuk-kasa {

@@ -177,10 +177,10 @@
   }
 }
 
-/* 1536 px'in altında görüntüler en çok 40rem'dir: uzun görüntü bölümü uzatmaz. */
+/* 1536 px'in altında görüntüler en çok 39rem'dir: uzun görüntü bölümü uzatmaz (sayfa 9.500 px sınırının altında kalır). */
 @media (min-width: 64rem) and (max-width: 95.99rem) {
   .ozellik .ekran.ekran--dolu {
-    max-width: 40rem;
+    max-width: 39rem;
   }
 }
 

@@ -1,0 +1,75 @@
+/* Alçak bilgisayar penceresi (1366×768, 1280×720): başlık, sahne, tek satır söz ve düğme birlikte ilk ekrana sığar; öne
+   alınan telefon ve tablet de. Yazı küçülmez; satırlar, ayak ve boşluklar kısalır. sahne.css'ten sonra yüklenir. */
+@media (min-width: 64rem) and (max-height: 53rem) {
+  .sahne {
+    --ayak: 1.25rem;
+    --satir: 4.5rem;
+  }
+
+  .sahne[data-onde="tablet"] {
+    --cz-satir: calc(var(--satir) + 0.75rem);
+  }
+
+  .on {
+    margin-block-end: 0.25rem;
+  }
+
+  /* Telefon: başlıkta saat yazmaz, öğretmenin haftası sıkışır. */
+  .sahne[data-onde="telefon"] {
+    --cz-satir: 2.8125rem;
+
+    & .cz-ust {
+      min-height: 2rem;
+    }
+
+    & .cz-cubuk {
+      min-height: 2.875rem;
+    }
+
+    & .cz-zil {
+      display: none;
+    }
+
+    & .cz-izgara thead tr + tr > :is(th, td) {
+      height: 1.625rem;
+    }
+
+    & .cz-kisi .kisi {
+      gap: 0.0625em;
+      padding-block: 0.25em;
+    }
+
+    & .cz-kisi .kisi-dersler {
+      min-height: 1.3125em;
+    }
+
+    & .cz-kisi .kisi-dersler > span {
+      padding-block: 0;
+    }
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 47rem) {
+  .sahne {
+    --satir: 3.875rem;
+    --cene: 0.75rem;
+  }
+
+  .cz-ust {
+    min-height: 2.25rem;
+  }
+
+  /* Adın yanına branş da sığar: baş tek satıra iner. */
+  .sahne[data-onde="telefon"] {
+    --cz-satir: 2.75rem;
+
+    & .cz-kisi .kisi-bas {
+      grid-template-columns: auto auto minmax(0, 1fr);
+    }
+
+    & .cz-kisi .kisi-kod {
+      grid-row: auto;
+      height: 1.625em;
+    }
+  }
+}

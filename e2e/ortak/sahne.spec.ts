@@ -12,9 +12,7 @@ const ortulen = (page: Page) =>
     const kasalar = [...kok.querySelectorAll(".kucuk, .kucuk-ad")]
       .filter((e) => e.getClientRects().length > 0)
       .map(kutu);
-    return [
-      ...kok.querySelectorAll(".cz :is(th, td, button), .cz-cubuk, .cz .kisi, .sahne-alt > *"),
-    ]
+    return [...kok.querySelectorAll(".cz-kap, .cz :is(th, td, button), .cz-cubuk, .sahne-alt > *")]
       .filter((e) => e.getClientRects().length > 0)
       .filter((e) => {
         const o = kutu(e);
@@ -107,13 +105,20 @@ for (const [width, height] of [
   [1366, 768],
   [1280, 720],
 ] as const) {
-  test(`${width}×${height}: başlık ve ekrandaki ızgaranın tamamı kaydırmadan görünür`, async ({
+  test(`${width}×${height}: başlık, sahne, söz ve düğme birlikte ilk ekranda; öne alınan cihaz da sığar`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height });
     await ac(page);
-    for (const secici of ["main h1", ".cz-izgara"]) {
-      await expect(page.locator(secici)).toBeInViewport({ ratio: 1 });
+    for (const secici of ["main h1", ".on", ".sahne-alt > p", ".ilk__eylem .as-dugme"]) {
+      await expect(page.locator(secici), secici).toBeInViewport({ ratio: 1 });
+    }
+    for (const cihaz of ["telefon", "tablet"] as const) {
+      await kucuk(page, cihaz).click();
+      await expect(page.locator(".on"), cihaz).toBeInViewport({ ratio: 1 });
+      // Alçak telefonda da öğretmenin haftası kesilmez.
+      const kesik = await page.locator(".cz").evaluate((cz) => cz.scrollHeight - cz.clientHeight);
+      expect(kesik, cihaz).toBeLessThanOrEqual(0);
     }
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
   });

@@ -39,9 +39,7 @@ function sozler(deger: unknown): string[] {
   return Object.entries(deger).flatMap(([ad, d]) => (ad === "ara" ? [] : sozler(d)));
 }
 
-// gorseller.ts görsel kolunundur: görsel kolu kapatınca bu ayırma kaldırılacak.
-const { gorseller: _, ...cizelge } = ceviri("tr").cizelge;
-const urun = sozler([{ ...ceviri("tr"), cizelge }, site.urunler]);
+const urun = sozler([ceviri("tr"), site.urunler]);
 
 const YAZILAR = join(import.meta.dirname, "..", "content", "blog", "tr");
 const yazilar = readdirSync(YAZILAR).map((ad) => readFileSync(join(YAZILAR, ad), "utf8"));

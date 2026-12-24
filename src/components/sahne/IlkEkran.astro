@@ -25,7 +25,9 @@ const { baslik, alt } = Astro.props;
     background: var(--as-arac);
   }
 
+  /* Başlık kabın değil pencerenin enine göre küçülür: 1280'de de tek satır. */
   .ilk__soz {
+    max-width: none;
     margin-block-end: var(--as-bosluk-5);
     text-align: center;
   }
@@ -51,6 +53,25 @@ const { baslik, alt } = Astro.props;
     display: flex;
     justify-content: center;
     margin-block-start: var(--as-bosluk-4);
+  }
+
+  /* Alçak bilgisayar penceresi: düğme de ilk ekranda kalsın (styles/sahne-alcak.css). */
+  @media (min-width: 64rem) and (max-height: 53rem) {
+    section.ilk.as-bolum {
+      padding-block-start: var(--as-bosluk-3);
+    }
+
+    .ilk__soz {
+      margin-block-end: var(--as-bosluk-4);
+    }
+
+    .as-giris {
+      margin-block-start: 0;
+    }
+
+    .ilk__eylem {
+      margin-block-start: var(--as-bosluk-2);
+    }
   }
 
   @media (max-width: 43.99rem) {

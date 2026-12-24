@@ -5,6 +5,8 @@
   /* Öndeki kasa: eni, kenar kalınlığı, köşesi, çentik payı ve ayak boyu. */
   --on-en: 45rem;
   --kasa: 0.75rem;
+  /* Yan cihazlar kasaya bu kadar biner; ekranın kenarında kasa görünür kalır. */
+  --binme: calc(var(--kasa) - 0.25rem);
   --kose: 1.125rem;
   --centik: 0rem;
   --cene: 1.125rem;
@@ -193,11 +195,11 @@
   }
 
   .kucuk {
-    width: min(100% + var(--kasa), 21rem);
+    width: min(100% + var(--binme), 21rem);
   }
 
   .kucuk--telefon {
-    width: min(100% + var(--kasa), 12rem);
+    width: min(100% + var(--binme), 12rem);
   }
 }
 

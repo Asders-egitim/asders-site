@@ -35,6 +35,22 @@
   display: block;
 }
 
+/* Koyu hâli olan görüntü iki <picture> ile gelir (components/cizelge/EkranResmi.astro): sayfanın rengine uyanı
+   görünür. Kâğıtta her zaman açık olanı basılır. */
+.ekran picture.resim-koyu {
+  display: none;
+}
+
+@media screen {
+  :root[data-tema="koyu"] .ekran picture.resim-acik {
+    display: none;
+  }
+
+  :root[data-tema="koyu"] .ekran picture.resim-koyu {
+    display: block;
+  }
+}
+
 .ekran picture img {
   margin-inline: auto;
 }
@@ -44,8 +60,8 @@
   box-shadow: none;
 }
 
-/* Koyu görünümde bu iri, açık zeminli görüntüler paketin ölçüsünden (0,88) biraz daha kısılır. Görüntünün en soluk
-   yazısı zeminine 7,1:1 kalır; büyütme penceresinde kısılmaz. */
+/* Koyu görünümde koyu hâli olmayan açık zeminli görüntü (telefondaki PDF) paketin ölçüsünden (0,88) biraz daha
+   kısılır. Görüntünün en soluk yazısı zeminine 7,1:1 kalır; büyütme penceresinde kısılmaz. */
 @media screen {
   :root[data-tema="koyu"] .ekran > .as-gorsel--yumusat picture img {
     opacity: 0.84;

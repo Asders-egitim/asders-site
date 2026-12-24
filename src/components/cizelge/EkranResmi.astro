@@ -1,67 +1,87 @@
 ---
-// Bir sahnenin akıştaki kırpımı: 1:1 ölçüde (CSS genişliği pikselin yarısı), dar ekranda dar hâli.
+// Bir sahnenin akıştaki kırpımı, iki temada: 1:1 ölçüde (CSS genişliği pikselin yarısı), dar ekranda dar hâli.
+// Sitedeki her uygulama görüntüsü bu parçadan basılır. Koyu hâli olan sahnede iki <picture> yan yana durur, biri
+// CSS ile gizlidir (styles/cizelge/ekran.css): seçim sayfanın "Koyu renk" düğmesidir, sistem tercihi değil.
+// Tembel yüklenen gizli görüntü (display: none) indirilmez. Yalnız ilk ekranda açık temanınki hemen iner: site açık
+// açılır ve tembel yükleme yavaş ağda o görüntüyü geciktirirdi. Betik yoksa ve kâğıtta açık tema görünür.
 
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import type { GorselAdi } from "../../i18n/tr/cizelge/gorseller";
-import { ekranDosyasi } from "../../lib/ekran-dosyasi";
+import { ekranDosyasi, koyuDosyasi } from "../../lib/ekran-dosyasi";
 
 interface Props {
   ad: GorselAdi;
   alt: string;
-  /** Sayfanın ilk ekranına yakın görüntü beklemeden iner. */
-  oncelikli: boolean;
+  /** İlk ekrandaki görüntü: açık teması beklemeden iner, iki temada da önceliklidir. */
+  ilkEkran?: boolean;
   /** Dar ekranda da geniş (yatık) kırpım: küçük önizlemede dikey kırpım kartı uzatır. */
   yatik?: boolean;
   /** Geniş ekranda sütununu doldurur: 1:1'den büyük basılır, kopyalar genişliğe göre seçilir. */
   dolu?: boolean;
 }
 
-const { ad, alt, oncelikli, yatik = false, dolu = false } = Astro.props;
+const { ad, alt, ilkEkran = false, yatik = false, dolu = false } = Astro.props;
 
 // Bazı sahnelerin tek kırpımı vardır (telefondaki PDF yalnız dar, öğretmen kâğıdı yalnız geniş).
-const darDosya = ekranDosyasi(`${ad}-dar`);
-const genisDosya = ekranDosyasi(`${ad}-genis`);
-const dar = darDosya ?? genisDosya;
-const genis = genisDosya ?? darDosya;
-if (!dar || !genis) throw new Error(`ekran görüntüsü yok: ${ad}`);
+const [darAdi, genisAdi] = [`${ad}-dar`, `${ad}-genis`];
+const dar = ekranDosyasi(darAdi) ? darAdi : genisAdi;
+const genis = ekranDosyasi(genisAdi) ? genisAdi : darAdi;
 
-/** Bir kırpımın kopyaları: 1x ve 2x (çekimin kendisi); `dolu` görüntüde 1, 1,5 ve 2 kat genişlikte. */
-async function kirpim(g: ImageMetadata, esnek = false) {
-  const en = Math.round(g.width / 2);
-  const ikili = async (format: "avif" | "webp", quality: number) => {
-    const [bir, iki] = await Promise.all([
-      getImage({ src: g, format, quality, width: en }),
-      getImage({ src: g, format, quality, width: g.width }),
-    ]);
-    if (!esnek) return { src: bir.src, srcset: `${bir.src} 1x, ${iki.src} 2x` };
-    const orta = await getImage({ src: g, format, quality, width: Math.round(en * 1.5) });
-    const srcset = [bir, orta, iki].map((k) => `${k.src} ${k.attributes.width}w`).join(", ");
-    return { src: bir.src, srcset };
-  };
-  const [avif, webp] = await Promise.all([ikili("avif", 65), ikili("webp", 85)]);
-  return { en, boy: Math.round(g.height / 2), avif: avif.srcset, webp: webp.srcset, src: webp.src };
+/** Sütun 1024 px'ten itibaren sayfanın 7/12'sidir (styles/cizelge/ic-genis.css): `dolu` görüntü 1, 1,5 ve 2 kat. */
+function yerlesim(en: number) {
+  if (!dolu) return undefined;
+  return { pikseller: [en, Math.round(en * 1.5), en * 2], boylar: `(min-width: 64rem) 54vw, ${en}px` };
 }
 
-const g = await kirpim(genis, dolu);
-// Sütun 1024 px'ten itibaren sayfanın 7/12'sidir (styles/cizelge/ic-genis.css).
-const boylar = dolu ? `(min-width: 64rem) 54vw, ${g.en}px` : undefined;
-const d = dar === genis || yatik ? undefined : await kirpim(dar);
+/** Bir kırpımın kopyaları: 1x ve 2x (çekimin kendisi) ya da genişliğe göre. */
+async function kirpim(g: ImageMetadata) {
+  const en = Math.round(g.width / 2);
+  const olcu = yerlesim(en);
+  const kopyalar = async (format: "avif" | "webp", quality: number) => {
+    const pikseller = olcu?.pikseller ?? [en, g.width];
+    const resimler = await Promise.all(pikseller.map((width) => getImage({ src: g, format, quality, width })));
+    const srcset = resimler.map((r, i) => `${r.src} ${olcu ? `${pikseller[i]}w` : `${i + 1}x`}`).join(", ");
+    return { src: resimler[0]?.src, srcset };
+  };
+  // Arayüz görüntüsü düz renk ve yazıdır: bu niteliklerde yazı keskin kalır.
+  const [avif, webp] = await Promise.all([kopyalar("avif", 52), kopyalar("webp", 82)]);
+  const boy = Math.round(g.height / 2);
+  return { en, boy, boylar: olcu?.boylar, avif: avif.srcset, webp: webp.srcset, src: webp.src };
+}
+
+async function temaKirpimlari(dosya: (ad: string) => ImageMetadata | undefined) {
+  const g = dosya(genis);
+  if (!g) return undefined;
+  const d = dar === genis || yatik ? undefined : dosya(dar);
+  return { g: await kirpim(g), d: d ? await kirpim(d) : undefined };
+}
+
+const acik = await temaKirpimlari(ekranDosyasi);
+if (!acik) throw new Error(`ekran görüntüsü yok: ${ad}`);
+const koyu = await temaKirpimlari(koyuDosyasi);
+const temalar = koyu
+  ? [{ ...acik, sinif: "resim-acik" }, { ...koyu, sinif: "resim-koyu" }]
+  : [{ ...acik, sinif: undefined }];
 const DAR_EKRAN = "(max-width: 39.99rem)";
 ---
-<picture>
-  {d && <source media={DAR_EKRAN} type="image/avif" srcset={d.avif} width={d.en} height={d.boy} />}
-  {d && <source media={DAR_EKRAN} srcset={d.webp} width={d.en} height={d.boy} />}
-  <source type="image/avif" srcset={g.avif} sizes={boylar} width={g.en} height={g.boy} />
-  <img
-    src={g.src}
-    srcset={g.webp}
-    sizes={boylar}
-    width={g.en}
-    height={g.boy}
-    alt={alt}
-    loading={oncelikli ? "eager" : "lazy"}
-    fetchpriority={oncelikli ? "high" : "auto"}
-    decoding="async"
-  />
-</picture>
+{
+  temalar.map(({ g, d, sinif }, sira) => (
+    <picture class={sinif}>
+      {d && <source media={DAR_EKRAN} type="image/avif" srcset={d.avif} width={d.en} height={d.boy} />}
+      {d && <source media={DAR_EKRAN} srcset={d.webp} width={d.en} height={d.boy} />}
+      <source type="image/avif" srcset={g.avif} sizes={g.boylar} width={g.en} height={g.boy} />
+      <img
+        src={g.src}
+        srcset={g.webp}
+        sizes={g.boylar}
+        width={g.en}
+        height={g.boy}
+        alt={alt}
+        loading={ilkEkran && sira === 0 ? "eager" : "lazy"}
+        fetchpriority={ilkEkran ? "high" : "auto"}
+        decoding="async"
+      />
+    </picture>
+  ))
+}

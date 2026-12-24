@@ -103,17 +103,23 @@ test.describe("betik kapalı", () => {
   });
 });
 
-test("koyu görünümde kâğıt çerçevesi kâğıt kalır, ekran görüntüsü yumuşar", async ({ page }) => {
+test("koyu görünümde kâğıt çerçevesi kâğıt kalır, ekranın koyusu görünür, PDF yumuşar", async ({
+  page,
+}) => {
   test.skip(!acikHal(), "ürün görüntüleri yalnız ürün açıkken");
   await koyuSecili(page);
-  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/tr/cizelge/");
-  // Kâğıdın zemini açık renk kalır (kırmızı bileşeni yüksek), ekran görüntüsü hafif karışır.
+  // Kâğıdın zemini açık renk kalır (kırmızı bileşeni yüksek).
   const zemin = await renk(page, "main .as-aygit--kagit > .as-aygit__govde", "backgroundColor");
   expect(Number((zemin.match(/\d+/g) ?? ["0"])[0])).toBeGreaterThan(200);
-  const gorsel = page.locator("main .ekran__resim.as-gorsel--yumusat img").first();
-  expect(await gorsel.evaluate((e) => getComputedStyle(e).opacity)).toBe("0.84");
+  // Uygulama ekranının koyu görüntüsü kısılmaz; koyusu olmayan PDF hafif karışır.
+  const ekran = page.locator("main .as-aygit--ekran picture.resim-koyu img:visible").first();
+  await expect(ekran).toHaveCSS("opacity", "1");
+  const pdf = page.locator("main .ekran__resim.as-gorsel--yumusat img:visible");
+  await expect(pdf).toHaveCSS("opacity", "0.84");
   await expect(page.locator("main .as-gorsel--yumusat .as-aygit--kagit")).toHaveCount(0);
+  await expect(page.locator("main .as-gorsel--yumusat .as-aygit--ekran")).toHaveCount(0);
 });
 
 for (const [ekran, boyut] of [
