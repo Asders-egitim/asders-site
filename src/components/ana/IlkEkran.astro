@@ -59,6 +59,14 @@ const iletisim = `/${dil}/iletisim/`;
     container-type: inline-size;
   }
 
+  /* Sütuna yan yana sığmayan iki düğme alt alta ve aynı endedir. */
+  @container (max-width: 26rem) {
+    .ilk__soz .as-dugmeler {
+      display: grid;
+      grid-template-columns: minmax(0, 18rem);
+    }
+  }
+
   /* Başlık sütununa göre küçülür; en çok 52 px ve en çok üç satır. */
   h1 {
     font-size: clamp(2rem, min(1rem + 5.6vw, 9vh, 10.8cqi), var(--as-boy-7));

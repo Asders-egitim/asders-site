@@ -57,16 +57,6 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
           <div class="blok as-yigin">
             <h3 class="kart-basligi">{t.ne.baslik}</h3>
             <ul>{t.ne.genel.map((m) => <li>{m}</li>)}</ul>
-            {cizelgeAcik && (
-              <dl class="as-yigin">
-                {t.ne.urun.map((u) => (
-                  <div>
-                    <dt>{u.konu}</dt>
-                    <dd>{u.cumle}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
           </div>
           <div class="blok as-yigin">
             <h3 class="kart-basligi">{mesajNereye.baslik}</h3>
@@ -78,14 +68,3 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
     </div>
   </section>
 </Taban>
-
-<style>
-  dt {
-    font-weight: 600;
-  }
-
-  dd {
-    max-width: var(--as-olcu);
-    margin: 0;
-  }
-</style>

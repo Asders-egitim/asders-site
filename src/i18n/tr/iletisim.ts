@@ -24,15 +24,13 @@ export const iletisim = {
       "Size hangi yoldan döneceğimizi: e-posta ya da telefon",
       "Sorunuzu bir iki cümleyle",
     ],
-    urun: [
-      { konu: "Lisans ve fiyat", cumle: "Öğretmen, şube ve bilgisayar sayısını yazın." },
-      { konu: "Kurumuma uyar mı?", cumle: "Günlerinizi, sınıf ve öğretmen sayınızı yazın." },
-      { konu: "Kullanırken takıldım", cumle: "Nerede açtığınızı ve ekranda ne yazdığını yazın." },
-      {
-        konu: "Akıllı tahta ya da soru üretim atölyesi",
-        cumle: "Kademeyi yazın; tahta için kaç tahtanız olduğunu da ekleyin.",
-      },
-    ],
+    // Ürün açıkken seçilen konunun altında görünür (KonuAlanlari.astro); anahtarlar konu değerleridir.
+    urun: {
+      lisans: "Öğretmen, şube ve bilgisayar sayısını yazın.",
+      uyar: "Günlerinizi, sınıf ve öğretmen sayınızı yazın.",
+      takildim: "Nerede açtığınızı ve ekranda ne yazdığını yazın.",
+      tahta: "Kademeyi yazın; tahta için kaç tahtanız olduğunu da ekleyin.",
+    },
   },
   // Gizlilik kartı; cümlelerin tamamı Gizlilik sayfasındadır.
   nereyeBag: "Gizlilik sayfasını okuyun",
