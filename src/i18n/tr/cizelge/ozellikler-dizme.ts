@@ -124,6 +124,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       sutunlar: ["“Şart” olur mu?", "Sayı"],
       /** Kısa hücreli tablo: dar ekranda da tablo kalır. */
       hepTablo: true,
+      kapali: true,
       satirlar: [
         ["Öğretmenin arka arkaya verdiği en çok ders", "Evet", "Okul geneli; öğretmene ayrıca"],
         ["Öğretmenin günde verdiği en çok ders", "Evet", "Okul geneli; öğretmene ayrıca"],

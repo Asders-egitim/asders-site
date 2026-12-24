@@ -36,12 +36,15 @@
   min-width: 0;
 }
 
-.ic-dizi {
+/* Kısa bölümler iki sütundur (dar ekranda alt alta, aynı sırayla). */
+.ic-dizi,
+.ic-dizi > div {
   display: grid;
+  align-content: start;
   gap: var(--as-bosluk-6);
 }
 
-.as-akis .ic-govde :is(.ozellik, .ic-dizi > section),
+.as-akis .ic-govde :is(.ozellik, .ic-dizi > div > section),
 .as-akis .ic-govde > section {
   margin: 0;
   padding-top: var(--as-bosluk-5);
@@ -252,4 +255,9 @@
 /* Akış masa zeminli kapanışla biter: zeminin değişmesi zaten ayırır. */
 main .as-akis:has(+ .kapanis) {
   padding-bottom: var(--as-bosluk-6);
+}
+
+/* Listenin sonu tablonun üstüne geçince tablonun başlığı listeden ayrılır. */
+.ozellik ul + .ozellik-tablosu {
+  padding-block-start: var(--as-bosluk-4);
 }

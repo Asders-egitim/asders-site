@@ -56,7 +56,7 @@ main .as-icindekiler {
 }
 
 main .as-icindekiler ul {
-  columns: 13rem 2;
+  columns: 13rem 3;
   column-gap: var(--as-bosluk-4);
 }
 
@@ -115,6 +115,7 @@ main .as-icindekiler a {
 }
 
 .form-karti {
+  max-width: 46rem;
   container-type: inline-size;
 }
 

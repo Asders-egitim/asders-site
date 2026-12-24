@@ -13,6 +13,8 @@ export interface Bolum {
     sutunlar: readonly string[];
     satirlar: readonly (readonly string[])[];
     hepTablo?: boolean;
+    /** Uzun tablo açılır kutudadır: görüntülü bölümü uzatmaz. */
+    kapali?: boolean;
   };
   son?: readonly string[];
   /** Açılır kutular: okuyanın çoğuna gerekmeyen uzun liste ve açıklama. */

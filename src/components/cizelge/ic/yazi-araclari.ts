@@ -4,8 +4,8 @@ import { rehber } from "../../../i18n/tr/cizelge/rehber";
 
 const { arac } = rehber;
 const SONUC_MS = 4000;
-/** Yazdırılan tablonun satır sayısı: ileti ve tablo iki A4'e sığar. */
-const SATIR = 13;
+/** Yazdırılan tablonun satır sayısı (örnek ve 20 boş): ileti ve tablo iki A4'e sığar. */
+const SATIR = 21;
 
 function dugme(ad: string, is: (oge: HTMLButtonElement) => void): HTMLButtonElement {
   const oge = Object.assign(document.createElement("button"), {

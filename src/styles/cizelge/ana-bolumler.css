@@ -67,7 +67,8 @@
     grid-column: span 3;
   }
 
-  .ana-once > :nth-child(3) {
+  /* Düğmenin sarmalı yer tutmaz (display: contents): düğmenin kendisi yerleşir. */
+  .ana-once .as-dugme {
     grid-column: span 4;
   }
 
@@ -107,16 +108,16 @@
 }
 
 /* ------------------------------------------------ günü değişti: söz | görsel (1:1, 40rem) */
-/* Görsel kendi sütununu doldurur, sözü altında. */
+/* Çerçeve sütunu sayfanın kenarına kadar doldurur; görüntü kendi ölçüsünde (1:1) ortasında durur. */
 @media (min-width: 64rem) {
-  .ana-gun > .ekran.ekran--dolu > .ekran__notlar {
-    grid-column: 1 / -1;
+  .ana-gun > .ekran .as-aygit--ekran {
+    width: 100%;
   }
 }
 
 /* 1536 px'ten itibaren görselin yanına sözü ve notları da sığar: söz | görsel | görselin sözü. */
 @media (min-width: 96rem) {
-  .ana-gun > .ekran.ekran--dolu {
+  .ana-gun > .ekran {
     display: grid;
     grid-template-columns: 40rem minmax(0, 1fr);
     grid-template-rows: auto auto 1fr;
@@ -128,7 +129,7 @@
     grid-area: 1 / 1 / -1;
   }
 
-  .ana-gun > .ekran.ekran--dolu > :is(.ekran__altyazi, .ekran__notlar, .as-buyut) {
+  .ana-gun > .ekran > :is(.ekran__altyazi, .ekran__notlar, .as-buyut) {
     grid-column: 2;
   }
 }
@@ -163,6 +164,14 @@
 
   .ana-kagitlar > :nth-child(3) {
     grid-column: span 4;
+  }
+
+  .ana-kagitlar {
+    container-type: inline-size;
+  }
+
+  .ana-cikti .ekran {
+    width: calc((100cqi - 11 * var(--as-bosluk-7)) / 4 + 2 * var(--as-bosluk-7));
   }
 }
 

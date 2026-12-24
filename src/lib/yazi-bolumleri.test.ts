@@ -33,3 +33,28 @@ describe("yaziParcalari", () => {
     expect(yaziParcalari("<p>x</p>")).toEqual({ kisaca: "", metin: "<p>x</p>" });
   });
 });
+
+describe("yazı tablosu", () => {
+  const tablo = (basliklar: string[], satirlar: string) =>
+    `<table><thead><tr>${basliklar.map((b) => `<th>${b}</th>`).join("")}</tr></thead><tbody>${satirlar}</tbody></table>`;
+
+  it("geniş tabloda her hücre sütun adını taşır, boş satır işaretlenir", () => {
+    const { metin } = yaziParcalari(
+      tablo(
+        ["Öğretmen", "Gelemem", "İstemem", "Onay"],
+        "<tr><td>Ayşe</td><td>Salı</td><td></td><td>Tamam</td></tr><tr><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td></tr>",
+      ),
+    );
+    expect(metin).toContain('<table class="as-tablo kutulanir">');
+    expect(metin).toContain(
+      '<td data-etiket="Öğretmen">Ayşe</td><td data-etiket="Gelemem">Salı</td>',
+    );
+    expect(metin).toContain('<tr class="bos"><td data-etiket="Öğretmen">');
+  });
+
+  it("üç sütuna kadar tablo olduğu gibi kalır", () => {
+    const { metin } = yaziParcalari(tablo(["a", "b", "c"], "<tr><td>1</td></tr>"));
+    expect(metin).toContain('<table class="as-tablo"><thead>');
+    expect(metin).not.toContain("data-etiket");
+  });
+});

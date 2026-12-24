@@ -5,7 +5,6 @@ import ogGorsel from "../../../assets/og.png";
 import { yaziSemasi } from "../../../components/cizelge/ic/yapisal";
 import Icindekiler from "../../../components/Icindekiler.astro";
 import RehberSonu from "../../../components/RehberSonu.astro";
-import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import Taban from "../../../layouts/Taban.astro";
 import { gunAdi } from "../../../lib/metin";
@@ -65,14 +64,20 @@ const ld = {
 <Taban dil={dil} yol={`rehber/${slug}/`} diller={diller} baslik={baslik} aciklama={aciklama} jsonLdVeri={ld}>
   <link slot="head" rel="alternate" type="application/rss+xml" title={`${site.marka} ${r.baslik}`} href={`/${dil}/rss.xml`} />
   <article class="yazi">
-    <SayfaBasi baslik={h1}>
-      <p class="as-soluk">
-        {r.yazar}<br />
-        <time datetime={tarih.toISOString().slice(0, 10)}>{gunAdi(tarih)}</time>
-      </p>
-      <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
-      {parca.kisaca && <div class="blok as-yigin" slot="yan" set:html={parca.kisaca} />}
-    </SayfaBasi>
+    {/* Uzun başlık iki sütunun üstünde boydan boyadır; altında künye ve "Kısaca" sayfanın sütunlarındadır. */}
+    <div class="as-sayfa-basi">
+      <div class="as-sayfa bes-yedi yazi-basi">
+        <h1>{h1}</h1>
+        <div class="as-yigin">
+          <p class="as-soluk">
+            {r.yazar}<br />
+            <time datetime={tarih.toISOString().slice(0, 10)}>{gunAdi(tarih)}</time>
+          </p>
+          <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
+        </div>
+        {parca.kisaca && <div class="blok as-yigin" set:html={parca.kisaca} />}
+      </div>
+    </div>
     <div class="as-akis">
       <div class="as-sayfa bes-yedi ic-makale">
         <div class="ic-makale__yan">
