@@ -16,7 +16,8 @@ export function geriDon(sahne: Sahne): void {
     return;
   }
   const yeni = geriAl(sahne.gecmis);
-  if (!yeni) {
+  // Dersler yerine otururken hafta değişmez.
+  if (!yeni || sahne.diziliyor) {
     return;
   }
   haftayiGoster(sahne, yeni, degisenler(sahne.gecmis.simdi, yeni.simdi));

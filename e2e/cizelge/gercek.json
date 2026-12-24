@@ -9,6 +9,9 @@
   "sapmalar": {
     "atlananlar": "Çizilmeyenler: Dosya, Ayarlar ve yardım, İleri al, Öğretmen ve Sınıf seçimi, Baştan diz…, Kurallar, Daha fazla, Yerine sabitle, Haftadan çıkar, Dersi düzenle, dizilmeyen dersler, deneme satırı, “Kaydedildi” yazısı, durumun ayrıntı penceresi (›), gün adı menüsü (▾). Sekmeler yalnız görünüştür.",
     "diz": "“Programı diz” uygulamada yalnız dizilmemiş ders varken durur, dizili programı “Baştan diz…” sorarak yeniden dizer. Sahnede hep “Programı diz” durur ve sormaz: kaybedilecek bir şey yoktur; sonuç hep aynı haftadır.",
+    "yesilSaat": "Uygulama ders alınınca saatleri sayar ve sarı işaretleri öğretmenin baş harfleriyle açıklar (“Yeşil saate basın: Sal 5… · EA, KA: yer değişir”). Kartlarda soyad yazdığı için sahne yalnız ne yapılacağını söyler: “Yeşil saate basın. ⇄ işaretli dersle yer değişir.” Boş sarı saatte de harf yerine ⇄ durur.",
+    "engelIsareti": "Konamayan dolu kart sahnede ✕ da taşır: uygulamada yalnız kenar rengiyle ayrılır.",
+    "bastanDizildi": "Uygulama dizme bitince “Hafta baştan dizildi.” bildirimini her seferinde gösterir; sahne yalnız elle taşınan ders eski yerine döndüyse, durum yerinde ve “Geri al” belirginleşerek.",
     "sabitleme": "Uygulama elle konan dersi sabitler ve bildirir; sahnede ders yeniden taşınabilsin diye sabitlenmez, bildirim çıkmaz.",
     "haftadanCikma": "Uygulamada yer değiştiremeyen dersin yerine “Çıkar ve buraya koy” denebilir (sarı); sahne o saati kırmızı gösterir ve nedenini yazar.",
     "kisaRet": "Uygulama iki satıra sığmayan nedeni “…” ile keser; sahne kısa nedeni bütünüyle yazar.",
@@ -82,10 +85,9 @@
     "sonrakiGun": "Sonraki gün",
     "sonrakiGunler": "Sonraki günler",
     "sinif": "Sınıf",
-    "dizilmedi": "{n} ders saati dizilmedi",
+    "diziliyor": "Diziliyor…",
     "hazir": "Program hazır",
-    "yesilBasin": "Yeşil saate basın: {saatler}",
-    "yesilDokunun": "Yeşil saate dokunun: {saatler}",
+    "bastanDizildi": "Hafta baştan dizildi.",
     "otekiGunler": "Uygun: {saatler}",
     "bosDerste": "{kim} boş görünen saatlerde başka sınıfta",
     "bosGelmiyor": "{kim} boş görünen saatlerde gelmiyor",
@@ -94,7 +96,6 @@
     "takasBaslik": "Dersler yer değiştirsin mi?",
     "takasEvet": "Yer değiştir",
     "derslik": "{derslik} dersliği",
-    "sabitDers": "{sinif} sınıfının {gun} {saat}. saatindeki ders sabitlenmiş",
-    "isaretEki": "{isaret}: yer değişir"
+    "sabitDers": "{sinif} sınıfının {gun} {saat}. saatindeki ders sabitlenmiş"
   }
 }

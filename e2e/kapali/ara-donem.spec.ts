@@ -21,7 +21,7 @@ test("ürünün durumu bir kez yazar; hiçbir sayfada ürün bağlantısı yok",
   const ana = page.locator("main");
   expect((await ana.textContent())?.match(/henüz yayında değil/gi)).toHaveLength(1);
   await expect(page.locator(".sahne-alt > p")).toHaveText(
-    "Örnek bir kurs; hiçbir şey kaydedilmez. Çizelge henüz yayında değil.",
+    "Derse basın, sonra yeşil saate. Çizelge henüz yayında değil.",
   );
   await expect(ana).not.toContainText(/\d\.\d|indir/i);
   await expect(page.locator("#urunler h3")).toHaveText([
@@ -29,7 +29,7 @@ test("ürünün durumu bir kez yazar; hiçbir sayfada ürün bağlantısı yok",
     "Akıllı tahta uygulaması",
     "Soru üretim atölyesi",
   ]);
-  await expect(page.locator("#urunler a")).toHaveAttribute("href", "/tr/iletisim/?konu=haber");
+  await expect(page.locator("#urunler a")).toHaveCount(0);
   // Alt bilgideki ürün sözü bağlantı değildir.
   const altBilgi = page.locator("body > footer");
   await expect(altBilgi).toContainText("ASDers Çizelge: haftalık ders programı");
@@ -91,13 +91,13 @@ test("lisans isteği kabul edilmez: JSON 404, form Ürünler bölümüne döner"
   expect(form.headers().location).toBe("/tr/#urunler");
 });
 
-test("ana sayfa: tek düğme Bize yazın; ürünün görüntüsü değil canlı sahnesi, dört bölümden az", async ({
+test("ana sayfa: tek eylem Açılınca haber verin; ürünün görüntüsü değil canlı sahnesi, dört bölümden az", async ({
   page,
 }) => {
   await page.goto("/tr/");
   const dugmeler = page.locator("main .as-dugme");
-  await expect(dugmeler).toHaveText(["Bize yazın"]);
-  await expect(dugmeler).toHaveAttribute("href", "/tr/iletisim/");
+  await expect(dugmeler).toHaveText(["Açılınca haber verin"]);
+  await expect(dugmeler).toHaveAttribute("href", "/tr/iletisim/?konu=haber");
   await expect(page.locator("main img")).toHaveCount(0);
   await expect(page.locator("main > section")).toHaveCount(2);
   await expect(page.locator("main h2")).toHaveText(["Ürünler", "Biz kimiz"]);

@@ -6,14 +6,21 @@ import { ac, axe, goz, koyuSec, kucuk, parca, SALI, sahne } from "../sahne-yolla
 
 const CIHAZLAR = ["ekran", "tablet", "telefon"] as const;
 
-/** Küçük cihazlarla ve adlarıyla kesişen etkileşimli ögeler, gözler, başlıklar ve sahnenin altındaki söz. */
+/** Küçük cihazlarla ve adlarıyla kesişen etkileşimli ögeler, gözler, başlıklar, söz ve düğme. Izgaranın altındaki ve
+ * sağındaki boş kâğıt payı sayılmaz: yan cihazlar oraya biner. */
 const ortulen = (page: Page) =>
   sahne(page).evaluate((kok) => {
     const kutu = (e: Element) => e.getBoundingClientRect();
     const kasalar = [...kok.querySelectorAll(".kucuk, .kucuk-ad")]
       .filter((e) => e.getClientRects().length > 0)
       .map(kutu);
-    return [...kok.querySelectorAll(".cz-kap, .cz :is(th, td, button), .cz-cubuk, .sahne-alt > *")]
+    const eylem = [...(kok.parentElement?.querySelectorAll(".ilk__eylem :is(a, button, p)") ?? [])];
+    return [
+      ...kok.querySelectorAll(
+        ".cz :is(th, td, button), .cz-ust, .cz-cubuk, .cz-kisi, .sahne-alt > *",
+      ),
+      ...eylem,
+    ]
       .filter((e) => e.getClientRects().length > 0)
       .filter((e) => {
         const o = kutu(e);
@@ -61,30 +68,72 @@ for (const [width, height] of [
   });
 }
 
-test("küçük cihazlar öndekine biner: ayrı duran üç resim değil, tek sahne", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await ac(page);
-  const kutu = (secici: string) =>
-    page.locator(secici).evaluate((e) => {
-      const { left, right, top, bottom } = e.getBoundingClientRect();
-      return { left, right, top, bottom };
-    });
-  const [on, tablet, telefon] = [
-    await kutu(".on-kasa"),
-    await kutu(".kucuk--tablet .kucuk-kasa"),
-    await kutu(".kucuk--telefon .kucuk-kasa"),
-  ];
-  expect(tablet.right).toBeGreaterThan(on.left);
-  expect(telefon.left).toBeLessThan(on.right);
-  for (const k of [tablet, telefon]) expect(k.bottom).toBeGreaterThan(on.bottom);
-});
+const kutu = (page: Page, secici: string) =>
+  page.locator(secici).evaluate((e) => {
+    const { left, right, top, bottom, width, height } = e.getBoundingClientRect();
+    return { left, right, top, bottom, width, height };
+  });
+
+/** Küçük görünüşlerdeki en küçük yazı. */
+const kucukYazi = (page: Page) =>
+  sahne(page)
+    .locator(".kucuk:visible .ayna *")
+    .evaluateAll((o) =>
+      Math.min(
+        ...o
+          .filter((e) => e.getClientRects().length > 0)
+          .filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim()))
+          .map((e) => Number.parseFloat(getComputedStyle(e).fontSize)),
+      ),
+    );
+
+for (const [width, height] of [
+  [1920, 1080],
+  [1440, 900],
+  [1366, 768],
+  [1280, 720],
+  [1024, 768],
+  [820, 1180],
+] as const) {
+  test(`${width}: yan cihazlar büyük ve okunur, ekranın alt köşelerinin önüne biner`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await ac(page);
+    const [on, tablet, telefon] = [
+      await kutu(page, ".on-kasa"),
+      await kutu(page, ".kucuk--tablet .kucuk-kasa"),
+      await kutu(page, ".kucuk--telefon .kucuk-kasa"),
+    ];
+    expect(tablet.width / on.width).toBeGreaterThanOrEqual(0.34);
+    expect(telefon.height / on.height).toBeGreaterThanOrEqual(0.7);
+    // Binme gözle görülür: tabletin en az üçte biri, telefonun en az 24 pikseli ekranın önündedir.
+    expect(tablet.right - on.left).toBeGreaterThan(tablet.width / 3);
+    expect(on.right - telefon.left).toBeGreaterThanOrEqual(24);
+    for (const k of [tablet, telefon]) {
+      expect(k.top).toBeLessThan(on.bottom);
+      expect(k.bottom).toBeGreaterThan(on.bottom);
+    }
+    expect(await kucukYazi(page), "ekran önde").toBeGreaterThanOrEqual(8);
+    // Tabletteki düğmenin sözü okunur: yazısız mavi kutu değildir.
+    await expect(kucuk(page, "tablet").locator(".ayna-serit > i")).toHaveText("Programı diz");
+
+    await kucuk(page, "telefon").click();
+    const onde = await kutu(page, ".on-kasa");
+    expect(onde.width / onde.height).toBeLessThanOrEqual(0.52);
+    expect(onde.width / onde.height).toBeGreaterThan(0.45);
+    expect(await kucukYazi(page), "telefon önde").toBeGreaterThanOrEqual(8);
+    await kucuk(page, "tablet").click();
+    expect(await kucukYazi(page), "tablet önde").toBeGreaterThanOrEqual(8);
+  });
+}
 
 for (const [width, height] of [
   [390, 844],
   [360, 740],
   [320, 640],
 ] as const) {
-  test(`${width}: yalnız telefon, tek gün ve öğretmenin haftası; düğmeler tek sırada`, async ({
+  test(`${width}: yalnız telefon, tek gün ve öğretmenin haftası; düğmeler iki sırada`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height });
@@ -93,10 +142,18 @@ for (const [width, height] of [
     await expect(sahne(page).locator("th.cz-gun:visible")).toHaveText("Salı");
     await expect(sahne(page).locator(".cz [data-ad]")).toHaveText("Ayşe Uçar");
     await expect(sahne(page).locator(".cz [data-hafta-gunu]").first()).toHaveText("Kapalı");
-    const ustler = await sahne(page)
-      .locator(".cz-serit button:visible")
-      .evaluateAll((d) => d.map((x) => Math.round(x.getBoundingClientRect().top)));
-    expect(new Set(ustler).size).toBe(1);
+    // Üstte durum sözü ve "Geri al", altta gün okları ve "Programı diz".
+    const orta = (secici: string) =>
+      sahne(page)
+        .locator(secici)
+        .evaluate((e) => {
+          const { top, bottom } = e.getBoundingClientRect();
+          return Math.round((top + bottom) / 2);
+        });
+    const [ust, alt] = [await orta(".cz-cubuk"), await orta("[data-diz]")];
+    expect(await orta("[data-geri]")).toBe(ust);
+    expect([await orta("[data-onceki]"), await orta("[data-sonraki]")]).toEqual([alt, alt]);
+    expect(alt).toBeGreaterThan(ust + 40);
     expect(await tasma(page)).toBeLessThanOrEqual(0);
   });
 }
@@ -111,12 +168,16 @@ for (const [width, height] of [
   }) => {
     await page.setViewportSize({ width, height });
     await ac(page);
-    for (const secici of ["main h1", ".on", ".sahne-alt > p", ".ilk__eylem .as-dugme"]) {
-      await expect(page.locator(secici), secici).toBeInViewport({ ratio: 1 });
-    }
-    for (const cihaz of ["telefon", "tablet"] as const) {
-      await kucuk(page, cihaz).click();
-      await expect(page.locator(".on"), cihaz).toBeInViewport({ ratio: 1 });
+    const dugme = page.locator(".ilk__eylem .as-dugme");
+    for (const cihaz of ["ekran", "telefon", "tablet"] as const) {
+      if (cihaz !== "ekran") await kucuk(page, cihaz).click();
+      for (const secici of ["main h1", ".on", ".sahne-alt > p"]) {
+        await expect(page.locator(secici), `${cihaz}, ${secici}`).toBeInViewport({ ratio: 1 });
+      }
+      // CI yazıyı geniş dizer: düğmenin altında her hâlde pay kalır.
+      const k = await dugme.boundingBox();
+      const pay = height - (k?.y ?? height) - (k?.height ?? 0);
+      expect(pay, cihaz).toBeGreaterThanOrEqual(24);
       // Alçak telefonda da öğretmenin haftası kesilmez.
       const kesik = await page.locator(".cz").evaluate((cz) => cz.scrollHeight - cz.clientHeight);
       expect(kesik, cihaz).toBeLessThanOrEqual(0);
@@ -262,9 +323,11 @@ test("yinelenen kimlik yok; küçük cihazlarda kimlik, rol, odak durağı ve ca
   ).toHaveCount(0);
   await expect(sahne(page).locator("[aria-live], [role=status], [role=alert]")).toHaveCount(1);
   for (const [cihaz, ad] of [
-    ["tablet", "Tablet görünümünü öne getirin"],
-    ["telefon", "Telefon görünümünü öne getirin"],
+    ["tablet", "Tableti öne al"],
+    ["telefon", "Telefonu öne al"],
+    ["ekran", "Bilgisayarı öne al"],
   ] as const) {
+    if (cihaz === "ekran") await kucuk(page, "telefon").click();
     await expect(kucuk(page, cihaz)).toHaveAccessibleName(ad);
   }
 });

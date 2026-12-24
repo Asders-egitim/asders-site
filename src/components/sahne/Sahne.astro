@@ -12,7 +12,7 @@ import Kucuk from "./Kucuk.astro";
 import "../../styles/sahne-kucuk.css";
 import "../../styles/sahne.css";
 import "../../styles/sahne-alt.css";
-import "../../styles/sahne-alcak.css";
+import "../../styles/sahne-olcu.css";
 
 const t = demoTr.site;
 ---
@@ -27,10 +27,10 @@ const t = demoTr.site;
     <Kucuk tur="telefon" hafta={baslangicHaftasi} />
   </div>
   <div class="sahne-alt">
-    <p>{t.ornek}{!cizelgeAcik && ` ${t.kapali}`}</p>
+    <p>{cizelgeAcik ? t.ornek : t.ornekKapali}</p>
     <ul class="sahne-isaretler" aria-label={t.isaretlerBaslik}>
-      {t.isaretler.map(({ im, metin }) => (
-        <li><span class="sahne-im" data-im={im} aria-hidden="true">{im === "takas" ? "⇄" : ""}</span>{metin}</li>
+      {t.isaretler.map(({ im, simge, metin }) => (
+        <li><span class="sahne-im" data-im={im} aria-hidden="true">{simge}</span>{metin}</li>
       ))}
     </ul>
   </div>

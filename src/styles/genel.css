@@ -25,6 +25,15 @@ main h3 {
   font-size: var(--as-boy-4);
 }
 
+/* Okur telefonda yazıyı büyüttüyse (eşik em'dir; 16 px'te hiçbir telefon bu kadar dar değildir) uzun söz ve e-posta
+   satır ortasından kırılır: sayfa yana kaymaz. */
+@media (max-width: 19.5rem) {
+  main,
+  body > footer {
+    overflow-wrap: anywhere;
+  }
+}
+
 /* Bölüm başlığının altı her sayfada 16 px'tir (öbek başlığı .kart-basligi 8 px). */
 main .as-yigin > h2:not(.kart-basligi, :last-child) {
   margin-bottom: calc(var(--as-bosluk-4) - var(--as-yigin-boslugu));

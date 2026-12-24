@@ -29,7 +29,7 @@ export interface Sahne {
   surukleniyor: boolean;
   /** Eldeki ders sürüklenip konamadı: yeni saatine basılması bekleniyor. */
   suruklendi: boolean;
-  /** Dersler yerine oturuyor ("Programı diz"den sonraki bir saniye). */
+  /** Dersler yerine oturuyor ("Programı diz"den sonra). */
   diziliyor: boolean;
   /** Izgarada görünen ilk gün ve kaç gün göründüğü (telefonda 1, öbürlerinde 3). */
   ilkGun: number;

@@ -56,9 +56,7 @@ test("bas, yeşil saate bas: üç cihaz birden değişir, geri alınca üçü de
   await ac(page);
   const [tablet, telefon] = [kucuk(page, "tablet"), kucuk(page, "telefon")];
   await goz(page, "A", SALI, 2).click();
-  await expect(cubuk(page)).toHaveText(
-    /^Yeşil saate basın: Sal 5, Sal 6, Çar 5… · EA, \S+: yer değişir$/,
-  );
+  await expect(cubuk(page)).toHaveText("Yeşil saate basın. ⇄ işaretli dersle yer değişir.");
   await expect(goz(page, "A", CARSAMBA, 4)).toHaveAttribute("data-isaret", "olur");
   await expect(sahne(page).locator('td[data-sinif="B"][data-isaret]')).toHaveCount(0);
   // Telefon dokunulan dersin öğretmenine geçer, ders iki küçük cihazda da işaretlidir.
@@ -67,7 +65,7 @@ test("bas, yeşil saate bas: üç cihaz birden değişir, geri alınca üçü de
   await expect(aynadaki(tablet, "A-HK-1")).toHaveAttribute("data-elde", "");
   // Tek satır sözün yerini işaretlerin anlamı alır.
   await expect(sahne(page).getByRole("list", { name: "İşaretler" })).toBeVisible();
-  await expect(sahne(page).getByText("Örnek bir kurs")).toBeHidden();
+  await expect(sahne(page).getByText("Derse basın, sonra yeşil saate.")).toBeHidden();
 
   await goz(page, "A", CARSAMBA, 4).hover();
   await expect(cubuk(page)).toHaveText("Buraya bırakılabilir.");
@@ -146,27 +144,65 @@ test("Programı diz: hafta başa döner; hareket varken dersler sırayla oturur"
   await goz(page, "A", CARSAMBA, 4).click();
   await parca(page, "diz").click();
   await expect(kart(goz(page, "A", SALI, 0))).toHaveText("Avcı Biy");
-  await expect(cubuk(page)).toHaveText("Program hazır");
-  await expect(durum(page)).toHaveText("Program hazır, 90 ders saati dizildi.");
+  // Elle taşınan ders eski yerine döndü: söylenir ve geri alınabilir.
+  await expect(cubuk(page)).toHaveText("Hafta baştan dizildi.");
+  await expect(durum(page)).toHaveText(/^Hafta baştan dizildi, 90 ders saati\. .+ eski yerine/);
   await parca(page, "geri").click();
   await expect(kart(goz(page, "A", CARSAMBA, 4))).toHaveText("Avcı Biy");
+  await expect(cubuk(page)).toHaveText("Program hazır");
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await parca(page, "diz").click();
-  await expect(cubuk(page)).toHaveText("90 ders saati dizilmedi");
+  await expect(cubuk(page)).toHaveText("Diziliyor…");
+  const kucukler = sahne(page).locator(".kucuk:visible [data-ayna-durum]");
+  await expect(kucukler).toHaveText(["Diziliyor…", "Diziliyor…"]);
   const oynayan = await sahne(page).evaluate(
     (k) => k.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
   );
   expect(oynayan).toBeGreaterThan(40);
-  await expect(cubuk(page)).toHaveText("Program hazır", { timeout: 3000 });
+  // Gözle izlenir: son ders 1,4 saniyede oturur.
+  const sure = await sahne(page).evaluate((k) =>
+    Math.max(
+      ...[...k.querySelectorAll(".cz-kart")]
+        .flatMap((e) => e.getAnimations())
+        .map((a) => Number(a.effect?.getComputedTiming().endTime)),
+    ),
+  );
+  expect(sure).toBeCloseTo(1400, 0);
+  await expect(cubuk(page)).toHaveText("Hafta baştan dizildi.", { timeout: 3000 });
+  await expect(kucukler).toHaveText(["Program hazır", "Program hazır"]);
   await expect(gorunenKartlar(page)).toHaveCount(22);
   // Dokunulmamış haftada da basılır; geri alınacak adım eklemez.
   await parca(page, "geri").click();
   await parca(page, "geri").click();
   await expect(parca(page, "geri")).toHaveAttribute("aria-disabled", "true");
   await parca(page, "diz").click();
-  await expect(cubuk(page)).toHaveText("90 ders saati dizilmedi");
+  await expect(cubuk(page)).toHaveText("Diziliyor…");
+  await expect(cubuk(page)).toHaveText("Program hazır", { timeout: 3000 });
+  await expect(durum(page)).toHaveText("Program hazır, 90 ders saati dizildi.");
   await expect(parca(page, "geri")).toHaveAttribute("aria-disabled", "true");
+});
+
+test("konamaz ve yer değiştirir renksiz de ayrılır: kartta ✕ ve ⇄, boş saatte nokta, ⇄ ve tarama", async ({
+  page,
+}) => {
+  await ac(page);
+  await goz(page, "A", SALI, 2).click();
+  const kartIsareti = (gun: number, saat: number) =>
+    kart(goz(page, "A", gun, saat))
+      .locator("span")
+      .evaluate((e) => getComputedStyle(e, "::after").content);
+  expect(await kartIsareti(SALI, 0)).toContain("⇄");
+  expect(await kartIsareti(CARSAMBA, 0)).toContain("✕");
+  await expect(goz(page, "A", CARSAMBA, 0)).toHaveAttribute("data-isaret", "engel");
+  // İşaret adın üstüne binmez.
+  const binen = await sahne(page).evaluate((k) =>
+    [...k.querySelectorAll<HTMLElement>("td[data-isaret] > .cz-kart:not([hidden])")].filter(
+      (e) => e.scrollWidth > e.clientWidth + 1,
+    ),
+  );
+  expect(binen).toEqual([]);
+  await expect(sahne(page).locator(".sahne-im")).toHaveText(["●", "⇄", "✕"]);
 });
 
 test("hareket: taşınan ders yerine kayar, öbür cihazlarda bir kez parlar", async ({ page }) => {
@@ -274,6 +310,8 @@ test("dolu saat: önce sorulur; Vazgeç bir şey değiştirmez, Yer değiştir �
   await expect(goz(page, "A", SALI, 2)).toHaveAttribute("data-isaret", "takas");
   await goz(page, "A", SALI, 2).click();
   await expect(soru(page)).toHaveAccessibleName("Dersler yer değiştirsin mi?");
+  // Soru açıkken yan cihazlara da geçilmez.
+  expect(await kucuk(page, "tablet").evaluate((e) => (e as HTMLElement).inert)).toBe(true);
   await expect(soru(page)).toHaveAccessibleDescription(
     "Mezun Sayısal A · Elif Avcı (Salı 1. saat) ile Mezun Sayısal A · Hasan Kaya (Salı 3. saat) yer değiştirecek.",
   );
@@ -345,7 +383,9 @@ test.describe("klavye", () => {
     await ac(page);
     await expect(sahne(page).locator('td[tabindex="0"]')).toHaveCount(1);
     await goz(page, "A", SALI, 0).focus();
-    await expect(goz(page, "A", SALI, 0)).toHaveAccessibleName("Elif Avcı, Biyoloji, Salı 1. saat");
+    await expect(goz(page, "A", SALI, 0)).toHaveAccessibleName(
+      "Elif Avcı, Biyoloji, Salı 1–2. saat",
+    );
     for (const [tus, sinif, gun, saat] of [
       ["ArrowRight", "A", SALI, 2],
       ["ArrowDown", "B", SALI, 2],
@@ -367,6 +407,55 @@ test.describe("klavye", () => {
     await expect(goz(page, "A", SALI, 0)).toBeFocused();
   });
 
+  test("klavyeyle öne alınca odak halkası görünür ve görünen alandadır; fareyle sayfa kaymaz", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1366, height: 600 });
+    await ac(page);
+    const ilk = goz(page, "A", SALI, 0);
+    const halka = () =>
+      kart(ilk).evaluate((e) => {
+        const { outlineStyle, outlineWidth } = getComputedStyle(e);
+        return `${outlineStyle} ${outlineWidth}`;
+      });
+    for (const cihaz of ["tablet", "telefon", "ekran"] as const) {
+      await kucuk(page, cihaz).focus();
+      await page.evaluate(() => window.scrollTo({ top: 500, behavior: "instant" }));
+      await page.keyboard.press("Enter");
+      await expect(ilk).toBeFocused();
+      expect(await halka(), cihaz).toBe("solid 3px");
+      await expect(ilk, cihaz).toBeInViewport({ ratio: 1 });
+    }
+    await kucuk(page, "tablet").scrollIntoViewIfNeeded();
+    const once = await page.evaluate(() => window.scrollY);
+    await kucuk(page, "tablet").click();
+    await expect(ilk).toBeFocused();
+    expect(await page.evaluate(() => window.scrollY)).toBe(once);
+  });
+
+  test("Vazgeç'e Shift+Tab ile ulaşılır: ders elde kalır, Enter bırakır, odak ızgaraya döner", async ({
+    page,
+  }) => {
+    await ac(page);
+    await goz(page, "A", SALI, 0).focus();
+    await page.keyboard.press("t");
+    await page.keyboard.press("Shift+Tab");
+    await expect(parca(page, "vazgec")).toBeFocused();
+    await tutuyor(page);
+    await page.keyboard.press("Shift+Tab");
+    await expect(parca(page, "sonraki")).toBeFocused();
+    await tutuyor(page);
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await birakti(page);
+    await expect(kart(goz(page, "A", SALI, 0))).toHaveText("Avcı Biy");
+    await expect(goz(page, "A", SALI, 0)).toBeFocused();
+    // Şeritten dışarı (yan cihaza değil, sayfaya) çıkınca ders bırakılır.
+    await page.keyboard.press("t");
+    await page.locator("header a").first().focus();
+    await birakti(page);
+  });
+
   test("T alır, Enter bırakır, odak dersi izler; Esc vazgeçer; Ctrl+Z yalnız odak sahnedeyken geri alır", async ({
     page,
   }) => {
@@ -375,6 +464,9 @@ test.describe("klavye", () => {
     await page.keyboard.press("t");
     await expect(goz(page, "A", SALI, 0)).toHaveAttribute("aria-selected", "true");
     await expect(cubuk(page)).toContainText("← → saat · Ctrl+← → uygun saat · ↑ ↓ gün");
+    await expect(durum(page)).toHaveText(
+      /^Elif Avcı alındı\. Uygun: Salı 5\. saat, .+ saat daha\. Ctrl ile yan oklar uygun saate götürür\.$/,
+    );
     await page.keyboard.press("Escape");
     await expect(durum(page)).toHaveText("Taşımadan vazgeçildi.");
     await expect(goz(page, "A", SALI, 0)).toBeFocused();
@@ -396,14 +488,18 @@ test.describe("klavye", () => {
     await expect(kart(goz(page, "A", SALI, 0))).toHaveText("Avcı Biy");
   });
 
-  test("reddin nedeni gezerken kısa, bırakınca tam söylenir; aynı cümle yeniden yazılır", async ({
+  test("reddin nedeni gezerken gözün adındadır, bırakınca tam söylenir; aynı cümle yeniden yazılır", async ({
     page,
   }) => {
     await ac(page);
     await goz(page, "A", CARSAMBA, 0).focus();
     await page.keyboard.press("t");
     await page.keyboard.press("PageUp");
-    await expect(durum(page)).toHaveText("Konamaz: Ayşe Uçar o gün kapalı.");
+    await expect(goz(page, "A", SALI, 0)).toHaveAccessibleName(
+      "Elif Avcı, Biyoloji, Salı 1–2. saat, konamaz: Ayşe Uçar o gün kapalı",
+    );
+    // Aynı neden iki kez okunmasın: canlı bölge susar.
+    await expect(durum(page)).toHaveText("");
     const ret = "Bırakılamadı, ders hâlâ elinizde: Ayşe Uçar, Salı 1. saatte kapalı.";
     await page.keyboard.press("Enter");
     await expect(durum(page)).toHaveText(ret);
@@ -444,7 +540,7 @@ for (const [width, height] of [
       await ac(page);
       await expect(parca(page, "aralik")).toHaveText("Sal");
       await goz(page, "A", SALI, 0).tap();
-      await expect(cubuk(page)).toHaveText("Yeşil saate dokunun: Sal 5, Sal 6 · HK: yer değişir");
+      await expect(cubuk(page)).toHaveText("Yeşil saate dokunun. ⇄ işaretli dersle yer değişir.");
       const hafta = sahne(page).locator(".cz [data-hafta]");
       await expect(hafta.locator("[data-ad]")).toHaveText("Elif Avcı");
       for (let i = 0; i < 3; i++) await parca(page, "sonraki").tap();
@@ -554,7 +650,64 @@ test("zorlanmış renklerde kart, işaret ve tutulan ders kenarla ayrılır", as
   expect(await kenar(SALI, 0)).toBe("4px dashed");
   expect(await kenar(SALI, 2)).toBe("3px solid");
   expect(await kenar(CARSAMBA, 0)).toBe("1px dashed");
+  // Göstergenin üç kutusu da ayrıdır.
+  const kutular = await sahne(page)
+    .locator(".sahne-im")
+    .evaluateAll((o) =>
+      o.map((e) => {
+        const { borderTopWidth, borderTopStyle } = getComputedStyle(e);
+        return `${e.textContent} ${borderTopWidth} ${borderTopStyle}`;
+      }),
+    );
+  expect(kutular).toEqual(["● 1px solid", "⇄ 3px solid", "✕ 1px dashed"]);
 });
+
+for (const px of [24, 32]) {
+  test(`390, yazı %${(px / 16) * 100}: sahne kırpılmaz, başlık küçülmez, sayfalar yana kaymaz`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const boyu = () =>
+      page.locator("main h1").evaluate((h) => Number.parseFloat(getComputedStyle(h).fontSize));
+    await ac(page);
+    const olagan = await boyu();
+    // Tarayıcının yazı boyu ayarı: yalnız yazı büyür, sayfa değil.
+    const oturum = await page.context().newCDPSession(page);
+    await oturum.send("Page.enable");
+    await oturum.send("Page.setFontSizes", { fontSizes: { standard: px, fixed: px } });
+    for (const yol of ["/tr/", "/tr/iletisim/", "/tr/kunye/", "/tr/gizlilik/"]) {
+      await page.goto(yol);
+      await page.evaluate(() => document.fonts.ready);
+      const { tasma, kesik } = await page.evaluate(() => {
+        const en = document.documentElement.clientWidth;
+        const yazili = [...document.querySelectorAll("header *, main *, footer *")].filter(
+          (e) =>
+            e.checkVisibility() &&
+            !e.closest(".as-gorunmez, .as-tema__uzun, .kucuk") &&
+            [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim()),
+        );
+        return {
+          tasma: document.documentElement.scrollWidth - en,
+          kesik: yazili
+            .filter((e) => {
+              const alan = document.createRange();
+              alan.selectNodeContents(e);
+              const y = alan.getBoundingClientRect();
+              const k = (
+                e.closest(".cz-kart, button, .cz") ?? document.body
+              ).getBoundingClientRect();
+              return y.right > k.right + 1 || y.left < k.left - 1;
+            })
+            .map((e) => e.textContent?.trim().slice(0, 30)),
+        };
+      });
+      expect(kesik, yol).toEqual([]);
+      expect(tasma, yol).toBeLessThanOrEqual(0);
+    }
+    await page.goto("/tr/");
+    expect(await boyu()).toBeGreaterThan(olagan * 1.4);
+  });
+}
 
 /** Dizilmiş hafta durur; basılamayan düğme görünmez. */
 async function duraganHal(page: Page, gun: number): Promise<void> {

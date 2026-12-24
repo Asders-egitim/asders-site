@@ -1,13 +1,11 @@
-/* Sahnenin yandaki cihazları: kasa, yer, ad ve üstüne gelince kalkma. Genişliğe göre boyları sahne.css'tedir (bundan
-   sonra yüklenir). */
+/* Sahnenin yandaki cihazları: kasa, yer, ad ve üstüne gelince kalkma. Boyları sahne-olcu.css'ten gelir. */
 .kucuk {
   position: relative;
   z-index: 1;
   display: flex;
-  grid-row: 1;
   flex-direction: column;
   align-items: center;
-  width: min(100% + var(--binme), 17rem);
+  width: var(--tablet-en);
   margin: 0;
   padding: 0;
   border: 0;
@@ -24,23 +22,36 @@
 /* Solda tablet, sağda telefon; öne geçenin yerini bilgisayar alır. */
 .kucuk,
 .sahne[data-onde="tablet"] .kucuk--ekran {
-  grid-column: 1;
-  justify-self: end;
-  margin-inline: 0 calc(-1 * var(--binme));
+  grid-row: 1;
+  grid-column: 1 / span 2;
+  justify-self: start;
 }
 
 .kucuk--telefon,
 .sahne[data-onde="telefon"] .kucuk--ekran {
-  grid-column: 3;
-  justify-self: start;
-  margin-inline: calc(-1 * var(--binme)) 0;
+  grid-column: 2 / span 2;
+  justify-self: end;
+}
+
+/* Tablet boyunda ikinci sıradadırlar (sahne.css). */
+@media (min-width: 44rem) and (max-width: 63.99rem) {
+  .kucuk,
+  .sahne[data-onde="tablet"] .kucuk--ekran {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .kucuk--telefon,
+  .sahne[data-onde="telefon"] .kucuk--ekran {
+    grid-column: 2;
+  }
 }
 
 .kucuk-kasa {
   position: relative;
   display: flex;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   text-align: start;
   padding: 0.375rem;
   border: 1px solid var(--as-cerceve-cizgi);
@@ -62,8 +73,13 @@
   --ayak: 1.25rem;
 }
 
+/* Ayağıyla birlikte tabletten uzun durmasın. */
+.sahne[data-onde="tablet"] .kucuk--ekran {
+  width: calc(0.94 * var(--tablet-en));
+}
+
 .kucuk--telefon {
-  width: min(100% + var(--binme), 9.75rem);
+  width: var(--telefon-en);
 }
 
 .kucuk--telefon .kucuk-kasa {

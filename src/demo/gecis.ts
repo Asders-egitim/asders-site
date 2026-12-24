@@ -3,10 +3,9 @@
 import { ortulu, type Sahne } from "./sahne";
 
 const YAY = "cubic-bezier(0.2, 0, 0, 1)";
-/** Dizmede bir saat sütunu ile sonrakinin arası; üç günün sonu yaklaşık bir saniyede dolar. */
-const SUTUN_MS = 38;
-const SATIR_MS = 60;
-const OTURMA_MS = 200;
+/** Dizmenin bütünü: dersler tek tek oturur, gözle izlenir. */
+const DIZME_MS = 1400;
+const OTURMA_MS = 260;
 const KAYMA_MS = 250;
 const PARLAMA_MS = 1400;
 
@@ -23,29 +22,28 @@ function oturt(oge: HTMLElement, gecikme: number): void {
   );
 }
 
-/** Dersler sırayla yerine oturur; dönen süre (ms) sonunda hepsi yerindedir. */
+/** Dersler sırayla, göz göz yerine oturur; öbür cihazlar aynı sürede dolar. Dönen süre (ms) sonunda hepsi yerindedir. */
 export function dizilis(sahne: Sahne): number {
-  const { siniflar } = sahne.gecmis.simdi;
-  const gorunen = sahne.gozler.filter((g) => !g.oge.hidden && !ortulu(g));
-  // Tek günde yedi sütun vardır: aynı süreye yayılır.
-  const adim = SUTUN_MS * (3 / Math.min(sahne.gunAdedi, 3));
-  let son = 0;
-  for (const { oge, sinif, yer } of gorunen) {
-    const kart = oge.querySelector<HTMLElement>(".cz-kart:not([hidden])");
-    if (kart) {
-      const sutun = (yer.gun - sahne.ilkGun) * 7 + yer.saat;
-      const gecikme = sutun * adim + siniflar.findIndex((s) => s.id === sinif) * SATIR_MS;
-      oturt(kart, gecikme);
-      son = Math.max(son, gecikme + OTURMA_MS);
+  const sutun = ({ yer }: { yer: { gun: number; saat: number } }): number => yer.gun * 7 + yer.saat;
+  const kartlar = sahne.gozler
+    .filter((g) => !g.oge.hidden && !ortulu(g))
+    .sort((a, b) => sutun(a) - sutun(b))
+    .flatMap(({ oge }) => [...oge.querySelectorAll<HTMLElement>(".cz-kart:not([hidden])")]);
+  const dersleri = (kok: Element): HTMLElement[] => [
+    ...kok.querySelectorAll<HTMLElement>('[data-ders]:not([data-ders=""])'),
+  ];
+  const aynalar = [
+    ...[...sahne.kok.querySelectorAll("[data-ayna-gun]")].map((izgara) =>
+      dersleri(izgara).sort((a, b) => a.offsetLeft - b.offsetLeft),
+    ),
+    ...[...sahne.kok.querySelectorAll("[data-hafta]")].map(dersleri),
+  ];
+  for (const dizi of [kartlar, ...aynalar]) {
+    for (const [i, oge] of dizi.entries()) {
+      oturt(oge, (i / Math.max(dizi.length - 1, 1)) * (DIZME_MS - OTURMA_MS));
     }
   }
-  for (const ayna of sahne.kok.querySelectorAll("[data-ayna], [data-hafta]")) {
-    const dersler = [...ayna.querySelectorAll<HTMLElement>('[data-ders]:not([data-ders=""])')];
-    for (const [i, ders] of dersler.entries()) {
-      oturt(ders, (i / dersler.length) * son);
-    }
-  }
-  return son;
+  return DIZME_MS;
 }
 
 type Yerler = ReadonlyMap<string, DOMRect>;

@@ -28,7 +28,7 @@ function gozuCiz(durum: Durum, { oge, sinif, yer }: Goz): void {
   }
   const ad = oge.querySelector(".as-gorunmez");
   if (ad) {
-    yaz(ad, demoTr.okuyucu.gozAdi(yer, ders, oge.dataset.isaret));
+    yaz(ad, demoTr.okuyucu.gozAdi(yer, ders, oge.dataset.sonuc));
   }
 }
 
@@ -46,6 +46,7 @@ export function yayinla(sahne: Sahne): void {
     gun: sahne.gun,
     ogretmen: sahne.ogretmen,
     elde: sahne.tutulan,
+    diziliyor: sahne.diziliyor,
   });
 }
 

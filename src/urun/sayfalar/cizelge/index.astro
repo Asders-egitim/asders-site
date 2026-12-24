@@ -38,8 +38,9 @@ const veri = jsonLd({
 });
 ---
 <CizelgeTaban dil={dil} yol={YOL} baslik={a.seoBaslik} aciklama={a.seoAciklama} jsonLdVeri={veri} genis>
-  <IlkEkran baslik={a.ilkEkran.baslik} alt={a.ilkEkran.alt}>
+  <IlkEkran baslik={a.ilkEkran.baslik}>
     <TarayicidaAc dil={dil} birincil />
+    <p class="ana-deneme">{a.ilkEkran.deneme}</p>
   </IlkEkran>
   <Adimlar dil={dil} />
   <Gelmedi dil={dil} />

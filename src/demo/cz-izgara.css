@@ -4,6 +4,8 @@
 .cz-izgaralar {
   --cz-ad-en: 4.75rem;
 
+  /* Sağdaki boş kâğıt: yandaki telefon onun önüne biner (styles/sahne.css). */
+  padding-inline-end: var(--cz-pay, 0);
   touch-action: manipulation;
   user-select: none;
 }
@@ -99,6 +101,7 @@
 /* ------------------------------------------------ satır başı */
 .cz-izgara .cz-satir-basi {
   height: var(--cz-satir);
+  overflow-wrap: anywhere;
   padding: 0.125rem 0.25rem;
   border-inline-end: 2px solid var(--cz-line-dark);
   border-block-end: 1px solid var(--cz-line);
@@ -183,7 +186,7 @@
 
 @container cz (min-width: 38rem) {
   .cz-izgaralar {
-    --cz-ad-en: 5.875rem;
+    --cz-ad-en: 6.375rem;
   }
 
   .cz-derslik {
@@ -196,6 +199,13 @@
     --cz-ad-en: 7.25rem;
   }
 
+  .cz-kart > b {
+    font-size: 1.3125rem;
+  }
+}
+
+/* Saat, yanındaki çizgiye değmeden sığdığı ende yazar. */
+@container cz (min-width: 66rem) {
   .cz-izgara .cz-zil {
     display: block;
   }
@@ -203,15 +213,37 @@
   .cz-izgara thead tr + tr > :is(th, td) {
     height: 2.375rem;
   }
-
-  .cz-kart > b {
-    font-size: 1.3125rem;
-  }
 }
 
 /* Betik gelmeden önce de telefonda tek gün görünür. */
 @container cz (max-width: 37.99rem) {
   .sahne:not([data-hazir]) .cz-izgara [data-gun]:not([data-gun="0"]) {
+    display: none;
+  }
+}
+
+/* Okur telefonda yazıyı büyüttüyse (16 px'te hiçbir telefon bu kadar dar değildir): ızgaranın yazısı sığdığı kadar
+   büyür, kesilmez; sığmayan sekme ve saatler çizilmez. */
+@media (max-width: 19.5rem) {
+  .cz-izgaralar {
+    --cz-ad-en: 24cqw;
+  }
+
+  .cz-izgara :is(th, td),
+  .cz-izgara .cz-satir-basi {
+    font-size: min(1rem, 5.5cqw);
+  }
+
+  .cz-kart > b {
+    font-size: min(1.1875rem, 8cqw);
+  }
+
+  .cz-kart > span {
+    font-size: min(1rem, 7cqw);
+  }
+
+  .cz-sekmeler li:nth-child(n + 3),
+  .cz-izgaralar .cz-izgara .cz-zil {
     display: none;
   }
 }

@@ -1,22 +1,54 @@
-/* Sahnenin altındaki tek satır söz; ders eldeyken yerini işaretlerin anlamı alır. */
+/* Sahnenin altındaki söz ve düğme; ders eldeyken sözün yerini işaretlerin anlamı alır. */
 .sahne-alt {
   display: grid;
   justify-items: center;
+  align-items: center;
   margin-block-start: var(--as-bosluk-3);
+  line-height: 1.35;
   text-align: center;
-}
-
-/* Yan cihazların adlarıyla aynı sırada, ayağın altında. */
-@media (min-width: 64rem) {
-  .sahne-alt {
-    margin-block-start: 0;
-  }
+  text-wrap: balance;
 }
 
 .sahne-alt > * {
   grid-area: 1 / 1;
   max-width: 40rem;
   margin: 0;
+}
+
+@media (max-width: 43.99rem) {
+  .sahne-alt > p {
+    max-width: 19rem;
+  }
+}
+
+/* Bilgisayarda söz iki yan cihazın arasında durur; iki satırlık yeri baştan ayrılıdır: söz değişince düğme oynamaz. */
+@media (min-width: 64rem) {
+  .sahne-alt {
+    height: 3rem;
+    margin-block-start: var(--as-bosluk-2);
+  }
+
+  /* Yan cihazların arasında kalan en. */
+  .sahne-alt > * {
+    max-width: calc(var(--on-en) + 2 * (var(--dis) - var(--tablet-en)) - 1.5rem);
+  }
+
+  .sahne[data-onde="telefon"] .sahne-alt > * {
+    max-width: 18rem;
+  }
+
+  /* Telefon öndeyken söz solundaki, düğme sağındaki cihazın altındadır. */
+  .sahne[data-onde="telefon"] .sahne-alt {
+    align-items: start;
+    width: var(--tablet-en);
+    margin-inline-start: calc(50% - var(--telefon-on-en) / 2 - var(--tablet-en));
+  }
+
+  .ilk:has(.sahne[data-onde="telefon"]) .ilk__eylem {
+    width: var(--tablet-en);
+    margin-inline-start: calc(50% + var(--telefon-on-en) / 2);
+    padding-inline: 0;
+  }
 }
 
 /* Ders eldeyken tek satırın yerini işaretlerin anlamı alır. */
@@ -52,9 +84,8 @@
   height: 1.5rem;
   border: 1px solid var(--cz-ok);
   border-radius: 3px;
-  background: radial-gradient(circle, var(--cz-ok) 0 0.1875rem, transparent 0.25rem)
-    var(--cz-can-ok);
-  color: var(--cz-warn-ink);
+  background: var(--cz-can-ok);
+  color: var(--cz-ok-ink);
   font-weight: 800;
   line-height: 1.2;
   text-align: center;
@@ -63,6 +94,7 @@
 .sahne-im[data-im="takas"] {
   border: 2px solid var(--cz-warn);
   background: var(--cz-can-warn);
+  color: var(--cz-warn-ink);
 }
 
 .sahne-im[data-im="engel"] {
@@ -73,4 +105,21 @@
       color-mix(in srgb, var(--cz-bad) 40%, transparent) 4px 6px
     )
     var(--cz-can-no);
+  color: var(--cz-bad-ink);
+}
+
+/* Zorlanmış renklerde zemin silinir: üç işaret (●, ⇄, ✕) kendi biçimiyle, kenarı da ayrı durur. */
+@media (forced-colors: active) {
+  .sahne-im {
+    border: 1px solid CanvasText;
+    color: CanvasText;
+  }
+
+  .sahne-im[data-im="takas"] {
+    border: 3px solid Highlight;
+  }
+
+  .sahne-im[data-im="engel"] {
+    border: 1px dashed CanvasText;
+  }
 }

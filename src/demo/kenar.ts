@@ -5,7 +5,7 @@ import { baslangicHaftasi } from "./cekirdek/diz";
 import { degisenler, kaydet } from "./cekirdek/gecmis";
 import { BLOK } from "./cekirdek/veri";
 import { ciz, yayinla } from "./ciz";
-import { cubuguTazele, duyur } from "./cubuk";
+import { cubuguTazele, dizildiBildir, duyur } from "./cubuk";
 import { dizilis, hareketVar } from "./gecis";
 import { geriDon, izgarayaOdaklan } from "./geri";
 import { gorunumuIzle, sayfaCevir } from "./gunler";
@@ -16,13 +16,15 @@ import { soruyuKapat } from "./soru";
 import { surukleyiBagla } from "./surukle";
 import { gunDegisti, vazgec } from "./tasima";
 
-/** Izgara boşalır, dersler sırayla yerine oturur; sonuç her zaman başlangıç haftasıdır. */
+/** Izgara boşalır, dersler göz göz yerine oturur; sonuç her zaman başlangıç haftasıdır. Elle taşınan ders de eski
+ * yerine döner: bu söylenir ve geri alınabilir. */
 function programiDiz(sahne: Sahne): void {
   if (sahne.diziliyor) {
     return;
   }
   const { simdi } = sahne.gecmis;
-  if (degisenler(simdi, baslangicHaftasi).length > 0) {
+  const tasinmis = degisenler(simdi, baslangicHaftasi).length > 0;
+  if (tasinmis) {
     sahne.gecmis = kaydet(sahne.gecmis, baslangicHaftasi);
   }
   sahne.diziliyor = hareketVar();
@@ -30,9 +32,15 @@ function programiDiz(sahne: Sahne): void {
   const bitti = (): void => {
     sahne.diziliyor = false;
     cubuguTazele(sahne);
-    duyur(sahne, demoTr.okuyucu.dizildi(baslangicHaftasi.dersler.length * BLOK));
+    if (tasinmis) {
+      dizildiBildir(sahne);
+    }
+    yayinla(sahne);
+    const { bastanDizildi, dizildi } = demoTr.okuyucu;
+    duyur(sahne, (tasinmis ? bastanDizildi : dizildi)(baslangicHaftasi.dersler.length * BLOK));
   };
   if (sahne.diziliyor) {
+    duyur(sahne, demoTr.okuyucu.diziliyor);
     window.setTimeout(bitti, dizilis(sahne));
   } else {
     bitti();
