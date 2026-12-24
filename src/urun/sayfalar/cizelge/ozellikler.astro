@@ -19,7 +19,9 @@ const s = t.ozellikler;
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/ozellikler/" baslik={s.seoBaslik} aciklama={s.seoAciklama}>
   <SayfaBasi baslik={s.baslik} ust={urunUstu(dil)}>
-    <p slot="yan" class="ozellikler__yapmaz"><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#neyi-yapmaz`}>{s.yapmaz}</a></p>
+    <p slot="yan" class="ozellikler__yapmaz">
+      {s.giris} <a href={`/${dil}/cizelge/yardim/#neyi-yapmaz`}>{s.yapmaz}</a>
+    </p>
   </SayfaBasi>
   <div class="as-akis">
     <div class="as-sayfa ozellikler">
