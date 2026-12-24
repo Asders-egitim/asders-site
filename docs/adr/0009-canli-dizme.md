@@ -43,8 +43,8 @@ saatlik ders, başka sınıftaki dersle yer değiştirme.
   havuza geri bırakma burada yoktur.
 - Sürüklemenin reddinde uygulamanın "Yeşil bir kutu seçin." cümlesi yazılmaz: ders eldeyken değildir, yeşil kutu görünmez.
 - Telefondaki kadar dar çerçevede çubuk uygulamanın cümlesinin yalnız iş söyleyen yarısını yazar (uygulama "…" ile keser).
-- Satır boş haftada 64 (tek gün), 80 (yarım hafta) ve 104 px'tir (hafta); dizilince havuz kalkar, yeri üç satıra geçer
-  (91, 107, 131 px; uygulamada 120). Çerçevenin boyu değişmez. Havuz tek kart sırasıdır, sığmayanlar "+N" diye sayılır.
+- Satır boş haftada 64 (tek gün), 84 (yarım hafta) ve 104 px'tir (hafta); dizilince havuz kalkar, yeri üç satıra geçer
+  (91, 111, 131 px; uygulamada 120). Çerçevenin boyu değişmez. Havuz tek kart sırasıdır, sığmayanlar "+N" diye sayılır.
 - Bildirim şeridin sağında durur (telefonda üst sırayı da kaplar); çubuğu, gün oklarını ve ızgarayı örtmez. Neden çubuğu
   akıştadır: yeri baştan ayrılır, sığmayan söz (büyük metin aralığı) onu uzatır, hiçbir şeyin üstüne binmez, sayfaya yapışmaz.
 - Öbür sınıfların satırları uygulamadakinden az solar (yazı okunur kalır).
@@ -69,6 +69,10 @@ saatlik ders, başka sınıftaki dersle yer değiştirme.
 - Kartlar taşınmaz: her gözün kartı kalıcıdır, `ciz.ts` haftaya göre yazısını değiştirir. Odak düşmez, düzen oynamaz.
 - CSP: renk `data-renk`, işaretler `data-*`, sürüklenen hayaletin konumu yalnız CSSOM (`style.setProperty`).
 - Sunucu dizilmiş haftayı çizer (betiksiz hâl: bütün hafta, darsa yana kayar); betik haftayı boşaltır.
+- **Betik inmez ya da hata verirse** sahne betiksiz hâline döner (`[data-duragan]`): dizilmiş hafta, durağan cümle,
+  ölü düğme yok. Ayrı küçük dış betik (`src/demo/bekci.js`) "load" anında `data-hazir` yoksa bunu işaretler (modül
+  betikleri o andan önce koşar; CSP satır içi betiğe izin vermez); kurulum yarıda kalırsa `kenar.ts` sunucunun
+  çizdiği haftayı geri koyar. Testli: `e2e/cizelge/butun.spec.ts`.
 - Kaç gün görüneceğini CSS söyler (`--cz-gun`, `@container cz`), betik okur: 80rem ve üstünde bütün hafta (gün okları
   kalkar; 1920 px pencerede kap 1415 px'tir), 43rem'den itibaren yarım hafta, darda ve dar dokunmatikte tek gün.
 - Izgara altı günün tek tablosudur, her ders saati bir gözdür. İki saatlik ders ilk saatinin gözünde iki sütun kaplar,
@@ -103,8 +107,11 @@ saatlik ders, başka sınıftaki dersle yer değiştirme.
 ### Sahne
 
 - Sahne sayfanın kabındadır (üst bilgi ve öbür bölümlerle tek sol kenar; kap 1320 px'te 82,5rem, 1536 px'ten
-  itibaren pencereyle büyür). 1320 px ve üstünde telefon ekranın yanında, sabit genişliktedir; işaretlerin
-  açıklaması ve yönerge ekranın hemen altına, telefonun yanına girer; darda telefon hemen altındadır. 40rem'den dar ekranda PDF, kısaltmalar ve notlar düğmeyle açılır (`ana/DarAc.astro`).
+  itibaren pencereyle büyür). 1320 px ve üstünde telefon ekranın yanında, sabit genişliktedir ve iki kasanın üstü ve
+  altı aynı hizadadır (PDF bu düzende küçük yazılır ki yedi gün ekranın boyuna sığsın); işaretlerin açıklaması ve
+  yönerge ekranın hemen altında, telefonun sözü onların yanındadır. Darda telefon ekranın altındadır. 40rem'den dar
+  ekranda PDF, kısaltmalar ve notlar paketin `Acilir` parçasıyla kapalı gelir (`hidden="until-found"`: sayfa içi
+  arama ve çapa açar; yazdırmada açık basılır).
 - Telefon, uygulamanın öğretmenin telefonu için hazırladığı PDF'in düzenidir (Hasan Kaya: üç sınıf, altı gün). Çıktı
   kendi düzeninde kalır; koyu görünümde zemini kâğıt tonudur (`#e7eaf0`; saf beyaz göz alır). Eşitleme olmadığı için PDF'i kullanıcının gönderdiği yazılır.
 - Koyu görünüm yalnız `:root[data-tema="koyu"]` ile gelir; sistem tercihi izlenmez (uygulamadaki gibi). Renkler

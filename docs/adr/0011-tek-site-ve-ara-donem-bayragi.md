@@ -47,8 +47,8 @@ kopyadır (`/tr/iletisim/`, `/tr/kunye/`, `/tr/gizlilik/`). Uygulama `https://ci
 
 `src/demo/cekirdek` saflık kuralı (ADR 0009), kapsama ve mutasyon ayarı ürün deposundan taşındı; knip girişine
 `src/urun/{sayfalar,ekler}` eklendi. Eşik ve kural gevşetilmedi. `npm run kontrol` iki hâli de derler
-(`build`) ve sınar (`test`: SEO ve sızıntı testleri); `npm run e2e` iki sunucuyla iki Playwright projesi
-(`kapali`, `acik`) koşar. CI aynı betikleri çağırır. Lighthouse ve lychee yayınlanan hâle (`dist/`) bakar.
+(`build`) ve sınar (`test`: SEO ve sızıntı testleri); `npm run e2e` üç sunucuyla üç Playwright projesi
+(`kapali`, `acik`, `prova`: açık ve sürüm bilgisi dolu) koşar. CI aynı betikleri çağırır. Lighthouse ve lychee yayınlanan hâle (`dist/`) bakar.
 
 ### Konu satırı
 
@@ -68,7 +68,7 @@ ADR 0004 korunur: e-posta konusuna kullanıcının yazdığı hiçbir şey girme
 
 - \+ Canlı sitede ürünün hiçbir izi yok; açık hâl her kapı koşusunda derlenir ve sınanır.
 - \+ Açılış tek satırdır: `cizelgeAcik: true` (README "7.0 günü").
-- − Her derleme iki kez koşar; bazı ASDers sayfaları iki hâllidir (iletişim, gizlilik).
+- − Her derleme üç kez koşar (yayın, açık, prova); bazı ASDers sayfaları iki hâllidir (iletişim, gizlilik).
 - − Depo herkese açık: bayrak ürün metnini ve görüntülerini canlı sitede gizler, GitHub'da gizlemez.
 
 ## Çıkış planı

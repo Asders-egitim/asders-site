@@ -58,9 +58,9 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
 - **Geniş ekran:** ASDers, rehber ve ürün sayfalarında (`genis`) kap 1320 px'ten itibaren 82,5rem, 1536 px'ten
   itibaren pencereyle büyür (`styles/genel.css`); üst bilgi, gövde ve alt bilgi aynı kenardadır. Sütunlar: ürün
   ana sayfası `styles/cizelge/ana-bolumler.css`, ürün bilgi sayfaları `ic-genis.css`, rehber yazısı `ic-makale.css`.
-  Bölüm ritmi her sayfada 64 px (dar ekranda 40 px). Ürün ana sayfasının telefon sıkılaştırması `ana-dar.css`'te.
+  Bölüm ritmi her sayfada 48 px (dar ekranda 32 px). Ürün ana sayfasının telefon sıkılaştırması `ana-dar.css`'te.
 - **Koyu görünüm** (paket 0.4.0): site açık renkle başlar, makinenin tercihini izlemez; "Açık renk / Koyu renk"
-  düğmesi alt bilgide ve geniş ekranda üst bilgide. Seçim `localStorage` (`asders-tema`) içindedir; erken betik
+  düğmesi her genişlikte üst bilgide ve alt bilgide (dar ekranda "Açık / Koyu"). Seçim `localStorage` (`asders-tema`) içindedir; erken betik
   `Kabuk.astro`'da stillerden önce gelir. Sitenin CSS'inde sabit renk yazılmaz: `--as-…` belirteci kullanılır
   (uçtan uca denetim `e2e/ortak/tema.spec.ts`: axe ve 7:1).
 - **Paylaşım görselleri:** `src/assets/og.png` (ASDers ve rehber), `src/assets/og-cizelge.png` (ürün sayfaları).
@@ -114,32 +114,43 @@ ilk ikisini kabuktan almaz, yayın ortamında hiçbiri verilmez.
 
 `npm run kontrol` üç hâli de derler ve sınar (SEO, sızıntı, ara dönem ve prova testleri). `npm run e2e` üç sunucu
 açar: `kapali` projesi `dist/`'e `PORT`'ta (öntanım 8790), `acik` projesi `build/dist-acik`'a, `prova` projesi
-`build/dist-prova`'ya sonraki iki portta koşar. CI'da `site-denetim` yayınlanan `dist/`'i, `site-denetim-prova`
+`build/dist-prova`'ya sonraki iki portta koşar. CI'da uçtan uca testler ayrı `e2e` işinde üç dilimdedir (`kapali` ve
+`prova` birlikte, `acik` ikiye bölünmüş; `.github/workflows/ci.yml`). CI'da `site-denetim` yayınlanan `dist/`'i, `site-denetim-prova`
 prova derlemesini Lighthouse ve lychee ile denetler.
 
 ### 7.0 günü, sırayla
 
-1. Uygulama `https://cizelge.asders.net/` adresinde açılmış olmalı (`urunler[].uygulama`).
+1. Uygulama `https://cizelge.asders.net/` adresinde açılmış olmalı (`urunler[].uygulama`). `RISKS.md` içindeki
+   "Açılıştan önce" satırları kapatılır (ör. ürün metninde ad değişiminin editör okuması).
 2. GitHub'daki uygulama deposunda herkese açık `v7.0.0` sürümü ve dört dosya, adları `src/veri/surum.json`
    içindekilerle birebir (indirme adresi `src/veri/surum.ts` içindeki `KOK`, etiket ve dosya adından kurulur).
 3. `src/veri/surum.json` doldurulur: `surum` "7.0.0" biçiminde, `tarih`, `gecmis[0].tarih`, her dosyanın boyutu
    ve SHA-256'sı. İndirme düğmeleri gelir, "7.0 ile gelecek" sözleri kendiliğinden kalkar. Uygulamada adı değişen
-   ekran görüntüleri yeniden çekilir (`RISKS.md`).
-4. `lychee.toml` içindeki `cizelge.asders.net` dışlaması silinir.
+   ekran görüntüleri yeniden çekilir ve canlı önizleme uygulamayla yeniden karşılaştırılır (`RISKS.md`). Sürüme göre
+   dallanan testler (`e2e/cizelge/ana.spec.ts`, `demo.spec.ts`, `gorsel.spec.ts`, `ic.spec.ts`) dosyayı kendileri
+   okur; beklentilerde elle yazılmış gün yoktur.
+4. `lychee.toml` içindeki `cizelge.asders.net` dışlaması silinir. `wa.me` paylaşım adresleri ile dört indirme
+   bağlantısı bağlantı denetiminin dışındadır (aynı dosya): 7. adımda elle denenir.
 5. `site.config.json` içinde `cizelgeAcik: true`, `npm run kontrol`, `npm run e2e`, commit ve `main`. Yayın
    için repo değişkeni `CF_ENABLED` `true` olmalı (değilse deploy işi sessizce atlanır).
-6. Önizleme kapatılır (ADR 0013 "Çıkış planı"): `wrangler.jsonc` `env.onizleme`, `ONIZLEME` dalı ve
-   `POSTA_ALANI` silinir (`npm run kuru` içindeki önizleme denemesi de); panelden `asders-site-onizleme` Worker'ı
-   ve `onizleme.asders.net` DNS kaydı kaldırılır.
-7. Canlıda dene: üst bilgideki "Ürünler", ana sayfanın iki ürün düğmesi, `/tr/cizelge/`, İndir'den bir dosya,
-   iki formdan birer gerçek gönderim, `/tr/rehber/`, `/sitemap.xml`.
+6. Önizleme kapatılır (ADR 0013 "Çıkış planı"). Silinecekler ve değişecekler:
+   - `wrangler.jsonc` `env.onizleme`; `package.json` `kuru` komutunun `--env onizleme` yarısı;
+   - `worker/core/onizleme.ts`, `worker/onizleme.ts` ve testleri (`worker/core/onizleme.test.ts`,
+     `worker/onizleme.test.ts`);
+   - `worker/index.ts` (`dizinDisi`, `etiketiKapat` satırı), `worker/yonlendirici.ts` (`onizlemeDosyasi` dalı),
+     `worker/iletisim/ucu.ts` (`POSTA_ALANI` yedeği, `konuOnEki`) ve `adaptorler.ts` (`konuOnEki` alanı);
+   - `worker/env.ts` `ONIZLEME` ve `POSTA_ALANI`; sonra `npm run tipler` (`worker-configuration.d.ts`);
+   - bu dosyadaki "Önizleme" bölümü; panelden `asders-site-onizleme` Worker'ı ve `onizleme.asders.net` DNS kaydı.
+7. Canlıda dene: üst bilgideki "Ürünler", ana sayfanın iki ürün düğmesi, `/tr/cizelge/`, İndir'den dört dosyanın
+   her biri, bir "WhatsApp’la gönder", iki formdan birer gerçek gönderim, `/tr/rehber/`, `/sitemap.xml`.
 8. Geri alma: `npx wrangler deployments list` + `npx wrangler rollback <kimlik>`, ardından `git revert`.
 
 ## Önizleme (onizleme.asders.net)
 
 Ürün sayfaları açık hâli yayın öncesinde telefonda ve tablette denemek için ayrı bir Worker'dır
-(`asders-site-onizleme`, ADR 0013). Arama motorlarına kapalıdır (her yanıtta `noindex, nofollow`, `robots.txt`
-her şeyi kapatır, site haritası yok), ama adresi bilen açabilir. Sayfaların kanonik adresi asıl siteyi gösterir.
+(`asders-site-onizleme`, ADR 0013). Arama motorlarına kapalıdır (her yanıtta `X-Robots-Tag: noindex, nofollow`,
+her sayfada aynı robots etiketi, site haritası yok; `robots.txt` taramaya izin verir ki bunlar okunabilsin), ama
+adresi bilen açabilir. Sayfaların kanonik adresi asıl siteyi gösterir.
 
 İlk kurulumda sırlar (asıl Worker'daki değerlerle; hiçbir dosyaya yazılmaz):
 
@@ -163,14 +174,9 @@ Asıl yayın `--env=""` ile yapılır (CI).
 
 Seçilen modüller `.copier-answers.yml` içinde `moduller` olarak durur (bu üründe: blog; adres `/tr/rehber/`); ayrıntı `docs/adr/0005-moduller.md`.
 
-- **blog:** `src/content/blog/<dil>/<slug>.md` (başlık, açıklama, tarih), `/<dil>/blog/` ve `/<dil>/rss.xml`; yazılar SEO testi kapsamındadır.
-- **waitlist:** `/<dil>/bekleme/` ve `/api/bekleme`: Turnstile + honeypot, D1 (AB jurisdiction'ında), çift onay e-postası,
-  e-postadaki bağlantıyla abonelikten çıkma ve silme, onaysız kayıtların 48 saat sonra günlük cron ile silinmesi. Ödeme yoktur.
-  İlk kurulum: `npx wrangler d1 migrations apply asders-site-bekleme --remote` (veritabanı ilk `wrangler deploy`'da AB jurisdiction'ında
-  otomatik oluşur). Onay e-postaları `send_email` bağlamasıyla (Cloudflare Email Sending) herhangi bir alıcıya gider: gönderen alan adı
-  (`bekleme@<alan adı>`) Cloudflare'de doğrulanmış olmalıdır.
-- **alt-alan:** `wrangler.jsonc` içinde ikinci bir `custom_domain` route'u (`app.asders.net`); aynı Worker sunar.
-  Ayrı bir uygulama çalışacaksa route'u o uygulamanın Worker'ına taşı.
+- **blog:** rehber yazıları `src/content/blog/<dil>/<slug>.md` (başlık, açıklama, tarih), adres `/<dil>/rehber/` ve
+  `/<dil>/rss.xml`; yazılar SEO testi kapsamındadır. Ürün kapalıyken derlenmez.
+- Bekleme listesi ve alt alan modülleri bu üründe yoktur.
 
 ## Derleme değişkenleri (sır değildir)
 
@@ -202,7 +208,8 @@ Worker secret: `npx wrangler secret put CONTACT_TO`. Secret yenileme: aynı komu
 ## Deploy
 
 `.github/workflows/ci.yml` içindeki `deploy` işi hazırdır ama repo değişkeni `CF_ENABLED=true` olana dek kendini atlar
-(GitHub > Settings > Secrets and variables > Actions > Variables).
+(GitHub > Settings > Secrets and variables > Actions > Variables). Deploy `kontrol`, üç `e2e` dilimi, `sir` ve
+`site-denetim` yeşilse koşar.
 
 Yayından önce, sırayla:
 
@@ -220,7 +227,8 @@ Yayından önce, sırayla:
 6. Yasal bilgiler ve alan adı gerçek değerlerle dolu olmalı (`mimari_denetim` yeşil); `cizelgeAcik` ürünün o günkü
    hâliyle tutmalı (yukarıda).
 7. GitHub'da `production` Environment'ı (onay kuralıyla); Secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`;
-   değişken `CF_ENABLED=true`. Deploy yalnız `main`'e push'ta ve kontrol, sır taraması, site denetimi yeşilse çalışır.
+   değişken `CF_ENABLED=true`. Deploy yalnız `main`'e push'ta ve kontrol, e2e, sır taraması, site denetimi yeşilse
+   çalışır.
 8. **Panel:** Always Use HTTPS açık; Bot Fight Mode ve otomatik Web Analytics kapalı ("çerez yok, sayım yok" sözü);
    Workers Logs süresi Gizlilik metniyle tutarlı mı; HSTS `includeSubDomains` yazar, her alt alanın sertifikası
    hazır olsun.

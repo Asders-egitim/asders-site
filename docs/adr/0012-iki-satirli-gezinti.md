@@ -21,10 +21,11 @@ olmayan okurlar var; gizli menü ve 18 px'ten küçük yazı kullanılmaz.
 - **Alt bilgi tektir:** ürün sütunu (açıkken ürün sayfaları; kapalıyken yalnız "ASDers Çizelge: haftalık ders
   programı" sözü, bağlantısız), ASDers sütunu ve açıkken Rehber. "Eski adı Mozaik" satırı yalnız ürün
   sayfalarında.
-- Parçalar `@asders/tarz` 0.4.0'dandır (`UstBilgi` `genel`/`urun`). Hangi bağlantının nerede olduğu tek saf
+- Parçalar `@asders/tarz` 0.5.1'dendir (`UstBilgi` `genel`/`urun`). Hangi bağlantının nerede olduğu tek saf
   modüldedir: `src/layouts/gezinti.ts` (`src/lib`'de olsaydı `i18n` ile klasör döngüsü kurardı).
-- Ölçüler e2e ile sınanır (0.4.0): iki satır 320 px'te 168, 360'ta 124, 390'da 120, 1366'da 112 px'i geçmez;
-  yazı en az 18 px; yana kayma yok.
+- Ölçüler e2e ile sınanır (0.5.1): iki satır 320 px'te 164, 360 ve 390'da 128, 820 ve 1366'da 116 px'i; tek satır
+  telefonda 89, geniş ekranda 61 px'i geçmez; yazı en az 18 px; yana kayma yok. Görünüm düğmesi her genişlikte üst
+  bilgidedir.
 
 ## Değerlendirilen seçenekler
 

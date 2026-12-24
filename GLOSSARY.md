@@ -14,7 +14,7 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Ara dönem (`cizelgeAcik`) | ASDers Çizelge yayımlanana kadar süren hâl: ürün sayfaları derlenmez, kartta düğme yerine durum cümlesi durur (ADR 0011). |
 | Açık derleme             | Bayrak zorla açık derleme (`build/dist-acik`); yalnız yerel deneme ve testler içindir.         |
 | Prova derlemesi          | Açık ve sürüm bilgisi dolu derleme (`build/dist-prova`, deneme verisi `tests/prova/surum.json`): açılış gününün hâli. |
-| Aygıt üçlüsü             | ASDers ana sayfasının ilk ekranındaki ekran, kâğıt ve telefon çerçeveleri (gerçek görüntüler). |
+| Aygıt ikilisi            | ASDers ana sayfasının ilk ekranındaki ekran ve telefon çerçeveleri (gerçek görüntüler); kodda `uclu` adı eskiden kalır. |
 | Ürün sayfaları           | `/tr/cizelge/…` ve `/tr/rehber/…`; kaynakları `src/urun/sayfalar/`, yol tablosu `src/urun/yollar.ts`. |
 | Genel satır, ürün satırı | Üst bilginin her sayfada aynı kalan ASDers satırı ve yalnız ürün sayfalarındaki ikinci satırı (ADR 0012). |
 | Önizleme                 | `onizleme.asders.net`: ürün sayfaları açık hâlin arama motorlarına kapalı kopyası (ADR 0013). |
@@ -25,7 +25,8 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Sahne                    | Canlı örnek, yanındaki ya da altındaki öğretmen PDF'i (telefon) ve çerçevelerin dışındaki sözler. |
 | Göz, kart                | Izgarada bir dersin konabildiği yer ve oradaki ders; örnekte her ders iki saatlik tek karttır. |
 | Neden çubuğu, havuz      | Uygulamadaki adlarıyla: ne yapılacağını ya da neden konamadığını yazan satır; yerleşmeyi bekleyen dersler. |
-| Dar ekran açılırı        | Telefonda uzun bir parçayı kapalı getiren "göster" düğmesi (`ana/DarAc.astro`); geniş ekranda yoktur. |
+| Dar ekran açılırı        | Telefonda uzun bir parçayı kapalı getiren oklu satır (paketin `Acilir` parçası); açıkken adı "gizle"; geniş ekranda yoktur. |
+| Durağan hâl              | Canlı örneğin betiği inmediyse ya da hata verdiyse sahnenin betiksiz hâli (`[data-duragan]`, `src/demo/bekci.js`). |
 | Koyu görünüm             | "Koyu renk" seçimi (`<html data-tema="koyu">`): site açık açılır, seçim tarayıcıda `asders-tema` anahtarında; kâğıt çerçevesi açık kalır. |
 | Tarz                     | `@asders/tarz` ortak tasarım dili ve onu gösteren `/tr/tarz/` sayfası.                         |
 | Worker                   | Cloudflare Worker (`worker/`): statik varlıkları ve form ucunu sunar, güvenlik başlıklarını ekler. |

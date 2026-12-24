@@ -13,8 +13,11 @@ ve tabletinde görmek istiyor. Asıl siteye ve arama sonuçlarına hiçbir şey 
 
 - `wrangler.jsonc` `env.onizleme`: ayrı Worker `asders-site-onizleme`, özel alan adı `onizleme.asders.net`,
   varlıklar `build/dist-acik`, `define CIZELGE_ACIK_DERLEME=true`. `workers.dev` ve sürüm adresleri kapalı.
-- `ONIZLEME=evet`: her yanıtta `X-Robots-Tag: noindex, nofollow`; `/robots.txt` her şeyi kapatır;
+- `ONIZLEME=evet`: her yanıtta `X-Robots-Tag: noindex, nofollow` ve HTML sayfada tek
+  `<meta name="robots" content="noindex, nofollow">` (`worker/onizleme.ts`); `/robots.txt` taramaya izin verir;
   `/sitemap.xml` 404 (`worker/core/onizleme.ts`). Sayfaların kanonik adresi asıl siteyi göstermeye devam eder.
+  `robots.txt` ile kapatılmaz (2026-12-24): engellenen sayfanın `noindex`'i okunmaz, bağlantı verilirse adresi
+  yine dizine girebilir.
 - `ALAN_ADI=onizleme.asders.net`: http yönlendirmesi ve robot denetiminin alan adı denetimi bu ada göredir
   (`ENVIRONMENT=production` olduğu için denetim açık). E-posta gönderen adresi `POSTA_ALANI=asders.net`:
   Email Routing asıl alanda kurulu.
