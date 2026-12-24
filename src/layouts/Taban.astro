@@ -4,15 +4,18 @@
 import "@asders/tarz/css/hepsi.css";
 import "@asders/tarz/css/urun/asders.css";
 import "../styles/asders.css";
-import TemaDugmesi from "@asders/tarz/astro/TemaDugmesi.astro";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
+import SimgeTema from "../components/SimgeTema.astro";
+import { ceviri } from "../i18n";
 import type { SayfaOzellikleri } from "../lib/seo";
-import { cizelgeAcik, type Dil } from "../lib/site";
-import { genelSatir } from "./gezinti";
+import { cizelgeAcik, type Dil, site } from "../lib/site";
+import { dilBaglari, genelSatir } from "./gezinti";
 import Kabuk from "./Kabuk.astro";
 
 interface Props extends SayfaOzellikleri {
   dil: Dil;
+  /** Alt bilgide marka cümlesi yazmaz (ana sayfada başlık odur). */
+  imzasiz?: boolean;
 }
 
 const { dil, ...seo } = Astro.props;
@@ -23,8 +26,8 @@ const suAn = seo.yol === undefined ? "" : `/${dil}/${seo.yol}`;
     <link rel="stylesheet" href="/urunler.css" />
     <slot name="head" />
   </Fragment>
-  <UstBilgi slot="ust" genel={genelSatir(dil, cizelgeAcik)} suAn={suAn}>
-    <TemaDugmesi slot="ust-sag" />
+  <UstBilgi slot="ust" genel={genelSatir(dil, cizelgeAcik)} suAn={suAn} diller={dilBaglari(site.diller, dil, seo.yol)} dillerAdi={ceviri(dil).dilSecimi.ust}>
+    <SimgeTema dil={dil} slot="ust-sag" />
   </UstBilgi>
   <slot />
 </Kabuk>

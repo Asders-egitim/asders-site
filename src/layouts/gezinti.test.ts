@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { eposta } from "../lib/site";
-import { altBilgiSutunlari, genelSatir, urunUstu } from "./gezinti";
+import { altBilgiSutunlari, dilBaglari, genelSatir, urunUstu } from "./gezinti";
 
 const adresler = (liste: { href?: string }[]) => liste.map((b) => b.href);
 
@@ -54,5 +54,22 @@ describe("alt bilgi", () => {
     ]);
     expect(adresler(asders?.baglantilar ?? [])[1]).toBe("/tr/rehber/");
     expect(yazin?.baslik).toBe("E-posta");
+  });
+});
+
+describe("dil bağlantıları", () => {
+  it("tek dil varken ya da sayfanın karşılığı yokken çizilmez", () => {
+    expect(dilBaglari(["tr"], "tr", "iletisim/")).toEqual([]);
+    expect(dilBaglari(["tr", "tr"], "tr")).toEqual([]);
+  });
+
+  it("birden çok dilde aynı sayfanın karşılığına gider, bulunulan dil işaretlidir", () => {
+    expect(dilBaglari(["tr", "tr"], "tr", "iletisim/")[0]).toEqual({
+      kisa: "TR",
+      ad: "Türkçe",
+      href: "/tr/iletisim/",
+      hreflang: "tr",
+      acik: true,
+    });
   });
 });

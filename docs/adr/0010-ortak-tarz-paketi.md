@@ -14,7 +14,7 @@ ayrışıyor.
 
 - Stiller, yazı yüzleri, Astro parçaları (üst ve alt bilgi, form) ve formun istemci kuralları `@asders/tarz`
   paketinden gelir; paket bu repoda salt okunurdur. Eksik parça pakete eklenir, sitede kopyalanmaz.
-- Bağ yayımlanmış etikete sabittir (`git+https://github.com/Asders-egitim/asders-tarz.git#v0.5.1`);
+- Bağ yayımlanmış etikete sabittir (`git+https://github.com/Asders-egitim/asders-tarz.git#v0.6.0`);
   `package-lock.json` commit SHA'sını kaydeder.
 - Sürüm yükseltmek: etiketi değiştir, kilidi yeniden üret, paketin README "geçiş" notlarını uygula, görünüşe bak.
 - Sunucu kuralları paketten gelmez: Worker kendi doğrulamasını `worker/core/` içinde tutar ve istemcidekinden
@@ -33,6 +33,7 @@ ayrışıyor.
   (`AltBilgi baski`). Ürün adının bölünmemesi paketin `.as-bolunmez` sınıfı yerine derlenmiş HTML'de bölünmez
   boşlukla sağlanır (`src/lib/yazim.ts`): sözler düz metindir ve flex dizilişindeki düğme yazısı sarmal ögeyle
   parçalanırdı.
+- 0.6.0 (2026-12-24): simge görünüm düğmesi, dil bağlantılarının yeri, ürün şeridi (`Serit`; ADR 0016).
 - Sitede kalan tek görünüş ezmesi: dokunmatik tabletin üst bilgisinde gönderme düğmesinin satır aralığı
   (`src/styles/genel.css`; paketin ölçüsü 1 px taşıyor).
 - Ürün sayfaları paketin stilini ve `css/urun/cizelge.css` vurgusunu tek modülden alır
