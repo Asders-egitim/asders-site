@@ -1,10 +1,26 @@
 // İngilizce künye, gizlilik ve bulunamayan sayfa (tr/sayfalar.ts). Yalnız Türkçede yazan bilgiler; kanun adı yok.
 import type { Sozler } from "../tr";
 
-const mesajNereye: Sozler["sayfalar"]["mesajNereye"] = {
+type Bolum = Sozler["sayfalar"]["mesajNereye"];
+
+/** Gizliliğin ürün açıkken de aynı kalan bölümleri (cizelge/yasal.ts yeniden kullanır). */
+export const mesajNereye: Bolum = {
   baslik: "Where does your message go?",
   metin:
     "Your message arrives in our mailbox. The site keeps no other copy. We use Cloudflare’s services to run the site and the bot check, and to deliver the email to us. Cloudflare is a US company: what you write, your IP address and your browser details may pass through computers outside Türkiye. The service that hosts our mailbox may also have its computers outside Türkiye. Cloudflare keeps a log of page requests for a while (for example, which page and which browser).",
+};
+
+export const gorunumSecimi =
+  "Your choice of “Light mode” or “Dark mode” is stored only in your browser; it is not a cookie and does not reach us.";
+export const silme: Bolum = {
+  baslik: "Seeing, correcting or deleting your information",
+  metin:
+    "You can ask what information we hold about you, and ask us to correct or delete it: write to {eposta}. If you ask us to delete it, we will, except for invoice and licence records that we have to keep.",
+};
+export const kime: Bolum = {
+  baslik: "Who to contact",
+  metin:
+    "ASDers (Adem Semiz and Alparslan Semiz) is responsible for your information. Send your questions to {eposta}.",
 };
 
 export const sayfalar: Sozler["sayfalar"] = {
@@ -37,7 +53,7 @@ export const sayfalar: Sozler["sayfalar"] = {
     bolumlerBasligi: "Sections",
     soru: "Questions? Email",
     baslik: "Privacy",
-    ozet: "We do not count your visits and we do not put any cookies (small data files) on your computer. We only receive what you send us, through the form or by email. Your choice of “Light mode” or “Dark mode” is stored only in your browser; it is not a cookie and does not reach us.",
+    ozet: `We do not count your visits and we do not put any cookies (small data files) on your computer. We only receive what you send us, through the form or by email. ${gorunumSecimi}`,
     bolumler: [
       {
         baslik: "If you use the form or email us",
@@ -50,21 +66,13 @@ export const sayfalar: Sozler["sayfalar"] = {
         metin:
           "We use Cloudflare Turnstile to keep bots from using the form. The check starts when you tap or click the form on the Contact page, or move into one of its fields. It looks at your IP address and browser details to work out whether you are a bot. Your IP address is also used briefly to stop many messages being sent in a row.",
       },
-      {
-        baslik: "Seeing, correcting or deleting your information",
-        metin:
-          "You can ask what information we hold about you, and ask us to correct or delete it: write to {eposta}. If you ask us to delete it, we will, except for invoice and licence records that we have to keep.",
-      },
+      silme,
       {
         baslik: "ASDers Çizelge",
         metin:
           "For now, this page covers only this site and its form. When ASDers Çizelge is released, its privacy information will be added here.",
       },
-      {
-        baslik: "Who to contact",
-        metin:
-          "ASDers (Adem Semiz and Alparslan Semiz) is responsible for your information. Send your questions to {eposta}.",
-      },
+      kime,
     ],
     tarih: "We last updated this page in December 2026.",
   },

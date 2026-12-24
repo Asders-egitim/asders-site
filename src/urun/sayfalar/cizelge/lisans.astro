@@ -10,11 +10,10 @@ import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { urunSozleri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { urunUstu } from "../../../layouts/gezinti";
-import { type Dil, urunYollari } from "../../../lib/site";
+import { yolunDili } from "../../../lib/site";
 import "../../../styles/cizelge/ic.css";
 
-export const getStaticPaths = urunYollari;
-const dil = Astro.params.dil as Dil;
+const dil = yolunDili(Astro.url.pathname);
 const t = urunSozleri(dil);
 const l = t.lisans;
 ---

@@ -19,9 +19,11 @@ describe("metin yardımcıları", () => {
     expect(surumSatiri("Sürüm", "", "3 Ocak 2027")).toBe("3 Ocak 2027");
   });
 
-  it("tarihi Türkçe yazar", () => {
-    expect(gunAdi("")).toBe("");
-    expect(gunAdi("2026-12-23")).toBe("23 Aralık 2026");
+  it("tarihi sayfanın dilinde yazar", () => {
+    expect(gunAdi("", "tr")).toBe("");
+    expect(gunAdi("2026-12-23", "tr")).toBe("23 Aralık 2026");
+    expect(gunAdi("2026-12-23", "en")).toBe("23 December 2026");
+    expect(gunAdi("2026-12-23", "de")).toBe("23. Dezember 2026");
   });
 
   it("kod parçalarını ayırır", () => {

@@ -1,6 +1,7 @@
 // Sitenin gezintisi (saf): üst bilginin tek satırı ve tek alt bilginin sütunları (ADR 0015). Ürünün açık olup
 // olmadığı parametredir; yerleşimler yapılandırmadan verir. Satırda en çok üç bağlantı vardır: gizli menü yoktur.
 import { ceviri, urunSozleri } from "../i18n";
+import { rehber } from "../i18n/tr/cizelge/rehber";
 import { adres, type Dil, sayfaDilleri } from "../lib/adres";
 import { cizelge, eposta, site, urunDilleri } from "../lib/site";
 
@@ -90,12 +91,13 @@ function urunSutunu(dil: Dil, acik: boolean): Sutun {
  */
 export function altBilgiSutunlari(dil: Dil, acik: boolean): Sutun[] {
   const t = ceviri(dil);
-  const rehber = acik ? [bag(dil, urunSozleri(dil).rehberBagi, "rehber/")] : [];
+  // Rehber yalnız Türkçedir: öbür dillerin alt bilgisinde anılmaz.
+  const rehberDe = acik && sayfaDilleri("rehber/", [dil]).length > 0;
   const asders = {
     baslik: t.altBilgi.marka,
     baglantilar: [
       bag(dil, t.gezinti.biz, "#biz"),
-      ...rehber,
+      ...(rehberDe ? [bag(dil, rehber.bagi, "rehber/")] : []),
       bag(dil, t.altBilgi.kunye, "kunye/"),
       bag(dil, t.altBilgi.gizlilik, "gizlilik/"),
     ],

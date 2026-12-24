@@ -1,5 +1,6 @@
 // Yerleşim, ürün sayfaları açıkken: sitenin bütün sayfaları (rehber yazıları klasörden okunur).
 import { readdirSync } from "node:fs";
+import { YABANCI_URUN } from "../diller";
 import { yerlesimTestleri } from "../yerlesim";
 
 const yazilar = readdirSync("src/content/blog/tr").map(
@@ -21,4 +22,5 @@ yerlesimTestleri([
   "/tr/kunye/",
   "/tr/tarz/",
   "/tr/yok/",
+  ...YABANCI_URUN,
 ]);

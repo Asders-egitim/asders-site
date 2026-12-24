@@ -3,7 +3,7 @@
 // (kartların kendi düzeni vardır, ADR 0016) ve tarz sayfası dışarıdadır. Üç eş parçanın (`uc-es`, 4 | 4 | 4) ikinci sütunu 5.,
 // iki eş kartınki (`ozellikler`, 6 | 6) 7. sütundan başlar.
 import { expect, type Page, test } from "@playwright/test";
-import { YABANCI_SAYFALAR } from "../diller";
+import { YABANCI_SAYFALAR, YABANCI_URUN } from "../diller";
 
 const ORTAK = ["/tr/", "/tr/iletisim/", "/tr/kunye/", "/tr/gizlilik/", "/yok/"];
 const ACIK = [
@@ -75,7 +75,9 @@ for (const width of [1366, 1536, 1920]) {
     test.setTimeout(90_000);
     await page.setViewportSize({ width, height: 900 });
     const yollar =
-      test.info().project.name === "acik" ? [...ORTAK, ...ACIK] : [...ORTAK, ...YABANCI_SAYFALAR];
+      test.info().project.name === "acik"
+        ? [...ORTAK, ...ACIK, ...YABANCI_URUN]
+        : [...ORTAK, ...YABANCI_SAYFALAR];
     for (const yol of yollar) {
       await page.goto(yol);
       await page.evaluate(() => document.fonts.ready);

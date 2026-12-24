@@ -55,8 +55,8 @@ function markaGirdileri({ marka, urunDilleri }: DosyaAnahtarlari): HaritaGirdisi
 function urunGirdileri(anahtarlar: DosyaAnahtarlari): HaritaGirdisi[] {
   return anahtarlar.urun.map((s) => ({
     yol: s.yol,
-    diller: anahtarlar.urunDilleri,
-    gitYollari: [s.dosya, "src/i18n/tr/cizelge", ...(s.kaynaklar ?? [])],
+    diller: sayfaDilleri(s.yol, anahtarlar.urunDilleri),
+    gitYollari: [s.dosya, "src/i18n/{dil}/cizelge", ...(s.kaynaklar ?? [])],
   }));
 }
 

@@ -1,8 +1,9 @@
 ---
-// Yapılandırmadaki dolu iletişim alanları. Hiçbiri dolu değilse sayfa boş kalmasın diye yardım ve rehber
+// Yapılandırmadaki dolu iletişim alanları. Hiçbiri dolu değilse sayfa boş kalmasın diye Yardım ve Özellikler
 // bağlantıları gösterilir.
 import { iletisimYollari } from "@asders/tarz/form/kanallar";
 import { ceviri, urunSozleri } from "../../i18n";
+import { adres } from "../../lib/adres";
 import { type Dil, site } from "../../lib/site";
 import Yollar from "../Yollar.astro";
 
@@ -19,8 +20,8 @@ const yollar = iletisimYollari(site.iletisim, site.alanAdi, ortak.iletisim);
 {
   yollar.length === 0 && (
     <div class="as-dugmeler">
-      <a class="as-dugme" href={`/${dil}/cizelge/yardim/`}>{t.gezinti.yardim}</a>
-      <a class="as-dugme" href={`/${dil}/rehber/`}>{t.rehber.baslik}</a>
+      <a class="as-dugme" href={adres(dil, "cizelge/yardim/")}>{t.gezinti.yardim}</a>
+      <a class="as-dugme" href={adres(dil, "cizelge/ozellikler/")}>{t.gezinti.ozellikler}</a>
     </div>
   )
 }

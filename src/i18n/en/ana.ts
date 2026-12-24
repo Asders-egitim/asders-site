@@ -10,7 +10,7 @@ export const ana: Sozler["ana"] = {
     baslik: "Products",
     tanim: "Weekly timetable",
     kapali: "Not released yet.",
-    dugmeTani: "See what Çizelge does",
+    dugmeTani: "Explore Çizelge",
     dugmeHaber: "Notify me",
     sirada: "Coming next",
     durum: "In development",

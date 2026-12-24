@@ -15,19 +15,51 @@ const MARKA: Readonly<Record<string, Yollar>> = {
   "tarz/": { tr: "tarz/" },
 };
 
+/** Ürün sayfaları: ürünün adı her dilde aynıdır, alt sayfaların adı çevrilir. */
+const URUN: Readonly<Record<string, Yollar>> = {
+  "cizelge/": { tr: "cizelge/", en: "cizelge/", de: "cizelge/" },
+  "cizelge/ozellikler/": {
+    tr: "cizelge/ozellikler/",
+    en: "cizelge/features/",
+    de: "cizelge/funktionen/",
+  },
+  "cizelge/indir/": {
+    tr: "cizelge/indir/",
+    en: "cizelge/download/",
+    de: "cizelge/herunterladen/",
+  },
+  "cizelge/lisans/": { tr: "cizelge/lisans/", en: "cizelge/licence/", de: "cizelge/lizenz/" },
+  "cizelge/yardim/": { tr: "cizelge/yardim/", en: "cizelge/help/", de: "cizelge/hilfe/" },
+  "cizelge/yenilikler/": {
+    tr: "cizelge/yenilikler/",
+    en: "cizelge/whats-new/",
+    de: "cizelge/neuigkeiten/",
+  },
+};
+
+/** Rehber yazıları ve akışı yalnız Türkçedir (ADR 0018); yazıların adı dosyalarından gelir. */
+const REHBER = /^rehber\//;
+
+/** Sayfanın yol satırı; tabloda olmayan yol yazım hatasıdır. */
+function satiri(sayfa: string): Yollar {
+  const satir = MARKA[sayfa] ?? URUN[sayfa] ?? (REHBER.test(sayfa) ? { tr: sayfa } : undefined);
+  if (satir === undefined) throw new Error(`"${sayfa}" yol tablosunda yok`);
+  return satir;
+}
+
 /** ASDers'in kendi sayfaları (ürün ve rehber dışında). */
 export const MARKA_SAYFALARI: readonly string[] = Object.keys(MARKA);
 
-/** Sayfanın bulunduğu diller; ürün ve rehber sayfaları `urunDilleri`ndedir (site.config.json `cizelgeDilleri`). */
+/** Sayfanın bulunduğu diller; ürün ve rehber sayfalarından yalnız `urunDilleri`ndekiler (site.config.json `cizelgeDilleri`). */
 export function sayfaDilleri(yol: string, urunDilleri: readonly Dil[]): Dil[] {
-  return MARKA[yol] ? (Object.keys(MARKA[yol]) as Dil[]) : [...urunDilleri];
+  const diller = Object.keys(satiri(yol)) as Dil[];
+  return MARKA[yol] ? diller : diller.filter((d) => urunDilleri.includes(d));
 }
 
 /** `yol`: sayfanın kimliği; sonunda çapa ya da sorgu olabilir ("#biz", "iletisim/?konu=haber"). "/en/contact/". */
 export function adres(dil: Dil, yol: string): string {
   const [sayfa = "", son = ""] = yol.split(/(?=[#?])(.*)/s, 2);
-  const satir = MARKA[sayfa];
-  const karsilik = satir ? satir[dil] : sayfa;
+  const karsilik = satiri(sayfa)[dil];
   if (karsilik === undefined) throw new Error(`"${sayfa}" sayfası ${dil} dilinde yok`);
   return `/${dil}/${karsilik}${son}`;
 }

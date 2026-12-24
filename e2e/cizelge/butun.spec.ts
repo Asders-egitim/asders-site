@@ -1,5 +1,6 @@
 // Sayfalar arası sözler: ürün adı bölünmez; kapalı kutular çapayla ve aramayla açılır, yazdırmada hepsi basılır.
 import { expect, type Page, test } from "@playwright/test";
+import { YABANCI_URUN } from "../diller";
 
 const SAYFALAR = [
   "/tr/",
@@ -15,6 +16,7 @@ const SAYFALAR = [
   "/tr/gizlilik/",
   "/tr/kunye/",
   "/tr/yok/",
+  ...YABANCI_URUN,
 ];
 
 test.beforeEach(async ({ page }) => {
@@ -42,6 +44,7 @@ const bolunenAdlar = (page: Page) =>
 
 for (const width of [390, 360]) {
   test(`${width} px: "ASDers Çizelge" hiçbir sayfada iki satıra bölünmez`, async ({ page }) => {
+    test.setTimeout(90_000);
     await page.setViewportSize({ width, height: 800 });
     for (const yol of SAYFALAR) {
       await page.goto(yol);

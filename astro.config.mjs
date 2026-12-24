@@ -22,7 +22,7 @@ const provaEklentisi = {
 };
 
 export default defineConfig({
-  integrations: [siteSayfalari(cizelgeAcik)],
+  integrations: [siteSayfalari(cizelgeAcik ? site.cizelgeDilleri : [])],
   site: `https://${site.alanAdi}`,
   output: "static",
   trailingSlash: "always",

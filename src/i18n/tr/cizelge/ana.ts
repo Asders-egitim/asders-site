@@ -1,7 +1,11 @@
 // Ürün ana sayfası: uygulamanın gerçek ekranı ve dört kısa bölüm (ADR 0015). Sözcük bütçesi çerçevelerin dışında 260'tır
 // (e2e/ortak/sozcuk.spec.ts); uzun anlatım Özellikler, Yardım ve Lisans'tadır. Görsellerin sözleri gorseller.ts dosyasındadır.
 // Sekme başlığı ve açıklaması kısadır: SEO kapısı 60 ve 160 harfle sınırlar.
+import type { GorselAdi } from "./gorseller";
 import { yapmazKisa } from "./yapmaz";
+
+/** Uygulamanın bir görüntüsü ve yanındaki sözler. */
+type Goruntulu<Soz extends string> = { ad: GorselAdi } & Record<Soz, string>;
 
 export const ana = {
   seoBaslik: "Dershane ve kurs ders programı hazırlama",
@@ -33,7 +37,7 @@ export const ana = {
         baslik: "Gönderin",
         metin: "Yazdırın ya da öğretmene PDF’sini gönderin.",
       },
-    ],
+    ] as Goruntulu<"baslik" | "metin">[],
   },
   gelmedi: {
     baslik: "Öğretmen gelmediyse",
@@ -50,7 +54,7 @@ export const ana = {
       { ad: "carsaf", baslik: "Pano" },
       { ad: "kagit-sinif", baslik: "Sınıf" },
       { ad: "kagit-ogretmen", baslik: "Öğretmen" },
-    ],
+    ] as Goruntulu<"baslik">[],
   },
   sorular: {
     baslik: "Sorular",
@@ -61,4 +65,4 @@ export const ana = {
     uyar: "Size uyar mı?",
     obur: "Çizelge’nin öbür sayfaları",
   },
-} as const;
+};

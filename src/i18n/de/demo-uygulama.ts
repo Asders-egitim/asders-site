@@ -29,7 +29,7 @@ const saatliAd = saatliAdlar(yerAdi);
 function engelSozu(neden: Engel): string {
   switch (neden.tur) {
     case "ara":
-      return `Eine 2-stündige Stunde würde die lange Pause am ${gunAdi(neden.gun)} teilen (nach der 4. Stunde)`;
+      return `Ein Block aus 2 Stunden würde die lange Pause am ${gunAdi(neden.gun)} teilen (nach der 4. Stunde)`;
     case "sabit":
       return `Die Stunde von ${neden.ders.sinif.ad} am ${yerAdi(neden.yer)}, ist angeheftet`;
     case "kapali":
@@ -45,9 +45,9 @@ function engelSozu(neden: Engel): string {
 function bosSozu({ ogretmen }: Ders, neden: BosNeden | null): string {
   if (neden === null) return "Es gibt keine freie Stunde, in die diese Stunde passt";
   if (neden === "derste")
-    return `${ogretmen.ad} ist in den leer wirkenden Stunden in einer anderen Klasse`;
-  if (neden === "gelmiyor") return `${ogretmen.ad} kommt in den leer wirkenden Stunden nicht`;
-  return neden === "sigmaz" ? "Eine 2-stündige Stunde passt nicht in den Tag" : engelSozu(neden);
+    return `${ogretmen.ad} ist in den scheinbar freien Stunden in einer anderen Klasse`;
+  if (neden === "gelmiyor") return `${ogretmen.ad} kommt in den scheinbar freien Stunden nicht`;
+  return neden === "sigmaz" ? "Ein Block aus 2 Stunden passt nicht in den Tag" : engelSozu(neden);
 }
 
 const takasOlacak = (ders: Ders, obur: Ders): string =>
@@ -77,7 +77,7 @@ export const uygulama = {
   bastanDizildi: "Der Stundenplan wurde neu erstellt.",
   vazgec: "Abbrechen",
   alindi: ({ sinif, ogretmen, yer }: Ders): string =>
-    `${sinif.ad} · ${ogretmen.kod} ${ogretmen.brans}${yer ? ` (${dersYeri(yer)})` : ""} aufgenommen. ← → Stunde · Ctrl+← → passende Stunde · ↑ ↓ Tag · Enter legt ab · Esc bricht ab`,
+    `${sinif.ad} · ${ogretmen.kod} ${ogretmen.brans}${yer ? ` (${dersYeri(yer)})` : ""} aufgenommen. ← → Stunde · Strg+← → passende Stunde · ↑ ↓ Tag · Eingabe legt ab · Esc bricht ab`,
   yesil: (kip: Kip): string =>
     `Grüne Stunde mit Punkt ${kip === "dokunma" ? "antippen" : "anklicken"}`,
   otekiGunler: (yerler: readonly Yer[]): string => `Passt: ${saatListesi(gunlerKisa, yerler)}`,
@@ -97,7 +97,7 @@ export const uygulama = {
   soru: { baslik: "Die Stunden tauschen?", evet: "Tauschen" },
   vazgecildi: "Verschieben abgebrochen.",
   gunSecici: "Im Raster gezeigte Tage",
-  onceki: { gun: "Voriger Tag", yarim: "Vorherige Tage" },
+  onceki: { gun: "Vorheriger Tag", yarim: "Vorherige Tage" },
   sonraki: { gun: "Nächster Tag", yarim: "Nächste Tage" },
   aralik: (ilk: number, son: number): string => gunAraligi(gunlerKisa, ilk, son),
   kisaSinif: (ad: string): string => ad,

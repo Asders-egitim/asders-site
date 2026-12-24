@@ -1,5 +1,20 @@
-// İngilizce ve Almanca marka sayfaları (yol tablosu src/lib/adres.ts). Ürün açık olsa da aynıdırlar (site.config.json
-// `cizelgeDilleri`): testleri kapalı projede bir kez koşar.
+// Test edilen adresler, üç dilde (yol tablosu src/lib/adres.ts).
+import { adres, type Dil } from "../src/lib/adres";
+
+/** Ürün sayfalarının kimlikleri ve bir dildeki adresleri. */
+const URUN_YOLLARI = ["", "ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"].map(
+  (y) => `cizelge/${y}`,
+);
+export const urunSayfalari = (dil: Dil): string[] => URUN_YOLLARI.map((y) => adres(dil, y));
+
+/** İngilizce ve Almanca ürün sayfaları ile ürün açıkken sözü değişen marka sayfaları: açık projede koşar. */
+export const YABANCI_URUN: readonly string[] = (["en", "de"] as const).flatMap((dil) => [
+  ...urunSayfalari(dil),
+  adres(dil, "iletisim/"),
+  adres(dil, "gizlilik/"),
+]);
+
+/** İngilizce ve Almanca marka sayfaları: kapalı projede (bugün canlı olan hâl) koşar. */
 export const YABANCI_SAYFALAR = [
   "/en/",
   "/en/contact/",

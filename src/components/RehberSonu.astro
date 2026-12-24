@@ -2,7 +2,8 @@
 // Rehber yazılarının sonundaki ortak çağrı: ürünün bu işi nasıl yaptığı tek cümleyle; önce canlı örnek, sonra
 // uygulama (dokunmatikte "Bağlantıyı kendinize gönderin") ve deneme süresinin ne zaman başladığı.
 import { urunSozleri } from "../i18n";
-import { cizelge, type Dil } from "../lib/site";
+import { rehber } from "../i18n/tr/cizelge/rehber";
+import { adres, type Dil } from "../lib/adres";
 import TarayicidaAc from "./cizelge/ana/TarayicidaAc.astro";
 
 interface Props {
@@ -13,10 +14,10 @@ const { dil } = Astro.props;
 const t = urunSozleri(dil);
 ---
 <div class="as-kagit as-yigin urun--cizelge">
-  <p class="as-giris">{t.rehberSonu.cumle}</p>
+  <p class="as-giris">{rehber.son.cumle}</p>
   <div class="ic-dene">
     <div class="as-dugmeler">
-      <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={`${cizelge.adres}#ornek`}>{t.rehberSonu.dene}</a>
+      <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={adres(dil, "cizelge/#ornek")}>{rehber.son.dene}</a>
       <TarayicidaAc dil={dil} />
     </div>
     <p>{t.sureNotu}</p>

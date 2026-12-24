@@ -75,7 +75,28 @@ describe("dil bağlantıları", () => {
 });
 
 describe("İngilizce ve Almanca gezinti", () => {
-  it("adresler ve adlar o dildedir; ürün sayfasına bağlanmaz", () => {
+  it("ürün açıkken adresler ve adlar o dilde; Türkçe rehbere bağlanmaz", () => {
+    expect(genelSatir("de", true).menu.map((m) => [m.ad, m.href])).toEqual([
+      ["Çizelge", "/de/cizelge/"],
+      ["Hilfe", "/de/cizelge/hilfe/"],
+      ["Kontakt", "/de/kontakt/"],
+    ]);
+    const [urun, asders] = altBilgiSutunlari("en", true);
+    expect(urun?.baglantilar.map((b) => [b.ad, b.href])).toEqual([
+      ["Features", "/en/cizelge/features/"],
+      ["Download", "/en/cizelge/download/"],
+      ["Licence", "/en/cizelge/licence/"],
+      ["What’s new", "/en/cizelge/whats-new/"],
+      ["Help", "/en/cizelge/help/"],
+    ]);
+    expect(adresler(asders?.baglantilar ?? [])).toEqual([
+      "/en/#biz",
+      "/en/legal-notice/",
+      "/en/privacy/",
+    ]);
+  });
+
+  it("kapalıyken adresler ve adlar o dildedir; ürün sayfasına bağlanmaz", () => {
     expect(genelSatir("en", false).menu.map((m) => [m.ad, m.href])).toEqual([
       ["Products", "/en/#urunler"],
       ["Who we are", "/en/#biz"],

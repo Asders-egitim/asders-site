@@ -4,7 +4,8 @@
 // src/styles/cizelge/ana.css'tedir.
 import BaglantiGonder from "@asders/tarz/astro/BaglantiGonder.astro";
 import { urunSozleri } from "../../../i18n";
-import { cizelge, cizelgeGonder, type Dil } from "../../../lib/site";
+import { gonderOzellikleri } from "../../../i18n/gonder";
+import { cizelge, type Dil } from "../../../lib/site";
 import "../../../styles/cizelge/ana.css";
 
 interface Props {
@@ -24,5 +25,5 @@ const t = urunSozleri(dil);
 </div>
 <div class="ana-dokunma">
   {aciklamali && <p>{t.eylem.dokunmatik}</p>}
-  <BaglantiGonder {...cizelgeGonder} birincil={birincil} />
+  <BaglantiGonder {...gonderOzellikleri(dil)} birincil={birincil} />
 </div>

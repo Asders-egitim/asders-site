@@ -5,6 +5,7 @@ import FormKabugu from "@asders/tarz/astro/FormKabugu.astro";
 import type { Durum } from "@asders/tarz/form/durumlar";
 import { urunSozleri } from "../../i18n";
 import { kabukOzellikleri } from "../../i18n/form-kabugu";
+import { adres } from "../../lib/adres";
 import { type Dil, eposta } from "../../lib/site";
 
 interface Props {
@@ -19,7 +20,7 @@ const t = urunSozleri(dil).form;
   <slot />
   <p class="soz-bag">
     <span>{t.bilgi}</span>
-    <a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.gizlilik}</a>
+    <a class="as-baglanti--tek" href={adres(dil, "gizlilik/")}>{t.gizlilik}</a>
   </p>
 </FormKabugu>
 <p class="soz-bag">

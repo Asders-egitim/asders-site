@@ -119,6 +119,30 @@ describe("İngilizce ve Almanca sayfanın formu", () => {
     }
   });
 
+  it("ürün o dilde açıkken lisans isteği: konu Türkçe ve dil işaretli, o dilin Lisans sayfasına döner", async () => {
+    for (const [dil, sayfa, ad] of [
+      ["en", "/en/cizelge/licence/", "İngilizce"],
+      ["de", "/de/cizelge/lizenz/", "Almanca"],
+    ] as const) {
+      const { env, posta } = ortam();
+      const alanlar = {
+        ...formAlanlari,
+        tur: "lisans",
+        kurum: "Test",
+        eposta: "ad@example.com",
+        dil,
+      };
+      const ayar = { urunDilleri: ["tr", "en", "de"] as const, portlar: kur(env) };
+      const y = await iletisimUcu(form(alanlar), env, ayar);
+      expect(y.headers.get("location")).toBe(`${sayfa}#gonderildi`);
+      expect(posta[0]?.subject).toBe(`Lisans isteği (ASDers Çizelge) [${dil.toUpperCase()}]`);
+      expect(posta[0]?.text).toContain(`Sayfanın dili: ${ad}`);
+      const eksik = await iletisimUcu(form({ ...alanlar, kurum: "" }), env, ayar);
+      expect(eksik.headers.get("location")).toBe(`${sayfa}#gecersiz-kurum`);
+      expect(posta).toHaveLength(1);
+    }
+  });
+
   it("ürün o dilde açık değilken lisans isteği kabul edilmez", async () => {
     const { env, posta } = ortam();
     const y = await acikUc(form({ ...formAlanlari, tur: "lisans", dil: "de" }), env, kur(env));

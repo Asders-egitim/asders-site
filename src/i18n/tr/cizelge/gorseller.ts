@@ -122,10 +122,33 @@ const sahneler = {
 
 export type GorselAdi = keyof typeof sahneler;
 
-export const gorseller = {
-  /** Sayfanın ilk görüntüsünün altında bir kez yazılır. */
-  ortakNot: "Ekranlardaki adlar örnektir.",
+/** Büyütme bağlantısı ve penceresinin sözleri (paketin Buyut'u); pencere sığdırılmış açılır, ikinci adım `gercekBoy`. */
+type Pencere = Record<
+  "buyut" | "tamaminiGor" | "kapat" | "sigdir" | "gercekBoy" | "kaydirSozu",
+  string
+>;
+
+export interface GorselSozleri {
+  /** Sayfada bir kez: görüntülerdeki adlar örnektir. */
+  ortakNot: string;
+  /** Sayfada bir kez: görüntüler sayfanın dilinde değilse bunu söyler. */
+  dilNotu?: string;
   /** Dokunmatikte geniş görselin penceresinde: sığdırılmış hâli küçük kalır. */
+  yanCevir: string;
+  pencere: Pencere;
+  sahneler: Record<GorselAdi, Gorsel>;
+}
+
+export const gorseller: GorselSozleri = {
+  ortakNot: "Ekranlardaki adlar örnektir.",
   yanCevir: "Telefonu yan çevirin ya da büyütüp parmağınızla kaydırın.",
+  pencere: {
+    buyut: "Büyüt",
+    tamaminiGor: "Tamamını gör",
+    kapat: "Kapat",
+    sigdir: "Sığdır",
+    gercekBoy: "Büyüt",
+    kaydirSozu: "Parmağınızla kaydırın",
+  },
   sahneler,
 };

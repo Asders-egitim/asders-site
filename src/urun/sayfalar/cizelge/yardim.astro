@@ -10,19 +10,18 @@ import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import SoruListesi from "../../../components/cizelge/SoruListesi.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { urunSozleri } from "../../../i18n";
-import { yardimSorulari } from "../../../i18n/tr/cizelge/yardim";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import { adres } from "../../../lib/adres";
 import { doldur } from "../../../lib/metin";
-import { type Dil, urunYollari } from "../../../lib/site";
+import { yolunDili } from "../../../lib/site";
 import "../../../styles/cizelge/ic.css";
 
-export const getStaticPaths = urunYollari;
-const dil = Astro.params.dil as Dil;
+const dil = yolunDili(Astro.url.pathname);
 const t = urunSozleri(dil);
 const y = t.yardim;
-const yaz = `/${dil}/iletisim/?konu=takildim`;
+const yaz = adres(dil, "iletisim/?konu=takildim");
 ---
-<CizelgeTaban genis dil={dil} yol="cizelge/yardim/" baslik={y.seoBaslik} aciklama={y.seoAciklama} jsonLdVeri={sssSemasi(yardimSorulari)}>
+<CizelgeTaban genis dil={dil} yol="cizelge/yardim/" baslik={y.seoBaslik} aciklama={y.seoAciklama} jsonLdVeri={sssSemasi(y.bolumler.flatMap((b) => b.sorular))}>
   <SayfaBasi baslik={y.baslik} giris={y.giris}>
     <div class="ic-suz as-alan" data-suz-kabi hidden>
       <label for="suz">{y.suz.etiket}</label>
@@ -48,7 +47,7 @@ const yaz = `/${dil}/iletisim/?konu=takildim`;
                   {a.satirlar && <ul>{a.satirlar.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
                   {a.metin && <p>{a.metin}</p>}
                   {a.dene && <Dene dil={dil} />}
-                  {a.gorsel && <EkranGoruntusu dil={dil} ad={a.gorsel} not={a.gorsel === "sihirbaz-ogretmen"} dolu />}
+                  {a.gorsel && <EkranGoruntusu dil={dil} ad={a.gorsel} not={a.gorsel === "sihirbaz-ogretmen"} dilNotu={a.gorsel === "ilk-acilis"} dolu />}
                 </li>
               ))
             }

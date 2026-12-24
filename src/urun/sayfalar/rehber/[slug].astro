@@ -5,28 +5,28 @@ import ogGorsel from "../../../assets/og.png";
 import { yaziSemasi } from "../../../components/cizelge/ic/yapisal";
 import Icindekiler from "../../../components/Icindekiler.astro";
 import RehberSonu from "../../../components/RehberSonu.astro";
-import { ceviri, urunSozleri } from "../../../i18n";
+import { ceviri } from "../../../i18n";
+import { rehber as r } from "../../../i18n/tr/cizelge/rehber";
 import Taban from "../../../layouts/Taban.astro";
 import { gunAdi } from "../../../lib/metin";
-import { type Dil, kok, site } from "../../../lib/site";
+import { kok, site, yolunDili } from "../../../lib/site";
 import { yayinTarihi } from "../../../lib/yayin-tarihi";
 import { yaziParcalari } from "../../../lib/yazi-bolumleri";
 import "../../../styles/cizelge/ic.css";
 import "../../../styles/cizelge/ic-makale.css";
 
 export async function getStaticPaths() {
+  // Yazılar yalnız Türkçedir (src/content/blog/tr).
   const hepsi = await getCollection("blog");
   return hepsi.map((yazi) => {
-    const [dil, slug] = yazi.id.split("/") as [Dil, string];
-    const diller = hepsi.filter((y) => y.id.endsWith(`/${slug}`)).map((y) => y.id.split("/")[0] as Dil);
-    return { params: { dil, slug }, props: { yazi, diller } };
+    const slug = yazi.id.split("/")[1] as string;
+    return { params: { slug }, props: { yazi } };
   });
 }
 
-const { yazi, diller } = Astro.props;
-const dil = Astro.params.dil as Dil;
+const { yazi } = Astro.props;
+const dil = yolunDili(Astro.url.pathname);
 const slug = Astro.params.slug as string;
-const r = urunSozleri(dil).rehber;
 const { headings } = await render(yazi);
 // İçerik bizim depomuzdaki markdown'dır; başındaki "Kısaca" listesi başlığın yanına ayrılır.
 const parca = yaziParcalari(yazi.rendered?.html ?? "");
@@ -61,7 +61,7 @@ const ld = {
   },
 };
 ---
-<Taban dil={dil} yol={`rehber/${slug}/`} diller={diller} baslik={baslik} aciklama={aciklama} jsonLdVeri={ld}>
+<Taban dil={dil} yol={`rehber/${slug}/`} baslik={baslik} aciklama={aciklama} jsonLdVeri={ld}>
   <link slot="head" rel="alternate" type="application/rss+xml" title={`${site.marka} ${r.baslik}`} href={`/${dil}/rss.xml`} />
   <article class="yazi">
     {/* Tek okuma sütunu, sayfanın ortasında: başlık, yazar, "Kısaca", "Bu sayfada", yazı ve sonunda çağrı. */}
@@ -71,7 +71,7 @@ const ld = {
         <div class="as-yigin">
           <p class="as-soluk">
             {r.yazar}<br />
-            <time datetime={tarih.toISOString().slice(0, 10)}>{gunAdi(tarih)}</time>
+            <time datetime={tarih.toISOString().slice(0, 10)}>{gunAdi(tarih, dil)}</time>
           </p>
           <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
         </div>

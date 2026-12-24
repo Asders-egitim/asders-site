@@ -2,6 +2,7 @@
 // boyu (`html { font-size }`: metin büyüten eklentiler ve stiller). Sayfa yana kaymaz, hiçbir yazı kutusundan taşmaz ya
 // da kesilmez. Kaynak: düzenin eşikleri kap sorgusudur (styles/genel.css).
 import { expect, type Page, test } from "@playwright/test";
+import { YABANCI_URUN } from "../diller";
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://challenges.cloudflare.com/**", (yol) => yol.abort());
@@ -64,6 +65,7 @@ for (const [width, height] of [
       test(`${width}, %${(px / 16) * 100}, ${yol}: yana taşma ve kesilen yazı yok`, async ({
         page,
       }) => {
+        test.setTimeout(90_000);
         await page.setViewportSize({ width, height });
         if (yol === "tarayıcının ayarı") {
           const oturum = await page.context().newCDPSession(page);
@@ -71,7 +73,9 @@ for (const [width, height] of [
           await oturum.send("Page.setFontSizes", { fontSizes: { standard: px, fixed: px } });
         }
         const sayfalar =
-          test.info().project.name === "acik" ? [...SAYFALAR, ...URUN] : [...SAYFALAR, ...YABANCI];
+          test.info().project.name === "acik"
+            ? [...SAYFALAR, ...URUN, ...YABANCI_URUN]
+            : [...SAYFALAR, ...YABANCI];
         for (const adres of sayfalar) {
           await page.goto(adres);
           if (yol === "kök yazı boyu") {
