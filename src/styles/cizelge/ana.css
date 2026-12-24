@@ -29,6 +29,12 @@
   }
 }
 
+/* Sahnenin altında gönderme kutusu da ortadadır. */
+.ilk__eylem .ana-dokunma {
+  align-items: center;
+  text-align: center;
+}
+
 /* İlk ekranda "Tarayıcıda aç" tektir: sahnenin altında durur, üst bilgide yinelenmez. */
 body:has(.sahne) .as-ustbilgi__eylem {
   display: none;

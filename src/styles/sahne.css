@@ -94,7 +94,7 @@
     --on-boy: 0;
     --on-en: 44rem;
     /* Ayağın ve çenenin boyu satırlara geçer: öne alınca sahnenin boyu değişmez. */
-    --cz-satir: calc(var(--satir) + 1.0625rem);
+    --cz-satir: calc(var(--satir) + 1.17rem);
   }
 
   .sahne[data-onde="tablet"] .on-ayak,
@@ -149,6 +149,13 @@
     justify-self: end;
     width: 9rem;
     margin-inline-end: 4rem;
+  }
+}
+
+/* Cihaz adları alttaki tek satırla aynı sıraya iner. */
+@media (min-width: 64rem) {
+  .sahne-cihazlar {
+    padding-block-end: 0.5rem;
   }
 }
 
@@ -231,18 +238,18 @@
 
 /* ------------------------------------------------ öne alma geçişi */
 @media (min-width: 44rem) and (prefers-reduced-motion: no-preference) {
-  .sahne[data-onde="ekran"] .on,
-  .kucuk--ekran {
+  .sahne[data-onde="ekran"] .on-kasa,
+  .kucuk--ekran .kucuk-kasa {
     view-transition-name: cihaz-ekran;
   }
 
-  .sahne[data-onde="tablet"] .on,
-  .kucuk--tablet {
+  .sahne[data-onde="tablet"] .on-kasa,
+  .kucuk--tablet .kucuk-kasa {
     view-transition-name: cihaz-tablet;
   }
 
-  .sahne[data-onde="telefon"] .on,
-  .kucuk--telefon {
+  .sahne[data-onde="telefon"] .on-kasa,
+  .kucuk--telefon .kucuk-kasa {
     view-transition-name: cihaz-telefon;
   }
 }

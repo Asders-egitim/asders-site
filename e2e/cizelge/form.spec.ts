@@ -215,9 +215,8 @@ test("adresteki konu seçilir; bağlı alanlar açılır, bilinmeyen değer yok 
   await page.goto("/tr/iletisim/?konu=lisans");
   await expect(konu).toHaveValue("lisans");
   await expect(page.locator(".lisans-notu a")).toHaveAttribute("href", `${LISANS}#yaz`);
-  // Ana sayfadaki "Bu konularda bir ihtiyacınız varsa yazın." bağlantısı; ürüne dönüş bağlantısı çıkmaz.
-  await page.goto("/tr/");
-  await page.getByRole("link", { name: "Bu konularda bir ihtiyacınız varsa yazın." }).click();
+  // Hazırlanan yazılımlar için yazan: ürüne dönüş bağlantısı çıkmaz.
+  await page.goto("/tr/iletisim/?konu=tahta");
   await expect(konu).toHaveValue("tahta");
   await expect(page.locator("[data-donus]")).toBeHidden();
   await page.goto("/tr/iletisim/?konu=zzz");

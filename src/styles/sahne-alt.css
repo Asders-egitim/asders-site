@@ -9,7 +9,7 @@
 /* Yan cihazların adlarıyla aynı sırada, ayağın altında. */
 @media (min-width: 64rem) {
   .sahne-alt {
-    margin-block-start: -1.5rem;
+    margin-block-start: 0;
   }
 }
 
