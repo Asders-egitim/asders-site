@@ -98,6 +98,17 @@
   --cz-pdf-iskelet-yazi: #4d4d4d;
 }
 
+/* Sitenin koyu görünümünde PDF saf beyaz durmaz: paketin kâğıt çerçevesinin tonu (göz almasın; yazı 7:1). */
+@media screen {
+  :root[data-tema="koyu"] .sahne-telefon {
+    --cz-pdf-kagit: #e7eaf0;
+    --cz-pdf-bant: #d5d9e1;
+    --cz-pdf-iskelet: #dde1e8;
+    --cz-pdf-iskelet-cizgi: #b3b9c3;
+    --cz-pdf-iskelet-yazi: #383c43;
+  }
+}
+
 /* Öğretmen ve sınıf renkleri: paketin kimlik renkleri uygulamanın paletidir. */
 .cz [data-renk="1"],
 .telefon-pdf [data-renk="1"] {
