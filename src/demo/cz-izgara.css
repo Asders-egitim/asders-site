@@ -72,6 +72,9 @@
   color: var(--cz-muted);
   font-weight: 400;
   line-height: 1.1;
+  /* Saat yalnız derslerin başladığı sütunlarda çizilir (1, 3, 5); numaralar yine aynı hizadadır. */
+  padding-block-start: 0.125rem;
+  vertical-align: top;
 }
 
 .cz-izgara .cz-zil {
@@ -79,11 +82,6 @@
   font-family: var(--cz-yazi-dar);
   letter-spacing: -0.025em;
   white-space: nowrap;
-}
-
-/* Yan yana iki saat birbirine değmesin: derslerin başladığı saatler (1, 3, 5) yazar. */
-.cz-saat:not([data-ders-basi]) .cz-zil {
-  visibility: hidden;
 }
 
 /* Gün sınırı: her günün ilk saatinin solu. */
@@ -185,7 +183,7 @@
 
 @container cz (min-width: 38rem) {
   .cz-izgaralar {
-    --cz-ad-en: 5.5rem;
+    --cz-ad-en: 5.875rem;
   }
 
   .cz-derslik {

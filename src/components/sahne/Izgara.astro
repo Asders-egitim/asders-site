@@ -51,8 +51,8 @@ const tek = (gun: number) => (gun % 2 === 1 ? "" : undefined);
           saatler.map((saat) => (
             <>
               {saat === ARA && <td class="cz-ara" data-gun={gun} hidden={gizli(gun)} aria-hidden="true" />}
-              <th scope="col" class="cz-saat" id={kimlik.saat({ gun, saat })} headers={kimlik.gun(gun)} data-gun={gun} data-ilk={saat === 0 ? "" : undefined} data-ders-basi={BASLANGICLAR.includes(saat) ? "" : undefined} data-tek={tek(gun)} hidden={gizli(gun)} title={t.uygulama.zil(saat)}>
-                {saat + 1}<span class="cz-zil" aria-hidden="true">{t.uygulama.zilBasi(saat)}</span>
+              <th scope="col" class="cz-saat" id={kimlik.saat({ gun, saat })} headers={kimlik.gun(gun)} data-gun={gun} data-ilk={saat === 0 ? "" : undefined} data-tek={tek(gun)} hidden={gizli(gun)} title={t.uygulama.zil(saat)}>
+                {saat + 1}{BASLANGICLAR.includes(saat) && <span class="cz-zil" aria-hidden="true">{t.uygulama.zilBasi(saat)}</span>}
               </th>
             </>
           )),
