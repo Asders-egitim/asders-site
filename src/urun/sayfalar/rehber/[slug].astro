@@ -2,6 +2,7 @@
 import { getImage } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import ogGorsel from "../../../assets/og.png";
+import Icindekiler from "../../../components/cizelge/ic/Icindekiler.astro";
 import { yaziSemasi } from "../../../components/cizelge/ic/yapisal";
 import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
 import RehberSonu from "../../../components/RehberSonu.astro";
@@ -10,7 +11,9 @@ import Taban from "../../../layouts/Taban.astro";
 import { gunAdi } from "../../../lib/metin";
 import { type Dil, kok, site } from "../../../lib/site";
 import { yayinTarihi } from "../../../lib/yayin-tarihi";
+import { yaziParcalari } from "../../../lib/yazi-bolumleri";
 import "../../../styles/cizelge/ic.css";
+import "../../../styles/cizelge/ic-makale.css";
 
 export async function getStaticPaths() {
   const hepsi = await getCollection("blog");
@@ -25,7 +28,15 @@ const { yazi, diller } = Astro.props;
 const dil = Astro.params.dil as Dil;
 const slug = Astro.params.slug as string;
 const r = ceviri(dil).cizelge.rehber;
-const { Content } = await render(yazi);
+const { headings } = await render(yazi);
+// İçerik bizim depomuzdaki markdown'dır; derlenmiş HTML adım adım sarılır.
+const parca = yaziParcalari(yazi.rendered?.html ?? "");
+if (parca.giris === "") throw new Error(`rehber yazısının derlenmiş HTML'i boş: ${yazi.id}`);
+const bolumler = headings.filter((h) => h.depth === 2).map((h) => ({ yol: `#${h.slug}`, ad: h.text }));
+const oburYazilar = (await getCollection("blog"))
+  .filter((y) => y.id.startsWith(`${dil}/`) && y.id !== yazi.id)
+  .sort((a, b) => a.data.sira - b.data.sira)
+  .map((y) => ({ ...y.data, adres: `/${dil}/rehber/${y.id.split("/")[1]}/` }));
 const { h1, baslik, aciklama } = yazi.data;
 const tarih = yayinTarihi(yazi.data.tarih);
 const sema = yaziSemasi({
@@ -54,18 +65,44 @@ const ld = {
 <Taban dil={dil} yol={`rehber/${slug}/`} diller={diller} baslik={baslik} aciklama={aciklama} jsonLdVeri={ld}>
   <link slot="head" rel="alternate" type="application/rss+xml" title={`${site.marka} ${r.baslik}`} href={`/${dil}/rss.xml`} />
   <article>
-    <SayfaBasi baslik={h1}>
-      <p class="as-soluk">
-        {r.yazar}<br />
-        <time datetime={tarih.toISOString().slice(0, 10)}>{gunAdi(tarih)}</time>
-      </p>
-      <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
-    </SayfaBasi>
-    <div class="as-akis">
-      <div class="as-sayfa as-sayfa--sola">
-        <div class="ic-yazi"><Content /></div>
-        <RehberSonu dil={dil} />
+    <div class="ic-makale-basi">
+      <SayfaBasi baslik={h1}>
+        <p class="as-soluk">
+          {r.yazar}<br />
+          <time datetime={tarih.toISOString().slice(0, 10)}>{gunAdi(tarih)}</time>
+        </p>
         <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
+      </SayfaBasi>
+    </div>
+    <div class="as-akis">
+      <div class="as-sayfa ic-makale">
+        <Icindekiler kimlik="icindekiler" ad={r.icindekiler} baglar={bolumler} />
+        <div class="ic-makale__metin">
+          <div class="ic-yazi">
+            <div class="ic-yazi__giris" set:html={parca.giris} />
+            <div class="ic-yazi__bolumler">
+              {parca.bolumler.map((b) => (<div class="ic-yazi__bolum" data-kutu set:html={b} />))}
+            </div>
+            <Fragment set:html={parca.kutu} />
+          </div>
+        </div>
+        <div class="ic-makale__yan">
+          <RehberSonu dil={dil} />
+          <section class="as-yigin">
+            <h2>{r.obur}</h2>
+            <ul class="ic-obur">
+              {
+                oburYazilar.map((y) => (
+                  <li class="as-kagit as-kagit--duz">
+                    <a href={y.adres}>{y.h1}</a>
+                    <p>{y.aciklama}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+          <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
+        </div>
       </div>
     </div>
   </article>

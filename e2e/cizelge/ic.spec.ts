@@ -86,7 +86,8 @@ test("bu sayfaların birbirine verdiği çapalı bağlantıların hedefi vardır
   expect(hedefler.size).toBeGreaterThanOrEqual(25);
   for (const hedef of hedefler) {
     const [yol = "", kimlik = ""] = hedef.split("#");
-    expect([...(kimlikler.get(yol) ?? [])], `${hedef} yok`).toContain(kimlik);
+    // Türkçe harfli çapa (rehber yazısının bölüm listesi) adreste kodlu yazılır.
+    expect([...(kimlikler.get(yol) ?? [])], `${hedef} yok`).toContain(decodeURIComponent(kimlik));
   }
 });
 

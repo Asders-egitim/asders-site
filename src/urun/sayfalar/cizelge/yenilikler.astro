@@ -17,17 +17,17 @@ const baglar = y.surumler.map((s) => ({ yol: `#${capa(s.surum)}`, ad: `${y.surum
 const baslik = (ad: string) =>
   `${surumSatiri(y.surum, ad, gunAdi(surumTarihi(ad)))}${bekleyenSurum(ad) ? ` (${y.bekliyor})` : ""}`;
 ---
-<CizelgeTaban dil={dil} yol="cizelge/yenilikler/" baslik={y.seoBaslik} aciklama={y.seoAciklama}>
+<CizelgeTaban genis dil={dil} yol="cizelge/yenilikler/" baslik={y.seoBaslik} aciklama={y.seoAciklama}>
   <SayfaBasi baslik={y.baslik} giris={y.giris}>
     {!yayinda() && <p class="as-not ic-bekliyor">{doldur(y.bekleyenNot, { surum: siradakiSurum })}</p>}
   </SayfaBasi>
   <div class="as-akis">
     <div class="as-sayfa as-yanli">
       <Icindekiler kimlik="icindekiler" ad={y.icindekiler} baglar={baglar} yalnizGenis />
-      <div class="ic-yanli__metin">
+      <div class="ic-yanli__metin ic-yenilikler">
       {
         y.surumler.map((s) => (
-          <section class="as-yigin" id={capa(s.surum)}>
+          <section class="as-yigin" id={capa(s.surum)} data-kutu>
             <h2>{baslik(s.surum)}</h2>
             <ul>{s.maddeler.map((m) => (<li>{m}</li>))}</ul>
           </section>

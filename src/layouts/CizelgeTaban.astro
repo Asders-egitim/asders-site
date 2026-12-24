@@ -15,14 +15,16 @@ import Kabuk from "./Kabuk.astro";
 
 interface Props extends SayfaOzellikleri {
   dil: Dil;
+  /** Bilgi sayfaları: geniş ekranda kap genişler (ASDers ve rehber sayfalarıyla aynı kenar). */
+  genis?: boolean;
 }
 
-const { dil, baslikEki = cizelge.ad, ...seo } = Astro.props;
+const { dil, baslikEki = cizelge.ad, genis = false, ...seo } = Astro.props;
 const t = ceviri(dil);
 const yol = seo.yol ?? "";
 const urun = urunSatiri(dil, yol);
 ---
-<Kabuk dil={dil} {...seo} baslikEki={baslikEki} paylasim={{ gorsel: ogGorsel, alt: t.ogAltUrun }} urun>
+<Kabuk dil={dil} {...seo} baslikEki={baslikEki} paylasim={{ gorsel: ogGorsel, alt: t.ogAltUrun }} genis={genis} urun>
   <Fragment slot="head">
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="alternate" type="application/rss+xml" title={`${site.marka} ${t.cizelge.rehber.baslik}`} href={`/${dil}/rss.xml`} />

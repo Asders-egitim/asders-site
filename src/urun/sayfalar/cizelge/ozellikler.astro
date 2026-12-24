@@ -17,12 +17,12 @@ const baglar = [
   ...s.bolumler.map((b) => ({ yol: `#${b.kimlik}`, ad: b.baslik })),
 ];
 ---
-<CizelgeTaban dil={dil} yol="cizelge/ozellikler/" baslik={s.seoBaslik} aciklama={s.seoAciklama}>
+<CizelgeTaban genis dil={dil} yol="cizelge/ozellikler/" baslik={s.seoBaslik} aciklama={s.seoAciklama}>
   <SayfaBasi baslik={s.baslik} giris={s.giris} />
   <div class="as-akis">
     <div class="as-sayfa as-yanli">
       <Icindekiler kimlik="icindekiler" ad={s.icindekiler} baglar={baglar} />
-      <div class="ic-yanli__metin">
+      <div class="ic-yanli__metin ic-ozellikler">
         {s.bolumler.map((b) => (<OzellikBolumu dil={dil} bolum={b} ilkGorsel={ilkGorsel} don={s.don} />))}
       </div>
     </div>

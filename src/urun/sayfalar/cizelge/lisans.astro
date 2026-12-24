@@ -24,7 +24,7 @@ const baglar = [
   ["yaz", l.istek.baslik],
 ].map(([kimlik, ad]) => ({ yol: `#${kimlik}`, ad: ad as string }));
 ---
-<CizelgeTaban dil={dil} yol="cizelge/lisans/" baslik={l.seoBaslik} aciklama={l.seoAciklama}>
+<CizelgeTaban genis dil={dil} yol="cizelge/lisans/" baslik={l.seoBaslik} aciklama={l.seoAciklama}>
   <div class="as-sayfa-basi">
     <div class="as-sayfa as-sayfa--sola as-yigin">
       <h1>{l.baslik}</h1>
@@ -39,14 +39,14 @@ const baglar = [
   <div class="as-akis">
     <div class="as-sayfa as-yanli">
       <Icindekiler kimlik="icindekiler" ad={l.icindekiler} baglar={baglar} yalnizGenis />
-      <div class="ic-yanli__metin">
-      <section id="deneme" class="as-yigin">
+      <div class="ic-yanli__metin ic-lisans">
+      <section id="deneme" class="as-yigin" data-kutu>
         <h2>{l.deneme.baslik}</h2>
         <p>{l.deneme.metin}</p>
         <p>{l.deneme.ipucu}</p>
       </section>
 
-      <section id="sure-bitince" class="as-yigin">
+      <section id="sure-bitince" class="as-yigin" data-kutu>
         <h2>{l.bitince.baslik}</h2>
         <p>{l.bitince.giris}</p>
         <div class="as-izgara as-izgara--2">
@@ -62,25 +62,25 @@ const baglar = [
         <p class="as-not as-not--uyari">{l.bitince.uyari}</p>
       </section>
 
-      <section id="lisans-nedir" class="as-yigin">
+      <section id="lisans-nedir" class="as-yigin" data-kutu>
         <h2>{l.nedir.baslik}</h2>
         <p>{l.nedir.metin}</p>
         <p>{l.nedir.yenileme}</p>
       </section>
 
-      <section id="yukleme" class="as-yigin">
+      <section id="yukleme" class="as-yigin" data-kutu>
         <h2>{l.yukle.baslik}</h2>
         <ol>{l.yukle.adimlar.map((m) => (<li>{m}</li>))}</ol>
         <p>{l.yukle.bitmisse}</p>
         <p>{l.yukle.not}</p>
       </section>
 
-      <section id="kapsam" class="as-yigin">
+      <section id="kapsam" class="as-yigin" data-kutu>
         <h2>{l.kapsam.baslik}</h2>
         <p>{l.kapsam.metin}</p>
       </section>
 
-      <section id="subeler" class="as-yigin">
+      <section id="subeler" class="as-yigin" data-kutu>
         <h2>{l.subeler.baslik}</h2>
         <p>{l.subeler.metin}</p>
         <p>{l.subeler.ogretmen}</p>
@@ -88,7 +88,7 @@ const baglar = [
         <p>{l.subeler.sonuc}</p>
       </section>
 
-      <section id="birakirsa" class="as-yigin">
+      <section id="birakirsa" class="as-yigin" data-kutu>
         <h2>{l.birakirsa.baslik}</h2>
         <p>{l.birakirsa.metin}</p>
         <p>{l.birakirsa.tarayici}</p>
@@ -97,7 +97,7 @@ const baglar = [
       <section id="yaz" class="as-yigin">
         <h2>{l.istek.baslik}</h2>
         <LisansFormu dil={dil} />
-        <div id="yazinca" class="as-yigin">
+        <div id="yazinca" class="as-yigin" data-kutu>
           <h3>{l.yazinca.baslik}</h3>
           <ol>{l.yazinca.adimlar.map((m) => (<li>{m}</li>))}</ol>
           <p>{l.yazinca.sure}</p>
