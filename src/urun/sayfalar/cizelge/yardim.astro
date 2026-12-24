@@ -25,7 +25,10 @@ const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.
       <label for="suz">{y.suz.etiket}</label>
       <input class="as-girdi" type="search" id="suz" autocomplete="off" data-suz />
     </div>
-    <p role="status" class="ic-suz-durum" data-suz-durum data-bulundu={y.suz.bulundu} data-yok={y.suz.yok}></p>
+    <div role="status" class="ic-suz-durum">
+      <span data-suz-durum data-bulundu={y.suz.bulundu} data-yok={y.suz.yok}></span>
+      <a data-suz-yaz hidden href={`/${dil}/iletisim/?konu=takildim`}>{t.eylem.bizeYazin}</a>
+    </div>
     <Icindekiler kimlik="konular" baglar={baglar} slot="yan" />
   </SayfaBasi>
   <div class="as-akis">

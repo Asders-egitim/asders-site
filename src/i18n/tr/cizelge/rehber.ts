@@ -11,5 +11,12 @@ export const rehber = {
   yazarlar: ["Adem Semiz", "Alparslan Semiz"],
   listeyeDon: "Bütün yazılar",
   obur: "Öbür yazılar",
+  /** Yazıdaki hazır ileti ve tablonun düğmeleri (betik ekler). */
+  arac: {
+    kopyala: "İletiyi kopyala",
+    kopyalandi: "Kopyalandı",
+    secildi: "İleti seçildi; Ctrl+C ile kopyalayın.",
+    yazdir: "Yalnız iletiyi ve tabloyu yazdır",
+  },
   akis: "Yeni yazıları haber okuyucuyla (RSS) izleyin",
 };

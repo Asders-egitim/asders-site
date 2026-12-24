@@ -91,6 +91,7 @@ export const kurulumVeTarayici: YardimBolumu = {
           "Dosyayı bizim İndir sayfamızdan aldıysanız “Daha fazla bilgi” yazısına, sonra “Yine de çalıştır” düğmesine basın. Uyarı çıkar, çünkü dosyamızda Windows’un tanıdığı bir imza (dosyayı kimin yaptığını gösteren onay) henüz yok. Emin değilseniz kurmayın, Çizelge’yi tarayıcıda açın.",
       ],
       baglanti: { ad: "Windows’a kurma", yol: "cizelge/indir/#windows" },
+      ara: "virüs zararlı güvenli mi güvenlik uyarısı",
     },
     {
       kimlik: "mozaik",

@@ -47,6 +47,8 @@ export interface Durum {
 export type Engel =
   /** İki saatlik ders uzun teneffüsü bölüyor. */
   | { readonly tur: "ara"; readonly gun: number }
+  /** Basılan saat boş ama iki saat sığmıyor: yanındaki saat bu dersindir. */
+  | { readonly tur: "dolu"; readonly ders: Ders }
   | { readonly tur: "kapali"; readonly ogretmen: Ogretmen; readonly yer: Yer }
   | {
       readonly tur: "mesgul";

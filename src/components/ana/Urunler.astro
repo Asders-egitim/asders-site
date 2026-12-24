@@ -13,7 +13,7 @@ const t = ceviri(dil).ana.urunler;
 const s = t.sirada;
 ---
 <section class="as-bolum" id="urunler">
-  <div class="as-sayfa urunler">
+  <div class="as-sayfa bes-yedi urunler">
     <div class="urunler__baslik as-yigin">
       <h2>{t.baslik}</h2>
       <p>{cizelgeAcik ? t.giris : t.girisKapali}</p>
@@ -37,13 +37,6 @@ const s = t.sirada;
 </section>
 
 <style>
-  .urunler {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: var(--as-bosluk-6) var(--as-bosluk-7);
-  }
-
   ul {
     margin: 0;
     padding: 0;
@@ -52,7 +45,7 @@ const s = t.sirada;
 
   li {
     display: grid;
-    max-width: none;
+    max-width: 40rem;
     margin: 0;
     padding-block: var(--as-bosluk-3);
     border-top: 1px solid var(--as-cizgi);
@@ -60,7 +53,6 @@ const s = t.sirada;
 
   @media (min-width: 60rem) {
     .urunler {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
       grid-template-areas:
         "baslik kartlar"
         "sirada kartlar";

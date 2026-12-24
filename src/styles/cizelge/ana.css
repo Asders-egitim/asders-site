@@ -95,11 +95,13 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
   }
 }
 
-/* Bilgisayarda alçak bir baş: başlık tek satır, altında yan yana söz, deneme ve düğme. Sahnenin üstü 1366'da en
-   çok 260 px'tir: dizilen satırlar ilk ekranda görünür. Dokunmatikte gönderme kutusu yer ister, sütun kalır. */
+/* Bilgisayarda alçak bir baş: başlık tek satır, altında söz ve düğme. İki sütun sahnenin sütunlarıdır: söz ekran
+   çerçevesinin, düğme telefonun sol kenarından başlar. Başlık kabın enine göre küçülür (24,6 em; her genişlikte tek
+   satır). Dokunmatikte gönderme kutusu yer ister, sütun kalır. */
 @media (min-width: 60rem) and (hover: hover) and (pointer: fine) {
   .as-bolum.ana-masa {
-    padding-block-start: var(--as-bosluk-1);
+    padding-block-start: var(--as-bosluk-5);
+    container-type: inline-size;
   }
 
   .ana-ilk-soz,
@@ -109,26 +111,37 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
 
   .ana-ilk {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) 18.75rem;
     align-items: center;
-    gap: var(--as-bosluk-1) var(--as-bosluk-5);
+    gap: 0 var(--as-bosluk-5);
   }
 
   .ana-ilk h1 {
     grid-column: 1 / -1;
-    margin: 0;
-    font-size: clamp(2.75rem, 1.4rem + 1.7vw, 3.25rem);
+    margin: 0 0 var(--as-bosluk-3);
+    font-size: min(
+      var(--as-boy-7),
+      (min(100cqi, var(--as-sayfa)) - 2 * var(--as-kenar-boslugu)) /
+      24.9
+    );
     line-height: 1.08;
   }
 
   .ana-ilk :is(.as-giris, [data-guven]) {
-    max-width: 38rem;
+    grid-column: 1;
+    max-width: 40rem;
     margin: 0;
     font-size: var(--as-boy-3);
-    line-height: 1.3;
+    line-height: 1.55;
+  }
+
+  .ana-ilk .ana-fare {
+    display: block;
+    grid-area: 2 / 2 / span 2;
   }
 
   .ana-ilk .as-dugme {
+    width: 100%;
     min-height: 3rem;
     padding-block: var(--as-bosluk-1);
   }

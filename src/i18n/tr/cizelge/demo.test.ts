@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { Birakma } from "../../../demo/cekirdek/birak";
 import { dersBul, yerlestir } from "../../../demo/cekirdek/kurallar";
 import type { Engel, Yer } from "../../../demo/cekirdek/tipler";
-import { ornekHafta } from "../../../demo/cekirdek/veri";
+import { BASLANGICLAR, ornekHafta } from "../../../demo/cekirdek/veri";
 import { demoTr } from "./demo";
 
 const { sozler } = JSON.parse(readFileSync("e2e/cizelge/gercek.json", "utf8")) as {
@@ -75,26 +75,44 @@ describe("çerçevenin içindeki sözler", () => {
     expect(u.retBildirimi("neden", "dokunma")).toBe(`${bas} ${sozler.retDokunma}`);
   });
 
-  it("satır başı uzun adın ilk ve son sözcüğüdür; saatler zilden gelir", () => {
-    expect(ornekHafta.siniflar.map((s) => u.satirBasi(s.ad))).toEqual([
-      "Mezun A",
-      "Mezun B",
-      "Mezun Ağırlık",
-    ]);
-    expect(u.satirBasi("12 Sayısal")).toBe("12 Sayısal");
-    expect([0, 1, 2, 3, 4, 5, 6].map(u.zilSaati).join(" ")).toBe("10 10 11 12 14 15 16");
+  it("dersin başladığı saat dakikasıyla yazar, hiçbiri yinelenmez", () => {
+    expect(BASLANGICLAR.map(u.zilBasi)).toEqual(["10:00", "11:50", "14:20"]);
     expect(demoTr.telefon.saatler(5)).toBe("15:15–16:55");
   });
 });
 
 describe("konacak yer görünmeyen gündeyse", () => {
-  it("öbür günü, yer değişecek dersi ya da hiç yer olmadığını söyler", () => {
+  it("ilk söz ne yapılacağıdır: öbür gün, yer değişecek ders ya da hiç yer olmadığı", () => {
     const soz = demoTr.eklenen.noktaYok;
-    expect(soz(true, { baskaGunde: true, takas: false })).toBe(
-      "Bu günde noktalı kutu yok. Öbür günlere geçin.",
+    const gunler = "› Cum 3, Cmt 3";
+    expect(soz({ gunler, takas: false })).toBe("Öbür günlere geçin: › Cum 3, Cmt 3.");
+    expect(soz({ gunler, takas: true })).toBe(
+      "Öbür günlere geçin: › Cum 3, Cmt 3. Ya da “!” olan dersle yer değiştirin.",
     );
-    expect(soz(false, { baskaGunde: true, takas: true })).toContain("“!” olan dersle");
-    expect(soz(false, { baskaGunde: false, takas: true })).toContain("“!” olan dersle");
-    expect(soz(false, { baskaGunde: false, takas: false })).toBe(u.yerYok);
+    expect(soz({ gunler: "", takas: true })).toMatch(/^“!” olan dersle yer değiştirin/);
+    expect(soz({ gunler: "", takas: false })).toBe(u.yerYok);
+  });
+});
+
+describe("ekran ile ileti aynı adı söyler", () => {
+  it("ders iletide de kartındaki soyadla anılır, kısa kod yazmaz", () => {
+    expect(u.alindi(ders)).toBe("Mezun Sayısal A · Uçar (Matematik, Çarşamba 5–6. saat) alındı.");
+    expect(u.yerlesti(ders)).toBe(
+      "Mezun Sayısal A · Uçar (Matematik) yerleşti: Çarşamba 5–6. saat.",
+    );
+    expect(u.takasOldu(ders, obur)).toBe(
+      "Uçar (Matematik, Çarşamba 5–6. saat) ile Kaya (Türkçe, Salı 1–2. saat) yer değiştirdi.",
+    );
+    expect(ret({ tur: "dolu", ders: obur })).toBe(
+      "2 saatlik ders buraya sığmıyor: yanında Kaya (Türkçe, Salı 1–2. saat) var",
+    );
+  });
+
+  it("çubuktaki işaret adı açıklamadakiyle birebir", () => {
+    const olur = demoTr.site.isaretler.find((i) => i.im === "olur")?.metin ?? "";
+    expect(olur).toMatch(/^Noktalı kutu:/);
+    for (const kip of ["fare", "dokunma"] as const) {
+      expect(u.nereye(kip)).toContain("noktalı kutu");
+    }
   });
 });

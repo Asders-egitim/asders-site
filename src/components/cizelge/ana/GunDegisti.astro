@@ -18,6 +18,7 @@ const g = ceviri(dil).cizelge.ana.gun;
     <div class="ana-izgara ana-gun">
       <div class="as-yigin">
         {g.degisti.map((p) => (<p>{p}</p>))}
+        <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/ozellikler/#musaitlik`}>{g.musaitlik}</a></p>
         <div class="ana-gelmedi as-yigin">
           <h3>{g.gelmediBaslik}</h3>
           <Acilir ac={g.gelmediGoster} kapa={g.gelmediGizle} id="gelmedi-yolu">

@@ -1,5 +1,5 @@
 // Yardım: "Dizme ve kurallar", "Yazdırma ve gönderme", "Lisans ve ödeme" soruları.
-import { lisans } from "./lisans";
+import { lisans, sureBitince } from "./lisans";
 import type { YardimBolumu } from "./yardim-tip";
 
 export const dizme: YardimBolumu = {
@@ -112,6 +112,7 @@ export const dizme: YardimBolumu = {
       yanit: [
         "Oradaki saatlerini “Müsaitlik” tablosunda kapatın, o saatlere ders konmaz. Çizelge öbür kurumun programını göremez; saatleri değişirse öğretmenin size söylemesi gerekir.",
       ],
+      ara: "başka kursta da çalışan öğretmen yarı zamanlı iki yerde",
     },
     {
       kimlik: "bos-saat",
@@ -208,12 +209,14 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "lisans-bitti",
       soru: "Süre bitince programım silinir mi?",
       yanit: [
-        `Hayır. Ders programlarınızı açıp bakabilir, dosyaya kaydedebilirsiniz. Kaydettiğiniz dosyayı ve eski hâli de yalnız bakmak için açarsınız. Değiştirmek, dizdirmek, yazdırmak, PDF ya da Excel almak ve göndermek için lisans gerekir.`,
+        `Hayır. ${sureBitince}`,
+        "Programlarınızı dosyaya kaydedebilirsiniz. Kaydettiğiniz dosyayı ve eski hâli de yalnız bakmak için açarsınız.",
       ],
       baglanti: {
         ad: "Açık kalanlar ve lisans gerektirenler",
         yol: "cizelge/lisans/#sure-bitince",
       },
+      ara: "deneme süresi bitti süre doldu lisans süresi bitince",
     },
     {
       kimlik: "lisans-yukleme",

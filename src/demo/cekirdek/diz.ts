@@ -2,7 +2,13 @@
 // verilen sırayla, o an en uygun yere konur. Yalnız bu küçük örnek için yeterlidir; ürünün motoru değildir.
 import { bosalt, engelBul, gozdeki, yerlestir } from "./kurallar";
 import type { Ders, Durum, Yer } from "./tipler";
-import { BASLANGICLAR } from "./veri";
+import { BASLANGICLAR, HAFIF_GUN } from "./veri";
+
+const SON_BLOK = BASLANGICLAR.at(-1);
+
+/** Günün üçüncü dersi haftanın ilk gününe en son konur (7: bütün günlerden sonra); başka saatte sıra günlerinkidir. */
+const gunSirasi = ({ gun, saat }: Yer): number =>
+  saat === SON_BLOK && gun === HAFIF_GUN ? 7 : gun;
 
 /** Sınıfın günleri eşit dolsun: önce o gün dersi az olan gün, sonra erken saat, sonra erken gün. */
 function enUygunYer(durum: Durum, ders: Ders): Yer | undefined {
@@ -14,7 +20,9 @@ function enUygunYer(durum: Durum, ders: Ders): Yer | undefined {
   return yerler
     .filter((yer) => !gozdeki(durum, ders.sinif.id, yer) && !engelBul(durum, ders.id, yer))
     .map((yer) => ({ yer, yuk: yuk(yer.gun) }))
-    .sort((a, b) => a.yuk - b.yuk || a.yer.saat - b.yer.saat || a.yer.gun - b.yer.gun)[0]?.yer;
+    .sort(
+      (a, b) => a.yuk - b.yuk || a.yer.saat - b.yer.saat || gunSirasi(a.yer) - gunSirasi(b.yer),
+    )[0]?.yer;
 }
 
 /** Haftayı baştan dizer; bir ders açıkta kalırsa null. */

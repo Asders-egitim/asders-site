@@ -25,7 +25,7 @@ export const uygunDegil: readonly Madde[] = [
 export const yapmaz: readonly Madde[] = [
   [
     "Birebir ve telafi",
-    "birebir ders için ayrı bir bölümü yoktur. Telafiyi başka güne yazmaz; bir dersi yalnız aynı gün içinde başka saate alırsınız.",
+    "birebir ders için ayrı bir bölümü yoktur. Haftalık programda dersi istediğiniz güne taşırsınız. Yalnız bir günlük değişiklik “Bugün” ekranında yapılır: orada ders o günün başka saatine geçer, başka güne geçmez.",
   ],
   [
     "Ders süresi",

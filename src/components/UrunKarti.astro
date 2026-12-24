@@ -28,7 +28,7 @@ const s = ceviri(dil).ana.urunler;
       <Fragment>
         <div class="as-dugmeler">
           {/* Ekranda tek dolu düğme: ilk ekranınki. Karttaki ikincildir. */}
-          <a class="as-dugme as-dugme--buyuk" href={urun.adres}>{urun.dugme}</a>
+          <a class="as-dugme" href={urun.adres}>{urun.dugme}</a>
           <a class="as-baglanti--tek" href={`${urun.adres}ozellikler/`}>{s.ozellikBag}</a>
         </div>
         <p class="as-soluk">{urun.guven}</p>
@@ -60,8 +60,8 @@ const s = ceviri(dil).ana.urunler;
     font-size: var(--as-boy-5);
   }
 
-  /* 1024'te kart dardır: iki sütun düğmenin adını iki satıra kırardı. */
-  @media (min-width: 75rem) {
+  /* Daha darda kart tek sütundur: iki sütun düğmenin adını iki satıra kırardı. */
+  @media (min-width: 82.5rem) {
     .urun {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }

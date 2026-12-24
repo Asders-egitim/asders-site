@@ -1,5 +1,5 @@
-// Rehber yazısının derlenmiş HTML'i (saf): başındaki "Kısaca" listesi ve yazının kendisi. Geniş ekranda "Kısaca" yan
-// sütunda, dar ekranda yazının başında durur; yazı tek parça ve kaynaktaki sırasıyla basılır.
+// Rehber yazısının derlenmiş HTML'i (saf): başındaki "Kısaca" listesi ve yazının kendisi. "Kısaca" sayfa başında
+// durur; yazı tek parça ve kaynaktaki sırasıyla basılır.
 
 export interface YaziParcalari {
   /** "Kısaca" başlığı ve listesi; yazıda yoksa boş. */
@@ -9,7 +9,7 @@ export interface YaziParcalari {
 
 const KISACA = /<p><strong>Kısaca<\/strong><\/p>\s*(<ul>[\s\S]*?<\/ul>)/;
 
-/** Her "##" başlığı ve gövdesi sarılır: çok geniş ekranda başlık metnin soluna geçer (ic-makale.css). */
+/** Her "##" başlığı ve gövdesi sarılır: bölümler arası boşluk ve seçili bölümü yazdırma buna dayanır (ic-makale.css). */
 function sarili(html: string): string {
   const [govde = "", ...kutu] = html.trim().split(/(?=<div class="ic-kutu")/);
   return (

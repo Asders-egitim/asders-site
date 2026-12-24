@@ -31,7 +31,7 @@ Hafta sonu saatleriniz farklıysa ayrıca yazın. “Öğleden sonra” sözü h
 
 Ayraç içindeki yerleri doldurup WhatsApp ya da e-postayla gönderin. Gruba değil, öğretmenlere tek tek yazın; herkes yalnız kendi durumunu yanıtlasın.
 
-<div class="as-kagit as-yigin">
+<div class="as-kagit as-yigin" data-kopyala>
 
 Merhaba Hocam, yeni ders programını hazırlıyoruz. Program (tarih) günü başlayacak. Derslerimiz (günler) günleri (saat) ile (saat) arasında.
 
@@ -47,7 +47,7 @@ Lütfen saatleri “salı 09.00–13.00” gibi yazın. Yanıtınızı (gün) ak
 
 Son gün geçince yanıt vermeyenlere ikinci kez yazın. Sessizliği “her saat gelirim” diye saymayın:
 
-<div class="as-kagit as-yigin">
+<div class="as-kagit as-yigin" data-kopyala>
 
 Hocam, ders programı için gelemediğiniz saatleri bekliyorum. Kapalı saatiniz yoksa “yok” yazmanız yeter. (Gün) akşamı listeyi kapatıyorum.
 
@@ -55,9 +55,9 @@ Hocam, ders programı için gelemediğiniz saatleri bekliyorum. Kapalı saatiniz
 
 ## Yazdıracağınız tablo
 
-Yanıtları tek tabloda toplayın. Kâğıtla çalışan öğretmene de aynı tablonun boş bir satırını doldurtabilirsiniz. Bu sayfayı yazdırırsanız tablo da basılır.
+Yanıtları tek tabloda toplayın. Kâğıtla çalışan öğretmene de aynı tablonun boş bir satırını doldurtabilirsiniz.
 
-<div class="as-tablo-kap" tabindex="0" role="region" aria-label="Öğretmenlerin gelemediği ve istemediği saatler tablosu">
+<div class="as-tablo-kap" data-yazdir tabindex="0" role="region" aria-label="Öğretmenlerin gelemediği ve istemediği saatler tablosu">
 
 | Öğretmen | Gelemem (engel) | İstemem (istek) | En çok kaç gün | Onay |
 |---|---|---|---|---|

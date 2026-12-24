@@ -77,28 +77,28 @@ describe("diz", () => {
   it("beklenen yerleşim: gün içinde boş ders arası ve tek dersli gün yok", () => {
     const hafta = dizili();
     expect(satir(hafta, "A")).toEqual([
-      "Kaya Ünal Koç",
-      "Uçar Kaya Avcı",
-      "Uçar Ünal Avcı",
-      "Uçar Acar -",
-      "Uçar Acar -",
-      "Kaya Koç -",
+      "Avcı Kaya -",
+      "Uçar Ünal -",
+      "Koç Acar Ünal",
+      "Uçar Koç -",
+      "Acar Kaya Uçar",
+      "Avcı Kaya Uçar",
     ]);
     expect(satir(hafta, "B")).toEqual([
-      "Ünal Kaya Avcı",
-      "Kaya Uçar Koç",
-      "Ünal Uçar -",
-      "Acar Uçar Avcı",
-      "Kaya Koç -",
-      "Uçar Acar -",
+      "Koç Ünal -",
+      "Acar Uçar -",
+      "Kaya Avcı Uçar",
+      "Koç Ünal -",
+      "Uçar Avcı Kaya",
+      "Acar Uçar Kaya",
     ]);
     expect(satir(hafta, "E")).toEqual([
-      "Taş Esen Şen",
-      "Taş Acar Şen",
-      "Taş Kaya -",
-      "Taş Kaya -",
-      "Esen Eren Acar",
-      "Esen Eren -",
+      "Şen Eren -",
+      "Esen Kaya Taş",
+      "Acar Taş Esen",
+      "Şen Taş -",
+      "Kaya Esen Taş",
+      "Eren Acar -",
     ]);
   });
 
@@ -151,13 +151,28 @@ describe("diz", () => {
   });
 });
 
+/** Boş saat komşu dersi oynatmaz: iki saat sığmıyorsa reddedilir, göz de konamaz görünür. */
+function doluTutarli(hafta: Durum, id: string, yer: Yer): boolean {
+  const ders = hafta.dersler.find((d) => d.id === id);
+  const saatler = hafta.dersler
+    .filter((d) => d.id !== id && d.sinif.id === ders?.sinif.id && d.yer?.gun === yer.gun)
+    .flatMap((d) => (d.yer ? [d.yer.saat, d.yer.saat + 1] : []));
+  const bas = Math.min(yer.saat, 5);
+  const komsuDolu = saatler.includes(bas) || saatler.includes(bas + 1);
+  return !saatler.includes(yer.saat) && komsuDolu && isaret(hafta, id, yer) === "engel";
+}
+
 /** Bir tek elle hamlenin denetimi ile sonucu tutuyor mu; tutmuyorsa sözü. */
 function tutarsizlik(hafta: Durum, id: string, yer: Yer): string | null {
   const sonuc = birakmaSonucu(hafta, id, yer);
   const gorunen = isaret(hafta, id, yer);
-  const ad = `${id} → ${yer.gun}.${yer.saat} ${sonuc.tur}`;
+  const hukum = (tutarli: boolean): string | null =>
+    tutarli ? null : `${id} → ${yer.gun}.${yer.saat} ${sonuc.tur}`;
   if (sonuc.tur === "kendisi") {
-    return gorunen === "kaynak" ? null : ad;
+    return hukum(gorunen === "kaynak");
+  }
+  if (sonuc.tur === "engel" && sonuc.neden.tur === "dolu") {
+    return hukum(doluTutarli(hafta, id, yer));
   }
   // Denetimden bağımsız: ders oraya, oradaki ders bunun yerine zorla konsa ne olurdu.
   const ders = hafta.dersler.find((d) => d.id === id);
@@ -169,8 +184,7 @@ function tutarsizlik(hafta: Durum, id: string, yer: Yer): string | null {
         d.yer?.gun === yer.gun &&
         (saat === d.yer.saat || saat - 1 === d.yer.saat),
     );
-  const bas = Math.min(yer.saat, 5);
-  const obur = saatteki(yer.saat) ?? saatteki(bas) ?? saatteki(bas + 1);
+  const obur = saatteki(yer.saat);
   // Ders dolu yerdeki dersin başına, günün sonunda ise 6. saate iner.
   const inilen = obur?.yer ?? { ...yer, saat: Math.min(yer.saat, 5) };
   const zorla: Durum = {
@@ -181,11 +195,11 @@ function tutarsizlik(hafta: Durum, id: string, yer: Yer): string | null {
     }),
   };
   if (sonuc.tur === "engel") {
-    return gorunen === "engel" && ihlaller(zorla).length > 0 ? null : ad;
+    return hukum(gorunen === "engel" && ihlaller(zorla).length > 0);
   }
   const dogru = ihlaller(sonuc.durum).length === 0;
   const ayni = JSON.stringify(sonuc.durum) === JSON.stringify(zorla);
-  return dogru && ayni && gorunen === (obur ? "takas" : "olur") ? null : ad;
+  return hukum(dogru && ayni && gorunen === (obur ? "takas" : "olur"));
 }
 
 describe("olası bütün tek hamleler", () => {
@@ -208,6 +222,22 @@ describe("olası bütün tek hamleler", () => {
     });
     expect(yerler.reduce((a, b) => a + b, 0) / yerler.length).toBeGreaterThanOrEqual(10);
     expect(Math.min(...yerler)).toBeGreaterThanOrEqual(4);
+  });
+
+  it("ilk denenen ders boşa çıkmaz: göründüğü yarım haftada, salı dersinin salı günü boş bir yeri var", () => {
+    const hafta = dizili();
+    const bosYer = (ders: string, gunler: readonly number[]): number =>
+      HER_YER.filter((yer) => gunler.includes(yer.gun) && isaret(hafta, ders, yer) === "olur")
+        .length;
+    const sayfa = (gunler: readonly number[]) =>
+      hafta.dersler
+        .filter((d) => gunler.includes(d.yer?.gun ?? -1))
+        .map((d) => [d.id, bosYer(d.id, gunler)] as const);
+    const yarim = sayfa([0, 1, 2]);
+    expect(yarim).toHaveLength(22);
+    for (const dersler of [yarim, sayfa([3, 4, 5]), sayfa([0])]) {
+      expect(dersler.filter(([, n]) => n === 0)).toEqual([]);
+    }
   });
 
   it("her dersin gidebileceği en az bir başka yer var", () => {

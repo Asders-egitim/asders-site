@@ -23,17 +23,17 @@ const t = demoTr.site;
   </Aygit>
   <div class="sahne-alt">
     <p class="sahne-nerede sahne-dar">{t.nerede}</p>
+    <p class="sahne-yonerge" data-duruk>{t.yonerge.duruk}</p>
+    <p class="sahne-yonerge" data-canli data-yonerge>{t.yonerge.once}</p>
     <ul class="sahne-isaretler" data-canli aria-label={t.isaretlerBaslik}>
       {t.isaretler.map(({ im, metin }) => (
         <li><span class="sahne-im" data-im={im} aria-hidden="true">{im === "takas" ? "!" : ""}</span>{metin}</li>
       ))}
     </ul>
-    <p data-duruk>{t.yonerge.duruk}</p>
-    <p data-canli><span data-yonerge>{t.yonerge.once}</span> <span class="sahne-dar">{t.kisaltmaVar}</span></p>
-    <button type="button" class="as-dugme" data-bastan hidden>{t.bastan}</button>
   </div>
   <Telefon />
   <div class="sahne-notlar">
+    <div class="sahne-kural-kutusu">
     <h3>{t.kurallarBaslik}</h3>
     <ul class="sahne-kurallar">
       {t.kurallar.map((k) => (
@@ -43,13 +43,15 @@ const t = demoTr.site;
         </li>
       ))}
     </ul>
-    <Acilir ac={t.notlariGoster} kapa={t.notlariGizle} id="sahne-devam" class="sahne-acilir">
-      <p class="sahne-hep" data-kural="mesgul">{t.hepZaman}</p>
+    </div>
+    <Acilir ac={t.notlariGoster} kapa={t.notlariGizle} id="sahne-devam" medya="all" class="sahne-hakkinda">
       <div class="sahne-ek">
-        <p class="sahne-kisalt">{t.kisaltmalar}</p>
+        <p data-kural="mesgul">{t.hepZaman}</p>
+        <p>{t.kisaltmalar}</p>
         {t.notlar.map((n) => <p>{n}</p>)}
       </div>
     </Acilir>
+    <button type="button" class="as-dugme sahne-bastan" data-bastan hidden>{t.bastan}</button>
   </div>
   <p class="as-gorunmez" role="status" data-durum></p>
 </section>

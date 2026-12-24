@@ -14,6 +14,12 @@ export const ARA = 4;
 /** Dizmenin denediği başlangıçlar: günün içinde boş saat kalmaz. */
 export const BASLANGICLAR: readonly number[] = [0, 2, 4];
 
+/**
+ * Haftanın ilk günü: günün üçüncü dersi en son buraya konur. Telefonda ilk görünen gün budur; akşamüstü boş kaldığı
+ * için ziyaretçinin ilk aldığı ders yanındaki saate taşınabilir.
+ */
+export const HAFIF_GUN = 0;
+
 const [SALI, CUMARTESI, PAZAR] = [0, 4, 5];
 
 // Renkler uygulamanın paletinden, öğretmenlerin listedeki sırasıyla; iki temada aynıdır.
@@ -31,48 +37,31 @@ const OGRETMENLER = [
 ] as const satisfies readonly Ogretmen[];
 
 type Kod = (typeof OGRETMENLER)[number]["kod"];
-/** [öğretmen, haftada kaç ders (ikişer saat)] */
-type Yuk = readonly (readonly [Kod, number])[];
+/** Sınıfın haftalık dersleri (her biri iki saat), dizme sırasıyla. */
+type Yuk = readonly Kod[];
 
-const SAYISAL: Yuk = [
-  ["AU", 4],
-  ["HK", 3],
-  ["MÜ", 2],
-  ["KA", 2],
-  ["ZK", 2],
-  ["EA", 2],
-];
-const ESIT_AGIRLIK: Yuk = [
-  ["OT", 4],
-  ["FE", 3],
-  ["HK", 2],
-  ["KA", 2],
-  ["NE", 2],
-  ["SŞ", 2],
-];
+// Sıralar aranarak seçildi: dizilen haftada her dersin, göründüğü yarım haftada (salı dersinin salı günü) taşınacağı
+// en az bir boş yer vardır; ilk deneme boşa çıkmaz (diz.test.ts sınar).
+const SAYISAL_A: Yuk = "AU EA ZK AU KA EA HK MÜ ZK KA HK HK MÜ AU AU".split(" ") as Kod[];
+const SAYISAL_B: Yuk = "ZK KA HK ZK MÜ AU KA AU EA MÜ HK HK AU EA AU".split(" ") as Kod[];
+const ESIT_AGIRLIK: Yuk = "SŞ FE KA SŞ HK KA NE HK NE OT OT FE OT OT FE".split(" ") as Kod[];
 
 const SINIFLAR: readonly (readonly [Sinif, Yuk])[] = [
-  [{ id: "A", ad: "Mezun Sayısal A", renk: 1, derslik: "101" }, SAYISAL],
-  [{ id: "B", ad: "Mezun Sayısal B", renk: 2, derslik: "102" }, SAYISAL],
+  [{ id: "A", ad: "Mezun Sayısal A", renk: 1, derslik: "101" }, SAYISAL_A],
+  [{ id: "B", ad: "Mezun Sayısal B", renk: 2, derslik: "102" }, SAYISAL_B],
   [{ id: "E", ad: "Mezun Eşit Ağırlık", renk: 3, derslik: "103" }, ESIT_AGIRLIK],
 ];
 
 const ogretmenBul = new Map<string, Ogretmen>(OGRETMENLER.map((o) => [o.kod, o]));
 
 const sinifinDersleri = ([sinif, yuk]: readonly [Sinif, Yuk]): Ders[] =>
-  yuk.flatMap(([kod, adet]) => {
+  yuk.flatMap((kod, i) => {
     const ogretmen = ogretmenBul.get(kod);
-    return ogretmen
-      ? Array.from({ length: adet }, (_, i) => ({
-          id: `${sinif.id}-${kod}-${i + 1}`,
-          sinif,
-          ogretmen,
-          yer: null,
-        }))
-      : [];
+    const kacinci = yuk.slice(0, i + 1).filter((k) => k === kod).length;
+    return ogretmen ? [{ id: `${sinif.id}-${kod}-${kacinci}`, sinif, ogretmen, yer: null }] : [];
   });
 
-/** Telefondaki PDF'in öğretmeni: üç sınıfa da girer, her gün başka saatlerde gelir. */
+/** Telefondaki PDF'in öğretmeni: üç sınıfa da girer, gelişi günden güne değişir. */
 export const TELEFON_OGRETMENI = "HK";
 
 export const ornekHafta: Durum = {

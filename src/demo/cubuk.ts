@@ -1,14 +1,14 @@
 // Söz söyleyen yerler. Neden çubuğu ve bildirim uygulamadaki gibidir ve yalnız gösterir; ekran okuyucuya tek
 // canlı bölge (`data-durum`) konuşur. Çerçevenin dışındaki yönerge sitenin sesidir.
 import { demoTr } from "../i18n/tr/cizelge/demo";
-import { dizildiMi, parca, type Sahne, yaz } from "./sahne";
+import { darMi, dizildiMi, parca, type Sahne, yaz } from "./sahne";
 
 type Ton = "sade" | "olur" | "uyari" | "engel";
 
 /** `uzun`: uzun cümle daha küçük yazılır; yine de sığmazsa çubuk uzar, hiçbir şeyi örtmez. */
 const UZUN = 70;
-/** Sürükleyip bırakınca reddin nedeni çubukta bu kadar kalır. */
-const RET_MS = 5500;
+/** Reddin nedeni ve kırmızısı bu kadar kalır. */
+const RET_MS = 8000;
 /** Bildirimin ömrü; üstünde durulunca ya da odak içindeyken uzar. */
 const BILDIRIM_MS = 10_000;
 const BILDIRIM_EK_MS = 2000;
@@ -19,6 +19,7 @@ export function cubukYaz(sahne: Sahne, metin: string, ton: Ton = "sade"): void {
   cubuk.dataset.tur = ton;
   cubuk.toggleAttribute("data-uzun", metin.length > UZUN);
   yaz(parca(sahne, "cubuk-metni"), metin);
+  parca(sahne, "cubuk-geri").hidden = true;
 }
 
 function yonerge(sahne: Sahne): string {
@@ -50,13 +51,19 @@ export function cubuguTazele(sahne: Sahne): void {
   }
 }
 
+/** Çubuktaki söz birkaç saniye sonra yerini bırakır; araya yeni bir söz girerse sayaç durur (`cubukYaz`). */
+export function retBitince(sahne: Sahne, is: () => void): void {
+  window.clearTimeout(sahne.retSayaci);
+  sahne.retSayaci = window.setTimeout(is, RET_MS);
+}
+
 /** Reddedilen sürüklemenin nedeni birkaç saniye çubukta kalır, sonra çubuk kendi sözüne döner. */
 export function retiGoster(sahne: Sahne, neden: string, bitince: () => void): void {
   cubukYaz(sahne, neden, "engel");
-  sahne.retSayaci = window.setTimeout(() => {
+  retBitince(sahne, () => {
     bitince();
     cubuguTazele(sahne);
-  }, RET_MS);
+  });
 }
 
 /**
@@ -73,13 +80,6 @@ export function bildirimiKapat(sahne: Sahne): void {
   parca(sahne, "bildirim").hidden = true;
 }
 
-/** Reddin bildirimi yalnız o ret içindir: yeni hedefe geçince kapanır. */
-export function uyariyiKapat(sahne: Sahne): void {
-  if (parca(sahne, "bildirim").dataset.tur === "uyari") {
-    bildirimiKapat(sahne);
-  }
-}
-
 function omruBaslat(sahne: Sahne, sure: number): void {
   window.clearTimeout(sahne.bildirimSayaci);
   sahne.bildirimSayaci = window.setTimeout(() => {
@@ -91,8 +91,22 @@ function omruBaslat(sahne: Sahne, sure: number): void {
   }, sure);
 }
 
-/** Çerçevenin içindeki bildirim; `geri` verilirse "Geri al" da durur. Süresi dolunca kapanır. */
+/** Telefonda bildirim başlığı ve çubuğu örterdi: olan biten çubuğun kendisinde, "Geri al" ile yazar. */
+function cubuktaBildir(sahne: Sahne, metin: string, geri: boolean): void {
+  cubukYaz(sahne, metin, geri ? "olur" : "sade");
+  parca(sahne, "cubuk-geri").hidden = !geri;
+  sahne.retSayaci = window.setTimeout(() => cubuguTazele(sahne), BILDIRIM_MS);
+}
+
+/**
+ * Olan bitenin haberi; `geri` verilirse "Geri al" da durur. Süresi dolunca kapanır. Reddin nedeni burada
+ * yinelenmez: yalnız çubukta yazar.
+ */
 export function bildir(sahne: Sahne, metin: string, { geri }: { readonly geri: boolean }): void {
+  if (darMi(sahne)) {
+    cubuktaBildir(sahne, metin, geri);
+    return;
+  }
   const kutu = parca(sahne, "bildirim");
   kutu.dataset.tur = geri ? "bilgi" : "uyari";
   yaz(parca(sahne, "bildirim-metni"), metin);

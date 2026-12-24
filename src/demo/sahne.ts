@@ -50,6 +50,7 @@ export type Parca =
   | "bildirim-metni"
   | "bitti"
   | "cubuk"
+  | "cubuk-geri"
   | "cubuk-metni"
   | "aralik"
   | "dugme"

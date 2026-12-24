@@ -6,7 +6,7 @@ import { ornekHafta } from "./cekirdek/veri";
 import { ciz, havuzuSigdir, toplamSaat } from "./ciz";
 import { bildir, bildirimiKapat, cubuguTazele, duyur } from "./cubuk";
 import { geriAlVeOdaklan, izgarayaOdaklan } from "./geri";
-import { gorunumuIzle, gunuGoster, sayfaCevir } from "./gunler";
+import { gorunumuIzle, gunuGoster, sayfaCevir, uygunGuneGec } from "./gunler";
 import { klavyeyiBagla } from "./klavye";
 import { dizildiMi, parca, type Sahne, sahneKur } from "./sahne";
 import { surukleyiBagla } from "./surukle";
@@ -56,9 +56,29 @@ function bastan(sahne: Sahne): void {
   duyur(sahne, demoTr.okuyucu.bosaldi);
 }
 
+type Bagla = (ad: Parameters<typeof parca>[1], is: (olay: MouseEvent) => void) => void;
+
+/** Oklar ve "Uygun yer" görünen günleri değiştirir; ders eldeyse elde kalır. */
+function gunleriBagla(sahne: Sahne, bas: Bagla): void {
+  const gec = (cevrildi: boolean): void => {
+    if (cevrildi) {
+      gunDegisti(sahne);
+      duyur(sahne, demoTr.okuyucu.sayfa(sahne.ilkGun, sahne.ilkGun + sahne.gunAdedi - 1));
+    }
+  };
+  bas("onceki", () => gec(sayfaCevir(sahne, -1)));
+  bas("sonraki", () => gec(sayfaCevir(sahne, 1)));
+  bas("uygun", (olay) => {
+    gec(uygunGuneGec(sahne));
+    // Düğme yok olduysa odak düşmesin.
+    if (olay.detail === 0 && parca(sahne, "uygun").hidden) {
+      izgarayaOdaklan(sahne);
+    }
+  });
+}
+
 function dugmeleriBagla(sahne: Sahne): void {
-  const bas = (ad: Parameters<typeof parca>[1], is: (olay: MouseEvent) => void): void =>
-    parca(sahne, ad).addEventListener("click", is);
+  const bas: Bagla = (ad, is) => parca(sahne, ad).addEventListener("click", is);
   // detail 0: tıklama klavyeden geldi.
   bas("dugme", (olay) => programiDiz(sahne, olay.detail === 0));
   bas("bastan", (olay) => {
@@ -69,6 +89,7 @@ function dugmeleriBagla(sahne: Sahne): void {
   });
   bas("geri", () => geriAlVeOdaklan(sahne));
   bas("bildirim-geri", () => geriAlVeOdaklan(sahne));
+  bas("cubuk-geri", () => geriAlVeOdaklan(sahne));
   bas("bildirim-kapat", (olay) => {
     bildirimiKapat(sahne);
     if (olay.detail === 0) {
@@ -94,14 +115,7 @@ function dugmeleriBagla(sahne: Sahne): void {
       bildir(sahne, demoTr.eklenen.sekme, { geri: false });
     }
   });
-  const cevir = (yon: -1 | 1) => (): void => {
-    if (sayfaCevir(sahne, yon)) {
-      gunDegisti(sahne);
-      duyur(sahne, demoTr.okuyucu.sayfa(sahne.ilkGun, sahne.ilkGun + sahne.gunAdedi - 1));
-    }
-  };
-  bas("onceki", cevir(-1));
-  bas("sonraki", cevir(1));
+  gunleriBagla(sahne, bas);
 }
 
 /** Dizmeden önce derse ya da göze basana "Programı diz" gösterilir. */

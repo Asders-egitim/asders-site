@@ -5,16 +5,27 @@
   .cz {
     --cz-cubuk-boy: 4rem;
   }
-
-  .cz-uygun > span {
-    display: inline;
-  }
 }
 
 /* Dar çerçevede uzun neden dört satıra sığsın. */
 @container cz (max-width: 25.99rem) {
   .cz {
     --cz-cubuk-boy: 5.375rem;
+  }
+}
+
+/* En dar telefon: "Uygun yer" iki satıra sığsın, düzen oynamasın. */
+@container cz (max-width: 19.99rem) {
+  .cz .cz-gunler {
+    gap: 0.25rem;
+  }
+
+  .cz .cz-gunler .cz-simge {
+    width: 2.75rem;
+  }
+
+  .cz .cz-uygun {
+    padding-inline: 0.25rem;
   }
 }
 
@@ -107,7 +118,7 @@
     color: GrayText;
   }
 
-  .cz-uygun::before {
+  .cz-uygun-im {
     border: 0.25rem solid Highlight;
   }
 
