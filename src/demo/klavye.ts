@@ -11,9 +11,6 @@ import { durakYap, type Goz, ogeninGozu, ortulu, parca, type Sahne } from "./sah
 import { soruAcik } from "./soru";
 import { birak, hedefle, tut, vazgec } from "./tasima";
 
-/** Haftanın bir sınıf satırında kaç göz var. */
-const SATIRDAKI_GOZ = GUNDEKI_SAAT * 6;
-
 /** Satırda (yana) ve satırlar arasında (alta) kaç göz gidileceği; sonsuz adım haftanın ucudur. */
 const GEZME: Readonly<Record<string, readonly [yana: number, alta: number]>> = {
   ArrowLeft: [-1, 0],
@@ -63,14 +60,16 @@ function sonraki(sahne: Sahne, goz: Goz, olay: KeyboardEvent): Goz | null {
     return null;
   }
   const sira = sahne.gozler.indexOf(goz);
-  const satirNo = Math.floor(sira / SATIRDAKI_GOZ);
-  const satirSayisi = sahne.gozler.length / SATIRDAKI_GOZ;
+  const satirSayisi = sahne.gecmis.simdi.siniflar.length;
+  /** Haftanın bir sınıf satırında kaç göz var. */
+  const satirdaki = sahne.gozler.length / satirSayisi;
+  const satirNo = Math.floor(sira / satirdaki);
   // Ders eldeyken satır değişmez: ders yalnız kendi sınıfına konur, yukarı ve aşağı ok gün değiştirir.
   const [yana, alta] = sahne.tutulan ? [adim[0] || adim[1] * GUNDEKI_SAAT, 0] : adim;
-  const ilk = sinirla(satirNo + alta, satirSayisi) * SATIRDAKI_GOZ;
-  const satir = sahne.gozler.slice(ilk, ilk + SATIRDAKI_GOZ);
+  const ilk = sinirla(satirNo + alta, satirSayisi) * satirdaki;
+  const satir = sahne.gozler.slice(ilk, ilk + satirdaki);
   const yon = Math.sign(yana);
-  const hedef = sinirla((sira % SATIRDAKI_GOZ) + yana, SATIRDAKI_GOZ);
+  const hedef = sinirla((sira % satirdaki) + yana, satirdaki);
   if (olay.ctrlKey) {
     return ara(satir, hedef, yon, (g) => ["olur", "takas"].includes(g.oge.dataset.isaret ?? ""));
   }

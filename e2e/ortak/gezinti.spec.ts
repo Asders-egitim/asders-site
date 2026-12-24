@@ -19,7 +19,9 @@ for (const [genislik, boy] of Object.entries(BOY)) {
     const baglar = page.locator("body > header .as-menu a");
     await expect(baglar).toHaveText(menu());
     for (const bag of await baglar.all()) await expect(bag).toBeInViewport({ ratio: 1 });
-    await expect(page.locator("body > header nav")).toHaveCount(1);
+    await expect(page.locator("body > header nav")).toHaveCount(2);
+    // Dil bağlantıları görünüm düğmesinin yanındadır (ADR 0017).
+    await expect(page.locator("body > header .as-diller a")).toHaveCount(3);
     const olcu = await olc(page);
     expect(olcu.enKucukYazi).toBeGreaterThanOrEqual(18);
     expect(olcu.ustBilgi).toBeLessThanOrEqual(boy);
@@ -33,7 +35,7 @@ test("etkin sayfa işaretlenir; ad ana sayfaya, Biz kimiz (açıkken alt bilgide
   await page.goto("/tr/iletisim/");
   const ust = page.locator("body > header");
   await expect(ust.getByRole("link", { name: "İletişim" })).toHaveAttribute("aria-current", "page");
-  await expect(ust.locator("[aria-current]")).toHaveCount(1);
+  await expect(ust.locator(".as-menu [aria-current]")).toHaveCount(1);
   await expect(ust.locator(".as-ad")).toHaveAttribute("href", "/tr/");
   const acik = test.info().project.name === "acik";
   const biz = (acik ? page.locator("body > footer") : ust).getByRole("link", { name: "Biz kimiz" });

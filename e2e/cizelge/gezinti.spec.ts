@@ -29,7 +29,7 @@ test("vurgu rengi ürün sayfalarında çivit, ASDers sayfalarında ve rehberde 
 });
 
 async function satiriSina(page: Page, boy: number): Promise<void> {
-  const satir = page.locator("body > header nav");
+  const satir = page.locator("body > header nav:has(.as-menu)");
   await expect(satir).toHaveCount(1);
   await expect(satir.locator("a")).toHaveText(["Çizelge", "Yardım", "İletişim"]);
   for (const bag of await satir.locator("a").all()) await expect(bag).toBeInViewport({ ratio: 1 });
@@ -69,7 +69,7 @@ test.describe("üst bilgi", () => {
       ["/tr/iletisim/", "İletişim", "page"],
     ] as const) {
       await page.goto(yol);
-      await expect(ust.locator("[aria-current]"), yol).toHaveCount(1);
+      await expect(ust.locator(".as-menu [aria-current]"), yol).toHaveCount(1);
       await expect(ust.getByRole("link", { name: ad }), yol).toHaveAttribute("aria-current", deger);
       const yer = page.getByRole("navigation", { name: "Neredesiniz" });
       await expect(yer, yol).toHaveCount(deger === "true" ? 1 : 0);

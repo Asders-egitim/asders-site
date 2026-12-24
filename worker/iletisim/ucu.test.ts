@@ -58,9 +58,9 @@ function json(alanlar: unknown): Request {
 const kur = (env: Env, basari = true) => portlariKur(env, turnstileFetch(basari));
 /** Ürün kapalı (bugünkü canlı hâl) ve açık uçlar. */
 const uc = (istek: Request, env: Env, portlar?: IletisimPortlari) =>
-  iletisimUcu(istek, env, { urunAcik: false, portlar });
+  iletisimUcu(istek, env, { urunDilleri: [], portlar });
 const acikUc = (istek: Request, env: Env, portlar?: IletisimPortlari) =>
-  iletisimUcu(istek, env, { urunAcik: true, portlar });
+  iletisimUcu(istek, env, { urunDilleri: ["tr"], portlar });
 
 describe("geçerli gönderim", () => {
   it("sahte send_email ile gider: alıcı CONTACT_TO, yanıt adresi form e-postası; JSON 200", async () => {
@@ -101,6 +101,29 @@ describe("geçerli gönderim", () => {
     const { env } = ortam();
     const y = await uc(form({ ...formAlanlari, dil: "fr" }), env, kur(env));
     expect(y.headers.get("location")).toBe("/tr/iletisim/#gonderildi");
+  });
+});
+
+describe("İngilizce ve Almanca sayfanın formu", () => {
+  it("betiksiz gönderim o dildeki sayfaya döner; konu Türkçedir ve dili belirtir", async () => {
+    for (const [dil, sayfa, im] of [
+      ["en", "/en/contact/", "[EN]"],
+      ["de", "/de/kontakt/", "[DE]"],
+    ] as const) {
+      const { env, posta } = ortam();
+      const y = await acikUc(form({ ...formAlanlari, konu: "", dil }), env, kur(env));
+      expect(y.headers.get("location")).toBe(`${sayfa}#gonderildi`);
+      expect(posta[0]?.subject).toBe(`İletişim formu (ASDers) ${im}`);
+      const eksik = await uc(form({ ...formAlanlari, mesaj: "", dil }), env, kur(env));
+      expect(eksik.headers.get("location")).toBe(`${sayfa}#gecersiz-mesaj`);
+    }
+  });
+
+  it("ürün o dilde açık değilken lisans isteği kabul edilmez", async () => {
+    const { env, posta } = ortam();
+    const y = await acikUc(form({ ...formAlanlari, tur: "lisans", dil: "de" }), env, kur(env));
+    expect(y.headers.get("location")).toBe("/de/#urunler");
+    expect(posta).toEqual([]);
   });
 });
 

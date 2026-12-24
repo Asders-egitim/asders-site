@@ -27,6 +27,19 @@
   }
 }
 
+/* "Coming next" ve "Als Nächstes" telefonda ilk düğmenin yanında kalsın. */
+@media (max-width: 24.99rem) {
+  .urun-seridi .as-serit__dugme:is(:lang(en), :lang(de)) {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (max-width: 21.99rem) {
+  .urun-seridi .as-serit__dugme:is(:lang(en), :lang(de)) {
+    padding-inline: 0.5rem;
+  }
+}
+
 @media (min-width: 64rem) {
   .urun-seridi > .as-serit {
     --as-serit-gorunen: 2rem;

@@ -32,7 +32,7 @@ function ekranKokenliler(klasor: string): string[] {
 /** Yalnız ürün sayfalarında ya da ürün eklerinde bulunan izler (süzme, konu alanları, ürün adresleri). Cihaz sahnesi
  * kapalı hâlde de ana sayfadadır (ADR 0014). */
 const URUN_IZLERI =
-  /data-suz|data-gonder(?!iliyor)|takildim|iletisim-konu|cizelge\.asders\.net|\/tr\/(cizelge|rehber)/;
+  /data-suz|data-gonder(?!iliyor)|takildim|iletisim-konu|cizelge\.asders\.net|\/(?:tr|en|de)\/(cizelge|rehber)/;
 
 const izTasiyanlar = (klasor: string): string[] =>
   metinDosyalari(klasor)
@@ -40,7 +40,9 @@ const izTasiyanlar = (klasor: string): string[] =>
     .map(([ad]) => ad);
 
 const urunSayfalari = (klasor: string): string[] =>
-  tumDosyalar(klasor).filter((ad) => /^tr\/(cizelge|rehber)\/|^tr\/rss\.xml$/.test(ad));
+  tumDosyalar(klasor).filter((ad) =>
+    /^(?:tr|en|de)\/(cizelge|rehber)\/|^(?:tr|en|de)\/rss\.xml$/.test(ad),
+  );
 
 /** `_astro` altında olup hiçbir sayfa, stil ya da betiğin adını anmadığı dosyalar. */
 function sahipsizler(klasor: string): string[] {

@@ -118,10 +118,11 @@ describe("ürün açık", () => {
     }
   });
 
+  const GEZINTI: Record<string, string> = { en: "Main navigation", de: "Hauptnavigation" };
   it("her sayfada tek gezinti satırı; eski ad notu yalnız üründe", () => {
     for (const [ad, icerik] of sayfalar(true).filter(([d]) => d !== "index.html")) {
       const urun = ad.startsWith("tr/cizelge/");
-      expect(gezintiler(icerik), ad).toEqual(["Ana gezinti"]);
+      expect(gezintiler(icerik), ad).toEqual([GEZINTI[ad.slice(0, 2)] ?? "Ana gezinti"]);
       expect(bolum(icerik, "footer").includes("eski adı Mozaik’ti"), ad).toBe(urun);
     }
   });

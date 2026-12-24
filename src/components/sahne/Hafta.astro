@@ -6,16 +6,18 @@
 import { ogretmenBul, ogretmenProgrami } from "../../demo/cekirdek/program";
 import type { Durum } from "../../demo/cekirdek/tipler";
 import { ILK_OGRETMEN } from "../../demo/cekirdek/veri";
-import { demoTr } from "../../i18n/tr/cizelge/demo";
+import { demo } from "../../i18n/demo";
+import type { Dil } from "../../lib/adres";
 
 interface Props {
+  dil: Dil;
   hafta: Durum;
   /** Öndeki telefonda ekran okuyucuya adlı bir bölümdür; küçük görünüş düğmenin resmidir. */
   adli?: boolean;
 }
 
-const { hafta, adli = false } = Astro.props;
-const t = demoTr.telefon;
+const { dil, hafta, adli = false } = Astro.props;
+const { gunler, gunlerKisa, telefon: t } = demo(dil);
 const kisi = ogretmenBul(hafta, ILK_OGRETMEN);
 ---
 <span class="kisi" data-hafta data-renk={kisi.renk}>
@@ -28,7 +30,7 @@ const kisi = ogretmenBul(hafta, ILK_OGRETMEN);
   {
     ogretmenProgrami(hafta, ILK_OGRETMEN).map(({ gun, dersler, kapali }) => (
       <span class="kisi-gun">
-        <span class="kisi-gun-adi">{adli ? <><span aria-hidden="true">{demoTr.gunlerKisa[gun]}</span><span class="as-gorunmez">{demoTr.gunler[gun]}: </span></> : demoTr.gunlerKisa[gun]}</span>
+        <span class="kisi-gun-adi">{adli ? <><span aria-hidden="true">{gunlerKisa[gun]}</span><span class="as-gorunmez">{gunler[gun]}: </span></> : gunlerKisa[gun]}</span>
         <span class="kisi-dersler" data-hafta-gunu data-kapali={kapali ? "" : undefined}>
           {dersler.map(({ id, saat, sinif }) => <span data-ders={id}>{t.ders(saat, sinif.ad)}</span>)}
           {dersler.length === 0 && (kapali ? t.kapali : t.dersYok)}

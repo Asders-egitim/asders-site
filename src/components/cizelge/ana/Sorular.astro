@@ -1,7 +1,7 @@
 ---
 // Sorular ve sayfanın sonu: dört kapalı soru (metni Yardım'dan okunur, tek kaynak), neyi yapmadığını söyleyen tek
 // cümle ve kapanış düğmesi. Ürünün öbür sayfaları ilk ekranda ve hemen alttaki alt bilgidedir.
-import { ceviri } from "../../../i18n";
+import { urunSozleri } from "../../../i18n";
 import { yardimSorulari } from "../../../i18n/tr/cizelge/yardim";
 import type { Dil } from "../../../lib/site";
 import SoruListesi from "../SoruListesi.astro";
@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { dil } = Astro.props;
-const s = ceviri(dil).cizelge.ana.sorular;
+const s = urunSozleri(dil).ana.sorular;
 const yardim = `/${dil}/cizelge/yardim/`;
 const sorular = s.sirayla.map((kimlik) => {
   const soru = yardimSorulari.find((x) => x.kimlik === kimlik);

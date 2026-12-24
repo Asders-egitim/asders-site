@@ -1,6 +1,6 @@
 ---
 // "Linux ve kurmadan çalışan dosyalar" konusunun içi (İndir): kurmadan çalışan Windows dosyası, tek HTML dosyası ve Linux.
-import { ceviri } from "../../../i18n";
+import { urunSozleri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
 import { dosya, yayinda } from "../../../veri/surum";
 import Not from "../../Not.astro";
@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { dil } = Astro.props;
-const t = ceviri(dil).cizelge;
+const t = urunSozleri(dil);
 const i = t.indir;
 const yayimda = yayinda();
 ---

@@ -4,7 +4,8 @@
 // kapalıyken açılış haberi istemeye. Şerit, düğmeleri ve betiği @asders/tarz'dandır.
 import Serit from "@asders/tarz/astro/Serit.astro";
 import { ceviri } from "../../i18n";
-import { cizelge, cizelgeAcik, type Dil } from "../../lib/site";
+import { adres } from "../../lib/adres";
+import { cizelge, type Dil, urunAcik } from "../../lib/site";
 import Sahne from "../sahne/Sahne.astro";
 import Sirada from "./Sirada.astro";
 import "../../styles/serit.css";
@@ -15,18 +16,18 @@ interface Props {
 
 const { dil } = Astro.props;
 const t = ceviri(dil).ana.urunler;
-const eylem = cizelgeAcik
-  ? { ad: t.dugmeTani, href: cizelge.adres, sinif: "urun--cizelge" }
-  : { ad: t.dugmeHaber, href: `/${dil}/iletisim/?konu=haber`, sinif: "" };
+const eylem = urunAcik(dil)
+  ? { ad: t.dugmeTani, href: adres(dil, "cizelge/"), sinif: "urun--cizelge" }
+  : { ad: t.dugmeHaber, href: adres(dil, "iletisim/?konu=haber"), sinif: "" };
 ---
 <div class="as-sayfa urun-seridi">
   <Serit ad={t.baslik} kimlik="urunler" slaytlar={[cizelge.ad, t.sirada]} sozler={t.serit}>
     <div class="urun-karti" slot="slayt-1" data-ilk-ekran>
       <div class="sahne-kabi">
-        <h2 class="kart-basligi"><span class="as-gorunmez urun-adi">{cizelge.ad}: </span>{cizelge.tanim}</h2>
-        <Sahne />
+        <h2 class="kart-basligi"><span class="as-gorunmez urun-adi">{cizelge.ad}: </span>{t.tanim}</h2>
+        <Sahne dil={dil} />
         <div class="sahne-eylem">
-          {!cizelgeAcik && <p>{t.kapali}</p>}
+          {!urunAcik(dil) && <p>{t.kapali}</p>}
           <a class:list={["as-dugme", "as-dugme--birincil", eylem.sinif]} href={eylem.href}>{eylem.ad}</a>
         </div>
       </div>

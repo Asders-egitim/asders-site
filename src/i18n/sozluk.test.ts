@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { site } from "../lib/site";
-import { ceviri } from "./index";
+import { ceviri, urunSozleri } from "./index";
 
 /** Kalkan durum sözleri, düğme adları ve eski menü yolları: hiçbir sayfada geçmez. */
 const KALKAN = [
@@ -39,7 +39,7 @@ function sozler(deger: unknown): string[] {
   return Object.entries(deger).flatMap(([ad, d]) => (ad === "ara" ? [] : sozler(d)));
 }
 
-const urun = sozler([ceviri("tr"), site.urunler]);
+const urun = sozler([ceviri("tr"), urunSozleri("tr"), site.urunler]);
 
 const YAZILAR = join(import.meta.dirname, "..", "content", "blog", "tr");
 const yazilar = readdirSync(YAZILAR).map((ad) => readFileSync(join(YAZILAR, ad), "utf8"));

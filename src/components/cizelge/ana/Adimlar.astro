@@ -1,7 +1,7 @@
 ---
 // Üç adım (gerçek bir sıra olduğu için numaralı): her birinde uygulamanın kendi görüntüsü ve tek cümle. Görüntüler aynı
 // ölçüde ve kesiksizdir, yazıları okunur; tamamı "Büyüt"tedir.
-import { ceviri } from "../../../i18n";
+import { urunSozleri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
 import EkranGoruntusu from "../EkranGoruntusu.astro";
 
@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { dil } = Astro.props;
-const a = ceviri(dil).cizelge.ana.adimlar;
+const a = urunSozleri(dil).ana.adimlar;
 ---
 <section class="as-bolum ana-bolum">
   <div class="as-sayfa">

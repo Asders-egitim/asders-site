@@ -1,11 +1,14 @@
 ---
-// <head> SEO: title, description, canonical, hreflang (+ x-default = ana dil), Open Graph, Twitter,
+// <head> SEO: title, description, canonical, hreflang (+ x-default), Open Graph, Twitter,
 // JSON-LD ve noindex. OG görseli astro:assets ile işlenir (özetli, önbelleklenebilir dosya adı).
 
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import ogGorsel from "../assets/og.png";
+import ogTr from "../assets/og.png";
+import ogDe from "../assets/og-de.png";
+import ogEn from "../assets/og-en.png";
 import { ceviri } from "../i18n";
+import { sayfaDilleri } from "../lib/adres";
 import {
   alternatifler,
   jsonLd,
@@ -15,7 +18,10 @@ import {
   type SayfaOzellikleri,
   sayfaUrl,
 } from "../lib/seo";
-import { type Dil, kok, site } from "../lib/site";
+import { type Dil, kok, site, urunDilleri } from "../lib/site";
+
+/** ASDers'in paylaşım görseli, üstündeki yazıyla birlikte dile göre. */
+const OG = { tr: ogTr, en: ogEn, de: ogDe };
 
 interface Props extends SayfaOzellikleri {
   dil: Dil;
@@ -23,15 +29,16 @@ interface Props extends SayfaOzellikleri {
   paylasim?: { gorsel: ImageMetadata; alt: string };
 }
 
-const { dil, yol, baslik, aciklama, noindex = false, diller = site.diller, jsonLdVeri } = Astro.props;
-const { baslikEki = site.marka, paylasim = { gorsel: ogGorsel, alt: ceviri(dil).ogAlt } } = Astro.props;
+const { dil, yol, baslik, aciklama, noindex = false, jsonLdVeri } = Astro.props;
+const { baslikEki = site.marka, paylasim = { gorsel: OG[dil], alt: ceviri(dil).ogAlt } } = Astro.props;
 const ogAlt = paylasim.alt;
 const tamBaslik = markaliBaslik(baslik, baslikEki);
 const gorsel = await getImage({ src: paylasim.gorsel, width: 1200, height: 630, format: "png" });
 const ogUrl = new URL(gorsel.src, `${kok}/`).href;
+const diller = Astro.props.diller ?? sayfaDilleri(yol ?? "", urunDilleri);
 const kanonik = yol === undefined ? undefined : sayfaUrl({ kok, dil, yol });
 const alternatifListesi =
-  yol === undefined ? [] : alternatifler({ kok, diller, anaDil: site.anaDil, yol });
+  yol === undefined ? [] : alternatifler({ kok, diller, yol });
 const veri = jsonLdVeri ?? jsonLd({ kok, dil, yol: yol ?? "", ad: site.marka, baslik: tamBaslik, aciklama });
 // Rehber yazısı (yapısal verisi Article) paylaşımda da yazı olarak tanıtılır.
 const yayinTarihi = veri["@type"] === "Article" ? String(veri.datePublished) : undefined;

@@ -6,16 +6,18 @@ import { hizAnahtari } from "./hiz";
 import { type LisansAlanlari, lisansAyristir, lisansMetni } from "./lisans";
 import { type MesajAlanlari, mesajAyristir, mesajMetni } from "./mesaj";
 
-export type Dil = "tr";
-const DILLER: readonly Dil[] = ["tr"];
+export type Dil = "tr" | "en" | "de";
+const DILLER: readonly Dil[] = ["tr", "en", "de"];
 
 export type Tur = "iletisim" | "lisans";
 
-/** Betiksiz gönderimin döneceği sayfa (dil önekinden sonra). */
-export const DONUS_YOLU: Record<Tur, string> = {
-  iletisim: "iletisim/",
-  lisans: "cizelge/lisans/",
-};
+/** Betiksiz gönderimin döneceği sayfa. Adresler sitenin yol tablosundadır (src/lib/adres.ts); test ikisini karşılaştırır. */
+const ILETISIM_YOLU: Record<Dil, string> = { tr: "iletisim/", en: "contact/", de: "kontakt/" };
+export const donusYolu = ({ tur, dil }: Yer): string =>
+  `/${dil}/${tur === "lisans" ? "cizelge/lisans/" : ILETISIM_YOLU[dil]}`;
+
+/** Kutuya düşen e-posta Türkçedir; ziyaretçinin sayfası başka dildeyse konu ve gövde bunu söyler. */
+const DIL_ADI: Record<Dil, string> = { tr: "Türkçe", en: "İngilizce", de: "Almanca" };
 
 /** Spam koruması: Cloudflare Turnstile belirtecini doğrular. Ağ hatasında fırlatır. */
 export interface TurnstileDogrulayici {
@@ -100,10 +102,11 @@ const UYARI = "Siteden gelen yabancı ileti. Bağlantılara tıklamadan önce g�
 
 export function epostaMesaji(girdi: FormGirdisi): EpostaMesaji {
   const icerik = girdi.tur === "lisans" ? lisansMetni(girdi) : mesajMetni(girdi);
+  const yabanci = girdi.dil !== "tr";
   const adres = tekSatir(girdi.tur === "lisans" ? girdi.eposta : girdi.adres);
   return {
-    konu: icerik.konu,
-    metin: `${UYARI}\n\n${icerik.metin}`,
+    konu: `${icerik.konu}${yabanci ? ` [${girdi.dil.toUpperCase()}]` : ""}`,
+    metin: `${UYARI}\n\n${yabanci ? `Sayfanın dili: ${DIL_ADI[girdi.dil]}\n` : ""}${icerik.metin}`,
     // Telefon numarası yanıt adresi olamaz.
     yanitAdresi: epostaMi(adres) ? adres : undefined,
   };

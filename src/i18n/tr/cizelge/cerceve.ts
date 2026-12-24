@@ -3,6 +3,14 @@ import { surumeGore } from "./surum-sozu";
 import { okulKapsami } from "./yapmaz";
 
 export const cerceve = {
+  /** ASDers sayfalarının alt bilgisinde, ürün açıkken. */
+  rehberBagi: "Rehber",
+  /** Ürün sayfalarının alt bilgisinde. */
+  eskiAd: "ASDers Çizelge’nin eski adı Mozaik’ti; inen dosyalarda ve simgede bu adı görürsünüz.",
+  /** 404'te, ürün açıkken. */
+  bulunamadi: "ASDers Çizelge’yi arıyorsanız ürün sayfasına gidin.",
+  ogAlt:
+    "ASDers Çizelge yazısı, “Kurs, dershane ve etüt merkezi için ders programı” başlığı ve dizilmiş haftanın cumartesi ekranı: yedi sınıfın dersleri",
   /** İç sayfalardaki "Tarayıcıda aç"ın altında. */
   sureNotu: "7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar.",
   eylem: {

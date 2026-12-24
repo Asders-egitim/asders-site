@@ -3,7 +3,7 @@
 // e-postalı uyarı), gizlilik satırı ve e-posta yedek yolu. Alanlar yuvaya yazılır.
 import FormKabugu from "@asders/tarz/astro/FormKabugu.astro";
 import type { Durum } from "@asders/tarz/form/durumlar";
-import { ceviri } from "../../i18n";
+import { urunSozleri } from "../../i18n";
 import { kabukOzellikleri } from "../../i18n/form-kabugu";
 import { type Dil, eposta } from "../../lib/site";
 
@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { dil, durumlar } = Astro.props;
-const t = ceviri(dil).cizelge.form;
+const t = urunSozleri(dil).form;
 ---
 <FormKabugu {...kabukOzellikleri(dil)} durumlar={durumlar}>
   <slot />

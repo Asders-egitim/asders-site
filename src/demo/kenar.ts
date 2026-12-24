@@ -1,7 +1,6 @@
 // Canlı örneğin DOM kenarı: sunucunun çizdiği dizili haftayı devralır, düğmeleri ve etkileşimleri bağlar.
-import { demoTr } from "../i18n/tr/cizelge/demo";
+
 import { aynalariBagla } from "./ayna";
-import { baslangicHaftasi } from "./cekirdek/diz";
 import { degisenler, kaydet } from "./cekirdek/gecmis";
 import { BLOK } from "./cekirdek/veri";
 import { ciz, yayinla } from "./ciz";
@@ -13,19 +12,20 @@ import { klavyeyiBagla } from "./klavye";
 import { cihazlariBagla } from "./onde";
 import { parca, type Sahne, sahneKur } from "./sahne";
 import { soruyuKapat } from "./soru";
+import { soz } from "./soz";
 import { surukleyiBagla } from "./surukle";
 import { gunDegisti, vazgec } from "./tasima";
 
-/** Izgara boşalır, dersler göz göz yerine oturur; sonuç her zaman başlangıç haftasıdır. Elle taşınan ders de eski
+/** Izgara boşalır, dersler göz göz yerine oturur; sonuç her zaman sayfanın açıldığı haftadır. Elle taşınan ders de eski
  * yerine döner: bu söylenir ve geri alınabilir. */
 function programiDiz(sahne: Sahne): void {
   if (sahne.diziliyor) {
     return;
   }
   const { simdi } = sahne.gecmis;
-  const tasinmis = degisenler(simdi, baslangicHaftasi).length > 0;
+  const tasinmis = degisenler(simdi, soz.hafta).length > 0;
   if (tasinmis) {
-    sahne.gecmis = kaydet(sahne.gecmis, baslangicHaftasi);
+    sahne.gecmis = kaydet(sahne.gecmis, soz.hafta);
   }
   sahne.diziliyor = hareketVar();
   ciz(sahne);
@@ -36,11 +36,11 @@ function programiDiz(sahne: Sahne): void {
       dizildiBildir(sahne);
     }
     yayinla(sahne);
-    const { bastanDizildi, dizildi } = demoTr.okuyucu;
-    duyur(sahne, (tasinmis ? bastanDizildi : dizildi)(baslangicHaftasi.dersler.length * BLOK));
+    const { bastanDizildi, dizildi } = soz.okuyucu;
+    duyur(sahne, (tasinmis ? bastanDizildi : dizildi)(soz.hafta.dersler.length * BLOK));
   };
   if (sahne.diziliyor) {
-    duyur(sahne, demoTr.okuyucu.diziliyor);
+    duyur(sahne, soz.okuyucu.diziliyor);
     window.setTimeout(bitti, dizilis(sahne));
   } else {
     bitti();
@@ -54,7 +54,7 @@ function dugmeleriBagla(sahne: Sahne): void {
     if (sayfaCevir(sahne, yon)) {
       gunDegisti(sahne);
       yayinla(sahne);
-      duyur(sahne, demoTr.okuyucu.sayfa(sahne.ilkGun, sahne.ilkGun + sahne.gunAdedi - 1));
+      duyur(sahne, soz.okuyucu.sayfa(sahne.ilkGun, sahne.ilkGun + sahne.gunAdedi - 1));
     }
   };
   bas("diz", () => programiDiz(sahne));
@@ -71,7 +71,7 @@ function dugmeleriBagla(sahne: Sahne): void {
   bas("soru-hayir", () => {
     soruyuKapat(sahne);
     izgarayaOdaklan(sahne);
-    duyur(sahne, demoTr.uygulama.vazgecildi);
+    duyur(sahne, soz.uygulama.vazgecildi);
   });
   bas("soru-evet", () => {
     const { evetse } = sahne;
@@ -102,7 +102,7 @@ function kur(sahne: Sahne): void {
 export function baslat(kok: HTMLElement): void {
   const sunucunun = kok.innerHTML;
   try {
-    kur(sahneKur(kok, baslangicHaftasi, aynalariBagla(kok)));
+    kur(sahneKur(kok, soz.hafta, aynalariBagla(kok)));
   } catch (hata) {
     kok.innerHTML = sunucunun;
     kok.removeAttribute("data-hazir");

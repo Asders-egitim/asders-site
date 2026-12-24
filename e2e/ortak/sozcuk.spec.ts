@@ -6,7 +6,7 @@ import { expect, type Page, test } from "@playwright/test";
 /** Görünen sözcükler; cihazların içi ve yalnız ekran okuyucuya giden sözler sayılmaz. */
 const sozcukler = (page: Page, secici: string) =>
   page.locator(secici).evaluate((kok) => {
-    const ayir = new Intl.Segmenter("tr", { granularity: "word" });
+    const ayir = new Intl.Segmenter(document.documentElement.lang, { granularity: "word" });
     const gezgin = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT);
     let adet = 0;
     for (let d = gezgin.nextNode(); d; d = gezgin.nextNode()) {
@@ -18,10 +18,12 @@ const sozcukler = (page: Page, secici: string) =>
     return adet;
   });
 
-for (const width of [1366, 390]) {
-  test(`${width}: ana sayfa bütçede; üst ve alt bilgiyle birlikte de`, async ({ page }) => {
+for (const [width, dil] of [1366, 390].flatMap((w) =>
+  ["tr", "en", "de"].map((d) => [w, d] as const),
+)) {
+  test(`${width} ${dil}: ana sayfa bütçede; üst ve alt bilgiyle birlikte de`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto("/tr/");
+    await page.goto(`/${dil}/`);
     await expect(page.locator("[data-ilk-ekran]")).toHaveCount(2);
     const ilkEkran = ["[data-ilk-ekran]:has(h1)", "[data-ilk-ekran]:has(.sahne)"];
     let ilk = await sozcukler(page, ".as-serit__secici");

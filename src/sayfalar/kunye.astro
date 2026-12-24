@@ -1,14 +1,14 @@
 ---
 // Künye: kim sorumlu (yapılandırmadaki yasal adresle; açık adres gelene kadar yalnız ülke), nasıl ulaşılır ve
 // ilgili sayfalar; kutusuz öbekler. noindex: sitemap'te yok.
-import SayfaBasi from "../../components/SayfaBasi.astro";
-import Yollar from "../../components/Yollar.astro";
-import { ceviri } from "../../i18n";
-import Taban from "../../layouts/Taban.astro";
-import { type Dil, dilYollari, eposta, site } from "../../lib/site";
+import SayfaBasi from "../components/SayfaBasi.astro";
+import Yollar from "../components/Yollar.astro";
+import { ceviri } from "../i18n";
+import Taban from "../layouts/Taban.astro";
+import { adres } from "../lib/adres";
+import { eposta, ulke, yolunDili } from "../lib/site";
 
-export const getStaticPaths = dilYollari;
-const dil = Astro.params.dil as Dil;
+const dil = yolunDili(Astro.url.pathname);
 const t = ceviri(dil).kunye;
 ---
 
@@ -19,7 +19,7 @@ const t = ceviri(dil).kunye;
       <h2 class="kart-basligi">{t.ulasBaslik}</h2>
       <Yollar dil={dil} />
       <div class="as-dugmeler">
-        <a class="as-dugme as-dugme--birincil" href={`/${dil}/iletisim/`}>{t.ulasDugme}</a>
+        <a class="as-dugme as-dugme--birincil" href={adres(dil, "iletisim/")}>{t.ulasDugme}</a>
       </div>
     </div>
   </SayfaBasi>
@@ -35,7 +35,7 @@ const t = ceviri(dil).kunye;
             </div>
             <div>
               <dt>{t.ulke}</dt>
-              <dd>{site.yasal.adres}</dd>
+              <dd>{ulke(dil)}</dd>
             </div>
             <div>
               <dt>{t.eposta}</dt>
@@ -48,7 +48,7 @@ const t = ceviri(dil).kunye;
           <ul class="bag-listesi">
             {t.ilgili.map((b) => (
               <li>
-                <a class="as-baglanti--tek" href={`/${dil}/${b.yol}`}>{b.ad}</a>
+                <a class="as-baglanti--tek" href={adres(dil, b.yol)}>{b.ad}</a>
                 <p>{b.soz}</p>
               </li>
             ))}

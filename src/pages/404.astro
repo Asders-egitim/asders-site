@@ -1,42 +1,6 @@
 ---
-// Bulunamayan sayfa: ne olduğu ve dönüş düğmeleri; yanında sitedeki sayfalar.
-import SayfaBasi from "../components/SayfaBasi.astro";
-import { ceviri } from "../i18n";
-import Taban from "../layouts/Taban.astro";
-import { cizelge, cizelgeAcik, site } from "../lib/site";
-
-const dil = site.anaDil;
-const t = ceviri(dil).yok;
+// Dili belli olmayan adreslerin 404'ü ana dildedir; /en/ ve /de/ altındakiler src/sayfalar/404.astro'dan gelir.
+import Bulunamadi from "../components/Bulunamadi.astro";
+import { site } from "../lib/site";
 ---
-
-<Taban dil={dil} noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <SayfaBasi baslik={t.baslik} giris={t.metin}>
-    <p>
-      <a class="as-baglanti--tek" href={cizelgeAcik ? cizelge.adres : `/${dil}/#urunler`}>{cizelgeAcik ? t.urunAcik : t.urun}</a>
-    </p>
-    <div class="as-dugmeler">
-      <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={`/${dil}/`}>{t.anaSayfa}</a>
-      <a class="as-dugme as-dugme--buyuk" href={`/${dil}/iletisim/`}>{t.yaz}</a>
-    </div>
-    <Fragment slot="yan">
-      <h2 class="kart-basligi">{t.sayfalarBaslik}</h2>
-      <ul class="kartlar">
-        {t.sayfalar.map((s) => (
-          <li class="as-kagit kart-tam">
-            <a class="as-baglanti--tek" href={`/${dil}/${s.yol}`}>{s.ad}</a>
-            <p>{s.soz}</p>
-          </li>
-        ))}
-      </ul>
-    </Fragment>
-  </SayfaBasi>
-</Taban>
-
-<style>
-  /* Dört sayfa kartı iki sıra, iki sütun. */
-  @media (min-width: 44rem) {
-    .kartlar > li {
-      flex-basis: 40%;
-    }
-  }
-</style>
+<Bulunamadi dil={site.anaDil} />

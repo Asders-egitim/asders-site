@@ -3,6 +3,7 @@
 // (kartların kendi düzeni vardır, ADR 0016) ve tarz sayfası dışarıdadır. Üç eş parçanın (`uc-es`, 4 | 4 | 4) ikinci sütunu 5.,
 // iki eş kartınki (`ozellikler`, 6 | 6) 7. sütundan başlar.
 import { expect, type Page, test } from "@playwright/test";
+import { YABANCI_SAYFALAR } from "../diller";
 
 const ORTAK = ["/tr/", "/tr/iletisim/", "/tr/kunye/", "/tr/gizlilik/", "/yok/"];
 const ACIK = [
@@ -35,7 +36,9 @@ const olc = (page: Page) =>
       if (kap.closest(".as-serit, .cz, .as-aygit, .ozellik, form, table, dialog")) return undefined;
       // Alt bilginin dış kabında görünüm düğmesi 9. sütunda üst üste durur; sütunları içindeki gezinti ölçülür.
       if (
-        kap.matches(".as-icindekiler ul, .as-menu, .as-mozaik, .satirlar, .as-altbilgi > .as-sayfa")
+        kap.matches(
+          ".as-icindekiler ul, .as-menu, .as-diller ul, .as-mozaik, .satirlar, .as-altbilgi > .as-sayfa",
+        )
       )
         return undefined;
       const kutu = kap.getBoundingClientRect();
@@ -71,7 +74,8 @@ for (const width of [1366, 1536, 1920]) {
   test(`${width}: bütün sayfalarda ve alt bilgide ikinci sütun aynı x'te`, async ({ page }) => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width, height: 900 });
-    const yollar = test.info().project.name === "acik" ? [...ORTAK, ...ACIK] : ORTAK;
+    const yollar =
+      test.info().project.name === "acik" ? [...ORTAK, ...ACIK] : [...ORTAK, ...YABANCI_SAYFALAR];
     for (const yol of yollar) {
       await page.goto(yol);
       await page.evaluate(() => document.fonts.ready);

@@ -3,37 +3,36 @@
 // konu seçimi, "Lisans ve fiyat" seçilince Lisans formuna bağlantı, "Kullanırken takıldım" seçilince iki ek
 // soru (CSS :has). Betik kapalıyken ek sorular hep açıktır: `?konu=` okunamaz.
 import Alan from "@asders/tarz/astro/Alan.astro";
-import { ceviri } from "../../i18n";
-import { cizelge, type Dil } from "../../lib/site";
+import { urunSozleri } from "../../i18n";
+import { adres, type Dil } from "../../lib/adres";
 
 interface Props {
   dil: Dil;
 }
 
 const { dil } = Astro.props;
-const i = ceviri(dil).cizelge.iletisim;
-const ek = ceviri(dil).iletisim;
+const i = urunSozleri(dil).iletisim;
 const k = i.konular;
 // Değerler Worker'ın tanıdıklarıdır (worker/core/mesaj.ts).
 const konular: [string, string][] = [
   ["", k[""]],
   ["lisans", k.lisans],
-  ["uyar", ek.urunKonulari.uyar],
+  ["uyar", k.uyar],
   ["takildim", k.takildim],
-  ["cizelge", ek.urunKonulari.cizelge],
+  ["cizelge", k.cizelge],
   ["tahta", k.tahta],
   ["baska", k.baska],
 ];
 const yerler = Object.entries(i.takildim.yerler);
 /** Seçilen konuda mesaja ne yazılacağı. */
-const ipuclari = Object.entries(ek.ne.urun);
+const ipuclari = Object.entries(i.ipuclari);
 ---
-<p class="donus" data-donus hidden><a class="as-baglanti--tek" href={cizelge.adres}>{ek.donus}</a></p>
+<p class="donus" data-donus hidden><a class="as-baglanti--tek" href={adres(dil, "cizelge/")}>{i.donus}</a></p>
 <Alan ad="konu" kimlik="iletisim-konu" etiket={i.konu} tur="secim" secenekler={konular} denetim="metin" bos={i.konuHatasi} />
 {ipuclari.map(([konu, cumle]) => (<p class="konu-ipucu" data-ipucu={konu}>{cumle}</p>))}
 <p class="lisans-notu">
   {i.lisansNotu}
-  <a class="as-baglanti--tek" href={`/${dil}/cizelge/lisans/#yaz`}>{i.lisansBaglantisi}</a>
+  <a class="as-baglanti--tek" href={adres(dil, "cizelge/lisans/#yaz")}>{i.lisansBaglantisi}</a>
 </p>
 <div class="takildim as-yigin">
   <Alan ad="nerede" kimlik="iletisim-nerede" etiket={i.takildim.nerede} tur="secim" secenekler={yerler} />

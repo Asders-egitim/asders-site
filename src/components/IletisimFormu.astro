@@ -7,10 +7,11 @@ import KonuAlanlari from "virtual:urun/konu-alanlari";
 import Alan from "@asders/tarz/astro/Alan.astro";
 import FormKabugu from "@asders/tarz/astro/FormKabugu.astro";
 import { EN_UZUN_MESAJ } from "@asders/tarz/form/denetim";
-import { ceviri } from "../i18n";
+import { ceviri, urunSozleri } from "../i18n";
 import { formDurumlari } from "../i18n/durumlar";
+import { adres } from "../lib/adres";
 import { siteAnahtari } from "../lib/form-bayragi";
-import { cizelgeAcik, type Dil, eposta, epostaIle } from "../lib/site";
+import { type Dil, eposta, epostaIle, urunAcik } from "../lib/site";
 import HaberKonusu from "./HaberKonusu.astro";
 
 interface Props {
@@ -20,23 +21,25 @@ interface Props {
 const { dil } = Astro.props;
 const t = ceviri(dil).iletisim.form;
 const h = t.hata;
-const cizelge = ceviri(dil).cizelge.iletisim;
+const cizelge = urunAcik(dil) && urunSozleri(dil).iletisim;
 const durumlar = formDurumlari({
   form: t,
   tesekkur: t.tesekkur,
   eposta,
   adresBos: h.iletisimBos,
   adresYanlis: h.iletisimYanlis,
-  ek: cizelgeAcik ? [["gecersiz-konu", cizelge.konuHatasi, false]] : [],
+  ek: cizelge ? [["gecersiz-konu", cizelge.konuHatasi, false]] : [],
 });
 // Yardım sözü yalnız "takıldım" konusunda görünür (KonuAlanlari.astro).
-const mesajYardimi = cizelgeAcik ? { yardim: cizelge.takildim.mesajYardim } : {};
+const mesajYardimi = cizelge ? { yardim: cizelge.takildim.mesajYardim } : {};
 const metinler = {
   dugme: t.dugme,
   gonderiliyor: t.gonderiliyor,
   denetimBekleniyor: t.denetimBekleniyor,
   denetimTamamlanmadi: t.denetimTamamlanmadi,
   balKovasi: t.balKovasi,
+  robotYeri: t.robotYeri,
+  ozet: t.ozet,
   jsGerekli: epostaIle(t.jsGerekli),
 };
 const yedek = { eposta, uyari: epostaIle(h.dogrulamaAcilmadi), konu: t.epostaKonusu };
@@ -52,8 +55,8 @@ const yedek = { eposta, uyari: epostaIle(h.dogrulamaAcilmadi), konu: t.epostaKon
   metinler={metinler}
   yedek={yedek}
 >
-  <KonuAlanlari dil={dil} />
-  {!cizelgeAcik && <HaberKonusu konu={t.konuAdi} ad={t.haberKonusu} mesaj={t.mesajIstegeBagli} />}
+  {cizelge && <KonuAlanlari dil={dil} />}
+  {!cizelge && <HaberKonusu konu={t.konuAdi} ad={t.haberKonusu} mesaj={t.mesajIstegeBagli} />}
   <Alan ad="ad" kimlik="iletisim-ad" etiket={t.ad} otomatik="name" denetim="metin" bos={h.ad} enUzun={100} />
   <Alan ad="kurum" kimlik="iletisim-kurum" etiket={t.kurum} otomatik="organization" enUzun={150} />
   <Alan
@@ -71,6 +74,6 @@ const yedek = { eposta, uyari: epostaIle(h.dogrulamaAcilmadi), konu: t.epostaKon
   <Alan ad="mesaj" kimlik="iletisim-mesaj" etiket={t.mesaj} tur="textarea" {...mesajYardimi} denetim="metin" bos={h.mesaj} enUzun={EN_UZUN_MESAJ} sinirSozu={t.sinir} />
   <p class="soz-bag">
     <span>{t.bilgi}</span>
-    <a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.gizlilik}</a>
+    <a class="as-baglanti--tek" href={adres(dil, "gizlilik/")}>{t.gizlilik}</a>
   </p>
 </FormKabugu>

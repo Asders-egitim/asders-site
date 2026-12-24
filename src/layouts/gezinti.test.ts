@@ -58,18 +58,35 @@ describe("alt bilgi", () => {
 });
 
 describe("dil bağlantıları", () => {
-  it("tek dil varken ya da sayfanın karşılığı yokken çizilmez", () => {
-    expect(dilBaglari(["tr"], "tr", "iletisim/")).toEqual([]);
-    expect(dilBaglari(["tr", "tr"], "tr")).toEqual([]);
+  it("tek dildeki ya da karşılığı olmayan sayfada çizilmez", () => {
+    expect(dilBaglari("tr", "tarz/")).toEqual([]);
+    expect(dilBaglari("tr", "cizelge/", ["tr"])).toEqual([]);
+    expect(dilBaglari("en")).toEqual([]);
   });
 
-  it("birden çok dilde aynı sayfanın karşılığına gider, bulunulan dil işaretlidir", () => {
-    expect(dilBaglari(["tr", "tr"], "tr", "iletisim/")[0]).toEqual({
-      kisa: "TR",
-      ad: "Türkçe",
-      href: "/tr/iletisim/",
-      hreflang: "tr",
-      acik: true,
-    });
+  it("aynı sayfanın karşılığına gider, bulunulan dil işaretlidir", () => {
+    const baglar = dilBaglari("en", "iletisim/");
+    expect(baglar.map((b) => [b.kisa, b.ad, b.href, b.acik])).toEqual([
+      ["TR", "Türkçe", "/tr/iletisim/", false],
+      ["EN", "English", "/en/contact/", true],
+      ["DE", "Deutsch", "/de/kontakt/", false],
+    ]);
+  });
+});
+
+describe("İngilizce ve Almanca gezinti", () => {
+  it("adresler ve adlar o dildedir; ürün sayfasına bağlanmaz", () => {
+    expect(genelSatir("en", false).menu.map((m) => [m.ad, m.href])).toEqual([
+      ["Products", "/en/#urunler"],
+      ["Who we are", "/en/#biz"],
+      ["Contact", "/en/contact/"],
+    ]);
+    const [urun, asders] = altBilgiSutunlari("de", false);
+    expect(adresler(urun?.baglantilar ?? [])).toEqual([undefined]);
+    expect(adresler(asders?.baglantilar ?? [])).toEqual([
+      "/de/#biz",
+      "/de/impressum/",
+      "/de/datenschutz/",
+    ]);
   });
 });

@@ -1,7 +1,7 @@
 ---
 // İç sayfalardaki "Tarayıcıda aç" (dokunmatikte "Bağlantıyı kendinize gönderin") ve altında ne olduğunu, deneme süresinin
 // ne zaman başladığını söyleyen satırlar.
-import { ceviri } from "../../../i18n";
+import { urunSozleri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
 import TarayicidaAc from "../ana/TarayicidaAc.astro";
 
@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { dil, sureNotu = true } = Astro.props;
-const t = ceviri(dil).cizelge;
+const t = urunSozleri(dil);
 ---
 <div class="ic-dene">
   <TarayicidaAc dil={dil} birincil />

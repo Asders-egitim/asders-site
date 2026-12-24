@@ -49,12 +49,16 @@ export function asilaYonlendir(hedef: string, alanAdi: string): Response {
 }
 
 /** Yönlendirme yanıtı; hedef göreli yol olmalı (açık yönlendirme yok), öntanımlı 303 (POST sonrası GET). */
-export function yonlendir(hedef: string, durum: 301 | 302 | 303 | 307 | 308 = 303): Response {
+export function yonlendir(
+  hedef: string,
+  durum: 301 | 302 | 303 | 307 | 308 = 303,
+  ekBasliklar: Record<string, string> = {},
+): Response {
   if (!hedef.startsWith("/") || hedef.startsWith("//")) {
     throw new Error(`yönlendirme hedefi göreli bir yol olmalı: ${hedef}`);
   }
   return new Response(null, {
     status: durum,
-    headers: { location: hedef, "cache-control": "no-store" },
+    headers: { location: hedef, "cache-control": "no-store", ...ekBasliklar },
   });
 }

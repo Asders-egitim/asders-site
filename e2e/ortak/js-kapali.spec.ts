@@ -49,12 +49,29 @@ test("tarz sayfasına hiçbir bağlantı yoktur", async ({ page }) => {
   await expect(page.locator('a[href="/tr/tarz/"]')).toHaveCount(0);
 });
 
-test("kök adres 301 ile /tr/ sayfasına gider", async ({ page, request }) => {
-  const yanit = await request.get("/", { maxRedirects: 0 });
-  expect(yanit.status()).toBe(301);
-  expect(yanit.headers().location).toBe("/tr/");
-  await page.goto("/");
-  await expect(page).toHaveURL("/tr/");
+test("kök adres tarayıcının diline 302 ile gider; Türkçe listede varsa hep Türkçe", async ({
+  browser,
+  request,
+}) => {
+  for (const [baslik, hedef] of [
+    ["tr-TR,tr;q=0.9", "/tr/"],
+    ["en-GB,en;q=0.9,tr;q=0.3", "/tr/"],
+    ["de-DE,de;q=0.9,en;q=0.8", "/de/"],
+    ["fr-FR", "/en/"],
+  ] as const) {
+    const yanit = await request.get("/", {
+      maxRedirects: 0,
+      headers: { "accept-language": baslik },
+    });
+    expect(yanit.status()).toBe(302);
+    expect(yanit.headers().location, baslik).toBe(hedef);
+    expect(yanit.headers().vary).toContain("Accept-Language");
+  }
+  const baglam = await browser.newContext({ locale: "de-AT" });
+  const sayfa = await baglam.newPage();
+  await sayfa.goto(test.info().project.use.baseURL ?? "");
+  await expect(sayfa).toHaveURL(/\/de\/$/);
+  await baglam.close();
 });
 
 test("404 sayfası başlıkla ve ana sayfa bağlantısıyla döner", async ({ page }) => {

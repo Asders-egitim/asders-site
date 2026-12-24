@@ -5,14 +5,16 @@
 interface Props {
   /** `yol`: sayfa içi çapa ("#kurulum"). */
   baglar: readonly { yol: string; ad: string }[];
+  /** Listenin adı, sayfanın dilinde. */
+  baslik: string;
   kimlik?: string;
   class?: string;
 }
 
-const { baglar, kimlik = "icindekiler", class: sinif } = Astro.props;
+const { baglar, baslik, kimlik = "icindekiler", class: sinif } = Astro.props;
 ---
 <nav class:list={["as-icindekiler", sinif]} id={kimlik} aria-labelledby={`${kimlik}-baslik`}>
-  <p class="as-icindekiler__baslik" id={`${kimlik}-baslik`}>Bu sayfada</p>
+  <p class="as-icindekiler__baslik" id={`${kimlik}-baslik`}>{baslik}</p>
   <ul>
     {baglar.map((b) => (<li><a href={b.yol}>{b.ad}</a></li>))}
   </ul>

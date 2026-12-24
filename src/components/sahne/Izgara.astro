@@ -1,5 +1,5 @@
 ---
-// Örneğin ızgarası (satır = sınıf, sütun = gün × ders saati): altı günün tek tablosu; kaç gün görüneceğini
+// Örneğin ızgarası (satır = sınıf, sütun = gün × ders saati): haftanın tek tablosu; kaç gün görüneceğini
 // öndeki cihazın genişliği seçer (src/demo/gunler.ts). Her saatin gözü ve kartı kalıcıdır: betik yalnız yazısını
 // değiştirir, iki saatlik dersin ikinci gözü örtülür. Betiksiz hâl aynı haftanın ilk günleridir.
 import { YARIM_HAFTA } from "../../demo/ayna-cizim";
@@ -7,15 +7,18 @@ import { gozdeki } from "../../demo/cekirdek/kurallar";
 import type { Durum } from "../../demo/cekirdek/tipler";
 import { ARA, BASLANGICLAR, GUNDEKI_SAAT } from "../../demo/cekirdek/veri";
 import { kimlik } from "../../demo/kimlik";
-import { demoTr as t } from "../../i18n/tr/cizelge/demo";
+import { demo } from "../../i18n/demo";
+import type { Dil } from "../../lib/adres";
 import Goz from "./Goz.astro";
 import Sutunlar from "./Sutunlar.astro";
 
 interface Props {
+  dil: Dil;
   hafta: Durum;
 }
 
-const { hafta } = Astro.props;
+const { dil, hafta } = Astro.props;
+const t = demo(dil);
 const gunler = Array.from({ length: hafta.gunSayisi }, (_, gun) => gun);
 const saatler = Array.from({ length: GUNDEKI_SAAT }, (_, saat) => saat);
 const gizli = (gun: number) => gun >= YARIM_HAFTA;
@@ -65,7 +68,7 @@ const tek = (gun: number) => (gun % 2 === 1 ? "" : undefined);
             saatler.map((saat) => (
               <>
                 {saat === ARA && <td class="cz-ara" data-gun={gun} hidden={gizli(gun)} aria-hidden="true" />}
-                <Goz hafta={hafta} sinif={sinif.id} yer={{ gun, saat }} />
+                <Goz dil={dil} hafta={hafta} sinif={sinif.id} yer={{ gun, saat }} />
               </>
             )),
           )}

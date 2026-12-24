@@ -11,6 +11,12 @@ describe("htmlYazimi", () => {
     );
   });
 
+  it("Almanca “E-Mail” de bölünmez; bağlantı adında aynen kalır", () => {
+    expect(htmlYazimi("<p>per E-Mail</p><a>E-Mail</a>")).toBe(
+      `<p>per E-${WJ}Mail</p><a>E-Mail</a>`,
+    );
+  });
+
   it("ürün adı yazıda, bağlantıda ve düğmede bölünmez; nitelikte aynen kalır", () => {
     expect(
       htmlYazimi('<h1>ASDers Çizelge</h1><a title="ASDers Çizelge">ASDers Çizelge’yi açın</a>'),

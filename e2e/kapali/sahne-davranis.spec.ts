@@ -722,8 +722,13 @@ for (const px of [24, 32]) {
           tasma: document.documentElement.scrollWidth - en,
           kesik: yazili
             .filter((e) => {
+              // Yalnız kendi yazısı: içindeki görünmez ad ("DE, Deutsch") ayrı kutudadır.
               const alan = document.createRange();
-              alan.selectNodeContents(e);
+              const yazilar = [...e.childNodes].filter(
+                (n) => n.nodeType === 3 && n.textContent?.trim(),
+              );
+              alan.setStartBefore(yazilar[0] as Node);
+              alan.setEndAfter(yazilar.at(-1) as Node);
               const y = alan.getBoundingClientRect();
               const k = (
                 e.closest(".cz-kart, button, .cz, .as-serit__slayt") ?? document.body

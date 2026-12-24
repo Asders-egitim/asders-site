@@ -1,5 +1,5 @@
 // DOM kenarının ortak durumu: ögeleri bulur, gözleri yerleriyle eşler.
-import type { Kip } from "../i18n/tr/cizelge/demo";
+import type { Kip } from "../i18n/demo-ortak";
 import type { Yayin } from "./ayna-cizim";
 import { type Gecmis, gecmisKur } from "./cekirdek/gecmis";
 import type { Durum, Yer } from "./cekirdek/tipler";

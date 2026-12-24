@@ -1,14 +1,15 @@
 // Küçük görünüşler ve telefondaki öğretmen haftası: çekirdeğin yayınını yazar, kendileri bir şey değiştirmez.
 // Gözler kalıcıdır; yalnız yazıları ve renkleri değişir. Canlı bölgeleri yoktur: ne olduğunu çekirdek duyurur.
-import { demoTr } from "../i18n/tr/cizelge/demo";
-import { aynaGozleri, YARIM_HAFTA, type Yayin, yarimBasi } from "./ayna-cizim";
+
+import { aynaGozleri, YARIM_HAFTA, type Yayin } from "./ayna-cizim";
 import { ogretmenBul, ogretmenProgrami } from "./cekirdek/program";
 import { yaz } from "./sahne";
+import { soz } from "./soz";
 
 /** Bir küçük ızgara: ekran ve tablet yarım haftayı, telefon tek günü gösterir. */
-function izgarayaYaz(kok: HTMLElement, { hafta, gun, elde }: Yayin): void {
+function izgarayaYaz(kok: HTMLElement, { hafta, gun, ilkGun: sayfa, elde }: Yayin): void {
   const tek = kok.dataset.aynaGun === "1";
-  const ilkGun = tek ? gun : yarimBasi(gun);
+  const ilkGun = tek ? gun : sayfa;
   const gozler = aynaGozleri(hafta, ilkGun, tek ? 1 : YARIM_HAFTA);
   for (const [i, oge] of kok.querySelectorAll<HTMLElement>("[data-ayna-goz]").entries()) {
     const goz = gozler[i];
@@ -19,7 +20,7 @@ function izgarayaYaz(kok: HTMLElement, { hafta, gun, elde }: Yayin): void {
     yaz(oge, goz?.ders?.ogretmen.soyad ?? "");
   }
   for (const [i, oge] of kok.querySelectorAll("[data-ayna-gunu]").entries()) {
-    yaz(oge, demoTr.gunler[ilkGun + i] ?? "");
+    yaz(oge, soz.gunler[ilkGun + i] ?? "");
   }
 }
 
@@ -30,7 +31,7 @@ function haftayaYaz(kok: HTMLElement, { hafta, ogretmen, elde }: Yayin): void {
   for (const [secici, metin] of [
     ["[data-kod]", kisi.kod],
     ["[data-ad]", kisi.ad],
-    ["[data-brans]", demoTr.telefon.brans(kisi.brans)],
+    ["[data-brans]", soz.telefon.brans(kisi.brans)],
   ] as const) {
     const oge = kok.querySelector(secici);
     if (oge) {
@@ -46,12 +47,12 @@ function haftayaYaz(kok: HTMLElement, { hafta, ogretmen, elde }: Yayin): void {
         const ders = document.createElement("span");
         ders.dataset.ders = id;
         ders.toggleAttribute("data-elde", id === elde);
-        ders.textContent = demoTr.telefon.ders(saat, sinif.ad);
+        ders.textContent = soz.telefon.ders(saat, sinif.ad);
         return ders;
       }),
     );
     if (gun?.dersler.length === 0) {
-      satir.textContent = gun.kapali ? demoTr.telefon.kapali : demoTr.telefon.dersYok;
+      satir.textContent = gun.kapali ? soz.telefon.kapali : soz.telefon.dersYok;
     }
   }
 }
@@ -63,7 +64,7 @@ export function aynalariBagla(kok: HTMLElement): (yayin: Yayin) => void {
   const haftalar = [...kok.querySelectorAll<HTMLElement>("[data-hafta]")];
   return (yayin) => {
     for (const oge of durumlar) {
-      yaz(oge, yayin.diziliyor ? demoTr.uygulama.diziliyor : demoTr.uygulama.hazir);
+      yaz(oge, yayin.diziliyor ? soz.uygulama.diziliyor : soz.uygulama.hazir);
       oge.toggleAttribute("data-diziliyor", yayin.diziliyor);
     }
     for (const oge of izgaralar) {

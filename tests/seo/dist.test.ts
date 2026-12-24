@@ -18,6 +18,15 @@ const site = JSON.parse(readFileSync(join(KOK, "site.config.json"), "utf8")) as 
 };
 const ORIGIN = `https://${site.alanAdi}`;
 
+/** Marka sayfalarının dildeki adresleri: dizine girenler ve girmeyenler. */
+const MARKA = {
+  tr: { acik: ["", "iletisim/"], kapali: ["kunye/", "gizlilik/", "tarz/"] },
+  en: { acik: ["", "contact/"], kapali: ["legal-notice/", "privacy/"] },
+  de: { acik: ["", "kontakt/"], kapali: ["impressum/", "datenschutz/"] },
+};
+/** Bugün yalnız Türkçe olanlar (site.config.json `cizelgeDilleri`). */
+const URUN = /^tr\/(cizelge|rehber)\//;
+
 function esik(anahtar: string): number {
   const metin = readFileSync(join(KOK, ".kapi-esikler.toml"), "utf8");
   const eslesme = new RegExp(`^${anahtar}\\s*=\\s*(\\d+)\\s*$`, "m").exec(metin);
@@ -55,6 +64,10 @@ function etiketler(html: string, ad: string): Record<string, string>[] {
 
 const meta = (html: string, anahtar: "name" | "property", deger: string): string | undefined =>
   etiketler(html, "meta").find((m) => m[anahtar] === deger)?.content;
+/** hreflang bağlantıları, sayfadaki sırayla. */
+const karsiliklar = (html: string) =>
+  etiketler(html, "link").filter((l) => l.rel === "alternate" && l.hreflang);
+const OG_YEREL: Record<string, string> = { tr: "tr_TR", en: "en_GB", de: "de_DE" };
 const noindex = (html: string): boolean => (meta(html, "name", "robots") ?? "").includes("noindex");
 const baslik = (html: string): string | undefined =>
   /<title>([^<]*)<\/title>/i.exec(html)?.[1] === undefined
@@ -101,13 +114,13 @@ function denetle(DIST: string) {
     });
 
     it("her dil için ana sayfa ve iletişim dizinlenir; Künye, Gizlilik ve Tarz noindex", () => {
-      for (const dil of site.diller) {
-        for (const yol of ["", "iletisim/"]) {
+      for (const [dil, { acik, kapali }] of Object.entries(MARKA)) {
+        for (const yol of acik) {
           expect(indekslenen.map(yolu), `${dil}/${yol} yok ya da noindex`).toContain(
             `${dil}/${yol}`,
           );
         }
-        for (const yol of ["kunye/", "gizlilik/", "tarz/"]) {
+        for (const yol of kapali) {
           expect(noindexSayfalar.map(yolu), `${dil}/${yol} noindex değil`).toContain(
             `${dil}/${yol}`,
           );
@@ -131,22 +144,18 @@ function denetle(DIST: string) {
         expect(a?.length ?? 0, "description çok uzun").toBeLessThanOrEqual(esik("seo_aciklama"));
       });
 
-      it(`${ad}: canonical kendi adresi; hreflang tüm diller + x-default ve hedefleri var`, () => {
+      it(`${ad}: canonical kendi adresi; hreflang sayfanın dilleri + x-default`, () => {
         const kanonik = etiketler(html, "link").find((l) => l.rel === "canonical")?.href;
         expect(kanonik, "canonical yok").toBe(`${ORIGIN}/${ad}`);
-        const alt = etiketler(html, "link").filter((l) => l.rel === "alternate" && l.hreflang);
-        const diller = alt.map((l) => l.hreflang);
-        for (const dil of [...site.diller, "x-default"])
-          expect(diller, `hreflang ${dil} yok`).toContain(dil);
-        for (const l of alt) {
-          const hedef = (l.href ?? "").replace(`${ORIGIN}/`, "");
-          expect(
-            existsSync(join(DIST, hedef, "index.html")),
-            `hreflang hedefi yok: ${l.href}`,
-          ).toBe(true);
-        }
-        const varsayilan = alt.find((l) => l.hreflang === "x-default")?.href;
-        expect(varsayilan, "x-default ana dili göstermeli").toContain(`/${site.anaDil}/`);
+        const alt = karsiliklar(html);
+        const diller = URUN.test(ad) ? ["tr"] : site.diller;
+        expect(alt.map((l) => l.hreflang)).toEqual([...diller, "x-default"]);
+        const ingilizce = alt.find((l) => l.hreflang === "en")?.href ?? kanonik;
+        const ana = /^[a-z]{2}\/$/.test(ad);
+        expect(alt.at(-1)?.href, "x-default: ana sayfada kök, öbürlerinde İngilizcesi").toBe(
+          ana ? `${ORIGIN}/` : ingilizce,
+        );
+        expect(meta(html, "property", "og:locale")).toBe(OG_YEREL[ad.slice(0, 2)]);
       });
 
       it(`${ad}: Open Graph, Twitter ve og:image dosyası`, () => {
@@ -174,6 +183,24 @@ function denetle(DIST: string) {
         }
       });
     }
+  });
+
+  it("hreflang karşılıklıdır: hedef var, o dilde ve aynı listeyi taşır (dizine girmeyen sayfalarda da)", () => {
+    const ciftler = (html: string) => karsiliklar(html).map((l) => `${l.hreflang} ${l.href}`);
+    let sayi = 0;
+    for (const dosya of sayfalar) {
+      const html = okuHtml(dosya);
+      // x-default dillerden birinin adresi ya da dili seçen köktür.
+      for (const l of karsiliklar(html).filter((k) => k.hreflang !== "x-default")) {
+        const hedef = join(DIST, (l.href ?? "").replace(`${ORIGIN}/`, ""), "index.html");
+        expect(existsSync(hedef), `hreflang hedefi yok: ${l.href}`).toBe(true);
+        const karsi = okuHtml(hedef);
+        expect(karsi, l.href).toContain(`<html lang="${l.hreflang}"`);
+        expect(ciftler(karsi), l.href).toEqual(ciftler(html));
+        sayi += 1;
+      }
+    }
+    expect(sayi).toBeGreaterThanOrEqual(4 * 3 * 3);
   });
 
   describe("sitemap.xml ve robots.txt", () => {

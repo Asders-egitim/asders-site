@@ -1,0 +1,36 @@
+/* Uygulama ekranının İngilizce ve Almanca ince ayarı (ADR 0017): sözler Türkçesinden uzundur. cz-kabuk.css'ten sonra gelir. */
+
+/* "Mon–Wed" okların arasına sığsın. */
+@container cz (min-width: 38rem) {
+  .cz:lang(en) .cz-gunler > b {
+    min-width: 5.5rem;
+  }
+}
+
+/* Almanca "Stundenplan erstellen" telefonda iki satırdır; uzun sözcüğe yer kalır. */
+@container cz (max-width: 37.99rem) {
+  .cz:lang(de) :is(.cz-ana, .cz-vazgec) {
+    padding-inline: 0.375rem;
+  }
+}
+
+/* 360 px'te "Lehrkräfte" sekmesi sığmaz: sıradakiler gibi görünmez. */
+@container cz (max-width: 18.75rem) {
+  .cz:lang(de) .cz-sekmeler li:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+/* Almanca düğmeler uzundur: dar ekranda ve tablette "Rückgängig" telefondaki gibi simgedir (adı `aria-label`da), söze yer kalır. */
+@container cz (max-width: 48rem) {
+  .cz:lang(de) .cz-geri > span {
+    display: none;
+  }
+}
+
+/* 320 px'te yazı iki katına çıkınca düğmenin uzun sözcüğü bölünür, kutudan taşmaz. */
+@container cz (max-width: 10rem) {
+  .cz:lang(de) :is(.cz-ana, .cz-vazgec) {
+    overflow-wrap: anywhere;
+  }
+}

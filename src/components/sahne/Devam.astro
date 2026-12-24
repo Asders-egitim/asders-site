@@ -4,14 +4,17 @@
 import { YARIM_HAFTA } from "../../demo/ayna-cizim";
 import { SOLUK_SINIFLAR, solukDers } from "../../demo/cekirdek/devam";
 import { ARA, BLOK, GUNDEKI_SAAT } from "../../demo/cekirdek/veri";
-import { demoTr as t } from "../../i18n/tr/cizelge/demo";
+import { demo } from "../../i18n/demo";
+import type { Dil } from "../../lib/adres";
 import Sutunlar from "./Sutunlar.astro";
 
 interface Props {
+  dil: Dil;
   gunSayisi: number;
 }
 
-const { gunSayisi } = Astro.props;
+const { dil, gunSayisi } = Astro.props;
+const t = demo(dil);
 const gozler = (satir: number) =>
   Array.from({ length: gunSayisi * GUNDEKI_SAAT }, (_, i) => {
     const [gun, saat] = [Math.floor(i / GUNDEKI_SAAT), i % GUNDEKI_SAAT];
@@ -23,10 +26,10 @@ const gozler = (satir: number) =>
     <Sutunlar gunSayisi={gunSayisi} />
     <tbody>
       {
-        SOLUK_SINIFLAR.map(({ ad, renk, derslik }, satir) => (
+        SOLUK_SINIFLAR.map(({ renk, derslik }, satir) => (
           <tr>
             <th scope="row" class="cz-satir-basi">
-              <span class="cz-nokta" data-renk={renk} />{t.telefon.kisaSinif(ad)}
+              <span class="cz-nokta" data-renk={renk} />{t.telefon.kisaSinif(t.solukSiniflar[satir] ?? "")}
               <span class="cz-derslik">{t.uygulama.derslik(derslik)}</span>
             </th>
             {gozler(satir).map(({ gun, saat, ders, ortulu }) => (
@@ -34,7 +37,7 @@ const gozler = (satir: number) =>
                 {saat === ARA && <td class="cz-ara" data-gun={gun} hidden={gun >= YARIM_HAFTA} />}
                 {!ortulu && (
                   <td colspan={ders && BLOK} data-gun={gun} data-ilk={saat === 0 ? "" : undefined} data-tek={gun % 2 === 1 ? "" : undefined} hidden={gun >= YARIM_HAFTA}>
-                    {ders && <span class="cz-kart" data-renk={ders.renk}><b>{ders.soyad}</b><span>{t.kisaltma(ders.brans)}</span></span>}
+                    {ders && <span class="cz-kart" data-renk={ders.renk}><b>{ders.soyad}</b><span>{t.kisaltma(t.bransAdi(ders.brans))}</span></span>}
                   </td>
                 )}
               </>

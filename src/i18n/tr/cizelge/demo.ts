@@ -1,19 +1,11 @@
 // Sahnenin bütün sözleri. Sunucu (components/sahne) ve tarayıcı (src/demo/) aynı tabloyu okur. `uygulama`
 // (demo-uygulama.ts) ASDers Çizelge'nin ekranında yazdığı gibidir; `site` çerçevenin dışında sitenin kendi sesidir;
 // `okuyucu` yalnız ekran okuyucuya gider.
+import { SOLUK_SINIFLAR } from "../../../demo/cekirdek/devam";
+import { baslangicHaftasi } from "../../../demo/cekirdek/diz";
 import type { Ders, Yer } from "../../../demo/cekirdek/tipler";
-import {
-  dersYeri,
-  gunAdi,
-  gunler,
-  gunlerKisa,
-  type Kip,
-  type Ret,
-  uygulama,
-  yerAdi,
-} from "./demo-uygulama";
-
-export type { Kip };
+import { okunanDers, type Ret } from "../../demo-ortak";
+import { dersYeri, gunAdi, gunler, gunlerKisa, uygulama, yerAdi } from "./demo-uygulama";
 
 /** Üç sınıfın ortak ilk sözü; telefonda yazılmaz: "Say A", "Eşit Ağırlık". */
 const SINIF_KOLU = "Mezun ";
@@ -75,7 +67,7 @@ const site = {
     tablet: "Tableti öne al",
     telefon: "Telefonu öne al",
   },
-} as const;
+};
 
 /** Gözün erişilebilir adı; ders eldeyken sonuna orada ne olacağı eklenir ("konabilir", "konamaz: …"). */
 function gozAdi(yer: Yer, ders?: Ders, sonuc?: string): string {
@@ -84,10 +76,6 @@ function gozAdi(yer: Yer, ders?: Ders, sonuc?: string): string {
     : `Boş, ${yerAdi(yer)}`;
   return sonuc ? `${ad}, ${sonuc}` : ad;
 }
-
-/** Duyuruda öğretmen kısa adıyla değil tam adıyla söylenir. */
-const okunanDers = ({ sinif, ogretmen }: Ders): string =>
-  `${ogretmen.ad}, ${ogretmen.brans}, ${sinif.ad}`;
 
 const okuyucu = {
   gozAdi,
@@ -121,6 +109,11 @@ const okuyucu = {
 };
 
 export const demoTr = {
+  /** Sayfanın açıldığı dizilmiş hafta; sınıf ve branş adları da bu dildedir. */
+  hafta: baslangicHaftasi,
+  /** Izgaranın altındaki soluk satırların sınıfları ve branşları. */
+  solukSiniflar: SOLUK_SINIFLAR.map((s): string => s.ad),
+  bransAdi: (brans: string): string => brans,
   gunler,
   gunlerKisa,
   yerAdi,
@@ -140,3 +133,6 @@ export const demoTr = {
     kapali: "Kapalı",
   },
 };
+
+/** Öbür dillerin sahnesi aynı anahtarları doldurur (src/i18n/demo.ts). */
+export type Demo = typeof demoTr;

@@ -1,8 +1,9 @@
 // Geri alma ve odak: basılan düğme ya da odaktaki göz yok olabilir; odak hiçbir zaman sayfanın başına düşmez.
-import { demoTr } from "../i18n/tr/cizelge/demo";
+
 import { degisenler, geriAl } from "./cekirdek/gecmis";
 import { duyur } from "./cubuk";
 import type { Sahne } from "./sahne";
+import { soz } from "./soz";
 import { haftayiGoster, vazgec } from "./tasima";
 
 /** Izgaranın Tab durağı; düğme yok olunca odak oraya geçer. */
@@ -21,5 +22,5 @@ export function geriDon(sahne: Sahne): void {
     return;
   }
   haftayiGoster(sahne, yeni, degisenler(sahne.gecmis.simdi, yeni.simdi));
-  duyur(sahne, demoTr.okuyucu.geriAlindi);
+  duyur(sahne, soz.okuyucu.geriAlindi);
 }

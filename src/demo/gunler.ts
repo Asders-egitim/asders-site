@@ -1,14 +1,16 @@
 // Izgarada görünen günler: ekranda ve tablette yarım hafta, telefonda tek gün. Kaç gün görüneceğini CSS söyler
 // (`--cz-gun`, kap sorgusu); betik yalnız okur, günleri gösterir ve sayfayı çevirir.
-import { demoTr } from "../i18n/tr/cizelge/demo";
-import { gunGorunur, ortulu, parca, type Sahne, yaz } from "./sahne";
 
-const GUN_SAYISI = 6;
+import { sayfaBasi } from "./ayna-cizim";
+import { gunGorunur, ortulu, parca, type Sahne, yaz } from "./sahne";
+import { soz } from "./soz";
+
+const gunSayisi = (sahne: Sahne): number => sahne.gecmis.simdi.gunSayisi;
 
 const sonGun = ({ ilkGun, gunAdedi }: Sahne): number => ilkGun + gunAdedi - 1;
 
 function oklariYaz(sahne: Sahne): void {
-  const { onceki, sonraki } = demoTr.uygulama;
+  const { onceki, sonraki } = soz.uygulama;
   const tur = sahne.gunAdedi === 1 ? "gun" : "yarim";
   const geri = parca(sahne, "onceki");
   const ileri = parca(sahne, "sonraki");
@@ -16,7 +18,7 @@ function oklariYaz(sahne: Sahne): void {
   ileri.setAttribute("aria-label", sonraki[tur]);
   // `disabled` değil: son sayfada odak düğmeden düşerdi.
   geri.setAttribute("aria-disabled", `${sahne.ilkGun === 0}`);
-  ileri.setAttribute("aria-disabled", `${sonGun(sahne) >= GUN_SAYISI - 1}`);
+  ileri.setAttribute("aria-disabled", `${sonGun(sahne) >= gunSayisi(sahne) - 1}`);
 }
 
 function gunleriGoster(sahne: Sahne): void {
@@ -25,7 +27,7 @@ function gunleriGoster(sahne: Sahne): void {
   }
   const baslik = sahne.ekran.querySelector("caption");
   if (baslik) {
-    yaz(baslik, demoTr.okuyucu.tablo(sahne.ilkGun, sonGun(sahne)));
+    yaz(baslik, soz.okuyucu.tablo(sahne.ilkGun, sonGun(sahne)));
   }
 }
 
@@ -42,11 +44,13 @@ export function duragiTasi(sahne: Sahne): void {
   }
 }
 
-/** Verilen günü içeren sayfayı gösterir. */
+/** Verilen günü gösterir: zaten görünüyorsa sayfa yerinde kalır. */
 export function gunuGoster(sahne: Sahne, gun: number): void {
   sahne.gun = gun;
-  sahne.ilkGun = Math.floor(gun / sahne.gunAdedi) * sahne.gunAdedi;
-  yaz(parca(sahne, "aralik"), demoTr.uygulama.aralik(sahne.ilkGun, sonGun(sahne)));
+  if (!gunGorunur(sahne, gun)) {
+    sahne.ilkGun = sayfaBasi(gun, sahne.gunAdedi, gunSayisi(sahne));
+  }
+  yaz(parca(sahne, "aralik"), soz.uygulama.aralik(sahne.ilkGun, sonGun(sahne)));
   oklariYaz(sahne);
   gunleriGoster(sahne);
   duragiTasi(sahne);
@@ -54,11 +58,11 @@ export function gunuGoster(sahne: Sahne, gun: number): void {
 
 /** Oklar: bir sayfa geri (-1) ya da ileri (1). Çevrilecek sayfa yoksa false. */
 export function sayfaCevir(sahne: Sahne, yon: -1 | 1): boolean {
-  const gun = sahne.ilkGun + yon * sahne.gunAdedi;
-  if (gun < 0 || gun >= GUN_SAYISI) {
+  if (yon < 0 ? sahne.ilkGun === 0 : sonGun(sahne) >= gunSayisi(sahne) - 1) {
     return false;
   }
-  gunuGoster(sahne, gun);
+  const gun = sahne.ilkGun + yon * sahne.gunAdedi;
+  gunuGoster(sahne, Math.max(gun, 0));
   return true;
 }
 
@@ -67,6 +71,7 @@ export function gorunumuUydur(sahne: Sahne): void {
   const adet = Number(getComputedStyle(sahne.ekran).getPropertyValue("--cz-gun")) || 3;
   if (adet !== sahne.gunAdedi) {
     sahne.gunAdedi = adet;
+    sahne.ilkGun = sayfaBasi(sahne.gun, adet, gunSayisi(sahne));
     gunuGoster(sahne, sahne.gun);
   }
 }

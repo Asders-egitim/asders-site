@@ -1,4 +1,4 @@
-// ASDers Çizelge'nin sözleri: `ceviri(dil).cizelge`. Yalnız birleştirir; metin bu klasördeki dosyalardadır.
+// ASDers Çizelge'nin sözleri: `urunSozleri(dil)`. Yalnız birleştirir; metin bu klasördeki dosyalardadır.
 import { ana } from "./ana";
 import { cerceve } from "./cerceve";
 import { gorseller } from "./gorseller";

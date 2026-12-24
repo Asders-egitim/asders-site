@@ -1,11 +1,12 @@
 // Öndeki cihaz: küçük görünüşe basınca o cihaz öne gelir, öndeki onun yerine küçülür. Durum değişmez; yalnız kasa
 // değişir (CSS `data-onde`), ızgara yeni genişliğe göre günlerini seçer. Geçiş tarayıcınındır (View Transitions).
-import { demoTr } from "../i18n/tr/cizelge/demo";
+
 import { yayinla } from "./ciz";
 import { duyur } from "./cubuk";
 import { hareketVar } from "./gecis";
 import { gorunumuUydur } from "./gunler";
 import type { Sahne } from "./sahne";
+import { soz } from "./soz";
 import { gunDegisti } from "./tasima";
 
 const CIHAZLAR = ["ekran", "tablet", "telefon"] as const;
@@ -46,7 +47,7 @@ export function cihazlariBagla(sahne: Sahne): void {
           // Basılan küçük görünüş kalkar: odak öndeki cihazın ızgarasına geçer.
           odagiTasi(sahne, olay.detail === 0);
         });
-        duyur(sahne, demoTr.okuyucu.onde[cihaz]);
+        duyur(sahne, soz.okuyucu.onde[cihaz]);
       }
     });
   }

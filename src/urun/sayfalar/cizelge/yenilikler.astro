@@ -4,17 +4,17 @@ import Konu from "../../../components/cizelge/ic/Konu.astro";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import Not from "../../../components/Not.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
-import { ceviri } from "../../../i18n";
+import { urunSozleri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { urunUstu } from "../../../layouts/gezinti";
 import { gunAdi } from "../../../lib/metin";
-import { type Dil, dilYollari } from "../../../lib/site";
+import { type Dil, urunYollari } from "../../../lib/site";
 import { bekleyenSurum, surumTarihi, yayinda } from "../../../veri/surum";
 import "../../../styles/cizelge/ic.css";
 
-export const getStaticPaths = dilYollari;
+export const getStaticPaths = urunYollari;
 const dil = Astro.params.dil as Dil;
-const t = ceviri(dil).cizelge;
+const t = urunSozleri(dil);
 const y = t.yenilikler;
 const capa = (ad: string) => ad.replace(".", "-");
 /** Adın yanındaki söz: yayımlanmadıysa bu, yayımlandıysa tarihi. */

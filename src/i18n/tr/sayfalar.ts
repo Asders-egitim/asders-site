@@ -19,6 +19,7 @@ export const kime = {
     "Bu bilgilerden ASDers (Adem Semiz ve Alparslan Semiz) sorumludur. Sorularınızı {eposta} adresine yazın.",
 };
 export const sayfalar = {
+  mesajNereye,
   kunye: {
     seoBaslik: "Künye",
     seoAciklama:
@@ -44,9 +45,6 @@ export const sayfalar = {
     seoBaslik: "Gizlilik",
     seoAciklama:
       "Bu site çerez bırakmaz, ziyaretinizi saymaz. Bize yalnız kendiniz gönderdikleriniz ulaşır: form ya da e-posta. Nereye gittiğini burada anlatıyoruz.",
-    // Ürün sayfaları açıkken aynı sayfa lisans formunu ve uygulamayı da anlatır (tr/cizelge/yasal.ts).
-    acikAciklama:
-      "Ders programınız bize gelmez; bu site çerez bırakmaz. Form ve e-postayla gelenleri ve ASDers Çizelge’nin ağa ne için çıktığını anlatır.",
     icindekiler: "Bu sayfada",
     bolumlerBasligi: "Bölümler",
     soru: "Sorularınız için:",
@@ -75,41 +73,13 @@ export const sayfalar = {
     ],
     tarih: "Bu sayfayı en son Aralık 2026’da güncelledik.",
   },
-  tarz: {
-    seoBaslik: "Tarz",
-    seoAciklama:
-      "Tasarımda uyduğumuz yedi ilke: masa ve kâğıt, renk, yazı, hareket, düzen, söz ve az gören okur.",
-    baslik: "Nasıl tasarlıyoruz: masa ve kâğıt",
-    giris:
-      "Ders programı hazırlayan kişinin önünde bir masa, masanın üstünde kâğıtlar durur. Bilgisayar programlarımızı ve sitemizi bu düzene göre tasarlıyoruz. Bir ürünümüzü kullanan, öbüründe düğmenin yerini yeniden aramasın istiyoruz.",
-    ilkelerBasligi: "Yedi ilke",
-    gorunumBasligi: "Görünüm",
-    gorunum: [
-      {
-        baslik: "Açık renk, koyu renk",
-        cumle:
-          "Sayfalar açık renkle başlar; bilgisayarınızın ya da telefonunuzun renk ayarını kendiliğinden izlemez. “Koyu renk” düğmesine basarsanız koyuya geçer ve seçiminiz tarayıcınızda hatırlanır. Yazdırırken sayfa yine açık renktir.",
-      },
-      {
-        baslik: "Aygıt çerçeveleri",
-        cumle:
-          "Ürünü gösterirken çerçeve, görülen şeyin nerede görüldüğünü söyler: program bilgisayar ekranında hazırlanır, öğretmen PDF’yi telefonunda okur, kâğıt panoya asılır. Koyu görünümde de kâğıt kâğıt kalır.",
-      },
-      {
-        baslik: "Düğme rengi",
-        cumle:
-          "ASDers sayfalarında ana düğme koyudur; ürün sayfalarında ve ürüne götüren düğmede ürünün rengini alır. Bir ekranda dolu renkli tek düğme durur.",
-      },
-    ],
-  },
   yok: {
     seoBaslik: "Sayfa bulunamadı",
     seoAciklama:
       "Aradığınız sayfa bu adreste yok. Bağlantı eski ya da adres eksik olabilir. Ana sayfaya dönebilir ya da bize yazabilirsiniz.",
     baslik: "Bu adreste bir sayfa yok",
     metin: "Bağlantı eski olabilir ya da adres eksik yazılmış olabilir.",
-    // Ürün açıkken doğrudan ürüne, kapalıyken ana sayfadaki Ürünler bölümüne bağlantının sözü.
-    urunAcik: "ASDers Çizelge’yi arıyorsanız ürün sayfasına gidin.",
+    // Ürün kapalıyken ana sayfadaki Ürünler bölümüne bağlantının sözü (açıkken: tr/cizelge/cerceve.ts).
     urun: "ASDers Çizelge’yi arıyorsanız ana sayfadaki Ürünler bölümüne bakın.",
     sayfalarBaslik: "Bu sitedeki sayfalar",
     sayfalar: [
@@ -121,4 +91,33 @@ export const sayfalar = {
     anaSayfa: "Ana sayfaya dön",
     yaz: "Bize yazın",
   },
+};
+
+/** Tarz sayfası yalnız Türkçedir (lib/adres.ts): öbür dillerin sözlerinde yoktur. */
+export const tarz = {
+  seoBaslik: "Tarz",
+  seoAciklama:
+    "Tasarımda uyduğumuz yedi ilke: masa ve kâğıt, renk, yazı, hareket, düzen, söz ve az gören okur.",
+  baslik: "Nasıl tasarlıyoruz: masa ve kâğıt",
+  giris:
+    "Ders programı hazırlayan kişinin önünde bir masa, masanın üstünde kâğıtlar durur. Bilgisayar programlarımızı ve sitemizi bu düzene göre tasarlıyoruz. Bir ürünümüzü kullanan, öbüründe düğmenin yerini yeniden aramasın istiyoruz.",
+  ilkelerBasligi: "Yedi ilke",
+  gorunumBasligi: "Görünüm",
+  gorunum: [
+    {
+      baslik: "Açık renk, koyu renk",
+      cumle:
+        "Sayfalar açık renkle başlar; bilgisayarınızın ya da telefonunuzun renk ayarını kendiliğinden izlemez. “Koyu renk” düğmesine basarsanız koyuya geçer ve seçiminiz tarayıcınızda hatırlanır. Yazdırırken sayfa yine açık renktir.",
+    },
+    {
+      baslik: "Aygıt çerçeveleri",
+      cumle:
+        "Ürünü gösterirken çerçeve, görülen şeyin nerede görüldüğünü söyler: program bilgisayar ekranında hazırlanır, öğretmen PDF’yi telefonunda okur, kâğıt panoya asılır. Koyu görünümde de kâğıt kâğıt kalır.",
+    },
+    {
+      baslik: "Düğme rengi",
+      cumle:
+        "ASDers sayfalarında ana düğme koyudur; ürün sayfalarında ve ürüne götüren düğmede ürünün rengini alır. Bir ekranda dolu renkli tek düğme durur.",
+    },
+  ],
 };

@@ -139,8 +139,3 @@ for (const tema of ["açık", "koyu"]) {
     });
   }
 }
-
-test("dil bağlantısı yok: çevrilen dil yayımlanmadı", async ({ page }) => {
-  await page.goto("/tr/");
-  await expect(page.locator(".as-diller, a[hreflang]")).toHaveCount(0);
-});

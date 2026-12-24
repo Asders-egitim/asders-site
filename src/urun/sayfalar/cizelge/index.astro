@@ -5,17 +5,17 @@ import Gelmedi from "../../../components/cizelge/ana/Gelmedi.astro";
 import IlkEkran from "../../../components/cizelge/ana/IlkEkran.astro";
 import Kagitlar from "../../../components/cizelge/ana/Kagitlar.astro";
 import Sorular from "../../../components/cizelge/ana/Sorular.astro";
-import { ceviri } from "../../../i18n";
+import { urunSozleri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { jsonLd, sayfaUrl, tamBaslik, urunDugumu } from "../../../lib/seo";
-import { cizelge, type Dil, dilYollari, kok, site } from "../../../lib/site";
+import { cizelge, type Dil, kok, site, urunYollari } from "../../../lib/site";
 import "../../../styles/cizelge/ana.css";
 import "../../../styles/cizelge/ana-bolumler.css";
 import "../../../styles/cizelge/ana-ilk.css";
 
-export const getStaticPaths = dilYollari;
+export const getStaticPaths = urunYollari;
 const dil = Astro.params.dil as Dil;
-const t = ceviri(dil).cizelge;
+const t = urunSozleri(dil);
 const a = t.ana;
 const YOL = "cizelge/";
 const veri = jsonLd({

@@ -2,8 +2,9 @@
 // Başka hiçbir yerde alan adı ya da yasal bilgi yazılmaz.
 import { epostaAdresi, type IletisimAyari } from "@asders/tarz/form/kanallar";
 import yapilandirma from "../../site.config.json";
+import type { Dil } from "./adres";
 
-export type Dil = "tr";
+export type { Dil } from "./adres";
 
 export interface Urun {
   /** Sınıf adı ve bağlantı için kısa ad. */
@@ -52,10 +53,17 @@ export const cizelge: Urun = urunBul("cizelge");
  * ASDers Çizelge yayımlandı mı. Kapalıyken siteden ürüne giden hiçbir bağlantı basılmaz (README "7.0 günü").
  * `CIZELGE_ACIK` yalnız testlerin öbür hâli derlemesi içindir; yayında `site.config.json` geçer.
  */
-export const cizelgeAcik: boolean =
+const cizelgeAcik: boolean =
   import.meta.env.CIZELGE_ACIK === undefined
     ? yapilandirma.cizelgeAcik
     : import.meta.env.CIZELGE_ACIK === "true";
+
+/** Ürün sayfalarının yayımlandığı diller; ürün kapalıyken boş (ADR 0017). */
+export const urunDilleri: readonly Dil[] = cizelgeAcik
+  ? (yapilandirma.cizelgeDilleri as Dil[])
+  : [];
+
+export const urunAcik = (dil: Dil): boolean => urunDilleri.includes(dil);
 
 /** Yapılandırmadaki e-posta adresi (boşsa ""). Sözlerdeki `{eposta}` yerine yazılır. */
 export const eposta = epostaAdresi(site.iletisim, site.alanAdi);
@@ -78,6 +86,19 @@ export const cizelgeGonder = {
 };
 
 /** `[dil]` dinamik yolu için getStaticPaths çıktısı: her dil bir sayfa kümesi üretir. */
-export function dilYollari(): { params: { dil: Dil } }[] {
-  return site.diller.map((dil) => ({ params: { dil } }));
+const yollar = (diller: readonly Dil[]) => diller.map((dil) => ({ params: { dil } }));
+
+export const dilYollari = () => yollar(site.diller);
+/** Ürün ve rehber sayfaları: yalnız yayımlandıkları diller. */
+export const urunYollari = () => yollar(urunDilleri);
+
+/** Tablodan eklenen sayfalarda (src/urun/butunlesme.ts) dil adresin ilk parçasıdır. */
+export function yolunDili(yol: string): Dil {
+  const dil = site.diller.find((d) => yol.startsWith(`/${d}/`));
+  if (dil === undefined) throw new Error(`adresin dili yok: ${yol}`);
+  return dil;
 }
+
+/** Künyedeki ülke, sayfanın dilinde. */
+export const ulke = (dil: Dil): string =>
+  ({ tr: yapilandirma.yasal.adres, ...yapilandirma.yasal.adresCevirisi })[dil];

@@ -15,39 +15,42 @@ const kok = "https://ornek.example.com";
 describe("sayfaUrl", () => {
   it("ana sayfa ve alt sayfa adresleri eğik çizgiyle biter", () => {
     expect(sayfaUrl({ kok, dil: "tr", yol: "" })).toBe(`${kok}/tr/`);
-    expect(sayfaUrl({ kok, dil: "en", yol: "iletisim/" })).toBe(`${kok}/en/iletisim/`);
-    expect(sayfaUrl({ kok, dil: "de", yol: "iletisim" })).toBe(`${kok}/de/iletisim/`);
+    expect(sayfaUrl({ kok, dil: "en", yol: "iletisim/" })).toBe(`${kok}/en/contact/`);
+    expect(sayfaUrl({ kok, dil: "de", yol: "kunye/" })).toBe(`${kok}/de/impressum/`);
   });
 });
 
 describe("alternatifler", () => {
-  it("her dil ve x-default ana dilin adresini gösterir", () => {
-    const liste = alternatifler({
-      kok,
-      diller: ["tr", "en", "de"],
-      anaDil: "en",
-      yol: "iletisim/",
-    });
-    expect(liste.map((a) => a.hreflang)).toEqual(["tr", "en", "de", "x-default"]);
-    expect(liste.at(-1)?.href).toBe(`${kok}/en/iletisim/`);
+  const diller = ["tr", "en", "de"] as const;
+
+  it("her dil o dildeki adresiyle; x-default İngilizcesi, ana sayfada dili seçen kök", () => {
+    const liste = alternatifler({ kok, diller, yol: "iletisim/" });
+    expect(liste.map((a) => a.hreflang)).toEqual([...diller, "x-default"]);
+    expect(liste.map((a) => a.href.replace(kok, ""))).toEqual([
+      "/tr/iletisim/",
+      "/en/contact/",
+      "/de/kontakt/",
+      "/en/contact/",
+    ]);
+    expect(alternatifler({ kok, diller, yol: "" }).at(-1)?.href).toBe(`${kok}/`);
   });
 
-  it("ana dil sayfada yoksa x-default eklenmez", () => {
-    const liste = alternatifler({ kok, diller: ["tr", "de"], anaDil: "en", yol: "" });
-    expect(liste.map((a) => a.hreflang)).toEqual(["tr", "de"]);
+  it("yalnız Türkçe sayfada x-default Türkçesidir", () => {
+    const liste = alternatifler({ kok, diller: ["tr"], yol: "cizelge/" });
+    expect(liste.map((a) => a.href)).toEqual([`${kok}/tr/cizelge/`, `${kok}/tr/cizelge/`]);
   });
 });
 
 describe("ogYerel", () => {
-  it("bilinen dilleri yerel koda çevirir, bilinmeyeni korur", () => {
+  it("dilleri yerel koda çevirir", () => {
     expect(ogYerel("tr")).toBe("tr_TR");
     expect(ogYerel("de")).toBe("de_DE");
-    expect(ogYerel("fr")).toBe("fr");
+    expect(ogYerel("en")).toBe("en_GB");
   });
 });
 
 describe("jsonLd", () => {
-  const girdi = { kok, dil: "tr", ad: "Site", baslik: "Başlık", aciklama: "Açıklama" };
+  const girdi = { kok, dil: "tr" as const, ad: "Site", baslik: "Başlık", aciklama: "Açıklama" };
 
   it("ana sayfa WebSite olur", () => {
     const v = jsonLd({ ...girdi, yol: "" });
@@ -58,6 +61,7 @@ describe("jsonLd", () => {
   it("kuruluş verilirse ana sayfa siteyi ve Organization düğümünü birlikte taşır", () => {
     const kurum = kurumDugumu({
       kok,
+      dil: "tr",
       ad: "Site",
       aciklama: "Açıklama",
       eposta: "adres",

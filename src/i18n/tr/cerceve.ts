@@ -23,14 +23,9 @@ export const cerceve = {
     marka: "ASDers",
     kunye: "Künye",
     gizlilik: "Gizlilik",
-    rehberBagi: "Rehber",
-    // Yalnız ürün sayfalarının alt bilgisinde.
-    eskiAd: "ASDers Çizelge’nin eski adı Mozaik’ti; inen dosyalarda ve simgede bu adı görürsünüz.",
   },
   ogAlt:
     "ASDers yazısı, altında “Okullar, kurslar ve dershaneler için yazılım yapar.” ve “İlk ürün: ASDers Çizelge, haftalık ders programı” satırları",
-  ogAltUrun:
-    "ASDers Çizelge yazısı, “Kurs, dershane ve etüt merkezi için ders programı” başlığı ve dizilmiş haftanın cumartesi ekranı: yedi sınıfın dersleri",
   semaAciklama:
     "Okullar, kurslar ve dershaneler için eğitim yazılımları yapan marka. Kurucuları Adem Semiz ve Alparslan Semiz. İlk ürünü haftalık ders programı dizen ASDers Çizelge.",
 };

@@ -3,7 +3,7 @@
 // "Bağlantıyı kendinize gönderin" alır (uygulama bilgisayar ekranı için). Görünürlük
 // src/styles/cizelge/ana.css'tedir.
 import BaglantiGonder from "@asders/tarz/astro/BaglantiGonder.astro";
-import { ceviri } from "../../../i18n";
+import { urunSozleri } from "../../../i18n";
 import { cizelge, cizelgeGonder, type Dil } from "../../../lib/site";
 import "../../../styles/cizelge/ana.css";
 
@@ -15,7 +15,7 @@ interface Props {
 }
 
 const { dil, birincil = false, aciklamali = false } = Astro.props;
-const t = ceviri(dil).cizelge;
+const t = urunSozleri(dil);
 ---
 <div class="ana-fare">
   <a class:list={["as-dugme", "as-dugme--buyuk", { "as-dugme--birincil": birincil }]} href={cizelge.uygulama}>
