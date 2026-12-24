@@ -90,7 +90,7 @@ for (const [width, height, sinir] of [
   });
 }
 
-test("sahnenin üstü alçaktır: 1366 ve 1920'de çerçeve en çok 290 px'te başlar", async ({
+test("sahnenin üstü alçaktır: 1366 ve 1920'de çerçeve en çok 265 px'te başlar", async ({
   page,
 }) => {
   for (const [width, height] of [
@@ -100,7 +100,7 @@ test("sahnenin üstü alçaktır: 1366 ve 1920'de çerçeve en çok 290 px'te ba
     await page.setViewportSize({ width, height });
     await ac(page);
     const ust = await page.locator(".sahne-ekran").evaluate((e) => e.getBoundingClientRect().top);
-    expect(ust, `${width}`).toBeLessThanOrEqual(290);
+    expect(ust, `${width}`).toBeLessThanOrEqual(265);
     // Başlık tek satır, altındaki söz başlığa binmez.
     const [h1, soz] = await page.evaluate(() =>
       [".ana-ilk h1", ".ana-ilk .as-giris"].map((s) => {

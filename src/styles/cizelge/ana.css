@@ -99,7 +99,7 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
    çok 260 px'tir: dizilen satırlar ilk ekranda görünür. Dokunmatikte gönderme kutusu yer ister, sütun kalır. */
 @media (min-width: 60rem) and (hover: hover) and (pointer: fine) {
   .as-bolum.ana-masa {
-    padding-block-start: var(--as-bosluk-3);
+    padding-block-start: var(--as-bosluk-1);
   }
 
   .ana-ilk-soz,
