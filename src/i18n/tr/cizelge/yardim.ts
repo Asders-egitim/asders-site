@@ -88,6 +88,7 @@ export const yardim = {
   don: "Konulara dön",
   suz: {
     etiket: "Sorularda arayın",
+    sonuclar: "Arama sonuçları",
     bulundu: "{n} soru bulundu.",
     yok: "Bu sözle soru bulunamadı. Başka bir sözle deneyin ya da bize sorun:",
   },

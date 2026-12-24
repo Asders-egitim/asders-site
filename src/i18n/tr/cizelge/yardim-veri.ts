@@ -29,7 +29,7 @@ export const veriVeYedek: YardimBolumu = {
     },
     {
       kimlik: "kayip-program",
-      ara: "sildim silindi yanlışlıkla bozuldu geri al kurtarma",
+      ara: "sildim silindi silmek ders programını silmek yanlışlıkla bozuldu geri al kurtarma",
       soru: "Programım kayboldu, geri gelir mi?",
       yanit: ["Yedeğiniz ya da eski hâli duruyorsa gelir. Sırayla bakın:"],
       maddeler: [
@@ -76,6 +76,15 @@ export const veriVeYedek: YardimBolumu = {
       yanit: [
         `Dosyayı hazırlarken açılan pencerede seçtiğiniz klasöre bakın. ASDers Çizelge’yi tarayıcıda kullanıyorsanız ve pencere açılmadıysa dosya bilgisayarınızdaki “İndirilenler” klasöründedir. Adı .json ile biter ve içinde programın adı ve tarih geçer. Bilgisayara kurulu Çizelge’nin yedekleri “Belgeler” klasöründeki “Ders Programı” klasöründedir. Yedek klasörü seçtiyseniz dosyanın adı “ders-programi-tumu.json”dur.`,
       ],
+    },
+    {
+      kimlik: "yeni-donem",
+      soru: "Yeni döneme geçerken listeleri baştan mı yazacağım?",
+      yanit: [
+        "Hayır. Yeni dönem açtığınızda öğretmenler, sınıflar, dersler ve kurallar kalır; haftayı yeniden dizersiniz. Eski programınız olduğu gibi durur.",
+      ],
+      baglanti: { ad: "Eski hâli ve yeni dönem", yol: "cizelge/ozellikler/#programlarim" },
+      ara: "yeni dönem açmak programı kopyalamak yenilemek ikinci dönem yaz dönemi",
     },
     {
       kimlik: "guncelleme",

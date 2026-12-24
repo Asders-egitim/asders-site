@@ -261,3 +261,8 @@ main .as-akis:has(+ .kapanis) {
 .ozellik ul + .ozellik-tablosu {
   padding-block-start: var(--as-bosluk-4);
 }
+
+/* Arama sonuçları tek sütundur: sıra yukarıdan aşağı okunur. */
+.ic-sonuclar .as-sss {
+  max-width: 48rem;
+}

@@ -143,7 +143,41 @@ export const listeyiGirmek: YardimBolumu = {
         "“Öğretmenler” sekmesindeki “Müsaitlik” (kim ne zaman gelemiyor) tablosunda güne basın, sonra bütün günü ya da yalnız gelemediği saatleri kapatın. Çizelge oraya ders koymaz.",
       ],
       baglanti: { ad: "“Müsaitlik” tablosu", yol: "cizelge/ozellikler/#musaitlik" },
-      ara: "izin günü izinli gelemiyor gelmiyor raporlu müsait kapalı gün",
+      ara: "boş gün boş gün vermek izin günü izinli gelemiyor gelmiyor raporlu müsait kapalı gün",
+    },
+    {
+      kimlik: "ogretmen-ekleme",
+      soru: "Yeni öğretmeni nasıl eklerim?",
+      yanit: [
+        "“Öğretmenler” sekmesinde “Yeni öğretmen” düğmesine basın, adını yazıp “Ekle” deyin. Listeniz Excel’deyse “Excel’den al” ile hepsini birden alırsınız.",
+      ],
+      ara: "öğretmen eklemek öğretmen ekle hoca eklemek kayıt",
+    },
+    {
+      kimlik: "ders-saati",
+      soru: "Ders saatlerini nasıl değiştiririm?",
+      yanit: [
+        "“Okul” sekmesinde ilk dersin saatini, kaç ders olduğunu, ders süresini ve teneffüsü yazarsınız. İstediğiniz güne ayrı saat verebilirsiniz.",
+      ],
+      baglanti: { ad: "Günler, saatler, tatiller", yol: "cizelge/ozellikler/#okul" },
+      ara: "ders saatini değiştirmek zil saati başlangıç saati ders süresi",
+    },
+    {
+      kimlik: "teneffus",
+      soru: "Teneffüs ve öğle arasını nasıl ayarlarım?",
+      yanit: [
+        "“Okul” sekmesinde teneffüsün kaç dakika olduğunu yazarsınız. Öğle arasının (uzun aranın) hangi dersten sonra olacağını ve ne kadar süreceğini de orada seçersiniz.",
+      ],
+      baglanti: { ad: "Günler, saatler, tatiller", yol: "cizelge/ozellikler/#okul" },
+      ara: "teneffüs öğle arası uzun ara yemek arası mola",
+    },
+    {
+      kimlik: "blok-ders",
+      soru: "Blok ders (iki ya da üç saat art arda) nasıl ayarlanır?",
+      yanit: [
+        "Dersi yazarken haftaya nasıl bölüneceğini seçersiniz; haftada 5 saatlik bir ders 2+2+1 diye bölünebilir. İki ya da üç saatlik ders aynı günde art arda konur.",
+      ],
+      ara: "blok ders ikili ders art arda saat dağılımı",
     },
   ],
 };

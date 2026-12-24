@@ -161,4 +161,10 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
   .ana-ilk {
     grid-template-columns: minmax(0, 1fr) 18.75rem;
   }
+
+  /* Düğme sözün tepesinde durur: altındaki "Öğretmene göndereceğiniz PDF" başlığının üstü altından dar kalmaz. */
+  .ana-ilk .ana-fare {
+    align-self: start;
+    margin-block-start: calc(-0.5 * var(--as-bosluk-1));
+  }
 }

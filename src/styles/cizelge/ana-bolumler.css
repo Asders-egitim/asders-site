@@ -134,20 +134,23 @@
   }
 }
 
-/* Küçük önizleme ve yanında "Büyüt": bölümü uzatmaz. */
-.ana-saat .ekran {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: flex-end;
+/* Küçük önizleme, altında "Büyüt": bölümü uzatmaz. */
+.ana-saat {
+  max-width: 10rem;
 }
 
-.ana-saat .ekran__resim {
-  flex: 0 1 12rem;
-  align-self: flex-end;
+.ana-saat .ekran {
+  gap: var(--as-bosluk-1);
 }
 
 .ana-saat .ekran .as-aygit--ekran {
   width: 100%;
+}
+
+@media (min-width: 40rem) {
+  .ana-bolum .ana-gun > .as-yigin {
+    --as-yigin-boslugu: var(--as-bosluk-3);
+  }
 }
 
 /* ------------------------------------------------ üç kâğıt tek satırda; küçük önizlemeler aynı hizada biter */
