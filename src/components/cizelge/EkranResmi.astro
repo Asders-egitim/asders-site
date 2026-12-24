@@ -13,44 +13,50 @@ interface Props {
   oncelikli: boolean;
   /** Dar ekranda da geniş (yatık) kırpım: küçük önizlemede dikey kırpım kartı uzatır. */
   yatik?: boolean;
+  /** Geniş ekranda sütununu doldurur: 1:1'den büyük basılır, kopyalar genişliğe göre seçilir. */
+  dolu?: boolean;
 }
 
-const { ad, alt, oncelikli, yatik = false } = Astro.props;
+const { ad, alt, oncelikli, yatik = false, dolu = false } = Astro.props;
 
-// Geniş kırpımında arkadaki tablonun yazıları harf ortasından kesilen sahne geniş ekranda da dar kırpımıyla durur.
-const YALNIZ_DAR: readonly GorselAdi[] = ["ogretmen-saat"];
 // Bazı sahnelerin tek kırpımı vardır (telefondaki PDF yalnız dar, öğretmen kâğıdı yalnız geniş).
 const darDosya = ekranDosyasi(`${ad}-dar`);
-const genisDosya = YALNIZ_DAR.includes(ad) ? undefined : ekranDosyasi(`${ad}-genis`);
+const genisDosya = ekranDosyasi(`${ad}-genis`);
 const dar = darDosya ?? genisDosya;
 const genis = genisDosya ?? darDosya;
 if (!dar || !genis) throw new Error(`ekran görüntüsü yok: ${ad}`);
 
-/** Bir kırpımın 1x ve 2x (çekimin kendisi) kopyaları. */
-async function kirpim(g: ImageMetadata) {
+/** Bir kırpımın kopyaları: 1x ve 2x (çekimin kendisi); `dolu` görüntüde 1, 1,5 ve 2 kat genişlikte. */
+async function kirpim(g: ImageMetadata, esnek = false) {
   const en = Math.round(g.width / 2);
   const ikili = async (format: "avif" | "webp", quality: number) => {
     const [bir, iki] = await Promise.all([
       getImage({ src: g, format, quality, width: en }),
       getImage({ src: g, format, quality, width: g.width }),
     ]);
-    return { src: bir.src, srcset: `${bir.src} 1x, ${iki.src} 2x` };
+    if (!esnek) return { src: bir.src, srcset: `${bir.src} 1x, ${iki.src} 2x` };
+    const orta = await getImage({ src: g, format, quality, width: Math.round(en * 1.5) });
+    const srcset = [bir, orta, iki].map((k) => `${k.src} ${k.attributes.width}w`).join(", ");
+    return { src: bir.src, srcset };
   };
   const [avif, webp] = await Promise.all([ikili("avif", 65), ikili("webp", 85)]);
   return { en, boy: Math.round(g.height / 2), avif: avif.srcset, webp: webp.srcset, src: webp.src };
 }
 
-const g = await kirpim(genis);
+const g = await kirpim(genis, dolu);
+// Sütun 1200 px'ten itibaren sayfanın yarısı, 1536 px'ten itibaren 7/12'sidir (styles/cizelge/ic.css).
+const boylar = dolu ? `(min-width: 96rem) 54vw, (min-width: 75rem) 45vw, ${g.en}px` : undefined;
 const d = dar === genis || yatik ? undefined : await kirpim(dar);
 const DAR_EKRAN = "(max-width: 39.99rem)";
 ---
 <picture>
   {d && <source media={DAR_EKRAN} type="image/avif" srcset={d.avif} width={d.en} height={d.boy} />}
   {d && <source media={DAR_EKRAN} srcset={d.webp} width={d.en} height={d.boy} />}
-  <source type="image/avif" srcset={g.avif} width={g.en} height={g.boy} />
+  <source type="image/avif" srcset={g.avif} sizes={boylar} width={g.en} height={g.boy} />
   <img
     src={g.src}
     srcset={g.webp}
+    sizes={boylar}
     width={g.en}
     height={g.boy}
     alt={alt}

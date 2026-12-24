@@ -26,23 +26,24 @@ const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.
       <input class="as-girdi" type="search" id="suz" autocomplete="off" data-suz />
     </div>
     <p role="status" class="ic-suz-durum" data-suz-durum data-bulundu={y.suz.bulundu} data-yok={y.suz.yok}></p>
+    <Icindekiler kimlik="konular" baglar={baglar} slot="yan" />
   </SayfaBasi>
   <div class="as-akis">
-    <div class="as-sayfa as-yanli">
-      <Icindekiler kimlik="konular" baglar={baglar} />
-      <div class="ic-yanli__metin ic-yardim">
+    <div class="as-sayfa ic-govde">
         <section class="as-yigin" id={y.kilavuz.kimlik} data-bolum>
           <h2>{y.kilavuz.baslik}</h2>
           <ol class="ic-adimlar">
             {
               y.kilavuz.adimlar.map((a, n) => (
-                <li class="as-yigin">
-                  <h3>{n + 1}. {a.baslik}</h3>
-                  {a.satirlar && <ul>{a.satirlar.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
-                  {a.metin && <p>{a.metin}</p>}
-                  {a.dene && <Dene dil={dil} />}
+                <li>
+                  <div class="as-yigin">
+                    <h3>{n + 1}. {a.baslik}</h3>
+                    {a.satirlar && <ul>{a.satirlar.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
+                    {a.metin && <p>{a.metin}</p>}
+                    {a.dene && <Dene dil={dil} />}
+                  </div>
                   {a.gorsel && (
-                    <EkranGoruntusu dil={dil} ad={a.gorsel} oncelikli={n === 0} not={a.gorsel === "sihirbaz-ogretmen"} />
+                    <EkranGoruntusu dil={dil} ad={a.gorsel} oncelikli={n === 0} not={a.gorsel === "sihirbaz-ogretmen"} dolu />
                   )}
                 </li>
               ))
@@ -52,7 +53,7 @@ const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.
         </section>
         {
           y.bolumler.map((b) => (
-            <section class="as-yigin" id={b.kimlik} data-bolum>
+            <section class:list={["as-yigin", "ic-sorular"]} id={b.kimlik} data-bolum>
               <h2>{b.baslik}</h2>
               {b.giris && <p>{b.giris}</p>}
               {
@@ -71,12 +72,15 @@ const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.
         {/* Süzme bu bölümü gizlemez: soru bulunamayınca yol buradaki "Bize yazın"dır. */}
         <section class="as-yigin" id={y.olmuyorsa.kimlik}>
           <h2>{y.olmuyorsa.baslik}</h2>
-          <ol>{y.olmuyorsa.adimlar.map((a) => (<li>{a}</li>))}</ol>
-          <p>{y.olmuyorsa.program}</p>
-          <p><a class="as-dugme" href={`/${dil}/iletisim/?konu=takildim`}>{t.eylem.bizeYazin}</a></p>
+          <div class="ic-iki">
+            <ol>{y.olmuyorsa.adimlar.map((a) => (<li>{a}</li>))}</ol>
+            <div class="as-yigin">
+              <p>{y.olmuyorsa.program}</p>
+              <p><a class="as-dugme" href={`/${dil}/iletisim/?konu=takildim`}>{t.eylem.bizeYazin}</a></p>
+            </div>
+          </div>
           <p class="ic-don"><a class="as-baglanti--tek" href="#konular">{y.don}</a></p>
         </section>
-      </div>
     </div>
   </div>
   <Kapanis dil={dil} soz={t.kapanis.dene} />

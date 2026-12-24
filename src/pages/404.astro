@@ -1,5 +1,6 @@
 ---
 // Bulunamayan sayfa: ne olduğu ve dönüş düğmeleri; yanında sitedeki sayfalar.
+import SayfaBasi from "../components/SayfaBasi.astro";
 import { ceviri } from "../i18n";
 import Taban from "../layouts/Taban.astro";
 import { cizelge, cizelgeAcik, site } from "../lib/site";
@@ -9,58 +10,33 @@ const t = ceviri(dil).yok;
 ---
 
 <Taban dil={dil} noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <section class="as-bolum">
-    <div class="as-sayfa yok">
-      <div class="as-yigin as-yigin--genis">
-        <h1>{t.baslik}</h1>
-        <p class="as-giris">{t.metin}</p>
-        <p>
-          <a class="as-baglanti--tek" href={cizelgeAcik ? cizelge.adres : `/${dil}/#urunler`}>{cizelgeAcik ? t.urunAcik : t.urun}</a>
-        </p>
-        <div class="as-dugmeler">
-          <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={`/${dil}/`}>{t.anaSayfa}</a>
-          <a class="as-dugme as-dugme--buyuk" href={`/${dil}/iletisim/`}>{t.yaz}</a>
-        </div>
-      </div>
-      <div class="as-yigin">
-        <h2>{t.sayfalarBaslik}</h2>
-        <ul class="kartlar">
-          {t.sayfalar.map((s) => (
-            <li class="as-kagit kart-tam">
-              <a class="as-baglanti--tek" href={`/${dil}/${s.yol}`}>{s.ad}</a>
-              <p>{s.soz}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
+  <SayfaBasi baslik={t.baslik} giris={t.metin}>
+    <p>
+      <a class="as-baglanti--tek" href={cizelgeAcik ? cizelge.adres : `/${dil}/#urunler`}>{cizelgeAcik ? t.urunAcik : t.urun}</a>
+    </p>
+    <div class="as-dugmeler">
+      <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={`/${dil}/`}>{t.anaSayfa}</a>
+      <a class="as-dugme as-dugme--buyuk" href={`/${dil}/iletisim/`}>{t.yaz}</a>
     </div>
-  </section>
+    <Fragment slot="yan">
+      <h2 class="kart-basligi">{t.sayfalarBaslik}</h2>
+      <ul class="kartlar">
+        {t.sayfalar.map((s) => (
+          <li class="as-kagit kart-tam">
+            <a class="as-baglanti--tek" href={`/${dil}/${s.yol}`}>{s.ad}</a>
+            <p>{s.soz}</p>
+          </li>
+        ))}
+      </ul>
+    </Fragment>
+  </SayfaBasi>
 </Taban>
 
 <style>
-  .yok {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: var(--as-bosluk-7);
-  }
-
   /* Dört sayfa kartı iki sıra, iki sütun. */
   @media (min-width: 44rem) {
     .kartlar > li {
       flex-basis: 40%;
-    }
-  }
-
-  @media (min-width: 60rem) {
-    .yok {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    }
-  }
-
-  @media (min-width: 96rem) {
-    .yok {
-      grid-template-columns: minmax(0, 35rem) minmax(0, 1fr);
     }
   }
 </style>

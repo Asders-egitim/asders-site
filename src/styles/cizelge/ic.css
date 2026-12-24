@@ -1,17 +1,12 @@
-/* Bilgi sayfaları (Özellikler, İndir, Yardım, Yenilikler, Rehber, 404): tek okuma sütunu.
-   Renk, yazı ve parçalar @asders/tarz paketinden gelir; burada yalnız bu sayfaların düzeni durur.
-   Başlık listesi, sayfa başı ve adımlar ic-duzen.css'tedir. */
+/* Bilgi sayfaları (Özellikler, İndir, Lisans, Yardım, Yenilikler, Rehber). Renk, yazı ve parçalar @asders/tarz
+   paketinden gelir; burada yalnız bu sayfaların düzeni durur. Dar ekranın kuralları ic-duzen.css'te, bölümlerin yan
+   yana geldiği geniş ekranınkiler ic-genis.css'tedir. */
 @import "./ic-duzen.css";
 @import "./ic-genis.css";
 
 /* Dar ekranda bölünemeyen uzun söz (adres, dosya adı) satıra sığacak yerden kırılır. */
 .as-akis {
   overflow-wrap: break-word;
-}
-
-/* Açılır listeyle biten bölümün kendi alt çizgisi var; ardından ikinci bir ayraç çizilmez. */
-.as-akis section:has(> .as-sss:last-child) + section {
-  border-top: 0;
 }
 
 .as-akis code {
@@ -86,30 +81,8 @@
   }
 }
 
-.ic-gorseller {
-  display: flex;
-  flex-direction: column;
-  gap: var(--as-bosluk-7);
-  margin-block-start: var(--as-bosluk-3);
-}
-
 .ic-gonder {
   max-width: 22rem;
-}
-
-/* Rehber yazısı: uzun yazının ritmi. */
-.ic-yazi > * + *,
-.ic-kutu > * + * {
-  margin-block-start: var(--as-bosluk-4);
-}
-
-.ic-yazi + .ic-dene {
-  margin-block: var(--as-bosluk-5);
-}
-
-/* Yazının sonundaki ürün kutusu: görünüşü paketin kartıdır (`as-kagit`). */
-.ic-kutu {
-  margin-block-start: var(--as-bosluk-7);
 }
 
 /* Dosya özeti boşluksuz 64 harftir. */

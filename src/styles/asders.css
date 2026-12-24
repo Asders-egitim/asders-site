@@ -25,18 +25,6 @@ main .as-bolum.ustsuz {
   max-width: 40rem;
 }
 
-/* Kart başlığı (h3 ya da betiksiz hâlin kutu başlığı): bölüm başlığı değil; araç yazısıyla. */
-.kart-basligi {
-  font-family: var(--as-yazi-arac);
-  font-size: var(--as-boy-4);
-  font-weight: 600;
-}
-
-/* Kart başlığı h2 olsa da altı kart başlığınınkidir (8 px). */
-.as-yigin > h2.kart-basligi:not(:last-child) {
-  margin-bottom: calc(var(--as-bosluk-2) - var(--as-yigin-boslugu));
-}
-
 /* Tek bağlantılı kart bütünüyle basılır (titreyen el için büyük hedef); üstünde kenar vurgu rengini alır. */
 .kart-tam {
   position: relative;
@@ -83,4 +71,9 @@ main .as-bolum.ustsuz {
 
 .bag-listesi li {
   margin: 0;
+}
+
+/* Bağlantının 44 px'lik hedefi sözünden uzak durmasın. */
+.bag-listesi p {
+  margin-block: calc(-1 * var(--as-bosluk-2)) var(--as-bosluk-2);
 }

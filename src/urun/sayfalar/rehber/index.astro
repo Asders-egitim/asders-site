@@ -18,7 +18,7 @@ const yazilar = (await getCollection("blog"))
 <Taban dil={dil} yol="rehber/" baslik={r.seoBaslik} aciklama={r.seoAciklama}>
   <link slot="head" rel="alternate" type="application/rss+xml" title={`${site.marka} ${r.baslik}`} href={`/${dil}/rss.xml`} />
   <SayfaBasi baslik={r.baslik} giris={r.giris}>
-    <div class="as-kagit" slot="yan">
+    <div class="blok" slot="yan">
       <p>{r.yazar}</p>
       <p><a class="as-baglanti--tek" href={`/${dil}/rss.xml`}>{r.akis}</a></p>
     </div>

@@ -1,33 +1,76 @@
-/* Rehber yazısı: içindekiler, metin, yan sütun (ürüne çağrı ve öbür yazılar). Dar ekranda bu sırayla alt alta;
-   80rem'den genişte yan sütunda; 96rem'den genişte metin iki sütun akar, sayfanın sağ yarısı boş kalmaz. */
-.ic-makale {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  align-items: start;
-  column-gap: var(--as-bosluk-7);
+/* Rehber yazısı: solda 40rem'lik okuma sütunu, sağda yan sütun ("Kısaca", ürüne çağrı, öbür yazılar). Sütunlar sayfa
+   başınınkidir (`.yedi-bes`), hiçbiri yapışmaz. 1024 px'in altında tek sütun: "Kısaca" yazının başında, çağrı ve öbür
+   yazılar sonunda. Metin sütunlara akmaz: okuma sırası kaynaktaki sıradır. */
+.ic-makale__metin {
+  max-width: 40rem;
 }
 
-/* Adım parçaları: her parçanın içinde yazının ritmi. */
-.ic-yazi__giris > * + *,
-.ic-yazi__bolum > * + * {
+.ic-makale__bas,
+.ic-makale__son {
+  display: grid;
+  gap: var(--as-bosluk-6);
+}
+
+@media (max-width: 63.99rem) {
+  .yedi-bes.ic-makale {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .ic-makale {
+    grid-template-rows: auto 1fr;
+  }
+
+  .ic-makale > .ic-makale__metin {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  .ic-makale > .ic-makale__bas {
+    grid-area: 1 / 2;
+  }
+
+  .ic-makale > .ic-makale__son {
+    grid-area: 2 / 2;
+  }
+}
+
+/* ------------------------------------------------ yazının ritmi: başlık kendi metnine yakın, öncekinden uzak */
+.ic-yazi > * + *,
+.ic-yazi__bolum > div > * + *,
+.ic-kutu > * + * {
   margin-block-start: var(--as-bosluk-4);
 }
 
-.ic-makale > * {
-  min-width: 0;
-  max-width: calc(var(--as-sayfa-dar) - 2 * var(--as-kenar-boslugu));
-}
-
-/* Yan sütundaki "yazının bölüm + bölüm" çizgisi burada istenmez. */
-.as-akis .ic-makale__yan section {
-  margin-top: var(--as-bosluk-5);
+.as-akis .ic-yazi > .ic-yazi__bolum {
+  margin-block: var(--as-bosluk-7) 0;
   padding-top: 0;
   border-top: 0;
 }
 
-.ic-makale__yan h2 {
-  font-size: var(--as-boy-4);
+.as-akis .ic-yazi :is(.ic-yazi__bolum, .ic-kutu) > h2 {
+  margin-block: 0 var(--as-bosluk-3);
+}
+
+.as-akis .ic-yazi__bolum > div > h3 {
+  margin-block: var(--as-bosluk-6) var(--as-bosluk-2);
+}
+
+.as-akis .ic-yazi__bolum > div > h3 + * {
+  margin-block-start: 0;
+}
+
+@media (max-width: 39.99rem) {
+  .as-akis .ic-yazi > .ic-yazi__bolum {
+    margin-block-start: 2.25rem;
+  }
+}
+
+/* Yazının sonundaki ürün bölümü: ince çizgiyle ayrılır. */
+.ic-yazi > .ic-kutu {
+  margin-block-start: var(--as-bosluk-7);
+  padding-top: var(--as-bosluk-6);
+  border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
 }
 
 .ic-obur {
@@ -36,116 +79,36 @@
   list-style: none;
 }
 
-.ic-obur > li {
-  margin: 0;
-}
-
 .ic-obur > li + li {
-  margin-block-start: var(--as-bosluk-4);
+  margin-block-start: var(--as-bosluk-3);
 }
 
 .ic-obur a {
-  display: block;
-  min-height: 2.75rem;
+  font-weight: 600;
 }
 
-.ic-obur p {
-  margin: 0;
-}
-
-/* Başlık solda geniş, yazar ve dönüş bağlantısı yanında. */
-@media (min-width: 80rem) {
-  .ic-makale {
-    grid-template-columns: minmax(0, calc(var(--as-sayfa-dar) - 2 * var(--as-kenar-boslugu))) 20rem;
-    grid-template-rows: auto auto 1fr;
-  }
-
-  .ic-makale > .as-icindekiler {
-    position: static;
-    grid-area: 1 / 2;
-    max-height: none;
-    overflow: visible;
-  }
-
+/* Büyük ekranda yazının solu da dolar: bölüm başlığı metnin solunda, metin yine 40rem. */
+@media (min-width: 110rem) {
   .ic-makale > .ic-makale__metin {
-    grid-area: 1 / 1 / span 3 / 2;
-  }
-
-  .ic-makale > .ic-makale__yan {
-    grid-area: 2 / 2;
-  }
-}
-
-@media (min-width: 96rem) {
-  body.genis .ic-makale {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-  }
-
-  body.genis .ic-makale > .as-icindekiler {
-    grid-area: 1 / 1;
-  }
-
-  body.genis .ic-makale > .as-icindekiler ul {
-    columns: 22rem;
-  }
-
-  body.genis .ic-makale > .ic-makale__metin {
-    grid-area: 2 / 1;
-  }
-
-  /* Öbür yazılar yazının altında yan yana. */
-  body.genis .ic-makale > .ic-makale__yan {
-    grid-area: 3 / 1;
-  }
-
-  body.genis .ic-makale .ic-obur {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--as-bosluk-5);
-  }
-
-  body.genis .ic-makale .ic-obur > li {
-    margin: 0;
-  }
-
-  body.genis .ic-makale .ic-yazi__giris > * {
-    margin-block: 0 var(--as-bosluk-4);
-  }
-
-  body.genis .as-akis .as-sayfa.ic-makale > * {
     max-width: none;
   }
 
-  /* Giriş iki sütun akar. */
-  body.genis .ic-makale .ic-yazi__giris {
-    columns: 30rem 2;
+  .ic-yazi,
+  .ic-yazi__bolum {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40rem);
     column-gap: var(--as-bosluk-7);
   }
 
-  /* Adımlar üç sütunda akar; her biri ince çizgiyle ayrılır (kutu yok), bir adım bölünmez. */
-  body.genis .ic-makale .ic-yazi__bolumler {
-    columns: 30rem 3;
-    column-gap: var(--as-bosluk-6);
+  .ic-yazi > * {
+    grid-column: 2;
   }
 
-  body.genis .ic-makale .ic-yazi__bolum {
-    margin-block: 0 var(--as-bosluk-6);
-    padding-top: var(--as-bosluk-5);
-    border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
-    break-inside: avoid;
+  .ic-yazi > .ic-yazi__bolum {
+    grid-column: 1 / -1;
   }
 
-  body.genis .ic-makale .ic-kutu {
-    columns: 30rem 2;
-    column-gap: var(--as-bosluk-7);
-  }
-
-  body.genis .as-akis .ic-makale .ic-kutu > h2 {
-    column-span: all;
-  }
-
-  body.genis .ic-makale :is(.ic-yazi__giris li, .ic-kutu p, .ic-kutu li) {
-    break-inside: avoid;
+  .ic-yazi__bolum > div {
+    padding-top: 0.375rem;
   }
 }

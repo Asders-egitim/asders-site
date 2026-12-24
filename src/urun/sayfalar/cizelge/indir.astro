@@ -27,10 +27,10 @@ const sirada = (s: string) => doldur(s, { surum: siradakiSurum });
 const ozetler = surum.dosyalar.filter((d) => d.sha256 !== "");
 const bolumler = [
   ["hangisi", i.hangisi.baslik],
-  ...(yayimda ? [["windows", i.windows.baslik]] : [["kurulum", i.kapali.baslik]]),
+  ["windows", i.windows.baslik],
+  ["linux", i.linux.baslik],
   ["mac", i.mac.baslik],
   ["telefon", i.telefon.baslik],
-  ...(yayimda ? [["baska-yollar", i.baska.baslik]] : []),
   ["gerekenler", i.gerekenler.baslik],
   ["yedek", i.yedek.baslik],
   ["guncelleme", i.guncelleme.baslik],
@@ -39,15 +39,14 @@ const bolumler = [
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/indir/" baslik={i.seoBaslik} aciklama={i.seoAciklama}>
   <SayfaBasi baslik={i.baslik} giris={i.giris}>
-    <Fragment slot="yan">
-      {!yayimda && <Not class="ic-bekliyor">{sirada(i.bekliyor)}</Not>}
-      <p class="ic-cihaz" data-cihaz="mac" hidden>{i.cihaz.mac}</p>
-      <p class="ic-cihaz" data-cihaz="telefon" hidden>{i.cihaz.telefon}</p>
-    </Fragment>
+    {!yayimda && <Not class="ic-bekliyor">{sirada(i.bekliyor)}</Not>}
+    <p class="ic-cihaz" data-cihaz="mac" hidden>{i.cihaz.mac}</p>
+    <p class="ic-cihaz" data-cihaz="telefon" hidden>{i.cihaz.telefon}</p>
+    <Icindekiler kimlik="icindekiler" baglar={bolumler} slot="yan" />
     <Fragment slot="alt">
       <div class="ic-yollar">
         <div class="as-yigin as-hat">
-          <h2>
+          <h2 class="kart-basligi">
             <span class="ic-yalniz-fare">{i.yollar.tarayici.baslik}</span>
             <span class="ic-yalniz-dokunma">{i.yollar.tarayici.baslikDokunma}</span>
           </h2>
@@ -56,7 +55,7 @@ const bolumler = [
           <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#baslangic`}>{i.yollar.tarayici.ilkKez}</a></p>
         </div>
         <div class="as-yigin as-hat" data-cihaz="windows linux">
-          <h2>{i.yollar.kurulum.baslik}</h2>
+          <h2 class="kart-basligi">{i.yollar.kurulum.baslik}</h2>
           <p>{i.yollar.kurulum.metin}</p>
           {
             yayimda ? (
@@ -67,26 +66,26 @@ const bolumler = [
           }
         </div>
       </div>
-      <nav class="ic-atla" id="atla" aria-label={i.atla.etiket}>
-        <ul>{i.atla.baglar.map((b) => (<li><a href={b.yol}>{b.ad}</a></li>))}</ul>
-      </nav>
     </Fragment>
   </SayfaBasi>
   <div class="as-akis">
-    <div class="as-sayfa as-yanli">
-      <Icindekiler kimlik="icindekiler" baglar={bolumler} class="ic-yalniz-genis" />
-      <div class="ic-yanli__metin ic-indir">
+    <div class="as-sayfa ic-govde">
         <section class="as-yigin" id="hangisi">
           <h2>{i.hangisi.baslik}</h2>
           <p>{i.hangisi.giris}</p>
-          <Tablo ad={i.hangisi.baslik} sutunlar={i.hangisi.sutunlar} satirlar={i.hangisi.satirlar} />
-          <Not>{i.hangisi.not}</Not>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
+          <div class="ic-tablolu">
+            <div><Tablo ad={i.hangisi.baslik} sutunlar={i.hangisi.sutunlar} satirlar={i.hangisi.satirlar} /></div>
+            <Not>{i.hangisi.not}</Not>
+          </div>
+          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
         </section>
 
         {
           yayimda ? (
-            <WindowsKurma dil={dil} />
+            <Fragment>
+              <WindowsKurma dil={dil} />
+              <BaskaYollar dil={dil} />
+            </Fragment>
           ) : (
             <KapaliKurulum dil={dil}>
               <WindowsKurma dil={dil} />
@@ -99,31 +98,33 @@ const bolumler = [
           <h2>{i.mac.baslik}</h2>
           <p>{i.mac.metin}</p>
           <p>{i.mac.safari}</p>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
+          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
         </section>
 
         <section class="as-yigin" id="telefon">
           <h2>{i.telefon.baslik}</h2>
           <p>{i.telefon.metin}</p>
           <div class="ic-gonder"><BaglantiGonder {...cizelgeGonder} /></div>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
+          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
         </section>
-
-        {yayimda && <BaskaYollar dil={dil} />}
 
         <section class="as-yigin" id="gerekenler">
           <h2>{i.gerekenler.baslik}</h2>
           <ul>{i.gerekenler.maddeler.map((m) => (<li>{m}</li>))}</ul>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
+          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
         </section>
 
         <section class="as-yigin" id="yedek">
           <h2>{i.yedek.baslik}</h2>
-          <Tablo ad={i.yedek.baslik} sutunlar={i.yedek.sutunlar} satirlar={i.yedek.satirlar} />
-          <Not uyari>{i.yedek.uyari}</Not>
-          <p>{i.yedek.telefonUyarisi}</p>
-          <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#kayip-program`}>{i.yedek.baglanti}</a></p>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
+          <div class="ic-tablolu">
+            <div><Tablo ad={i.yedek.baslik} sutunlar={i.yedek.sutunlar} satirlar={i.yedek.satirlar} /></div>
+            <div class="as-yigin">
+              <Not uyari>{i.yedek.uyari}</Not>
+              <p>{i.yedek.telefonUyarisi}</p>
+              <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#kayip-program`}>{i.yedek.baglanti}</a></p>
+            </div>
+          </div>
+          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
         </section>
 
         <section class="as-yigin" id="guncelleme">
@@ -134,7 +135,7 @@ const bolumler = [
             <li>{i.guncelleme.uyari}</li>
           </ul>
           <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yenilikler/`}>{i.guncelleme.degisen}</a></p>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
+          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
         </section>
 
         <section class="as-yigin" id="bilgi-islem">
@@ -150,9 +151,8 @@ const bolumler = [
               </ul>
             </details>
           </div>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
+          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
         </section>
-      </div>
     </div>
   </div>
   <Kapanis dil={dil} soz={yayimda ? i.son.baslikYayinda : i.son.baslik} />

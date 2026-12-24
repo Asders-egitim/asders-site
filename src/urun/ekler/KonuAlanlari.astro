@@ -70,22 +70,16 @@ const yerler = Object.entries(i.takildim.yerler);
       display: none;
     }
   }
-  /* Geniş ekranda (iletisim.astro'daki iki sütunlu form) iki ek soru da yan yana. */
-  @media (min-width: 44rem) {
+  /* Geniş kartta (FormDuzeni.astro) iki ek soru da yan yana. */
+  @container (min-width: 34rem) {
     form > .takildim {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
       column-gap: var(--as-bosluk-5);
     }
   }
   form:not(:has(#iletisim-konu option[value="lisans"]:checked)) .lisans-notu {
     display: none;
-  }
-  /* Sayfa başındaki "takıldıysanız Yardım'a bakın" satırı (iletisim.astro). */
-  .yardim {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: var(--as-bosluk-3);
   }
 </style>

@@ -92,6 +92,35 @@
   }
 }
 
+/* Bilgi sayfalarında görüntüler tek genişliktedir: sütunu kenardan kenara doldurur. */
+@media (min-width: 75rem) {
+  .ekran.ekran--dolu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--as-bosluk-3) var(--as-bosluk-5);
+  }
+
+  .ekran--dolu > .ekran__resim {
+    grid-column: 1 / -1;
+  }
+
+  .ekran.ekran--dolu .as-aygit {
+    --aygit-en-cok: 100%;
+
+    width: 100%;
+  }
+
+  .ekran.ekran--dolu picture img {
+    width: 100%;
+    height: auto;
+  }
+
+  .ekran--dolu .as-buyut > a {
+    margin-top: calc(-1 * var(--as-bosluk-2));
+  }
+}
+
 .ekran__altyazi {
   margin: 0;
   color: var(--as-soluk);

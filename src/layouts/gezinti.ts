@@ -90,10 +90,10 @@ export function altBilgiSutunlari(dil: Dil, acik: boolean): Sutun[] {
     baslik: t.altBilgi.marka,
     baglantilar: [
       bag(dil, t.gezinti.biz, "#biz"),
+      ...rehber,
       bag(dil, t.gezinti.iletisim, "iletisim/"),
       bag(dil, t.altBilgi.kunye, "kunye/"),
       bag(dil, t.altBilgi.gizlilik, "gizlilik/"),
-      ...rehber,
     ],
   };
   const yazin = {

@@ -1,0 +1,15 @@
+---
+// İki formun (İletişim ve Lisans) ortak düzeni: solda form kartı (en çok 46rem, geniş kartta alanlar ikişerli),
+// sağda `yan` yuvası: ne yazılacağı, yazınca ne olacağı (öbekler `.blok`). `bas`: kartın üstündeki başlık ve giriş.
+---
+<div class="form-duzeni">
+  <div class="as-yigin as-yigin--genis">
+    <slot name="bas" />
+    <div class="as-kagit as-kagit--genis-ic as-yigin form-karti">
+      <slot />
+    </div>
+  </div>
+  <div class="bloklar">
+    <slot name="yan" />
+  </div>
+</div>

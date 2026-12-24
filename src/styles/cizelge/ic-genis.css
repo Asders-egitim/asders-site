@@ -1,203 +1,145 @@
-/* Bilgi sayfaları geniş ekranda (1536 px ve üstü, `body.genis`): sağ yarı boş kalmaz. İçindekiler üstte, bölümler
-   sütunlara; satır uzatılmaz, sütun sayısı artar. Sütun 35rem'den dar olmaz: ekran görüntüleri okunur kalır. */
-@media (min-width: 96rem) {
-  body.genis .ic-yollar {
+/* Bilgi sayfaları 1200 px'ten itibaren: sağ yarı boş kalmaz. Bölümler on iki sütunda yan yana gelir, metnin yanında
+   görüntüsü durur (yarı yarıya; 1536 px'ten itibaren metin 5/12, görüntü 7/12); satır uzatılmaz. */
+@media (min-width: 75rem) {
+  .ic-don--dar {
+    display: none;
+  }
+
+  .ic-govde {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    column-gap: var(--as-bosluk-7);
+  }
+
+  .ic-govde > * {
+    grid-column: 1 / -1;
+  }
+
+  /* Kısa bölümler üç sütunda akar (yukarıdan aşağı okunur); bölüm bölünmez. */
+  .ic-dizi {
+    display: block;
+    columns: 3;
+    column-gap: var(--as-bosluk-7);
+  }
+
+  .as-akis .ic-govde > .ic-dizi > section {
+    margin-block-end: var(--as-bosluk-6);
+    break-inside: avoid;
+  }
+
+  .ic-govde > .ic-dizi {
+    margin-block-end: calc(-1 * var(--as-bosluk-6));
+  }
+
+  /* ---------------------------------------------- Özellikler: metin ve görüntüsü */
+  .ozellik--yanli,
+  .ic-iki {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* ---------------------------------------------- içindekiler üstte, metin altında */
-  body.genis .as-sayfa.as-yanli {
-    grid-template-columns: minmax(0, 1fr);
+  /* Görüntüsü ve uzun tablosu olan bölüm: metin ve görüntü solda, tablo sağda. */
+  .ozellik--uc {
+    grid-template-rows: auto 1fr;
   }
 
-  body.genis .as-yanli > .as-icindekiler {
-    position: static;
-    grid-area: 1 / 1;
-    max-height: none;
+  .ozellik--uc > .ozellik__tam {
+    grid-area: 1 / 2 / span 2;
   }
 
-  body.genis .as-yanli > .ic-yanli__metin {
-    grid-area: 2 / 1;
+  /* ---------------------------------------------- İndir */
+  /* Tablo en çok 64rem; yanındaki not kalan yeri alır. */
+  .ic-tablolu {
+    grid-template-columns: minmax(0, 64rem) minmax(20rem, 1fr);
   }
 
-  /* Üç sürüm zaten yan yana görünür. */
-  body.genis .as-yanli:has(.ic-yenilikler) > .as-icindekiler {
-    display: none;
-  }
-
-  body.genis .as-yanli > .as-icindekiler ul {
-    columns: 22rem;
-  }
-
-  /* Izgaradaki bölümler aynı hizadan başlar: tek sütunun "bölüm + bölüm" boşluğu yerine üst çizgi. */
-  body.genis .as-akis .ic-yanli__metin > section:nth-child(n) {
-    min-width: 0;
-    margin: 0;
-    padding-top: var(--as-bosluk-5);
-    border-top: 1px solid var(--as-cizgi);
-  }
-
-  body.genis .as-akis .ic-yanli__metin > section[hidden] {
-    display: none;
-  }
-
-  /* ---------------------------------------------- Özellikler: her bölüm kendi içinde sütunlu (okuma sırası
-     bölüm bölüm aşağı); madde, tablo, açılır kutu ve görüntü sütunlar arasında yarılmaz. */
-  body.genis .as-akis .ic-ozellikler > section {
-    display: block;
-    columns: 35rem;
-    column-gap: var(--as-bosluk-6);
-  }
-
-  body.genis .as-akis .ic-ozellikler > section > * {
-    margin-block: 0 var(--as-bosluk-4);
-  }
-
-  body.genis .as-akis .ic-ozellikler > section > h2 {
-    column-span: all;
-  }
-
-  body.genis .ic-ozellikler :is(p, li) {
-    max-width: 40rem;
-  }
-
-  body.genis .ic-ozellikler h3 {
-    break-after: avoid;
-  }
-
-  body.genis .ic-ozellikler :is(p, li, tr, .ekran, details),
-  body.genis .ic-ozellikler table,
-  body.genis .ic-indir :is(#hangisi, #windows, #yedek) > :is(p, ul, ol) {
-    break-inside: avoid;
-  }
-
-  /* ---------------------------------------------- İndir: on iki sütunlu ızgara */
-  body.genis .ic-indir {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: start;
-    gap: var(--as-bosluk-7);
-  }
-
-  body.genis .as-akis div.ic-indir > * {
-    grid-column: 1 / -1;
-  }
-
-  body.genis .ic-indir > :is(#mac, #telefon, #gerekenler) {
+  .ic-govde > :is(#mac, #telefon, #gerekenler) {
     grid-column: span 4;
   }
 
-  body.genis .ic-indir > :is(#guncelleme, #bilgi-islem) {
+  .ic-govde > :is(#guncelleme, #bilgi-islem) {
     grid-column: span 6;
   }
 
-  body.genis .as-akis .ic-indir > :is(#hangisi, #windows, #yedek) {
-    display: block;
-    columns: 35rem;
-    column-gap: var(--as-bosluk-6);
+  .ic-govde > #windows {
+    grid-column: span 7;
   }
 
-  body.genis .ic-indir > :is(#hangisi, #windows, #yedek) > * {
-    margin-block: 0 var(--as-bosluk-4);
+  .ic-govde > #baska-yollar {
+    grid-column: span 5;
   }
 
-  body.genis .as-akis .ic-indir > :is(#hangisi, #windows, #yedek) > h2 {
-    column-span: all;
-  }
-
-  body.genis .ic-indir :is(#hangisi, #yedek) .as-tablo-kap {
-    column-span: all;
-  }
-
-  /* ---------------------------------------------- Yenilikler: sürümler üç sütunda akar. */
-  body.genis .as-akis .ic-yenilikler {
-    columns: 3;
-    column-gap: var(--as-bosluk-6);
-  }
-
-  body.genis .as-akis .ic-yenilikler > section:nth-child(n) {
-    margin-block-end: var(--as-bosluk-6);
-  }
-
-  body.genis .ic-yenilikler li {
-    break-inside: avoid;
-  }
-
-  /* ---------------------------------------------- Lisans: kısa bölümler üç sütunda akar, form en altta */
-  body.genis .ic-lisans {
-    columns: 35rem;
-    column-gap: var(--as-bosluk-6);
-  }
-
-  body.genis .as-akis .ic-lisans > section:nth-child(n) {
-    margin-block-end: var(--as-bosluk-7);
-    break-inside: avoid;
-  }
-
-  /* Form solda, "yazınca ne olur" sağında. */
-  body.genis .as-akis .ic-lisans > #yaz:nth-child(n) {
+  /* Kapalı kurulum kutusunun içi: aynı iki bölüm yan yana. */
+  #kurulum details > .as-yigin {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
-    align-content: start;
-    column-gap: var(--as-bosluk-7);
-    column-span: all;
-    margin: var(--as-bosluk-7) 0 0;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: var(--as-bosluk-5) var(--as-bosluk-7);
   }
 
-  body.genis .ic-lisans > #yaz > * {
-    grid-column: 1;
-  }
-
-  body.genis .as-akis .ic-lisans > #yaz > h2 {
+  #kurulum details > .as-yigin > p {
     grid-column: 1 / -1;
   }
 
-  body.genis .ic-lisans > #yaz > #yazinca {
-    grid-area: 2 / 2 / span 6;
-    align-self: start;
+  .as-akis #kurulum section:nth-child(n) {
+    margin: 0;
+    padding-top: var(--as-bosluk-5);
+    border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
   }
 
-  body.genis .ic-lisans #yaz form {
+  /* ---------------------------------------------- Lisans */
+  .ic-govde > #deneme {
+    grid-column: span 5;
+  }
+
+  .ic-govde > #sure-bitince {
+    grid-column: span 7;
+  }
+
+  /* ---------------------------------------------- Yardım: soruların ızgarası. Açılan soru yalnız kendi sırasını
+     uzatır, sorular sütun değiştirmez. */
+  .ic-sorular .as-sss {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    column-gap: var(--as-bosluk-5);
+    column-gap: var(--as-bosluk-7);
   }
 
-  body.genis .ic-lisans #yaz form > :not(.as-alan) {
-    grid-column: span 2;
+  /* Adımlar iki sütunda akar, görüntü kendi adımının altındadır; adım bölünmez. */
+  .ic-adimlar {
+    columns: 2;
+    column-gap: var(--as-bosluk-7);
   }
 
-  body.genis .ic-lisans #yaz form > .as-alan:has(textarea) {
-    grid-column: span 2;
-  }
-
-  /* ---------------------------------------------- Yardım: adımlar sütunlu, sorular üç sıra */
-  body.genis .ic-yardim .ic-adimlar {
-    columns: 35rem;
-    column-gap: var(--as-bosluk-6);
-  }
-
-  body.genis .ic-yardim .ic-adimlar > li {
+  .ic-adimlar > li:nth-child(n) {
     margin-block: 0 var(--as-bosluk-6);
     break-inside: avoid;
   }
 
-  /* Izgara: açılan soru yalnız kendi sırasını uzatır, sorular sütun değiştirmez. */
-  body.genis .ic-yardim .as-sss {
-    display: grid;
+  .ic-uymaz ul {
+    columns: 2;
+    column-gap: var(--as-bosluk-7);
+  }
+
+  .ic-uymaz li {
+    break-inside: avoid;
+  }
+}
+
+@media (min-width: 96rem) {
+  .ozellik--yanli {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .ozellik--uc {
+    grid-template-rows: auto;
+  }
+
+  .ozellik--uc > .ozellik__tam {
+    grid-area: 2 / 1 / auto / span 2;
+    max-width: 64rem;
+  }
+
+  .ic-sorular .as-sss {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    column-gap: var(--as-bosluk-6);
-  }
-
-  body.genis .ic-yardim > #olmuyorsa {
-    display: block;
-    columns: 35rem;
-    column-gap: var(--as-bosluk-6);
-  }
-
-  body.genis .as-akis .ic-yardim > #olmuyorsa > h2 {
-    column-span: all;
   }
 }

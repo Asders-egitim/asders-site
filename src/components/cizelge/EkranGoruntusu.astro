@@ -27,9 +27,12 @@ interface Props {
   altyazisiz?: boolean;
   /** Küçük önizleme: çerçevenin genişliğine sığar (1:1 değil); okumak için "Büyüt". */
   kucuk?: boolean;
+  /** Bilgi sayfaları: 1200 px'ten geniş ekranda sütununu doldurur; sözü solda, "Büyüt" sağında. */
+  dolu?: boolean;
 }
 
 const { dil, ad, oncelikli = false, not = false, notlu = false, altyazisiz = false, kucuk = false } = Astro.props;
+const { dolu = false } = Astro.props;
 const { sahneler, ortakNot } = ceviri(dil).cizelge.gorseller;
 const sahne = sahneler[ad];
 
@@ -45,11 +48,11 @@ async function tamEkran() {
 
 const buyuk = await tamEkran();
 ---
-<div class:list={["ekran", { "ekran--kucuk": kucuk }]} data-sahne={ad}>
+<div class:list={["ekran", { "ekran--kucuk": kucuk, "ekran--dolu": dolu }]} data-sahne={ad}>
   {/* Koyu görünümde açık zeminli ekran görüntüsü parlamasın; kâğıt çerçevesi kâğıt kalır (paket). */}
   <div class:list={["ekran__resim", { "as-gorsel--yumusat": sahne.cerceve !== "kagit" }]}>
     <Aygit tur={sahne.cerceve} kaydir={false} yatay>
-      <EkranResmi ad={ad} alt={sahne.alt} oncelikli={oncelikli} yatik={kucuk} />
+      <EkranResmi ad={ad} alt={sahne.alt} oncelikli={oncelikli} yatik={kucuk} dolu={dolu} />
     </Aygit>
   </div>
   {
