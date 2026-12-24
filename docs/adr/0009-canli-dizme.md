@@ -32,8 +32,10 @@ izin vermez. Uygulamanın kaynağı özel, bu depo herkese açıktır.
 yazılıyor), Öğretmen görünümü, Kurallar, Daha fazla, yardım düğmesi, Hafta/Yarım hafta/Gün seçimi, havuzun
 sıralaması ve sınıf başlıkları, "Boş saatleri azalt", havuza geri bırakma, sabitleme (iğne), tek saatlik ders,
 başka sınıftaki dersle yer değiştirme.
-**Bilerek eklenen ya da değişen:** gün seçicinin yanında görünmeyen günlerin ders sayısı; satır 64 px (uygulama üç
-satırı 126 px'e gerer; geniş çerçevede 80 px); havuzda "+N" (uygulamada kart yarım görünür); şeritteki "Hepsi
+**Bilerek eklenen ya da değişen:** gün seçicinin yanında görünmeyen günlerin ders sayısı; satır 64 px tek gün
+görünümünde, 84 px yarım haftada, 96 px en geniş çerçevede (uygulama üç satırı 126 px'e gerer); havuz tek kart sırası
+boyundadır (dizmeden önce ve sonra aynı), sığmayanlar "+N" diye sayılır (uygulamada kart yarım görünür); bildirim
+havuzun üstünden aşağı açılır, ızgarayı örtmez; şeritteki "Hepsi
 yerleşti" sonuç çubuğuyla birlikte de durur; neden çubuğu uzun cümleyi kesmez, aşağı uzar; dar çerçevede satır başı
 iki satıra sarar; öbür sınıfların satırları uygulamadakinden az solar
 (yazı okunur kalır).
@@ -81,10 +83,14 @@ iki satıra sarar; öbür sınıfların satırları uygulamadakinden az solar
 
 ### Sahne
 
-- 1320 px ve üstünde telefon ekranın yanında ve onunla aynı boydadır; darda hemen altındadır.
+- Sahne sayfanın kabındadır (üst bilgi ve öbür bölümlerle tek sol kenar; kap 1320 px'te 82,5rem, 1536 px'ten
+  itibaren pencereyle büyür). 1320 px ve üstünde telefon ekranın yanında, sabit genişlikte ve onunla aynı boydadır;
+  darda hemen altındadır. 40rem'den dar ekranda PDF, kısaltmalar ve notlar düğmeyle açılır (`ana/DarAc.astro`).
 - Telefon, uygulamanın öğretmenin telefonu için hazırladığı PDF'in düzenidir (Hasan Kaya: üç sınıf, altı gün). Çıktı
   kendi renginde kalır: koyu görünümde de beyazdır. Eşitleme olmadığı için PDF'i kullanıcının gönderdiği yazılır.
-- Koyu görünüm yalnız `:root[data-tema="koyu"]` ile gelir; sistem tercihi izlenmez (uygulamadaki gibi).
+- Koyu görünüm yalnız `:root[data-tema="koyu"]` ile gelir; sistem tercihi izlenmez (uygulamadaki gibi). Renkler
+  yalnız `cz-belirtec.css`'tedir (`src/lib/sabit-renk.test.ts`). Ders kartlarının dar yazısını paketin
+  `yazi-condensed.css`'i yalnız bu sayfada yükler.
 
 ## Sonuçlar
 

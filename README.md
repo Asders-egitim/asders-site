@@ -55,9 +55,10 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
 - **Ürün satırı** yalnız `/tr/cizelge/…` sayfalarında: "ASDers Çizelge", Özellikler, İndir, Lisans, Yardım,
   "Tarayıcıda aç" (dokunmatik tablette "Bağlantıyı kendinize gönderin"). Rehber sayfalarında yoktur.
 - **Alt bilgi** tek: ürün sütunu, ASDers sütunu ve (ürün açıkken) Rehber. Yeni bağlantı `gezinti.ts`'e yazılır.
-- **Geniş ekran:** ASDers, rehber ve ürün bilgi sayfalarında (`genis`) kap 1536 px'ten itibaren genişler
-  (`styles/genel.css`; ürün sayfalarının sütunları `styles/cizelge/ic-genis.css`, rehber yazısı
-  `ic-makale.css`); bölüm ritmi her sayfada 64 px (dar ekranda 40 px). Ürün ana sayfası henüz geniş kapta değil.
+- **Geniş ekran:** ASDers, rehber ve ürün sayfalarında (`genis`) kap 1320 px'ten itibaren 82,5rem, 1536 px'ten
+  itibaren pencereyle büyür (`styles/genel.css`); üst bilgi, gövde ve alt bilgi aynı kenardadır. Sütunlar: ürün
+  ana sayfası `styles/cizelge/ana-genis.css`, ürün bilgi sayfaları `ic-genis.css`, rehber yazısı `ic-makale.css`.
+  Bölüm ritmi her sayfada 64 px (dar ekranda 40 px). Ürün ana sayfasının telefon sıkılaştırması `ana-dar.css`'te.
 - **Koyu görünüm** (paket 0.4.0): site açık renkle başlar, makinenin tercihini izlemez; "Açık renk / Koyu renk"
   düğmesi alt bilgide ve geniş ekranda üst bilgide. Seçim `localStorage` (`asders-tema`) içindedir; erken betik
   `Kabuk.astro`'da stillerden önce gelir. Sitenin CSS'inde sabit renk yazılmaz: `--as-…` belirteci kullanılır

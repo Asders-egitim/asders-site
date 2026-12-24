@@ -25,6 +25,7 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Sahne                    | Canlı örnek, yanındaki ya da altındaki öğretmen PDF'i (telefon) ve çerçevelerin dışındaki sözler. |
 | Göz, kart                | Izgarada bir dersin konabildiği yer ve oradaki ders; örnekte her ders iki saatlik tek karttır. |
 | Neden çubuğu, havuz      | Uygulamadaki adlarıyla: ne yapılacağını ya da neden konamadığını yazan satır; yerleşmeyi bekleyen dersler. |
+| Dar ekran açılırı        | Telefonda uzun bir parçayı kapalı getiren "göster" düğmesi (`ana/DarAc.astro`); geniş ekranda yoktur. |
 | Koyu görünüm             | "Koyu renk" seçimi (`<html data-tema="koyu">`): site açık açılır, seçim tarayıcıda `asders-tema` anahtarında; kâğıt çerçevesi açık kalır. |
 | Tarz                     | `@asders/tarz` ortak tasarım dili ve onu gösteren `/tr/tarz/` sayfası.                         |
 | Worker                   | Cloudflare Worker (`worker/`): statik varlıkları ve form ucunu sunar, güvenlik başlıklarını ekler. |
