@@ -79,7 +79,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Öğretmenler",
-        "“Öğretmenler” sekmesindeki “Müsaitlik” tablosunda her satır bir öğretmen, her sütun bir gündür. Gelemediği günü ya da saati kapatırsınız.",
+        "“Öğretmenler” sekmesinde “Müsaitlik”e basınca “Geldiği günler” tablosu açılır. Her satır bir öğretmen, her sütun bir gündür. Gelemediği günü ya da saati kapatırsınız.",
       ],
       [
         "Sınıflar",
@@ -181,7 +181,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Yerine koyma",
-        "“Önerilenleri koy” boş dersleri tek basışta doldurur. Biri kabul etmezse “Kabul etmedi” deyin, Çizelge başkasını önerir. Kimse girmeyecekse “Boş geçsin” dersiniz.",
+        "“Önerilenleri koy” boş derslere o saatte okulda olan öğretmenleri tek basışta yazar. Okulda kimse yoksa ders boş kalır. Biri kabul etmezse “Kabul etmedi” deyin, Çizelge başkasını önerir. Kimse girmeyecekse “Boş geçsin” dersiniz.",
       ],
       [
         "Telafi",

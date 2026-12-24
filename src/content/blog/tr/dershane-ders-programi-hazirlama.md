@@ -78,7 +78,7 @@ Bir dersin konabileceği yer ne kadar azsa sırası o kadar öndedir:
 3. Art arda üç ya da iki saat isteyen dersler
 4. Tek saatlik dersler
 
-Yeri bol olan dersi sona bırakın, çünkü o, kalan boşluklara daha rahat girer. Tersini yaparsanız son derslere yer kalmaz.
+Yeri bol olan dersi sona bırakın, çünkü o, kalan boş saatlere daha rahat girer. Tersini yaparsanız son derslere yer kalmaz.
 
 Bir ders sığmadığında bütün haftayı bozmayın. Önce o öğretmenin boş saatlerine bakın. O saatte sınıfın hangi dersi var, o ders başka yere gidebilir mi? Çoğu düğüm iki dersin yer değiştirmesiyle çözülür. Taşıdığınız her dersi not edin ki geri dönebilesiniz.
 
