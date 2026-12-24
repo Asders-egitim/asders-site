@@ -58,11 +58,12 @@ for (const width of [390, 360]) {
 test.describe("telefonda kapanan bölümler", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-  test("dördü de kapalı gelir; açılınca adı 'gizle' olur", async ({ page }) => {
+  test("beşi de kapalı gelir; açılınca adı 'gizle' olur", async ({ page }) => {
     await page.goto("/tr/cizelge/");
     for (const [kimlik, ac, kapa] of [
       ["telefon-onizleme", "PDF önizlemesini göster", "PDF önizlemesini gizle"],
       ["sahne-devam", "Bu önizleme hakkında", "Önizleme notlarını gizle"],
+      ["saat-ekrani", "Saat girme ekranını göster", "Saat girme ekranını gizle"],
       ["gelmedi-yolu", "Gelmeyen öğretmen için ne yapılır?", "Gelmeyen öğretmen yanıtını gizle"],
       ["yapmaz-diger", "Yapmadığı öbür işler", "Öbür işleri gizle"],
     ] as const) {
@@ -84,11 +85,11 @@ test.describe("telefonda kapanan bölümler", () => {
 
   test("yazdırmada kapalı bölümler açılır, sonra eski hâline döner", async ({ page }) => {
     await page.goto("/tr/cizelge/");
-    await expect(page.locator("main [hidden='until-found']")).toHaveCount(4);
+    await expect(page.locator("main [hidden='until-found']")).toHaveCount(5);
     await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
     await expect(page.locator("main [hidden='until-found']")).toHaveCount(0);
     await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
-    await expect(page.locator("main [hidden='until-found']")).toHaveCount(4);
+    await expect(page.locator("main [hidden='until-found']")).toHaveCount(5);
   });
 });
 
