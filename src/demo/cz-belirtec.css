@@ -88,6 +88,16 @@
   --cz-golge: 0 4px 12px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.6);
 }
 
+/* Telefondaki PDF bir çıktıdır: kendi renginde kalır. Koyu görünüm bu değerleri BİLEREK değiştirmez. */
+.sahne-telefon {
+  --cz-pdf-kagit: #ffffff;
+  --cz-pdf-yazi: #000000;
+  --cz-pdf-bant: #e6e6e6;
+  --cz-pdf-iskelet: #f4f4f4;
+  --cz-pdf-iskelet-cizgi: #c4c4c4;
+  --cz-pdf-iskelet-yazi: #6b6b6b;
+}
+
 /* Öğretmen ve sınıf renkleri: paketin kimlik renkleri uygulamanın paletidir. */
 .cz [data-renk="1"],
 .telefon-pdf [data-renk="1"] {

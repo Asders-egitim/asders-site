@@ -1,7 +1,7 @@
 // Önizlemenin renkleri uygulamanın açık ve koyu temasıdır: hesaplanan değerler ölçülen tabloyla karşılaştırılır
 // (ADR 0009). Uygulama değişince önce tablo yenilenir, sonra src/demo/cz-belirtec.css.
 import { expect, type Page, test } from "@playwright/test";
-import { dizilmis, goz, koyu, SALI, sahne } from "./onizleme";
+import { dizilmis, goz, koyu, parca, SALI, sahne } from "./onizleme";
 
 /** [belirteç, açık, koyu] */
 const TABLO = [
@@ -76,6 +76,7 @@ test("belirteçler iki temada ölçülen tabloya eşit", async ({ page }) => {
   await dizilmis(page);
   expect(await cozulen(page)).toEqual(TABLO.map(([ad, acik]) => `${ad} ${rgb(acik)}`));
   await koyu(page);
+  await parca(page, "dugme").click();
   expect(await cozulen(page)).toEqual(TABLO.map(([ad, , k]) => `${ad} ${rgb(k)}`));
 });
 
@@ -86,12 +87,25 @@ test("koyu temada çubuk, ızgara ve satır başı koyu; ders renkleri ve PDF ke
   const kart = () => zemin(page, 'td[data-saat="0"] .cz-kart');
   const acikKart = await kart();
   await koyu(page);
+  await parca(page, "dugme").click();
   expect(await zemin(page, ".cz-cubuk-ic")).toBe(rgb("#123521"));
   expect(await zemin(page, ".cz-satir-basi")).toBe(rgb("#16191e"));
   expect(await zemin(page, ".cz-serit")).toBe(rgb("#070a0e"));
   expect(await kart()).toBe(acikKart);
   expect(await zemin(page, ".sahne-telefon .as-aygit__ic")).toBe("rgb(255, 255, 255)");
   await expect(page.locator(".telefon-ad")).toHaveCSS("color", "rgb(0, 0, 0)");
+});
+
+test("üst bilgideki tema düğmesi önizlemeyi sayfa yenilenmeden uygulamanın koyu temasına döndürür", async ({
+  page,
+}) => {
+  await dizilmis(page);
+  const dugme = page.locator("body > header").getByRole("button", { name: "Koyu renk" });
+  expect(await zemin(page, ".cz-satir-basi")).toBe(rgb("#ffffff"));
+  await dugme.click();
+  expect(await zemin(page, ".cz-satir-basi")).toBe(rgb("#16191e"));
+  expect(await zemin(page, ".cz-havuz")).toBe(rgb("#070a0e"));
+  await expect(parca(page, "bastan")).toBeVisible();
 });
 
 test("sistem koyu tercih etse de önizleme açık başlar", async ({ page }) => {

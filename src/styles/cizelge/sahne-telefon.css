@@ -1,5 +1,5 @@
 /* Sahnenin telefonu: öğretmene gidecek PDF. Uygulamanın telefon için hazırladığı çıktının düzenidir; çıktı
-   kendi renginde kalır: koyu görünümde de beyaz kâğıt, siyah yazı. Yazısı PDF'teki gibi Helvetica ailesidir. */
+   kendi renginde kalır: koyu görünümde de beyaz kâğıt, siyah yazı (belirteçler src/demo/cz-belirtec.css). Yazısı PDF'teki gibi Helvetica ailesidir. */
 
 .sahne > .sahne-telefon {
   --aygit-genislik: 18.75rem;
@@ -22,11 +22,11 @@
 }
 
 .sahne .sahne-telefon .as-aygit__ic {
-  background: #ffffff;
+  background: var(--cz-pdf-kagit);
 }
 
 .telefon-pdf {
-  color: #000000;
+  color: var(--cz-pdf-yazi);
   color-scheme: light;
   font-family: Helvetica, Arial, sans-serif;
   font-size: 1rem;
@@ -66,17 +66,17 @@
 
 .telefon-bos li {
   padding: 0.125rem 0.375rem;
-  border: 1px solid #c4c4c4;
-  background: #f4f4f4;
-  color: #6b6b6b;
+  border: 1px solid var(--cz-pdf-iskelet-cizgi);
+  background: var(--cz-pdf-iskelet);
+  color: var(--cz-pdf-iskelet-yazi);
   font-weight: 700;
 }
 
 /* Gün bandı: PDF'teki gri dolgu ve ince siyah çerçeve. */
 .telefon-gunler > li > p {
   padding: 0.125rem 0.375rem;
-  border: 1px solid #000000;
-  background: #e6e6e6;
+  border: 1px solid var(--cz-pdf-yazi);
+  background: var(--cz-pdf-bant);
   font-weight: 700;
 }
 

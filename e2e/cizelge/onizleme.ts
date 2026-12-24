@@ -49,7 +49,11 @@ export async function axe(page: Page, hal: string): Promise<void> {
   expect(sonuc.violations.map((v) => `${hal}: ${v.id} ${v.nodes[0]?.html ?? ""}`)).toEqual([]);
 }
 
-export const koyu = (page: Page) =>
-  page.evaluate(() => {
-    document.documentElement.dataset.tema = "koyu";
-  });
+/** Ziyaretçinin yolu: seçim sitenin anahtarında saklanır, sayfa koyu açılır. Hafta baştan başlar. */
+export async function koyu(page: Page): Promise<void> {
+  await page.evaluate(() => localStorage.setItem("asders-tema", "koyu"));
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-tema", "koyu");
+  await expect(parca(page, "dugme")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+}

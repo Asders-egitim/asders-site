@@ -102,7 +102,7 @@
 
 .cz .cz-ana {
   font-size: calc(0.9231 * var(--cz-rem));
-  border-color: color-mix(in oklab, #000000 12%, var(--cz-accent));
+  border-color: color-mix(in oklab, var(--cz-on-color) 12%, var(--cz-accent));
   background: linear-gradient(var(--cz-ana-ust), var(--cz-ana-alt));
   color: var(--cz-on-accent);
   font-weight: 600;

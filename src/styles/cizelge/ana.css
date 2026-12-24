@@ -39,14 +39,14 @@
     max-width: 22rem;
   }
 
-  /* Sütunda "Bağlantıyı gönder" içeriği kadar daralmasın: öbür düğmeyle aynı genişlik. */
+  /* Sütunda gönderme düğmesi içeriği kadar daralmasın: öbür düğmeyle aynı genişlik. */
   .ana-kapanis .ana-dokunma {
     flex: none;
     align-self: stretch;
   }
 }
 
-/* Ana sayfanın üst bilgisinde dokunmatikte düğme yoktur: "Bağlantıyı gönder" ilk ekranda durur. */
+/* Ana sayfanın üst bilgisinde dokunmatikte düğme yoktur: gönderme kutusu ilk ekranda durur. */
 @media (hover: none) and (pointer: coarse) {
   body:has(.ana-ilk) .as-ustbilgi__eylem {
     display: none;
