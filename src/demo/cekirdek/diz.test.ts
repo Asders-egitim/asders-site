@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { birakmaSonucu, isaret } from "./birak";
 import { diz } from "./diz";
 import type { Durum, Yer } from "./tipler";
-import { BASLANGICLAR, ornekHafta, SON_SAAT } from "./veri";
+import { BASLANGICLAR, ornekHafta } from "./veri";
 
 /** Yerleşmiş bir haftanın çiğnediği kurallar; kural kodundan bağımsız sayar. */
 function ihlaller(durum: Durum): string[] {
@@ -13,12 +13,14 @@ function ihlaller(durum: Durum): string[] {
     gorulen.add(anahtar);
   };
   for (const { id, sinif, ogretmen, yer } of durum.dersler) {
-    if (!yer || yer.gun < 0 || yer.gun > 5 || ![0, 2, 4].includes(yer.saat)) {
+    if (!yer || yer.gun < 0 || yer.gun > 5 || ![0, 1, 2, 4, 5].includes(yer.saat)) {
       sonuc.push(`${id}: yeri yok ya da hafta dışında`);
       continue;
     }
-    birKez(`${sinif.ad}, gün ${yer.gun}, saat ${yer.saat}`);
-    birKez(`${ogretmen.ad}, gün ${yer.gun}, saat ${yer.saat}`);
+    for (const saat of [yer.saat, yer.saat + 1]) {
+      birKez(`${sinif.ad}, gün ${yer.gun}, saat ${saat}`);
+      birKez(`${ogretmen.ad}, gün ${yer.gun}, saat ${saat}`);
+    }
     // İki saatlik iki ders dört saat eder: günlük sınır 2 saattir.
     birKez(`${sinif.ad}, ${ogretmen.brans}, gün ${yer.gun}`);
     if (ogretmen.ad === "Ayşe Uçar" && yer.gun === 0) sonuc.push(`${id}: Uçar salı kapalı`);
@@ -44,7 +46,7 @@ const satir = (durum: Durum, sinif: string): string[] =>
   );
 
 const HER_YER: Yer[] = Array.from({ length: 6 }, (_, gun) =>
-  [...BASLANGICLAR, SON_SAAT].map((saat) => ({ gun, saat })),
+  [0, 1, 2, 3, 4, 5, 6].map((saat) => ({ gun, saat })),
 ).flat();
 
 describe("örnek veri", () => {
@@ -159,13 +161,22 @@ function tutarsizlik(hafta: Durum, id: string, yer: Yer): string | null {
   }
   // Denetimden bağımsız: ders oraya, oradaki ders bunun yerine zorla konsa ne olurdu.
   const ders = hafta.dersler.find((d) => d.id === id);
-  const obur = hafta.dersler.find(
-    (d) => d.sinif.id === ders?.sinif.id && d.yer?.gun === yer.gun && d.yer.saat === yer.saat,
-  );
+  const saatteki = (saat: number) =>
+    hafta.dersler.find(
+      (d) =>
+        d.id !== id &&
+        d.sinif.id === ders?.sinif.id &&
+        d.yer?.gun === yer.gun &&
+        (saat === d.yer.saat || saat - 1 === d.yer.saat),
+    );
+  const bas = Math.min(yer.saat, 5);
+  const obur = saatteki(yer.saat) ?? saatteki(bas) ?? saatteki(bas + 1);
+  // Ders dolu yerdeki dersin başına, günün sonunda ise 6. saate iner.
+  const inilen = obur?.yer ?? { ...yer, saat: Math.min(yer.saat, 5) };
   const zorla: Durum = {
     ...hafta,
     dersler: hafta.dersler.map((d) => {
-      if (d.id === id) return { ...d, yer };
+      if (d.id === id) return { ...d, yer: inilen };
       return d.id === obur?.id ? { ...d, yer: ders?.yer ?? null } : d;
     }),
   };
@@ -184,6 +195,19 @@ describe("olası bütün tek hamleler", () => {
       HER_YER.flatMap((yer) => tutarsizlik(hafta, d.id, yer) ?? []),
     );
     expect(sorunlar).toEqual([]);
+  });
+
+  it("ders haftada ortalama on ayrı yere konabilir, en sıkışığı dört yere", () => {
+    const hafta = dizili();
+    const yerler = hafta.dersler.map((d) => {
+      const inilen = HER_YER.flatMap((yer) => {
+        const sonuc = birakmaSonucu(hafta, d.id, yer);
+        return "durum" in sonuc ? [`${sonuc.yer.gun}.${sonuc.yer.saat}`] : [];
+      });
+      return new Set(inilen).size;
+    });
+    expect(yerler.reduce((a, b) => a + b, 0) / yerler.length).toBeGreaterThanOrEqual(10);
+    expect(Math.min(...yerler)).toBeGreaterThanOrEqual(4);
   });
 
   it("her dersin gidebileceği en az bir başka yer var", () => {

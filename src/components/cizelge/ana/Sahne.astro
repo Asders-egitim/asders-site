@@ -21,6 +21,12 @@ const t = demoTr.site;
     <Demo />
   </Aygit>
   <div class="sahne-alt">
+    <p class="sahne-nerede sahne-dar">{t.nerede}</p>
+    <ul class="sahne-isaretler" data-canli aria-label={t.isaretlerBaslik}>
+      {t.isaretler.map(({ im, metin }) => (
+        <li><span class="sahne-im" data-im={im} aria-hidden="true">{im === "takas" ? "!" : ""}</span>{metin}</li>
+      ))}
+    </ul>
     <p data-duruk>{t.yonerge.duruk}</p>
     <p data-canli><span data-yonerge>{t.yonerge.once}</span> <span class="sahne-dar">{t.kisaltmaVar}</span></p>
     <button type="button" class="as-dugme" data-bastan hidden>{t.bastan}</button>
@@ -36,11 +42,11 @@ const t = demoTr.site;
         </li>
       ))}
     </ul>
-    <p class="sahne-hep">{t.hepZaman}</p>
+    <p class="sahne-hep" data-kural="mesgul">{t.hepZaman}</p>
     <DarAc ad="notlar" hedef="sahne-ek" soz={t.notlariGoster} />
     <div class="sahne-ek" id="sahne-ek">
-      <p>{t.kisaltmalar}</p>
-      <p>{t.not}</p>
+      <p class="sahne-kisalt">{t.kisaltmalar}</p>
+      {t.notlar.map((n) => <p>{n}</p>)}
     </div>
   </div>
   <p class="as-gorunmez" role="status" data-durum></p>

@@ -1,13 +1,18 @@
 // Örnek kurum: üç sınıf, on öğretmen, Salı'dan Pazar'a 6 gün, günde 7 saat, 90 ders saati. Adlar uydurmadır.
-// Bütün dersler iki saatliktir ve 1., 3. ya da 5. saatte başlar: öğle arası (4. saatten sonra) bölünmez.
+// Bütün dersler iki saatliktir. Dizme 1., 3. ve 5. saatten başlatır; elle taşınan ders öğle arasını (4. saatten
+// sonra) bölmeyen her saate konur.
 import type { Ders, Durum, Ogretmen, Sinif } from "./tipler";
 
 /** Bir dersin saat sayısı. */
 export const BLOK = 2;
-/** Derslerin başlayabildiği saatler. */
+/** Günün ders saati sayısı. */
+export const GUNDEKI_SAAT = 7;
+/** İki saatlik dersin sığdığı son başlangıç: 6. saat. */
+export const SON_BASLANGIC = GUNDEKI_SAAT - BLOK;
+/** Uzun teneffüs (öğle arası) bu kadar dersten sonradır. */
+export const ARA = 4;
+/** Dizmenin denediği başlangıçlar: günün içinde boş saat kalmaz. */
 export const BASLANGICLAR: readonly number[] = [0, 2, 4];
-/** Günün son saati: iki saatlik ders sığmaz, boş kalır. */
-export const SON_SAAT = 6;
 
 const [SALI, CUMARTESI, PAZAR] = [0, 4, 5];
 
@@ -47,9 +52,9 @@ const ESIT_AGIRLIK: Yuk = [
 ];
 
 const SINIFLAR: readonly (readonly [Sinif, Yuk])[] = [
-  [{ id: "A", ad: "Mezun Sayısal A", renk: 1 }, SAYISAL],
-  [{ id: "B", ad: "Mezun Sayısal B", renk: 2 }, SAYISAL],
-  [{ id: "E", ad: "Mezun Eşit Ağırlık", renk: 3 }, ESIT_AGIRLIK],
+  [{ id: "A", ad: "Mezun Sayısal A", renk: 1, derslik: "101" }, SAYISAL],
+  [{ id: "B", ad: "Mezun Sayısal B", renk: 2, derslik: "102" }, SAYISAL],
+  [{ id: "E", ad: "Mezun Eşit Ağırlık", renk: 3, derslik: "103" }, ESIT_AGIRLIK],
 ];
 
 const ogretmenBul = new Map<string, Ogretmen>(OGRETMENLER.map((o) => [o.kod, o]));

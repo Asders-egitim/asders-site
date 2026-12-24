@@ -95,6 +95,6 @@
   border-inline-start: 5px solid var(--cz-renk);
 }
 
-.telefon-gunler span {
+.telefon-gunler li > span:first-child {
   white-space: nowrap;
 }

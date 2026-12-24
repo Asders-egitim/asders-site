@@ -15,7 +15,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--as-bosluk-3) var(--as-bosluk-5);
-  margin-block-start: var(--as-bosluk-5);
+  margin-block-start: var(--as-bosluk-3);
   scroll-margin-block-start: var(--as-bosluk-3);
 }
 
@@ -30,12 +30,14 @@
 }
 
 .sahne-davet {
+  max-width: 40rem;
   margin: 0;
   font-weight: 600;
   line-height: var(--as-satir-siki);
 }
 
 .sahne-alt {
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -48,6 +50,62 @@
   flex: 1 1 18rem;
   max-width: 40rem;
   margin: 0;
+}
+
+/* Izgaranın işaretleri ne demek: küçük örnekler. Hafta dizilince görünür. */
+.sahne-isaretler {
+  display: none;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: var(--as-bosluk-1) var(--as-bosluk-5);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sahne[data-dizildi] .sahne-isaretler {
+  display: flex;
+}
+
+.sahne-isaretler li {
+  display: flex;
+  align-items: center;
+  gap: var(--as-bosluk-2);
+  margin: 0;
+}
+
+.sahne-im {
+  flex: none;
+  width: 1.75rem;
+  height: 1.5rem;
+  border: 1px solid var(--cz-line-dark);
+  border-radius: 3px;
+  background-color: var(--cz-can-ok);
+  background-image: radial-gradient(circle, var(--cz-ok) 0 0.25rem, transparent 0.28125rem);
+  color: var(--cz-warn);
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.sahne-im[data-im="kaynak"] {
+  border: 3px dashed var(--cz-text);
+  background: var(--cz-paper);
+}
+
+.sahne-im[data-im="takas"] {
+  border: 2px solid var(--cz-warn);
+  background: var(--cz-can-warn);
+}
+
+.sahne-im[data-im="engel"] {
+  border: 2px solid var(--cz-bad);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--cz-can-no) 0 4px,
+    color-mix(in srgb, var(--cz-bad) 28%, var(--cz-can-no)) 4px 6px
+  );
 }
 
 .sahne-notlar {
@@ -87,7 +145,7 @@
 }
 
 /* Ret anında çiğnenecek kural: zemin, kenar ve kalın yazı (yalnız renk değil). */
-.sahne-kurallar li[data-etkin] {
+.sahne [data-kural][data-etkin] {
   outline: 2px solid var(--as-engel);
   background: var(--as-engel-zemin);
   color: var(--as-engel-murekkep);
@@ -97,6 +155,15 @@
 @media (min-width: 40rem) {
   .sahne-dar {
     display: none;
+  }
+
+  /* Kısaltmaların anlamı ızgaraya yakın durur. */
+  .sahne-ek {
+    display: contents;
+  }
+
+  .sahne-notlar .sahne-kisalt {
+    order: -1;
   }
 
   /* Telefon ızgaranın hemen altında, sözü ve kurallar yanında. */
@@ -142,29 +209,19 @@
 }
 
 @media (min-width: 82.5rem) {
-  /* Yan yana: telefon ekranın boyundadır, üstleri ve altları aynı hizadadır. */
+  /* Yan yana: üstleri aynı hizada. Telefon daha uzundur; işaretler ve yönerge ekranın hemen altına, onun yanına girer. */
   .sahne {
     grid-template-columns: minmax(0, 1fr) 18.75rem;
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-rows: auto auto 1fr auto;
     grid-template-areas:
       "davet tbaslik"
       "ekran telefon"
-      "alt tsoz"
+      "alt telefon"
       "notlar tsoz";
   }
 
   .sahne > .sahne-telefon {
-    align-self: stretch;
-  }
-
-  .sahne > .sahne-telefon > .as-aygit__govde {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-  }
-
-  .sahne > .sahne-telefon .as-aygit__ic {
-    flex: 1;
+    align-self: start;
   }
 
   .sahne > .sahne-telefon-soz {
@@ -177,7 +234,7 @@
   .sahne-notlar {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto auto 1fr;
     column-gap: var(--as-bosluk-7);
     align-content: start;
   }
@@ -187,7 +244,20 @@
   }
 
   .sahne-notlar > .sahne-ek {
+    display: flex;
     grid-area: 1 / 2 / span 3;
+  }
+}
+
+/* Bilgisayarda sahnenin üstü alçaktır (ana.css): davet başlığın hemen altında durur. */
+@media (min-width: 60rem) and (hover: hover) and (pointer: fine) {
+  .sahne {
+    margin-block-start: var(--as-bosluk-2);
+  }
+
+  .sahne > .sahne-ekran,
+  .sahne > .sahne-telefon.sahne-telefon {
+    margin-block-start: calc(-1 * var(--as-bosluk-1));
   }
 }
 

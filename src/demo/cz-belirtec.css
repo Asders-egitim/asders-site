@@ -2,7 +2,8 @@
    `--as-…` belirteçlerinden ayrı durur. Koyu değerler uygulamanın koyu temasıdır. Değer değişirse
    e2e/cizelge/koyu.spec.ts'teki tablo da değişir (ADR 0009). */
 
-.cz {
+.cz,
+.sahne-isaretler {
   /* Uygulamanın "Çok büyük" yazı ayarı (%150): bütün boylar bunun katıdır, okurun yazı ayarını izler. */
   --cz-rem: 1.21875rem;
   --cz-yazi: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
@@ -49,7 +50,7 @@
   --cz-golge: 0 4px 12px rgb(16 24 40 / 0.1), 0 12px 32px rgb(16 24 40 / 0.12);
 }
 
-:root[data-tema="koyu"] .cz {
+:root[data-tema="koyu"] :is(.cz, .sahne-isaretler) {
   --cz-bg: #010204;
   --cz-chrome: #0c1015;
   --cz-chrome-2: #070a0e;

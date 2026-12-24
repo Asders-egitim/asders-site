@@ -1,15 +1,21 @@
 // Haftanın ekrana çizilmesi. Kartlar taşınmaz: her gözün kartı yerinde durur, içi haftaya göre yazılır; bu
 // yüzden taşırken odak düşmez ve düzen oynamaz.
 import { demoTr } from "../i18n/tr/cizelge/demo";
-import { bekleyenSaat, gozdeki } from "./cekirdek/kurallar";
+import { bekleyenSaat, gozdeki, saatleri } from "./cekirdek/kurallar";
 import type { Durum } from "./cekirdek/tipler";
 import { BLOK } from "./cekirdek/veri";
 import { cubuguTazele } from "./cubuk";
-import { sayaciYaz } from "./gunler";
+import { duragiTasi } from "./gunler";
+import { basliklari } from "./kimlik";
 import { dizildiMi, type Goz, parca, type Sahne, yaz } from "./sahne";
 
+/** Ders ilk saatinin gözünde iki sütun kaplar; ikinci saatinin gözü örtülür. */
 function gozuCiz(durum: Durum, { oge, sinif, yer }: Goz, dizili: boolean): void {
-  const ders = gozdeki(durum, sinif, yer);
+  const kaplayan = gozdeki(durum, sinif, yer);
+  const ders = kaplayan?.yer?.saat === yer.saat ? kaplayan : undefined;
+  oge.toggleAttribute("data-ortulu", kaplayan !== undefined && !ders);
+  (oge as HTMLTableCellElement).colSpan = ders ? BLOK : 1;
+  oge.setAttribute("headers", basliklari(sinif, yer.gun, ders ? saatleri(yer) : [yer]));
   const kart = oge.querySelector<HTMLElement>(".cz-kart");
   const [soyad, brans] = kart?.children ?? [];
   if (kart && soyad && brans) {
@@ -35,12 +41,11 @@ export function gozleriCiz(sahne: Sahne): void {
 
 /** Izgara dizilince tek Tab durağı olan bir "grid", boşken düz tablodur. */
 function rolleriYaz(sahne: Sahne, dizili: boolean): void {
-  for (const tablo of sahne.ekran.querySelectorAll("table")) {
-    if (dizili) {
-      tablo.setAttribute("role", "grid");
-    } else {
-      tablo.removeAttribute("role");
-    }
+  const tablo = sahne.ekran.querySelector("table");
+  if (dizili) {
+    tablo?.setAttribute("role", "grid");
+  } else {
+    tablo?.removeAttribute("role");
   }
   const durak = sahne.gozler.find((g) => g.oge.tabIndex === 0 && !g.oge.hidden);
   for (const goz of sahne.gozler) {
@@ -52,11 +57,10 @@ function rolleriYaz(sahne: Sahne, dizili: boolean): void {
   }
 }
 
-/** Havuz kartında kaç saatin yerleştiği yazar: "0/6". Yerleşen ders havuzdan çıkar. */
+/** Her ders yerleşince havuz kalkar (uygulamadaki gibi); yeri satırlara geçer, çerçevenin boyu değişmez. */
 function havuzuCiz(sahne: Sahne, bekleyen: number): void {
-  const { uygulama } = demoTr;
-  yaz(parca(sahne, "havuz-basi"), bekleyen === 0 ? uygulama.bitti : uygulama.bekliyor(bekleyen));
-  parca(sahne, "bekleyen").hidden = bekleyen === 0;
+  yaz(parca(sahne, "havuz-basi"), demoTr.uygulama.bekliyor(bekleyen));
+  parca(sahne, "havuz").hidden = bekleyen === 0;
 }
 
 /** Sığmayan havuz kartları yarım görünmez: gizlenir, son yere kaç ders kaldığı yazılır. */
@@ -64,7 +68,7 @@ export function havuzuSigdir(sahne: Sahne): void {
   const liste = parca(sahne, "bekleyen");
   const kartlar = [...liste.querySelectorAll<HTMLElement>(".cz-havuz-kart")];
   const sayac = liste.querySelector<HTMLElement>(".cz-havuz-kalan");
-  if (!sayac || liste.hidden) {
+  if (!sayac || dizildiMi(sahne)) {
     return;
   }
   for (const kart of kartlar) {
@@ -96,7 +100,7 @@ export function ciz(sahne: Sahne): void {
   parca(sahne, "dugme").hidden = dizili;
   parca(sahne, "bastan").hidden = !dizili;
   parca(sahne, "geri").toggleAttribute("disabled", onceki.length === 0);
-  sayaciYaz(sahne);
+  duragiTasi(sahne);
   cubuguTazele(sahne);
   sahne.izle(dizili ? simdi : null);
 }

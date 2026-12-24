@@ -1,19 +1,17 @@
 // Sürüklemeden taşıma: tıkla-seç, hedefe tıkla-bırak (WCAG 2.5.7) ve klavye. Izgara tek Tab durağıdır.
-// ← → saat (son günü geçince sayfa döner), ↑ ↓ sınıf, Home/End haftanın ucu, PageUp/PageDown gün; Enter ve
-// Boşluk tıklamanın aynısıdır, T dersi alır, Esc vazgeçer. Alt, Ctrl ya da Cmd ile basılan tuş tarayıcınındır.
-import { demoTr } from "../i18n/tr/cizelge/demo";
-import { birakmaSonucu } from "./cekirdek/birak";
+// ← → saat (son günü geçince sayfa döner), ↑ ↓ sınıf (ders eldeyken gün), Home/End haftanın ucu,
+// PageUp/PageDown gün, ders eldeyken Ctrl+← → uygun saat; Enter ve Boşluk tıklamanın aynısıdır, T dersi alır,
+// Esc vazgeçer. Alt, Ctrl ya da Cmd ile basılan tuş tarayıcınındır.
 import { gozdeki } from "./cekirdek/kurallar";
-import { cubuguTazele, cubukYaz } from "./cubuk";
-import { geriAlVeOdaklan } from "./geri";
+import { GUNDEKI_SAAT } from "./cekirdek/veri";
+import { bildirimiKapat, cubuguTazele } from "./cubuk";
+import { geriAlVeOdaklan, izgarayaOdaklan } from "./geri";
 import { gunuGoster } from "./gunler";
-import { dizildiMi, type Goz, ogeninGozu, type Sahne } from "./sahne";
-import { birak, hedefle, tut, tutulanDers, vazgec } from "./tasima";
+import { dizildiMi, type Goz, ogeninGozu, ortulu, parca, type Sahne } from "./sahne";
+import { birak, hedefle, onceSor, tut, vazgec } from "./tasima";
 
-/** Bir günde kaç göz var: üç iki saatlik yer ve son saat. */
-const GUNDEKI_GOZ = 4;
 /** Haftanın bir sınıf satırında kaç göz var. */
-const SATIRDAKI_GOZ = GUNDEKI_GOZ * 6;
+const SATIRDAKI_GOZ = GUNDEKI_SAAT * 6;
 
 /** Satırda (yana) ve satırlar arasında (alta) kaç göz gidileceği; sonsuz adım haftanın ucudur. */
 const GEZME: Readonly<Record<string, readonly [yana: number, alta: number]>> = {
@@ -23,8 +21,8 @@ const GEZME: Readonly<Record<string, readonly [yana: number, alta: number]>> = {
   ArrowDown: [0, 1],
   Home: [Number.NEGATIVE_INFINITY, 0],
   End: [Number.POSITIVE_INFINITY, 0],
-  PageUp: [-GUNDEKI_GOZ, 0],
-  PageDown: [GUNDEKI_GOZ, 0],
+  PageUp: [-GUNDEKI_SAAT, 0],
+  PageDown: [GUNDEKI_SAAT, 0],
 };
 
 const sinirla = (n: number, adet: number): number => Math.min(Math.max(n, 0), adet - 1);
@@ -41,36 +39,46 @@ function sec(sahne: Sahne, goz: Goz): void {
   }
 }
 
-/**
- * Parmak gözün üstünde durup sonucu okuyamaz: yer değiştirmede ilk dokunuş hangi iki dersin değişeceğini
- * söyler, aynı göze ikinci dokunuş değiştirir (uygulamadaki gibi).
- */
-function onceSor(sahne: Sahne, goz: Goz): boolean {
-  const ders = tutulanDers(sahne);
-  if (!ders || sahne.kip !== "dokunma" || sahne.hedef === goz || goz.sinif !== ders.sinif.id) {
-    return false;
+/** `bas`tan başlayıp `yon`e doğru satırın ilk uyan gözü; örtülü göz atlanır. */
+function ara(
+  satir: readonly Goz[],
+  bas: number,
+  yon: number,
+  uyar: (g: Goz) => boolean,
+): Goz | null {
+  for (let i = bas; i >= 0 && i < satir.length; i += yon) {
+    const goz = satir[i];
+    if (goz && !ortulu(goz) && uyar(goz)) {
+      return goz;
+    }
   }
-  const sonuc = birakmaSonucu(sahne.gecmis.simdi, ders.id, goz.yer);
-  if (sonuc.tur !== "takas") {
-    return false;
-  }
-  hedefle(sahne, goz);
-  const { takasOlacak, takasSor } = demoTr.uygulama;
-  cubukYaz(sahne, `${takasOlacak(ders, sonuc.obur)}. ${takasSor}`, "uyari");
-  return true;
+  return null;
 }
 
-function gez(sahne: Sahne, goz: Goz, [yana, alta]: readonly [number, number]): void {
-  const sira = sahne.gozler.indexOf(goz);
-  const satirSayisi = sahne.gozler.length / SATIRDAKI_GOZ;
-  const satir = Math.floor(sira / SATIRDAKI_GOZ);
-  // Ders eldeyken satır değişmez: ders yalnız kendi sınıfına konur.
-  const yeniSatir = sahne.tutulan ? satir : sinirla(satir + alta, satirSayisi);
-  const yeni =
-    sahne.gozler[yeniSatir * SATIRDAKI_GOZ + sinirla((sira % SATIRDAKI_GOZ) + yana, SATIRDAKI_GOZ)];
-  if (!yeni) {
-    return;
+/** Tuşun götürdüğü göz; gidecek yer yoksa null. */
+function sonraki(sahne: Sahne, goz: Goz, olay: KeyboardEvent): Goz | null {
+  const adim = GEZME[olay.key];
+  if (!adim) {
+    return null;
   }
+  const sira = sahne.gozler.indexOf(goz);
+  const satirNo = Math.floor(sira / SATIRDAKI_GOZ);
+  const satirSayisi = sahne.gozler.length / SATIRDAKI_GOZ;
+  // Ders eldeyken satır değişmez: ders yalnız kendi sınıfına konur, yukarı ve aşağı ok gün değiştirir.
+  const [yana, alta] = sahne.tutulan ? [adim[0] || adim[1] * GUNDEKI_SAAT, 0] : adim;
+  const ilk = sinirla(satirNo + alta, satirSayisi) * SATIRDAKI_GOZ;
+  const satir = sahne.gozler.slice(ilk, ilk + SATIRDAKI_GOZ);
+  const yon = Math.sign(yana);
+  const hedef = sinirla((sira % SATIRDAKI_GOZ) + yana, SATIRDAKI_GOZ);
+  if (olay.ctrlKey) {
+    return ara(satir, hedef, yon, (g) => ["olur", "takas"].includes(g.oge.dataset.isaret ?? ""));
+  }
+  // Yan ok bir dersin ikinci saatini atlar; satır ve gün atlayınca o dersin başına oturur.
+  const birer = Math.abs(yana) === 1;
+  return ara(satir, hedef, birer ? yon : -1, () => true) ?? ara(satir, hedef, 1, () => true);
+}
+
+function gez(sahne: Sahne, yeni: Goz): void {
   if (yeni.oge.hidden) {
     gunuGoster(sahne, yeni.yer.gun);
   }
@@ -80,16 +88,20 @@ function gez(sahne: Sahne, goz: Goz, [yana, alta]: readonly [number, number]): v
 
 function izgaraTusu(sahne: Sahne, olay: KeyboardEvent): void {
   const goz = ogeninGozu(sahne, olay.target);
-  const adim = GEZME[olay.key];
-  if (!goz || !dizildiMi(sahne) || olay.altKey || olay.ctrlKey || olay.metaKey) {
+  // Ders eldeyken Ctrl ile yan ok uygun saate atlar; öbür Ctrl'li tuşlar tarayıcınındır.
+  const atla = olay.ctrlKey && sahne.tutulan !== null && /^Arrow(Left|Right)$/.test(olay.key);
+  if (!goz || !dizildiMi(sahne) || olay.altKey || olay.metaKey || (olay.ctrlKey && !atla)) {
     return;
   }
   // Uygulamada ders T ile alınır; örnek Enter ve Boşluk'u da kabul eder.
   const alma = !sahne.tutulan && olay.key.toLowerCase() === "t";
   if (olay.key === "Enter" || olay.key === " " || alma) {
     sec(sahne, goz);
-  } else if (adim) {
-    gez(sahne, goz, adim);
+  } else if (olay.key in GEZME) {
+    const yeni = sonraki(sahne, goz, olay);
+    if (yeni && yeni !== goz) {
+      gez(sahne, yeni);
+    }
   } else {
     return;
   }
@@ -100,9 +112,15 @@ function belgeTusu(sahne: Sahne, olay: KeyboardEvent): void {
   const geri = (olay.ctrlKey || olay.metaKey) && !olay.shiftKey && olay.key.toLowerCase() === "z";
   // Başka bir alana yazan okurun Ctrl+Z'si onundur.
   const yazida = (olay.target as Element | null)?.closest?.("input, textarea") != null;
+  const sahnede = sahne.kok.contains(document.activeElement);
   if (olay.key === "Escape" && sahne.tutulan) {
-    vazgec(sahne);
-  } else if (geri && !yazida && dizildiMi(sahne)) {
+    vazgec(sahne, { don: true });
+    if (sahnede && sahne.kip === "klavye") {
+      izgarayaOdaklan(sahne);
+    }
+  } else if (olay.key === "Escape" && !parca(sahne, "bildirim").hidden) {
+    bildirimiKapat(sahne);
+  } else if (geri && !yazida && sahnede && dizildiMi(sahne)) {
     geriAlVeOdaklan(sahne);
   } else {
     return;
@@ -110,12 +128,18 @@ function belgeTusu(sahne: Sahne, olay: KeyboardEvent): void {
   olay.preventDefault();
 }
 
-/** Ders eldeyken ızgaranın dışına basılır ya da odak çıkarsa vazgeçilir; gün okları bunun dışındadır. */
+/**
+ * Ders eldeyken ızgaranın dışına basılır ya da odak çıkarsa vazgeçilir. Gün okları, neden çubuğu ve bildirim
+ * taşımanın parçasıdır: oraya basınca ders elde kalır.
+ */
 function disariyiIzle(sahne: Sahne): void {
   const icerde = (hedef: EventTarget | null): boolean =>
-    (hedef as Element | null)?.closest?.("[data-izgaralar], [data-onceki], [data-sonraki]") != null;
+    (hedef as Element | null)?.closest?.(
+      "[data-izgaralar], .cz-gunler, [data-cubuk], [data-bildirim]",
+    ) != null;
   sahne.ekran.addEventListener("focusout", (olay) => {
-    if (olay.relatedTarget && !icerde(olay.relatedTarget)) {
+    // Fareyle basınca odak sayfanın kendisine geçebilir; o yolu aşağıdaki tıklama dinler.
+    if (sahne.kip === "klavye" && olay.relatedTarget && !icerde(olay.relatedTarget)) {
       vazgec(sahne);
     }
   });
@@ -167,7 +191,8 @@ export function klavyeyiBagla(sahne: Sahne, yutulacak: () => boolean): void {
   sahne.ekran.addEventListener("pointermove", (olay) => {
     if (olay.pointerType === "mouse" && !sahne.surukleniyor) {
       const goz = ogeninGozu(sahne, olay.target);
-      if (goz) {
+      // Tıklayarak taşırken yalnız dersin kendi satırı cevap verir; fare başka satırdan geçerken söz değişmez.
+      if (goz?.oge.dataset.isaret) {
         hedefle(sahne, goz);
       }
     }

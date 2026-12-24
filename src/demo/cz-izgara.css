@@ -2,11 +2,17 @@
    genişlikte yana kaymaz; dar çerçevede daha az gün görünür. */
 
 .cz-izgaralar {
-  --cz-satir: 4rem;
-  --cz-ad-en: 6.25rem;
+  /* Dizmeden önceki satır. Hafta dizilince havuz kalkar, yeri üç satıra bölünür: çerçevenin boyu değişmez. */
+  --cz-satir-bos: 4rem;
+  --cz-satir: var(--cz-satir-bos);
+  --cz-ad-en: 5.25rem;
 
   touch-action: manipulation;
   user-select: none;
+}
+
+.sahne[data-dizildi] .cz-izgaralar {
+  --cz-satir: calc(var(--cz-satir-bos) + var(--cz-havuz-boy) / 3);
 }
 
 .cz-izgara {
@@ -27,6 +33,10 @@
   line-height: 1.2;
   text-align: center;
   vertical-align: middle;
+}
+
+.cz-izgara td[data-ortulu] {
+  display: none;
 }
 
 .cz-k-ad {
@@ -63,21 +73,25 @@
   text-transform: uppercase;
 }
 
-.cz-izgara .cz-saat {
-  border-inline-end-width: 1px;
+/* Ders saatinin altında başladığı saat: "1 / 10". */
+.cz-izgara thead .cz-saat {
+  height: 2.375rem;
+  border-inline-end: 1px solid var(--cz-line);
   border-block-end: 1px solid var(--cz-line);
-  border-inline-end-color: var(--cz-line);
   color: var(--cz-muted);
   font-weight: 400;
+  line-height: 1;
+}
+
+.cz-saat > span {
+  display: block;
+  margin-block-start: 0.125rem;
+  font-family: var(--cz-yazi-dar);
+  font-size: calc(0.8462 * var(--cz-rem));
 }
 
 /* Gün sınırı: her günün ilk saatinin solu. */
-.cz-izgara .cz-ara + .cz-saat + .cz-saat + .cz-saat {
-  border-inline-end: 0;
-}
-
-.cz-izgara .cz-saat:first-child,
-.cz-izgara thead .cz-ara + .cz-saat + .cz-saat + .cz-saat + .cz-saat,
+.cz-izgara thead .cz-saat[data-ilk],
 .cz-izgara tbody [data-saat="0"] {
   border-inline-start: 3px solid var(--cz-day-edge);
 }
@@ -107,7 +121,7 @@
   flex: none;
   width: 0.5625rem;
   height: 0.5625rem;
-  margin-inline-end: 0.375rem;
+  margin-inline-end: 0.25rem;
   border: 1px solid color-mix(in srgb, var(--cz-on-color) 45%, transparent);
   border-radius: 999px;
   background: var(--cz-renk);
@@ -117,23 +131,12 @@
 .cz-izgara tbody td {
   position: relative;
   height: var(--cz-satir);
+  border-inline-end-width: 1px;
   border-block-end: 1px solid var(--cz-line);
 }
 
 .cz-izgara tbody [data-tek] {
   background-color: var(--cz-band);
-}
-
-.cz-izgara tbody :is([data-saat="0"], [data-saat="4"]) {
-  border-inline-end-width: 1px;
-}
-
-/* Boş iki saatlik yerin ortasındaki saat çizgisi. */
-.cz-izgara tbody td[colspan="2"] {
-  background-image: linear-gradient(var(--cz-hairline), var(--cz-hairline));
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 1px 100%;
 }
 
 .cz-kart {
@@ -142,7 +145,7 @@
   align-items: center;
   justify-content: center;
   height: calc(var(--cz-satir) - 2px);
-  margin-inline: 1px;
+  margin-inline: 1px 0;
   overflow: hidden;
   border-radius: 5px;
   background: var(--cz-renk);
@@ -163,14 +166,16 @@
   cursor: pointer;
 }
 
-/* Betik var ama henüz çalışmadı: dizilmiş hâl bir an görünüp kaybolmasın. */
+/* Betik var ama henüz çalışmadı: dizilmiş hâl bir an görünüp kaybolmasın, gün sayısı da baştan doğru olsun. */
 @media (scripting: enabled) {
   .sahne:not([data-hazir]) :is(.cz-kart, .telefon-gunler) {
     visibility: hidden;
   }
 
-  .sahne:not([data-hazir]) .cz-izgara + .cz-izgara {
-    display: none;
+  @container cz (max-width: 79.99rem) {
+    .sahne:not([data-hazir]) .cz-izgara :is([data-gun="3"], [data-gun="4"], [data-gun="5"]) {
+      display: none;
+    }
   }
 
   @container cz (max-width: 42.99rem) {
@@ -180,32 +185,14 @@
   }
 }
 
-/* "Gün" görünümünde tek günün sütunları kalır; betiksiz hâl hep yarım haftadır ve darsa yana kayar. */
-@media not (scripting: none) {
-  @container cz (max-width: 42.99rem) {
-    .cz-k-fazla {
-      display: none;
-    }
-  }
-
-  @media (pointer: coarse) and (max-width: 62.49rem) {
-    .cz-k-fazla {
-      display: none;
-    }
-  }
-}
-
+/* Betiksiz hâl bütün haftadır; çerçeve darsa ızgara yana kayar. */
 @media (scripting: none) {
   .cz-izgaralar {
     overflow-x: auto;
   }
 
   .cz-izgara {
-    min-width: 46rem;
-  }
-
-  .cz-izgara + .cz-izgara {
-    border-block-start: 3px solid var(--cz-day-edge);
+    min-width: 80rem;
   }
 }
 
@@ -222,7 +209,7 @@
 /* En dar hâl (320 px telefon): satır başı daralır, iki saatlik göz 56 px kalır. */
 @container cz (max-width: 19.99rem) {
   .cz-izgaralar {
-    --cz-ad-en: 5.25rem;
+    --cz-ad-en: 4.5rem;
   }
 
   .cz-kart > b {
@@ -230,29 +217,24 @@
   }
 }
 
-/* Yarım hafta: satır yükselir, kartın oranı uygulamanınkine yaklaşır (uygulama üç satırı 126 px'e gerer). */
+/* Yarım hafta: satır yükselir, kartın oranı uygulamanınkine yaklaşır (uygulamada satır 120 px). */
 @container cz (min-width: 43rem) {
   .cz-izgaralar {
-    --cz-satir: 5.25rem;
+    --cz-satir-bos: 5rem;
   }
 }
 
-@container cz (min-width: 43rem) and (max-width: 51.99rem) {
-  .cz-izgara td[data-isaret="takas"] > .cz-kart::after {
-    right: 0.1875rem;
-    font-size: 1rem;
-  }
-}
-
-/* Geniş çerçevede satır başında tam ad tek satırdır ve sınıfın renk noktası durur (uygulamadaki gibi). */
-@container cz (min-width: 55rem) {
+/* Geniş çerçevede satır başı uygulamadaki gibidir: 146 px, sınıfın renk noktası ve kısa adı. */
+@container cz (min-width: 53rem) {
   .cz-izgaralar {
-    --cz-ad-en: 12.5rem;
+    --cz-ad-en: 9.125rem;
   }
 
   .cz-izgara .cz-satir-basi {
+    padding-inline-start: 0.125rem;
     font-family: var(--cz-yazi);
     font-size: var(--cz-rem);
+    letter-spacing: -0.01em;
     white-space: nowrap;
   }
 
@@ -261,8 +243,16 @@
   }
 }
 
-@container cz (min-width: 70rem) {
+/* Bütün hafta. */
+@container cz (min-width: 80rem) {
   .cz-izgaralar {
-    --cz-satir: 6rem;
+    --cz-satir-bos: 6.5rem;
+  }
+}
+
+/* Alçak pencere (büyütülmüş ekran): neden çubuğu ile üç satır birlikte görünsün. */
+@media (max-height: 30rem) {
+  .cz-izgaralar.cz-izgaralar {
+    --cz-satir-bos: 3.25rem;
   }
 }

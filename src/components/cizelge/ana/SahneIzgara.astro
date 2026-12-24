@@ -1,40 +1,33 @@
 ---
-// Örneğin ızgarası: yarım haftanın tablosu (satır = sınıf, sütun = gün × ders saati). İki tablo vardır; betik
-// birini gösterir, betiksiz hâlde alt alta dururlar. Kart gözün içinde kalıcıdır: betik yalnız yazısını değiştirir.
-import { gozdeki } from "../../../demo/cekirdek/kurallar";
+// Örneğin ızgarası (satır = sınıf, sütun = gün × ders saati): altı günün tek tablosu; kaç gün görüneceğini
+// çerçevenin genişliği seçer (src/demo/gunler.ts). Her saatin gözü ve kartı kalıcıdır: betik yalnız yazısını
+// değiştirir, iki saatlik dersin ikinci gözü örtülür. Betiksiz hâl dizilmiş haftadır, darsa yana kayar.
 import type { Durum } from "../../../demo/cekirdek/tipler";
-import { BASLANGICLAR, SON_SAAT } from "../../../demo/cekirdek/veri";
+import { ARA, GUNDEKI_SAAT } from "../../../demo/cekirdek/veri";
+import { kimlik } from "../../../demo/kimlik";
 import { demoTr as t } from "../../../i18n/tr/cizelge/demo";
+import SahneGoz from "./SahneGoz.astro";
 
 interface Props {
   hafta: Durum;
-  gunler: readonly number[];
 }
 
-const { hafta, gunler } = Astro.props;
-const ilk = gunler[0] ?? 0;
-const son = gunler.at(-1) ?? 0;
-/** Uzun ara 4. dersten sonradır: araya ince bir sütun girer. */
-const saatler = [1, 2, 3, 4, "ara", 5, 6, 7] as const;
-const bloklar = [...BASLANGICLAR, SON_SAAT];
-/** Gözü sınıf, gün ve saat başlıklarına bağlayan kimlikler (iki tablo ayrı gün taşır). */
-const kimlik = {
-  sinif: (sinif: string) => `cz-${ilk}-sinif-${sinif}`,
-  gun: (gun: number) => `cz-gun-${gun}`,
-  saat: (gun: number, saat: number) => `cz-saat-${gun}-${saat}`,
-};
-/** Blok iki saattir (günün son saati tek): sınıf, gün ve kapladığı saatler. */
-const basliklari = (sinif: string, gun: number, saat: number): string =>
-  [kimlik.sinif(sinif), kimlik.gun(gun), ...(saat === SON_SAAT ? [saat + 1] : [saat + 1, saat + 2]).map((n) => kimlik.saat(gun, n))].join(" ");
+const { hafta } = Astro.props;
+const gunler = Array.from({ length: hafta.gunSayisi }, (_, gun) => gun);
+const saatler = Array.from({ length: GUNDEKI_SAAT }, (_, saat) => saat);
+const tek = (gun: number) => (gun % 2 === 1 ? "" : undefined);
 ---
 <table class="cz-izgara" aria-describedby="cz-klavye">
-  <caption class="as-gorunmez">{t.okuyucu.tablo(ilk, son)}</caption>
+  <caption class="as-gorunmez">{t.okuyucu.tablo(0, hafta.gunSayisi - 1)}</caption>
   <colgroup>
     <col class="cz-k-ad" />
     {
-      gunler.flatMap((_, i) =>
-        saatler.map((s) => (
-          <col class:list={[s === "ara" ? "cz-k-ara" : "cz-k-saat", { "cz-k-fazla": i > 0 }]} />
+      gunler.flatMap((gun) =>
+        saatler.map((saat) => (
+          <>
+            {saat === ARA && <col class="cz-k-ara" data-gun={gun} />}
+            <col data-gun={gun} />
+          </>
         )),
       )
     }
@@ -44,7 +37,7 @@ const basliklari = (sinif: string, gun: number, saat: number): string =>
       <th scope="col" rowspan="2" class="cz-kose">{t.uygulama.sinif}</th>
       {
         gunler.map((gun) => (
-          <th scope="colgroup" colspan="8" class="cz-gun" id={kimlik.gun(gun)} data-gun={gun} data-tek={gun % 2 === 1 ? "" : undefined}>
+          <th scope="colgroup" colspan={GUNDEKI_SAAT + 1} class="cz-gun" id={kimlik.gun(gun)} data-gun={gun} data-tek={tek(gun)}>
             {t.gunler[gun]}
           </th>
         ))
@@ -53,13 +46,15 @@ const basliklari = (sinif: string, gun: number, saat: number): string =>
     <tr>
       {
         gunler.flatMap((gun) =>
-          saatler.map((s) =>
-            s === "ara" ? (
-              <td class="cz-ara" data-gun={gun} aria-hidden="true" />
-            ) : (
-              <th scope="col" class="cz-saat" id={kimlik.saat(gun, s)} headers={kimlik.gun(gun)} data-gun={gun} data-tek={gun % 2 === 1 ? "" : undefined}>{s}</th>
-            ),
-          ),
+          saatler.map((saat) => (
+            <>
+              {saat === ARA && <td class="cz-ara" data-gun={gun} aria-hidden="true" />}
+              <th scope="col" class="cz-saat" id={kimlik.saat({ gun, saat })} headers={kimlik.gun(gun)} data-gun={gun} data-ilk={saat === 0 ? "" : undefined} data-tek={tek(gun)} title={t.uygulama.zil(saat)}>
+                {saat + 1}
+                <span aria-hidden="true">{t.uygulama.zilSaati(saat)}</span>
+              </th>
+            </>
+          )),
         )
       }
     </tr>
@@ -70,33 +65,16 @@ const basliklari = (sinif: string, gun: number, saat: number): string =>
         <tr>
           <th scope="row" class="cz-satir-basi" id={kimlik.sinif(sinif.id)}>
             <span class="cz-nokta" data-renk={sinif.renk} aria-hidden="true" />
-            <span>{sinif.ad}</span>
+            <span aria-hidden="true">{t.uygulama.satirBasi(sinif.ad)}</span>
+            <span class="as-gorunmez">{sinif.ad}</span>
           </th>
           {gunler.flatMap((gun) =>
-            bloklar.map((saat) => {
-              const ders = gozdeki(hafta, sinif.id, { gun, saat });
-              return (
-                <>
-                  {saat === 4 && <td class="cz-ara" data-gun={gun} aria-hidden="true" />}
-                  <td
-                    colspan={saat === SON_SAAT ? undefined : 2}
-                    headers={basliklari(sinif.id, gun, saat)}
-                    data-sinif={sinif.id}
-                    data-gun={gun}
-                    data-saat={saat}
-                    data-tek={gun % 2 === 1 ? "" : undefined}
-                  >
-                    {saat !== SON_SAAT && (
-                      <span class="cz-kart" data-renk={ders?.ogretmen.renk} hidden={!ders}>
-                        <b aria-hidden="true">{ders?.ogretmen.soyad}</b>
-                        <span aria-hidden="true">{ders && t.kisaltma(ders.ogretmen.brans)}</span>
-                      </span>
-                    )}
-                    <span class="as-gorunmez">{ders && t.okuyucu.dersAdi(ders)}</span>
-                  </td>
-                </>
-              );
-            }),
+            saatler.map((saat) => (
+              <>
+                {saat === ARA && <td class="cz-ara" data-gun={gun} aria-hidden="true" />}
+                <SahneGoz hafta={hafta} sinif={sinif.id} yer={{ gun, saat }} />
+              </>
+            )),
           )}
         </tr>
       ))

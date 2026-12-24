@@ -29,10 +29,22 @@
   }
 }
 
-/* Ana sayfanın üst bilgisinde dokunmatikte düğme yoktur: gönderme kutusu ilk ekranda durur. */
+/* İlk ekranda "Tarayıcıda aç" tektir: açıklamasıyla birlikte gövdede durur, üst bilgide yinelenmez. */
+body:has(.ana-ilk) .as-ustbilgi__eylem {
+  display: none;
+}
+
+.ana-dokunmali {
+  display: none;
+}
+
 @media (hover: none) and (pointer: coarse) {
-  body:has(.ana-ilk) .as-ustbilgi__eylem {
+  .ana-fareli {
     display: none;
+  }
+
+  .ana-dokunmali {
+    display: inline;
   }
 }
 
@@ -83,32 +95,41 @@
   }
 }
 
-/* Geniş ekranda iki sütun: solda başlık ve tek cümle, sağda deneme satırı ve düğme. */
-@media (min-width: 82.5rem) {
-  .ana-ilk {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 21rem;
-    gap: var(--as-bosluk-6);
-    align-items: end;
+/* Bilgisayarda alçak bir baş: başlık tek satır, altında yan yana söz, deneme ve düğme. Sahnenin üstü 1366'da en
+   çok 260 px'tir: dizilen satırlar ilk ekranda görünür. Dokunmatikte gönderme kutusu yer ister, sütun kalır. */
+@media (min-width: 60rem) and (hover: hover) and (pointer: fine) {
+  .as-bolum.ana-masa {
+    padding-block-start: var(--as-bosluk-1);
   }
 
-  /* Giriş iki satırda kalsın (gövde boyu): 1366×657'de "Programı diz" ve gün başlıkları görünür. */
-  .ana-ilk .as-giris {
-    font-size: var(--as-boy-3);
-  }
-}
-
-/* En geniş ekranda üç sütun: başlık, söz, deneme ve düğme yan yana. */
-@media (min-width: 110rem) {
-  .ana-ilk {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem) 22rem;
-  }
-
-  .ana-ilk-soz {
+  .ana-ilk-soz,
+  .ana-ilk-eylem {
     display: contents;
   }
 
+  .ana-ilk {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--as-bosluk-2) var(--as-bosluk-5);
+  }
+
   .ana-ilk h1 {
+    grid-column: 1 / -1;
     margin: 0;
+    font-size: clamp(2.75rem, 1.4rem + 1.7vw, 3.25rem);
+    line-height: 1.08;
+  }
+
+  .ana-ilk :is(.as-giris, [data-guven]) {
+    max-width: 40rem;
+    margin: 0;
+    font-size: var(--as-boy-3);
+    line-height: 1.3;
+  }
+
+  .ana-ilk .as-dugme {
+    min-height: 3rem;
+    padding-block: var(--as-bosluk-1);
   }
 }

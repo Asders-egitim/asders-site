@@ -40,7 +40,7 @@ const t = demoTr.telefon;
               {dersler.map(({ saat, sinif }) => (
                 <li data-renk={sinif.renk}>
                   <span>{t.saatler(saat)}</span>
-                  <b>{sinif.ad}</b>
+                  <span class="telefon-sinif"><b>{sinif.ad}</b> {t.derslik(sinif.derslik)}</span>
                 </li>
               ))}
             </ul>

@@ -8,7 +8,7 @@ export const sahne = (page: Page) => page.locator("[data-demo]");
 export const parca = (page: Page, ad: string) => sahne(page).locator(`[data-${ad}]`);
 export const cubuk = (page: Page) => parca(page, "cubuk-metni");
 export const bildirim = (page: Page) => parca(page, "bildirim-metni");
-/** `saat`: gözün ilk saati (0, 2, 4) ya da günün son saati (6). */
+/** `saat`: 0–6; iki saatlik ders ilk saatinin gözündedir. */
 export const goz = (page: Page, sinif: "A" | "B" | "E", gun: number, saat: number) =>
   sahne(page).locator(`td[data-sinif="${sinif}"][data-gun="${gun}"][data-saat="${saat}"]`);
 export const kart = (hedef: Locator) => hedef.locator(".cz-kart");
