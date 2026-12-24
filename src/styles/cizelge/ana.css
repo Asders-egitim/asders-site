@@ -119,7 +119,7 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
 
   .ana-ilk h1 {
     grid-column: 1 / -1;
-    margin: 0 0 var(--as-bosluk-3);
+    margin: 0 0 var(--as-bosluk-4);
     font-size: min(
       var(--as-boy-7),
       (min(100cqi, var(--as-sayfa)) - 2 * var(--as-kenar-boslugu)) /
@@ -145,6 +145,14 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
     width: 100%;
     min-height: 2.75rem;
     padding-block: var(--as-bosluk-1);
+  }
+}
+
+/* Bilgisayarda söz ile çerçeve arasındaki 12 px'e yer: yalnız bu sayfada ürün satırının dikey boşluğu kalkar (ad ve
+   bağlantılar yine 44 px'lik hedeflerdir), çerçevenin üstü yerinde kalır. */
+@media (min-width: 60rem) and (hover: hover) and (pointer: fine) {
+  body:has(.ana-ilk) .as-ustbilgi--urun > .as-ustbilgi__ic {
+    padding-block: 0;
   }
 }
 

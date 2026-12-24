@@ -16,6 +16,11 @@
     row-gap: var(--as-bosluk-2);
   }
 
+  /* Davet ile ekran çerçevesi yapışmaz (12 px). */
+  .sahne .sahne-davet {
+    margin-block-end: var(--as-bosluk-1);
+  }
+
   .sahne-kurallar {
     gap: var(--as-bosluk-1);
   }
