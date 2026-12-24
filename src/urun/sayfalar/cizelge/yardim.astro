@@ -1,11 +1,11 @@
 ---
-import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
 import EkranGoruntusu from "../../../components/cizelge/EkranGoruntusu.astro";
 import Dene from "../../../components/cizelge/ic/Dene.astro";
 import Madde from "../../../components/cizelge/ic/Madde.astro";
 import { sssSemasi } from "../../../components/cizelge/ic/yapisal";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import SoruListesi from "../../../components/cizelge/SoruListesi.astro";
+import Icindekiler from "../../../components/Icindekiler.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import { yardimSorulari } from "../../../i18n/tr/cizelge/yardim";
@@ -33,6 +33,11 @@ const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.
   </SayfaBasi>
   <div class="as-akis">
     <div class="as-sayfa ic-govde">
+        {/* Arama sonuçları (suz.ts): en ilgili sorular buraya sırayla taşınır. */}
+        <section class="as-yigin ic-sonuclar" data-sonuclar aria-labelledby="sonuclar-baslik" hidden>
+          <h2 id="sonuclar-baslik">{y.suz.sonuclar}</h2>
+          <div class="as-sss"></div>
+        </section>
         <section class="as-yigin" id={y.kilavuz.kimlik} data-bolum>
           <h2>{y.kilavuz.baslik}</h2>
           <ol class="ic-adimlar">

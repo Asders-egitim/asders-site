@@ -13,22 +13,38 @@ const t = ceviri(dil).ana.biz;
 ---
 <div class="as-yigin" id="biz">
   <h2>{t.baslik}</h2>
-  <div class="blok as-yigin">
-    {t.not.map((paragraf) => <p>{paragraf}</p>)}
-    <p>{t.ad}</p>
-    <ul class="imzalar">
-      {t.imzalar.map((imza) => (
-        <li>
-          <span class="ad">{imza.ad}</span>
-          <span class="as-soluk">{imza.gorev}</span>
-        </li>
-      ))}
-    </ul>
+  <div class="blok mektup">
+    <div class="as-yigin">{t.not.map((paragraf) => <p>{paragraf}</p>)}</div>
+    <div class="as-yigin">
+      <p>{t.ad}</p>
+      <ul class="imzalar">
+        {t.imzalar.map((imza) => (
+          <li>
+            <span class="ad">{imza.ad}</span>
+            <span class="as-soluk">{imza.gorev}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
   {cizelgeAcik && <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{t.rehber}</a></p>}
 </div>
 
 <style>
+  .mektup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--as-bosluk-4) var(--as-bosluk-7);
+  }
+
+  /* Geniş ekranda mektubun yanında adın kökeni ve imzalar: sağda boş şerit kalmaz. */
+  @media (min-width: 96rem) {
+    .mektup {
+      grid-template-columns: minmax(0, 33.5rem) minmax(0, 1fr);
+    }
+  }
+
   /* Mektubun sonundaki iki imza: metnin devamı, ayrı kart değil. */
   .imzalar {
     display: flex;

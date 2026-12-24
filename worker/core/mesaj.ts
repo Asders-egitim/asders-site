@@ -1,6 +1,7 @@
 // İletişim formu (saf): alanlar, doğrulama ve e-posta metni. Ürün sayfaları açıkken konu seçilmek
 // zorundadır; "Kullanırken takıldım" seçilince iki isteğe bağlı soru daha taşınır (nerede açıldığı,
-// ekranda yazan söz). Kapalıyken form bu üç alanı göndermez ve gelse de yok sayılır.
+// ekranda yazan söz). Kapalıyken form bu alanları göndermez ve gelse de yok sayılır; tek istisna "açılınca
+// haber" konusudur.
 import { adHatasi, adresHatasi, cokSatir, mesajHatasi, metin, SINIRLAR, tekSatir } from "./alanlar";
 
 const KONULAR = {
@@ -9,6 +10,8 @@ const KONULAR = {
   takildim: "Kullanırken takıldım",
   cizelge: "ASDers Çizelge hakkında",
   tahta: "Akıllı tahta ya da soru üretim atölyesi",
+  // Ürün kapalıyken ana sayfadaki "Açılınca haber isterseniz yazın" bağlantısından.
+  haber: "ASDers Çizelge’nin açılışı",
   baska: "Başka bir konu",
 } as const;
 
@@ -39,7 +42,9 @@ export function mesajAyristir(
   ham: Record<string, unknown>,
   urunAcik: boolean,
 ): { alanlar: MesajAlanlari; hatalar: string[] } {
-  const konu = urunAcik ? secim(KONULAR, ham.konu) : "";
+  // Kapalıyken yalnız ana sayfanın "açılınca haber" bağlantısının konusu tanınır.
+  const kapaliKonu = ham.konu === "haber" ? "haber" : "";
+  const konu = urunAcik ? secim(KONULAR, ham.konu) : kapaliKonu;
   const takildim = konu === "takildim";
   const alanlar: MesajAlanlari = {
     konu,

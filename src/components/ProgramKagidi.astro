@@ -47,7 +47,7 @@ const ders = (kimlik: string) => t.dersler[kimlik as keyof typeof t.dersler];
   <ul class="kisaltmalar">
     {Object.values(t.dersler).map((d) => (
       <li>
-        <b>{d.kisa}:</b> {d.ad}, {d.ogretmen}
+        <b>{d.kisa}:</b> <span>{d.ad}, {d.ogretmen}</span>
       </li>
     ))}
   </ul>
@@ -109,7 +109,7 @@ const ders = (kimlik: string) => t.dersler[kimlik as keyof typeof t.dersler];
 
   .kisaltmalar {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
     gap: var(--as-bosluk-1) var(--as-bosluk-4);
     margin: 0;
     padding: 0 var(--as-bosluk-1);
@@ -118,6 +118,16 @@ const ders = (kimlik: string) => t.dersler[kimlik as keyof typeof t.dersler];
 
   .kisaltmalar li {
     margin: 0;
+  }
+
+  /* Ders ile öğretmeni bölünmez: satıra sığmayan çift kısaltmanın altına iner. */
+  .kisaltmalar span {
+    white-space: nowrap;
+  }
+
+  /* Kural notu kâğıdın enindedir. */
+  .program :global(.as-not) {
+    max-width: none;
   }
 
   @media (min-width: 44rem) {

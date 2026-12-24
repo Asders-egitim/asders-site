@@ -1,0 +1,59 @@
+---
+// "Bu sayfada" listesi: paketin işaretlemesi ve görünüşü (`.as-icindekiler`), bulunulan bölümü sitenin kendi kuralı
+// belirler (lib/icindekiler.ts; paketin betiği yan yana duran bölümlerde yanlış başlığı işaretliyordu). Betik
+// yoksa düz, işaretsiz bir listedir.
+interface Props {
+  /** `yol`: sayfa içi çapa ("#kurulum"). */
+  baglar: readonly { yol: string; ad: string }[];
+  kimlik?: string;
+  class?: string;
+}
+
+const { baglar, kimlik = "icindekiler", class: sinif } = Astro.props;
+---
+<nav class:list={["as-icindekiler", sinif]} id={kimlik} aria-labelledby={`${kimlik}-baslik`}>
+  <p class="as-icindekiler__baslik" id={`${kimlik}-baslik`}>Bu sayfada</p>
+  <ul>
+    {baglar.map((b) => (<li><a href={b.yol}>{b.ad}</a></li>))}
+  </ul>
+</nav>
+
+<script>
+  import { bulunan } from "../lib/icindekiler";
+
+  for (const liste of document.querySelectorAll(".as-icindekiler")) {
+    const ogeler = [...liste.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
+      .flatMap((bag) => {
+        const hedef = document.getElementById(decodeURIComponent(bag.hash.slice(1)));
+        return hedef ? [{ bag, hedef }] : [];
+      })
+      .sort((a, b) => (a.hedef.compareDocumentPosition(b.hedef) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    let bekleyen = 0;
+
+    const isaretle = (): void => {
+      bekleyen = 0;
+      // Kapalı kutudaki ya da süzülüp gizlenen bölüm sayılmaz.
+      const gorunen = ogeler.filter((o) => o.hedef.getClientRects().length > 0);
+      const kutular = gorunen.map((o) => {
+        // Hedef başlıksa (rehber yazısı) bölümün kendisi onu saran kutudur.
+        const bolum = o.hedef.matches("h2, h3") ? (o.hedef.parentElement ?? o.hedef) : o.hedef;
+        const k = bolum.getBoundingClientRect();
+        return { ust: k.top, alt: k.bottom, sol: k.left, sag: k.right };
+      });
+      const kalan = document.documentElement.scrollHeight - innerHeight - scrollY;
+      const adres = gorunen.findIndex((o) => o.bag.hash === location.hash);
+      const secilen = gorunen[bulunan(kutular, { boy: innerHeight, kaydirma: scrollY, kalan }, adres)];
+      for (const { bag } of ogeler) {
+        if (bag === secilen?.bag) bag.setAttribute("aria-current", "location");
+        else bag.removeAttribute("aria-current");
+      }
+    };
+    const iste = (): void => {
+      if (bekleyen === 0) bekleyen = requestAnimationFrame(isaretle);
+    };
+
+    for (const olay of ["scroll", "resize", "hashchange", "load"]) addEventListener(olay, iste, { passive: true });
+    for (const olay of ["toggle", "input"]) document.addEventListener(olay, iste, true);
+    iste();
+  }
+</script>

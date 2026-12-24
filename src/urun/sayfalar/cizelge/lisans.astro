@@ -2,11 +2,11 @@
 // Lisans: başta iki düğme ve "Bu sayfada", sonra bölümler ızgarada. #yaz: form kartı, sağında "Yazınca ne olur"
 // (İletişim'le aynı düzen, FormDuzeni). Fiyat yazılmaz.
 
-import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
 import TarayicidaAc from "../../../components/cizelge/ana/TarayicidaAc.astro";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import LisansFormu from "../../../components/cizelge/LisansFormu.astro";
 import FormDuzeni from "../../../components/FormDuzeni.astro";
+import Icindekiler from "../../../components/Icindekiler.astro";
 import Not from "../../../components/Not.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
@@ -63,6 +63,7 @@ const baglar = [
       </section>
 
       <div class="ic-dizi">
+      <div>
       <section id="lisans-nedir" class="as-yigin">
         <h2>{l.nedir.baslik}</h2>
         <p>{l.nedir.metin}</p>
@@ -81,6 +82,9 @@ const baglar = [
         <p>{l.kapsam.metin}</p>
       </section>
 
+      </div>
+
+      <div>
       <section id="subeler" class="as-yigin">
         <h2>{l.subeler.baslik}</h2>
         <p>{l.subeler.metin}</p>
@@ -94,7 +98,7 @@ const baglar = [
         <p>{l.birakirsa.metin}</p>
         <p>{l.birakirsa.tarayici}</p>
       </section>
-
+      </div>
       </div>
 
       <section id="yaz" class="as-yigin">

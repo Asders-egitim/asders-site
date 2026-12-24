@@ -16,7 +16,7 @@ export const ana = {
     /** Dokunmatikte uygulama açılmaz: bilgisayara gönderilir. */
     guvenDokunma:
       "Bilgisayarda 7 gün deneyin; hesap ve kart gerekmez. Sonrası yıllık, ücretli lisans.",
-    fiyat: "Fiyat ve lisans",
+    fiyat: "Lisans ve ücret",
     acilir: "Kurmadan, Chrome gibi bir tarayıcıda açılır.",
     telefon: "Çizelge bilgisayar ekranı için yapıldı.",
   },
@@ -40,7 +40,7 @@ export const ana = {
         kimlik: "deneme-ve-lisans",
         baslik: "Deneme ve ücret",
         metin:
-          "7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar; bu sürede her şey açıktır. Sonrası için bir yıllık, ücretli lisans gerekir. Süre bitince programınız silinmez; açıp bakabilirsiniz.",
+          "7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar; bu sürede her şey açıktır. Süre bitince programınız silinmez; açıp bakabilirsiniz. Değiştirmek, yazdırmak, PDF almak ve göndermek için bir yıllık, ücretli lisans gerekir.",
         baglar: [
           { ad: "Lisans için yazın", yol: "lisans/#yaz" },
           { ad: "Süre bitince ne olur?", yol: "lisans/#sure-bitince" },
@@ -70,7 +70,7 @@ export const ana = {
         },
         {
           kimlik: "baska-kurum",
-          ad: "Başka kursta da çalışan öğretmen",
+          ad: "Öğretmeniniz başka kursta ya da okulda da çalışıyorsa",
           metin: "Oradaki saatlerini “Müsaitlik” tablosunda kapatırsınız; o saatlere ders konmaz.",
         },
         {
@@ -125,6 +125,8 @@ export const ana = {
     musaitlik: "“Müsaitlik” tablosunu görün",
     hepsi: "Bütün özelliklere bakın",
     gelmediBaslik: "O gün gelmediyse",
+    saatGoster: "Saat girme ekranını göster",
+    saatGizle: "Saat girme ekranını gizle",
     gelmediGoster: "Gelmeyen öğretmen için ne yapılır?",
     gelmediGizle: "Gelmeyen öğretmen yanıtını gizle",
     gelmedi:

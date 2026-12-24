@@ -62,7 +62,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Şablon",
-        "Aynı pencereden hazır sütunları olan bir Excel dosyası (şablon) indirebilirsiniz. Henüz bilgi girmediyseniz düğmede “Boş Excel şablonunu indir”, bilgi girdiyseniz “Dolu Excel şablonunu indir” yazar; dolu şablon bilgilerinizle gelir.",
+        "Aynı pencereden hazır sütunları olan bir Excel dosyası (şablon) indirebilirsiniz. Henüz bilgi girmediyseniz düğmede “Boş Excel şablonunu indir”, bilgi girdiyseniz “Dolu Excel şablonunu indir” yazar; dolu şablon bilgilerinizle gelir. Cinsiyet, telefon ve e-posta boş bırakılabilir.",
       ],
       [
         "Özet",
@@ -182,10 +182,6 @@ export const kagitBolumleri: readonly Bolum[] = [
         "Haftanın içinde ok tuşlarıyla gezersiniz. T tuşu dersi alır (ders sabitse önce P), oklar götürür, Enter bırakır, Esc vazgeçer. Haftadaki bir derste Enter, dersin menüsünü açar; bekleyen bir dersi Enter ile de alırsınız.",
       ],
       [
-        "Kısayollar",
-        "P tuşu dersi sabitler, Delete tuşu dersi haftadan kaldırıp bekleyen derslere koyar. Ctrl+Z geri alır, Ctrl+Y ileri alır. Alt tuşuna basılıyken 1’den 6’ya kadar bir sayıya basınca o sekme açılır. Ctrl+K “Ara ve yap” kutusunu, soru işareti (?) bütün kısayolların listesini açar.",
-      ],
-      [
         "Görünüm",
         "Yazıyı %150’ye kadar büyütürsünüz. “Yüksek karşıtlık” (yazı ile zemini daha belirgin ayırır) ve “Koyu renk” seçenekleri vardır. Ekrandaki hareketi azaltabilir ya da kapatabilirsiniz.",
       ],
@@ -193,6 +189,14 @@ export const kagitBolumleri: readonly Bolum[] = [
         "Renk dışında",
         "Ders kutularında ad ya da kısaltma yazar; kapalı saatler taramayla da ayırt edilir.",
       ],
+    ],
+    ayrintilar: [
+      {
+        baslik: "Kısayolların listesi",
+        paragraflar: [
+          "P tuşu dersi sabitler, Delete tuşu dersi haftadan kaldırıp bekleyen derslere koyar. Ctrl+Z geri alır, Ctrl+Y ileri alır. Alt tuşuna basılıyken 1’den 6’ya kadar bir sayıya basınca o sekme açılır. Ctrl+K “Ara ve yap” kutusunu, soru işareti (?) bütün kısayolların listesini açar.",
+        ],
+      },
     ],
     son: [
       "Düğmeleri ve ekrandaki uyarıları, ekran okuyucunun (ekranı sesli okuyan program) söyleyebileceği biçimde hazırladık. Ama gerçek bir ekran okuyucuyla henüz denemedik. Kullanıyorsanız 7 günlük denemede bakın ve takıldığınız yeri bize yazın.",

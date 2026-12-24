@@ -16,6 +16,11 @@
     row-gap: var(--as-bosluk-2);
   }
 
+  /* Davet ile ekran çerçevesi yapışmaz (12 px). */
+  .sahne .sahne-davet {
+    margin-block-end: var(--as-bosluk-1);
+  }
+
   .sahne-kurallar {
     gap: var(--as-bosluk-1);
   }
@@ -78,6 +83,10 @@
 
   .ana-bolum .as-yigin {
     --as-yigin-boslugu: var(--as-bosluk-3);
+  }
+
+  .ana-bolum .ana-gun .as-yigin {
+    --as-yigin-boslugu: var(--as-bosluk-2);
   }
 
   /* Kurucu notu soruların altına iner: başlığının altı (12 px) üstünden dar kalır. */

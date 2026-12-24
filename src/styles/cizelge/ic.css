@@ -93,3 +93,8 @@
 .ic-ozet {
   overflow-wrap: anywhere;
 }
+
+/* İndir, Lisans ve Yardım'da "Tarayıcıda aç" ilk ekranda gövdededir: üst bilgide ikinci kez durmaz. */
+body:has(.ic-yollar, .lisans-eylem, .ic-adimlar) .as-ustbilgi__eylem {
+  display: none;
+}

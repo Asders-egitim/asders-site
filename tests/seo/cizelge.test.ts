@@ -90,7 +90,7 @@ describe("ürün kapalı", () => {
     expect(ana).toContain("Telefonda kullanılmaz.");
     expect(ana).toContain("Açıldığında 7 gün deneyebilirsiniz");
     expect(ana).not.toContain("7 günlük deneme,");
-    expect(ana).toContain('href="/tr/iletisim/"');
+    expect(ana).toContain('href="/tr/iletisim/?konu=haber"');
   });
 
   it("genel sayfalarda sürüm numarası ve örtülü tarih yazmaz", () => {

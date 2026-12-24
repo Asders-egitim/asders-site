@@ -119,7 +119,7 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
 
   .ana-ilk h1 {
     grid-column: 1 / -1;
-    margin: 0 0 var(--as-bosluk-3);
+    margin: 0 0 var(--as-bosluk-4);
     font-size: min(
       var(--as-boy-7),
       (min(100cqi, var(--as-sayfa)) - 2 * var(--as-kenar-boslugu)) /
@@ -148,9 +148,23 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
   }
 }
 
+/* Bilgisayarda söz ile çerçeve arasındaki 12 px'e yer: yalnız bu sayfada ürün satırının dikey boşluğu kalkar (ad ve
+   bağlantılar yine 44 px'lik hedeflerdir), çerçevenin üstü yerinde kalır. */
+@media (min-width: 60rem) and (hover: hover) and (pointer: fine) {
+  body:has(.ana-ilk) .as-ustbilgi--urun > .as-ustbilgi__ic {
+    padding-block: 0;
+  }
+}
+
 /* Telefon ekranın yanındayken (sahne-telefon.css) düğme sütunu telefonun sütunudur. */
 @media (min-width: 82.5rem) and (hover: hover) and (pointer: fine) {
   .ana-ilk {
     grid-template-columns: minmax(0, 1fr) 18.75rem;
+  }
+
+  /* Düğme sözün tepesinde durur: altındaki "Öğretmene göndereceğiniz PDF" başlığının üstü altından dar kalmaz. */
+  .ana-ilk .ana-fare {
+    align-self: start;
+    margin-block-start: calc(-0.5 * var(--as-bosluk-1));
   }
 }

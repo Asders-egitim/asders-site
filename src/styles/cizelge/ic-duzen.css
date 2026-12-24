@@ -36,12 +36,15 @@
   min-width: 0;
 }
 
-.ic-dizi {
+/* Kısa bölümler iki sütundur (dar ekranda alt alta, aynı sırayla). */
+.ic-dizi,
+.ic-dizi > div {
   display: grid;
+  align-content: start;
   gap: var(--as-bosluk-6);
 }
 
-.as-akis .ic-govde :is(.ozellik, .ic-dizi > section),
+.as-akis .ic-govde :is(.ozellik, .ic-dizi > div > section),
 .as-akis .ic-govde > section {
   margin: 0;
   padding-top: var(--as-bosluk-5);
@@ -87,7 +90,15 @@
 
 @media (min-width: 60rem) {
   .as-akis .surum:nth-child(n) {
-    grid-template-columns: 16rem minmax(0, 1fr);
+    grid-template-columns: var(--iz);
+  }
+
+  .surum > h2 {
+    grid-column: 1 / 6;
+  }
+
+  .surum > ul {
+    grid-column: 6 / 13;
   }
 
   .surum > ul {
@@ -105,6 +116,10 @@
   .as-akis .surum:nth-child(n) {
     grid-template-columns: 13rem minmax(0, 1fr);
     column-gap: var(--as-bosluk-6);
+  }
+
+  .surum > :is(h2, ul) {
+    grid-column: auto;
   }
 
   .as-akis .surum:first-of-type {
@@ -129,6 +144,21 @@
 @media (min-width: 44rem) {
   .ic-yollar {
     grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .ic-yollar {
+    grid-template-columns: var(--iz);
+    column-gap: var(--as-bosluk-7);
+  }
+
+  .ic-yollar > :nth-child(1) {
+    grid-column: 1 / 6;
+  }
+
+  .ic-yollar > :nth-child(2) {
+    grid-column: 6 / 13;
   }
 }
 
@@ -225,4 +255,14 @@
 /* Akış masa zeminli kapanışla biter: zeminin değişmesi zaten ayırır. */
 main .as-akis:has(+ .kapanis) {
   padding-bottom: var(--as-bosluk-6);
+}
+
+/* Listenin sonu tablonun üstüne geçince tablonun başlığı listeden ayrılır. */
+.ozellik ul + .ozellik-tablosu {
+  padding-block-start: var(--as-bosluk-4);
+}
+
+/* Arama sonuçları tek sütundur: sıra yukarıdan aşağı okunur. */
+.ic-sonuclar .as-sss {
+  max-width: 48rem;
 }

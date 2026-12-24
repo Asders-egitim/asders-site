@@ -21,12 +21,18 @@ interface Props {
 }
 
 const { dil, bolum, ilkGorsel, don } = Astro.props;
-const { maddeler = [], gorseller = [], tablo, ayrintilar } = bolum;
+const { maddeler = [], gorseller = [], ayrintilar } = bolum;
+// Açılır kutudaki tablo düzene katılmaz: sözün altında durur.
+const tablo = bolum.tablo?.kapali ? undefined : bolum.tablo;
+const kutudaki = bolum.tablo?.kapali ? bolum.tablo : undefined;
 const gorselVar = gorseller.length > 0;
 const dosya = gorseller[0] && ekranDosyasi(`${gorseller[0]}-genis`);
-const bol = dosya ? solMadde(maddeler, dosya.height / dosya.width) : maddeler.length;
-const [ilk, kalan] = [maddeler.slice(0, bol), maddeler.slice(bol)];
+// Tablo yandaysa da uzun listenin sonu tablonun altına geçer (tablonun boyu görüntü gibi sayılır).
+const TABLO_ORANI = 0.6;
 const tabloYanda = tablo !== undefined && !gorselVar;
+const oran = dosya ? dosya.height / dosya.width : tabloYanda ? TABLO_ORANI : undefined;
+const bol = oran === undefined ? maddeler.length : solMadde(maddeler, oran);
+const [ilk, kalan] = [maddeler.slice(0, bol), maddeler.slice(bol)];
 ---
 <section class:list={["ozellik", { "ozellik--yanli": gorselVar || tabloYanda, "ozellik--uc": gorselVar && tablo }]} id={bolum.kimlik}>
   <div class="as-yigin">
@@ -34,7 +40,8 @@ const tabloYanda = tablo !== undefined && !gorselVar;
     {bolum.giris && <p>{bolum.giris}</p>}
     {ilk.length > 0 && <ul>{ilk.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
     {!tabloYanda && bolum.son?.map((p) => (<p>{p}</p>))}
-    {!tabloYanda && ayrintilar && <Ayrintilar ayrintilar={ayrintilar} />}
+    {!tabloYanda && ayrintilar && <Ayrintilar ayrintilar={ayrintilar} tablo={kutudaki} />}
+    {kutudaki && <div class="ozellik-acik-tablo"><OzellikTablosu tablo={kutudaki} /></div>}
   </div>
   {
     (gorselVar || tabloYanda) && (

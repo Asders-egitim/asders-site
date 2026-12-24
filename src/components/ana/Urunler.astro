@@ -51,24 +51,22 @@ const s = t.sirada;
     border-top: 1px solid var(--as-cizgi);
   }
 
+  /* Başlık ve hazırlananlar solda, ürün kartı sağda iki satırı kaplar (dar ekranda kaynak sırası). */
   @media (min-width: 60rem) {
     .urunler {
-      grid-template-areas:
-        "baslik kartlar"
-        "sirada kartlar";
       grid-template-rows: auto 1fr;
     }
 
-    .urunler__baslik {
-      grid-area: baslik;
+    .urunler > .urunler__baslik {
+      grid-area: 1 / 1 / 2 / 6;
     }
 
-    .urunler__kartlar {
-      grid-area: kartlar;
+    .urunler > .urunler__kartlar {
+      grid-area: 1 / 6 / span 2 / 13;
     }
 
-    .urunler__sirada {
-      grid-area: sirada;
+    .urunler > .urunler__sirada {
+      grid-area: 2 / 1 / 3 / 6;
     }
   }
 </style>

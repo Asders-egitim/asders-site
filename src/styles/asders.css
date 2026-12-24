@@ -6,25 +6,6 @@ main .as-bolum.ustsuz {
   padding-top: 0;
 }
 
-/* ASDers ana sayfasının tek ızgarası: her bölümde ilk sütun 5/12, ikincisi 7/12. İkinci sütun bütün sayfada aynı
-   çizgiden başlar (e2e/ortak/izgara.spec.ts ölçer). */
-.bes-yedi {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: var(--as-bosluk-6) var(--as-bosluk-7);
-}
-
-.bes-yedi > * {
-  min-width: 0;
-}
-
-@media (min-width: 60rem) {
-  .bes-yedi {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-}
-
 /* Kart dizisi: satır dolar, son satırdaki kart kalan yeri alır. */
 .kartlar {
   display: flex;
@@ -42,6 +23,19 @@ main .as-bolum.ustsuz {
 
 .kartlar > li {
   max-width: 40rem;
+}
+
+/* Rehber listesi ve yazının sonundaki öbür yazılar ızgaranın sütunlarındadır: 5 | 7 ve 5 | 3 | 4. */
+@media (min-width: 60rem) {
+  .kartlar:is(.bes-yedi, .bes-uc-dort) {
+    display: grid;
+    gap: var(--as-bosluk-5) var(--as-bosluk-7);
+    align-items: stretch;
+  }
+
+  .kartlar:is(.bes-yedi, .bes-uc-dort) > li {
+    max-width: none;
+  }
 }
 
 /* Tek bağlantılı kart bütünüyle basılır (titreyen el için büyük hedef); üstünde kenar vurgu rengini alır. */

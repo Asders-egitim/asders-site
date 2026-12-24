@@ -25,9 +25,12 @@ const konular: [string, string][] = [
   ["baska", k.baska],
 ];
 const yerler = Object.entries(i.takildim.yerler);
+/** Seçilen konuda mesaja ne yazılacağı. */
+const ipuclari = Object.entries(ek.ne.urun);
 ---
 <p class="donus" data-donus hidden><a class="as-baglanti--tek" href={cizelge.adres}>{ek.donus}</a></p>
 <Alan ad="konu" kimlik="iletisim-konu" etiket={i.konu} tur="secim" secenekler={konular} denetim="metin" bos={i.konuHatasi} />
+{ipuclari.map(([konu, cumle]) => (<p class="konu-ipucu" data-ipucu={konu}>{cumle}</p>))}
 <p class="lisans-notu">
   {i.lisansNotu}
   <a class="as-baglanti--tek" href={`/${dil}/cizelge/lisans/#yaz`}>{i.lisansBaglantisi}</a>
@@ -70,6 +73,19 @@ const yerler = Object.entries(i.takildim.yerler);
     form:not(:has(#iletisim-konu option[value="takildim"]:checked)) :is(.takildim, #iletisim-mesaj-yardim) {
       display: none;
     }
+  }
+  /* Konunun ipucu yalnız o konu seçiliyken (:has bilmeyen tarayıcıda hepsi görünür). */
+  @media (scripting: enabled) {
+    form:not(:has(#iletisim-konu option[value="lisans"]:checked)) [data-ipucu="lisans"],
+    form:not(:has(#iletisim-konu option[value="uyar"]:checked)) [data-ipucu="uyar"],
+    form:not(:has(#iletisim-konu option[value="takildim"]:checked)) [data-ipucu="takildim"],
+    form:not(:has(#iletisim-konu option[value="tahta"]:checked)) [data-ipucu="tahta"] {
+      display: none;
+    }
+  }
+  /* İpucu, ait olduğu seçim kutusunun hemen altındadır. */
+  .konu-ipucu {
+    margin-block: calc(-1 * var(--as-bosluk-3)) var(--as-bosluk-4);
   }
   /* Geniş kartta (FormDuzeni.astro) iki ek soru da yan yana. */
   @container (min-width: 34rem) {

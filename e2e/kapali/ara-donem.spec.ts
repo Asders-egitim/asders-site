@@ -26,9 +26,13 @@ test("kartta düğme yerine durum ve iletişim; hiçbir sayfada ürün bağlant�
   await expect(page.locator("main")).not.toContainText(/\d\.\d sürüm/);
   await expect(kart).toContainText("Açıldığında 7 gün deneyebilirsiniz");
   await expect(kart.locator("a")).toHaveCount(1);
-  await expect(kart.getByRole("link", { name: "Bize yazın" })).toHaveAttribute(
+  await expect(kart.getByRole("link", { name: "Açılınca haber isterseniz yazın" })).toHaveAttribute(
     "href",
-    "/tr/iletisim/",
+    "/tr/iletisim/?konu=haber",
+  );
+  // "Henüz yayında değil" sayfada bir kez, ürün kartında.
+  expect((await page.locator("main").textContent())?.match(/henüz yayında değil/gi)).toHaveLength(
+    1,
   );
   // Alt bilgideki ürün sözü bağlantı değildir.
   const altBilgi = page.locator("body > footer");
@@ -48,6 +52,16 @@ test("iletişimde ürün soruları için de bu sayfadaki form", async ({ page })
     "ASDers Çizelge hakkında da buradan yazabilirsiniz.",
   );
   await expect(page.locator(".as-formkabugu form")).toBeVisible();
+  await axe(page);
+});
+
+test("açılınca haber bağlantısı: konu seçili gelir ve gönderimde taşınır", async ({ page }) => {
+  await page.goto("/tr/iletisim/");
+  await expect(page.locator("[data-haber]")).toBeHidden();
+  await expect(page.locator("#haber-konu")).toHaveCount(0);
+  await page.goto("/tr/iletisim/?konu=haber");
+  await expect(page.locator("[data-haber]")).toHaveText("Konu: ASDers Çizelge’nin açılışı");
+  await expect(page.locator("#haber-konu")).toHaveValue("haber");
   await axe(page);
 });
 
@@ -92,7 +106,10 @@ test("ana sayfa: asıl düğme Bize yazın; ilk ekranda kâğıtta örnek progra
     await expect(ilk.locator(".as-aygit--kagit table caption")).toHaveText("Mezun Sayısal A");
     await expect(ilk.locator(".as-aygit--ekran, .as-aygit__baslik")).toHaveCount(0);
     await expect(ilk.locator(".as-aygit__ad")).toContainText("Örnek bir haftalık program");
-    await expect(ilk).toContainText("dizer; henüz yayında değil.");
+    await expect(ilk).toContainText("haftalık ders programını dizer.");
+    await expect(
+      ilk.getByRole("link", { name: "Açılınca haber isterseniz yazın" }),
+    ).toHaveAttribute("href", "/tr/iletisim/?konu=haber");
     await expect(page.locator("main img")).toHaveCount(0);
     const tasma = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(tasma, String(genislik)).toBeLessThanOrEqual(0);

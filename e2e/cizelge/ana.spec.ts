@@ -55,7 +55,7 @@ test.describe("geniş ekran", () => {
     await page.goto("/tr/cizelge/");
     const satir = page.locator("[data-guven]");
     await expect(satir).toHaveText(
-      "7 gün deneme, bilgilerinizi girince başlar; sonrası ücretli. Fiyat ve lisans",
+      "7 gün deneme, bilgilerinizi girince başlar; sonrası ücretli. Lisans ve ücret",
       { useInnerText: true },
     );
     // Aynı eylem ilk ekranda bir kez durur.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Bolum } from "../../../i18n/tr/cizelge/ozellik-tip";
-import { obekler, solMadde } from "./ozellik-duzeni";
+import { ikiSutun, obekler, solMadde } from "./ozellik-duzeni";
 
 const kisa = (kimlik: string): Bolum => ({ kimlik, baslik: kimlik });
 const gorselli = (kimlik: string): Bolum => ({ ...kisa(kimlik), gorseller: ["hafta"] });
@@ -11,6 +11,16 @@ describe("özellik düzeni", () => {
     const o = obekler([gorselli("a"), kisa("b"), kisa("c"), tablolu, kisa("d")]);
     expect(o.map((x) => x.map((b) => b.kimlik))).toEqual([["a"], ["b", "c"], ["t"], ["d"]]);
     expect(obekler([])).toEqual([]);
+  });
+
+  it("kısa bölümler sırayla iki sütuna, uzunu en kısa olacak yerden bölünür", () => {
+    const uzunlukta = (kimlik: string, n: number): Bolum => ({
+      ...kisa(kimlik),
+      giris: "x".repeat(n),
+    });
+    const [sol, sag] = ikiSutun([uzunlukta("a", 200), uzunlukta("b", 200), uzunlukta("c", 900)]);
+    expect([sol.map((b) => b.kimlik), sag.map((b) => b.kimlik)]).toEqual([["a", "b"], ["c"]]);
+    expect(ikiSutun([kisa("a"), kisa("b")]).map((s) => s.length)).toEqual([1, 1]);
   });
 
   it("görüntüden kısa liste solda kalır; uzun listenin sonu görüntünün altına geçer", () => {

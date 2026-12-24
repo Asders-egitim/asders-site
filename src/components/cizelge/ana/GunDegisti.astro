@@ -19,6 +19,12 @@ const g = ceviri(dil).cizelge.ana.gun;
       <div class="as-yigin">
         {g.degisti.map((p) => (<p>{p}</p>))}
         <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/ozellikler/#musaitlik`}>{g.musaitlik}</a></p>
+        {/* Gelemediği saatin girildiği pencere: küçük önizleme, okumak için "Büyüt". Telefonda düğmeyle açılır. */}
+        <Acilir ac={g.saatGoster} kapa={g.saatGizle} id="saat-ekrani">
+          <div class="ana-saat">
+            <EkranGoruntusu dil={dil} ad="ogretmen-saat" kucuk altyazisiz />
+          </div>
+        </Acilir>
         <div class="ana-gelmedi as-yigin">
           <h3>{g.gelmediBaslik}</h3>
           <Acilir ac={g.gelmediGoster} kapa={g.gelmediGizle} id="gelmedi-yolu">

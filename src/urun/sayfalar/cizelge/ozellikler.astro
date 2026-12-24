@@ -1,8 +1,8 @@
 ---
-import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
 import OzellikBolumu from "../../../components/cizelge/ic/OzellikBolumu.astro";
-import { obekler } from "../../../components/cizelge/ic/ozellik-duzeni";
+import { ikiSutun, obekler } from "../../../components/cizelge/ic/ozellik-duzeni";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
+import Icindekiler from "../../../components/Icindekiler.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
@@ -24,11 +24,17 @@ const baglar = s.bolumler.map((b) => ({ yol: `#${b.kimlik}`, ad: b.baslik }));
   <div class="as-akis">
     <div class="as-sayfa ic-govde">
       {
-        obekler(s.bolumler).map((o) => (
-          <div class:list={[{ "ic-dizi": o.length > 1 }]}>
-            {o.map((b) => (<OzellikBolumu dil={dil} bolum={b} ilkGorsel={ilkGorsel} don={s.don} />))}
-          </div>
-        ))
+        obekler(s.bolumler).map((o) =>
+          o.length > 1 ? (
+            <div class="ic-dizi">
+              {ikiSutun(o).map((sutun) => (
+                <div>{sutun.map((b) => (<OzellikBolumu dil={dil} bolum={b} ilkGorsel={ilkGorsel} don={s.don} />))}</div>
+              ))}
+            </div>
+          ) : (
+            <div>{o.map((b) => (<OzellikBolumu dil={dil} bolum={b} ilkGorsel={ilkGorsel} don={s.don} />))}</div>
+          ),
+        )
       }
     </div>
   </div>

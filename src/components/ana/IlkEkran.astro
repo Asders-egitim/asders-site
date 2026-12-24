@@ -35,14 +35,18 @@ const iletisim = `/${dil}/iletisim/`;
           </Fragment>
         )}
       </div>
+      {!cizelgeAcik && <p><a class="as-baglanti--tek" href={`${iletisim}?konu=haber`}>{t.haber}</a></p>}
       <p class="ilk__kim">{t.kim}</p>
     </div>
     {cizelgeAcik ? (
       <AnaUclu dil={dil} />
     ) : (
-      <Aygit tur="kagit" ad={sozler.ornek.resimAlti} adGorunur class="ilk__ornek urun--cizelge">
-        <ProgramKagidi dil={dil} />
-      </Aygit>
+      // Ürün rengi sarmaldan gelir: koyu görünümde de kâğıdın içi açık ürün vurgusunu kullanır (urunler.css).
+      <div class="urun--cizelge">
+        <Aygit tur="kagit" ad={sozler.ornek.resimAlti} adGorunur class="ilk__ornek">
+          <ProgramKagidi dil={dil} />
+        </Aygit>
+      </div>
     )}
   </div>
 </section>
@@ -56,6 +60,21 @@ const iletisim = `/${dil}/iletisim/`;
     --as-yigin-boslugu: var(--as-bosluk-5);
 
     container-type: inline-size;
+  }
+
+  /* Sütuna yan yana sığmayan iki düğme alt alta ve aynı endedir. */
+  @container (max-width: 26rem) {
+    .ilk__soz .as-dugmeler {
+      display: grid;
+      grid-template-columns: minmax(0, 18rem);
+    }
+  }
+
+  /* Telefonda düğmeler satırı doldurur. */
+  @container (max-width: 23rem) {
+    .ilk__soz .as-dugmeler {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   /* Başlık sütununa göre küçülür; en çok 52 px ve en çok üç satır. */

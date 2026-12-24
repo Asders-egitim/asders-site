@@ -131,6 +131,12 @@ describe("ayristir: iletişim", () => {
     expect(g.tur === "iletisim" && [g.konu, g.nerede, g.ekran]).toEqual(["", "", ""]);
   });
 
+  it("ürün kapalıyken 'açılınca haber' konusu taşınır ve e-posta konusuna yazılır", () => {
+    const g = girdi({ ...gecerliHam, konu: "haber" }, false);
+    expect(g.tur === "iletisim" && g.konu).toBe("haber");
+    expect(epostaMesaji(g).konu).toBe("İletişim formu (ASDers: ASDers Çizelge’nin açılışı)");
+  });
+
   it("iki ek soru yalnız 'takıldım' konusunda taşınır; bilinmeyen yer boş sayılır", () => {
     const baska = girdi({ ...gecerliHam, konu: "baska" });
     expect(baska.tur === "iletisim" && [baska.nerede, baska.ekran]).toEqual(["", ""]);

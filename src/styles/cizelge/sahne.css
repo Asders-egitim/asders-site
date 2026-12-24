@@ -239,10 +239,12 @@
   .sahne-davet {
     letter-spacing: -0.01em;
   }
+}
 
-  .sahne > .sahne-ekran,
-  .sahne .sahne-telefon.sahne-telefon {
-    margin-block-start: calc(-1 * var(--as-bosluk-1));
+/* Yan yana düzende satır aralığı 8 px'tir: davet ile çerçeve arası yine 12 px olsun. */
+@media (min-width: 82.5rem) {
+  .sahne-davet {
+    margin-block-end: var(--as-bosluk-1);
   }
 }
 

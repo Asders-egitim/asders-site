@@ -87,7 +87,7 @@ export const dizme: YardimBolumu = {
       yanit: [
         "“Bugün” sekmesinde adına basarsınız. Boş kalan her ders için girebilecek öğretmenler, nedeniyle birlikte sıralanır. Seçtikten sonra günün listesini siz gönderirsiniz. Haftalık program değişmez.",
       ],
-      ara: "yerine kim girecek gelemiyor gelmiyor gelmedi izin günü izinli raporlu hasta vekil",
+      ara: "yerine kim girecek gelemiyor gelmiyor gelmedi hoca gelmedi izin günü izinli raporlu hasta vekil",
     },
     {
       kimlik: "onceden-izin",
@@ -197,6 +197,7 @@ export const lisansVeOdeme: YardimBolumu = {
         "Lisans ücretli ve bir yıllıktır. Fiyatı şimdilik sitede belirtmiyoruz. Lisans sayfasından yazın; Alparslan Semiz size fiyatı ve nasıl ödeneceğini yazar, fatura ve belge sorularınızı yanıtlar. Yazmak sizi bağlamaz.",
       ],
       baglanti: { ad: "Lisans için yazın", yol: "cizelge/lisans/#yaz" },
+      ara: "lisans ne kadar fiyat ücret kaç lira kaç para ödeme",
     },
     {
       kimlik: "deneme",
@@ -228,6 +229,7 @@ export const lisansVeOdeme: YardimBolumu = {
     },
     {
       kimlik: "kac-bilgisayar",
+      ara: "kaç bilgisayar kaç bilgisayarda kullanılır",
       soru: "Lisansı evdeki bilgisayarda da kullanabilir miyim?",
       yanit: [
         "Lisansın kaç bilgisayarı kapsadığını fiyatla birlikte söylüyoruz. Evdeki bilgisayarda da kullanacaksanız lisans isterken yazın. Dosya her bilgisayara ve her tarayıcıya ayrı yüklenir.",
