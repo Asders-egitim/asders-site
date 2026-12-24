@@ -32,15 +32,16 @@ for (const [ekran, boyut] of [
   ["1366", { width: 1366, height: 768 }],
   ["390", { width: 390, height: 844 }],
 ] as const) {
-  test(`${ekran}: axe ihlali yok, tek h1, yana taşma yok`, async ({ page }) => {
-    await page.setViewportSize(boyut);
-    for (const yol of [...SAYFALAR, "/yok-boyle-bir-sayfa/"]) {
+  // Sayfa başına ayrı test: on axe taraması tek testte yük altında 30 saniyeye dayanıyordu.
+  for (const yol of [...SAYFALAR, "/yok-boyle-bir-sayfa/"]) {
+    test(`${ekran} ${yol}: axe ihlali yok, tek h1, yana taşma yok`, async ({ page }) => {
+      await page.setViewportSize(boyut);
       await page.goto(yol);
       await expect(page.locator("h1")).toHaveCount(1);
       await tara(page, yol);
       expect(await tasma(page), `${yol} yana kayıyor`).toBeLessThanOrEqual(0);
-    }
-  });
+    });
+  }
 }
 
 test("rehber tabloları sözcük bölmeden kendi kabında kayar", async ({ page }) => {
