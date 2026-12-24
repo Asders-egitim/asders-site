@@ -1,4 +1,4 @@
-/* Uygulama önizlemesinin söz söyleyen parçaları: durum yeri, bildirim ve soru. */
+/* Uygulama önizlemesinin söz söyleyen parçaları: durum yeri ve bildirim (soru: cz-soru.css). */
 
 .cz [data-tur="olur"] {
   --cz-ton: var(--cz-ok-ink);
@@ -94,6 +94,22 @@
   color: var(--cz-text);
 }
 
+/* Telefonda durum yerinin üst yarısında soluk "Kurallar" ve "Daha fazla" durur; ders eldeyken ya da bildirim
+   varken yer onlarındır. */
+@container cz (max-width: 25.99rem) {
+  .sahne:not([data-sectiyor]) .cz-durum:has(> .cz-bildirim[hidden]) {
+    & > .cz-dar-ek {
+      display: flex;
+      align-self: start;
+      gap: 0.3125rem;
+    }
+
+    & > .cz-cubuk {
+      align-self: end;
+    }
+  }
+}
+
 /* Telefonda söz solda, düğmeler sağda alt alta. */
 @container cz (max-width: 25.99rem) {
   .cz-cubuk {
@@ -123,13 +139,10 @@
   }
 }
 
-/* Bütün hafta görünürken durum yeri şeridin ortasındadır. */
+/* Geniş çerçevede yeşil saatler ve işaretlerin anlamı küçülmeden tek satıra sığar. */
 @container cz (min-width: 80rem) {
-  .cz-durum {
-    flex: 1 1 0;
-    order: 0;
-    min-height: 3.875rem;
-    margin-inline-start: 0.625rem;
+  .cz-cubuk[data-uzun]:not([data-cok-uzun]) {
+    font-size: calc(1.0769 * var(--cz-rem));
   }
 }
 
@@ -204,92 +217,4 @@
 /* Bildirim durunca altındaki durum sözü görünmez. */
 .cz-durum:has(> .cz-bildirim:not([hidden])) > .cz-cubuk {
   visibility: hidden;
-}
-
-/* ------------------------------------------------ soru */
-/* Çerçevenin üstüne perde iner; kutu görünen yerin ortasında kalır. */
-.cz-soru {
-  position: absolute;
-  z-index: 6;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: var(--cz-perde);
-  backdrop-filter: blur(4px);
-}
-
-.cz-soru-kutu {
-  position: sticky;
-  inset-block: 1rem;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1rem 0.9375rem;
-  width: min(39rem, 100%);
-  padding: calc(1.5 * var(--cz-rem));
-  border: 1px solid var(--cz-hairline);
-  border-radius: 14px;
-  background: var(--cz-raised);
-  box-shadow: var(--cz-golge);
-  font-size: calc(1.1538 * var(--cz-rem));
-  line-height: 1.45;
-}
-
-.cz-soru-kutu > p {
-  grid-column: 2;
-  color: var(--cz-muted);
-}
-
-.cz-soru-kutu > .cz-soru-baslik {
-  color: var(--cz-text);
-  font-size: calc(1.3077 * var(--cz-rem));
-  font-weight: 600;
-  letter-spacing: -0.011em;
-  line-height: 1.25;
-}
-
-.cz-soru-im {
-  display: grid;
-  place-items: center;
-  width: 2.4375rem;
-  height: 2.4375rem;
-  border-radius: 999px;
-  background: var(--cz-accent-bg);
-  color: var(--cz-accent);
-  font-size: 1.125rem;
-}
-
-.cz-soru-dugmeler {
-  display: flex;
-  grid-column: 1 / -1;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.625rem;
-  padding-block-start: 0.5rem;
-}
-
-.cz-soru-dugmeler .cz-dugme {
-  padding-inline: 0.9375rem;
-  font-size: inherit;
-}
-
-@container cz (max-width: 25.99rem) {
-  .cz-soru-kutu {
-    gap: 0.5rem 0.75rem;
-    padding: 1.25rem;
-    font-size: 1.125rem;
-  }
-
-  .cz-soru-kutu > .cz-soru-baslik {
-    align-self: center;
-    font-size: 1.3125rem;
-  }
-
-  .cz-soru-kutu > p {
-    grid-column: 1 / -1;
-  }
-
-  .cz-soru-kutu > .cz-soru-baslik {
-    grid-column: 2;
-  }
 }

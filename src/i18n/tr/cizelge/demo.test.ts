@@ -58,11 +58,11 @@ describe("çerçevenin içindeki sözler", () => {
     ["yesilBasin", u.yesil("fare", saatler)],
     ["yesilDokunun", u.yesil("dokunma", saatler)],
     ["otekiGunler", u.otekiGunler(saatler)],
-    ["yerYok", u.yerYok(null)],
-    ["bosDerste", u.yerYok("derste")],
-    ["bosGelmiyor", u.yerYok("gelmiyor")],
-    ["sigmaz", u.yerYok("sigmaz").replace(/\.$/, "")],
-    ["kapali", u.yerYok(kapali).replace(/\.$/, "")],
+    ["yerYok", u.yerYok(ders, null)],
+    ["bosDerste", u.yerYok(ders, "derste")],
+    ["bosGelmiyor", u.yerYok(ders, "gelmiyor")],
+    ["sigmaz", u.yerYok(ders, "sigmaz")],
+    ["kapali", u.yerYok(ders, kapali)],
     ["sabitlenmis", u.sabitlenmis(sabitli)],
     ["birakilabilir", u.birakilabilir],
     ["satirDisi", u.satirDisi(ders.sinif.ad)],
@@ -93,11 +93,9 @@ describe("çerçevenin içindeki sözler", () => {
     expect(soz).toMatch(kalip(ad));
   });
 
-  it("sekmeler, reddin iki cümlesi ve klavyenin yönergesi", () => {
-    expect(u.sekmeler.map((s) => s.ad)).toEqual([1, 2, 3, 4, 5, 6].map((n) => sozler[`sekme${n}`]));
-    const bas = (sozler.retElde ?? "").replace("{sebep}", "neden");
-    expect(u.retBildirimi("neden", "fare")).toBe(`${bas} ${sozler.retFare}`);
-    expect(u.retBildirimi("neden", "dokunma")).toBe(`${bas} ${sozler.retDokunma}`);
+  it("sekmeler, reddin okunan cümlesi ve klavyenin yönergesi", () => {
+    expect(u.sekmeler).toEqual([1, 2, 3, 4, 5, 6].map((n) => sozler[`sekme${n}`]));
+    expect(u.retBildirimi("neden")).toBe((sozler.retElde ?? "").replace("{sebep}", "neden"));
     expect(u.alindi(ders)).toBe(
       `Mezun Sayısal A · AU Matematik (Çarşamba 5–6. saat) alındı. ${sozler.nereyeKlavye}`,
     );
@@ -107,9 +105,9 @@ describe("çerçevenin içindeki sözler", () => {
     const geri = [
       [{ tur: "dizildi", saat: 90 }, "geriDizme", "90 saat dizildi"],
       [{ tur: "tasindi", dersler: [ders] }, "geriTasima", "Mezun Sayısal A · AU Matematik taşındı"],
-      [{ tur: "tasindi", dersler: [ders, obur] }, "geriTakas", "4 saatin yeri değişti"],
-      [{ tur: "sabitlendi", dersler: [ders] }, "geriAdim", "2 saat sabitlendi"],
-      [{ tur: "cozuldu", dersler: [ders] }, "geriAdim", "2 saatin sabitlemesi kaldırıldı"],
+      [{ tur: "tasindi", dersler: [ders, obur] }, "geriTakas", "dersler yer değiştirdi"],
+      [{ tur: "sabitlendi", dersler: [ders] }, "geriSabit", "2 saat sabitlendi"],
+      [{ tur: "cozuldu", dersler: [ders] }, "geriCozme", "2 saatin sabitlemesi kaldırıldı"],
     ] as const;
     for (const [adim, ad, ileri] of geri) {
       expect(u.geriAlindi(adim)).toMatch(kalip(ad));
@@ -120,7 +118,15 @@ describe("çerçevenin içindeki sözler", () => {
   it("en çok üç saat adıyla yazar", () => {
     const cok = [0, 1, 2, 3].map((gun) => ({ gun, saat: 4 }));
     expect(u.yesil("fare", saatler)).toBe("Yeşil saate basın: Çar 3, Per 5");
-    expect(u.otekiGunler(cok)).toBe("Uygun saatler öteki günlerde: Sal 5, Çar 5, Per 5…");
+    expect(u.otekiGunler(cok)).toBe("Uygun: Sal 5, Çar 5, Per 5…");
+  });
+
+  it("neden öğretmenin adıyla başlar; sarı işaretlerin anlamı aynı satırdadır", () => {
+    expect(u.yerYok(ders, "gelmiyor")).toBe("Ayşe Uçar boş görünen saatlerde gelmiyor");
+    expect(u.isaretEki(["HK", "⇄", "AU"])).toBe(
+      ` · ${(sozler.isaretEki ?? "").replace("{isaret}", "HK, ⇄")}`,
+    );
+    expect(u.isaretEki([])).toBe("");
   });
 
   it("satır başında uzun ad ayırt eden harfi kalarak kısalır", () => {
@@ -146,10 +152,8 @@ describe("öğretmenin PDF’i", () => {
 });
 
 describe("çerçevenin altındaki sözler", () => {
-  it("işaret açıklaması ekrandaki renkleri ve biçimleri söyler", () => {
+  it("işaret açıklaması şeritte yazmayanları söyler", () => {
     const metin = (im: string) => demoTr.site.isaretler.find((i) => i.im === im)?.metin;
-    expect(metin("olur")).toMatch(/^Yeşil/);
-    expect(u.yesil("fare", saatler)).toMatch(/^Yeşil/);
     expect(metin("takas")).toContain("⇄");
     expect(metin("engel")).toMatch(/^Kırmızı/);
   });

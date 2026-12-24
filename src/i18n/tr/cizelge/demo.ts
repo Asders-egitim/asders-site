@@ -73,8 +73,7 @@ const site = {
   /** Izgaranın işaretleri ne demek; `im`, küçük örneğin görünüşüdür. */
   isaretler: [
     { im: "kaynak", metin: "Kesik çizgili: elinizdeki ders" },
-    { im: "olur", metin: "Yeşil, noktalı: boş, konabilir" },
-    { im: "takas", metin: "Sarı, ⇄ ya da harfli: iki ders yer değiştirir" },
+    { im: "takas", metin: "⇄ olan ders: yer değiştirir" },
     { im: "engel", metin: "Kırmızı: konamaz; basınca nedeni yazar" },
   ],
   kurallarBaslik: "Uyulan üç kural",
@@ -92,7 +91,7 @@ const site = {
     .join(", ")}.`,
   notlar: [
     "Bu, uygulamanın Program ekranının sadeleştirilmiş kopyası; yazı ayarı “Çok büyük”. Uygulama daha küçük yazıyla açılır, boyunu siz seçersiniz.",
-    "Soluk düğmeler burada çalışmaz: Dosya, Ayarlar ve yardım, öbür sekmeler, Öğretmen görünümü, Baştan diz, Kurallar, Daha fazla, Haftadan çıkar, Dersi düzenle. Dar ekranda çoğu hiç çizilmez.",
+    "Soluk düğmeler burada çalışmaz: Dosya, Ayarlar ve yardım, öbür sekmeler, Öğretmen görünümü, Baştan diz, Kurallar, Daha fazla, Haftadan çıkar, Dersi düzenle. Dar ekranda bir bölümü hiç çizilmez.",
     "Uygulamada iki ders yer değiştiremiyorsa oradaki dersi haftadan çıkarıp yerini alabilirsiniz; burada yalnız nedeni yazar. Dizilmeyen dersleri elle sürükleme, deneme süresi, “Kaydedildi” yazısı ve durumun ayrıntı penceresi de burada yok.",
     "Uygulama aynı derslerden başka bir hafta dizebilir. Adlar örnektir.",
   ],

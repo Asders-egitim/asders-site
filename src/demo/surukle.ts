@@ -215,7 +215,10 @@ export function surukleyiBagla(sahne: Sahne): () => boolean {
       parca(sahne, "hayalet").hidden = true;
       sonuc(sahne, s);
       sahne.surukleniyor = false;
-      cubuguTazele(sahne);
+      // Basılı tutulup kaldırılan ders elde kalır: düğmeleri şimdi çıkar.
+      if (sahne.tutulan && !sahne.suruklendi) {
+        cubuguTazele(sahne);
+      }
     }
     s = null;
   };
