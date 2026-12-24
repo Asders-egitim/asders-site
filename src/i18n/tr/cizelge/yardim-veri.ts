@@ -25,7 +25,7 @@ export const veriVeYedek: YardimBolumu = {
         "“Dosyayı hazırla” düğmesine basın.",
         "Çıkan dosyayı USB belleğe kopyalayın ya da e-postayla kendinize gönderin.",
       ],
-      son: `Yedek dosyasında öğretmenlerin adları ve telefon numaraları da bulunur; kime gönderdiğinize dikkat edin. Süre bitince bu dosya yalnız bakmak için açılır. Bilgisayara kurulu ASDers Çizelge ayrıca “Belgeler” klasöründeki “Ders Programı” klasörüne kendiliğinden yedek yazar. Chrome ve Edge’de “Programlarım…” ekranında “Yerini değiştir…”, sonra “Klasör seç…” derseniz seçtiğiniz klasöre de yazılır; son 10 günün yedeği durur. Tarayıcı izni yeniden sorarsa “İzin ver” düğmesine basın; basmazsanız klasöre yazılmaz.`,
+      son: `Yedek dosyasında öğretmenlerin adları ve telefon numaraları da bulunur; kime gönderdiğinize dikkat edin. Süre bitince bu dosya yalnız bakmak için açılır. Bilgisayara kurulu ASDers Çizelge ayrıca “Belgeler” klasöründeki “Ders Programı” klasörüne kendiliğinden yedek yazar. Chrome ve Edge’de “Dosya” menüsünden “Programlarım…”ı açıp “Klasöre de kaydet…”, sonra “Klasör seç…” derseniz seçtiğiniz klasöre de yazılır; son 10 günün yedeği durur. Tarayıcı izni yeniden sorarsa “İzin ver” düğmesine basın; basmazsanız klasöre yazılmaz.`,
     },
     {
       kimlik: "kayip-program",
@@ -35,7 +35,7 @@ export const veriVeYedek: YardimBolumu = {
       maddeler: [
         "Her zamanki bilgisayarda, her zamanki tarayıcıda mısınız? Program başka tarayıcıda görünmez.",
         "“Dosya” menüsünde “Programlarım…”ı açın. Sildiğiniz program 30 gün “Silinenler”de durur.",
-        "Ders programı duruyor ama içi bozulduysa “Eski hâline dön…” deyip üzerinde çalıştığınız son 7 günden birini seçin.",
+        "Ders programı duruyor ama içi bozulduysa “Dosya” menüsünden “Eski hâllerine bak…” deyin. Son 7 günden birinde “Bu hâline dön” düğmesine basın.",
         "Tarayıcının geçmişiyle birlikte site verileri de silindiyse program yalnız yedekten döner. “Dosyadan aç…” deyip yedek dosyasını seçin.",
       ],
       son: `Programınızı bulana kadar tarayıcının geçmişini temizlemeyin. Deneme ya da lisans süreniz bittiyse yedek dosyanız ve eski hâli yalnız bakmak için açılır. “Silinenler”den program geri almak ve programda değişiklik yapmak için önce yeni lisans dosyanızı yükleyin.`,

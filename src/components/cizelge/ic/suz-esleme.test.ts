@@ -79,6 +79,10 @@ describe("yardım araması", () => {
     ["bilgisayarım bozuldu", "yedek"],
     ["yedek", "yedek"],
     ["whatsapp ile yollamak", "ogretmene-gonderme"],
+    ["laboratuvar", "ortak-yerler"],
+    ["derslik", "ortak-yerler"],
+    ["salon", "ortak-yerler"],
+    ["spor salonu", "ortak-yerler"],
   ])("%s → %s (ilk üçte)", (sorgu, kimlik) => {
     const bulunan = ara(sorgu);
     expect(bulunan.slice(0, 3), bulunan.join(" ")).toContain(kimlik);

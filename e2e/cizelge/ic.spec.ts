@@ -593,7 +593,7 @@ test("Yardım: 'kimlere uyar' inince uygun olmayanlar ve okul yanıtı açık", 
   await expect(
     bolum.getByRole("heading", { name: "Bunlar gerekiyorsa size uygun değildir" }),
   ).toBeVisible();
-  await expect(bolum.locator(".ic-uymaz li")).toHaveCount(4);
+  await expect(bolum.locator(".ic-uymaz li")).toHaveCount(3);
   await expect(bolum.locator(".as-sss > details").first()).toHaveAttribute("open", "");
   await expect(bolum.locator(".as-sss > details summary").first()).toHaveText(
     "Okulda da kullanılır mı?",

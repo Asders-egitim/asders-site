@@ -8,7 +8,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Dizme",
-        "“Kalanı diz” bekleyen dersleri kurallarınıza göre yerleştirir. Hafta boşken bu düğmenin adı “Programı diz” olur.",
+        "“Kalanı diz” dizilmeyen dersleri kurallarınıza göre dizer. Hafta boşken bu düğmenin adı “Programı diz” olur.",
       ],
       [
         "Durdurma ve sabitleme",
@@ -16,11 +16,11 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Boş saatler",
-        "Dersler yerleşince Çizelge öğretmenlerin ve sınıfların boş saatlerini azaltmaya çalışır. Yine de arada boş saat kalabilir.",
+        "Dersler dizilince Çizelge öğretmenlerin ve sınıfların boş saatlerini azaltmaya çalışır. Yine de arada boş saat kalabilir.",
       ],
       [
         "Baştan dizme",
-        "“Yeniden yap” sabitlemediğiniz dersleri baştan yerleştirir. Daha az saat yerleşirse eldeki programınız korunur.",
+        "“Baştan diz…” önce “Program baştan dizilsin mi?” diye sorar. “Baştan diz” derseniz sabitlemediğiniz dersler yeniden dizilir. Daha az saat dizilirse eldeki programınız korunur.",
       ],
       ["Görünüm", "Haftalık programa öğretmenlere göre ya da sınıflara göre bakabilirsiniz."],
       [
@@ -41,11 +41,11 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Yer değiştirme",
-        "Dersi dolu bir saate bırakırsanız ve kurallar izin verirse iki ders yer değiştirir; ikisi de sabitlenir.",
+        "Dersi dolu bir saate bırakırsanız ve kurallar izin verirse Çizelge “Dersler yer değiştirsin mi?” diye sorar. “Yer değiştir” derseniz ikisi de sabitlenir.",
       ],
       [
         "Sabitleme",
-        "Elle koyduğunuz ders kendiliğinden sabitlenir. “Sabitle” ve “Sabitlemeyi kaldır” ile bunu değiştirirsiniz.",
+        "Elle koyduğunuz ders kendiliğinden sabitlenir. “Yerine sabitle” ve “Sabitlemeyi kaldır” ile bunu değiştirirsiniz.",
       ],
       [
         "Geri alma",
@@ -60,15 +60,15 @@ export const dizmeBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Nedeni",
-        "Kapalı saatler ve kurallar çok sıkıysa bazı dersler yerleşmeyebilir. Çizelge kaç saatin yerleşmediğini yazar, bulabildiyse nedenini söyler.",
+        "Kapalı saatler ve kurallar çok sıkıysa bazı dersler dizilmeyebilir. Çizelge kaç ders saatinin dizilmediğini yazar, bulabildiyse nedenini söyler.",
       ],
       [
         "Öneri",
         `Bulabilirse dersin sığması için neyin değişebileceğini de önerir; örneğin bir öğretmenin bir saat daha gelmesini. “Dene” ile haftanın nasıl olacağını görür, beğenmezseniz geri alırsınız. Bilgisayara kurulu Çizelge öneriyi tarayıcıdakinden daha hızlı arar.`,
       ],
       [
-        "Bekleyen ders",
-        "Bekleyen derse sağ tıklayıp (dokunmatik ekranda basılı tutup) “Neden bekliyor?” deyin.",
+        "Dizilmeyen ders",
+        "Dizilmeyen derse sağ tıklayıp (dokunmatik ekranda basılı tutup) “Neden dizilmedi?” deyin.",
       ],
     ],
     gorseller: ["sigmayinca"],
@@ -79,7 +79,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Öğretmenler",
-        "“Öğretmenler” sekmesindeki “Müsaitlik” tablosunda her satır bir öğretmen, her sütun bir gündür. Gelemediği günü ya da saati kapatırsınız.",
+        "“Öğretmenler” sekmesinde “Müsaitlik”e basınca “Geldiği günler” tablosu açılır. Her satır bir öğretmen, her sütun bir gündür. Gelemediği günü ya da saati kapatırsınız.",
       ],
       [
         "Sınıflar",
@@ -118,7 +118,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
     kimlik: "kurallar",
     baslik: "Kurallar: “Şart” mı, “Mümkünse” mi?",
     giris:
-      "“Şart” dediğiniz kural bozulmaz. “Mümkünse” dediğiniz kural gerekirse aşılır ve sayılır.",
+      "“Şart” dediğiniz kural bozulmaz. “Mümkünse” dediğiniz kural gerekirse bozulur; Çizelge bunu sayar.",
     tablo: {
       baslik: "Sizin açıp kapattığınız kurallar",
       sutunlar: ["“Şart” olur mu?", "Sayı"],
@@ -147,7 +147,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
         maddeler: [
           "Bir öğretmen aynı saatte iki sınıfta olmaz.",
           "Bir sınıfın aynı saatte iki dersi olmaz.",
-          "Aynı dersliği kullanan iki sınıf aynı saate konmaz. Dersliği yazılmamış sınıf için bu denetim yapılmaz.",
+          "Aynı dersliğe aynı saatte iki ders konmaz. Sınıfın dersliği ve dersin yeri boşsa, sayı sınırı da yoksa bu denetim yapılmaz.",
           "Öğretmenin, sınıfın, dersliğin ve dersin kapalı saatine ders konmaz.",
           "Öğretmenin “Soru çözüm saati”ne ders konmaz.",
           "“Aynı gün olmasın” dediğiniz iki ders aynı güne gelmez.",
@@ -156,12 +156,12 @@ export const dizmeBolumleri: readonly Bolum[] = [
         ],
       },
       {
-        baslik: "Ayrıntı: “Kapalı”, boş saat ve uzun ara",
+        baslik: "Ayrıntı: “Kapalı”, boş saat ve öğle arası",
         paragraflar: [
-          "Her kuralı “Kapalı” ya da “Mümkünse” yaparsınız, tabloda “Evet” yazanları “Şart” da yapabilirsiniz; sayısını da siz yazarsınız. “Kapalı”, o kuralı kullanmadığınız anlamına gelir. Aşılan “Mümkünse” kuralını Çizelge sayar ve gösterir.",
-          "Kurumda kalınan saat, ilk dersten son derse kadardır; aradaki boşluklar dâhildir.",
-          "Boş saat kuralı “Şart” yapılamaz. Örneğin “günde en çok 1 boş saat” yazarsanız Çizelge boşlukları azaltmaya çalışır, sınırın aşıldığı günleri gösterir.",
-          "Uzun ara için ayrı bir ayar vardır: “2-3 saatlik dersler uzun aranın iki yanına bölünmesin.” Başlangıçta açıktır, isterseniz kapatırsınız.",
+          "Her kuralı “Kapalı” ya da “Mümkünse” yaparsınız, tabloda “Evet” yazanları “Şart” da yapabilirsiniz; sayısını da siz yazarsınız. “Kapalı”, o kuralı kullanmadığınız anlamına gelir. Uyulmayan “Mümkünse” kuralını Çizelge sayar ve gösterir.",
+          "Kurumda kalınan saat, ilk dersten son derse kadardır; aradaki boş saatler dâhildir.",
+          "Boş saat kuralı “Şart” yapılamaz. “Öğretmenler dersler arasında az beklesin” kuralında günde en çok 1 boş saat seçebilirsiniz. Çizelge boş saatleri azaltmaya çalışır, kurala uymayan yerleri gösterir.",
+          "Öğle arası için ayrı bir ayar vardır: “2-3 saatlik dersler öğle arasının iki yanına bölünmesin”. Başlangıçta açıktır, isterseniz kapatırsınız.",
         ],
       },
     ],
@@ -181,7 +181,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Yerine koyma",
-        "“Önerilenleri koy” boş dersleri tek basışta doldurur. Biri kabul etmezse “Kabul etmedi” deyin, Çizelge başkasını önerir. Kimse girmeyecekse “Boş geçsin” dersiniz.",
+        "“Önerilenleri koy” boş derslere o saatte okulda olan öğretmenleri tek basışta yazar. Okulda kimse yoksa ders boş kalır. Biri kabul etmezse “Kabul etmedi” deyin, Çizelge başkasını önerir. Kimse girmeyecekse “Boş geçsin” dersiniz.",
       ],
       [
         "Telafi",
@@ -189,7 +189,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Önceden biliniyorsa",
-        "Tarihi o güne getirin (oklarla ya da “Tarih seç” ile), sonra öğretmenin adına basın. O günün derslerine girecekleri önceden seçersiniz.",
+        "Tarihi o güne getirin (oklarla ya da üstteki tarih düğmesiyle), sonra öğretmenin adına basın. O günün derslerine girecekleri önceden seçersiniz.",
       ],
       [
         "Yalnız bu hafta",
@@ -216,7 +216,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Soru çözüm",
-        "Öğretmenin sayfasındaki “Soru çözüm saatleri” bölümünde günü ve ders saatini seçip “Ekle” düğmesine basın. O saate ders konmaz. Saat, öğretmen kâğıdında ayrı bir kutuda görünür, sınıf kâğıdında görünmez.",
+        "Öğretmenin sayfasında “Daha fazla”ya, sonra “Soru çözüm saatleri…”ne basın. Günü ve ders saatini seçip “Ekle” deyin. O saate ders konmaz. Saat, öğretmen kâğıdında ayrı bir kutuda görünür, sınıf kâğıdında görünmez.",
       ],
       [
         "Deneme sınavı",

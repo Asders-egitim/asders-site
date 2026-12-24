@@ -152,7 +152,7 @@ export const indir = {
       [
         "Tarayıcı",
         "O bilgisayardaki o tarayıcının içinde",
-        "“Başka bilgisayara götür…” ile dosyaya kaydedersiniz. Chrome ve Edge’de ayrıca “Programlarım…” ekranında “Yerini değiştir…”, sonra “Klasör seç…” deyin: bütün programlar oraya yazılır, son 10 günün yedeği durur. Tarayıcı izni yeniden sorarsa “İzin ver”e basın; basmazsanız klasöre yazılmaz",
+        "“Başka bilgisayara götür…” ile dosyaya kaydedersiniz. Chrome ve Edge’de ayrıca “Programlarım…” ekranında “Klasöre de kaydet…”, sonra “Klasör seç…” deyin: bütün programlar oraya yazılır, son 10 günün yedeği durur. Tarayıcı izni yeniden sorarsa “İzin ver”e basın; basmazsanız klasöre yazılmaz",
       ],
       [
         `Bilgisayara kurulu`,
@@ -171,7 +171,7 @@ export const indir = {
     baslik: "Yeni sürüm nasıl gelir?",
     maddeler: [
       "Tarayıcıda “Yeni sürüm hazır” yazınca “Yenile”ye basın; açık duran sayfa kendiliğinden yenilenmez.",
-      `Bilgisayara kurulu Çizelge’de ve Linux dosyasında “Ayarlar” menüsünden “Hakkında”yı açıp “Güncellemeleri denetle” düğmesine basın. Yeni sürüm varsa “Yeni sürümü indir”, sonra “Şimdi kur” ya da “Şimdi yeniden başlat” düğmesine basın.`,
+      `Bilgisayara kurulu Çizelge’de ve Linux dosyasında “Ayarlar ve yardım”da “Hakkında”yı açıp “Güncellemeleri denetle” düğmesine basın. Yeni sürüm varsa “Yeni sürümü indir”, sonra “Şimdi kur” ya da “Şimdi yeniden başlat” düğmesine basın.`,
     ],
     tekDosya: "“Mozaik.html” dosyasını kullanıyorsanız yenisini bu sayfadan indirirsiniz.",
     tekDosyaBekliyor: "“Mozaik.html” dosyasının yeni sürümü de bu sayfada yayımlanacak.",

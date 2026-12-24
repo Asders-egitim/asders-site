@@ -105,6 +105,6 @@ export const yardim = {
       "Düzelmediyse bize yazın: Çizelge’yi nerede açtığınızı, ne yaptığınızı ve ekrandaki yazıyı olduğu gibi yazın.",
     ],
     program:
-      "ASDers Çizelge’nin içinden de yazabilirsiniz: “Ayarlar” menüsünde “Geri bildirim / hata bildir”. Ders programınız ve öğretmen adları mesaja eklenmez.",
+      "ASDers Çizelge’nin içinden de yazabilirsiniz: “Ayarlar ve yardım”da “Yardım” bölümünü açıp “Bize yazın…” düğmesine basın. Ders programınız ve öğretmen adları mesaja eklenmez.",
   },
 };

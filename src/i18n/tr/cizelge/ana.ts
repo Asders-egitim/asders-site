@@ -26,7 +26,7 @@ export const ana = {
     kutular: [
       {
         baslik: "Kime uyar",
-        metin: `Haftalık sabit grup dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami}`,
+        metin: `Haftalık sabit grup dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami} Laboratuvar gibi ortak yerler dersine bağlanır.`,
         baglar: [{ ad: "Kimlere uyar, kimlere uymaz?", yol: "yardim/#uyar-mi" }],
       },
       {
@@ -60,7 +60,7 @@ export const ana = {
           kimlik: "kac-ogretmen",
           ad: "40 öğretmeniniz varsa",
           metin:
-            "En büyük denememizde 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi yerleşti.",
+            "En büyük denememizde 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi dizildi.",
           dipnot: "Örnek bir kurumun bilgileriyle ölçtük.",
         },
         {
@@ -102,7 +102,7 @@ export const ana = {
       {
         baslik: "Programı dizdirin",
         metin:
-          "“Programı diz” düğmesine basın, dersler kurallarınıza göre yerleşsin. İçinize sinmeyen dersi başka saate götürün.",
+          "“Programı diz” düğmesine basın, dersler kurallarınıza göre dizilsin. İçinize sinmeyen dersi başka saate götürün.",
       },
       {
         baslik: "Yazdırın ve gönderin",
