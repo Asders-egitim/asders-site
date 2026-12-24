@@ -77,12 +77,8 @@
 
 /* Paketin başlık altı boşluğu kartta yoktur. */
 .as-akis .ozellik > h2 {
-  margin-block-end: 0;
-}
-
-.ozellik > h2 {
   grid-row: 2;
-  margin-block-start: var(--as-bosluk-4);
+  margin-block: var(--as-bosluk-4) 0;
   font-size: 1.5rem;
 }
 
@@ -128,7 +124,7 @@
     grid-area: 1 / 1 / 5 / 2;
   }
 
-  .ozellik:nth-child(7) > h2 {
+  .as-akis .ozellik:nth-child(7) > h2 {
     grid-area: 1 / 2;
   }
 
@@ -179,7 +175,7 @@
     margin-block-end: var(--as-bosluk-3);
   }
 
-  .ozellik:not(:nth-child(7)) > h2 {
+  .as-akis .ozellik:not(:nth-child(7)) > h2 {
     grid-area: 2 / 1;
     margin-inline-end: 0;
   }

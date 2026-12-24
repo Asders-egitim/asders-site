@@ -42,7 +42,7 @@ export function genelSatir(dil: Dil, acik: boolean, yol = "") {
 }
 
 /** Ürünün menüde yer almayan alt sayfaları: alt bilgide durur. */
-export const urunBaglari = (dil: Dil): Baglanti[] => {
+const urunBaglari = (dil: Dil): Baglanti[] => {
   const g = ceviri(dil).cizelge.gezinti;
   return [
     bag(dil, g.ozellikler, "cizelge/ozellikler/"),

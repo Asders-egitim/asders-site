@@ -25,7 +25,7 @@ const gozler = (satir: number) =>
       {
         SOLUK_SINIFLAR.map(({ ad, renk, derslik }, satir) => (
           <tr>
-            <th class="cz-satir-basi">
+            <th scope="row" class="cz-satir-basi">
               <span class="cz-nokta" data-renk={renk} />{t.telefon.kisaSinif(ad)}
               <span class="cz-derslik">{t.uygulama.derslik(derslik)}</span>
             </th>

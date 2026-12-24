@@ -11,6 +11,8 @@ export const ana = {
     baslik: "Kurs, dershane ve okul programını Çizelge dizsin.",
     /** Başlığın altındaki tek satır: deneme ve ücret baştan görünür. */
     deneme: "7 gün deneyin; sonrası ücretli lisans.",
+    /** "Büyüt" bağlantısının ve penceresinin adı (ikinci adımın görüntüsü aynı haftadır). */
+    gorselAdi: "Program ekranı görseli",
   },
   adimlar: {
     baslik: "Üç adımda program",

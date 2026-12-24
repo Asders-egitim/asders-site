@@ -30,10 +30,12 @@ interface Props {
   adim?: boolean;
   /** Kırpım değil görüntünün bütünü; `kucuk` değilse sayfanın enince (ürün ana sayfası). */
   tam?: boolean;
+  /** Aynı görüntü sayfada iki kez geçiyorsa bunun kendi adı: pencereler adlarıyla ayrılır. */
+  kisaAd?: string;
 }
 
 const { dil, ad, oncelikli = false, not = false, altyazisiz = false, kucuk = false } = Astro.props;
-const { dolu = false, adim = false, tam: butun = false } = Astro.props;
+const { dolu = false, adim = false, tam: butun = false, kisaAd } = Astro.props;
 const { sahneler, ortakNot, yanCevir } = ceviri(dil).cizelge.gorseller;
 const sahne = sahneler[ad];
 
@@ -55,7 +57,7 @@ const buyuk = { ...tam, ...ipucu, alt: sahne.buyukAlt };
       </p>
     )
   }
-  <Buyut {...buyuk} ad={sahne.ad} gercekBoy="Büyüt" />
+  <Buyut {...buyuk} ad={kisaAd ?? sahne.ad} gercekBoy="Büyüt" />
 </div>
 
 <script>

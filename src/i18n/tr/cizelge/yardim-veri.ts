@@ -32,14 +32,14 @@ export const veriVeYedek: YardimBolumu = {
       kimlik: "kayip-program",
       ara: "sildim silindi silmek ders programını silmek yanlışlıkla bozuldu geri al kurtarma",
       soru: "Programım kayboldu, geri gelir mi?",
-      yanit: ["Yedeği ya da eski hâli duruyorsa gelir. Bakın:"],
+      yanit: ["Yedeği ya da eski hâli duruyorsa gelir."],
       maddeler: [
         "Her zamanki bilgisayarı ve tarayıcıyı açın; program başka tarayıcıda görünmez.",
         "“Dosya” menüsünde “Programlarım…”ı açın. Silinen program 30 gün “Silinenler”de durur.",
         "İçi bozulduysa “Eski hâllerine bak…” deyip “Bu hâline dön” düğmesine basın.",
         "Site verileri silindiyse “Dosyadan aç…” ile yedeğinizi seçin.",
       ],
-      son: "Bulana kadar tarayıcının geçmişini temizlemeyin. Süreniz bittiyse geri almak için lisans gerekir.",
+      son: "Bulana kadar tarayıcı geçmişini silmeyin. Süreniz bittiyse geri almak için lisans gerekir.",
     },
     {
       kimlik: "internet",
