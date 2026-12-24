@@ -115,7 +115,7 @@ export const uyarMi: YardimBolumu = {
       yanit: [
         "Haftalık sabit saatlerde yürüyen kurslarda uyar. Haftanın yedi gününden istediklerinizi seçersiniz. Ders saatlerini siz yazarsınız, akşam saatleri de olur; istediğiniz güne ayrı saat verirsiniz.",
         "Her grup Çizelge’de bir sınıftır ve sabit bir dersliği olur; aynı dersliği kullanan iki grup aynı saate konmaz.",
-        "Öğretici değişirse dersi yeni öğretmene aktarırsınız: ona uyan saatler yerinde kalır, uymayanlar bekleyen derslere döner.",
+        "Öğretici değişirse dersi yeni öğretmene aktarırsınız: ona uyan saatler yerinde kalır, uymayanlar dizilmeyen derslere döner.",
         "Grupları birleştirmeniz ya da bölmeniz, bir grubu derse göre başka salona almanız ya da nöbet listesi hazırlamanız gerekiyorsa size uygun değildir. Çizelge binalar arası yol süresini de hesaba katmaz.",
         "Resmî kurumsanız satın alma ve fatura sorularınızı yazın, birlikte bakalım.",
       ],
@@ -133,7 +133,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "kac-ogretmen",
       soru: "Kaç öğretmene kadar kullanılır?",
       yanit: [
-        "Çizelge’de konmuş bir sınır yok. En büyük denememizde (Çizelge 5.0, örnek bir kurumun bilgileriyle) 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi yerleşti. Daha büyüğünü ölçmedik, kurumunuz büyükse önce kendi listenizle deneyin.",
+        "Çizelge’de konmuş bir sınır yok. En büyük denememizde (Çizelge 5.0, örnek bir kurumun bilgileriyle) 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi dizildi. Daha büyüğünü ölçmedik, kurumunuz büyükse önce kendi listenizle deneyin.",
       ],
     },
   ],

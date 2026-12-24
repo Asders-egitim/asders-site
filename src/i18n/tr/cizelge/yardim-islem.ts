@@ -8,14 +8,14 @@ export const dizme: YardimBolumu = {
   sorular: [
     {
       kimlik: "hepsi-yerlesir-mi",
-      soru: "Bütün dersler kendiliğinden yerleşir mi?",
+      soru: "Bütün dersler kendiliğinden dizilir mi?",
       yanit: [
-        "Kapalı saatler ve kurallar yer bırakıyorsa çoğunlukla evet, ama buna söz veremeyiz. Çok sıkışık haftada bazı dersler yerleşmeyebilir. O zaman Çizelge kaç saatin yerleşmediğini yazar; bulabilirse nedenini ve neyi değiştirirseniz sığacağını gösterir.",
+        "Kapalı saatler ve kurallar yer bırakıyorsa çoğunlukla evet, ama buna söz veremeyiz. Çok sıkışık haftada bazı dersler dizilmeyebilir. O zaman Çizelge kaç ders saatinin dizilmediğini yazar; bulabilirse nedenini ve neyi değiştirirseniz sığacağını gösterir.",
       ],
     },
     {
       kimlik: "dersler-sigmiyor",
-      soru: "Dersler sığmıyor, bazıları bekliyor.",
+      soru: "Dersler sığmıyor, bazıları dizilmedi.",
       yanit: [
         "Çizelge bir öneri bulduysa ona bakın; öneri uygulanınca haftanın nasıl olacağını görür, beğenmezseniz geri alırsınız. Sonra sırayla şunları denetleyin:",
       ],
@@ -32,14 +32,14 @@ export const dizme: YardimBolumu = {
       ara: "taşırım taşımak nasıl taşırım yerini değiştirmek sürükleme",
       soru: "Dizilen programı elle değiştirebilir miyim?",
       yanit: [
-        "Evet. Dersi sürükleyip başka saate götürürsünüz; uygun saatler işaretlenir, dersin konamayacağı yerde nedeni yazar. Dolu bir saate bırakırsanız ve kurallar izin verirse iki ders yer değiştirir ve ikisi de sabitlenir. Elle koyduğunuz ders de sabitlenir. Çizelge’yi kapatmadan “Geri al” ile son 30 işlemi geri alabilirsiniz.",
+        "Evet. Dersi sürükleyip başka saate götürürsünüz; uygun saatler işaretlenir, dersin konamayacağı yerde nedeni yazar. Dolu bir saate bırakırsanız ve kurallar izin verirse Çizelge “Dersler yer değiştirsin mi?” diye sorar. “Yer değiştir” derseniz ikisi de sabitlenir. Elle koyduğunuz ders de sabitlenir. Çizelge’yi kapatmadan “Geri al” ile son 30 işlemi geri alabilirsiniz.",
       ],
     },
     {
       kimlik: "yanlis-bastim",
       soru: "Yanlış bir yere basarsam ne olur?",
       yanit: [
-        "“Geri al” düğmesine basın; Çizelge açık kaldığı sürece son 30 işlem geri alınır. Sildiğiniz program 30 gün “Silinenler”de durur. Üzerinde çalıştığınız son 7 günden birine de “Eski hâline dön…” ile dönersiniz.",
+        "“Geri al” düğmesine basın; Çizelge açık kaldığı sürece son 30 işlem geri alınır. Sildiğiniz program 30 gün “Silinenler”de durur. Üzerinde çalıştığınız son 7 günden birine de “Eski hâllerine bak…” ile dönersiniz.",
         "Alışmak için önce “Örnek okula bak” ile denerseniz kendi bilgileriniz karışmaz.",
       ],
       baglanti: { ad: "Programım kayboldu, geri gelir mi?", yol: "cizelge/yardim/#kayip-program" },
@@ -49,7 +49,7 @@ export const dizme: YardimBolumu = {
       kimlik: "ogretmen-degisti",
       soru: "Bir öğretmen ayrıldı ya da günü değişti, baştan mı dizeceğim?",
       yanit: [
-        "Hayır. Dersi yeni öğretmene aktarın: ona uyan saatler yerinde kalır, uymayanlar bekleyen derslere döner. Yalnız gün değiştiyse “Müsaitlik” tablosunda yeni kapalı saatleri işaretleyip “Başka saate diz” düğmesine basın: Çizelge yalnız o saatlerde kalan dersleri açık ve boş saatlere taşır. Sabit dersler, elle koyduklarınız da, yerinde kalır.",
+        "Hayır. Dersi yeni öğretmene aktarın: ona uyan saatler yerinde kalır, uymayanlar dizilmeyen derslere döner. Yalnız gün değiştiyse “Müsaitlik” tablosunda yeni kapalı saatleri işaretleyip “Başka saate diz” düğmesine basın: Çizelge yalnız o saatlerde kalan dersleri açık ve boş saatlere taşır. Sabit dersler, elle koyduklarınız da, yerinde kalır.",
       ],
       baglanti: {
         ad: "Öğretmen değişince ders programı nasıl düzeltilir?",
@@ -60,7 +60,7 @@ export const dizme: YardimBolumu = {
       kimlik: "deneme-saati",
       soru: "Deneme sınavı ve soru çözüm saatlerini nasıl ayırırım?",
       yanit: [
-        "Soru çözüm için öğretmenin sayfasındaki “Soru çözüm saatleri” bölümünde günü ve ders saatini seçip “Ekle” düğmesine basın. O saate ders konmaz; saat öğretmen kâğıdında ayrı bir kutuda görünür, sınıf kâğıdında görünmez.",
+        "Soru çözüm için öğretmenin sayfasında “Daha fazla”ya, sonra “Soru çözüm saatleri…”ne basın. Günü ve ders saatini seçip “Ekle” deyin. O saate ders konmaz; saat öğretmen kâğıdında ayrı bir kutuda görünür, sınıf kâğıdında görünmez.",
         "Çizelge deneme saati planlamaz ve öğrenciye etüt yazmaz. Her hafta yapılan deneme için o saati sınıfın “Müsaitlik” tablosunda kapatın.",
       ],
       baglanti: {
@@ -74,10 +74,10 @@ export const dizme: YardimBolumu = {
       yanit: ["Öbür derslerin yeri değişmesin istiyorsanız sırayla:"],
       maddeler: [
         "Programınızı dosyaya kaydedin.",
-        "“Bütün dersleri sabitle” deyin.",
+        "“Program” sekmesinde “Daha fazla”dan “Bütün dersleri sabitle” deyin.",
         "Biten sınıfı silin, yeni sınıfı ve derslerini ekleyin.",
         "“Kalanı diz” düğmesine basın; sabitlenen dersler yerinde kalır.",
-        "İşiniz bitince sabit ders sayısını gösteren düğmeye (örneğin “12 sabit ders”) basıp “Hepsinin sabitliğini kaldır” deyin. Kaldırmazsanız “Yeniden yap” ve “Başka saate diz” bu dersleri oynatmaz.",
+        "İşiniz bitince “Daha fazla”dan “Sabitlenen dersler…”i açıp “Hepsinin sabitliğini kaldır” deyin. Kaldırmazsanız “Baştan diz…” ve “Başka saate diz” bu dersleri oynatmaz.",
       ],
       ara: "yeni grup grup dersi sınıf kapandı",
     },
@@ -93,7 +93,7 @@ export const dizme: YardimBolumu = {
       kimlik: "onceden-izin",
       soru: "Öğretmen ileriki bir gün gelemeyeceğini bildirdi, bugünden girebilir miyim?",
       yanit: [
-        "Evet. “Bugün” sekmesinde tarihi o güne getirin (oklarla, haftanın günlerinden ya da “Tarih seç” ile), sonra öğretmenin adına basın. O günkü derslere girecekleri önceden seçersiniz. Haftalık program değişmez.",
+        "Evet. “Bugün” sekmesinde tarihi o güne getirin (oklarla, haftanın günlerinden ya da üstteki tarih düğmesiyle), sonra öğretmenin adına basın. O günkü derslere girecekleri önceden seçersiniz. Haftalık program değişmez.",
       ],
       ara: "izin günü izinli raporlu mazeret yerine kim gelemiyor gelmiyor vekil",
     },
@@ -102,7 +102,7 @@ export const dizme: YardimBolumu = {
       soru: "Yalnız bu haftaya özel bir değişiklik yapabilir miyim?",
       yanit: [
         "Aynı gün içinde evet: “Bugün” sekmesinde o günü seçip dersin yerine birini koyar, dersi boş geçirir ya da “Bir dersi değiştir…” ile başka saate alırsınız.",
-        "Bir dersi yalnız bu haftalığına başka güne taşıyamazsınız. Bunun için “Dosya” menüsünde “Kopyasını çıkar…” deyip kopyayı değiştirebilirsiniz; asıl programınız olduğu gibi kalır.",
+        "Bir dersi yalnız bu haftalığına başka güne taşıyamazsınız. Bunun için “Programlarım” ekranında “Daha fazla”, sonra “Kopyasını çıkar…” deyip kopyayı değiştirebilirsiniz; asıl programınız olduğu gibi kalır.",
       ],
       ara: "geçici telafi bir haftalık",
     },
@@ -118,7 +118,8 @@ export const dizme: YardimBolumu = {
       kimlik: "bos-saat",
       soru: "Öğretmenin boş saatini sınırlayabilir miyim?",
       yanit: [
-        "Evet, “Mümkünse” olarak. Örneğin günde en çok 1 boş saat yazarsınız. Çizelge boşlukları azaltmaya çalışır ve sınırı aşan günleri gösterir. Bu kural “Şart” yapılamaz, boşluksuz program sözü de vermeyiz.",
+        "Evet, “Mümkünse” olarak. “Program” sekmesinde “Kurallar”ı açıp “Öğretmenler dersler arasında az beklesin” kuralını işaretleyin. Kuralın adına basınca, örneğin günde en çok 1 boş saat seçersiniz.",
+        "Çizelge boş saatleri azaltmaya çalışır ve olmayan yerleri gösterir. Bu kural “Şart” yapılamaz, boş saatsiz program sözü de vermeyiz.",
       ],
     },
     {
@@ -149,7 +150,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "veliye",
       soru: "Programı velilere nasıl ulaştırırım?",
       yanit: [
-        "“Yazdır ve gönder” sekmesinde “Gönder”e geçip sınıfın satırındaki “PDF kaydet” düğmesine basın. Çizelge PDF’yi kaydeder, veliye siz gönderirsiniz.",
+        "“Yazdır ve gönder” sekmesinde “Gönder”e geçip sınıfın satırındaki “PDF” düğmesine basın. Çizelge PDF’yi kaydeder, veliye siz gönderirsiniz.",
         "Velilere kendiliğinden ileti gitmez, veli bilgisi de tutulmaz.",
       ],
       ara: "veli öğrenci sınıf kâğıdı PDF",
@@ -158,7 +159,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "whatsapp-grubu",
       soru: "WhatsApp grubuna tek dosya atabilir miyim?",
       yanit: [
-        "Çarşafla (bütün kurumun tek sayfalık programıyla) olur. Çarşafın kendi “PDF kaydet” düğmesi yoktur: çarşafı seçip “Yazdır” düğmesine basın, yazıcı penceresinde “PDF olarak kaydet” seçeneğini işaretleyin. Çıkan dosyayı gruba siz eklersiniz.",
+        "Evet, bütün kurumun tek sayfalık programıyla. “Bir kâğıtta” altında “Hepsi”yi (çarşaf) seçin. Bunun hazır bir “PDF” düğmesi yoktur: “Yazdır” düğmesine basın, yazıcı penceresinde “PDF olarak kaydet” seçeneğini işaretleyin. Çıkan dosyayı gruba siz eklersiniz.",
       ],
     },
     {
@@ -172,7 +173,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "yazdirma",
       soru: "Kâğıda sığmıyor ya da renksiz çıkıyor.",
       yanit: [
-        "Önizlemede (basmadan önceki görünümde) “Bir kâğıda kaç program” sayısını 1 yapın, çarşafta kâğıt boyunu A3 seçin. Yazıcı penceresinde de aynı kâğıt boyu ve yönü seçili olsun; Safari’de bunu elle seçmeniz gerekir. Renk çıkmıyorsa “Renk” altında “Siyah beyaz”ın seçili olmadığına bakın. Yine olmazsa “Gönder”deki tabloda “PDF kaydet” deyip PDF’yi yazdırın.",
+        "“Yazdır ve gönder” sekmesinde “Bir kâğıtta” altından 1’i seçin. “Hepsi” (çarşaf) seçiliyse “Kâğıt boyu” için “A3 yatay” seçin. Yazıcı penceresinde de aynı kâğıt boyu ve yönü seçili olsun; Safari’de bunu elle seçmeniz gerekir. Renk çıkmıyorsa “Renk” altında “Siyah beyaz”ın seçili olmadığına bakın. Yine olmazsa “Gönder”deki tabloda “PDF” deyip PDF’yi yazdırın.",
       ],
       ara: "yazdıramıyorum yazıcı basmıyor çıktı alamıyorum",
     },
@@ -223,7 +224,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "lisans-yukleme",
       soru: "Lisans dosyasını nasıl yüklerim?",
       yanit: [
-        "“Ayarlar” menüsünde “Hakkında”yı açın, “Lisans dosyası yükle…” düğmesine basın ve size gönderdiğimiz dosyayı seçin; adı .mozaik-lisans ile biter. İnternet gerekmez. Dosya kaybolursa bize yazın.",
+        "“Ayarlar ve yardım” düğmesine basın, “Lisans” bölümünde “Lisans dosyası yükle…” deyin ve size gönderdiğimiz dosyayı seçin; adı .mozaik-lisans ile biter. İnternet gerekmez. Dosya kaybolursa bize yazın.",
       ],
       baglanti: { ad: "Adım adım", yol: "cizelge/lisans/#yukleme" },
     },

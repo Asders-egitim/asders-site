@@ -7,7 +7,7 @@ const surum = JSON.parse(readFileSync("src/veri/surum.json", "utf8")) as { surum
 const yayimda = surum.surum !== "";
 
 const SORULAR = [
-  "Bütün dersler kendiliğinden yerleşir mi?",
+  "Bütün dersler kendiliğinden dizilir mi?",
   "İki şubemiz var, uyar mı?",
   "Lisans kaç para, nasıl ödenir?",
   "İki kişi aynı programı nasıl kullanır?",
