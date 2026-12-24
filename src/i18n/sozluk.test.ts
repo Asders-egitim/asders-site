@@ -21,6 +21,17 @@ const KALKAN = [
 /** Ürün sözlerinde tek fiil dizmektir; rehber yazılarının düz anlatımı bu kurala bağlı değildir. */
 const ESKI_FIIL = /yerleş(?!im)/i;
 
+/** Ders alan topluluğun adı sınıftır. “grup” yalnız bölünmüş parça ve WhatsApp grubu için yazılır. */
+const IZINLI_GRUP = [
+  /grup bölme|gruplara (böl|bölmez|bölün)/gi,
+  /WhatsApp grubu|gruba tek dosya|dosyayı gruba|gruba değil, öğretmenlere/gi,
+  // Dershanede “grup” diyen okur için tek köprü cümlesi (Yardım).
+  /Her grup Çizelge’de bir sınıftır/g,
+  // Görünmeyen bağlantı kimlikleri; eski bağlantılar kırılmasın.
+  /^(grup-bitti|whatsapp-grubu)$/g,
+];
+const GRUP = /(?<!\p{L})gr[uü][bp]\p{L}*/iu;
+
 /** Ağaçtaki görünen sözler. `ara` görünmez: Yardım aramasının halk ağzındaki eş sözleridir. */
 function sozler(deger: unknown): string[] {
   if (typeof deger === "string") return [deger];
@@ -42,6 +53,15 @@ describe("uygulamanın sözlüğü", () => {
     );
     expect(yazilar.length).toBeGreaterThan(0);
     expect(kalan).toEqual([]);
+  });
+
+  it("“grup” yalnız izinli kalıplarda geçer: uygulamadaki ad sınıftır", () => {
+    const tum = [...urun, ...yazilar];
+    const kalan = tum.filter((m) =>
+      GRUP.test(IZINLI_GRUP.reduce((s, izinli) => s.replace(izinli, ""), m)),
+    );
+    expect(kalan).toEqual([]);
+    expect(tum.join("\n").match(/Her grup Çizelge’de/g)).toHaveLength(1);
   });
 
   it("ürün sözleri “yerleştirmek” demez: uygulamanın fiili dizmektir", () => {

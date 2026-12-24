@@ -6,7 +6,7 @@ import type { YardimBolumu } from "./yardim-tip";
 export const uyarMi: YardimBolumu = {
   kimlik: "uyar-mi",
   baslik: "ASDers Çizelge kurumuma uyar mı?",
-  giris: `Haftalık sabit grup dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami} Hafta sonu dersleri ve başka kurumda da çalışan öğretmenler sorun değil.`,
+  giris: `Haftalık sabit sınıf dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami} Hafta sonu dersleri ve başka kurumda da çalışan öğretmenler sorun değil.`,
   uymaz: { baslik: "Bunlar gerekiyorsa size uygun değildir", maddeler: uygunDegil },
   sorular: [
     {
@@ -28,9 +28,9 @@ export const uyarMi: YardimBolumu = {
     },
     {
       kimlik: "karma",
-      soru: "Karma kurumuz: grup, birebir ve atölye",
+      soru: "Karma kurumuz: sınıf, birebir ve atölye",
       yanit: [
-        "Grup derslerinize uyar. Birebir dersler için ayrı bir bölüm yok. Tek odada, sabit saatlerde yapılan atölye bir grup gibi yazılır. 7 günlük denemede grup derslerinizle deneyin; birebir için bize yazın, birlikte bakalım.",
+        "Sınıf derslerinize uyar. Birebir dersler için ayrı bir bölüm yok. Tek odada, sabit saatlerde yapılan atölye bir sınıf gibi yazılır. 7 günlük denemede sınıf derslerinizle deneyin; birebir için bize yazın, birlikte bakalım.",
       ],
       baglanti: { ad: "Bize yazın", yol: "iletisim/?konu=baska" },
       ara: "karma kurum grup dersi birebir özel ders resim atölyesi müzik",
@@ -67,10 +67,10 @@ export const uyarMi: YardimBolumu = {
       kimlik: "birebir",
       soru: "Birebir ders veriyoruz, uyar mı?",
       yanit: [
-        "Çizelge sınıf ve grup dersleri için yapıldı; birebir ders için ayrı bir bölümü yoktur, tek seferlik telafi dersini de başka güne yazmaz.",
+        "Çizelge sınıf dersleri için yapıldı; birebir ders için ayrı bir bölümü yoktur, tek seferlik telafi dersini de başka güne yazmaz.",
       ],
       baglanti: {
-        ad: "Grup ve birebir birlikte veriyorsanız buraya bakın",
+        ad: "Birebirin yanında sınıf dersi de veriyorsanız buraya bakın",
         yol: "cizelge/yardim/#karma",
       },
     },
@@ -86,7 +86,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "muzik-resim",
       soru: "Müzik ya da resim kursuyuz, uyar mı?",
       yanit: [
-        "Tek odada, sabit saatlerde yapılan atölye bir grup gibi yazılır. Branş düğmelerinde “Resim” yoksa “Başka…” ile yazarsınız.",
+        "Tek odada, sabit saatlerde yapılan atölye bir sınıf gibi yazılır. Branş düğmelerinde “Resim” yoksa “Başka…” ile yazarsınız.",
         "Bir ders belli bir odada yapılıyorsa, örneğin piyano odasında, o odayı dersin yeri olarak seçersiniz. Bir ders aynı anda iki derslik kullanmaz.",
       ],
       ara: "resim atölyesi müzik kursu piyano grup dersi",
@@ -96,7 +96,7 @@ export const uyarMi: YardimBolumu = {
       soru: "Akşam ve hafta sonu kursuyuz, uyar mı?",
       yanit: [
         "Evet. Ders günlerini ve saatlerini siz yazarsınız; akşam saatleri de olur, hafta sonuna ayrı saat verirsiniz.",
-        "Okula giden grubun gündüz saatlerini “Sınıflar” sekmesindeki “Müsaitlik” tablosunda kapatırsınız; o saatlere ders konmaz.",
+        "Okula giden sınıfın gündüz saatlerini “Sınıflar” sekmesindeki “Müsaitlik” tablosunda kapatırsınız; o saatlere ders konmaz.",
       ],
       baglanti: { ad: "“Müsaitlik” tablosu", yol: "cizelge/ozellikler/#musaitlik" },
       ara: "akşam kursu hafta içi akşam cumartesi pazar okuldan sonra",
@@ -105,7 +105,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "dil-kursu",
       soru: "Yabancı dil kursuyuz, uyar mı?",
       yanit: [
-        "Çizelge akşam ve hafta sonu gruplarınızı ve başka yerde de çalışan öğretmenlerinizi dizer. Her gruba ayrı ders süresi veremezsiniz; süreyi yalnız gün gün değiştirirsiniz.",
+        "Çizelge akşam ve hafta sonu sınıflarınızı ve başka yerde de çalışan öğretmenlerinizi dizer. Her sınıfa ayrı ders süresi veremezsiniz; süreyi yalnız gün gün değiştirirsiniz.",
       ],
       ara: "yarı zamanlı part time akşam grubu ingilizce dil okulu hafta sonu",
     },
@@ -116,7 +116,7 @@ export const uyarMi: YardimBolumu = {
         "Haftalık sabit saatlerde yürüyen kurslarda uyar. Haftanın yedi gününden istediklerinizi seçersiniz. Ders saatlerini siz yazarsınız, akşam saatleri de olur; istediğiniz güne ayrı saat verirsiniz.",
         "Her grup Çizelge’de bir sınıftır; aynı dersliğe aynı saatte iki ders konmaz. Atölye gibi bir yer isteyen dersi oraya bağlarsınız.",
         "Öğretici değişirse dersi yeni öğretmene aktarırsınız: ona uyan saatler yerinde kalır, uymayanlar dizilmeyen derslere döner.",
-        "Grupları birleştirmeniz, bölmeniz ya da nöbet listesi hazırlamanız gerekiyorsa size uygun değildir. Çizelge binalar arası yol süresini de hesaba katmaz.",
+        "Sınıfları birleştirmeniz, bölmeniz ya da nöbet listesi hazırlamanız gerekiyorsa size uygun değildir. Çizelge binalar arası yol süresini de hesaba katmaz.",
         "Resmî kurumsanız satın alma ve fatura sorularınızı yazın, birlikte bakalım.",
       ],
       baglanti: { ad: "Lisans için yazın", yol: "cizelge/lisans/#yaz" },

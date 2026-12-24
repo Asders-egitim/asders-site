@@ -48,7 +48,7 @@ for (const [ekran, boyut] of [
 test("rehber tabloları sözcük bölmeden kendi kabında kayar", async ({ page }) => {
   await page.setViewportSize({ width: 260, height: 600 });
   await page.goto("/tr/rehber/dershane-ders-programi-hazirlama/");
-  const kap = page.getByRole("region", { name: "Grupların gelebildiği saatler tablosu" });
+  const kap = page.getByRole("region", { name: "Sınıfların gelebildiği saatler tablosu" });
   expect(await kap.evaluate((k) => k.scrollWidth > k.clientWidth)).toBe(true);
   expect(
     await kap
