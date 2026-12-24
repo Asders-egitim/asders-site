@@ -13,7 +13,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Aktarma",
-        "Bir dersi başka öğretmene aktarabilirsiniz. Yeni öğretmene uyan saatler yerinde kalır, uymayanlar bekleyen derslere döner. Çizelge, kaç saatin döneceğini aktarmadan önce söyler.",
+        "Bir dersi başka öğretmene aktarabilirsiniz. Yeni öğretmene uyan saatler yerinde kalır, uymayanlar dizilmeyen derslere döner. Çizelge, kaç saatin döneceğini aktarmadan önce söyler.",
       ],
       ["İki branş", "Öğretmenin iki branşı olabilir."],
       [
@@ -39,7 +39,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Saatler",
-        "Ders süresini, teneffüsü, uzun arayı ve ilk dersin saatini yazarsınız. İstediğiniz güne ayrı saat verirsiniz. “Dershane”, “Lise” ve “Ortaokul” için hazır saatler vardır.",
+        "Ders süresini, teneffüsü, öğle arasını ve ilk dersin saatini yazarsınız. İstediğiniz güne ayrı saat verirsiniz. “Dershane”, “Lise” ve “Ortaokul” için hazır saatler vardır.",
       ],
       [
         "Tatiller",
@@ -50,11 +50,11 @@ export const kagitBolumleri: readonly Bolum[] = [
   },
   {
     kimlik: "excel",
-    baslik: "“Excel’den al…”: listeyi yeniden yazmayın",
+    baslik: "“Excel’den al”: listeyi yeniden yazmayın",
     maddeler: [
       [
         "Nerede",
-        "“Excel’den al…” komutu “Dosya” menüsündedir. Dosyanızı seçersiniz ya da tablodan kopyaladığınızı yapıştırırsınız. Google E-Tablolar’daki listenizi de Excel dosyası olarak indirip alabilirsiniz.",
+        "“Excel’den al” düğmesi “Öğretmenler” ve “Sınıflar” sekmelerindedir. Dosyanızı seçersiniz ya da tablodan kopyaladığınızı yapıştırırsınız. Google E-Tablolar’daki listenizi de Excel dosyası olarak indirip alabilirsiniz.",
       ],
       [
         "Ne alınır",
@@ -62,7 +62,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Şablon",
-        "Aynı pencereden hazır sütunları olan bir Excel dosyası (şablon) indirebilirsiniz. Henüz bilgi girmediyseniz düğmede “Boş Excel şablonunu indir”, bilgi girdiyseniz “Dolu Excel şablonunu indir” yazar; dolu şablon bilgilerinizle gelir. Cinsiyet, telefon ve e-posta boş bırakılabilir.",
+        "Aynı pencereden hazır sütunları olan bir Excel dosyası (şablon) indirebilirsiniz. Henüz bilgi girmediyseniz düğmede “Boş Excel şablonunu indir”, bilgi girdiyseniz “Listelerinizi Excel olarak indir” yazar; inen dosya bilgilerinizle gelir. Cinsiyet, telefon ve e-posta boş bırakılabilir.",
       ],
       [
         "Özet",
@@ -70,7 +70,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Dizilmiş program",
-        "Dizilmiş bir ders programı alınmaz; dersleri haftaya ASDers Çizelge’de yerleştirirsiniz. Bugünkü saatler aynı kalacaksa dersleri elle koyun: elle konan ders sabitlenir.",
+        "Dizilmiş bir ders programı alınmaz; dersleri haftaya ASDers Çizelge’de dizersiniz. Bugünkü saatler aynı kalacaksa dersleri elle koyun: elle konan ders sabitlenir.",
       ],
     ],
     tablo: {
@@ -114,8 +114,8 @@ export const kagitBolumleri: readonly Bolum[] = [
         "Öğretmenlerin, sınıfların ve dersliklerin programını bir A4 kâğıda 1, 2 ya da 4 tane basarsınız.",
       ],
       [
-        "Çarşaf",
-        "“Çarşaf”, bütün sınıfların ya da öğretmenlerin haftasını yan yatık tek A3 ya da A4 sayfada gösterir. Tek saatlik dersin yazısı dar kutuya yan yazılır.",
+        "Tek kâğıtta",
+        "“Bir kâğıtta” altında “Hepsi” (çarşaf), bütün sınıfları ya da öğretmenleri tek yatay sayfaya koyar. Kâğıt A3 ya da A4 olur. Tek saatlik dersin yazısı dar kutuya yan yazılır.",
       ],
       ["Ne kadarı sığar", basimOlcusu],
       [
@@ -128,11 +128,11 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "PDF",
-        "“PDF kaydet” tek kişinin, “Hepsinin PDF’sini kaydet” herkesin PDF dosyasını (telefonda da açılan belge) hazırlar. Resim dosyası (PNG, JPG) çıkmaz.",
+        "“Gönder”de satırdaki “PDF” düğmesi tek kişinin PDF dosyasını (telefonda da açılan belge) hazırlar. “Hepsinin PDF’sini kaydet” herkesinkini hazırlar. Resim dosyası (PNG, JPG) çıkmaz.",
       ],
       [
         "WhatsApp grubu",
-        "Çarşafın kendi “PDF kaydet” düğmesi yoktur. Gruba tek dosya atacaksanız çarşafı seçip “Yazdır” düğmesine basın, yazıcı penceresinde “PDF olarak kaydet” seçeneğini işaretleyin. O dosyayı gruba siz eklersiniz.",
+        "Çarşaf için hazır bir “PDF” düğmesi yoktur. Gruba tek dosya atacaksanız “Hepsi”yi seçip “Yazdır” düğmesine basın, yazıcı penceresinde “PDF olarak kaydet” seçeneğini işaretleyin. O dosyayı gruba siz eklersiniz.",
       ],
       [
         "Sırayla gönderme",
@@ -144,7 +144,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Veliye",
-        "“Gönder”de sınıfın satırındaki “PDF kaydet” düğmesine basın; dosyayı veliye siz gönderirsiniz. Çizelge velilere kendiliğinden ileti göndermez.",
+        "“Gönder”de sınıfın satırındaki “PDF” düğmesine basın; dosyayı veliye siz gönderirsiniz. Çizelge velilere kendiliğinden ileti göndermez.",
       ],
       [
         "Excel",
@@ -159,11 +159,11 @@ export const kagitBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Birden çok program",
-        "“Yeni döneme başla…” öğretmenleri, sınıfları ve dersleri korur, haftayı boşaltır; eski programınız olduğu gibi durur.",
+        "“Dosya” menüsünde “Yeni program…”, sonra “Yeni dönem” deyin. Öğretmenler, sınıflar, dersler ve kurallar kalır, hafta boşalır. Eski programınız olduğu gibi durur.",
       ],
       [
         "Eski hâli",
-        "“Eski hâline dön…” ders programını, üzerinde çalıştığınız son 7 günden birindeki hâline döndürür.",
+        "“Eski hâllerine bak…” ile ders programını, üzerinde çalıştığınız son 7 günden birindeki hâline döndürürsünüz.",
       ],
       ["Silinenler", "Sildiğiniz program 30 gün “Silinenler”de durur, geri alabilirsiniz."],
       [
@@ -179,7 +179,7 @@ export const kagitBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Gezme ve taşıma",
-        "Haftanın içinde ok tuşlarıyla gezersiniz. T tuşu dersi alır (ders sabitse önce P), oklar götürür, Enter bırakır, Esc vazgeçer. Haftadaki bir derste Enter, dersin menüsünü açar; bekleyen bir dersi Enter ile de alırsınız.",
+        "Haftanın içinde ok tuşlarıyla gezersiniz. T tuşu dersi alır (ders sabitse önce P), oklar götürür, Enter bırakır, Esc vazgeçer. Haftadaki bir derste Enter, dersin menüsünü açar; dizilmeyen bir dersi Enter ile de alırsınız.",
       ],
       [
         "Görünüm",
@@ -194,7 +194,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       {
         baslik: "Kısayolların listesi",
         paragraflar: [
-          "P tuşu dersi sabitler, Delete tuşu dersi haftadan kaldırıp bekleyen derslere koyar. Ctrl+Z geri alır, Ctrl+Y ileri alır. Alt tuşuna basılıyken 1’den 6’ya kadar bir sayıya basınca o sekme açılır. Ctrl+K “Ara ve yap” kutusunu, soru işareti (?) bütün kısayolların listesini açar.",
+          "P tuşu dersi sabitler, Delete tuşu dersi haftadan çıkarıp dizilmeyen derslere koyar. Ctrl+Z geri alır, Ctrl+Y ileri alır. Alt tuşuna basılıyken 1’den 6’ya kadar bir sayıya basınca o sekme açılır. Ctrl+K “Ara ve yap” kutusunu, soru işareti (?) bütün kısayolların listesini açar.",
         ],
       },
     ],
@@ -207,7 +207,7 @@ export const kagitBolumleri: readonly Bolum[] = [
     baslik: "Beş dilde kullanılır",
     son: [
       "Çizelge Türkçe, İngilizce, Almanca, İspanyolca ve Fransızca çalışır. Kâğıtlar da seçtiğiniz dilde çıkar; kendi yazdığınız adlar çevrilmez. Yurt dışındaki bir kurs, haftanın istediği günlerini seçip Çizelge’yi kendi dilinde kullanabilir.",
-      `Dil, ilk açılışta cihazınızın dilidir; cihazın dili bu beşinden biri değilse İngilizce açılır. “Ayarlar” menüsünde “Dil”den değiştirirsiniz. Windows kurulum penceresi yalnız Türkçedir.`,
+      `Dil, ilk açılışta cihazınızın dilidir; cihazın dili bu beşinden biri değilse İngilizce açılır. “Ayarlar ve yardım”da “Görünüm” bölümündeki “Dil”den değiştirirsiniz. Windows kurulum penceresi yalnız Türkçedir.`,
     ],
   },
   {
@@ -219,11 +219,11 @@ export const kagitBolumleri: readonly Bolum[] = [
       ["“Örnek okulu yükle” ile gelen okul", "25 öğretmen, 20 sınıf, haftada 433 ders saati."],
       [
         "En büyük denememiz",
-        "40 öğretmen, 24 sınıf, 24 derslik, haftada 864 ders saati. Çizelge’nin 5.0 sürümünde, örnek bir kurumun bilgileriyle, kendi bilgisayarımızda dizdik; hepsi yerleşti ve dizme birkaç saniye sürdü.",
+        "40 öğretmen, 24 sınıf, 24 derslik, haftada 864 ders saati. Çizelge’nin 5.0 sürümünde, örnek bir kurumun bilgileriyle, kendi bilgisayarımızda dizdik; hepsi dizildi ve bu birkaç saniye sürdü.",
       ],
     ],
     son: [
-      "Daha büyüğünü ölçmedik. Kapalı saatler çok sıkıysa dizme uzar, bazı dersler yerleşmeyebilir. Kurumunuz bundan büyükse karar vermeden önce kendi bilgilerinizle deneyin.",
+      "Daha büyüğünü ölçmedik. Kapalı saatler çok sıkıysa dizme uzar, bazı dersler dizilmeyebilir. Kurumunuz bundan büyükse karar vermeden önce kendi bilgilerinizle deneyin.",
     ],
   },
 ];
