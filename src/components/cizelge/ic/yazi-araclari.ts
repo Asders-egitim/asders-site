@@ -18,7 +18,7 @@ function dugme(ad: string, is: (oge: HTMLButtonElement) => void): HTMLButtonElem
 }
 
 /** İletinin düz yazısı: paragraflar boş satırla ayrılır, sorular numarasını korur. */
-export function iletiMetni(kutu: Element): string {
+function iletiMetni(kutu: Element): string {
   return [...kutu.children]
     .map((oge) =>
       oge.matches("ol")

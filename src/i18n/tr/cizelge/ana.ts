@@ -54,8 +54,7 @@ export const ana = {
         {
           kimlik: "iki-sube",
           ad: "İki şubeniz varsa",
-          metin:
-            "Her şube kendi programını yapacaksa uyar; şubeler merkezden yönetilmez.",
+          metin: "Her şube kendi programını yapacaksa uyar; şubeler merkezden yönetilmez.",
         },
         {
           kimlik: "kac-ogretmen",
