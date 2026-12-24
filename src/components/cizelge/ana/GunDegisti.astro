@@ -3,6 +3,7 @@
 import { ceviri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
 import EkranGoruntusu from "../EkranGoruntusu.astro";
+import DarAc from "./DarAc.astro";
 
 interface Props {
   dil: Dil;
@@ -18,9 +19,10 @@ const g = ceviri(dil).cizelge.ana.gun;
         <h2>{g.baslik}</h2>
         {g.degisti.map((p) => (<p>{p}</p>))}
       </div>
-      <div class="ana-gelmedi as-yigin">
+      <div class="ana-gelmedi as-yigin" data-dar-kap>
         <h3>{g.gelmediBaslik}</h3>
-        <p>{g.gelmedi}</p>
+        <DarAc ad="gelmedi" hedef="gelmedi-yolu" soz={g.gelmediGoster} />
+        <p id="gelmedi-yolu">{g.gelmedi}</p>
       </div>
     </div>
     <EkranGoruntusu dil={dil} ad="bugun" not notlu />

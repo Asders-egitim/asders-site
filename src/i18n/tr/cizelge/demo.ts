@@ -130,6 +130,7 @@ const uygulama = {
 const site = {
   davet: "Burada deneyin, hesap gerekmez.",
   kisaltmaVar: "Kısaltmalar aşağıda.",
+  notlariGoster: "Kısaltmalar ve notlar",
   orneginAdi: "Deneme örneği",
   bastan: "Baştan başla",
   yonerge: {
@@ -198,6 +199,7 @@ export const demoTr = {
   /** Örneğin yanındaki telefon: uygulamanın telefon için hazırladığı PDF'in düzeni (eşitleme değil). */
   telefon: {
     baslik: "Öğretmene göndereceğiniz PDF",
+    goster: "PDF önizlemesini göster",
     cerceveAdi: "PDF önizlemesi",
     ad: "Hasan Kaya (HK) · Haftalık ders programı",
     altSatirlar: ["Türkçe", "Örnek Kurs", "Basım: 23.12.2026 09:00"],

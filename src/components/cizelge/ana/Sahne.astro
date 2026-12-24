@@ -7,13 +7,14 @@ import Aygit from "@asders/tarz/astro/Aygit.astro";
 import "@asders/tarz/css/yazi-condensed.css";
 import { demoTr } from "../../../i18n/tr/cizelge/demo";
 import Demo from "../Demo.astro";
+import DarAc from "./DarAc.astro";
 import Telefon from "./Telefon.astro";
 import "../../../styles/cizelge/sahne.css";
 import "../../../styles/cizelge/sahne-telefon.css";
 
 const t = demoTr.site;
 ---
-<section class="sahne" id="ornek" data-demo aria-label={t.orneginAdi}>
+<section class="sahne" id="ornek" data-demo data-dar-kap aria-label={t.orneginAdi}>
   <p class="sahne-davet" data-canli>{t.davet}</p>
   <Aygit tur="ekran" class="sahne-ekran">
     <Demo />
@@ -30,7 +31,8 @@ const t = demoTr.site;
       {t.kurallar.map((k) => <li data-kural={k.tur} data-kim={k.kim}>{k.metin}</li>)}
     </ul>
     <p class="sahne-hep">{t.hepZaman}</p>
-    <div class="sahne-ek">
+    <DarAc ad="notlar" hedef="sahne-ek" soz={t.notlariGoster} />
+    <div class="sahne-ek" id="sahne-ek">
       <p>{t.kisaltmalar}</p>
       <p>{t.not}</p>
     </div>

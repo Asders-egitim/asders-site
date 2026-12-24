@@ -1,0 +1,24 @@
+---
+// Telefonda uzunluğu kısaltan "göster" düğmesi: en yakın `[data-dar-kap]` kutusuna `data-acik-<ad>` yazar,
+// neyin kapalı geldiğini stil söyler (styles/cizelge/ana-dar.css). Geniş ekranda ve betik yoksa düğme yoktur,
+// hiçbir şey gizlenmez.
+interface Props {
+  ad: string;
+  /** Açılan bölümün kimliği (`aria-controls`). */
+  hedef: string;
+  soz: string;
+}
+
+const { ad, hedef, soz } = Astro.props;
+---
+<button type="button" class="as-dugme dar-ac" data-dar-ac={ad} aria-controls={hedef} aria-expanded="false">{soz}</button>
+
+<script>
+  for (const dugme of document.querySelectorAll<HTMLButtonElement>("[data-dar-ac]")) {
+    dugme.addEventListener("click", () => {
+      const kap = dugme.closest("[data-dar-kap]");
+      const acik = kap?.toggleAttribute(`data-acik-${dugme.dataset.darAc}`) ?? false;
+      dugme.setAttribute("aria-expanded", `${acik}`);
+    });
+  }
+</script>

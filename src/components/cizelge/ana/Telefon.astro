@@ -8,6 +8,7 @@ import { diz } from "../../../demo/cekirdek/diz";
 import { ogretmenProgrami } from "../../../demo/cekirdek/program";
 import { ornekHafta, TELEFON_OGRETMENI } from "../../../demo/cekirdek/veri";
 import { demoTr } from "../../../i18n/tr/cizelge/demo";
+import DarAc from "./DarAc.astro";
 
 const hafta = diz(ornekHafta);
 if (!hafta) {
@@ -15,9 +16,12 @@ if (!hafta) {
 }
 const t = demoTr.telefon;
 ---
-<h2 class="sahne-telefon-baslik">{t.baslik}</h2>
+<div class="sahne-telefon-baslik">
+  <h2>{t.baslik}</h2>
+  <DarAc ad="pdf" hedef="telefon-pdf" soz={t.goster} />
+</div>
 <Aygit tur="telefon" kaydir={false} ad={t.cerceveAdi} class="sahne-telefon">
-  <div class="telefon-pdf" data-telefon>
+  <div class="telefon-pdf" id="telefon-pdf" data-telefon>
     <p class="telefon-ad">{t.ad}</p>
     {t.altSatirlar.map((satir) => <p>{satir}</p>)}
     <div class="telefon-bos" data-bos hidden>

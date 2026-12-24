@@ -71,7 +71,7 @@
     grid-area: 1 / 2 / span 2;
   }
 
-  .ana-kagit-kap .ana-olcu > p + p {
+  .ana-kagit-kap .ana-basim {
     grid-area: 1 / 3 / span 2;
   }
 
@@ -102,6 +102,14 @@
     align-self: start;
   }
 
+  /* Düğmeler sütunu doldurur: yan yana da alt alta da boşluk kalmaz. */
+  .ana-aktarma .ana-eylem > .as-dugme,
+  .ana-aktarma .ana-eylem > .ana-fare > .as-dugme,
+  .ana-kapanis .as-dugmeler > .as-dugme,
+  .ana-kapanis .as-dugmeler > .ana-fare > .as-dugme {
+    flex: 1 0 auto;
+  }
+
   .ana-aktarma .as-yigin > p:first-child {
     grid-area: 1 / 2 / span 2;
   }
@@ -127,7 +135,6 @@
   .ana-kosul-kap :is(h2, p, dl, .ana-eylem) {
     margin-block: 0 var(--as-bosluk-4);
   }
-
 
   .ana-uc :is(h2, h3),
   .ana-kosul-kap h2 {

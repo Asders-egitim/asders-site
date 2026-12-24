@@ -14,8 +14,7 @@ export const ana = {
     guven: "7 gün deneyin; hesap ve kart gerekmez. Sonrası yıllık, ücretli lisans.",
     fiyat: "Fiyat ve lisans",
     acilir: "Kurmadan, Chrome gibi bir tarayıcıda açılır.",
-    telefon:
-      "Çizelge bilgisayar ekranı için yapıldı. Bağlantıyı kendinize gönderin, bilgisayarınızda açın.",
+    telefon: "Çizelge bilgisayar ekranı için yapıldı.",
   },
   /** Örneğin hemen altı: üç özet kutu, örneğin ölçüsü ve ürüne geçiş. */
   ornekOzet: {
@@ -82,6 +81,7 @@ export const ana = {
       "Öğretmen ayrılırsa dersini başka öğretmene aktarırsınız: ona uyan saatler yerinde kalır, uymayanlar bekleyen derslere döner.",
     ],
     gelmediBaslik: "O gün gelmediyse",
+    gelmediGoster: "Ne yapılır?",
     gelmedi:
       "“Bugün” sekmesinde adına basın. Boş kalan her ders için o saatte boş olan öğretmenler, branşlarıyla sıralanır; gelip gelemeyeceğini siz sorun. Haftalık programınız değişmez.",
   },
@@ -107,6 +107,7 @@ export const ana = {
     olcu: "Sınıf, öğretmen ve derslik programı bir A4 kâğıda 1, 2 ya da 4 tane, çarşaf A3 ya da A4 kâğıda yatay basılır.",
     baglanti: "Yazdırma ayrıntıları",
     basim: basimOlcusu,
+    basimGoster: "Çarşafın basım sınırı",
   },
   excel: {
     baslik: "Excel’deki listenizi yeniden yazmayın",
@@ -124,6 +125,7 @@ export const ana = {
     uygunDegilBaslik: "Bunlar gerekiyorsa size uygun değildir",
     uygunDegil,
     yapmazBaslik: "Bunları yapmaz",
+    goster: "Yapmadığı öbür işler",
     liste: yapmaz,
     uyarBaglanti: "Kurum türünüze göre yanıtlar: Çizelge kurumuma uyar mı?",
   },

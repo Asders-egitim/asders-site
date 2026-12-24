@@ -32,3 +32,18 @@ main .as-akis section + section {
     --as-sayfa: clamp(72rem, 96vw, 120rem);
   }
 }
+
+/* Telefonda alt bilgi iki sütundur: en uzun sütun solda, öbür ikisi yanında alt alta. */
+@media (max-width: 43.99rem) {
+  .as-altbilgi .as-altbilgi__ic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: var(--as-bosluk-4);
+    padding-block: var(--as-bosluk-6);
+  }
+
+  .as-altbilgi__ic > div:first-child {
+    grid-row: 1 / -1;
+  }
+}
