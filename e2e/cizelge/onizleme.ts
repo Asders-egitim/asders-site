@@ -30,8 +30,11 @@ export async function ac(page: Page): Promise<void> {
 export async function dizilmis(page: Page): Promise<void> {
   await ac(page);
   await parca(page, "dugme").click();
-  await expect(cubuk(page)).toHaveText("Bütün 90 saat yerleşti.");
+  await expect(cubuk(page)).toHaveText("Program hazır");
 }
+
+/** Yer değiştirme sorusu: çerçevenin içinde, "Dersler yer değiştirsin mi?". */
+export const soru = (page: Page) => sahne(page).getByRole("alertdialog");
 
 export const ihlaller = (page: Page) =>
   page.evaluate(() => (window as unknown as { ihlaller: string[] }).ihlaller);

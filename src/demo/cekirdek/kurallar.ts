@@ -10,7 +10,7 @@ export function dersBul(durum: Durum, id: string): Ders {
   return ders;
 }
 
-/** Yerleşmiş ders o saati kaplıyor mu. */
+/** Dizilmiş ders o saati kaplıyor mu. */
 const kaplar = (ders: Ders, { gun, saat }: Yer): boolean =>
   ders.yer?.gun === gun && saat >= ders.yer.saat && saat < ders.yer.saat + BLOK;
 
@@ -65,16 +65,22 @@ export function engelBul(durum: Durum, id: string, yer: Yer): Engel | null {
     : null;
 }
 
-/** Dersi verilen yere yazar (null: bekleyenlere alır); kural denetlemez. */
+/** Dersi verilen yere yazar (null: haftadan alır); kural denetlemez. */
 export function yerlestir(durum: Durum, id: string, yer: Yer | null): Durum {
   return { ...durum, dersler: durum.dersler.map((d) => (d.id === id ? { ...d, yer } : d)) };
 }
 
-/** Bütün dersleri bekleyenlere alır. */
+/** Dersleri yerlerinde sabitler ya da sabitlemeyi kaldırır. */
+export const sabitle = (durum: Durum, idler: readonly string[], sabit: boolean): Durum => ({
+  ...durum,
+  dersler: durum.dersler.map((d) => (idler.includes(d.id) ? { ...d, sabit } : d)),
+});
+
+/** Bütün dersleri dizilmemiş hâle getirir. */
 export function bosalt(durum: Durum): Durum {
-  return { ...durum, dersler: durum.dersler.map((d) => ({ ...d, yer: null })) };
+  return { ...durum, dersler: durum.dersler.map((d) => ({ ...d, yer: null, sabit: false })) };
 }
 
-/** Henüz yerleşmemiş ders saati sayısı. */
-export const bekleyenSaat = (durum: Durum): number =>
+/** Henüz dizilmemiş ders saati sayısı. */
+export const dizilmeyenSaat = (durum: Durum): number =>
   durum.dersler.filter((d) => !d.yer).length * BLOK;

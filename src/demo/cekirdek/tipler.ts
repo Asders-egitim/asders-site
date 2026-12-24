@@ -29,8 +29,10 @@ export interface Ders {
   readonly id: string;
   readonly sinif: Sinif;
   readonly ogretmen: Ogretmen;
-  /** Yerleşmediyse null. */
+  /** Dizilmediyse null. */
   readonly yer: Yer | null;
+  /** Elle konan ya da "Yerine sabitle" denen ders: sabitleme kaldırılmadan yerinden oynamaz. */
+  readonly sabit: boolean;
 }
 
 export interface Durum {
@@ -47,8 +49,8 @@ export interface Durum {
 export type Engel =
   /** İki saatlik ders uzun teneffüsü bölüyor. */
   | { readonly tur: "ara"; readonly gun: number }
-  /** Basılan saat boş ama iki saat sığmıyor: yanındaki saat bu dersindir. */
-  | { readonly tur: "dolu"; readonly ders: Ders }
+  /** O saatteki ders sabitlenmiş. */
+  | { readonly tur: "sabit"; readonly ders: Ders; readonly yer: Yer }
   | { readonly tur: "kapali"; readonly ogretmen: Ogretmen; readonly yer: Yer }
   | {
       readonly tur: "mesgul";

@@ -1,17 +1,21 @@
 // Canlı dizmenin bütün sözleri. Sunucu (Demo.astro, Telefon.astro) ve tarayıcı (src/demo/) aynı tabloyu
-// okur. `uygulama` altındaki sözler ASDers Çizelge'nin ekranında yazdığı gibidir (tek fark: dersin adı kartındaki soyadla geçer); `site`
-// altındakiler çerçevenin dışında sitenin kendi sesidir; `eklenen` çerçevenin içinde uygulamada olmayan birkaç
-// sözdür (ADR 0009); `okuyucu` yalnız ekran okuyucuya gider.
-import type { Birakma } from "../../../demo/cekirdek/birak";
-import type { Ders, Engel, Yer } from "../../../demo/cekirdek/tipler";
+// okur. `uygulama` (demo-uygulama.ts) ASDers Çizelge'nin ekranında yazdığı gibidir; `site` altındakiler çerçevenin
+// dışında sitenin kendi sesidir; `eklenen` çerçevenin içinde uygulamada olmayan tek sözdür (ADR 0009);
+// `okuyucu` yalnız ekran okuyucuya gider.
+import type { Ders, Yer } from "../../../demo/cekirdek/tipler";
+import {
+  dersYeri,
+  gunAdi,
+  gunler,
+  gunlerKisa,
+  type Kip,
+  type Ret,
+  uygulama,
+  yerAdi,
+  zil,
+} from "./demo-uygulama";
 
-/** Okurun derse dokunma yolu: yönergeler buna göre yazılır. */
-export type Kip = "fare" | "dokunma" | "klavye";
-
-type Ret = Extract<Birakma, { tur: "engel" }>;
-
-const gunler = ["Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
-const gunlerKisa = ["Sal", "Çar", "Per", "Cum", "Cmt", "Pzr"];
+export type { Kip };
 
 const kisaltmalar: Readonly<Record<string, string>> = {
   Matematik: "Mat",
@@ -25,57 +29,14 @@ const kisaltmalar: Readonly<Record<string, string>> = {
   Coğrafya: "Coğ",
 };
 
-/** Ders 45, teneffüs 10 dakika; 4. dersten sonra 50 dakika ara. */
-const ziller: readonly (readonly [bas: string, son: string])[] = [
-  ["10:00", "10:45"],
-  ["10:55", "11:40"],
-  ["11:50", "12:35"],
-  ["12:45", "13:30"],
-  ["14:20", "15:05"],
-  ["15:15", "16:00"],
-  ["16:10", "16:55"],
-];
-/** İlk saatin başından son saatin sonuna: "10:00–11:40". */
-const zil = (ilk: number, son: number): string =>
-  `${ziller[ilk]?.[0] ?? ""}–${ziller[son]?.[1] ?? ""}`;
-
-const gunAdi = (gun: number): string => gunler[gun] ?? "";
-const yerAdi = ({ gun, saat }: Yer): string => `${gunAdi(gun)} ${saat + 1}. saat`;
-/** İki saatlik dersin yeri: "Salı 1–2. saat". */
-const dersYeri = ({ gun, saat }: Yer): string => `${gunAdi(gun)} ${saat + 1}–${saat + 2}. saat`;
-
-/** Ders, iletilerde kartında göründüğü gibi anılır: "Kaya (Türkçe, Salı 1–2. saat)" (uygulama kısa kod yazar). */
-const kartAdi = ({ ogretmen, yer }: Ders): string =>
-  `${ogretmen.soyad} (${ogretmen.brans}${yer ? `, ${dersYeri(yer)}` : ""})`;
-
-function engelSozu(neden: Engel): string {
-  switch (neden.tur) {
-    case "ara":
-      return `2 saatlik ders ${gunAdi(neden.gun)} uzun teneffüsü bölüyor (4. saatten sonra)`;
-    case "dolu":
-      return `2 saatlik ders buraya sığmıyor: yanında ${kartAdi(neden.ders)} var`;
-    case "kapali":
-      return `${neden.ogretmen.ad}, ${yerAdi(neden.yer)}te kapalı`;
-    case "mesgul":
-      return `${neden.ogretmen.ad} ${yerAdi(neden.yer)}te ${neden.sinif.ad} sınıfında`;
-    case "gunluk":
-      return `${neden.ders.sinif.ad} sınıfı ${gunAdi(neden.gun)} günü ${neden.ders.ogretmen.brans} dersinden en çok ${neden.sinir} saat görmeli, burada ${neden.olan} saat olur`;
-  }
-}
-
-const retSozu = ({ neden, gecemeyen }: Ret): string =>
-  gecemeyen
-    ? `Takas olmaz, ${kartAdi(gecemeyen)} eski yerine geçemiyor: ${engelSozu(neden)}`
-    : engelSozu(neden);
-
 /** Klavyeyle gezerken: gün ve saat gözün adında zaten okunur, yalnız neden söylenir. */
 function kisaNeden({ neden, gecemeyen }: Ret): string {
   const takilan = gecemeyen ? `${gecemeyen.ogretmen.ad} eski yere geçemez, ` : "";
   switch (neden.tur) {
     case "ara":
       return "Konamaz: iki saatlik ders uzun teneffüsü bölüyor.";
-    case "dolu":
-      return `Konamaz: iki saat sığmıyor, yanında ${neden.ders.ogretmen.ad} dersi var.`;
+    case "sabit":
+      return "Konamaz: oradaki ders sabitlenmiş.";
     case "kapali":
       return `Konamaz: ${takilan}${neden.ogretmen.ad} o gün kapalı.`;
     case "mesgul":
@@ -85,92 +46,9 @@ function kisaNeden({ neden, gecemeyen }: Ret): string {
   }
 }
 
-const YOLLAR: Record<Kip, string> = {
-  fare: "Koymak istediğiniz noktalı kutuyu seçin.",
-  dokunma: "Koymak istediğiniz noktalı kutuya dokunun.",
-  klavye: "← → saat · Ctrl+← → uygun saat · ↑ ↓ gün · Enter bırakır · Esc vazgeçer",
-};
-
-const uygulama = {
-  ad: "ASDers Çizelge",
-  sekmeler: [
-    { simge: "program", ad: "Program" },
-    { simge: "bugun", ad: "Bugün" },
-    { simge: "ogretmenler", ad: "Öğretmenler" },
-    { simge: "siniflar", ad: "Sınıflar" },
-    { simge: "yazdir", ad: "Yazdır ve gönder" },
-    { simge: "okul", ad: "Okul" },
-  ] as const,
-  bekliyor: (saat: number): string => `${saat} saat bekliyor`,
-  geriAl: "Geri al",
-  diz: "Programı diz",
-  bitti: "Hepsi yerleşti",
-  tamam: "Tamam",
-  vazgec: "Vazgeç",
-  kapat: "Kapat",
-  once: "Dersleri yerleştirmek için Programı diz düğmesine basın.",
-  sonuc: (saat: number): string => `Bütün ${saat} saat yerleşti.`,
-  ipucu: {
-    fare: "Yerleşmiş dersi taşımak için seçin ya da sürükleyin · Klavye: T ile alın",
-    dokunma: "Yerleşmiş dersi taşımak için dokunun",
-    klavye: "Yerleşmiş dersi taşımak için seçin ya da sürükleyin · Klavye: T ile alın",
-  } satisfies Record<Kip, string>,
-  alindi: (ders: Ders): string => `${ders.sinif.ad} · ${kartAdi(ders)} alındı.`,
-  nereye: (kip: Kip): string => YOLLAR[kip],
-  yerYok: "Bu dersin gidebileceği boş saat yok.",
-  /** Tıklayarak ve klavyeyle taşırken cevabın başında hangi saat olduğu yazar. */
-  yerdeki: (yer: Yer, soz: string): string => `${dersYeri(yer)}: ${soz}`,
-  birakilabilir: "Buraya bırakılabilir.",
-  satirDisi: (sinif: string): string => `Bu ders yalnız ${sinif} satırına bırakılır.`,
-  ret: retSozu,
-  /** Dar çubukta: "Takas olmaz: {sebep}". */
-  kisaRet: ({ neden, gecemeyen }: Ret): string =>
-    `${gecemeyen ? "Takas olmaz: " : ""}${engelSozu(neden)}`,
-  /** Sürükleyip konamayan yere bırakınca ders yerine döner. */
-  tasinmadi: (neden: string): string => `Taşınmadı: ${neden}.`,
-  retBildirimi: (neden: string, kip: Kip): string =>
-    `Bırakılamadı, ders hâlâ elinizde: ${neden.replace(/\.$/, "")}. ${
-      kip === "dokunma"
-        ? "Başka saat seçin ya da Vazgeç’e dokunun."
-        : "Başka saat seçin ya da Esc’ye basın."
-    }`,
-  takasOlacak: (ders: Ders, obur: Ders): string =>
-    `${kartAdi(ders)} ile ${kartAdi(obur)} yer değiştirecek`,
-  takasSor: "Yer değiştirmek için aynı kutuya yeniden dokunun.",
-  takasOldu: (ders: Ders, obur: Ders): string =>
-    `${kartAdi(ders)} ile ${kartAdi(obur)} yer değiştirdi.`,
-  yerlesti: (ders: Ders): string =>
-    `${ders.sinif.ad} · ${kartAdi({ ...ders, yer: null })} yerleşti${ders.yer ? `: ${dersYeri(ders.yer)}` : ""}.`,
-  vazgecildi: "Taşımadan vazgeçildi.",
-  gunSecici: "Izgarada görünen günler",
-  onceki: { gun: "Önceki gün", yarim: "Önceki günler" },
-  sonraki: { gun: "Sonraki gün", yarim: "Sonraki günler" },
-  aralik: (ilk: number, son: number): string =>
-    ilk === son ? (gunlerKisa[ilk] ?? "") : `${gunlerKisa[ilk]}–${gunlerKisa[son]}`,
-  sinif: "Sınıf",
-  /** Saat başlığının altında, iki saatlik dersin başladığı yerde: "10:00". */
-  zilBasi: (saat: number): string => ziller[saat]?.[0] ?? "",
-  zil: (saat: number): string => zil(saat, saat),
-  /** Havuz kartı: "Kaya Mezun Sayısal A 0/6". */
-  havuzAdi: "Bekleyen dersler",
-};
-
-/** Uygulamada olmayan, çerçevenin içinde duran sözler: konacak yer görünmeyen gündeyse yolu gösterir. */
+/** Çerçevenin içinde uygulamada olmayan tek söz: soluk duran düğmeye basan sessiz kalmasın. */
 const eklenen = {
-  /** İlk söz ne yapılacağıdır; `gunler`: noktalı kutusu olan görünmeyen günler ("› Cum 3, Cmt 2"). */
-  noktaYok({ gunler: baska, takas }: { gunler: string; takas: boolean }): string {
-    if (baska === "") {
-      return takas ? "“!” olan dersle yer değiştirin; boş uygun saat yok." : uygulama.yerYok;
-    }
-    const gec = `Öbür günlere geçin: ${baska}.`;
-    return takas ? `${gec} Ya da “!” olan dersle yer değiştirin.` : gec;
-  },
-  uygunYer: "Uygun yer:",
-  /** Süs sekmelere basana. */
-  sekme: "Bu önizlemede yalnız Program ekranı açık.",
-  /** Görünmeyen günlerdeki noktalı kutular: "Cum 3, Cmt 2". */
-  gunler: (adetler: readonly { readonly gun: number; readonly adet: number }[]): string =>
-    adetler.map(({ gun, adet }) => `${gunlerKisa[gun] ?? ""}\u00a0${adet}`).join(", "),
+  sus: "Bu düğme önizlemede çalışmaz. Burada haftayı dizip dersleri taşıyabilirsiniz.",
 };
 
 const site = {
@@ -186,15 +64,18 @@ const site = {
     once: "“Programı diz”e basın: üç sınıfın haftası birlikte dizilir.",
     dizili: "Taşımak için önce derse, sonra yeni saatine basın; dersi sürükleyebilirsiniz de.",
     tutuyor: "Şimdi yeni saatine basın. Vazgeçmek için aynı derse yeniden basın.",
-    klavye: "Klavyeyle: oklar gezer, T dersi alır, Enter bırakır, Esc vazgeçer, Ctrl+Z geri alır.",
+    sabit:
+      "Elle koyduğunuz ders yerinde sabitlenir. Yeniden taşımak için “Sabitlemeyi kaldır”a, sonra derse basın.",
+    klavye:
+      "Klavyeyle: oklar gezer, T dersi alır, Enter bırakır, P sabitler, Esc vazgeçer, Ctrl+Z geri alır.",
   },
   isaretlerBaslik: "Taşırken işaretler",
   /** Izgaranın işaretleri ne demek; `im`, küçük örneğin görünüşüdür. */
   isaretler: [
     { im: "kaynak", metin: "Kesik çizgili: elinizdeki ders" },
-    { im: "olur", metin: "Noktalı kutu: boş, konabilir" },
-    { im: "takas", metin: "“!” olan ders: yer değiştirir" },
-    { im: "engel", metin: "Taralı: konamaz; basınca nedeni yazar" },
+    { im: "olur", metin: "Yeşil, noktalı: boş, konabilir" },
+    { im: "takas", metin: "Sarı, ⇄ ya da harfli: iki ders yer değiştirir" },
+    { im: "engel", metin: "Kırmızı: konamaz; basınca nedeni yazar" },
   ],
   kurallarBaslik: "Uyulan üç kural",
   /** `tur`, kuralın ürettiği engelin adıdır: ret olunca ilgili satır vurgulanır. */
@@ -204,23 +85,25 @@ const site = {
     { tur: "gunluk", kim: "", metin: "Bir sınıf aynı dersten günde en çok 2 saat görür." },
   ],
   hepZaman: "Bir öğretmen aynı saatte iki sınıfa konmaz; bu kural hep geçerlidir.",
-  kisaltmalar: `Kartta üstte öğretmenin soyadı, altta dersin kısaltması yazar. Gün adının altında ders sırası, onun altında dersin başladığı saat durur. Kısaltmalar: ${Object.entries(
+  kisaltmalar: `Kartta üstte öğretmenin soyadı, altta dersin kısaltması yazar; HK gibi iki harf öğretmenin kısa adıdır. Uzun sınıf adı satır başında kısalır: Mezun Say A, Mezun Sayısal A’dır. Gün adının altında ders sırası, sütun genişse dersin başladığı saat de yazar. Solu kalın çizgili kart sabitlenmiş derstir. Kısaltmalar: ${Object.entries(
     kisaltmalar,
   )
     .map(([ad, kisa]) => `${kisa} ${ad}`)
     .join(", ")}.`,
   notlar: [
     "Bu, uygulamanın Program ekranının sadeleştirilmiş kopyası; yazı ayarı “Çok büyük”. Uygulama daha küçük yazıyla açılır, boyunu siz seçersiniz.",
-    "Öbür sekmeler burada çalışmaz. Üstteki menüler, durum göstergesi, Öğretmen görünümü, Kurallar ve bekleyen derslere geri koyma yok.",
-    "Uygulamada taşıdığınız ders yerinde sabitlenir, burada sabitlenmez. Uygulama aynı derslerden başka bir hafta dizebilir. Adlar örnektir.",
+    "Soluk düğmeler burada çalışmaz: Dosya, Ayarlar ve yardım, öbür sekmeler, Öğretmen görünümü, Baştan diz, Kurallar, Daha fazla, Haftadan çıkar, Dersi düzenle. Dar ekranda çoğu hiç çizilmez.",
+    "Uygulamada iki ders yer değiştiremiyorsa oradaki dersi haftadan çıkarıp yerini alabilirsiniz; burada yalnız nedeni yazar. Dizilmeyen dersleri elle sürükleme, deneme süresi, “Kaydedildi” yazısı ve durumun ayrıntı penceresi de burada yok.",
+    "Uygulama aynı derslerden başka bir hafta dizebilir. Adlar örnektir.",
   ],
 };
 
 /** Gözün erişilebilir adı; dersin konabileceği yerde sonuna ne olacağı eklenir. */
 function gozAdi(yer: Yer, ders?: Ders, isaret?: string): string {
   const ad = ders ? `${ders.ogretmen.ad}, ${ders.ogretmen.brans}` : "Boş";
+  const sabit = ders?.sabit ? ", sabitlenmiş" : "";
   const ek = isaret === "olur" ? ", konabilir" : isaret === "takas" ? ", yer değiştirir" : "";
-  return `${ad}, ${yerAdi(yer)}${ek}`;
+  return `${ad}, ${yerAdi(yer)}${sabit}${ek}`;
 }
 
 /** Duyuruda öğretmen kısa adıyla değil tam adıyla söylenir. */
@@ -233,20 +116,17 @@ const okuyucu = {
   tablo: (ilk: number, son: number): string =>
     `Üç sınıfın haftalık programı; ${gunAdi(ilk)}${ilk === son ? "" : `–${gunAdi(son)}`} gösteriliyor`,
   klavye:
-    "Oklarla gezin, Page Up ve Page Down günü değiştirir. T ile dersi alın, Enter ile bırakın, Esc ile vazgeçin, Ctrl+Z ile geri alın. Ders elinizdeyken yukarı ve aşağı ok günü, Ctrl ile yan oklar uygun saati değiştirir.",
+    "Oklarla gezin, Page Up ve Page Down günü değiştirir. T ile dersi alın, Enter ile bırakın, P ile sabitleyin, Esc ile vazgeçin, Ctrl+Z ile geri alın. Ders elinizdeyken yukarı ve aşağı ok günü, Ctrl ile yan oklar uygun saati değiştirir.",
   dizildi: (saat: number): string =>
-    `Bütün ${saat} saat yerleşti. Hasan Kaya’nın PDF önizlemesi de doldu.`,
-  bosaldi: "Hafta boşaltıldı, dersler bekliyor.",
-  alindi: (ders: Ders, uygun: number): string =>
-    uygun === 0
-      ? `${ders.ogretmen.ad} dersi alındı. Bu dersin gidebileceği boş saat yok.`
-      : `${ders.ogretmen.ad} dersi alındı, haftada ${uygun} yer uygun.`,
+    `Program hazır, ${saat} ders saati dizildi. Hasan Kaya’nın PDF önizlemesi de doldu.`,
+  bosaldi: "Hafta boşaldı, dersler dizilmedi.",
+  /** `cubuk`: şeritte yazan söz (yeşil saatler ya da neden konamadığı). */
+  alindi: (ders: Ders, cubuk: string): string => `${ders.ogretmen.ad} dersi alındı. ${cubuk}`,
   konamaz: kisaNeden,
-  yerlesti: (ders: Ders): string =>
-    `${okunanDers(ders)}: yerleşti${ders.yer ? `, ${dersYeri(ders.yer)}` : ""}.`,
+  dizildiDers: (ders: Ders): string =>
+    `${okunanDers(ders)}: dizildi ve sabitlendi${ders.yer ? `, ${dersYeri(ders.yer)}` : ""}.`,
   yerDegisti: (ders: Ders, obur: Ders): string =>
-    `${okunanDers(ders)} ile ${okunanDers(obur)} yer değiştirdi.`,
-  geriAlindi: (ders?: Ders): string => `Geri alındı: ${ders ? okunanDers(ders) : "Programı diz"}.`,
+    `${okunanDers(ders)} ile ${okunanDers(obur)} yer değiştirdi, yerlerinde sabitlendi.`,
   guncellendi: "Hasan Kaya’nın PDF önizlemesi de güncellendi.",
   sayfa: (ilk: number, son: number): string =>
     ilk === son ? `${gunAdi(ilk)} gösteriliyor.` : `${gunAdi(ilk)}–${gunAdi(son)} gösteriliyor.`,
@@ -268,7 +148,13 @@ export const demoTr = {
     gizle: "PDF önizlemesini gizle",
     cerceveAdi: "PDF önizlemesi",
     ad: "Hasan Kaya (HK) · Haftalık ders programı",
-    altSatirlar: ["Branş: Türkçe", "Örnek Kurs", "Basım: 23.12.2026 09:00"],
+    altSatirlar: ["Branş: Türkçe", "Örnek Kurs"],
+    basim: "Basım: 24.12.2026 09:00",
+    /** Öğretmenin gelmediği günler; her gün dersi varsa satır hiç yazmaz. */
+    dersYok: (gelinen: readonly number[]): string => {
+      const bos = gunler.filter((_, gun) => !gelinen.includes(gun));
+      return bos.length > 0 ? `Ders yok: ${bos.join(", ")}` : "";
+    },
     bos: "Programı dizince Hasan Kaya’nın dersleri burada görünür.",
     saatler: (bas: number): string => zil(bas, bas + 1),
     derslik: (ad: string): string => `· ${ad} dersliği`,

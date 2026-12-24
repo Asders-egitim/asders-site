@@ -59,7 +59,11 @@ test("koyu temada çubuk, ızgara ve satır başı koyu; ders renkleri kendi ren
   const acikKart = await kart();
   await koyu(page);
   await parca(page, "dugme").click();
+  await goz(page, "A", SALI, 0).click();
   expect(await zemin(page, ".cz-cubuk")).toBe(rgb("#123521"));
+  await page.keyboard.press("Escape");
+  // Üstünde durulan satır vurgu rengindedir.
+  await page.mouse.move(1, 1);
   expect(await zemin(page, ".cz-satir-basi")).toBe(rgb("#16191e"));
   expect(await zemin(page, ".cz-serit")).toBe(rgb("#070a0e"));
   expect(await kart()).toBe(acikKart);

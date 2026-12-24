@@ -1,18 +1,6 @@
 // İlk ekranın sahnesi: öğretmenin PDF'i, ilk ekran ölçüleri, 1320 sınırı, kap genişlikleri, erişilebilirlik.
 import { expect, type Page, test } from "@playwright/test";
-import {
-  ac,
-  axe,
-  CARSAMBA,
-  CUMA,
-  dizilmis,
-  goz,
-  koyu,
-  PERSEMBE,
-  parca,
-  SALI,
-  sahne,
-} from "./onizleme";
+import { ac, axe, CARSAMBA, CUMA, dizilmis, goz, koyu, parca, SALI, sahne } from "./onizleme";
 
 const telefon = (page: Page) => page.locator("[data-telefon]");
 
@@ -47,6 +35,7 @@ test.describe("öğretmenin PDF’i", () => {
       "Hasan Kaya (HK) · Haftalık ders programı",
     );
     await expect(telefon(page).getByText("Branş: Türkçe", { exact: true })).toBeVisible();
+    await expect(telefon(page).getByText("Ders yok: Cuma", { exact: true })).toBeVisible();
     expect(await program(page)).toEqual([
       "Salı 11:50–13:30 Mezun Sayısal A · 101 dersliği",
       "Çarşamba 11:50–13:30 Mezun Eşit Ağırlık · 103 dersliği",
@@ -72,6 +61,7 @@ test.describe("öğretmenin PDF’i", () => {
     const sonra = await program(page);
     expect(sonra).toContain("Cuma 14:20–16:00 Mezun Sayısal A · 101 dersliği");
     expect(sonra).toHaveLength(8);
+    await expect(telefon(page).locator("[data-ders-yok]")).toHaveText("Ders yok: Salı");
     await parca(page, "geri").click();
     expect(await program(page)).toEqual(once);
   });
@@ -166,16 +156,24 @@ for (const width of [1366, 1440, 1536, 1920]) {
   });
 }
 
-test("satır başında sınıfın tam adı; saat satırında hiçbir saat yinelenmez", async ({ page }) => {
+test("satır başında ad ayırt eden harfiyle kısalır, okuyucu tam adı duyar; saatler geniş sütunda yazar", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await ac(page);
-  await expect(sahne(page).locator(".cz-satir-basi")).toHaveText([
-    "Mezun Sayısal A",
-    "Mezun Sayısal B",
-    "Mezun Eşit Ağırlık",
-  ]);
-  const saatler = sahne(page).locator('.cz-zil[data-gun="0"]');
-  await expect(saatler).toHaveText(["10:00", "11:50", "14:20", ""]);
+  const basliklar = sahne(page).locator(".cz-satir-basi");
+  for (const [i, kisa, tam] of [
+    [0, "Mezun Say A", "Mezun Sayısal A, 101 dersliği"],
+    [1, "Mezun Say B", "Mezun Sayısal B, 102 dersliği"],
+    [2, "Mezun Eşit Ağırlık", "Mezun Eşit Ağırlık, 103 dersliği"],
+  ] as const) {
+    await expect(basliklar.nth(i).getByText(kisa, { exact: true })).toBeVisible();
+    await expect(sahne(page).getByRole("rowheader", { name: tam })).toHaveCount(1);
+  }
+  const saatler = sahne(page).locator(".cz-zil:visible");
+  await expect(saatler).toHaveCount(0);
+  await page.setViewportSize({ width: 640, height: 900 });
+  await expect(saatler).toHaveText(["10:00", "10:55", "11:50", "12:45", "14:20", "15:15", "16:10"]);
 });
 
 test("başlık bloğu sahneyle aynı sol kenarda; ilk ekranda dolu düğme yalnız Programı diz", async ({
@@ -330,21 +328,18 @@ for (const [en, gun, boy] of [
 }
 
 for (const width of [820, 390, 360, 320]) {
-  test(`${width}: sayfa yana taşmaz; havuz kartı kırpılmaz, kalanı sayılır`, async ({ page }) => {
+  test(`${width}: sayfa yana taşmaz; dizilmeyen derslerin ilk sırası bütün görünür`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width, height: 800 });
     await ac(page);
-    const havuz = await parca(page, "bekleyen").evaluate((l) => {
-      const alt = l.getBoundingClientRect().bottom;
-      const gorunen = [...l.querySelectorAll<HTMLElement>("li")].filter((k) => !k.hidden);
-      return {
-        kirpik: gorunen.filter((k) => k.getBoundingClientRect().bottom > alt + 1).length,
-        kart: gorunen.filter((k) => k.matches(".cz-havuz-kart")).length,
-        kalan: Number(l.querySelector(".cz-havuz-kalan")?.textContent),
-      };
-    });
-    expect(havuz.kirpik).toBe(0);
-    expect(havuz.kart).toBeGreaterThan(0);
-    expect(havuz.kart + havuz.kalan).toBe(18);
+    const alt = (secici: string) =>
+      sahne(page)
+        .locator(secici)
+        .first()
+        .evaluate((e) => e.getBoundingClientRect().bottom);
+    expect(await alt(".cz-havuz-kart")).toBeLessThanOrEqual(await alt(".cz-havuz"));
+    await expect(sahne(page).locator(".cz-havuz-kart")).toHaveCount(18);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
   });
 }
@@ -354,7 +349,9 @@ for (const [width, height] of [
   [390, 844],
 ] as const) {
   for (const tema of ["açık", "koyu"]) {
-    test(`axe ${width}, ${tema}: boş, dizili, ders tutulu, ret, taşınmış`, async ({ page }) => {
+    test(`axe ${width}, ${tema}: boş, dizili, ders tutulu, ret, soru, taşınmış`, async ({
+      page,
+    }) => {
       await page.setViewportSize({ width, height });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await ac(page);
@@ -364,10 +361,12 @@ for (const [width, height] of [
       await axe(page, "dizili");
       await goz(page, "A", SALI, 0).click();
       await axe(page, "ders tutulu");
-      // Telefonda perşembe görünmez: ret başka sınıfın satırındadır.
-      await (width > 1000 ? goz(page, "A", PERSEMBE, 6) : goz(page, "B", SALI, 0)).click();
+      // Telefonda çarşamba görünmez: ret başka sınıfın satırındadır.
+      await (width > 1000 ? goz(page, "A", CARSAMBA, 0) : goz(page, "B", SALI, 0)).click();
       await axe(page, "ret");
-      await goz(page, "A", SALI, 4).click();
+      await goz(page, "A", SALI, 2).click();
+      await axe(page, "soru");
+      await parca(page, "soru-evet").click();
       await axe(page, "taşınmış");
     });
   }

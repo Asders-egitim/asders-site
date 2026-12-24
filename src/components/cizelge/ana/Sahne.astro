@@ -27,7 +27,7 @@ const t = demoTr.site;
     <p class="sahne-yonerge" data-canli data-yonerge>{t.yonerge.once}</p>
     <ul class="sahne-isaretler" data-canli aria-label={t.isaretlerBaslik}>
       {t.isaretler.map(({ im, metin }) => (
-        <li><span class="sahne-im" data-im={im} aria-hidden="true">{im === "takas" ? "!" : ""}</span>{metin}</li>
+        <li><span class="sahne-im" data-im={im} aria-hidden="true">{im === "takas" ? "⇄" : ""}</span>{metin}</li>
       ))}
     </ul>
   </div>

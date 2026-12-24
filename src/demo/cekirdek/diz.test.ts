@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { birakmaSonucu, isaret } from "./birak";
+import { birakmaSonucu, isaret as isaretle } from "./birak";
 import { diz } from "./diz";
 import type { Durum, Yer } from "./tipler";
 import { BASLANGICLAR, ornekHafta } from "./veri";
 
-/** Yerleşmiş bir haftanın çiğnediği kurallar; kural kodundan bağımsız sayar. */
+const isaret = (durum: Durum, id: string, yer: Yer) => isaretle(birakmaSonucu(durum, id, yer));
+
+/** Dizilmiş bir haftanın çiğnediği kurallar; kural kodundan bağımsız sayar. */
 function ihlaller(durum: Durum): string[] {
   const sonuc: string[] = [];
   const gorulen = new Set<string>();
@@ -64,7 +66,7 @@ describe("örnek veri", () => {
 });
 
 describe("diz", () => {
-  it("bütün dersler yerleşir ve hiçbir kural çiğnenmez", () => {
+  it("bütün dersler dizilir ve hiçbir kural çiğnenmez", () => {
     expect(ihlaller(dizili())).toEqual([]);
   });
 
@@ -74,7 +76,7 @@ describe("diz", () => {
     expect(ornekHafta.dersler.every((d) => d.yer === null)).toBe(true);
   });
 
-  it("beklenen yerleşim: gün içinde boş ders arası ve tek dersli gün yok", () => {
+  it("beklenen hafta: gün içinde boş ders arası ve tek dersli gün yok", () => {
     const hafta = dizili();
     expect(satir(hafta, "A")).toEqual([
       "Avcı Kaya -",
@@ -151,17 +153,6 @@ describe("diz", () => {
   });
 });
 
-/** Boş saat komşu dersi oynatmaz: iki saat sığmıyorsa reddedilir, göz de konamaz görünür. */
-function doluTutarli(hafta: Durum, id: string, yer: Yer): boolean {
-  const ders = hafta.dersler.find((d) => d.id === id);
-  const saatler = hafta.dersler
-    .filter((d) => d.id !== id && d.sinif.id === ders?.sinif.id && d.yer?.gun === yer.gun)
-    .flatMap((d) => (d.yer ? [d.yer.saat, d.yer.saat + 1] : []));
-  const bas = Math.min(yer.saat, 5);
-  const komsuDolu = saatler.includes(bas) || saatler.includes(bas + 1);
-  return !saatler.includes(yer.saat) && komsuDolu && isaret(hafta, id, yer) === "engel";
-}
-
 /** Bir tek elle hamlenin denetimi ile sonucu tutuyor mu; tutmuyorsa sözü. */
 function tutarsizlik(hafta: Durum, id: string, yer: Yer): string | null {
   const sonuc = birakmaSonucu(hafta, id, yer);
@@ -170,9 +161,6 @@ function tutarsizlik(hafta: Durum, id: string, yer: Yer): string | null {
     tutarli ? null : `${id} → ${yer.gun}.${yer.saat} ${sonuc.tur}`;
   if (sonuc.tur === "kendisi") {
     return hukum(gorunen === "kaynak");
-  }
-  if (sonuc.tur === "engel" && sonuc.neden.tur === "dolu") {
-    return hukum(doluTutarli(hafta, id, yer));
   }
   // Denetimden bağımsız: ders oraya, oradaki ders bunun yerine zorla konsa ne olurdu.
   const ders = hafta.dersler.find((d) => d.id === id);
@@ -184,14 +172,15 @@ function tutarsizlik(hafta: Durum, id: string, yer: Yer): string | null {
         d.yer?.gun === yer.gun &&
         (saat === d.yer.saat || saat - 1 === d.yer.saat),
     );
-  const obur = saatteki(yer.saat);
-  // Ders dolu yerdeki dersin başına, günün sonunda ise 6. saate iner.
-  const inilen = obur?.yer ?? { ...yer, saat: Math.min(yer.saat, 5) };
+  const bas = Math.min(yer.saat, 5);
+  const obur = saatteki(yer.saat) ?? saatteki(bas) ?? saatteki(bas + 1);
+  // Ders, saatteki (ya da iki saat sığmıyorsa yanındaki) dersin başına, boşsa günün son sığan saatine iner.
+  const inilen = obur?.yer ?? { ...yer, saat: bas };
   const zorla: Durum = {
     ...hafta,
     dersler: hafta.dersler.map((d) => {
-      if (d.id === id) return { ...d, yer: inilen };
-      return d.id === obur?.id ? { ...d, yer: ders?.yer ?? null } : d;
+      if (d.id === id) return { ...d, yer: inilen, sabit: true };
+      return d.id === obur?.id ? { ...d, yer: ders?.yer ?? null, sabit: true } : d;
     }),
   };
   if (sonuc.tur === "engel") {

@@ -1,7 +1,7 @@
 // Haftanın ekrana çizilmesi. Kartlar taşınmaz: her gözün kartı yerinde durur, içi haftaya göre yazılır; bu
 // yüzden taşırken odak düşmez ve düzen oynamaz.
 import { demoTr } from "../i18n/tr/cizelge/demo";
-import { bekleyenSaat, gozdeki, saatleri } from "./cekirdek/kurallar";
+import { dizilmeyenSaat, gozdeki, saatleri } from "./cekirdek/kurallar";
 import type { Durum } from "./cekirdek/tipler";
 import { BLOK } from "./cekirdek/veri";
 import { cubuguTazele } from "./cubuk";
@@ -24,6 +24,11 @@ function gozuCiz(durum: Durum, { oge, sinif, yer }: Goz, dizili: boolean): void 
     // Ögeler yerinde kalır: basılan yazı silinseydi tıklama ızgaranın dışından gelmiş sayılırdı.
     yaz(soyad, ders?.ogretmen.soyad ?? "");
     yaz(brans, ders ? demoTr.kisaltma(ders.ogretmen.brans) : "");
+  }
+  oge.toggleAttribute("data-sabit", ders?.sabit === true);
+  const igne = oge.querySelector<HTMLElement>(".cz-igne");
+  if (igne) {
+    igne.hidden = !ders?.sabit;
   }
   const ad = oge.querySelector(".as-gorunmez");
   if (ad) {
@@ -57,49 +62,24 @@ function rolleriYaz(sahne: Sahne, dizili: boolean): void {
   }
 }
 
-/** Her ders yerleşince havuz kalkar (uygulamadaki gibi); yeri satırlara geçer, çerçevenin boyu değişmez. */
-function havuzuCiz(sahne: Sahne, bekleyen: number): void {
-  yaz(parca(sahne, "havuz-basi"), demoTr.uygulama.bekliyor(bekleyen));
-  parca(sahne, "havuz").hidden = bekleyen === 0;
-}
-
-/** Sığmayan havuz kartları yarım görünmez: gizlenir, son yere kaç ders kaldığı yazılır. */
-export function havuzuSigdir(sahne: Sahne): void {
-  const liste = parca(sahne, "bekleyen");
-  const kartlar = [...liste.querySelectorAll<HTMLElement>(".cz-havuz-kart")];
-  const sayac = liste.querySelector<HTMLElement>(".cz-havuz-kalan");
-  if (!sayac || dizildiMi(sahne)) {
-    return;
-  }
-  for (const kart of kartlar) {
-    kart.hidden = false;
-  }
-  sayac.hidden = false;
-  const tasiyor = (): boolean => liste.scrollHeight > liste.clientHeight + 1;
-  let gizli = 0;
-  while (gizli < kartlar.length - 1 && tasiyor()) {
-    gizli += 1;
-    const kart = kartlar.at(-gizli);
-    if (kart) {
-      kart.hidden = true;
-    }
-    yaz(sayac, `+${gizli}`);
-  }
-  sayac.hidden = gizli === 0;
+/** Her ders dizilince dizilmeyen dersler kalkar (uygulamadaki gibi); yeri satırlara geçer, çerçevenin boyu değişmez. */
+function dizilmeyenleriCiz(sahne: Sahne, kalan: number): void {
+  yaz(parca(sahne, "havuz-basi"), demoTr.uygulama.dizilmeyenler(kalan));
+  parca(sahne, "havuz").hidden = kalan === 0;
 }
 
 /** Haftanın hâli değişti: dizme, taşıma, geri alma, baştan başlama. */
 export function ciz(sahne: Sahne): void {
-  const { simdi, onceki } = sahne.gecmis;
+  const { simdi, onceki, sonraki } = sahne.gecmis;
   const dizili = dizildiMi(sahne);
-  const bekleyen = bekleyenSaat(simdi);
   sahne.kok.toggleAttribute("data-dizildi", dizili);
   rolleriYaz(sahne, dizili);
   gozleriCiz(sahne);
-  havuzuCiz(sahne, bekleyen);
+  dizilmeyenleriCiz(sahne, dizilmeyenSaat(simdi));
   parca(sahne, "dugme").hidden = dizili;
   parca(sahne, "bastan").hidden = !dizili;
   parca(sahne, "geri").toggleAttribute("disabled", onceki.length === 0);
+  parca(sahne, "ileri").toggleAttribute("disabled", sonraki.length === 0);
   duragiTasi(sahne);
   cubuguTazele(sahne);
   sahne.izle(dizili ? simdi : null);
