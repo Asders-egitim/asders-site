@@ -8,9 +8,11 @@ import { describe, expect, it } from "vitest";
 import { ACIK_KLASOR, kapaliKlasor, metinDosyalari, tumDosyalar } from "../obur-hal";
 
 const VARLIK = join(import.meta.dirname, "..", "..", "src", "assets");
-/** Uygulama ekran görüntüleri ve ürünün paylaşım görseli. */
+/** Uygulama ekran görüntüleri (iki tema; koyular alt klasörde) ve ürünün paylaşım görseli. */
 const ekranlar = [
-  ...readdirSync(join(VARLIK, "ekran")).map((ad) => join(VARLIK, "ekran", ad)),
+  ...readdirSync(join(VARLIK, "ekran"), { recursive: true, encoding: "utf8" })
+    .filter((ad) => ad.endsWith(".png"))
+    .map((ad) => join(VARLIK, "ekran", ad)),
   join(VARLIK, "og-cizelge.png"),
 ].map((yol) => ({ govde: basename(yol, ".png"), ozet: ozet(yol) }));
 

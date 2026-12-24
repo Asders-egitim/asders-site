@@ -28,7 +28,7 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Dizilmeyen dersler       | Haftaya henüz konmamış dersler; ızgaranın altında durur, hafta dizilince kalkar.                           |
 | Dar ekran açılırı        | Telefonda uzun bir parçayı kapalı getiren oklu satır (paketin `Acilir` parçası); açıkken adı "gizle"; geniş ekranda yoktur. |
 | Durağan hâl              | Canlı örneğin betiği inmediyse ya da hata verdiyse sahnenin betiksiz hâli (`[data-duragan]`, `src/demo/bekci.js`). |
-| Koyu görünüm             | "Koyu renk" seçimi (`<html data-tema="koyu">`): site açık açılır, seçim tarayıcıda `asders-tema` anahtarında; kâğıt çerçevesi açık kalır. |
+| Koyu görünüm             | "Koyu renk" seçimi (`<html data-tema="koyu">`): site açık açılır, seçim tarayıcıda `asders-tema` anahtarında; uygulama ekranlarının koyu görüntüsü görünür (`src/assets/ekran/koyu`), kâğıt ve PDF açık kalır. |
 | Tarz                     | `@asders/tarz` ortak tasarım dili ve onu gösteren `/tr/tarz/` sayfası.                         |
 | Worker                   | Cloudflare Worker (`worker/`): statik varlıkları ve form ucunu sunar, güvenlik başlıklarını ekler. |
 | Core                     | `worker/core/`: saf kurallar; framework, ağ ve dosya sistemi bilmez.                          |

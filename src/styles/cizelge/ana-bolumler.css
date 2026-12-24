@@ -119,12 +119,8 @@
 }
 
 /* ------------------------------------------------ günü değişti: söz | görsel (1:1, 40rem) */
-/* Çerçeve sütunu sayfanın kenarına kadar doldurur; görüntü kendi ölçüsünde (1:1) ortasında durur. */
-@media (min-width: 64rem) {
-  .ana-gun > .ekran .as-aygit--ekran {
-    width: 100%;
-  }
-}
+/* Çerçeve görüntüye oturur (ekran.css): sütun genişse bile iki yanda boş bant kalmaz; koyu görünümde bant
+   görüntüden ayrı bir ton olurdu. */
 
 /* 1536 px'ten itibaren görselin yanına sözü ve notları da sığar: söz | görsel | görselin sözü. */
 @media (min-width: 96rem) {

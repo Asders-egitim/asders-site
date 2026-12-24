@@ -110,7 +110,9 @@ test("her görüntü türünün çerçevesindedir; ana sayfada tam 1:1, Büyüt 
         return {
           ad: (x as HTMLElement).dataset.sahne ?? "",
           tur: /as-aygit--(ekran|kagit|telefon)/.exec(aygit.className)?.[1],
-          gorselSayisi: aygit.querySelectorAll("img").length,
+          // İki temanın görüntüsünden yalnız biri görünür.
+          gorselSayisi: [...aygit.querySelectorAll("img")].filter((i) => i.checkVisibility())
+            .length,
           sozAltta: soz.getBoundingClientRect().top >= aygit.getBoundingClientRect().bottom,
         };
       }),

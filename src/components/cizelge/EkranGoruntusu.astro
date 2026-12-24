@@ -4,12 +4,11 @@
 // bağlantının adı kısadır ("… görseli: büyüt") ve alt metin bir kez okunur; görüntüye basmak da açar.
 // Pencere sığdırılmış açılır, "Büyüt" ikinci adımdır; betik yoksa bağlantı görsele gider.
 
-import { getImage } from "astro:assets";
 import Aygit from "@asders/tarz/astro/Aygit.astro";
 import Buyut from "@asders/tarz/astro/Buyut.astro";
 import { ceviri } from "../../i18n";
 import type { GorselAdi } from "../../i18n/tr/cizelge/gorseller";
-import { ekranDosyasi } from "../../lib/ekran-dosyasi";
+import { buyukGoruntu } from "../../lib/ekran-dosyasi";
 import type { Dil } from "../../lib/site";
 import EkranResmi from "./EkranResmi.astro";
 import "../../styles/cizelge/ekran.css";
@@ -36,24 +35,16 @@ const { dolu = false } = Astro.props;
 const { sahneler, ortakNot, yanCevir } = ceviri(dil).cizelge.gorseller;
 const sahne = sahneler[ad];
 
-/** Pencerede açılan tam ekran: dosya kendi genişliğinde kalır, ölçüsü yarısı olarak verilir. */
-async function tamEkran() {
-  // Telefondaki PDF'in kendisi tamdır.
-  const tam = ekranDosyasi(`${ad}-tam`) ?? ekranDosyasi(`${ad}-dar`);
-  if (!tam) throw new Error(`ekran görüntüsü yok: ${ad}-tam`);
-  const { src } = await getImage({ src: tam, format: "webp", quality: 82 });
-  const [width, height] = [Math.round(tam.width / 2), Math.round(tam.height / 2)];
-  const ipucu = width > height ? { kaydirSozu: yanCevir } : {};
-  return { href: src, alt: sahne.buyukAlt, width, height, ...ipucu };
-}
-
-const buyuk = await tamEkran();
+const { temalar, ...tam } = await buyukGoruntu(ad);
+const ipucu = tam.width > tam.height ? { kaydirSozu: yanCevir } : {};
+const buyuk = { ...tam, ...ipucu, alt: sahne.buyukAlt };
+// Koyu hâli olmayan açık zeminli görüntü (telefondaki PDF) koyu görünümde kısılır; kâğıt çerçevesi kâğıt kalır (paket).
+const yumusat = sahne.cerceve !== "kagit" && !("data-buyuk-koyu" in temalar);
 ---
-<div class:list={["ekran", { "ekran--kucuk": kucuk, "ekran--dolu": dolu }]} data-sahne={ad}>
-  {/* Koyu görünümde açık zeminli ekran görüntüsü parlamasın; kâğıt çerçevesi kâğıt kalır (paket). */}
-  <div class:list={["ekran__resim", { "as-gorsel--yumusat": sahne.cerceve !== "kagit" }]}>
+<div class:list={["ekran", { "ekran--kucuk": kucuk, "ekran--dolu": dolu }]} data-sahne={ad} {...temalar}>
+  <div class:list={["ekran__resim", { "as-gorsel--yumusat": yumusat }]}>
     <Aygit tur={sahne.cerceve} kaydir={false} yatay>
-      <EkranResmi ad={ad} alt={sahne.alt} oncelikli={oncelikli} yatik={kucuk} dolu={dolu} />
+      <EkranResmi ad={ad} alt={sahne.alt} {...(oncelikli ? { ilkEkran: "yuksek" as const } : {})} yatik={kucuk} dolu={dolu} />
     </Aygit>
   </div>
   {

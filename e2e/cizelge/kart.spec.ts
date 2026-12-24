@@ -55,7 +55,7 @@ test("ilk ekranda ekran ve telefon: üst üste binmez, tabanları aynı hizada, 
     await page.goto("/tr/");
     const kutular = [];
     for (const tur of ["ekran", "telefon"]) {
-      const gorsel = page.locator(`.uclu .as-aygit--${tur} img`);
+      const gorsel = page.locator(`.uclu .as-aygit--${tur} img:visible`);
       await expect(gorsel).toBeVisible();
       expect(
         await gorsel.evaluate((g: HTMLImageElement) => g.decode().then(() => g.naturalWidth)),
