@@ -225,7 +225,17 @@
 /* Bilgisayarda sahnenin üstü alçaktır (ana.css): davet başlığın hemen altında durur. */
 @media (min-width: 60rem) and (hover: hover) and (pointer: fine) {
   .sahne {
-    margin-block-start: var(--as-bosluk-2);
+    margin-block-start: 0;
+  }
+
+  .sahne-davet,
+  .sahne .sahne-telefon-baslik.sahne-telefon-baslik h2 {
+    line-height: 1.2;
+  }
+
+  /* Davet 40rem'e sığar ama payı dardır: harf arası bir tutam sıkılır, geniş çizen sistemde de tek satır kalır. */
+  .sahne-davet {
+    letter-spacing: -0.01em;
   }
 
   .sahne > .sahne-ekran,

@@ -96,8 +96,9 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
 }
 
 /* Bilgisayarda alçak bir baş: başlık tek satır, altında söz ve düğme. İki sütun sahnenin sütunlarıdır: söz ekran
-   çerçevesinin, düğme telefonun sol kenarından başlar. Başlık kabın enine göre küçülür (24,6 em; her genişlikte tek
-   satır). Dokunmatikte gönderme kutusu yer ister, sütun kalır. */
+   çerçevesinin, düğme telefonun sol kenarından başlar (telefon yandayken; altındayken düğme sütunu dardır). Başlık
+   kabın enine göre küçülür (24,6 em). Yazıyı birkaç piksel geniş çizen sistemde de (Linux) başlık ve sözler tek
+   satırda kalsın diye kutularında pay bırakılır. Dokunmatikte gönderme kutusu yer ister, sütun kalır. */
 @media (min-width: 60rem) and (hover: hover) and (pointer: fine) {
   .as-bolum.ana-masa {
     padding-block-start: var(--as-bosluk-5);
@@ -111,7 +112,7 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
 
   .ana-ilk {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 18.75rem;
+    grid-template-columns: minmax(0, 1fr) 13rem;
     align-items: center;
     gap: 0 var(--as-bosluk-5);
   }
@@ -122,9 +123,9 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
     font-size: min(
       var(--as-boy-7),
       (min(100cqi, var(--as-sayfa)) - 2 * var(--as-kenar-boslugu)) /
-      24.9
+      25.6
     );
-    line-height: 1.08;
+    line-height: 1;
   }
 
   .ana-ilk :is(.as-giris, [data-guven]) {
@@ -132,7 +133,7 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
     max-width: 40rem;
     margin: 0;
     font-size: var(--as-boy-3);
-    line-height: 1.55;
+    line-height: 1.5;
   }
 
   .ana-ilk .ana-fare {
@@ -142,7 +143,14 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
 
   .ana-ilk .as-dugme {
     width: 100%;
-    min-height: 3rem;
+    min-height: 2.75rem;
     padding-block: var(--as-bosluk-1);
+  }
+}
+
+/* Telefon ekranın yanındayken (sahne-telefon.css) düğme sütunu telefonun sütunudur. */
+@media (min-width: 82.5rem) and (hover: hover) and (pointer: fine) {
+  .ana-ilk {
+    grid-template-columns: minmax(0, 1fr) 18.75rem;
   }
 }

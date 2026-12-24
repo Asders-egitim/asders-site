@@ -25,15 +25,16 @@
   }
 
   /* Dar sütunda satır arası biraz sıkı: sayfa kısalır, yazı boyu aynıdır. */
-  .ana-masa :is(.ozet p, .sahne-notlar li, .sahne-alt p, .sahne-telefon-soz),
+  .ana-masa :is(.ana-ilk-eylem p, .ozet p, .sahne-notlar li, .sahne-alt p, .sahne-telefon-soz),
+  .kapanis p,
   .ana-bolum :is(p, li, dd) {
     line-height: 1.35;
   }
 
   /* ------------------------------------------------ özet şeridi */
   .ozet {
-    margin-block-start: var(--as-bosluk-4);
-    padding-block: var(--as-bosluk-4) 0;
+    margin-block-start: var(--as-bosluk-3);
+    padding-block: var(--as-bosluk-3) 0;
   }
 
   .ozet-kap,
@@ -44,6 +45,11 @@
   .ozet-kutular li {
     gap: var(--as-bosluk-1);
     padding-block-start: var(--as-bosluk-2);
+  }
+
+  /* Bağlantı 44 px'tir; sözle arasına ayrıca boşluk konmaz. */
+  .ozet-kutular .ozet-baglar {
+    margin-block-start: calc(-1 * var(--as-bosluk-1));
   }
 
   .ozet-kurum {
@@ -59,10 +65,46 @@
     margin-block-end: 0;
   }
 
+  /* ------------------------------------------------ bölüm içi: başlık, giriş ve sütunlar tek aralıkta (16 px) */
+  .ana-kap,
+  .ana-izgara,
+  .ana-adimlar .as-adimlar {
+    gap: var(--as-bosluk-4);
+  }
+
+  .ana-kap h2 + p {
+    margin-block-start: var(--as-bosluk-2);
+  }
+
+  .ana-bolum .as-yigin {
+    --as-yigin-boslugu: var(--as-bosluk-3);
+  }
+
+  /* Kurucu notu soruların altına iner: başlığının altı (12 px) üstünden dar kalır. */
+  .ana-bolum .ana-kurucu > h2:not(:last-child) {
+    margin-block-end: 0;
+  }
+
+  .ana-gun .ekran {
+    gap: var(--as-bosluk-2);
+  }
+
+  .ana-sinirlar h3 {
+    margin-block-end: var(--as-bosluk-2);
+  }
+
+  .ana-liste li {
+    margin-block-end: var(--as-bosluk-1);
+  }
+
+  .kapanis .kapanis__ic {
+    row-gap: var(--as-bosluk-4);
+  }
+
   /* ------------------------------------------------ iki küçük kâğıt yan yana, öğretmeninki altında */
   .ana-kagitlar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--as-bosluk-5) var(--as-bosluk-4);
+    gap: var(--as-bosluk-4);
   }
 
   .ana-cikti:last-child {

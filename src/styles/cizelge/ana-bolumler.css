@@ -59,7 +59,7 @@
 
   .ana-adimlar .as-adimlar > li > p {
     grid-column: 1 / -1;
-    margin-block: var(--as-bosluk-2) 0;
+    margin-block: var(--as-bosluk-1) 0;
   }
 
   .ana-once {
