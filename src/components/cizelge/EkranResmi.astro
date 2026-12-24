@@ -13,17 +13,15 @@ import { ekranDosyasi, koyuDosyasi } from "../../lib/ekran-dosyasi";
 interface Props {
   ad: GorselAdi;
   alt: string;
-  /** İlk ekrandaki görüntü: açık teması beklemeden iner; "yuksek" ise iki temada da önceliklidir. */
-  ilkEkran?: "hemen" | "yuksek";
+  /** İlk ekrandaki görüntü: açık teması beklemeden iner, iki temada da önceliklidir. */
+  ilkEkran?: boolean;
   /** Dar ekranda da geniş (yatık) kırpım: küçük önizlemede dikey kırpım kartı uzatır. */
   yatik?: boolean;
   /** Geniş ekranda sütununu doldurur: 1:1'den büyük basılır, kopyalar genişliğe göre seçilir. */
   dolu?: boolean;
-  /** 1x/2x yerine genişliğe göre kopyalar (akışkan yer): dosya pikselleri ve `sizes`. */
-  akiskan?: { pikseller: readonly number[]; boylar: string };
 }
 
-const { ad, alt, ilkEkran, yatik = false, dolu = false, akiskan } = Astro.props;
+const { ad, alt, ilkEkran = false, yatik = false, dolu = false } = Astro.props;
 
 // Bazı sahnelerin tek kırpımı vardır (telefondaki PDF yalnız dar, öğretmen kâğıdı yalnız geniş).
 const [darAdi, genisAdi] = [`${ad}-dar`, `${ad}-genis`];
@@ -32,7 +30,6 @@ const genis = ekranDosyasi(genisAdi) ? genisAdi : darAdi;
 
 /** Sütun 1024 px'ten itibaren sayfanın 7/12'sidir (styles/cizelge/ic-genis.css): `dolu` görüntü 1, 1,5 ve 2 kat. */
 function yerlesim(en: number) {
-  if (akiskan) return akiskan;
   if (!dolu) return undefined;
   return { pikseller: [en, Math.round(en * 1.5), en * 2], boylar: `(min-width: 64rem) 54vw, ${en}px` };
 }
@@ -82,7 +79,7 @@ const DAR_EKRAN = "(max-width: 39.99rem)";
         height={g.boy}
         alt={alt}
         loading={ilkEkran && sira === 0 ? "eager" : "lazy"}
-        fetchpriority={ilkEkran === "yuksek" ? "high" : "auto"}
+        fetchpriority={ilkEkran ? "high" : "auto"}
         decoding="async"
       />
     </picture>

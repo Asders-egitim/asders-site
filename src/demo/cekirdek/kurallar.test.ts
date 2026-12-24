@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { birakmaSonucu } from "./birak";
-import { adimBul, gecmisKur, geriAl, ileriAl, kaydet } from "./gecmis";
-import { bosalt, dersBul, dizilmeyenSaat, engelBul, gozdeki, sabitle, yerlestir } from "./kurallar";
-import { ogretmenProgrami } from "./program";
+import { degisenler, gecmisKur, geriAl, kaydet } from "./gecmis";
+import { bosalt, dersBul, engelBul, gozdeki, sabitle, yerlestir } from "./kurallar";
+import { ogretmenBul, ogretmenProgrami } from "./program";
 import type { Durum, Yer } from "./tipler";
 import { bosBaslangiclar, bosNeden } from "./uygun";
 import { ornekHafta } from "./veri";
@@ -178,43 +178,29 @@ describe("geçmiş", () => {
     expect(geriAl(bos)).toBeNull();
   });
 
-  it("geri alınan adım ileri alınır; yeni adım ileri alınacakları siler", () => {
-    const iki = kaydet(kaydet(gecmisKur(ornekHafta), hafta(["A-KA-1", 1, 0])), hafta());
-    const geri = geriAl(iki);
-    expect(geri && ileriAl(geri)).toEqual(iki);
-    expect(ileriAl(iki)).toBeNull();
-    expect(geri && ileriAl(kaydet(geri, ornekHafta))).toBeNull();
-  });
-
-  it("adımın adı: dizildi, taşındı, sabitlendi, sabitlemesi kalktı", () => {
+  it("yeri değişen dersler yeni yerleriyle verilir; değişen yoksa boş", () => {
     const once = hafta(["A-KA-1", 1, 0], ["A-ZK-1", 2, 0]);
-    const sabit = sabitle(once, ["A-KA-1"], true);
-    expect(adimBul(ornekHafta, once)).toEqual({ tur: "dizildi", saat: 4 });
-    expect(adimBul(once, yerlestir(once, "A-KA-1", yer(3, 0)))).toMatchObject({
-      tur: "tasindi",
-      dersler: [{ id: "A-KA-1" }],
-    });
-    expect(adimBul(once, sabit)).toMatchObject({ tur: "sabitlendi", dersler: [{ id: "A-KA-1" }] });
-    expect(adimBul(sabit, once)).toMatchObject({ tur: "cozuldu", dersler: [{ id: "A-KA-1" }] });
-  });
-
-  it("dizilmeyen saat dizildikçe azalır", () => {
-    expect(dizilmeyenSaat(ornekHafta)).toBe(90);
-    expect(dizilmeyenSaat(hafta(["A-KA-1", 1, 0], ["B-HK-1", 1, 0]))).toBe(86);
+    const sonra = yerlestir(once, "A-KA-1", yer(1, 4));
+    expect(degisenler(once, sonra)).toEqual([dersBul(sonra, "A-KA-1")]);
+    expect(degisenler(once, once)).toEqual([]);
   });
 });
 
 describe("ogretmenProgrami", () => {
-  it("üç sınıftaki dersleri gün gün, saat sırasıyla verir; boş gün yazılmaz", () => {
+  it("bütün günler, dersler saat sırasıyla; gelmediği gün kapalı yazılır", () => {
     const d = hafta(["A-HK-1", 4, 4], ["B-HK-1", 4, 0], ["E-HK-1", 1, 2], ["A-KA-1", 0, 0]);
-    const ozet = ogretmenProgrami(d, "HK").map((g) => [
-      g.gun,
+    const ozet = ogretmenProgrami(d, "HK").map((g) =>
       g.dersler.map((x) => `${x.saat} ${x.sinif.id}`),
-    ]);
-    expect(ozet).toEqual([
-      [1, ["2 E"]],
-      [4, ["0 B", "4 A"]],
-    ]);
-    expect(ogretmenProgrami(ornekHafta, "HK")).toEqual([]);
+    );
+    expect(ozet).toEqual([[], ["2 E"], [], [], ["0 B", "4 A"], []]);
+    const kapali = (kod: string) =>
+      ogretmenProgrami(d, kod).flatMap((g) => (g.kapali ? [g.gun] : []));
+    expect(kapali("AU")).toEqual([0]);
+    expect(kapali("MÜ")).toEqual([4, 5]);
+  });
+
+  it("öğretmen kısa adıyla bulunur; bilinmeyen hatadır", () => {
+    expect(ogretmenBul(ornekHafta, "AU").ad).toBe("Ayşe Uçar");
+    expect(() => ogretmenBul(ornekHafta, "yok")).toThrow("bilinmeyen öğretmen: yok");
   });
 });

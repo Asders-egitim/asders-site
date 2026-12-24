@@ -3,7 +3,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
-const SAYFALAR = ["/tr/", "/tr/cizelge/", "/tr/cizelge/ozellikler/", "/tr/cizelge/yardim/"];
+const SAYFALAR = ["/tr/cizelge/", "/tr/cizelge/ozellikler/", "/tr/cizelge/yardim/"];
 const EKRANLAR = [
   ["1366", { width: 1366, height: 768 }],
   ["390", { width: 390, height: 844 }],
@@ -23,7 +23,7 @@ interface Yer {
 
 /** Sayfada görünen her görsel yeri (aygıt çerçevesi). */
 function yerler(page: Page): Promise<Yer[]> {
-  return page.locator("main :is(.ekran, .uclu) .as-aygit:visible").evaluateAll(async (aygitlar) => {
+  return page.locator("main .ekran .as-aygit:visible").evaluateAll(async (aygitlar) => {
     const sonuc = [];
     for (const aygit of aygitlar) {
       const hepsi = [...aygit.querySelectorAll("img")];
@@ -198,7 +198,6 @@ async function sonaKaydir(page: Page): Promise<void> {
 test("Büyüt o an görünen temanın görüntüsünü açar; bağlantı da değişir", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   for (const [yol, secici] of [
-    ["/tr/", ".uclu"],
     ["/tr/cizelge/ozellikler/", '.ekran[data-sahne="hafta"]'],
   ] as const) {
     await page.goto(yol);

@@ -1,10 +1,11 @@
 ---
 // Izgaranın bir saati: ders bu saatte başlıyorsa iki sütun kaplayan kartı, ikinci saatiyse örtülü göz.
-import { gozdeki, saatleri } from "../../../demo/cekirdek/kurallar";
-import type { Durum, Yer } from "../../../demo/cekirdek/tipler";
-import { BLOK } from "../../../demo/cekirdek/veri";
-import { basliklari } from "../../../demo/kimlik";
-import { demoTr as t } from "../../../i18n/tr/cizelge/demo";
+import { YARIM_HAFTA } from "../../demo/ayna-cizim";
+import { gozdeki, saatleri } from "../../demo/cekirdek/kurallar";
+import type { Durum, Yer } from "../../demo/cekirdek/tipler";
+import { BLOK } from "../../demo/cekirdek/veri";
+import { basliklari } from "../../demo/kimlik";
+import { demoTr as t } from "../../i18n/tr/cizelge/demo";
 
 interface Props {
   hafta: Durum;
@@ -23,12 +24,12 @@ const ders = kaplayan?.yer?.saat === yer.saat ? kaplayan : undefined;
   data-gun={yer.gun}
   data-saat={yer.saat}
   data-tek={yer.gun % 2 === 1 ? "" : undefined}
+  hidden={yer.gun >= YARIM_HAFTA}
   data-ortulu={kaplayan && !ders ? "" : undefined}
 >
-  <span class="cz-kart" data-renk={ders?.ogretmen.renk} hidden={!ders}>
+  <span class="cz-kart" data-renk={ders?.ogretmen.renk} data-ders={ders?.id ?? ""} hidden={!ders}>
     <b aria-hidden="true">{ders?.ogretmen.soyad}</b>
     <span aria-hidden="true">{ders && t.kisaltma(ders.ogretmen.brans)}</span>
   </span>
-  <span class="cz-igne" aria-hidden="true" hidden={!ders?.sabit}></span>
-  <span class="as-gorunmez">{ders && t.okuyucu.dersAdi(ders)}</span>
+  <span class="as-gorunmez">{t.okuyucu.gozAdi(yer, ders)}</span>
 </td>

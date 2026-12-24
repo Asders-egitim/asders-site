@@ -31,16 +31,18 @@ describe("i18n", () => {
 
   it("marka okulları da kapsar; ürün sözü kendi dar kapsamını yazar", () => {
     const { ana, altBilgi, semaAciklama } = ceviri("tr");
-    for (const soz of [ana.ilkEkran.baslik, ana.seoBaslik, altBilgi.imza, semaAciklama]) {
+    for (const soz of [ana.seoBaslik, altBilgi.imza, semaAciklama]) {
       expect(soz).toMatch(/okullar, kurslar ve dershaneler/i);
     }
-    expect(site.urunler[0]?.kapsam).toContain(okulKapsami);
+    expect(ana.ilkEkran.alt).toMatch(/kurslar, dershaneler ve okullar/i);
+    expect(ceviri("tr").cizelge.programTarifi).toContain(okulKapsami);
   });
 
   it("okulun kapsamı her yerde aynı cümledir; 25 sözcüğü geçen cümle ve yasak söz yok", () => {
     const hepsi = [...degerler(ceviri("tr")), ...site.urunler.flatMap(degerler)];
     const kapsam = hepsi.filter((m) => /okullar(da)? da? ?(kullan|uyar)/i.test(m));
-    expect(kapsam.length).toBeGreaterThanOrEqual(4);
+    // Ana sayfadaki ürün kartı kalktı (ADR 0014): cümle ürün sözlerinde, Yardım'da ve yapısal veridedir.
+    expect(kapsam.length).toBeGreaterThanOrEqual(3);
     for (const m of kapsam) expect(m).toContain(okulKapsami);
     for (const m of hepsi) {
       for (const cumle of m.split(/(?<=[.?!:])\s+/)) {
@@ -58,16 +60,6 @@ describe("i18n", () => {
 
   it("ürünün kısa adı tam adının içindedir", () => {
     for (const urun of site.urunler) expect(urun.ad).toContain(urun.kisaAd);
-  });
-
-  it("örnek hafta kural satırıyla tutar: Ayşe Uçar'ın dersi salı sütununda yok", () => {
-    const { dersler, satirlar, gunler } = ceviri("tr").ana.ornek;
-    expect(gunler[0]?.ad).toBe("Salı");
-    for (const satir of satirlar) {
-      expect(satir).toHaveLength(gunler.length);
-      for (const kimlik of satir) expect(Object.keys(dersler)).toContain(kimlik);
-      expect(dersler[satir[0] as keyof typeof dersler].ogretmen).not.toBe("Ayşe Uçar");
-    }
   });
 
   it("her ürünün bütün alanları dolu", () => {

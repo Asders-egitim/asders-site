@@ -44,7 +44,7 @@ const yumusat = sahne.cerceve !== "kagit" && !("data-buyuk-koyu" in temalar);
 <div class:list={["ekran", { "ekran--kucuk": kucuk, "ekran--dolu": dolu }]} data-sahne={ad} {...temalar}>
   <div class:list={["ekran__resim", { "as-gorsel--yumusat": yumusat }]}>
     <Aygit tur={sahne.cerceve} kaydir={false} yatay>
-      <EkranResmi ad={ad} alt={sahne.alt} {...(oncelikli ? { ilkEkran: "yuksek" as const } : {})} yatik={kucuk} dolu={dolu} />
+      <EkranResmi ad={ad} alt={sahne.alt} ilkEkran={oncelikli} yatik={kucuk} dolu={dolu} />
     </Aygit>
   </div>
   {

@@ -10,6 +10,9 @@ export const cerceve = {
     windowsIndir: "Windows için indir",
     linuxIndir: "Linux için indir",
     bizeYazin: "Bize yazın",
+    acilir: "Kurmadan, Chrome gibi bir tarayıcıda açılır.",
+    /** Dokunmatikte uygulama açılmaz: bilgisayara gönderilir; nedeni. */
+    dokunmatik: "Çizelge bilgisayar ekranı için yapıldı.",
   },
   /** Ürün sayfalarının kapanışındaki tek cümle. */
   kapanis: {

@@ -1,0 +1,141 @@
+/* Yandaki cihazların içi: öndekinin küçük canlı görünüşü. Kendi genişliğinin yüzdesiyle (`cqw`) çizilir; ölçeklenmez.
+   Bilgi taşımaz, düğmenin resmidir. */
+.ayna {
+  container: ayna / inline-size;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: inherit;
+  background: var(--cz-paper);
+  color: var(--cz-text);
+  font-family: var(--cz-yazi-dar);
+  line-height: 1.1;
+  overflow: clip;
+}
+
+.ayna > * {
+  font-size: 3cqw;
+}
+
+.ayna-ust,
+.ayna-serit {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  height: 1.875em;
+  padding-inline: 1em;
+  background: var(--cz-chrome);
+}
+
+.ayna-ust > b {
+  margin-inline-end: auto;
+}
+
+/* Sekmeler: yalnız izleri. */
+.ayna-ust > i {
+  width: 3em;
+  height: 0.375em;
+  border-radius: 1em;
+  background: var(--cz-line);
+}
+
+.ayna-serit {
+  gap: 0.375em;
+  background: var(--cz-chrome-2);
+}
+
+.ayna-serit::before {
+  content: "";
+  width: 0.625em;
+  height: 0.625em;
+  border-radius: 999px;
+  background: var(--cz-ok);
+}
+
+.ayna-serit > i {
+  width: 5em;
+  height: 1.25em;
+  margin-inline-start: auto;
+  border-radius: 0.25em;
+  background: var(--cz-accent);
+}
+
+.ayna-izgara {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 3.5fr repeat(21, 1fr);
+  grid-template-rows: 1.5em repeat(3, minmax(0, 1fr));
+  gap: 1px;
+}
+
+.ayna-izgara[data-ayna-gun="1"] {
+  grid-template-columns: 2fr repeat(7, 1fr);
+}
+
+.ayna-izgara > span {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  box-shadow: 0 0 0 1px var(--cz-hairline);
+}
+
+.ayna-izgara > .ayna-kose {
+  background: var(--cz-chrome);
+}
+
+.ayna-izgara > .ayna-gunu {
+  grid-column: span 7;
+  background: var(--cz-chrome);
+  font-weight: 700;
+}
+
+.ayna-izgara > .ayna-sinif {
+  font-weight: 700;
+  text-align: center;
+}
+
+.ayna-izgara > .ayna-goz {
+  overflow: hidden;
+  font-weight: 700;
+}
+
+.ayna-izgara > .ayna-goz[data-ilk] {
+  box-shadow:
+    -1px 0 var(--cz-day-edge),
+    0 0 0 1px var(--cz-hairline);
+}
+
+.ayna-izgara > .ayna-goz:not([data-ders=""]) {
+  grid-column: span 2;
+  border-radius: 0.25em;
+  background: var(--cz-renk);
+  color: var(--cz-on-color);
+}
+
+.ayna-izgara > .ayna-goz[data-ortulu] {
+  display: none;
+}
+
+.ayna-goz[data-elde] {
+  outline: 0.1875em dashed var(--cz-text);
+  outline-offset: -0.1875em;
+}
+
+/* Telefonun küçüğü: üstte tek gün, altta öğretmenin haftası. */
+.kucuk--telefon .ayna > * {
+  font-size: 5.2cqw;
+}
+
+.kucuk--telefon .ayna-izgara {
+  flex: 0 0 38%;
+}
+
+.kucuk--telefon .ayna-ust > i,
+.kucuk--telefon .ayna-serit > i {
+  display: none;
+}
+
+.kucuk--telefon .kisi {
+  font-family: var(--cz-yazi);
+}

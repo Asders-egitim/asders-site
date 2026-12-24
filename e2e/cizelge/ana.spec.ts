@@ -39,9 +39,7 @@ test.describe("geniş ekran", () => {
     await page.goto("/tr/cizelge/");
     await indirmeGorunumu(page);
     // İlk ekran ve üç adımın altı; öbürleri sayfanın gerisinde.
-    await expect(
-      page.locator(".ana-ilk").getByRole("link", { name: "Tarayıcıda aç" }),
-    ).toBeVisible();
+    await expect(page.locator(".ilk").getByRole("link", { name: "Tarayıcıda aç" })).toBeVisible();
     await expect(
       page.locator(".ana-adimlar").getByRole("link", { name: "Tarayıcıda aç" }),
     ).toBeVisible();
@@ -49,18 +47,14 @@ test.describe("geniş ekran", () => {
     await expect(page.getByRole("link", { name: "Mac için bilgi" })).toHaveCount(0);
   });
 
-  test("ilk ekranda kısa deneme satırı ve fiyat bağlantısı; tam koşul örneğin altındaki özet şeridinde", async ({
+  test("ilk ekranda tek eylem; deneme ve ücret sahnenin altındaki özet kutularında", async ({
     page,
   }) => {
     await page.goto("/tr/cizelge/");
-    const satir = page.locator("[data-guven]");
-    await expect(satir).toHaveText(
-      "7 gün deneme, bilgilerinizi girince başlar; sonrası ücretli. Lisans ve ücret",
-      { useInnerText: true },
-    );
     // Aynı eylem ilk ekranda bir kez durur.
     await expect(page.locator("header .as-ustbilgi__eylem")).toBeHidden();
-    await expect(satir.getByRole("link")).toHaveAttribute("href", "/tr/cizelge/lisans/");
+    await expect(page.locator(".ilk a:visible")).toHaveText(["Tarayıcıda aç"]);
+    await expect(page.locator(".ilk")).not.toContainText("yayında değil");
     const kutular = page.locator(".ozet-kutular > li");
     await expect(kutular).toHaveCount(3);
     await expect(kutular.nth(0)).toContainText("okullar da kullanabilir");
@@ -97,12 +91,12 @@ test.describe("geniş ekran", () => {
       await page.setViewportSize({ width: en, height: 900 });
       await page.goto("/tr/cizelge/");
       await page.evaluate(() => document.fonts.ready);
-      const kusurlar = await page.locator("main > section, .ozet").evaluateAll((bolumler) =>
+      const kusurlar = await page.locator("main > section").evaluateAll((bolumler) =>
         bolumler.flatMap((b) => {
           const yazilar = [...b.querySelectorAll("h2, h3, p, li, summary, a.as-dugme")].filter(
             (e) =>
               e.getClientRects().length > 0 &&
-              !e.closest(".as-gorunmez, .cz, dialog, .sahne, details:not([open]) > :not(summary)"),
+              !e.closest(".as-gorunmez, dialog, .sahne, details:not([open]) > :not(summary)"),
           );
           return [...b.querySelectorAll("h2, h3")]
             .filter((h) => yazilar.includes(h))
@@ -161,9 +155,9 @@ test.describe("geniş ekran", () => {
     await page.goto("/tr/cizelge/");
     // İlk ekran sahnenin kabındadır (sahne.spec.ts). Gövdede her bölümün ilk başlığı tek hizada;
     // yan sütundaki ikinci başlıklar kendi sütununda durur.
-    const kenarlar = await page.locator("main > section:not(.ana-masa)").evaluateAll((b) =>
+    const kenarlar = await page.locator("main > section:not(.ilk)").evaluateAll((b) =>
       b.map((bolum) => {
-        const h = bolum.querySelector("h2");
+        const h = bolum.querySelector("h2:not(.as-gorunmez)");
         const alan = document.createRange();
         alan.selectNodeContents(h as Element);
         return Math.round(alan.getBoundingClientRect().left);
@@ -248,11 +242,11 @@ for (const [width, height] of [
   test.describe(`telefon ${width}x${height}`, () => {
     test.use({ viewport: { width, height }, isMobile: true, hasTouch: true });
 
-    test("başlık ve ücret cümlesi ilk ekranda tam", async ({ page }) => {
+    test("başlık ve telefonun şeridi ilk ekranda tam", async ({ page }) => {
       await page.goto("/tr/cizelge/");
       await page.evaluate(() => document.fonts.ready);
-      await expect(page.locator(".ana-ilk h1")).toBeInViewport({ ratio: 1 });
-      await expect(page.locator("[data-guven]")).toBeInViewport({ ratio: 1 });
+      await expect(page.locator(".ilk h1")).toBeInViewport({ ratio: 1 });
+      await expect(page.locator(".cz-serit")).toBeInViewport({ ratio: 1 });
     });
 
     test("paylaşım penceresi yoksa üç yol ve elle yazılacak adres görünür", async ({ page }) => {
@@ -260,7 +254,7 @@ for (const [width, height] of [
         Object.defineProperty(navigator, "share", { get: () => undefined });
       });
       await page.goto("/tr/cizelge/");
-      const kutu = page.locator(".ana-ilk [data-gonder]");
+      const kutu = page.locator(".ilk [data-gonder]");
       await expect(kutu).toContainText("ya da bilgisayarınızda asders.net/tr/cizelge yazın");
       await gonder(page).first().click();
       const yollar = kutu.getByRole("group", { name: "Gönderme yolu" });
@@ -283,7 +277,7 @@ for (const [ad, viewport] of [
       await page.goto("/tr/cizelge/");
       // Sayfada en çok iki kez: ilk ekran ve kapanış.
       await expect(gonder(page)).toHaveCount(2);
-      for (const yer of [".ana-ilk", ".kapanis"]) {
+      for (const yer of [".ilk", ".kapanis"]) {
         await expect(
           page.locator(yer).getByRole("button", { name: "Bağlantıyı kendinize gönderin" }),
         ).toBeVisible();
@@ -307,7 +301,7 @@ test.describe("telefonda uzunluk", () => {
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
       8500,
     );
-    await expect(page.locator(".ana-ilk [data-gonder]")).toHaveAttribute(
+    await expect(page.locator(".ilk [data-gonder]")).toHaveAttribute(
       "data-metin",
       "ASDers Çizelge haftalık ders programını dizer; öğretmenin gelemediği saate ders koymaz. 7 gün denenir. Bilgisayarda açın: https://asders.net/tr/cizelge/",
     );

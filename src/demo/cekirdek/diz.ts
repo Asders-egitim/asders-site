@@ -2,7 +2,7 @@
 // verilen sırayla, o an en uygun yere konur. Yalnız bu küçük örnek için yeterlidir; ürünün motoru değildir.
 import { bosalt, engelBul, gozdeki, yerlestir } from "./kurallar";
 import type { Ders, Durum, Yer } from "./tipler";
-import { BASLANGICLAR, HAFIF_GUN } from "./veri";
+import { BASLANGICLAR, HAFIF_GUN, ornekHafta } from "./veri";
 
 const SON_BLOK = BASLANGICLAR.at(-1);
 
@@ -37,3 +37,14 @@ export function diz(durum: Durum): Durum | null {
   }
   return hafta;
 }
+
+function dizili(): Durum {
+  const hafta = diz(ornekHafta);
+  if (!hafta) {
+    throw new Error("örnek hafta dizilemiyor");
+  }
+  return hafta;
+}
+
+/** Sayfanın açıldığı hafta. Sunucu da betik de bundan başlar: dizme belirlenimcidir, ikisi birebir aynıdır. */
+export const baslangicHaftasi: Durum = dizili();

@@ -1,4 +1,4 @@
-// Izgarada görünen günler: en geniş çerçevede bütün hafta, sonra yarım hafta, darda tek gün. Kaç gün görüneceğini CSS söyler
+// Izgarada görünen günler: ekranda ve tablette yarım hafta, telefonda tek gün. Kaç gün görüneceğini CSS söyler
 // (`--cz-gun`, kap sorgusu); betik yalnız okur, günleri gösterir ve sayfayı çevirir.
 import { demoTr } from "../i18n/tr/cizelge/demo";
 import { gunGorunur, ortulu, parca, type Sahne, yaz } from "./sahne";
@@ -44,6 +44,7 @@ export function duragiTasi(sahne: Sahne): void {
 
 /** Verilen günü içeren sayfayı gösterir. */
 export function gunuGoster(sahne: Sahne, gun: number): void {
+  sahne.gun = gun;
   sahne.ilkGun = Math.floor(gun / sahne.gunAdedi) * sahne.gunAdedi;
   yaz(parca(sahne, "aralik"), demoTr.uygulama.aralik(sahne.ilkGun, sonGun(sahne)));
   oklariYaz(sahne);
@@ -61,16 +62,17 @@ export function sayfaCevir(sahne: Sahne, yon: -1 | 1): boolean {
   return true;
 }
 
-/** Çerçevenin genişliği değişince görünüm yeniden seçilir; görünen ilk gün ekranda kalır. */
+/** Kasa değişince (öne alma, pencere) görünüm yeniden seçilir; son bakılan gün ekranda kalır. */
+export function gorunumuUydur(sahne: Sahne): void {
+  const adet = Number(getComputedStyle(sahne.ekran).getPropertyValue("--cz-gun")) || 3;
+  if (adet !== sahne.gunAdedi) {
+    sahne.gunAdedi = adet;
+    gunuGoster(sahne, sahne.gun);
+  }
+}
+
 export function gorunumuIzle(sahne: Sahne): void {
-  const bak = (): void => {
-    const adet = Number(getComputedStyle(sahne.ekran).getPropertyValue("--cz-gun")) || 3;
-    if (adet !== sahne.gunAdedi) {
-      sahne.gunAdedi = adet;
-      gunuGoster(sahne, sahne.ilkGun);
-    }
-  };
-  new ResizeObserver(bak).observe(sahne.ekran);
+  new ResizeObserver(() => gorunumuUydur(sahne)).observe(sahne.ekran);
   gunuGoster(sahne, 0);
-  bak();
+  gorunumuUydur(sahne);
 }

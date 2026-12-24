@@ -1,0 +1,136 @@
+/* Sahnenin yandaki cihazları: kasa, yer, ad ve üstüne gelince kalkma. Genişliğe göre boyları sahne.css'tedir (bundan
+   sonra yüklenir). */
+.kucuk {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  grid-row: 1;
+  flex-direction: column;
+  align-items: center;
+  width: min(100% + var(--binme), 17rem);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--as-metin);
+  font: inherit;
+  cursor: pointer;
+}
+
+.kucuk:disabled {
+  cursor: default;
+}
+
+/* Solda tablet, sağda telefon; öne geçenin yerini bilgisayar alır. */
+.kucuk,
+.sahne[data-onde="tablet"] .kucuk--ekran {
+  grid-column: 1;
+  justify-self: end;
+  margin-inline: 0 calc(-1 * var(--binme));
+}
+
+.kucuk--telefon,
+.sahne[data-onde="telefon"] .kucuk--ekran {
+  grid-column: 3;
+  justify-self: start;
+  margin-inline: calc(-1 * var(--binme)) 0;
+}
+
+.kucuk-kasa {
+  position: relative;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  text-align: start;
+  padding: 0.375rem;
+  border: 1px solid var(--as-cerceve-cizgi);
+  border-radius: 0.75rem;
+  background: var(--kasa-rengi);
+  box-shadow: var(--as-kot-4);
+  transition: translate var(--as-sure) var(--as-yay);
+}
+
+.kucuk-kasa > .ayna {
+  border-radius: 0.4375rem;
+}
+
+.kucuk--ekran .kucuk-kasa {
+  aspect-ratio: 16 / 10;
+}
+
+.kucuk-ayak {
+  --ayak: 1.25rem;
+}
+
+.kucuk--telefon {
+  width: min(100% + var(--binme), 9.75rem);
+}
+
+.kucuk--telefon .kucuk-kasa {
+  aspect-ratio: 9 / 18.5;
+  padding: 0.875rem 0.3125rem 0.3125rem;
+  border-radius: 1.25rem;
+}
+
+.kucuk--telefon .kucuk-kasa > .ayna {
+  border-radius: 0.375rem 0.375rem 0.9375rem 0.9375rem;
+}
+
+/* Çentik: küçük bir hap. */
+.kucuk--telefon .kucuk-kasa::before,
+.on-kasa::before {
+  content: "";
+  position: absolute;
+  top: 0.3125rem;
+  left: 50%;
+  width: 28%;
+  height: 0.3125rem;
+  border-radius: 999px;
+  background: var(--as-cizgi-koyu);
+  translate: -50%;
+}
+
+.on-kasa::before {
+  display: var(--centik-hali, none);
+  top: 0.5625rem;
+  width: 5rem;
+  height: 0.5rem;
+}
+
+.kucuk-ad {
+  position: absolute;
+  inset-block-start: 100%;
+  padding-block-start: 0.375rem;
+  font-size: var(--as-boy-3);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.sahne:not([data-hazir]) .kucuk-ad {
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .kucuk:not(:disabled):hover .kucuk-kasa {
+    translate: 0 -0.375rem;
+  }
+}
+
+.kucuk:focus-visible {
+  outline: none;
+}
+
+.kucuk:focus-visible .kucuk-kasa {
+  outline: 3px solid var(--as-vurgu);
+  outline-offset: 3px;
+}
+
+/* Öndeki cihazın küçüğü çizilmez. */
+.sahne[data-onde="ekran"] .kucuk--ekran,
+.sahne[data-onde="tablet"] .kucuk--tablet,
+.sahne[data-onde="telefon"] .kucuk--telefon {
+  display: none;
+}

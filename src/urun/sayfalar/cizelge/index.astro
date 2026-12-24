@@ -1,14 +1,14 @@
 ---
 import Adimlar from "../../../components/cizelge/ana/Adimlar.astro";
 import GunDegisti from "../../../components/cizelge/ana/GunDegisti.astro";
-import IlkEkran from "../../../components/cizelge/ana/IlkEkran.astro";
 import Kagitlar from "../../../components/cizelge/ana/Kagitlar.astro";
 import Kurucu from "../../../components/cizelge/ana/Kurucu.astro";
-import Sahne from "../../../components/cizelge/ana/Sahne.astro";
 import SahneOzet from "../../../components/cizelge/ana/SahneOzet.astro";
 import Sinirlar from "../../../components/cizelge/ana/Sinirlar.astro";
 import Sorular from "../../../components/cizelge/ana/Sorular.astro";
+import TarayicidaAc from "../../../components/cizelge/ana/TarayicidaAc.astro";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
+import IlkEkran from "../../../components/sahne/IlkEkran.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { jsonLd, sayfaUrl, tamBaslik, urunDugumu } from "../../../lib/seo";
@@ -42,11 +42,10 @@ const veri = jsonLd({
 });
 ---
 <CizelgeTaban dil={dil} yol={YOL} baslik={a.seoBaslik} aciklama={a.seoAciklama} jsonLdVeri={veri} genis>
-  <section class="as-bolum as-bolum--masa ana-masa">
-    <IlkEkran dil={dil} />
-    <Sahne />
-    <SahneOzet dil={dil} />
-  </section>
+  <IlkEkran baslik={a.ilkEkran.baslik} alt={a.ilkEkran.alt}>
+    <TarayicidaAc dil={dil} birincil />
+  </IlkEkran>
+  <SahneOzet dil={dil} />
   <Adimlar dil={dil} />
   <GunDegisti dil={dil} />
   <Kagitlar dil={dil} />

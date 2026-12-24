@@ -8,17 +8,8 @@ export const ana = {
   seoAciklama:
     "ASDers Çizelge; kurs, dershane ve etüt merkezinin ders programını dizer. Bir öğretmeni aynı saatte iki sınıfa koymaz. 7 gün deneyin, hesap gerekmez.",
   ilkEkran: {
-    baslik: "Dershane ve kurs programını ASDers Çizelge dizsin",
-    /** Geniş ekranda tek satırdır (en çok 80 harf); denemenin sözü de öyle. */
-    alt: "Öğretmenlerin gelemediği saatleri yazın; kimse aynı saatte iki sınıfa konmaz.",
-    /** Bilgisayarda düğmenin yanında durur: deneme ne zaman başlar, sonrası ne. */
-    guven: "7 gün deneme, bilgilerinizi girince başlar; sonrası ücretli.",
-    /** Dokunmatikte uygulama açılmaz: bilgisayara gönderilir. */
-    guvenDokunma:
-      "Bilgisayarda 7 gün deneyin; hesap ve kart gerekmez. Sonrası yıllık, ücretli lisans.",
-    fiyat: "Lisans ve ücret",
-    acilir: "Kurmadan, Chrome gibi bir tarayıcıda açılır.",
-    telefon: "Çizelge bilgisayar ekranı için yapıldı.",
+    baslik: "Dershane ve kurs programını Çizelge dizsin.",
+    alt: "Kimse aynı saatte iki sınıfa konmaz.",
   },
   /** Örneğin hemen altı: üç özet kutu, sürüm notu ve kurum türüne göre altı kısa yanıt. */
   ornekOzet: {

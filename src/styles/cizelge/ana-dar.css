@@ -1,47 +1,14 @@
 /* Telefonda (40rem'den dar) ürün ana sayfası kısa durur: tekrar eden cümle bir kez yazar, uzun parçalar düğmeyle
    açılır (paketin Acilir parçası: sayfa içi arama ve çapa bölümü açar), kâğıtlar yan yana gelir. Bilgi silinmez. */
 @media (max-width: 39.99rem) {
-  /* ------------------------------------------------ ilk ekran: "Programı diz" ilk ekranda kalsın */
-  .ana-ilk .ana-dokunma {
-    gap: var(--as-bosluk-2);
-  }
-
-  .ana-ilk .as-gonder__dugme {
-    min-height: 3rem;
-    padding: var(--as-bosluk-1) var(--as-bosluk-2);
-    font-size: var(--as-boy-3);
-  }
-
-  .sahne {
-    row-gap: var(--as-bosluk-2);
-  }
-
-  /* Davet ile ekran çerçevesi yapışmaz (12 px). */
-  .sahne .sahne-davet {
-    margin-block-end: var(--as-bosluk-1);
-  }
-
-  .sahne-kurallar {
-    gap: var(--as-bosluk-1);
-  }
-
-  .sahne .sahne-telefon-baslik {
-    gap: var(--as-bosluk-1);
-  }
-
   /* Dar sütunda satır arası biraz sıkı: sayfa kısalır, yazı boyu aynıdır. */
-  .ana-masa :is(.ana-ilk-eylem p, .ozet p, .sahne-notlar li, .sahne-alt p, .sahne-telefon-soz),
+  .ozet p,
   .kapanis p,
   .ana-bolum :is(p, li, dd) {
     line-height: 1.35;
   }
 
   /* ------------------------------------------------ özet şeridi */
-  .ozet {
-    margin-block-start: var(--as-bosluk-3);
-    padding-block: var(--as-bosluk-3) 0;
-  }
-
   .ozet-kap,
   .ozet .ozet-kutular {
     gap: var(--as-bosluk-4);

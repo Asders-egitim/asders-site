@@ -63,9 +63,9 @@
   top: 0;
   right: 0.125rem;
   font-family: var(--cz-yazi);
-  font-size: min(calc(1.1538 * var(--cz-rem)), 1.375rem);
+  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.1;
 }
 
 /* Koyu temada halka açık renktir; açık ders renginde de seçilsin diye içine ince koyu bir çizgi gelir. */
@@ -136,17 +136,17 @@
 }
 
 @media (hover: hover) {
-  .sahne[data-dizildi]:not([data-tutuyor]) .cz-izgara td:hover > .cz-kart {
+  .sahne:not([data-tutuyor]) .cz-izgara td:hover > .cz-kart {
     outline: 2px solid var(--cz-accent);
     outline-offset: 0;
   }
 
   /* Üstünde durulan sınıfın satırı (uygulamadaki gibi). */
-  .sahne[data-dizildi]:not([data-tutuyor]) .cz-izgara tbody tr:hover > :is(th, td:not(.cz-ara)) {
+  .sahne:not([data-tutuyor]) .cz-izgara tbody tr:hover > :is(th, td:not(.cz-ara)) {
     background-color: var(--cz-accent-bg);
   }
 
-  .sahne[data-dizildi]:not([data-tutuyor]) .cz-izgara tbody tr:hover > th {
+  .sahne:not([data-tutuyor]) .cz-izgara tbody tr:hover > th {
     color: var(--cz-accent);
   }
 }

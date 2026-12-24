@@ -5,7 +5,7 @@ import { demoTr } from "../i18n/tr/cizelge/demo";
 import { gozdeki } from "./cekirdek/kurallar";
 import { cubuguTazele } from "./cubuk";
 import { sayfaCevir } from "./gunler";
-import { dizildiMi, type Goz, ogeninGozu, parca, type Sahne } from "./sahne";
+import { type Goz, ogeninGozu, parca, type Sahne } from "./sahne";
 import { birak, gunDegisti, hedefle, tut, tutulanDers, vazgec } from "./tasima";
 
 /** Bundan küçük kayma tıklamadır. */
@@ -174,7 +174,7 @@ function kaymayiBagla(sahne: Sahne): (olay: PointerEvent, suruklendi: boolean) =
   let basilan: { goz: Goz; isaretci: number; x: number; y: number } | null = null;
   sahne.ekran.addEventListener("pointerdown", (olay) => {
     const goz = ogeninGozu(sahne, olay.target);
-    const fare = olay.button === 0 && olay.pointerType !== "touch" && dizildiMi(sahne);
+    const fare = olay.button === 0 && olay.pointerType !== "touch";
     basilan =
       goz && fare ? { goz, isaretci: olay.pointerId, x: olay.clientX, y: olay.clientY } : null;
   });
@@ -225,7 +225,7 @@ export function surukleyiBagla(sahne: Sahne): () => boolean {
 
   window.addEventListener("pointerdown", () => (yut = false), { capture: true });
   sahne.ekran.addEventListener("pointerdown", (olay) => {
-    s = dizildiMi(sahne) ? yeni(sahne, olay) : null;
+    s = yeni(sahne, olay);
   });
   window.addEventListener("pointermove", (olay) => {
     if (s?.isaretci === olay.pointerId && !kipirdadi(sahne, s, olay)) {

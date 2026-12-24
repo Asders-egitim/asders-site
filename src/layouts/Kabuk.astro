@@ -1,10 +1,9 @@
 ---
 // Ortak kabuk: <head> (yazı ön yüklemesi, simgeler, Seo), atlama bağlantısı, içerik ve tek alt bilgi.
 // ASDers sayfaları (Taban) ve ürün sayfaları (CizelgeTaban) bunu sarar; her sarmal kendi stilini ve üst
-// bilgisini verir. Koyu görünüm: erken betik burada, düğme alt bilgide (üst bilgidekini sarmallar koyar).
+// bilgisini verir. Koyu görünüm: erken betik burada, düğmeyi üst bilgiye sarmallar koyar.
 // Satır içi script/stil yoktur (CSP).
 import AltBilgi from "@asders/tarz/astro/AltBilgi.astro";
-import TemaDugmesi from "@asders/tarz/astro/TemaDugmesi.astro";
 import temaErken from "@asders/tarz/js/tema-erken.js?url";
 import sansYolu from "@asders/tarz/yazi/ibm-plex-sans-latin-wght-normal.woff2?url";
 import sansTurkceYolu from "@asders/tarz/yazi/ibm-plex-sans-turkce-wght-normal.woff2?url";
@@ -63,7 +62,6 @@ const fontlar = [serifYolu, serifTurkceYolu, serifKalinYolu, sansYolu, sansTurkc
       sutunlar={altBilgiSutunlari(dil, cizelgeAcik)}
       baski={{ adres: `${site.alanAdi}${Astro.url.pathname}`, eposta }}
     >
-      <TemaDugmesi slot="tema" />
       <Fragment slot="imza">
         {t.altBilgi.imza}
         {urun && <span class="imza-satiri">{t.altBilgi.eskiAd}</span>}

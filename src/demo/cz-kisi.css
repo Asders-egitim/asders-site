@@ -1,0 +1,99 @@
+/* Bir öğretmenin haftası: telefonda ızgaranın altında, küçük telefonda aynısı küçük. Bütün ölçüler `em`dir: boyu kabın
+   yazı boyu belirler. */
+.cz-kisi {
+  display: none;
+  flex: 1;
+  background: var(--cz-paper);
+  font-size: 1rem;
+}
+
+@container cz (max-width: 37.99rem) {
+  .cz-kisi {
+    display: flex;
+  }
+}
+
+.kisi {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 0.1875em;
+  padding: 0.5em 0.625em;
+  color: var(--cz-text);
+  line-height: 1.2;
+}
+
+.kisi-bas {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.5em;
+  padding-block-end: 0.125em;
+}
+
+.kisi-kod {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 2.375em;
+  height: 2.375em;
+  border-radius: 0.375em;
+  background: var(--cz-renk);
+  color: var(--cz-on-color);
+  font-weight: 700;
+}
+
+.kisi-ad {
+  font-size: 1.1875em;
+  font-weight: 700;
+}
+
+.kisi-brans {
+  color: var(--cz-muted);
+}
+
+.kisi-gun {
+  display: grid;
+  grid-template-columns: 2.5em minmax(0, 1fr);
+  align-items: center;
+}
+
+.kisi-gun-adi {
+  color: var(--cz-muted);
+  font-weight: 600;
+}
+
+.kisi-dersler {
+  display: flex;
+  gap: 0.25em;
+  min-height: 1.5em;
+  align-items: center;
+  color: var(--cz-muted);
+  font-family: var(--cz-yazi-dar);
+}
+
+.kisi-dersler[data-kapali] {
+  padding-inline: 0.5em;
+  border-radius: 0.25em;
+  background: repeating-linear-gradient(
+      135deg,
+      transparent 0 4px,
+      color-mix(in srgb, var(--cz-line-dark) 30%, transparent) 4px 6px
+    )
+    var(--cz-paper-sunk);
+  color: var(--cz-text);
+}
+
+.kisi-dersler > span {
+  padding: 0.125em 0.4375em;
+  border-radius: 0.25em;
+  background: var(--cz-renk);
+  color: var(--cz-on-color);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.kisi-dersler > [data-elde] {
+  outline: 0.125em dashed var(--cz-text);
+}

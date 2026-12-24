@@ -1,5 +1,5 @@
-// Kapalı hâlin sızıntı denetimi (ADR 0011): ürün sayfaları üretilmediği gibi ürün görselleri, canlı örneğin
-// betiği ve stili, ürün eklerinin betiği de derlemeye girmez. Açık hâl karşı örnektir: aynı denetim orada
+// Kapalı hâlin sızıntı denetimi (ADR 0011): ürün sayfaları üretilmediği gibi ürün görselleri ve ürün
+// eklerinin betiği de derlemeye girmez. Açık hâl karşı örnektir: aynı denetim orada
 // bulduğu için kapalı hâlde boş dönmesi anlamlıdır.
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
@@ -29,9 +29,10 @@ function ekranKokenliler(klasor: string): string[] {
   });
 }
 
-/** Yalnız ürün sayfalarında ya da ürün eklerinde bulunan izler (canlı örnek, süzme, konu alanları). */
+/** Yalnız ürün sayfalarında ya da ürün eklerinde bulunan izler (süzme, konu alanları, ürün adresleri). Cihaz sahnesi
+ * kapalı hâlde de ana sayfadadır (ADR 0014). */
 const URUN_IZLERI =
-  /data-demo|demo-ders|demo-kume|data-suz|data-gonder(?!iliyor)|takildim|iletisim-konu|cizelge\.asders\.net|\/tr\/(cizelge|rehber)/;
+  /data-suz|data-gonder(?!iliyor)|takildim|iletisim-konu|cizelge\.asders\.net|\/tr\/(cizelge|rehber)/;
 
 const izTasiyanlar = (klasor: string): string[] =>
   metinDosyalari(klasor)
@@ -60,7 +61,7 @@ describe("kapalı hâl sızdırmaz", () => {
     expect(ekranKokenliler(kapali)).toEqual([]);
   });
 
-  it("canlı örneğin ve ürün eklerinin betiği, stili ve izi yok", () => {
+  it("ürün eklerinin betiği, stili, ürün adresi ve izi yok", () => {
     expect(izTasiyanlar(kapali)).toEqual([]);
   });
 

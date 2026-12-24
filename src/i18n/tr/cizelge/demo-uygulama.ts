@@ -1,7 +1,6 @@
 // Canlı önizlemenin çerçevesinin içindeki sözler: ASDers Çizelge'nin Program ekranında yazdığı gibidir (ADR 0009).
 // Beklenen kalıplar e2e/cizelge/gercek.json'dadır, demo.test.ts karşılaştırır.
 import type { Birakma } from "../../../demo/cekirdek/birak";
-import type { Adim } from "../../../demo/cekirdek/gecmis";
 import type { Ders, Engel, Yer } from "../../../demo/cekirdek/tipler";
 import type { BosNeden } from "../../../demo/cekirdek/uygun";
 
@@ -24,7 +23,7 @@ const ziller: readonly (readonly [bas: string, son: string])[] = [
   ["16:10", "16:55"],
 ];
 /** İlk saatin başından son saatin sonuna: "10:00–11:40". */
-export const zil = (ilk: number, son: number): string =>
+const zil = (ilk: number, son: number): string =>
   `${ziller[ilk]?.[0] ?? ""}–${ziller[son]?.[1] ?? ""}`;
 
 export const gunAdi = (gun: number): string => gunler[gun] ?? "";
@@ -71,9 +70,9 @@ function bosSozu({ ogretmen }: Ders, neden: BosNeden | null): string {
   }
 }
 
-/** Satırdaki sarı işaretler ne demek: "HK, ⇄: yer değişir, sorar". */
+/** Satırdaki sarı işaretler ne demek: "HK, ⇄: yer değişir". */
 const isaretEki = (harfler: readonly string[]): string =>
-  harfler.length > 0 ? ` · ${harfler.slice(0, 2).join(", ")}: yer değişir, sorar` : "";
+  harfler.length > 0 ? ` · ${harfler.slice(0, 2).join(", ")}: yer değişir` : "";
 
 /** En çok üç saat adıyla: "Çar 3, Per 5, Per 6…". */
 const saatListesi = (yerler: readonly Yer[]): string =>
@@ -82,59 +81,20 @@ const saatListesi = (yerler: readonly Yer[]): string =>
     .map(({ gun, saat }) => `${gunlerKisa[gun] ?? ""} ${saat + 1}`)
     .join(", ")}${yerler.length > 3 ? "…" : ""}`;
 
-const sabitAdimi = (saat: number, sabit: boolean): string =>
-  sabit ? `${saat} saat sabitlendi` : `${saat} saatin sabitlemesi kaldırıldı`;
-
-/** Geri alınca ne olduğu. */
-function geriAlindi(adim: Adim): string {
-  if (adim.tur === "dizildi") {
-    return `${adim.saat} saat haftadan çıktı`;
-  }
-  const [ilk, ikinci] = adim.dersler;
-  if (adim.tur === "tasindi") {
-    return ilk && !ikinci ? `${kodluAd(ilk)} eski yerine döndü` : "Dersler eski yerine döndü";
-  }
-  return sabitAdimi(adim.dersler.length * 2, adim.tur === "cozuldu");
-}
-
-function ileriAlindi(adim: Adim): string {
-  if (adim.tur === "dizildi") {
-    return `İleri alındı: ${adim.saat} saat dizildi`;
-  }
-  const [ilk, ikinci] = adim.dersler;
-  if (adim.tur === "tasindi") {
-    return `İleri alındı: ${ilk && !ikinci ? `${kodluAd(ilk)} taşındı` : "dersler yer değiştirdi"}`;
-  }
-  return `İleri alındı: ${sabitAdimi(adim.dersler.length * 2, adim.tur === "sabitlendi")}`;
-}
-
 const takasOlacak = (ders: Ders, obur: Ders): string =>
   `${saatliAd(ders)} ile ${saatliAd(obur)} yer değiştirecek`;
 
 const KLAVYE_YOLU = "← → saat · Ctrl+← → uygun saat · ↑ ↓ gün · Enter bırakır · Esc vazgeçer";
 
 export const uygulama = {
-  dosya: "Dosya",
   programAdi: "2026-2027 kış dönemi",
   geriAl: "Geri al",
-  ileriAl: "İleri al",
-  ayarlar: "Ayarlar ve yardım",
   sekmeler: ["Program", "Bugün", "Öğretmenler", "Sınıflar", "Yazdır ve gönder", "Okul"],
-  ogretmen: "Öğretmen",
   sinif: "Sınıf",
   diz: "Programı diz",
-  bastanDiz: "Baştan diz…",
-  kurallar: "Kurallar",
-  dahaFazla: "Daha fazla",
   dizilmedi: (saat: number): string => `${saat} ders saati dizilmedi`,
   hazir: "Program hazır",
-  /** Ders eldeyken şeritteki düğmeler. */
-  yerineSabitle: "Yerine sabitle",
-  sabitlemeyiKaldir: "Sabitlemeyi kaldır",
-  haftadanCikar: "Haftadan çıkar",
-  dersiDuzenle: "Dersi düzenle",
   vazgec: "Vazgeç",
-  kapat: "Kapat",
   /** Klavyeyle alınca. */
   alindi: (ders: Ders): string =>
     `${kodluAd(ders)}${ders.yer ? ` (${dersYeri(ders.yer)})` : ""} alındı. ${KLAVYE_YOLU}`,
@@ -143,9 +103,6 @@ export const uygulama = {
   otekiGunler: (yerler: readonly Yer[]): string => `Uygun: ${saatListesi(yerler)}`,
   yerYok: bosSozu,
   isaretEki,
-  sabitlenmis: (ders: Ders): string => `${kodluAd(ders)} sabitlenmiş, yerinden oynamaz.`,
-  /** Tıklayarak ve klavyeyle taşırken cevabın başında hangi saat olduğu yazar. */
-  yerdeki: (yer: Yer, soz: string): string => `${dersYeri(yer)}: ${soz}`,
   birakilabilir: "Buraya bırakılabilir.",
   satirDisi: (sinif: string): string => `Bu ders yalnız ${sinif} satırına bırakılır.`,
   ret: ({ neden, gecemeyen }: Ret): string =>
@@ -162,14 +119,6 @@ export const uygulama = {
     baslik: "Dersler yer değiştirsin mi?",
     evet: "Yer değiştir",
   },
-  takasOldu: (ders: Ders, obur: Ders): string =>
-    `${takasOlacak(ders, obur).replace(/ecek$/, "di")}, yerlerinde sabitlendi.`,
-  dizildi: (ders: Ders): string =>
-    `${kodluAd(ders)} dizildi ve sabitlendi${ders.yer ? `: ${dersYeri(ders.yer)}` : ""}.`,
-  dersSabitlendi: "Ders sabitlendi.",
-  sabitlemeKalkti: "Sabitleme kaldırıldı.",
-  geriAlindi,
-  ileriAlindi,
   vazgecildi: "Taşımadan vazgeçildi.",
   gunSecici: "Haftada görünen günler",
   onceki: { gun: "Önceki gün", yarim: "Önceki günler" },
@@ -182,6 +131,4 @@ export const uygulama = {
   /** Sütun genişse ders sırasının altında dersin başladığı saat: "10:00". */
   zilBasi: (saat: number): string => ziller[saat]?.[0] ?? "",
   zil: (saat: number): string => zil(saat, saat),
-  dizilmeyenler: (saat: number): string => `Dizilmeyen dersler: ${saat} saat`,
-  dizilmeyenAdi: "Dizilmeyen dersler",
 };

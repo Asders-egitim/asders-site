@@ -25,7 +25,4 @@ export function sor(sahne: Sahne, metin: string, evetse: () => void): void {
     oge.inert = true;
   }
   parca(sahne, "soru-hayir").focus({ preventScroll: true });
-  parca(sahne, "soru")
-    .querySelector(".cz-soru-kutu")
-    ?.scrollIntoView({ block: "nearest", behavior: "instant" });
 }

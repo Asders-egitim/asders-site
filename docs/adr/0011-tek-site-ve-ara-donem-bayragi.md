@@ -1,7 +1,7 @@
 # 0011: Tek site asders.net ve ara dönem bayrağı
 
 Tarih: 2026-12-23
-Durum: Kabul edildi
+Durum: Kabul edildi (canlı örneğin kapalı hâlde derlenmemesi ADR 0014 ile değişti)
 Kapı: 1Y
 
 ## Bağlam
@@ -66,7 +66,7 @@ ADR 0004 korunur: e-posta konusuna kullanıcının yazdığı hiçbir şey girme
 
 ## Sonuçlar
 
-- \+ Canlı sitede ürünün hiçbir izi yok; açık hâl her kapı koşusunda derlenir ve sınanır.
+- \+ Canlı sitede ürün sayfası, bağlantısı ve görüntüsü yok (ana sayfadaki cihaz sahnesi: ADR 0014); açık hâl her kapı koşusunda derlenir ve sınanır.
 - \+ Açılış tek satırdır: `cizelgeAcik: true` (README "7.0 günü").
 - − Her derleme üç kez koşar (yayın, açık, prova); bazı ASDers sayfaları iki hâllidir (iletişim, gizlilik).
 - − Depo herkese açık: bayrak ürün metnini ve görüntülerini canlı sitede gizler, GitHub'da gizlemez.

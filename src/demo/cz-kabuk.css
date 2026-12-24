@@ -1,35 +1,34 @@
-/* Uygulama önizlemesinin kabuğu: üst çubuk, sekmeler, şerit, gün seçici ve düğmeler (söz söyleyen parçalar:
-   cz-soz.css, dizilmeyen dersler: cz-dizilmeyen.css). Boylar uygulamadan ölçüldü ve `--cz-rem`'in katıdır. Kutunun genişliğine bakar
-   (`@container cz`), pencereye değil; hiçbir genişlikte ölçeklenmez. */
+/* Öndeki cihazın içi: üst satır, şerit, gün seçici ve düğmeler (durum sözü: cz-soz.css). Kutunun genişliğine bakar
+   (`@container cz`), pencereye değil: ekranda ve tablette yarım hafta, telefonda tek gün ve öğretmenin haftası. */
 
 .cz-kap {
   container: cz / inline-size;
+  height: 100%;
   border-radius: inherit;
 }
 
 .cz {
   /* Izgarada kaç gün görünür: betik bunu okur (src/demo/gunler.ts). */
   --cz-gun: 1;
-  --cz-kenar: calc(0.6 * var(--cz-rem));
-  /* Durum yerinin boyu baştan ayrılır: ders ele alınınca, neden ya da bildirim yazınca düzen oynamaz. */
-  --cz-durum-boy: 3.25rem;
-  /* Dizilmeyen derslerin yeri; hafta dizilince üç satıra eşit geçer (üçe tam bölünür). */
-  --cz-havuz-boy: 6.9375rem;
+  --cz-kenar: 0.625rem;
 
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   /* Kare köşe çerçevenin yuvarlak köşesinden taşmasın. */
   overflow: clip;
   border-radius: inherit;
   background: var(--cz-paper);
   color: var(--cz-text);
   font-family: var(--cz-yazi);
-  font-size: calc(1.0769 * var(--cz-rem));
+  font-size: 1rem;
   line-height: 1.2;
   /* Dokununca açılan mavi perde ders renklerini boyardı. */
   -webkit-tap-highlight-color: transparent;
 }
 
-.cz [hidden] {
+.sahne [hidden] {
   display: none;
 }
 
@@ -49,22 +48,54 @@
   height: 1.1em;
 }
 
-/* Betik kapalıyken yalnız durağan sözler, açıkken yalnız canlılar: ikisi bir an bile birlikte görünmez. */
-@media (scripting: enabled) {
-  .sahne:not([data-duragan]) [data-duruk] {
-    display: none;
-  }
+/* Betik gelene kadar (ya da hiç gelmezse) düğme yoktur; yeri durur, düzen oynamaz. */
+.sahne:not([data-hazir]) [data-canli] {
+  visibility: hidden;
 }
 
-/* Betik inmediyse ya da hata verdiyse (demo/bekci.js) sahne betiksiz hâli gibidir. */
-.sahne[data-duragan] [data-canli] {
+/* ------------------------------------------------ üst satır */
+.cz-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.25rem;
+  padding-inline: var(--cz-kenar);
+  border-bottom: 1px solid var(--cz-hairline);
+  background: linear-gradient(var(--cz-chrome-lit), var(--cz-chrome));
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
+
+.cz-program-adi {
   display: none;
+  font-weight: 600;
 }
 
-@media (scripting: none) {
-  .sahne [data-canli] {
-    display: none;
-  }
+.cz .cz-sekmeler {
+  display: flex;
+  align-self: stretch;
+  gap: 0.125rem;
+}
+
+.cz-sekmeler li {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.625rem;
+  color: var(--cz-muted);
+}
+
+.cz-sekmeler .cz-acik {
+  background: var(--cz-paper);
+  box-shadow: inset 0 -3px var(--cz-accent);
+  color: var(--cz-text);
+  font-weight: 600;
+}
+
+/* Telefonda ilk üç sekme sığar. */
+.cz-sekmeler li:nth-child(n + 4) {
+  display: none;
 }
 
 /* ------------------------------------------------ düğme */
@@ -74,7 +105,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.3125rem;
-  min-height: 3rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   padding: 0 0.625rem;
   border: 1px solid var(--cz-border-strong);
   border-radius: 8px;
@@ -89,56 +121,30 @@
   background: var(--cz-paper-sunk);
 }
 
-.cz-dugme:is(:disabled, [aria-disabled="true"]) {
-  background: var(--cz-paper-sunk);
+.cz-dugme[aria-disabled="true"] {
+  border-color: var(--cz-line-dark);
+  background: none;
   color: var(--cz-muted);
   cursor: default;
 }
 
-/* Uygulamada olup burada çalışmayan: soluktur, basılacak bir şey gibi davranmaz. */
-.cz .cz-sus {
-  border-color: var(--cz-line-dark);
-  background: none;
-  color: color-mix(in srgb, var(--cz-muted) 88%, var(--cz-chrome));
-  cursor: default;
-  user-select: none;
-}
-
 .cz-simge {
-  width: 3rem;
   padding: 0;
 }
 
-.cz-ust .cz-simge svg {
-  width: 1.15em;
-  height: 1.15em;
-}
-
 .cz .cz-ana {
-  font-size: calc(0.9231 * var(--cz-rem));
   border-color: color-mix(in oklab, var(--cz-on-color) 12%, var(--cz-accent));
   background: linear-gradient(var(--cz-ana-ust), var(--cz-ana-alt));
   color: var(--cz-on-accent);
   font-weight: 600;
-  transition:
-    filter 150ms ease,
-    box-shadow 150ms ease;
 }
 
 .cz .cz-ana:hover {
   filter: brightness(1.08);
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--cz-accent) 35%, transparent);
 }
 
 .cz .cz-ana:active {
   filter: brightness(0.9);
-  box-shadow: inset 0 2px 4px color-mix(in srgb, var(--cz-on-color) 45%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cz .cz-ana {
-    transition: none;
-  }
 }
 
 /* Odak halkası uygulamanınki: vurgu renginde, kâğıt boşluklu. */
@@ -147,126 +153,45 @@
   outline-offset: 2px;
 }
 
-.cz-ana[data-vurgu] {
-  outline: 3px solid var(--cz-accent);
-  outline-offset: 3px;
-}
-
-/* ------------------------------------------------ üst çubuk ve sekmeler */
-.cz-ust {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.3125rem 0.5rem;
-  padding: 0.15625rem var(--cz-kenar) 0.1875rem;
-  border-bottom: 1px solid var(--cz-hairline);
-  background: linear-gradient(var(--cz-chrome-lit), var(--cz-chrome));
-  font-size: calc(1.1538 * var(--cz-rem));
-}
-
-.cz-orta,
-.cz-program-adi,
-.cz-genis,
-.cz-kurallar,
-.cz-daha,
-.cz-dar-ek,
-.cz-gorunum {
-  display: none;
-}
-
-.cz-program-adi {
-  margin-inline: auto 0.75rem;
-  font-size: calc(1.0769 * var(--cz-rem));
-  font-weight: 600;
-}
-
-.cz .cz-sekmeler {
-  display: flex;
-  gap: 0.15625rem;
-  font-size: calc(1.0769 * var(--cz-rem));
-}
-
-.cz-sekmeler li {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3125rem;
-  min-height: 3rem;
-  padding-inline: 0.3125rem;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  color: color-mix(in srgb, var(--cz-muted) 88%, var(--cz-chrome));
-  white-space: nowrap;
-  cursor: default;
-  user-select: none;
-}
-
-.cz-sekmeler .cz-acik {
-  border-color: var(--cz-border-strong);
-  background: var(--cz-paper);
-  box-shadow: inset 0 -3px var(--cz-accent);
-  color: var(--cz-text);
-}
-
-/* Dar çerçevede sıranın yalnız açık sekmesi durur, düğmelerle aynı satırda. */
-@container cz (max-width: 45.99rem) {
-  .cz .cz-sekmeler {
-    order: -1;
-    margin-inline-end: auto;
-  }
-
-  .cz-sekmeler li:not(.cz-acik) {
-    display: none;
-  }
-}
-
 /* ------------------------------------------------ şerit */
+/* Telefonda durum sözü üst sırada, düğmeler altında tek sıradadır (yazı yüzü geç gelse de sarmaz); geniş ekranda hepsi
+   tek sıra. */
 .cz-serit {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.25rem 0.3125rem;
-  padding: 0.25rem var(--cz-kenar);
+  gap: 0.25rem;
+  padding: 0.25rem 0.375rem;
   border-bottom: 1px solid var(--cz-hairline);
   background: var(--cz-chrome-2);
-  font-size: calc(0.9231 * var(--cz-rem));
-}
-
-.cz-serit .cz-dugme {
-  padding-inline: 0.3125rem;
-}
-
-/* Öğretmen | Sınıf: bitişik iki düğme, basılı olan vurgu renginde. */
-.cz-gorunum > :first-child {
-  border-radius: 8px 0 0 8px;
-}
-
-.cz-gorunum > .cz-basili {
-  margin-inline-start: -1px;
-  padding-inline: 1.75rem;
-  border-color: var(--cz-accent);
-  border-radius: 0 8px 8px 0;
-  background: var(--cz-accent-bg);
-  box-shadow: inset 0 -3px var(--cz-accent);
-  cursor: default;
 }
 
 .cz-gunler {
   display: flex;
-  gap: 0.25rem;
+  align-items: center;
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-/* Görünen günlerin adı: uygulamada bir menü açar, burada yalnız yazıdır. */
-.cz-gunler > b.cz-dugme {
-  min-width: 3.5rem;
-  background: none;
-  font-weight: 400;
-  cursor: default;
+.cz-gunler > b {
+  min-width: 2.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* "Vazgeç", "Programı diz"in yerini alır: aynı ende, yanındaki düğmeler kaymaz. */
+.cz :is(.cz-ana, .cz-vazgec) {
+  justify-self: center;
+  max-width: 100%;
+  min-width: min(8.375rem, 100%);
+  white-space: normal;
+}
+
+/* Telefonda yalnız simge; adını düğme taşır (`aria-label`). */
+.cz-geri > span {
+  display: none;
 }
 
 /* Ders eldeyken basılabilen gün okları belirginleşir (uygulamadaki gibi). */
@@ -275,12 +200,90 @@
   background: var(--cz-accent-bg);
 }
 
-.cz-bastan-diz,
-.sahne:not([data-dizildi], [data-duragan]) .cz-kurallar {
-  margin-inline-start: auto;
+/* En dar telefonda düğmeler ve sekmeler sığsın. */
+@container cz (max-width: 21.24rem) {
+  .cz-sekmeler li {
+    padding-inline: 0.5rem;
+  }
+
+  .cz-ana > svg {
+    display: none;
+  }
+
+  .cz :is(.cz-ana, .cz-vazgec) {
+    min-width: min(5.75rem, 100%);
+    padding-inline: 0.25rem;
+    font-family: var(--cz-yazi-dar);
+  }
+
+  .cz-gunler > b {
+    min-width: 1.75rem;
+  }
+
+  .cz-serit {
+    gap: 0.125rem;
+    padding-inline: 0.125rem;
+  }
 }
 
-/* Hafta dizilince "Programı diz"in yerini "Baştan diz…" alır. */
-.sahne:not([data-dizildi], [data-duragan]) .cz-bastan-diz {
-  display: none;
+/* ------------------------------------------------ ekran ve tablet */
+@container cz (min-width: 38rem) {
+  .cz {
+    --cz-gun: 3;
+    --cz-kenar: 1rem;
+  }
+
+  .cz-ust {
+    min-height: 2.75rem;
+  }
+
+  .cz-sekmeler li:nth-child(n + 4) {
+    display: flex;
+  }
+
+  .cz-serit {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.375rem var(--cz-kenar);
+  }
+
+  .cz-gunler > b {
+    min-width: 4.5rem;
+  }
+
+  .cz-geri > span {
+    display: inline;
+  }
+
+  .cz :is(.cz-ana, .cz-vazgec) {
+    max-width: none;
+    min-width: 8.75rem;
+    white-space: nowrap;
+  }
+}
+
+@container cz (min-width: 50rem) {
+  .cz-program-adi {
+    display: block;
+  }
+}
+
+/* ------------------------------------------------ zorlanmış renkler */
+@media (forced-colors: active) {
+  .cz-sekmeler .cz-acik {
+    text-decoration: underline;
+  }
+
+  .cz-dugme[aria-disabled="true"] {
+    border: 1px dashed GrayText;
+    color: GrayText;
+  }
+
+  .cz .cz-ana {
+    border: 2px solid ButtonText;
+  }
+
+  .cz-cubuk::before {
+    border: 0.375rem solid CanvasText;
+  }
 }

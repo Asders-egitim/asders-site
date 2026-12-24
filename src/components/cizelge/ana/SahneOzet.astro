@@ -1,5 +1,5 @@
 ---
-// Önizlemenin hemen altı: üç özet kutu (kime uyar, programınız sizde kalır, deneme ve ücret), sayfadaki tek sürüm
+// Sahnenin hemen altı: üç özet kutu (kime uyar, programınız sizde kalır, deneme ve ücret), sayfadaki tek sürüm
 // notu ve kurum türüne göre altı kısa yanıt (her biri Yardım'daki yanıtına bağlı). Deneme ve ücret ana sayfada
 // yalnız burada anlatılır. Varsayılan görünüm Windows'tur; Mac'te betik kurulum satırını değiştirir.
 import Simge from "@asders/tarz/astro/Simge.astro";
@@ -22,7 +22,7 @@ const yayimda = yayinda();
 // Kutuların simgesi sırayla: kime uyar, programınız sizde kalır, deneme.
 const SIMGELER = ["onay", "kilit", "takvim"] as const;
 ---
-<div class="ozet">
+<section class="as-bolum ozet">
   <div class="as-sayfa ozet-kap">
     <h2 class="as-gorunmez">{o.baslik}</h2>
     <ul class="ozet-kutular">
@@ -66,7 +66,7 @@ const SIMGELER = ["onay", "kilit", "takvim"] as const;
       </ul>
     </div>
   </div>
-</div>
+</section>
 
 <script>
   // iPad de "Mac" der; orada dokunmatik görünüm (CSS) zaten satırı gizler.

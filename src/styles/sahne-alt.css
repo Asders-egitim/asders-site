@@ -1,0 +1,76 @@
+/* Sahnenin altındaki tek satır söz; ders eldeyken yerini işaretlerin anlamı alır. */
+.sahne-alt {
+  display: grid;
+  justify-items: center;
+  margin-block-start: var(--as-bosluk-3);
+  text-align: center;
+}
+
+/* Yan cihazların adlarıyla aynı sırada, ayağın altında. */
+@media (min-width: 64rem) {
+  .sahne-alt {
+    margin-block-start: 0;
+  }
+}
+
+.sahne-alt > * {
+  grid-area: 1 / 1;
+  max-width: 40rem;
+  margin: 0;
+}
+
+/* Ders eldeyken tek satırın yerini işaretlerin anlamı alır. */
+.sahne-isaretler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--as-bosluk-1) var(--as-bosluk-5);
+  padding: 0;
+  list-style: none;
+  visibility: hidden;
+}
+
+.sahne[data-tutuyor] .sahne-isaretler {
+  visibility: visible;
+}
+
+.sahne[data-tutuyor] .sahne-alt > p {
+  visibility: hidden;
+}
+
+.sahne-isaretler li {
+  display: flex;
+  align-items: center;
+  gap: var(--as-bosluk-2);
+  max-width: none;
+  margin: 0;
+}
+
+.sahne-im {
+  flex: none;
+  width: 1.75rem;
+  height: 1.5rem;
+  border: 1px solid var(--cz-ok);
+  border-radius: 3px;
+  background: radial-gradient(circle, var(--cz-ok) 0 0.1875rem, transparent 0.25rem)
+    var(--cz-can-ok);
+  color: var(--cz-warn-ink);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.sahne-im[data-im="takas"] {
+  border: 2px solid var(--cz-warn);
+  background: var(--cz-can-warn);
+}
+
+.sahne-im[data-im="engel"] {
+  border-color: var(--cz-bad);
+  background: repeating-linear-gradient(
+      135deg,
+      transparent 0 4px,
+      color-mix(in srgb, var(--cz-bad) 40%, transparent) 4px 6px
+    )
+    var(--cz-can-no);
+}

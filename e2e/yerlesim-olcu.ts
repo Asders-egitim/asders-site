@@ -13,8 +13,10 @@ const EN_UZUN_SATIR = 80;
 const BASLIK = "h1, h2, h3, h4";
 /** Bilerek üst üste çizilen ya da kendi testi olan parçalar: aygıtın içi ve açık olmayan pencere. Canlı önizlemenin
  * çerçevesi içi (`.cz`) uygulamanın gerçek ekranıdır: ölçüsü ve dizilişi uygulamanınkidir (ADR 0009), sitenin
- * başlık ve satır kuralları ona uygulanmaz; kendi testi sahne.spec.ts'tedir. Çerçevenin dışı ölçülür. */
-const DISARIDA = ".as-aygit__govde, .cz, dialog, script, style, noscript, template, svg";
+ * başlık ve satır kuralları ona uygulanmaz. Cihazlar bilerek birbirine biner (`.sahne-cihazlar`, ADR 0014): ders,
+ * başlık ve düğme örtülmediğini e2e/ortak/sahne.spec.ts ölçer. Sahnenin gerisi (altındaki söz) burada ölçülür. */
+const DISARIDA =
+  ".as-aygit__govde, .sahne-cihazlar, dialog, script, style, noscript, template, svg";
 
 function gorunur(oge: Element): boolean {
   if (oge.closest(".as-gorunmez")) return false;
