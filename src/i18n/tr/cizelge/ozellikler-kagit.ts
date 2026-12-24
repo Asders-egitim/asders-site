@@ -5,7 +5,7 @@ import { basimOlcusu } from "./surum-sozu";
 export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "dersler",
-    baslik: "“Öğretmenler” ve “Sınıflar”: bilgileri bir kez yazın",
+    baslik: "“Öğretmenler” ve “Sınıflar” sekmeleri",
     maddeler: [
       [
         "Ders satırı",
@@ -155,7 +155,7 @@ export const kagitBolumleri: readonly Bolum[] = [
   },
   {
     kimlik: "programlarim",
-    baslik: "“Programlarım”: eski hâline dönün, yeni döneme başlayın",
+    baslik: "“Programlarım”: eski hâli ve yeni dönem",
     maddeler: [
       [
         "Birden çok program",

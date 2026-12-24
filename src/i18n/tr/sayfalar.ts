@@ -95,6 +95,11 @@ export const sayfalar = {
         cumle:
           "Ürünü gösterirken çerçeve, görülen şeyin nerede görüldüğünü söyler: program bilgisayar ekranında hazırlanır, öğretmen PDF’yi telefonunda okur, kâğıt panoya asılır. Koyu görünümde de kâğıt kâğıt kalır.",
       },
+      {
+        baslik: "Düğme rengi",
+        cumle:
+          "ASDers sayfalarında ana düğme koyudur; ürün sayfalarında ve ürüne götüren düğmede ürünün rengini alır. Bir ekranda dolu renkli tek düğme durur.",
+      },
     ],
   },
   yok: {

@@ -106,7 +106,7 @@ export const ana = {
       "Bize yazarsanız mesajınızı Alparslan Semiz yanıtlar.",
     ],
     // Yalnız ürün açıkken: rehber sayfaları o zaman vardır.
-    rehber: "Ders programı üzerine yazılarımız: Rehber",
+    rehber: "Rehber yazılarımızı okuyun",
     ad: "ASDers adı kurucuların baş harflerinden ve “ders” sözünden gelir.",
     imzalar: [
       { ad: "Adem Semiz", gorev: "Öğretmen ve idareci" },
