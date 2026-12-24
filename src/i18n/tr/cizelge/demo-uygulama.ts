@@ -44,8 +44,6 @@ export function engelSozu(neden: Engel): string {
   switch (neden.tur) {
     case "ara":
       return `2 saatlik ders ${gunAdi(neden.gun)} uzun teneffüsü bölüyor (4. saatten sonra)`;
-    case "dolu":
-      return `${neden.ders.sinif.ad} sınıfının ${yerAdi(neden.yer)}te ${neden.ders.ogretmen.brans} var`;
     case "sabit":
       return `${neden.ders.sinif.ad} sınıfının ${yerAdi(neden.yer)}indeki ders sabitlenmiş`;
     case "kapali":
@@ -190,8 +188,8 @@ export const uygulama = {
   sonraki: { gun: "Sonraki gün", yarim: "Sonraki günler" },
   aralik: (ilk: number, son: number): string =>
     ilk === son ? (gunlerKisa[ilk] ?? "") : `${gunlerKisa[ilk]}–${gunlerKisa[son]}`,
-  /** Satır başına sığmayan ad ortasından kısalır, ayırt eden son harf kalır: "Mezun Say A". */
-  kisaSinif: (ad: string): string => (ad.length > 14 ? ad.replace("Sayısal", "Say") : ad),
+  /** Satır başına sığmayan ad ortasından kısalır, ayırt eden son harf kalır: "Mezun Say A" (son ikisi bölünmez). */
+  kisaSinif: (ad: string): string => ad.replace("Sayısal ", "Say\u00a0"),
   derslik: (ad: string): string => `${ad} dersliği`,
   /** Sütun genişse ders sırasının altında dersin başladığı saat: "10:00". */
   zilBasi: (saat: number): string => ziller[saat]?.[0] ?? "",

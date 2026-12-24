@@ -49,8 +49,6 @@ export interface Durum {
 export type Engel =
   /** İki saatlik ders uzun teneffüsü bölüyor. */
   | { readonly tur: "ara"; readonly gun: number }
-  /** Yer değiştirirken sınıfın o saati öbür derse kalıyor ya da ders iki dersin üstüne biniyor. */
-  | { readonly tur: "dolu"; readonly ders: Ders; readonly yer: Yer }
   /** O saatteki ders sabitlenmiş. */
   | { readonly tur: "sabit"; readonly ders: Ders; readonly yer: Yer }
   | { readonly tur: "kapali"; readonly ogretmen: Ogretmen; readonly yer: Yer }

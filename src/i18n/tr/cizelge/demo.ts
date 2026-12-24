@@ -5,7 +5,6 @@
 import type { Ders, Yer } from "../../../demo/cekirdek/tipler";
 import {
   dersYeri,
-  engelSozu,
   gunAdi,
   gunler,
   gunlerKisa,
@@ -36,8 +35,6 @@ function kisaNeden({ neden, gecemeyen }: Ret): string {
   switch (neden.tur) {
     case "ara":
       return "Konamaz: iki saatlik ders uzun teneffüsü bölüyor.";
-    case "dolu":
-      return `Konamaz: ${engelSozu(neden)}.`;
     case "sabit":
       return "Konamaz: oradaki ders sabitlenmiş.";
     case "kapali":
@@ -79,7 +76,6 @@ const site = {
     { im: "olur", metin: "Yeşil, noktalı: boş, konabilir" },
     { im: "takas", metin: "Sarı, ⇄ ya da harfli: iki ders yer değiştirir" },
     { im: "engel", metin: "Kırmızı: konamaz; basınca nedeni yazar" },
-    { im: "sabit", metin: "Solu kalın çizgili: sabitlenmiş ders" },
   ],
   kurallarBaslik: "Uyulan üç kural",
   /** `tur`, kuralın ürettiği engelin adıdır: ret olunca ilgili satır vurgulanır. */
@@ -89,7 +85,7 @@ const site = {
     { tur: "gunluk", kim: "", metin: "Bir sınıf aynı dersten günde en çok 2 saat görür." },
   ],
   hepZaman: "Bir öğretmen aynı saatte iki sınıfa konmaz; bu kural hep geçerlidir.",
-  kisaltmalar: `Kartta üstte öğretmenin soyadı, altta dersin kısaltması yazar; HK gibi iki harf öğretmenin kısa adıdır. Uzun sınıf adı satır başında kısalır: Mezun Say A, Mezun Sayısal A’dır. Gün adının altında ders sırası, sütun genişse dersin başladığı saat de yazar. Kısaltmalar: ${Object.entries(
+  kisaltmalar: `Kartta üstte öğretmenin soyadı, altta dersin kısaltması yazar; HK gibi iki harf öğretmenin kısa adıdır. Uzun sınıf adı satır başında kısalır: Mezun Say A, Mezun Sayısal A’dır. Gün adının altında ders sırası, sütun genişse dersin başladığı saat de yazar. Solu kalın çizgili kart sabitlenmiş derstir. Kısaltmalar: ${Object.entries(
     kisaltmalar,
   )
     .map(([ad, kisa]) => `${kisa} ${ad}`)
@@ -152,7 +148,13 @@ export const demoTr = {
     gizle: "PDF önizlemesini gizle",
     cerceveAdi: "PDF önizlemesi",
     ad: "Hasan Kaya (HK) · Haftalık ders programı",
-    altSatirlar: ["Branş: Türkçe", "Örnek Kurs", "Basım: 24.12.2026 09:00"],
+    altSatirlar: ["Branş: Türkçe", "Örnek Kurs"],
+    basim: "Basım: 24.12.2026 09:00",
+    /** Öğretmenin gelmediği günler; her gün dersi varsa satır hiç yazmaz. */
+    dersYok: (gelinen: readonly number[]): string => {
+      const bos = gunler.filter((_, gun) => !gelinen.includes(gun));
+      return bos.length > 0 ? `Ders yok: ${bos.join(", ")}` : "";
+    },
     bos: "Programı dizince Hasan Kaya’nın dersleri burada görünür.",
     saatler: (bas: number): string => zil(bas, bas + 1),
     derslik: (ad: string): string => `· ${ad} dersliği`,

@@ -15,6 +15,7 @@ if (!hafta) {
   throw new Error("örnek hafta dizilemiyor");
 }
 const t = demoTr.telefon;
+const program = ogretmenProgrami(hafta, TELEFON_OGRETMENI);
 ---
 <div class="sahne-telefon-baslik">
   <h2>{t.baslik}</h2>
@@ -24,6 +25,8 @@ const t = demoTr.telefon;
     <div class="telefon-pdf" id="telefon-pdf" data-telefon>
       <p class="telefon-ad">{t.ad}</p>
       {t.altSatirlar.map((satir) => <p>{satir}</p>)}
+      <p data-ders-yok>{t.dersYok(program.map(({ gun }) => gun))}</p>
+      <p>{t.basim}</p>
       <div class="telefon-bos" data-bos hidden>
         <p>{t.bos}</p>
         {/* Boş hâlde soluk gün iskeleti: PDF'in günlere bölündüğü dizmeden önce de görünür. */}
@@ -33,7 +36,7 @@ const t = demoTr.telefon;
       </div>
       <ol class="telefon-gunler" data-gunler>
         {
-          ogretmenProgrami(hafta, TELEFON_OGRETMENI).map(({ gun, dersler }) => (
+          program.map(({ gun, dersler }) => (
             <li>
               <p>{demoTr.gunler[gun]}</p>
               <ul>

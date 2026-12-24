@@ -11,7 +11,7 @@ import { ciz, gozleriCiz } from "./ciz";
 import { bildir, bildirimiKapat, cubuguTazele, cubukYaz, duyur } from "./cubuk";
 import { gunuGoster } from "./gunler";
 import { hedefiBoya, hedefiSil, kuralVurgula } from "./hedef";
-import { darMi, type Goz, gozBul, gunGorunur, type Sahne } from "./sahne";
+import { darMi, durakYap, type Goz, gozBul, gunGorunur, type Sahne } from "./sahne";
 import { sor } from "./soru";
 
 const { uygulama, okuyucu } = demoTr;
@@ -211,6 +211,10 @@ function takasSor(sahne: Sahne, ders: Ders, sonuc: Extract<Konan, { tur: "takas"
   birakildi(sahne);
   gozleriCiz(sahne);
   cubuguTazele(sahne);
+  // Vazgeçilirse odak derse döner.
+  if (ders.yer) {
+    durakYap(sahne, gozBul(sahne, ders.sinif.id, ders.yer));
+  }
   sor(sahne, `${uygulama.takasOlacak(ders, sonuc.obur)}.`, () => tasi(sahne, ders, sonuc));
 }
 

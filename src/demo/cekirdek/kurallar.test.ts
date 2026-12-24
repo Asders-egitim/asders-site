@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { birakmaSonucu } from "./birak";
-import { gecmisKur, geriAl, kaydet } from "./gecmis";
-import { bekleyenSaat, bosalt, dersBul, engelBul, gozdeki, yerlestir } from "./kurallar";
+import { adimBul, gecmisKur, geriAl, ileriAl, kaydet } from "./gecmis";
+import { bosalt, dersBul, dizilmeyenSaat, engelBul, gozdeki, sabitle, yerlestir } from "./kurallar";
 import { ogretmenProgrami } from "./program";
 import type { Durum, Yer } from "./tipler";
+import { bosBaslangiclar, bosNeden } from "./uygun";
 import { ornekHafta } from "./veri";
 
 /** Boş haftaya verilen dersleri koyar. */
@@ -87,13 +88,31 @@ describe("birakmaSonucu", () => {
     expect(birakmaSonucu(d, "A-KA-1", yer(1, 6))).toMatchObject({ tur: "tasindi", yer: yer(1, 5) });
   });
 
-  it("boş saate iki saat sığmıyorsa komşu ders oynamaz: neden komşu dersi söyler", () => {
+  it("boş saate iki saat sığmıyorsa komşu dersle yer değiştirir ve onun başladığı saate iner", () => {
     const d = hafta(["A-KA-1", 1, 0], ["A-ZK-1", 2, 4]);
-    expect(birakmaSonucu(d, "A-KA-1", yer(2, 6))).toMatchObject({
-      tur: "engel",
-      yer: yer(2, 5),
-      neden: { tur: "dolu", ders: { id: "A-ZK-1" } },
-    });
+    const sonuc = birakmaSonucu(d, "A-KA-1", yer(2, 6));
+    expect(sonuc).toMatchObject({ tur: "takas", yer: yer(2, 4), obur: { id: "A-ZK-1" } });
+    expect(sonuc.tur === "takas" && dersBul(sonuc.durum, "A-ZK-1").yer).toEqual(yer(1, 0));
+  });
+
+  it("elle konan ders ve yer değiştiren iki ders sabitlenir; geri kalanı sabitlenmez", () => {
+    const d = hafta(["A-KA-1", 1, 0], ["A-ZK-1", 2, 2], ["A-EA-1", 3, 0]);
+    const sabitler = (nereye: Yer) => {
+      const sonuc = birakmaSonucu(d, "A-KA-1", nereye);
+      return "durum" in sonuc ? sonuc.durum.dersler.filter((x) => x.sabit).map((x) => x.id) : [];
+    };
+    expect(sabitler(yer(2, 0))).toEqual(["A-KA-1"]);
+    expect(sabitler(yer(2, 2)).sort()).toEqual(["A-KA-1", "A-ZK-1"]);
+  });
+
+  it("sabitlenmiş dersin yerine, yanından da olsa, ders konmaz", () => {
+    const d = sabitle(hafta(["A-KA-1", 1, 0], ["A-ZK-1", 2, 4]), ["A-ZK-1"], true);
+    for (const saat of [4, 6]) {
+      expect(birakmaSonucu(d, "A-KA-1", yer(2, saat))).toMatchObject({
+        tur: "engel",
+        neden: { tur: "sabit", yer: yer(2, 4) },
+      });
+    }
   });
 
   it("dolu gözde iki ders yer değiştirir; öbür sınıfın aynı saatteki dersi yerinde kalır", () => {
@@ -128,19 +147,60 @@ describe("birakmaSonucu", () => {
   });
 });
 
+describe("uygun saatler", () => {
+  it("kimseyi oynatmayan başlangıçlar, bir saat kaydırma dahil; dersin kendi yeri sayılmaz", () => {
+    const d = hafta(["B-AU-1", 1, 4]);
+    const yerler = bosBaslangiclar(d, "B-AU-1");
+    expect(yerler.filter((y) => y.gun === 1).map((y) => y.saat)).toEqual([0, 1, 2, 5]);
+    // Ayşe Uçar salı kapalıdır.
+    expect(yerler.some((y) => y.gun === 0)).toBe(false);
+  });
+
+  it("boş görünen saatlerin çoğu neden almıyorsa o söylenir", () => {
+    const derste = hafta(["A-HK-1", 1, 0], ["B-HK-1", 0, 0], ["E-HK-1", 0, 2], ["B-HK-2", 0, 4]);
+    expect(bosNeden(derste, "A-HK-1", [0])).toBe("derste");
+    expect(bosNeden(hafta(["A-AU-1", 1, 0]), "A-AU-1", [0])).toBe("gelmiyor");
+    const dolu = hafta(["A-KA-1", 0, 0], ["A-ZK-1", 0, 2], ["A-EA-1", 0, 4]);
+    expect(bosNeden(dolu, "A-KA-1", [0])).toBe("sigmaz");
+    const gunluk = hafta(["A-HK-1", 1, 0], ["A-HK-2", 0, 0]);
+    expect(bosNeden(gunluk, "A-HK-1", [0])).toMatchObject({ tur: "gunluk" });
+    expect(bosNeden(dolu, "A-KA-1", [])).toBeNull();
+  });
+});
+
 describe("geçmiş", () => {
   it("dizme de taşıma da birer adımdır; boş yığında null", () => {
     const bos = gecmisKur(ornekHafta);
     const bir = kaydet(bos, hafta(["A-KA-1", 1, 0]));
     const iki = kaydet(bir, hafta(["A-KA-1", 2, 0]));
-    expect(geriAl(iki)).toEqual(bir);
-    expect(geriAl(bir)).toEqual(bos);
+    expect(geriAl(iki)?.simdi).toEqual(bir.simdi);
+    expect(geriAl(bir)?.simdi).toEqual(bos.simdi);
     expect(geriAl(bos)).toBeNull();
   });
 
-  it("bekleyen saat yerleştikçe azalır", () => {
-    expect(bekleyenSaat(ornekHafta)).toBe(90);
-    expect(bekleyenSaat(hafta(["A-KA-1", 1, 0], ["B-HK-1", 1, 0]))).toBe(86);
+  it("geri alınan adım ileri alınır; yeni adım ileri alınacakları siler", () => {
+    const iki = kaydet(kaydet(gecmisKur(ornekHafta), hafta(["A-KA-1", 1, 0])), hafta());
+    const geri = geriAl(iki);
+    expect(geri && ileriAl(geri)).toEqual(iki);
+    expect(ileriAl(iki)).toBeNull();
+    expect(geri && ileriAl(kaydet(geri, ornekHafta))).toBeNull();
+  });
+
+  it("adımın adı: dizildi, taşındı, sabitlendi, sabitlemesi kalktı", () => {
+    const once = hafta(["A-KA-1", 1, 0], ["A-ZK-1", 2, 0]);
+    const sabit = sabitle(once, ["A-KA-1"], true);
+    expect(adimBul(ornekHafta, once)).toEqual({ tur: "dizildi", saat: 4 });
+    expect(adimBul(once, yerlestir(once, "A-KA-1", yer(3, 0)))).toMatchObject({
+      tur: "tasindi",
+      dersler: [{ id: "A-KA-1" }],
+    });
+    expect(adimBul(once, sabit)).toMatchObject({ tur: "sabitlendi", dersler: [{ id: "A-KA-1" }] });
+    expect(adimBul(sabit, once)).toMatchObject({ tur: "cozuldu", dersler: [{ id: "A-KA-1" }] });
+  });
+
+  it("dizilmeyen saat dizildikçe azalır", () => {
+    expect(dizilmeyenSaat(ornekHafta)).toBe(90);
+    expect(dizilmeyenSaat(hafta(["A-KA-1", 1, 0], ["B-HK-1", 1, 0]))).toBe(86);
   });
 });
 

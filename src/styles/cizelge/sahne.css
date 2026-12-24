@@ -113,10 +113,6 @@
     var(--cz-can-no);
 }
 
-.sahne-im[data-im="sabit"] {
-  background: linear-gradient(90deg, var(--cz-text) 0 5px, transparent 5px) var(--cz-paper-sunk);
-}
-
 .sahne-notlar,
 .sahne-kural-kutusu {
   display: flex;

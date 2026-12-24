@@ -15,6 +15,7 @@ import {
   parca,
   SALI,
   sahne,
+  soru,
 } from "./onizleme";
 
 const kutu = async (oge: Locator) => {
@@ -59,30 +60,23 @@ async function surukleBirak(page: Page, nereden: Locator, nereye: Locator): Prom
 test.describe("fare", () => {
   test.use({ viewport: { width: 1366, height: 900 }, reducedMotion: "reduce" });
 
-  test("ilk ders alınınca noktalı kutu görünür; öbür günlerin uygun yeri düğmedir, basınca o güne geçer", async ({
+  test("ders alınınca yeşil saatler adıyla yazar; görünen günde yoksa öteki günlerdekiler", async ({
     page,
   }) => {
     await dizilmis(page);
-    const uygun = parca(page, "uygun");
     const noktalar = sahne(page).locator('td[data-isaret="olur"]:visible');
-    await expect(uygun).toBeHidden();
     await goz(page, "A", SALI, 0).click();
     await expect(noktalar).toHaveCount(6);
-    await expect(uygun).toHaveText(/^Uygun yer: Cum\s3$/);
-    await uygun.click();
-    await expect(parca(page, "aralik")).toHaveText("Cum–Pzr");
+    await expect(cubuk(page)).toHaveText("Yeşil saate basın: Sal 5, Sal 6, Çar 5…");
+    await parca(page, "sonraki").click();
     await expect(noktalar).toHaveCount(3);
-    await expect(cubuk(page)).toContainText("Koymak istediğiniz noktalı kutuyu seçin.");
-    await expect(uygun).toHaveText(/^Uygun yer: Sal\s3, Çar\s3$/);
-    await uygun.click();
-    await expect(parca(page, "aralik")).toHaveText("Sal–Per");
-    await uygun.click();
+    await expect(cubuk(page)).toHaveText("Yeşil saate basın: Cum 5, Cum 6");
     // Vazgeçince dersin alındığı günler açılır.
     await page.keyboard.press("Escape");
     await expect(parca(page, "aralik")).toHaveText("Sal–Per");
   });
 
-  test("ders 6–7. saate konur; ilk sayfadaki her dersin o sayfada en az bir noktalı kutusu var", async ({
+  test("ders 6–7. saate konur; ilk sayfadaki her dersin o sayfada en az bir yeşil saati var", async ({
     page,
   }) => {
     await dizilmis(page);
@@ -92,7 +86,7 @@ test.describe("fare", () => {
     await expect(kart(goz(page, "A", CUMA, 5))).toHaveText("Avcı Biy");
     await expect(goz(page, "A", CUMA, 6)).toBeHidden();
     await expect(goz(page, "A", CUMA, 4)).toBeVisible();
-    await parca(page, "bildirim-geri").click();
+    await parca(page, "bildirim-eylem").click();
     const dersler = sahne(page).locator("td:has(> .cz-kart:not([hidden])):visible");
     await expect(dersler).toHaveCount(22);
     for (const ders of await dersler.all()) {
@@ -102,7 +96,7 @@ test.describe("fare", () => {
         await sahne(page).locator('td[data-isaret="olur"]:visible').count(),
         soz,
       ).toBeGreaterThan(0);
-      expect(soz).toContain("Koymak istediğiniz noktalı kutuyu");
+      expect(soz).toMatch(/^Yeşil saate basın: (Sal|Çar|Per) \d/);
       await ders.click();
     }
   });
@@ -119,45 +113,50 @@ test.describe("fare", () => {
     await expect(parca(page, "durum")).toContainText("Ayşe Uçar, Salı 6. saatte kapalı");
   });
 
-  test("sürüklenen ders konamayan yere bırakılınca yerine döner; söz bunu söyler ve süresinde kapanır", async ({
-    page,
-  }) => {
-    await page.clock.install();
+  test("sürüklenen ders konamayan saate bırakılınca elde kalır, nedeni yazar", async ({ page }) => {
     await dizilmis(page);
     await surukleBirak(page, goz(page, "A", CARSAMBA, 0), goz(page, "A", SALI, 0));
-    await expect(sahne(page)).not.toHaveAttribute("data-tutuyor");
-    await expect(parca(page, "vazgec")).toBeHidden();
-    await expect(cubuk(page)).toHaveText("Taşınmadı: Ayşe Uçar, Salı 1. saatte kapalı.");
+    await expect(sahne(page)).toHaveAttribute("data-tutuyor", "");
+    await expect(cubuk(page)).toContainText("Ayşe Uçar, Salı 1. saatte kapalı");
+    await expect(parca(page, "vazgec")).toBeVisible();
     await expect(parca(page, "bildirim")).toBeHidden();
     await expect(sahne(page).locator("[data-kural][data-etkin]")).toContainText("Ayşe Uçar");
-    await page.mouse.move(5, 5);
-    await page.clock.runFor(8500);
-    await expect(cubuk(page)).toHaveText("Bütün 90 saat yerleşti.");
+    await parca(page, "vazgec").click();
+    await expect(cubuk(page)).toHaveText("Program hazır");
     await expect(sahne(page).locator("[data-kural][data-etkin]")).toHaveCount(0);
   });
 
-  test("konamayan saatler korkutmaz: kırmızı yalnız basılan saatte ve kısa süre; ders elde kalır", async ({
+  test("başka sınıfın satırına sürüklenen ders yerine döner; bildirim süresinde kapanır", async ({
     page,
   }) => {
     await page.clock.install();
     await dizilmis(page);
+    await surukleBirak(page, goz(page, "A", SALI, 0), goz(page, "B", SALI, 2));
+    await expect(sahne(page)).not.toHaveAttribute("data-tutuyor");
+    await expect(bildirim(page)).toHaveText("Bu ders yalnız Mezun Sayısal A satırına bırakılır.");
+    await page.mouse.move(5, 5);
+    await page.clock.runFor(10_500);
+    await expect(parca(page, "bildirim")).toBeHidden();
+    await expect(cubuk(page)).toBeVisible();
+  });
+
+  test("konamayan saatler uygulamadaki gibi kırmızıdır: boşu taralı, dolusu halkalı", async ({
+    page,
+  }) => {
+    await dizilmis(page);
     await goz(page, "A", CARSAMBA, 0).click();
-    const kirmizi = sahne(page).locator('td[data-hedef="engel"]');
-    await expect(kirmizi).toHaveCount(0);
     const engelli = goz(page, "A", SALI, 4);
     await expect(engelli).toHaveAttribute("data-isaret", "engel");
     await expect(engelli).toHaveCSS("background-image", /repeating-linear-gradient/);
-    await expect(kart(goz(page, "A", SALI, 0))).toHaveCSS("box-shadow", "none");
+    await expect(engelli).toHaveCSS("background-color", "rgb(253, 228, 226)");
+    await expect(kart(goz(page, "A", SALI, 0))).toHaveCSS("box-shadow", /rgb\(176, 32, 28\)/);
     await engelli.click();
-    await expect(kirmizi).toHaveCount(2);
-    await expect(cubuk(page)).toContainText("Ayşe Uçar, Salı 5. saatte kapalı");
-    await page.clock.runFor(8500);
-    await expect(kirmizi).toHaveCount(0);
-    await expect(cubuk(page)).toContainText("Koymak istediğiniz noktalı kutuyu seçin.");
+    await expect(sahne(page).locator('td[data-hedef="engel"]')).toHaveCount(2);
+    await expect(cubuk(page)).toHaveText("Salı 5–6. saat: Ayşe Uçar, Salı 5. saatte kapalı");
     await expect(sahne(page)).toHaveAttribute("data-tutuyor", "");
   });
 
-  test("neden çubuğuna ve gün seçicinin boş yerine basmak dersi bıraktırmaz", async ({ page }) => {
+  test("durum yerine ve gün seçicinin boş yerine basmak dersi bıraktırmaz", async ({ page }) => {
     await dizilmis(page);
     await goz(page, "A", SALI, 0).click();
     await cubuk(page).click();
@@ -165,14 +164,28 @@ test.describe("fare", () => {
     await expect(sahne(page)).toHaveAttribute("data-tutuyor", "");
   });
 
-  test("süs sekmeye basınca yalnız Program ekranının açık olduğu yazar", async ({ page }) => {
+  test("çalışmayan düğmeler soluktur, okuyucuya görünmez; basınca bir satır söz çıkar", async ({
+    page,
+  }) => {
     await ac(page);
-    const sekmeler = parca(page, "sekmeler");
-    await expect(sekmeler).toHaveAttribute("aria-hidden", "true");
-    await sekmeler.getByText("Program", { exact: true }).click();
+    const soluk = sahne(page).locator("[data-sus]:visible");
+    expect(await soluk.count()).toBeGreaterThan(6);
+    for (const oge of await soluk.all()) {
+      expect(await oge.evaluate((e) => e.closest('[aria-hidden="true"]') !== null)).toBe(true);
+      expect(await oge.evaluate((e) => e.matches("a, button, [tabindex]"))).toBe(false);
+    }
+    await parca(page, "sekmeler").getByText("Program", { exact: true }).click();
     await expect(parca(page, "bildirim")).toBeHidden();
-    await sekmeler.getByText("Öğretmenler").click();
-    await expect(bildirim(page)).toHaveText("Bu önizlemede yalnız Program ekranı açık.");
+    await parca(page, "sekmeler").getByText("Öğretmenler").click();
+    await expect(bildirim(page)).toHaveText(
+      "Bu düğme önizlemede çalışmaz. Burada haftayı dizip dersleri taşıyabilirsiniz.",
+    );
+    // Ders eldeyken soluk düğmeye basmak dersi bıraktırmaz.
+    await parca(page, "dugme").click();
+    await goz(page, "A", SALI, 0).click();
+    await parca(page, "sekmeler").getByText("Okul").click();
+    await expect(sahne(page)).toHaveAttribute("data-tutuyor", "");
+    await expect(cubuk(page)).toContainText("Bu düğme önizlemede çalışmaz.");
   });
 
   test("Ctrl+Z yalnız odak örnekteyken geri alır", async ({ page }) => {
@@ -187,7 +200,7 @@ test.describe("fare", () => {
     await parca(page, "dugme").focus();
     await page.keyboard.press("Enter");
     await expect(parca(page, "yonerge")).toHaveText(
-      "Klavyeyle: oklar gezer, T dersi alır, Enter bırakır, Esc vazgeçer, Ctrl+Z geri alır.",
+      "Klavyeyle: oklar gezer, T dersi alır, Enter bırakır, P sabitler, Esc vazgeçer, Ctrl+Z geri alır.",
     );
     await expect(parca(page, "yonerge")).toBeVisible();
   });
@@ -199,9 +212,9 @@ test.describe("fare", () => {
     await parca(page, "dugme").click();
     await expect(isaretler.getByRole("listitem")).toHaveText([
       "Kesik çizgili: elinizdeki ders",
-      "Noktalı kutu: boş, konabilir",
-      "!“!” olan ders: yer değiştirir",
-      "Taralı: konamaz; basınca nedeni yazar",
+      "Yeşil, noktalı: boş, konabilir",
+      "⇄Sarı, ⇄ ya da harfli: iki ders yer değiştirir",
+      "Kırmızı: konamaz; basınca nedeni yazar",
     ]);
   });
 });
@@ -236,14 +249,15 @@ for (const [width, height] of [
       await goz(page, "A", SALI, 0).click();
       await ortusuz(page);
       await goz(page, "A", SALI, 2).click();
-      // Telefonda haber çubukta, "Geri al" ile yazar; bildirim hiçbir şeyi örtmesin diye çıkmaz.
-      await expect(parca(page, width < 416 ? "cubuk-geri" : "bildirim")).toBeVisible();
-      await expect(parca(page, width < 416 ? "bildirim" : "cubuk-geri")).toBeHidden();
+      await parca(page, "soru-evet").click();
+      // Bildirim durum yerinde durur, hiçbir şeyi örtmez.
+      await expect(parca(page, "bildirim")).toBeVisible();
       await ortusuz(page);
-      // Neden çubuğunun yazısı kutusunun içinde.
-      const [soz, cerceve] = [await kutu(cubuk(page)), await kutu(parca(page, "cubuk"))];
+      // Bildirimin yazısı kutusunun içinde.
+      const [soz, cerceve] = [await kutu(bildirim(page)), await kutu(parca(page, "bildirim"))];
       expect(soz.y).toBeGreaterThanOrEqual(cerceve.y - 0.5);
       expect(soz.y + soz.height).toBeLessThanOrEqual(cerceve.y + cerceve.height + 0.5);
+      await parca(page, "geri").click();
       await goz(page, "A", SALI, 0).click();
       await parca(page, "sonraki").click();
       await expect(sahne(page)).toHaveAttribute("data-tutuyor", "");
@@ -262,57 +276,64 @@ for (const [width, height] of [
     test("al, başka güne geç, bırak, geri al", async ({ page }) => {
       await dizilmis(page);
       await expect(parca(page, "aralik")).toHaveText("Sal");
-      await parca(page, "tamam").tap();
-      await expect(cubuk(page)).toHaveText("Yerleşmiş dersi taşımak için dokunun");
       await goz(page, "A", SALI, 0).tap();
-      await expect(cubuk(page)).toHaveText("Koymak istediğiniz noktalı kutuya dokunun.");
+      await expect(cubuk(page)).toHaveText("Yeşil saate dokunun: Sal 5, Sal 6");
       await expect(sahne(page).locator('td[data-isaret="olur"]:visible')).toHaveCount(3);
-      await expect(parca(page, "uygun")).toHaveText(/^Uygun yer: Çar\s3, Cum\s3$/);
       await ortusuz(page);
-      await parca(page, "uygun").tap();
-      await expect(parca(page, "aralik")).toHaveText("Çar");
-      await parca(page, "uygun").tap();
+      for (let i = 0; i < 3; i++) await parca(page, "sonraki").tap();
       await expect(parca(page, "aralik")).toHaveText("Cum");
       await goz(page, "A", CUMA, 4).tap();
       await expect(kart(goz(page, "A", CUMA, 4))).toHaveText("Avcı Biy");
-      await expect(cubuk(page)).toHaveText(
-        "Mezun Sayısal A · Avcı (Biyoloji) yerleşti: Cuma 5–6. saat.",
+      await expect(bildirim(page)).toHaveText(
+        "Mezun Sayısal A · EA Biyoloji dizildi ve sabitlendi: Cuma 5–6. saat.",
       );
-      await expect(parca(page, "bildirim")).toBeHidden();
-      await expect(parca(page, "cubuk-geri")).toBeInViewport({ ratio: 1 });
-      await parca(page, "cubuk-geri").tap();
+      await expect(parca(page, "bildirim-eylem")).toBeInViewport({ ratio: 1 });
+      await parca(page, "bildirim-eylem").tap();
       await expect(parca(page, "aralik")).toHaveText("Sal");
       await expect(kart(goz(page, "A", SALI, 0))).toHaveText("Avcı Biy");
     });
 
-    test("görünen günde yer yoksa çubuk önce ne yapılacağını söyler", async ({ page }) => {
+    test("görünen günde yeşil saat yoksa öteki günlerdekiler adıyla yazar; konan ders sabitlenince çözülür", async ({
+      page,
+    }) => {
       await dizilmis(page);
       for (let i = 0; i < 2; i++) await parca(page, "sonraki").tap();
       await expect(parca(page, "aralik")).toHaveText("Per");
       await goz(page, "A", PERSEMBE, 0).tap();
       await expect(sahne(page).locator('td[data-isaret="olur"]:visible')).toHaveCount(0);
-      await expect(cubuk(page)).toHaveText(/^Öbür günlere geçin: ‹\s/);
-      await expect(parca(page, "uygun")).toBeVisible();
+      await expect(cubuk(page)).toHaveText(/^Uygun saatler öteki günlerde: (Sal|Çar|Cum) \d/);
+      await parca(page, "vazgec").tap();
+      // Sabitleme tuzak değildir: nedeni ve çözen düğme aynı yerdedir.
+      await parca(page, "onceki").tap();
+      await goz(page, "A", CARSAMBA, 0).tap();
+      await parca(page, "sabitle").tap();
+      await goz(page, "A", CARSAMBA, 0).tap();
+      await expect(cubuk(page)).toContainText("sabitlenmiş, yerinden oynamaz.");
+      await expect(parca(page, "sabitle")).toHaveText("Sabitlemeyi kaldır");
+      await parca(page, "sabitle").tap();
+      await goz(page, "A", CARSAMBA, 0).tap();
+      await expect(sahne(page)).toHaveAttribute("data-tutuyor", "");
       await ortusuz(page);
     });
 
-    test("yer değiştirmeyi ilk dokunuş kısaca sorar ve duyurur, ikincisi yapar", async ({
+    test("yer değiştirmeden önce soru çerçevenin içinde açılır, düğmeleri ekrandadır", async ({
       page,
     }) => {
       await dizilmis(page);
       await goz(page, "A", SALI, 0).tap();
       await goz(page, "A", SALI, 2).tap();
-      await expect(cubuk(page)).toHaveText("Yer değiştirmek için aynı kutuya yeniden dokunun.");
-      await expect(parca(page, "durum")).toHaveText(
-        "Avcı (Biyoloji, Salı 1–2. saat) ile Kaya (Türkçe, Salı 3–4. saat) yer değiştirecek. Yer değiştirmek için aynı kutuya yeniden dokunun.",
-      );
-      await ortusuz(page);
-      await goz(page, "A", SALI, 2).tap();
+      await expect(soru(page)).toBeInViewport({ ratio: 1 });
+      for (const ad of ["soru-hayir", "soru-evet"]) {
+        expect((await kutu(parca(page, ad))).height).toBeGreaterThanOrEqual(44);
+      }
+      await parca(page, "soru-evet").tap();
       await expect(kart(goz(page, "A", SALI, 0))).toHaveText("Kaya Trk");
       await ortusuz(page);
     });
 
-    test("taralı saate dokununca ders elde kalır, neden görünür ve duyurulur", async ({ page }) => {
+    test("kırmızı saate dokununca ders elde kalır, neden görünür ve duyurulur", async ({
+      page,
+    }) => {
       await dizilmis(page);
       await parca(page, "sonraki").tap();
       await goz(page, "A", CARSAMBA, 0).tap();
@@ -349,6 +370,7 @@ for (const [width, height] of [
       const hayalet = await orta(parca(page, "hayalet"));
       expect(hayalet.y).toBeLessThan(hedef.y - 40);
       await dokun("touchEnd");
+      await parca(page, "soru-evet").tap();
       await expect(kart(goz(page, "A", SALI, 2))).toHaveText("Avcı Biy");
     });
 

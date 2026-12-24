@@ -220,8 +220,8 @@ export function surukleyiBagla(sahne: Sahne): () => boolean {
     s = null;
   };
 
+  window.addEventListener("pointerdown", () => (yut = false), { capture: true });
   sahne.ekran.addEventListener("pointerdown", (olay) => {
-    yut = false;
     s = dizildiMi(sahne) ? yeni(sahne, olay) : null;
   });
   window.addEventListener("pointermove", (olay) => {

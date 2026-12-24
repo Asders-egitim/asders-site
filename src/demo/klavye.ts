@@ -7,7 +7,7 @@ import { GUNDEKI_SAAT } from "./cekirdek/veri";
 import { bildirimiKapat, cubuguTazele } from "./cubuk";
 import { adimVeOdaklan, izgarayaOdaklan } from "./geri";
 import { gunuGoster } from "./gunler";
-import { dizildiMi, type Goz, ogeninGozu, ortulu, parca, type Sahne } from "./sahne";
+import { dizildiMi, durakYap, type Goz, ogeninGozu, ortulu, parca, type Sahne } from "./sahne";
 import { soruAcik } from "./soru";
 import { birak, hedefle, sabitlemeyiCevir, tut, vazgec } from "./tasima";
 
@@ -152,7 +152,7 @@ function belgeTusu(sahne: Sahne, olay: KeyboardEvent): void {
  * Ders eldeyken ızgaranın dışına basılır ya da odak çıkarsa vazgeçilir. Gün okları, durum yeri ve bildirim
  * taşımanın parçasıdır: oraya basınca ders elde kalır.
  */
-function disariyiIzle(sahne: Sahne): void {
+function disariyiIzle(sahne: Sahne, yutulacak: () => boolean): void {
   const icerde = (hedef: EventTarget | null): boolean =>
     (hedef as Element | null)?.closest?.(
       "[data-izgaralar], .cz-gunler, [data-cubuk], [data-bildirim], [data-sus]",
@@ -164,7 +164,8 @@ function disariyiIzle(sahne: Sahne): void {
     }
   });
   document.addEventListener("click", (olay) => {
-    if (!icerde(olay.target)) {
+    // Sürüklemenin ardından gelen tıklama okurun değildir.
+    if (!icerde(olay.target) && !yutulacak()) {
       vazgec(sahne);
     }
   });
@@ -194,11 +195,7 @@ export function klavyeyiBagla(sahne: Sahne, yutulacak: () => boolean): void {
   document.addEventListener("keydown", (olay) => belgeTusu(sahne, olay));
   sahne.ekran.addEventListener("focusin", (olay) => {
     const goz = ogeninGozu(sahne, olay.target);
-    if (goz) {
-      for (const g of sahne.gozler) {
-        g.oge.tabIndex = g === goz ? 0 : -1;
-      }
-    }
+    durakYap(sahne, goz);
   });
   sahne.ekran.addEventListener("click", (olay) => {
     const goz = ogeninGozu(sahne, olay.target);
@@ -217,5 +214,5 @@ export function klavyeyiBagla(sahne: Sahne, yutulacak: () => boolean): void {
       }
     }
   });
-  disariyiIzle(sahne);
+  disariyiIzle(sahne, yutulacak);
 }

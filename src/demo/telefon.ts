@@ -37,13 +37,16 @@ function gunSatiri({ gun, dersler }: GunProgrami): HTMLLIElement {
 export function telefonaYaz(kok: HTMLElement): HaftaIzleyici {
   const bos = kok.querySelector<HTMLElement>("[data-bos]");
   const gunler = kok.querySelector<HTMLElement>("[data-gunler]");
+  const dersYok = kok.querySelector<HTMLElement>("[data-ders-yok]");
   kok.setAttribute("data-hazir", "");
   return (durum) => {
-    if (bos && gunler) {
+    if (bos && gunler && dersYok) {
       bos.hidden = durum !== null;
       gunler.hidden = durum === null;
       const program = durum ? ogretmenProgrami(durum, TELEFON_OGRETMENI) : [];
       gunler.replaceChildren(...program.map(gunSatiri));
+      dersYok.textContent = durum ? demoTr.telefon.dersYok(program.map(({ gun }) => gun)) : "";
+      dersYok.hidden = dersYok.textContent === "";
     }
   };
 }

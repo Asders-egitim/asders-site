@@ -115,9 +115,24 @@
   border-color: var(--cz-bad);
 }
 
-/* Öbür sınıfların satırları solar: ders oraya konmaz. */
-.sahne[data-tutuyor] .cz-izgara tbody tr:not([data-etkin]) :is(.cz-kart, .cz-satir-basi > *) {
-  opacity: 0.3;
+/* Öbür sınıfların satırları geride durur: ders oraya konmaz. Uygulama daha çok soldurur; burada yazı okunur kalır. */
+.sahne[data-tutuyor] .cz-izgara tbody tr:not([data-etkin]) {
+  & .cz-kart {
+    background-color: color-mix(in srgb, var(--cz-renk) 32%, var(--cz-paper));
+    color: var(--cz-muted);
+  }
+
+  & .cz-satir-basi {
+    color: var(--cz-muted);
+  }
+
+  & .cz-nokta {
+    opacity: 0.4;
+  }
+}
+
+:root[data-tema="koyu"] .sahne[data-tutuyor] .cz-izgara tbody tr:not([data-etkin]) .cz-kart {
+  background-color: color-mix(in srgb, var(--cz-renk) 20%, var(--cz-paper));
 }
 
 @media (hover: hover) {

@@ -11,13 +11,19 @@
 /* Sınıfın adı kartların üstüne çıkar: dizilmeyen derslerin yeri yükselir. */
 @container cz (max-width: 45.99rem) {
   .cz {
-    --cz-havuz-boy: 8.5rem;
+    --cz-havuz-boy: 8.4375rem;
   }
 }
 
 /* En dar telefon: gün okları ile "Programı diz" yan yana sığsın. */
 @container cz (max-width: 20.99rem) {
-  .cz-serit {
+  .cz {
+    --cz-kenar: 0.5rem;
+    --cz-durum-boy: 6.875rem;
+  }
+
+  .cz-serit,
+  .cz .cz-serit .cz-ana {
     font-size: 1rem;
   }
 

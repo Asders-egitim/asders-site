@@ -13,8 +13,8 @@
   --cz-kenar: calc(0.6 * var(--cz-rem));
   /* Durum yerinin boyu baştan ayrılır: ders ele alınınca, neden ya da bildirim yazınca düzen oynamaz. */
   --cz-durum-boy: 3.25rem;
-  /* Dizilmeyen derslerin yeri; hafta dizilince satırlara geçer. */
-  --cz-havuz-boy: 7.25rem;
+  /* Dizilmeyen derslerin yeri; hafta dizilince üç satıra eşit geçer (üçe tam bölünür). */
+  --cz-havuz-boy: 6.9375rem;
 
   position: relative;
   /* Kare köşe çerçevenin yuvarlak köşesinden taşmasın. */
@@ -99,7 +99,7 @@
 .cz .cz-sus {
   border-color: var(--cz-line-dark);
   background: none;
-  color: color-mix(in srgb, var(--cz-muted) 78%, var(--cz-chrome));
+  color: color-mix(in srgb, var(--cz-muted) 88%, var(--cz-chrome));
   cursor: default;
   user-select: none;
 }
@@ -204,7 +204,7 @@
   padding-inline: 0.3125rem;
   border: 1px solid transparent;
   border-radius: 8px;
-  color: color-mix(in srgb, var(--cz-muted) 78%, var(--cz-chrome));
+  color: color-mix(in srgb, var(--cz-muted) 88%, var(--cz-chrome));
   white-space: nowrap;
   cursor: default;
   user-select: none;

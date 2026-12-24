@@ -92,6 +92,12 @@
   text-align: center;
 }
 
+@container cz (max-width: 19.99rem) {
+  .cz-havuz > p {
+    font-size: 1.125rem;
+  }
+}
+
 @container cz (max-width: 45.99rem) {
   .cz-havuz-sinif {
     flex-basis: 100%;

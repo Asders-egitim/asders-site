@@ -138,6 +138,13 @@ export const darMi = ({ ekran }: Sahne): boolean => ekran.clientWidth < DAR;
 export const gozBul = (sahne: Sahne, sinif: string, yer: Yer): Goz | undefined =>
   sahne.gozler.find((g) => g.sinif === sinif && g.yer.gun === yer.gun && g.yer.saat === yer.saat);
 
+/** Izgaranın tek Tab durağı bu göz olur. */
+export function durakYap(sahne: Sahne, goz: Goz | undefined): void {
+  for (const g of goz ? sahne.gozler : []) {
+    g.oge.tabIndex = g === goz ? 0 : -1;
+  }
+}
+
 export function ogeninGozu(sahne: Sahne, hedef: EventTarget | null): Goz | undefined {
   const oge = (hedef as Element | null)?.closest?.("td[data-saat]");
   return oge ? sahne.gozler.find((g) => g.oge === oge) : undefined;

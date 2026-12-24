@@ -188,7 +188,7 @@
   }
 
   .sahne .telefon-gunler > li {
-    margin-block-start: var(--as-bosluk-1);
+    margin-block-start: 0.375rem;
   }
 
   .sahne .telefon-gunler ul > li {
