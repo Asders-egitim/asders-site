@@ -25,10 +25,10 @@ main h3 {
   font-size: var(--as-boy-4);
 }
 
-/* Hiçbir satır 80 harfi geçmez (e2e/yerlesim-olcu.ts ölçer): paragraf ve madde 33rem, kendi dolgusu olan not ve form
+/* Hiçbir satır 80 harfi geçmez (e2e/yerlesim-olcu.ts ölçer): paragraf ve madde 33,5rem, kendi dolgusu olan not ve form
    sözü 40rem. Geniş alan satır uzatarak değil sütunla dolar. */
 main {
-  --as-olcu: 33rem;
+  --as-olcu: 33.5rem;
 }
 
 main .as-not,
@@ -171,6 +171,11 @@ main .as-icindekiler a {
     grid-column: auto;
     grid-row: span 4;
     grid-template-rows: subgrid;
+  }
+
+  /* Mesajdan önce tek kalan alan satırı doldurur. */
+  .form-karti form > .as-alan:nth-child(odd of .as-alan):has(+ .as-alan > textarea) {
+    grid-column: 1 / -1;
   }
 }
 

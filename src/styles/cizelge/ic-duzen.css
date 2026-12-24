@@ -209,3 +209,8 @@
 .ic-adimlar > li + li {
   margin-block-start: var(--as-bosluk-7);
 }
+
+/* Akış masa zeminli kapanışla biter: zeminin değişmesi zaten ayırır. */
+main .as-akis:has(+ .kapanis) {
+  padding-bottom: var(--as-bosluk-6);
+}

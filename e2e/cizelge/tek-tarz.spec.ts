@@ -94,7 +94,8 @@ test("kâğıtta sayfanın sonunda adres ve e-posta; ekranda görünmez", async 
   await expect(satir).toBeHidden();
   await page.emulateMedia({ media: "print" });
   await expect(satir).toBeVisible();
-  await expect(satir).toHaveText("asders.net/tr/cizelge/lisans/ · iletisim@asders.net");
+  const adres = await page.locator('footer a[href^="mailto:"]').textContent();
+  await expect(satir).toHaveText(`asders.net/tr/cizelge/lisans/ · ${adres}`);
 });
 
 test("alt bilgide e-posta bölünmez (büyütülmüş ekranda da); ürün bağlantıları tek sütun", async ({

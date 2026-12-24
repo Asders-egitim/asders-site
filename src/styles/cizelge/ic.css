@@ -85,6 +85,14 @@
   max-width: 22rem;
 }
 
+.ic-gonder .as-gonder {
+  align-items: flex-start;
+}
+
+.ic-gonder .as-gonder__adres {
+  text-align: start;
+}
+
 /* Dosya özeti boşluksuz 64 harftir. */
 .ic-ozet {
   overflow-wrap: anywhere;

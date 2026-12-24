@@ -36,9 +36,9 @@
 }
 
 /* ------------------------------------------------ yazının ritmi: başlık kendi metnine yakın, öncekinden uzak */
+.ic-kutu > * + *,
 .ic-yazi > * + *,
-.ic-yazi__bolum > div > * + *,
-.ic-kutu > * + * {
+.ic-yazi__bolum > div > * + * {
   margin-block-start: var(--as-bosluk-4);
 }
 

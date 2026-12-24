@@ -44,6 +44,14 @@
   box-shadow: none;
 }
 
+/* Koyu görünümde bu iri, açık zeminli görüntüler paketin ölçüsünden (0,88) biraz daha kısılır. Görüntünün en soluk
+   yazısı zeminine 7,1:1 kalır; büyütme penceresinde kısılmaz. */
+@media screen {
+  :root[data-tema="koyu"] .ekran > .as-gorsel--yumusat picture img {
+    opacity: 0.84;
+  }
+}
+
 /* Uygulama ekranı: ince kenar, ayaksız. */
 .ekran .as-aygit--ekran > .as-aygit__ayak {
   display: none;
