@@ -13,10 +13,7 @@ export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const y = ceviri(dil).cizelge.yenilikler;
 const capa = (ad: string) => ad.replace(".", "-");
-const baglar = [
-  ...y.surumler.map((s) => ({ yol: `#${capa(s.surum)}`, ad: `${y.surum} ${s.surum}` })),
-  { yol: "#guncellemeden-once", ad: y.onemli.baslik },
-];
+const baglar = y.surumler.map((s) => ({ yol: `#${capa(s.surum)}`, ad: `${y.surum} ${s.surum}` }));
 const baslik = (ad: string) =>
   `${surumSatiri(y.surum, ad, gunAdi(surumTarihi(ad)))}${bekleyenSurum(ad) ? ` (${y.bekliyor})` : ""}`;
 ---
@@ -36,10 +33,8 @@ const baslik = (ad: string) =>
           </section>
         ))
       }
-      <section class="as-yigin" id="guncellemeden-once">
-        <h2>{y.onemli.baslik}</h2>
-        <p class="as-not as-not--uyari">{y.onemli.metin}</p>
-        <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/indir/#guncelleme`}>{y.onemli.baglanti}</a></p>
+      <section class="as-yigin">
+        <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/indir/#guncelleme`}>{y.guncellemeBaglanti}</a></p>
         <Dene dil={dil} />
       </section>
       </div>

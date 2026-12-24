@@ -1,6 +1,6 @@
 // ASDers gizlilik sayfasının ürün sayfaları açıkken (`cizelgeAcik`) gösterilen hâli. Ortak bölümler
 // tr/sayfalar.ts'ten gelir; burada yalnız ürüne özgü olanlar yazılır (lisans formu, iletişimdeki konu ve
-// takıldım soruları, uygulamanın verisi ve sayımı). Sıra: özet (toplanmayanlar), formla ve e-postayla
+// takıldım soruları, uygulamanın verisi ve ağa ne için çıktığı). Sıra: özet (toplanmayanlar), formla ve e-postayla
 // gelenler, ortak bölümler, en sonda "ASDers Çizelge" başlığı altında uygulama. `{eposta}` yapılandırmadan dolar.
 import { cizelge } from "../../../lib/site";
 import { kime, mesajNereye, sayfalar, silme } from "../sayfalar";
@@ -12,7 +12,7 @@ const uygulamaAlani = new URL(cizelge.uygulama).host;
 export const gizlilik = {
   seoBaslik: ortak.seoBaslik,
   seoAciklama:
-    "Ders programınız bize gelmez; bu site çerez bırakmaz. Form ve e-postayla gelenler, tarayıcıdaki ASDers Çizelge’nin adsız ziyaret sayımı bu sayfada.",
+    "Ders programınız bize gelmez; bu site çerez bırakmaz. Form ve e-postayla gelenleri ve ASDers Çizelge’nin ağa ne için çıktığını anlatır.",
   baslik: ortak.baslik,
   ozet: "Ders programınız bize hiç gelmez. Bu sitede ziyaretinizi saymıyoruz, bilgisayarınıza çerez (küçük bir kayıt dosyası) bırakmıyoruz.",
   bolumler: [
@@ -44,8 +44,8 @@ export const gizlilik = {
         "Ders programınız, öğretmen ve sınıf adları, telefon numaraları kendi bilgisayarınızda durur. Bunları biz göremeyiz. Hesap açılmaz.",
       maddeler: [
         "Yedek dosyasında öğretmenlerin adları ve telefon numaraları da bulunur; e-postayla gönderirken ya da paylaşırken buna dikkat edin.",
-        `Bilgisayara kurulu Çizelge${gelecekEki} yalnız siz “Güncellemeleri denetle”ye basınca internete bağlanır. Windows’ta Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir. Ders programınız gönderilmez.`,
-        `Tarayıcıda açılan sürüm (${uygulamaAlani}) ziyaretleri Cloudflare Web Analytics ile çerezsiz sayar: açılan sayfa, nereden gelindiği, tarayıcı ve ülke. Kim olduğunuz bize bildirilmez, ders programınız gönderilmez.`,
+        `Çizelge programınızı bize göndermez. Tarayıcıda açılan sürüm (${uygulamaAlani}) ağa yalnız kendi sayfasını açmak ve yeni sürüm var mı diye bakmak için çıkar.`,
+        `Bilgisayara kurulu Çizelge${gelecekEki} ağa yalnız siz “Güncellemeleri denetle”ye basıp sürüm denetlediğinizde ve yeni sürümü indirdiğinizde çıkar. Windows’ta Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir.`,
       ],
     },
     kime,

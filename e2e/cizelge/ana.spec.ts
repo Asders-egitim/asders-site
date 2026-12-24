@@ -107,15 +107,18 @@ test.describe("geniş ekran", () => {
     await expect(page.getByRole("heading", { name: "Çizelge kurumuma uyar mı?" })).toBeInViewport();
   });
 
-  test("kaydedilen dosyanın lisanssız açılmadığı ana sayfada bir kez yazar", async ({ page }) => {
+  test("süre bitince dosyanın yalnız bakmak için açıldığı ana sayfada bir kez yazar", async ({
+    page,
+  }) => {
     await page.goto("/tr/cizelge/");
     const metin = (await page.locator("main").textContent()) ?? "";
-    expect(metin.match(/yeniden açmak için/g)).toHaveLength(1);
+    expect(metin.match(/yalnız bakmak için açılır/g)).toHaveLength(1);
+    expect(metin).not.toMatch(/yeniden açmak için|açamazsınız/);
     await expect(
       page.locator("main .as-yigin").filter({
         has: page.getByRole("heading", { level: 2, name: /^7 gün deneyin/ }),
       }),
-    ).toContainText("o dosyayı yeniden açmak için lisans gerekir");
+    ).toContainText("yalnız bakmak için açılır");
   });
 
   test("örneğin altındaki çağrı hafta dizilince dolu olur", async ({ page }) => {

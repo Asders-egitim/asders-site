@@ -1,6 +1,6 @@
 // Özellikler: listeler, gün ve saatler, kâğıtlar, saklama, erişilebilirlik, dil ve ölçek.
 import type { Bolum } from "./ozellik-tip";
-import { gelecekEki } from "./surum-sozu";
+import { basimOlcusu, gelecekEki } from "./surum-sozu";
 
 export const kagitBolumleri: readonly Bolum[] = [
   {
@@ -114,6 +114,7 @@ export const kagitBolumleri: readonly Bolum[] = [
         "Öğretmenlerin, sınıfların ve dersliklerin programını bir A4 kâğıda 1, 2 ya da 4 tane basarsınız.",
       ],
       ["Çarşaf", "“Çarşaf” bütün öğretmenleri ya da sınıfları tek A3 ya da A4 sayfada gösterir."],
+      ["Ne kadarı sığar", basimOlcusu],
       [
         "Görünüm",
         "Dört görünüm vardır: “Klasik”, “Sade”, “Duvar”, “Kart”. Renk “Dolu”, “Açık” ya da “Siyah beyaz” olur. Boş gün ve saatleri gizleyebilirsiniz.",

@@ -1,6 +1,7 @@
 // Ana sayfa. Metin sitenin metin belgesinden (ikinci sürüm, bölüm 1) gelir; ikinci denetim turunda
 // kısaltıldı ve düzeltildi. Görsellerin sözleri gorseller.ts dosyasındadır.
 // Sekme başlığı ve açıklaması belgeden kısadır: SEO kapısı 60 ve 160 harfle sınırlar.
+import { basimOlcusu, gelecekEki } from "./surum-sozu";
 import { uygunDegil, yapmaz } from "./yapmaz";
 
 export const ana = {
@@ -79,6 +80,7 @@ export const ana = {
     },
     olcu: "Sınıf, öğretmen ve derslik programı bir A4 kâğıda 1, 2 ya da 4 tane, çarşaf A3 ya da A4 kâğıda yatay basılır.",
     baglanti: "Yazdırma ayrıntıları",
+    basim: basimOlcusu,
   },
   excel: {
     baslik: "Excel’deki listenizi yeniden yazmayın",
@@ -121,7 +123,7 @@ export const ana = {
       {
         baslik: "Süre bitti diye programınız silinmez",
         metin:
-          "Açıp bakar, dosyaya kaydedersiniz. Değiştirmek, yazdırmak, PDF ya da Excel almak ve o dosyayı yeniden açmak için lisans gerekir; kâğıdınızı süre bitmeden alın.",
+          `Açıp bakar, dosyaya kaydedersiniz; o dosya ve eski hâli de yalnız bakmak için açılır${gelecekEki}. Değiştirmek, yazdırmak, PDF ya da Excel almak ve göndermek için lisans gerekir; kâğıdınızı süre bitmeden alın.`,
       },
     ],
     dugme: "Lisans için yazın",

@@ -25,20 +25,20 @@ export const lisans = {
     acik: [
       "Programlarınıza bakmak, birinden öbürüne geçmek",
       "Bütün programlarınızı dosyaya kaydetmek",
+      `Kaydettiğiniz dosyayı ve eski hâli yalnız bakmak için açmak${gelecekEki}`,
       "Lisans dosyanızı yüklemek",
     ],
     kapaliBaslik: "Lisans gerektirenler",
-    // Sıra bütün sitede aynı (H2): değiştir, dizdir, yazdır, PDF ya da Excel, gönder, yeniden aç.
+    // Sıra bütün sitede aynı (H2): değiştir, dizdir, yazdır, PDF ya da Excel, gönder.
     kapali: [
       "Ders programında bir şey değiştirmek",
       "Dersleri dizdirmek",
       "Yazdırmak",
       "PDF ya da Excel almak",
       "WhatsApp ya da e-postayla göndermek",
-      "Kaydettiğiniz dosyayı yeniden açmak",
     ],
     uyari:
-      "Süre bitince kaydettiğiniz dosya yalnız yedektir. Bu dosya Excel dosyası değildir, Excel’de açılmaz. Çizelge’de yeniden açmak için süren bir deneme ya da lisans gerekir. Kâğıt, PDF ve Excel çıktınızı süre bitmeden alın.",
+      `Süre bitince kaydettiğiniz dosya ve eski hâli yalnız bakmak için açılır${gelecekEki}; değiştiremez, yazdıramaz, gönderemez, PDF ya da Excel alamazsınız. Kaydettiğiniz dosya Excel dosyası değildir, Excel’de açılmaz. Kâğıt, PDF ve Excel çıktınızı süre bitmeden alın.`,
   },
   nedir: {
     baslik: "Lisans nedir?",
@@ -78,7 +78,7 @@ export const lisans = {
     baslik: "ASDers bu işi bırakırsa ne olur?",
     metin: `Bilgisayara kurulu Çizelge ve “Mozaik.html” dosyası${gelecekEki}, lisans süreniz boyunca bize bağlanmadan çalışır; lisans internetsiz doğrulanır. Programlarınız kendi bilgisayarınızda durur.`,
     tarayici:
-      "Tarayıcıda açılan sürüm bizim adresimizden gelir; adres kapanırsa çalışacağına söz veremeyiz. Yeni lisans da verilemez: süreniz dolunca programı değiştiremez, yazdıramaz ve kaydettiğiniz dosyayı açamazsınız.",
+      `Tarayıcıda açılan sürüm bizim adresimizden gelir; adres kapanırsa çalışacağına söz veremeyiz. Yeni lisans da verilemez: süreniz dolunca programınız ve kaydettiğiniz dosya yalnız bakmak için açılır${gelecekEki}; değiştiremez, yazdıramaz, PDF ya da Excel alamazsınız.`,
   },
   yazinca: {
     baslik: "Yazınca ne olur?",
@@ -95,6 +95,8 @@ export const lisans = {
     baslik: "Lisans için yazın",
     not: "Bu form sipariş değildir; yazmak sizi bağlamaz.",
     giris: "Ad, kurum ve e-posta yeter. Öbür alanları isterseniz doldurun.",
+    // Betik kapalıyken form yoktur: konusu yazılı e-posta bağlantısının konusu.
+    epostaKonusu: "ASDers Çizelge lisansı",
     kurum: "Kurumunuzun adı (yoksa kendi adınız)",
     ad: "Adınız ve soyadınız",
     eposta: "E-posta adresiniz",

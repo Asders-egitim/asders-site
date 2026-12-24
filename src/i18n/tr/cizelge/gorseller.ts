@@ -1,7 +1,8 @@
 // Ekran görüntülerinin sözleri, sahne başına bir kayıt. Bütün sayfalar buradan okur. Görüntülerdeki adlar
 // örnek bir kursundur; sözler görüntüde gerçekten yazanı söyler. `alt` akıştaki kırpımı (geniş ve dar hâlinin
 // ikisinde de doğru olanı), `buyukAlt` pencerede açılan tam ekranı anlatır. `cerceve` görüntünün aygıt
-// çerçevesidir: uygulama ekranı, A4 kâğıt ya da telefon. `notlar` ana sayfada görüntünün altındaki
+// çerçevesidir: uygulama ekranı, A4 kâğıt ya da telefon; "yalin" kendi kenarı olan küçük pencere görüntüsüdür
+// (ikinci bir çerçeve almaz). `notlar` ana sayfada görüntünün altındaki
 // maddelerdir; iki kırpımda da görünen şeyi söyler. `ad` görüntünün kısa adıdır ("Büyüt" bağlantısı ve
 // pencere bu adı taşır). src/assets/ekran'da yalnız burada adı geçen görüntüler durur.
 interface Gorsel {
@@ -9,7 +10,7 @@ interface Gorsel {
   alt: string;
   altyazi: string;
   buyukAlt: string;
-  cerceve: "ekran" | "kagit" | "telefon";
+  cerceve: "ekran" | "kagit" | "telefon" | "yalin";
   notlar?: readonly string[];
 }
 
@@ -40,7 +41,7 @@ const sahneler = {
   },
   "ogretmen-saat": {
     ad: "Öğretmen saatleri görseli",
-    cerceve: "ekran",
+    cerceve: "yalin",
     alt: "“Zeynep Koç · Cuma” penceresi: “Yalnız sabah gelir” seçili; 5, 6, 7 ve 8. saatler çarpıyla kapalı.",
     altyazi: "Bütün günü ya da yalnız gelemediği saatleri kapatırsınız.",
     buyukAlt:

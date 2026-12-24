@@ -44,7 +44,7 @@ export const sayfalar = {
       "Bu site çerez bırakmaz, ziyaretinizi saymaz. Bize yalnız kendiniz gönderdikleriniz ulaşır: form ya da e-posta. Nereye gittiğini burada anlatıyoruz.",
     // Ürün sayfaları açıkken aynı sayfa lisans formunu ve uygulamayı da anlatır (tr/cizelge/yasal.ts).
     acikAciklama:
-      "Ders programınız bize gelmez; bu site çerez bırakmaz. Form ve e-postayla gelenleri ve tarayıcıdaki ASDers Çizelge’nin ziyaret sayımını anlatır.",
+      "Ders programınız bize gelmez; bu site çerez bırakmaz. Form ve e-postayla gelenleri ve ASDers Çizelge’nin ağa ne için çıktığını anlatır.",
     icindekiler: "Bu sayfada",
     bolumlerBasligi: "Bölümler",
     soru: "Sorularınız için:",

@@ -29,6 +29,11 @@
   display: block;
 }
 
+/* Küçük pencere görüntüsü: kendi kenarı var, ikinci çerçeve yok. */
+.ekran__yalin picture img {
+  box-shadow: var(--as-kot-2);
+}
+
 .ekran picture img {
   margin-inline: auto;
 }

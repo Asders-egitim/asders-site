@@ -20,6 +20,7 @@ export const yenilikler = {
         "Kâğıdın önizlemesini (basmadan önceki görünümünü) yakınlaştırabilirsiniz. Her dersin saati kendi kutusunda yazar.",
         "Bir ders sığmayınca Çizelge bulabildiği nedeni ve yapabileceklerinizi tek ekranda gösterir. Öneriyi önce denersiniz, haftanın nasıl olacağını görürsünüz.",
         "“Ay raporu”, öğretmenin kaç gün gelmediğini de sayar.",
+        "7.0 ile kaydettiğiniz dosya eski sürümlerde açılmaz.",
       ],
     },
     {
@@ -44,10 +45,5 @@ export const yenilikler = {
     },
   ],
   icindekiler: "Bu sayfadaki sürümler",
-  onemli: {
-    baslik: "Güncellemeden önce",
-    metin:
-      "Programınızı dosyaya kaydedin. 7.0 ile kaydettiğiniz dosya eski sürümlerde açılmaz; aynı kurumdaki bütün bilgisayarları birlikte güncelleyin.",
-    baglanti: "Yeni sürüm nasıl gelir?",
-  },
+  guncellemeBaglanti: "Yeni sürüm nasıl gelir?",
 };

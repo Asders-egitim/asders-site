@@ -66,11 +66,11 @@ test("her görüntü türünün çerçevesindedir; geniş ekranda tam 1:1, Büy�
     }
     const cerceveler = await page.locator(".ekran:visible").evaluateAll((e) =>
       e.map((x) => {
-        const aygit = x.querySelector(".as-aygit") as HTMLElement;
+        const aygit = x.querySelector(".as-aygit, .ekran__yalin") as HTMLElement;
         const soz = x.querySelector(".as-buyut__soz") as HTMLElement;
         return {
           ad: (x as HTMLElement).dataset.sahne ?? "",
-          tur: /as-aygit--(ekran|kagit|telefon)/.exec(aygit.className)?.[1],
+          tur: /as-aygit--(ekran|kagit|telefon)|ekran__(yalin)/.exec(aygit.className)?.slice(1).find(Boolean),
           gorselSayisi: aygit.querySelectorAll("img").length,
           sozAltta: soz.getBoundingClientRect().top >= aygit.getBoundingClientRect().bottom,
         };
@@ -81,7 +81,9 @@ test("her görüntü türünün çerçevesindedir; geniş ekranda tam 1:1, Büy�
         ? "kagit"
         : c.ad === "kagit-telefon"
           ? "telefon"
-          : "ekran";
+          : c.ad === "ogretmen-saat"
+            ? "yalin"
+            : "ekran";
       expect(c, `${yol} ${c.ad}`).toEqual({ ad: c.ad, tur, gorselSayisi: 1, sozAltta: true });
     }
   }

@@ -242,4 +242,15 @@ test.describe("betik kapalı form", () => {
     await expect(page.locator(".as-formkabugu noscript a")).toHaveAttribute("href", /^mailto:/);
     await expect(page.locator('button[type="submit"]')).toBeHidden();
   });
+
+  test("Lisans: olmayan alanlar anlatılmaz; konusu yazılı e-posta bağlantısı var", async ({
+    page,
+  }) => {
+    await page.goto(LISANS);
+    await expect(page.getByText("Ad, kurum ve e-posta yeter.")).toBeHidden();
+    await expect(page.getByRole("link", { name: "Konusu yazılı e-posta açın" })).toHaveAttribute(
+      "href",
+      /^mailto:[^?]+\?subject=ASDers%20%C3%87izelge%20lisans%C4%B1$/,
+    );
+  });
 });
