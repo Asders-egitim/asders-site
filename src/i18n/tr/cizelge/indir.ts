@@ -12,43 +12,16 @@ export const indir = {
     ? "ASDers Çizelge’yi kurmadan tarayıcıda açın ya da Windows ve Linux bilgisayarınıza kurun. Windows uyarısı, Mac, yedek ve güncelleme de bu sayfada."
     : `ASDers Çizelge’yi kurmadan tarayıcıda açın; Windows ve Linux dosyaları ${siradakiSurum} sürümüyle gelecek. Windows uyarısı, Mac, yedek ve güncelleme de burada.`,
   baslik: "İndir",
-  giris:
-    "ASDers Çizelge’yi iki yoldan kullanırsınız. Kararsızsanız indirmeyin, tarayıcıda açın; isterseniz sonra kurarsınız.",
+  giris: "Kararsızsanız indirmeyin, tarayıcıda açın; isterseniz sonra bilgisayarınıza kurarsınız.",
   surum: "Sürüm",
   bekliyor:
     "Bilgisayara kurulan sürüm {surum} ile gelecek; bugün Çizelge’yi bilgisayarınızda, tarayıcıda açın. Bu sayfadaki kurulum bilgileri o sürüm içindir.",
-  son: {
-    baslik: "Şimdilik tarayıcıda açın",
-    baslikYayinda: "Ya da önce tarayıcıda deneyin",
-  },
+  /** Sayfanın sonu: baştaki düğme yinelenmez, takılana yol gösterilir. */
+  son: { baslik: "Takıldınız mı?", dugme: "Yardım’a bakın" },
   cihaz: {
     mac: "Mac kullanıyorsunuz: bu sayfada Mac için kurulum dosyası yok; Mac’te tarayıcıda açın.",
     telefon:
       "Telefondan ya da tabletten bakıyorsunuz: Çizelge bilgisayar ekranı için yapıldı. Bağlantıyı kendinize gönderin, bilgisayarınızda açın.",
-  },
-  yollar: {
-    tarayici: {
-      baslik: "Kurmadan tarayıcıda açın",
-      /** Telefon ve tablette: açılacağı yer bilgisayardır. */
-      baslikDokunma: "Bilgisayarınızda, kurmadan açın",
-      ilkKez: "İlk kez mi? Adım adım başlayın",
-      metin: "Önerdiğimiz yol budur. Hesap istemez.",
-    },
-    kurulum: {
-      baslik: "Bilgisayarınıza kurun",
-      metin: `Bilgisayara kurulu Çizelge internet olmadan açılır ve yedeği kendiliğinden bir klasöre yazar.${surumeGore(" Yedeği unutmaktan çekiniyorsanız bunu seçin.", "")}`,
-      bekliyor: "Windows kurulumu nasıl olacak?",
-    },
-  },
-  atla: {
-    etiket: "Sayfada atlayın",
-    baglar: [
-      { yol: "#windows", ad: "Windows" },
-      { yol: "#mac", ad: "Mac" },
-      { yol: "#linux", ad: "Linux" },
-      { yol: "#telefon", ad: "Telefon ve tablet" },
-    ],
-    don: "Sayfanın başına dön",
   },
   hangisi: {
     baslik: "Tarayıcıda mı açmalı, Windows’a mı kurmalı?",
@@ -71,12 +44,8 @@ export const indir = {
       ],
     ],
     not: "Tarayıcıdaki ve bilgisayara kurulu Çizelge birbirinin programını görmez. Geçmek için “Dosya” menüsünde “Başka bilgisayara götür…” düğmesine (yedek almanın düğmesi de budur) basıp dosyaya kaydedin, öbüründe “Dosyadan aç…” düğmesine basın. Aynı bilgisayarda geçerken de yol budur.",
-  },
-  /** Dosyalar yayımlanmadan kurulum anlatımının tamamı bu kapalı başlığın altındadır. */
-  kapali: {
-    baslik: "Kurulum dosyaları geldiğinde",
-    giris:
-      "Windows kurulumunun, kurmadan çalışan dosyaların ve Linux dosyasının nasıl olacağını şimdiden okuyabilirsiniz.",
+    kurulu: `Bilgisayara kurulu Çizelge internet olmadan açılır ve yedeği kendiliğinden bir klasöre yazar.${surumeGore(" Yedeği unutmaktan çekiniyorsanız bunu seçin.", "")}`,
+    ilkKez: "İlk kez mi? Adım adım başlayın",
   },
   windows: {
     baslik: "Windows bilgisayara kurma",
@@ -112,7 +81,7 @@ export const indir = {
       "Telefon uygulamamız yok. Çizelge bilgisayar ekranı için yapıldı; bağlantıyı kendinize gönderin, bilgisayarınızda açın. Tablette dokunarak ders taşınabilir, ama gerçek bir iPad’de denemedik.",
   },
   baska: {
-    baslik: "Başka yollar",
+    baslik: "Linux ve kurmadan çalışan dosyalar",
     giris: "Çoğu kişiye gerekmez. Bir nedeniniz varsa açın.",
   },
   kurmadan: {
@@ -183,7 +152,6 @@ export const indir = {
     baslik: "Bilgi işlem sorumlusu için",
     giris:
       "Kurulumdan önce sorulan teknik bilgiler. Kendi bilgisayarınıza kuruyorsanız okumanız gerekmez.",
-    ac: "Teknik bilgileri gösterin",
     imza: `İmza: Windows dosyaları imzasızdır, SmartScreen uyarı verir.`,
     ozet: "{ad}, SHA-256: {sha256}. PowerShell’de `Get-FileHash` ile karşılaştırabilirsiniz.",
     maddeler: [

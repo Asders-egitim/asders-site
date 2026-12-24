@@ -37,16 +37,16 @@
 
 /* Koyu hâli olan görüntü iki <picture> ile gelir (components/cizelge/EkranResmi.astro): sayfanın rengine uyanı
    görünür. Kâğıtta her zaman açık olanı basılır. */
-.ekran picture.resim-koyu {
+:is(.ekran, .ekran-resmi) picture.resim-koyu {
   display: none;
 }
 
 @media screen {
-  :root[data-tema="koyu"] .ekran picture.resim-acik {
+  :root[data-tema="koyu"] :is(.ekran, .ekran-resmi) picture.resim-acik {
     display: none;
   }
 
-  :root[data-tema="koyu"] .ekran picture.resim-koyu {
+  :root[data-tema="koyu"] :is(.ekran, .ekran-resmi) picture.resim-koyu {
     display: block;
   }
 }

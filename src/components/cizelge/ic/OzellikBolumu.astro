@@ -1,61 +1,27 @@
 ---
-// Özellikler'in bir bölümü. Geniş ekranda iki sütun: solda başlık, giriş ve maddeler; sağda görüntü ya da tablo
-// (`yan`). Uzun listenin sonu görüntünün altına geçer, iki sütun birlikte biter. Görüntüsü de olan
-// bölümün tablosu üçüncü parçadır (ic-genis.css). Dar ekranda aynı sırayla alt alta.
+// Özellikler'in bir bölümü: başlık, en çok iki cümle ve kapalı "Ayrıntılar". Görüntüsü olanda söz solda, görüntü sağdadır;
+// dar ekranda alt alta.
 import type { Bolum } from "../../../i18n/tr/cizelge/ozellik-tip";
-import { ekranDosyasi } from "../../../lib/ekran-dosyasi";
 import type { Dil } from "../../../lib/site";
 import EkranGoruntusu from "../EkranGoruntusu.astro";
-import Ayrintilar from "./Ayrintilar.astro";
-import Madde from "./Madde.astro";
-import OzellikTablosu from "./OzellikTablosu.astro";
-import { solMadde } from "./ozellik-duzeni";
+import OzellikAyrintisi from "./OzellikAyrintisi.astro";
 
 interface Props {
   dil: Dil;
   bolum: Bolum;
-  /** Sayfanın ilk görseli: beklemeden iner, altında not yazılır. */
-  ilkGorsel: string;
-  /** "İçindekilere dön" bağlantısının sözü. */
-  don: string;
+  /** Kapalı kutunun sözü. */
+  soz: string;
+  /** Sayfanın ilk görüntüsü: beklemeden iner. */
+  ilk?: boolean;
 }
 
-const { dil, bolum, ilkGorsel, don } = Astro.props;
-const { maddeler = [], gorseller = [], ayrintilar } = bolum;
-// Açılır kutudaki tablo düzene katılmaz: sözün altında durur.
-const tablo = bolum.tablo?.kapali ? undefined : bolum.tablo;
-const kutudaki = bolum.tablo?.kapali ? bolum.tablo : undefined;
-const gorselVar = gorseller.length > 0;
-const dosya = gorseller[0] && ekranDosyasi(`${gorseller[0]}-genis`);
-// Tablo yandaysa da uzun listenin sonu tablonun altına geçer (tablonun boyu görüntü gibi sayılır).
-const TABLO_ORANI = 0.6;
-const tabloYanda = tablo !== undefined && !gorselVar;
-const oran = dosya ? dosya.height / dosya.width : tabloYanda ? TABLO_ORANI : undefined;
-const bol = oran === undefined ? maddeler.length : solMadde(maddeler, oran);
-const [ilk, kalan] = [maddeler.slice(0, bol), maddeler.slice(bol)];
+const { dil, bolum, soz, ilk = false } = Astro.props;
 ---
-<section class:list={["ozellik", { "ozellik--yanli": gorselVar || tabloYanda, "ozellik--uc": gorselVar && tablo }]} id={bolum.kimlik}>
+<section class:list={["ozellik", { "bes-yedi": bolum.gorsel }]} id={bolum.kimlik}>
   <div class="as-yigin">
-    <h2>{bolum.baslik}</h2>
-    {bolum.giris && <p>{bolum.giris}</p>}
-    {ilk.length > 0 && <ul>{ilk.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
-    {!tabloYanda && bolum.son?.map((p) => (<p>{p}</p>))}
-    {!tabloYanda && ayrintilar && <Ayrintilar ayrintilar={ayrintilar} tablo={kutudaki} />}
-    {kutudaki && <div class="ozellik-acik-tablo"><OzellikTablosu tablo={kutudaki} /></div>}
+    <h2 class:list={{ "kart-basligi": !bolum.gorsel }}>{bolum.baslik}</h2>
+    <p>{bolum.ozet}</p>
+    <OzellikAyrintisi bolum={bolum} soz={soz} />
   </div>
-  {
-    (gorselVar || tabloYanda) && (
-      <div class="as-yigin">
-        {gorseller.map((ad) => (
-          <EkranGoruntusu dil={dil} ad={ad} oncelikli={ad === ilkGorsel} not={ad === ilkGorsel} dolu />
-        ))}
-        {kalan.length > 0 && <ul>{kalan.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
-        {tabloYanda && <OzellikTablosu tablo={tablo} />}
-        {tabloYanda && bolum.son?.map((p) => (<p>{p}</p>))}
-        {tabloYanda && ayrintilar && <Ayrintilar ayrintilar={ayrintilar} />}
-      </div>
-    )
-  }
-  {tablo && !tabloYanda && <div class="ozellik__tam"><OzellikTablosu tablo={tablo} /></div>}
-  <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{don}</a></p>
+  {bolum.gorsel && <EkranGoruntusu dil={dil} ad={bolum.gorsel} oncelikli={ilk} altyazisiz dolu />}
 </section>

@@ -1,10 +1,13 @@
 // Ara dönem ayarı (site.config.json `cizelgeAcik`): kapalıyken derlenmiş sitede ürüne (/tr/cizelge/, rehber ve
-// uygulama) giden hiçbir bağlantı ya da adres yoktur; açıkken ASDers sayfalarından ürüne genel satırdaki "Ders
-// programı", ana sayfadaki düğmeler, iletişimdeki Yardım ve Lisans bağlantıları ve alt bilgi gider. Ürün satırı
-// yalnız ürün sayfalarındadır. Bırakılan ürün adı iki hâlde de derlemenin hiçbir dosyasında geçmez.
+// uygulama) giden hiçbir bağlantı ya da adres yoktur; açıkken ASDers sayfalarından ürüne üst satırdaki "Çizelge"
+// ve "Yardım", ana sayfadaki düğmeler, iletişimdeki Yardım ve Lisans bağlantıları ve alt bilgi gider. Üst satır her
+// sayfada tektir. Bırakılan ürün adı iki hâlde de derlemenin hiçbir dosyasında geçmez.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { sureBitince } from "../../src/i18n/tr/cizelge/lisans";
+import { maddeMetni } from "../../src/i18n/tr/cizelge/madde";
+import { yapmadiklari, yapmazKisa } from "../../src/i18n/tr/cizelge/yapmaz";
 import { ACIK_KLASOR, kapaliKlasor, metinDosyalari, tumDosyalar } from "../obur-hal";
 
 const ESKI_AD = /derzaman/i;
@@ -98,7 +101,7 @@ describe("ürün kapalı", () => {
 });
 
 describe("ürün açık", () => {
-  it("ASDers sayfalarından ürüne: ana sayfa, iletişim ve 404 içeriği; üst bilgide ürün adresi yok", () => {
+  it("ASDers sayfalarından ürüne: ana sayfa, iletişim ve 404 içeriği; üst satırda Çizelge ve Yardım", () => {
     const sayfa = Object.fromEntries(sayfalar(true));
     const govde: Record<string, string[]> = {
       "tr/index.html": ["/tr/cizelge/", "/tr/cizelge/ozellikler/"],
@@ -108,17 +111,17 @@ describe("ürün açık", () => {
     };
     for (const ad of ASDERS_SAYFALARI) {
       expect(baglar(bolum(sayfa[ad] ?? "", "main")), ad).toEqual(govde[ad] ?? []);
-      // Genel satır ürüne doğrudan gitmez: "Ürünler" ana sayfadaki bölümdür.
-      expect(baglar(bolum(sayfa[ad] ?? "", "header")), ad).toEqual([]);
-      expect(gezintiler(sayfa[ad] ?? ""), ad).toEqual(["Ana gezinti"]);
+      expect(baglar(bolum(sayfa[ad] ?? "", "header")), ad).toEqual([
+        "/tr/cizelge/",
+        "/tr/cizelge/yardim/",
+      ]);
     }
   });
 
-  it("ürün satırı yalnız ürün sayfalarında; rehber genel sayfadır, eski ad notu yalnız üründe", () => {
+  it("her sayfada tek gezinti satırı; eski ad notu yalnız üründe", () => {
     for (const [ad, icerik] of sayfalar(true).filter(([d]) => d !== "index.html")) {
       const urun = ad.startsWith("tr/cizelge/");
-      const beklenen = urun ? ["Ana gezinti", "ASDers Çizelge"] : ["Ana gezinti"];
-      expect(gezintiler(icerik), ad).toEqual(beklenen);
+      expect(gezintiler(icerik), ad).toEqual(["Ana gezinti"]);
       expect(bolum(icerik, "footer").includes("eski adı Mozaik’ti"), ad).toBe(urun);
     }
   });
@@ -133,6 +136,59 @@ describe("ürün açık", () => {
       const baslik = /<title>([^<]*)<\/title>/.exec(icerik)?.[1] ?? "";
       const ek = ad.startsWith("tr/cizelge/") ? " | ASDers Çizelge" : " | ASDers";
       expect(baslik.endsWith(ek), `${ad}: ${baslik}`).toBe(true);
+    }
+  });
+});
+
+describe("ürün ana sayfasından taşınan sözler yeni yerlerinde", () => {
+  const yazi = (yol: string): string =>
+    bolum(Object.fromEntries(sayfalar(true))[`tr/cizelge/${yol}index.html`] ?? "", "main")
+      .replace(/<[^>]*>/g, "")
+      .replace(/\s+/g, " ");
+
+  it("neyi yapmaz: bütün maddeler Yardım'da; ürün sayfasında tek cümle ve oraya bağlantı", () => {
+    const yardim = yazi("yardim/");
+    expect(yapmadiklari).toHaveLength(11);
+    for (const m of yapmadiklari) expect(yardim).toContain(maddeMetni(m));
+    const ana = yazi("");
+    expect(ana).toContain(yapmazKisa);
+    expect(ana).not.toContain("Ek ders ücreti");
+  });
+
+  it("deneme: 7 gün, kendi bilgilerin girildiği gün başlar; bitince kapananlar Lisans ve Yardım'da", () => {
+    for (const yol of ["lisans/", "yardim/"]) {
+      const sayfa = yazi(yol);
+      expect(sayfa, yol).toMatch(
+        /kendi bilgilerinizi girdiğiniz ya da dosyadan aldığınız ilk gün/i,
+      );
+      expect(sayfa, yol).toContain(sureBitince);
+    }
+    expect(sureBitince).toMatch(
+      /Değiştirmek, dizdirmek, yazdırmak, PDF ya da Excel almak ve göndermek/,
+    );
+    // Ürün sayfasındaki deneme yanıtı da söyler (kapalı kutuda).
+    expect(yazi("")).toContain(sureBitince);
+  });
+
+  it("kurumunuza göre, sizde kalır ve günü değişti sözleri Yardım ve Özellikler'de", () => {
+    const yardim = yazi("yardim/");
+    for (const soz of [
+      "Haftalık sabit sınıf dersi veren kurs, dershane ve etüt merkezine uyar.",
+      "40 öğretmen, 24 sınıf ve 864 ders saati",
+      "Tarayıcının site verilerini silerseniz programınız da silinir; yedek alın.",
+      "Her sınıfa ayrı ders süresi veremezsiniz",
+      "Gelemediğiniz saatleri, başka kurumda ders verdikleriniz de içinde, kurumunuza bildirin.",
+    ]) {
+      expect(yardim).toContain(soz);
+    }
+    const ozellikler = yazi("ozellikler/");
+    for (const soz of [
+      "“Müsaitlik” tablosunda yeni kapalı günü ya da saati işaretleyin.",
+      "Gelip gelemeyeceğini siz sorarsınız.",
+      "yalnız onlara yenisini gönderebilirsiniz",
+      "bir A4 kâğıda 1, 2 ya da 4 tane",
+    ]) {
+      expect(ozellikler).toContain(soz);
     }
   });
 });
@@ -168,12 +224,11 @@ describe("iki hâlde de aynı olanlar", () => {
     expect(altBilgi(false)).toMatch(/<a>ASDers Çizelge: haftalık ders programı<\/a>/);
     expect(baglar(altBilgi(false))).toEqual([]);
     expect(baglar(altBilgi(true))).toEqual([
-      "/tr/cizelge/",
       "/tr/cizelge/ozellikler/",
       "/tr/cizelge/indir/",
       "/tr/cizelge/lisans/",
-      "/tr/cizelge/yardim/",
       "/tr/cizelge/yenilikler/",
+      "/tr/cizelge/yardim/",
       "/tr/rehber/",
     ]);
   });

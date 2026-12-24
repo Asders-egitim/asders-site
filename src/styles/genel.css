@@ -30,6 +30,32 @@ main .as-yigin > h2:not(.kart-basligi, :last-child) {
   margin-bottom: calc(var(--as-bosluk-4) - var(--as-yigin-boslugu));
 }
 
+/* "Çizelge › Lisans" (components/SayfaBasi.astro): alt sayfada nerede olunduğu, tek satır. */
+.kirinti ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: calc(-1 * var(--as-bosluk-3)) 0 var(--as-bosluk-2);
+  padding: 0;
+  list-style: none;
+}
+
+.kirinti ol > li {
+  margin: 0;
+}
+
+.kirinti a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.kirinti ol > li + li::before {
+  content: "›" / "";
+  margin-inline: var(--as-bosluk-2);
+  color: var(--as-soluk);
+}
+
 /* Hiçbir satır 80 harfi geçmez (e2e/yerlesim-olcu.ts ölçer): paragraf ve madde 33,5rem, kendi dolgusu olan not ve form
    sözü 40rem. Geniş alan satır uzatarak değil sütunla dolar. */
 main {
@@ -201,12 +227,6 @@ main .as-icindekiler a {
   .kapanis__ic > .ic-dene {
     grid-column: 6 / 13;
   }
-}
-
-/* Dokunmatik tabletin üst bilgisinde iki satırlık gönderme düğmesi 48 px'te kalsın: paket 0.5.1'de de satır 1 px
- * uzatıyor (116 yerine 117). */
-.as-ustbilgi__dokunmatik .as-gonder__dugme {
-  line-height: 1.15;
 }
 
 /* Kâğıtta basılacak düğme yoktur: tek cümlelik kapanış, arama kutusu ve "konulara dön" bağlantıları da basılmaz. */

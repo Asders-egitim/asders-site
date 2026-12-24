@@ -1,16 +1,15 @@
 ---
-// Lisans: başta iki düğme ve "Bu sayfada", sonra bölümler ızgarada. #yaz: form kartı, sağında "Yazınca ne olur"
-// (İletişim'le aynı düzen, FormDuzeni). Fiyat yazılmaz.
-
-import TarayicidaAc from "../../../components/cizelge/ana/TarayicidaAc.astro";
+// Lisans: solda tek eylem (yazın), sağda kapalı konular; altında form kartı ve "Yazınca ne olur" (İletişim'le aynı düzen,
+// FormDuzeni). Fiyat yazılmaz.
+import Konu from "../../../components/cizelge/ic/Konu.astro";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import LisansFormu from "../../../components/cizelge/LisansFormu.astro";
 import FormDuzeni from "../../../components/FormDuzeni.astro";
-import Icindekiler from "../../../components/Icindekiler.astro";
 import Not from "../../../components/Not.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import { urunUstu } from "../../../layouts/gezinti";
 import { type Dil, dilYollari } from "../../../lib/site";
 import "../../../styles/cizelge/ic.css";
 
@@ -18,89 +17,48 @@ export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const t = ceviri(dil).cizelge;
 const l = t.lisans;
-const baglar = [
-  ["deneme", l.deneme.baslik],
-  ["sure-bitince", l.bitince.baslik],
-  ["lisans-nedir", l.nedir.baslik],
-  ["yukleme", l.yukle.baslik],
-  ["kapsam", l.kapsam.baslik],
-  ["subeler", l.subeler.baslik],
-  ["birakirsa", l.birakirsa.baslik],
-  ["yaz", l.istek.baslik],
-].map(([kimlik, ad]) => ({ yol: `#${kimlik}`, ad: ad as string }));
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/lisans/" baslik={l.seoBaslik} aciklama={l.seoAciklama}>
-  <SayfaBasi baslik={l.baslik} giris={l.giris}>
-    <div class="as-dugmeler lisans-eylem">
-      <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#yaz">{l.yazinDugme}</a>
-      <TarayicidaAc dil={dil} aciklamali />
-    </div>
-    <Icindekiler kimlik="icindekiler" baglar={baglar} class="ic-yalniz-genis" slot="yan" />
-  </SayfaBasi>
-
-  <div class="as-akis">
-    <div class="as-sayfa ic-govde">
-      <section id="deneme" class="as-yigin">
-        <h2>{l.deneme.baslik}</h2>
+  <SayfaBasi baslik={l.baslik} giris={l.giris} ust={urunUstu(dil)}>
+    <p><a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#yaz">{l.yazinDugme}</a></p>
+    <div class="as-sss konular" slot="yan">
+      <Konu kimlik="deneme" baslik={l.deneme.baslik}>
         <p>{l.deneme.metin}</p>
         <p>{l.deneme.ipucu}</p>
-      </section>
-
-      <section id="sure-bitince" class="as-yigin">
-        <h2>{l.bitince.baslik}</h2>
+      </Konu>
+      <Konu kimlik="sure-bitince" baslik={l.bitince.baslik}>
         <p>{l.bitince.giris}</p>
-        <div class="as-izgara as-izgara--2">
-          <div class="as-yigin as-yigin--dar">
-            <h3>{l.bitince.acikBaslik}</h3>
-            <ul>{l.bitince.acik.map((m) => (<li>{m}</li>))}</ul>
-          </div>
-          <div class="as-yigin as-yigin--dar">
-            <h3>{l.bitince.kapaliBaslik}</h3>
-            <ul>{l.bitince.kapali.map((m) => (<li>{m}</li>))}</ul>
-          </div>
-        </div>
+        <h3>{l.bitince.acikBaslik}</h3>
+        <ul>{l.bitince.acik.map((m) => (<li>{m}</li>))}</ul>
+        <h3>{l.bitince.kapaliBaslik}</h3>
+        <ul>{l.bitince.kapali.map((m) => (<li>{m}</li>))}</ul>
         <Not uyari>{l.bitince.uyari}</Not>
-      </section>
-
-      <div class="ic-dizi">
-      <div>
-      <section id="lisans-nedir" class="as-yigin">
-        <h2>{l.nedir.baslik}</h2>
+      </Konu>
+      <Konu kimlik="lisans-nedir" baslik={l.nedir.baslik}>
         <p>{l.nedir.metin}</p>
         <p>{l.nedir.yenileme}</p>
-      </section>
-
-      <section id="yukleme" class="as-yigin">
-        <h2>{l.yukle.baslik}</h2>
+      </Konu>
+      <Konu kimlik="yukleme" baslik={l.yukle.baslik}>
         <ol>{l.yukle.adimlar.map((m) => (<li>{m}</li>))}</ol>
         <p>{l.yukle.bitmisse}</p>
         <p>{l.yukle.not}</p>
-      </section>
-
-      <section id="kapsam" class="as-yigin">
-        <h2>{l.kapsam.baslik}</h2>
-        <p>{l.kapsam.metin}</p>
-      </section>
-
-      </div>
-
-      <div>
-      <section id="subeler" class="as-yigin">
-        <h2>{l.subeler.baslik}</h2>
+      </Konu>
+      <Konu kimlik="kapsam" baslik={l.kapsam.baslik}><p>{l.kapsam.metin}</p></Konu>
+      <Konu kimlik="subeler" baslik={l.subeler.baslik}>
         <p>{l.subeler.metin}</p>
         <p>{l.subeler.ogretmen}</p>
         <p>{l.subeler.dosya}</p>
         <p>{l.subeler.sonuc}</p>
-      </section>
-
-      <section id="birakirsa" class="as-yigin">
-        <h2>{l.birakirsa.baslik}</h2>
+      </Konu>
+      <Konu kimlik="birakirsa" baslik={l.birakirsa.baslik}>
         <p>{l.birakirsa.metin}</p>
         <p>{l.birakirsa.tarayici}</p>
-      </section>
-      </div>
-      </div>
+      </Konu>
+    </div>
+  </SayfaBasi>
 
+  <div class="as-akis">
+    <div class="as-sayfa">
       <section id="yaz" class="as-yigin">
         <h2>{l.istek.baslik}</h2>
         <FormDuzeni>
@@ -118,22 +76,9 @@ const baglar = [
     </div>
   </div>
   <Kapanis dil={dil} soz={t.kapanis.lisans} birincil={false} />
-</CizelgeTaban>
+  <script>
+    import { capayiIzle } from "../../../components/cizelge/ic/capa";
 
-<style>
-  /* Dokunmatikte gönderme düğmesi bu sayfada sola yaslı durur, satırı ortalamaz; telefonda üstteki
-     düğmeyle aynı genişliktedir. */
-  .lisans-eylem :global(.ana-dokunma) {
-    flex: 0 1 auto;
-    align-items: stretch;
-    text-align: start;
-  }
-  @media (max-width: 43.99rem) {
-    .lisans-eylem :global(.ana-dokunma) {
-      flex: 1 1 100%;
-    }
-    .lisans-eylem :global(.ana-dokunma .as-gonder) {
-      max-width: none;
-    }
-  }
-</style>
+    capayiIzle();
+  </script>
+</CizelgeTaban>

@@ -25,7 +25,7 @@ main .as-bolum.ustsuz {
   max-width: 40rem;
 }
 
-/* Rehber listesi ve yazının sonundaki öbür yazılar ızgaranın sütunlarındadır: 5 | 7 ve 5 | 3 | 4. */
+/* Yazının sonundaki öbür yazılar ızgaranın sütunlarındadır: 5 | 3 | 4. */
 @media (min-width: 60rem) {
   .kartlar:is(.bes-yedi, .bes-uc-dort) {
     display: grid;
@@ -36,6 +36,20 @@ main .as-bolum.ustsuz {
   .kartlar:is(.bes-yedi, .bes-uc-dort) > li {
     max-width: none;
   }
+}
+
+/* Rehber dizini: yazılar başlığın sağında alt alta. */
+.rehber-listesi {
+  display: grid;
+  gap: var(--as-bosluk-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rehber-listesi > li {
+  max-width: none;
+  margin: 0;
 }
 
 /* Tek bağlantılı kart bütünüyle basılır (titreyen el için büyük hedef); üstünde kenar vurgu rengini alır. */

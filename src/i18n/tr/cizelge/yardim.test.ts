@@ -5,10 +5,11 @@ import { yardim, yardimSorulari } from "./yardim";
 describe("yardim sorulari", () => {
   const kimlikler = yardimSorulari.map((s) => s.kimlik);
 
-  it("ana sayfanın okuduğu ve bağlandığı kimlikler ile oradan çıkanlar Yardım’dadır", () => {
-    const ana = ["hepsi-yerlesir-mi", "iki-sube", "fiyat", "iki-kisi"];
-    const kurum = cizelgeAna.ornekOzet.kurum.liste.map((k) => k.kimlik);
-    for (const kimlik of [...ana, ...kurum, "kurulum", "okul", "gecis", "tablet"]) {
+  it("ürün ana sayfasının dört sorusu ve oradan taşınan konular Yardım’dadır", () => {
+    expect(cizelgeAna.sorular.sirayla).toHaveLength(4);
+    const tasinan = ["iki-sube", "kac-ogretmen", "aksam-hafta-sonu", "baska-kurum", "dil-kursu"];
+    const obur = ["ogretmenim", "iki-kisi", "verim-nerede", "kurulum", "gecis", "tablet"];
+    for (const kimlik of [...cizelgeAna.sorular.sirayla, ...tasinan, ...obur]) {
       expect(kimlikler).toContain(kimlik);
     }
   });

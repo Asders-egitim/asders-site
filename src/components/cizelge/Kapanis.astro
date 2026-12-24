@@ -1,6 +1,6 @@
 ---
-// Ürün sayfalarının kapanışı, hepsinde aynı: masa zemini, tek cümle ve tek eylem. Yuva boşsa eylem uygulamayı
-// açan düğmedir (dokunmatikte "Bağlantıyı kendinize gönderin"); sayfanın ana işi başkaysa yuvaya yazılır.
+// Ürün sayfalarının kapanışı, hepsinde aynı: ürün ana sayfasının sonuyla aynı zemin, tek cümle ve tek eylem. Yuva boşsa eylem uygulamayı
+// açan düğmedir (dokunmatikte "Bağlantıyı kendinize gönderin"); sayfanın ana işi başkaysa (Yardım, İndir) yuvaya yazılır.
 import type { Dil } from "../../lib/site";
 import TarayicidaAc from "./ana/TarayicidaAc.astro";
 
@@ -13,11 +13,11 @@ interface Props {
 
 const { dil, soz, birincil = true } = Astro.props;
 ---
-<section class="as-bolum as-bolum--masa kapanis">
+<section class="as-bolum as-bolum--arac kapanis">
   <div class="as-sayfa kapanis__ic">
     <h2>{soz}</h2>
     <div class="ic-dene">
-      <TarayicidaAc dil={dil} birincil={birincil} />
+      <slot><TarayicidaAc dil={dil} birincil={birincil} /></slot>
     </div>
   </div>
 </section>

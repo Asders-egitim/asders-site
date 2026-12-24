@@ -205,7 +205,9 @@ export const lisansVeOdeme: YardimBolumu = {
       soru: "Deneme nasıl işliyor?",
       yanit: [
         "Kendi bilgilerinizi girdiğiniz ya da dosyadan aldığınız ilk günden başlayarak 7 gün boyunca her şeyi kullanabilirsiniz. Açıp gezmek ve örneği incelemek süreyi başlatmaz. Hesap açmanız, kart bilgisi vermeniz gerekmez.",
+        sureBitince,
       ],
+      baglanti: { ad: "Süre bitince ne olur?", yol: "cizelge/lisans/#sure-bitince" },
     },
     {
       kimlik: "lisans-bitti",

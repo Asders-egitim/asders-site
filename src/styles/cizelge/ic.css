@@ -1,15 +1,14 @@
 /* Bilgi sayfaları (Özellikler, İndir, Lisans, Yardım, Yenilikler, Rehber). Renk, yazı ve parçalar @asders/tarz
-   paketinden gelir; burada yalnız bu sayfaların düzeni durur. Dar ekranın kuralları ic-duzen.css'te, bölümlerin yan
-   yana geldiği geniş ekranınkiler ic-genis.css'tedir. */
+   paketinden gelir; burada tablo ve metin, düzeni ic-duzen.css'tedir. */
 @import "./ic-duzen.css";
-@import "./ic-genis.css";
 
 /* Dar ekranda bölünemeyen uzun söz (adres, dosya adı) satıra sığacak yerden kırılır. */
-.as-akis {
+.as-akis,
+.konular {
   overflow-wrap: break-word;
 }
 
-.as-akis code {
+:is(.as-akis, .konular) code {
   font-family: var(--as-yazi-arac);
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -92,9 +91,4 @@
 /* Dosya özeti boşluksuz 64 harftir. */
 .ic-ozet {
   overflow-wrap: anywhere;
-}
-
-/* İndir, Lisans ve Yardım'da "Tarayıcıda aç" ilk ekranda gövdededir: üst bilgide ikinci kez durmaz. */
-body:has(.ic-yollar, .lisans-eylem, .ic-adimlar) .as-ustbilgi__eylem {
-  display: none;
 }

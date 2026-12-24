@@ -1,0 +1,21 @@
+---
+// Bilgi sayfalarının (Yardım, İndir, Lisans, Yenilikler) bir konusu: başlığı görünür, içi basınca açılır. Çapa içeridedir:
+// tarayıcı o konuya gelince kutuyu betiksiz de açar, betikle capa.ts açar.
+interface Props {
+  kimlik: string;
+  baslik: string;
+  /** Başlığın yanında soluk kısa söz (soru sayısı, tarih). */
+  ek?: string | undefined;
+  acik?: boolean;
+  /** Yardım'ın araması bu konunun sorularını tarar ve arama sürerken konuyu gizler (suz.ts). */
+  aranir?: boolean;
+}
+
+const { kimlik, baslik, ek, acik = false, aranir = false } = Astro.props;
+---
+<details open={acik} data-bolum={aranir ? "" : undefined}>
+  <summary>
+    <h2>{baslik}{ek && <span class="konu-eki">{ek}</span>}</h2>
+  </summary>
+  <div class="as-yigin" id={kimlik}><slot /></div>
+</details>

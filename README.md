@@ -38,7 +38,7 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
   Ürün parçaları `src/components/cizelge/`, sözleri `src/i18n/tr/cizelge/`, canlı örnek `src/demo/` (ADR 0009),
   uygulama görüntüleri `src/assets/ekran/`, rehber yazıları `src/content/blog/`, sürüm bilgisi `src/veri/surum.json`.
   Yerleşimler: `Kabuk.astro` (tek alt bilgi) üzerinde `Taban.astro` (ASDers ve rehber) ve `CizelgeTaban.astro`
-  (ürün); hangi bağlantının nerede olduğu `src/layouts/gezinti.ts` (ADR 0012).
+  (ürün); hangi bağlantının nerede olduğu `src/layouts/gezinti.ts` (ADR 0015).
 - `site.config.json`: alan adı, ana dil (`tr`), diller, yasal bilgiler, iletişim alanları ve ürün listesi: tek yapılandırma.
 - Ortak tarz `@asders/tarz` paketindendir (yayımlanmış etikete sabit, ADR 0010). Yeni ürün: `urunler` listesine bir satır (`vurgu` = paketteki `css/urun/<vurgu>.css`).
 - Satır içi script/stil yok; CSP ve güvenlik başlıkları Worker'dan gelir.
@@ -49,15 +49,13 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
 
 ## Gezinti
 
-- **Genel satır** her sayfada ve iki hâlde de aynı: "ASDers" (`/tr/`), "Ürünler" (`/tr/#urunler`), "Biz kimiz",
-  "İletişim". En çok üç bağlantı: dördüncüsü 390 px'te görünmez. Ürün sayfalarında "Ürünler" etkin görünür ve
-  "İletişim"e giden bağlantılar `?konu=cizelge` taşır (`CizelgeTaban.astro`).
-- **Ürün satırı** yalnız `/tr/cizelge/…` sayfalarında: "ASDers Çizelge", Özellikler, İndir, Lisans, Yardım,
-  "Tarayıcıda aç" (dokunmatik tablette "Bağlantıyı kendinize gönderin"). Rehber sayfalarında yoktur.
-- **Alt bilgi** tek: ürün sütunu, ASDers sütunu ve (ürün açıkken) Rehber. Yeni bağlantı `gezinti.ts`'e yazılır.
+- **Üst bilgi** her sayfada tek satır (ADR 0015): "ASDers" (`/tr/`) ve üç bağlantı. Ürün açıkken Çizelge, Yardım, İletişim;
+  kapalıyken Ürünler, Biz kimiz, İletişim. Ürünün alt sayfalarında "Çizelge" etkindir, başlığın üstünde "Çizelge › Lisans"
+  yazar; "İletişim"e giden bağlantılar `?konu=cizelge` taşır (`CizelgeTaban.astro`).
+- **Alt bilgi** tek: Çizelge'nin sayfaları, ASDers (ürün açıkken Rehber'le) ve e-posta. Yeni bağlantı `gezinti.ts`'e yazılır.
 - **Geniş ekran:** ASDers, rehber ve ürün sayfalarında (`genis`) kap 1320 px'ten itibaren 82,5rem, 1536 px'ten
   itibaren pencereyle büyür (`styles/genel.css`); üst bilgi, gövde ve alt bilgi aynı kenardadır. Sütunlar: ürün
-  ana sayfası `styles/cizelge/ana-bolumler.css`, ürün bilgi sayfaları `ic-genis.css`, rehber yazısı `ic-makale.css`.
+  ana sayfası `styles/cizelge/ana-bolumler.css`, ürün bilgi sayfaları `ic-duzen.css`, rehber yazısı `ic-makale.css`.
   Bölüm ritmi her sayfada 48 px (dar ekranda 32 px). Ürün ana sayfasının telefon sıkılaştırması `ana-dar.css`'te.
 - **Koyu görünüm** (paket 0.4.0): site açık renkle başlar, makinenin tercihini izlemez; "Açık renk / Koyu renk"
   düğmesi her genişlikte üst bilgide ve alt bilgide (dar ekranda "Açık / Koyu"). Seçim `localStorage` (`asders-tema`) içindedir; erken betik

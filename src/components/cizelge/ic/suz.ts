@@ -1,13 +1,7 @@
-// Yardım'daki süzme kutusu: yazdıkça en ilgili sorular kutunun hemen altındaki sonuç listesine sırayla taşınır,
-// konu bölümleri ve içindekilerdeki bağlantıları gizlenir; kutu boşalınca her soru yerine döner. Sıralama, ekler ve
+// Yardım'daki süzme kutusu: yazdıkça en ilgili sorular konuların yerini alan sonuç listesine sırayla taşınır,
+// konular gizlenir; kutu boşalınca her soru yerine döner. Sıralama, ekler ve
 // gündelik eş sözler suz-esleme.ts'tedir. Betik yoksa kutu hiç görünmez (HTML'de `hidden` gelir).
 import { aramaMetni, eslesenler, type Kayit } from "./suz-esleme";
-
-/** Gizlenen bölüme götüren bağlantı ölü kalmasın diye listeden de çıkar. */
-function baglantiyiGizle(kimlik: string, gizli: boolean): void {
-  const bag = document.querySelector(`.as-icindekiler a[href="#${kimlik}"]`)?.parentElement;
-  if (bag) bag.hidden = gizli;
-}
 
 interface Soru {
   oge: HTMLDetailsElement;
@@ -62,10 +56,7 @@ export function suzmeyiKur(): void {
       const soru = sorular[i];
       if (soru) liste.appendChild(soru.oge);
     }
-    for (const b of bolumler) {
-      b.hidden = !bos;
-      baglantiyiGizle(b.id, b.hidden);
-    }
+    for (const b of bolumler) b.hidden = !bos;
     sonuclar.hidden = bulunan.length === 0;
     yaz.hidden = bos || bulunan.length > 0;
     durum.textContent = bos ? "" : sonucSozu(durum, bulunan.length);

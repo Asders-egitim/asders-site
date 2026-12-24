@@ -5,7 +5,8 @@ import { basimOlcusu } from "./surum-sozu";
 export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "dersler",
-    baslik: "“Öğretmenler” ve “Sınıflar” sekmeleri",
+    baslik: "“Öğretmenler” ve “Sınıflar”",
+    ozet: "Her ders bir satırdır: sınıf, öğretmen, haftada kaç saat. Dersi başka öğretmene aktarabilirsiniz.",
     maddeler: [
       [
         "Ders satırı",
@@ -26,7 +27,8 @@ export const kagitBolumleri: readonly Bolum[] = [
   },
   {
     kimlik: "okul",
-    baslik: "“Okul” sekmesi: günler, saatler, tatiller",
+    baslik: "Günler, saatler, tatiller",
+    ozet: "Ders günlerini ve saatlerini siz yazarsınız. İstediğiniz güne ayrı saat verirsiniz.",
     maddeler: [
       [
         "Günler",
@@ -45,7 +47,8 @@ export const kagitBolumleri: readonly Bolum[] = [
   },
   {
     kimlik: "derslik",
-    baslik: "“Derslikler”: dersin yeri",
+    baslik: "Derslikler ve dersin yeri",
+    ozet: "Laboratuvar gibi bir yer isteyen dersi oraya bağlarsınız. Aynı dersliğe aynı saatte iki ders konmaz.",
     maddeler: [
       [
         "Derslik türü",
@@ -68,7 +71,8 @@ export const kagitBolumleri: readonly Bolum[] = [
   },
   {
     kimlik: "excel",
-    baslik: "“Excel’den al”: listeyi yeniden yazmayın",
+    baslik: "“Excel’den al”",
+    ozet: "Öğretmen, sınıf, ders ve gelemediği gün listelerinizi dosyadan alırsınız. Dizilmiş program alınmaz.",
     maddeler: [
       [
         "Nerede",
@@ -126,10 +130,12 @@ export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "yazdir",
     baslik: "“Yazdır ve gönder”: herkese kendi kâğıdı",
+    ozet: "Kâğıda basın, PDF kaydedin ya da öğretmenlere sırayla gönderin. Çarşaf, bütün sınıfları tek kâğıda koyar.",
+    gorsel: "kagit-sinif",
     maddeler: [
       [
         "Kâğıtlar",
-        "Öğretmenlerin, sınıfların ve dersliklerin programını bir A4 kâğıda 1, 2 ya da 4 tane basarsınız.",
+        "Öğretmenlerin, sınıfların ve dersliklerin programını bir A4 kâğıda 1, 2 ya da 4 tane basarsınız. Sınıfınkini kapısına asarsınız; öğretmeninkinde yalnız kendi dersleri yazar.",
       ],
       [
         "Tek kâğıtta",
@@ -169,11 +175,11 @@ export const kagitBolumleri: readonly Bolum[] = [
         "“Excel dosyası indir” haftayı, ders listesini ve öğretmen saatlerini Excel’e çıkarır.",
       ],
     ],
-    gorseller: ["kagit-sinif"],
   },
   {
     kimlik: "programlarim",
     baslik: "“Programlarım”: eski hâli ve yeni dönem",
+    ozet: "Yeni dönemde listeleriniz kalır, hafta boşalır. Sildiğiniz program 30 gün geri alınabilir.",
     maddeler: [
       [
         "Birden çok program",
@@ -193,7 +199,7 @@ export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "klavye",
     baslik: "Klavye ve ekran okuyucu",
-    giris: "Çizelge’de ders taşımak için fare gerekmez.",
+    ozet: "Ders taşımak için fare gerekmez. Yazıyı %150’ye kadar büyütürsünüz.",
     maddeler: [
       [
         "Gezme ve taşıma",
@@ -223,6 +229,7 @@ export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "dil",
     baslik: "Beş dilde kullanılır",
+    ozet: "Türkçe, İngilizce, Almanca, İspanyolca ve Fransızca çalışır. Kâğıtlar da seçtiğiniz dilde çıkar.",
     son: [
       "Çizelge Türkçe, İngilizce, Almanca, İspanyolca ve Fransızca çalışır. Kâğıtlar da seçtiğiniz dilde çıkar; kendi yazdığınız adlar çevrilmez. Yurt dışındaki bir kurs, haftanın istediği günlerini seçip Çizelge’yi kendi dilinde kullanabilir.",
       `Dil, ilk açılışta cihazınızın dilidir; cihazın dili bu beşinden biri değilse İngilizce açılır. “Ayarlar ve yardım”da “Görünüm” bölümündeki “Dil”den değiştirirsiniz. Windows kurulum penceresi yalnız Türkçedir.`,
@@ -231,8 +238,7 @@ export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "olcek",
     baslik: "Kaç öğretmene kadar?",
-    giris:
-      "Çizelge’de öğretmen ya da sınıf sayısına konmuş bir sınır yok. Denediğimiz iki büyüklük şunlar:",
+    ozet: "Konmuş bir sınır yok. En büyük denememizde 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi dizildi.",
     maddeler: [
       ["“Örnek okulu yükle” ile gelen okul", "25 öğretmen, 20 sınıf, haftada 433 ders saati."],
       [

@@ -41,8 +41,11 @@ describe("i18n", () => {
   it("okulun kapsamı her yerde aynı cümledir; 25 sözcüğü geçen cümle ve yasak söz yok", () => {
     const hepsi = [...degerler(ceviri("tr")), ...site.urunler.flatMap(degerler)];
     const kapsam = hepsi.filter((m) => /okullar(da)? da? ?(kullan|uyar)/i.test(m));
-    // Ana sayfadaki ürün kartı kalktı (ADR 0014): cümle ürün sözlerinde, Yardım'da ve yapısal veridedir.
-    expect(kapsam.length).toBeGreaterThanOrEqual(3);
+    const urun = ceviri("tr").cizelge;
+    // Cümle iki yerdedir: Yardım'ın "Kurumuma uyar mı?" bölümü ve yapısal verideki program tarifi (ADR 0015).
+    expect(kapsam).toEqual(
+      expect.arrayContaining([urun.programTarifi, urun.yardim.bolumler[0]?.giris]),
+    );
     for (const m of kapsam) expect(m).toContain(okulKapsami);
     for (const m of hepsi) {
       for (const cumle of m.split(/(?<=[.?!:])\s+/)) {

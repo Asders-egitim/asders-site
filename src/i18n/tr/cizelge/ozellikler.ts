@@ -4,7 +4,7 @@ import { dizmeBolumleri } from "./ozellikler-dizme";
 import { kagitBolumleri } from "./ozellikler-kagit";
 import { surumNotu } from "./surum-sozu";
 
-const bolumler: readonly Bolum[] = [...dizmeBolumleri, ...kagitBolumleri];
+const hepsi: readonly Bolum[] = [...dizmeBolumleri, ...kagitBolumleri];
 
 export const ozellikler = {
   seoBaslik: "Özellikler",
@@ -12,9 +12,11 @@ export const ozellikler = {
     "ASDers Çizelge dersleri nasıl dizer, gelmeyen öğretmenin yerine kimi önerir, Excel’den listeyi nasıl alır, hangi kâğıtları basar: hepsi bu sayfada.",
   baslik: "Özellikler",
   giris:
-    "Tırnak içindekiler, ASDers Çizelge’de göreceğiniz düğmelerin ve sekmelerin (ekranın üstündeki bölüm başlıklarının) adlarıdır." +
-    surumNotu(" Çarşafın aşağıdaki basım ölçüsü de o sürüm içindir."),
+    "Tırnak içindekiler, düğme ve sekme adlarıdır." +
+    surumNotu(" Çarşafın basım ölçüsü de o sürüm içindir."),
   yapmaz: "ASDers Çizelge neyi yapmaz?",
-  don: "İçindekilere dön",
-  bolumler,
+  ayrinti: "Ayrıntılar",
+  /** Görüntüsü olanlar önce ve kendi satırında; öbürleri altta iki sütun. */
+  gorselliler: hepsi.filter((b) => b.gorsel),
+  kisalar: hepsi.filter((b) => !b.gorsel),
 };

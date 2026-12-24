@@ -1,7 +1,5 @@
 ---
-// Kâğıtlar: aynı haftadan çıkan üç çıktı (pano çarşafı, sınıf kâğıdı, öğretmenin kâğıdı) tek satırda, küçük
-// önizleme; her biri kime gittiğini söyleyen tek cümle ve "Büyüt" ile. Telefonda öğretmen kâğıdının yerine
-// telefondaki PDF gösterilir.
+// Aynı haftadan çıkan üç kâğıt yan yana: pano çarşafı, sınıf ve öğretmen kâğıdı. Okumak için "Büyüt".
 import { ceviri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
 import EkranGoruntusu from "../EkranGoruntusu.astro";
@@ -12,37 +10,20 @@ interface Props {
 
 const { dil } = Astro.props;
 const k = ceviri(dil).cizelge.ana.kagit;
-const tekliler = [
-  { ...k.ciktilar.carsaf, ad: "carsaf" },
-  { ...k.ciktilar.sinif, ad: "kagit-sinif" },
-] as const;
 ---
 <section class="as-bolum ana-bolum">
-  <div class="as-sayfa ana-kap">
-    <div>
-      <h2>{k.baslik}</h2>
-      <p>{k.metin} <a href={`/${dil}/cizelge/ozellikler/#yazdir`}>{k.baglanti}</a></p>
-    </div>
-    <div class="ana-kagitlar">
+  <div class="as-sayfa">
+    <h2>{k.baslik}</h2>
+    <p class="as-giris">{k.metin}</p>
+    <ul class="uc-es ana-kagitlar">
       {
-        tekliler.map((c) => (
-          <div class="ana-cikti">
+        k.ciktilar.map((c) => (
+          <li>
             <h3>{c.baslik}</h3>
-            <p>{c.kime}</p>
             <EkranGoruntusu dil={dil} ad={c.ad} kucuk altyazisiz />
-          </div>
+          </li>
         ))
       }
-      <div class="ana-cikti">
-        <h3>{k.ciktilar.ogretmen.baslik}</h3>
-        <p>{k.ciktilar.ogretmen.kime}</p>
-        <div class="ana-cikti__genis">
-          <EkranGoruntusu dil={dil} ad="kagit-ogretmen" kucuk altyazisiz />
-        </div>
-        <div class="ana-cikti__dar">
-          <EkranGoruntusu dil={dil} ad="kagit-telefon" altyazisiz />
-        </div>
-      </div>
-    </div>
+    </ul>
   </div>
 </section>

@@ -16,7 +16,9 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Prova derlemesi          | Açık ve sürüm bilgisi dolu derleme (`build/dist-prova`, deneme verisi `tests/prova/surum.json`): açılış gününün hâli. |
 | Aygıt ikilisi            | ASDers ana sayfasının ilk ekranındaki ekran ve telefon çerçeveleri (gerçek görüntüler); kodda `uclu` adı eskiden kalır. |
 | Ürün sayfaları           | `/tr/cizelge/…` ve `/tr/rehber/…`; kaynakları `src/urun/sayfalar/`, yol tablosu `src/urun/yollar.ts`. |
-| Genel satır, ürün satırı | Üst bilginin her sayfada aynı kalan ASDers satırı ve yalnız ürün sayfalarındaki ikinci satırı (ADR 0012). |
+| Üst satır                | Üst bilginin her sayfadaki tek satırı: "ASDers" ve üç bağlantı (ADR 0015). |
+| Konu (bilgi sayfası)     | Yardım, İndir, Lisans ve Yenilikler'de sağdaki listenin kapalı bir satırı (`ic/Konu.astro`). |
+| Ayrıntılar               | Özellikler'de her başlığın altındaki kapalı kutu; görünen yalnız iki cümledir. |
 | Önizleme                 | `onizleme.asders.net`: ürün sayfaları açık hâlin arama motorlarına kapalı kopyası (ADR 0013). |
 | Rehber                   | Yazı bölümü (`/tr/rehber/`); içerik koleksiyonunun adı `blog`.                                |
 | Lisans isteği            | Formun `lisans` türü: kurum adı, ad, e-posta, isteğe bağlı telefon; öğretmen, şube, bilgisayar sayısı; mesaj. |

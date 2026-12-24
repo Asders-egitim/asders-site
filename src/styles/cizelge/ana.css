@@ -1,5 +1,4 @@
-/* Ana sayfanın düzeni ve dokunmatik cihaz değişimi. Renk, yazı ve parçalar @asders/tarz'dan gelir.
-   Bütün sayfa sola yaslıdır: başlıklar geniş sütunun sol kenarından başlar. */
+/* Fareli ve dokunmatik cihazda değişen düğme (components/cizelge/ana/TarayicidaAc.astro). */
 
 /* ------------------------------------------------ fare / dokunmatik */
 .ana-fare {
@@ -33,9 +32,4 @@
 .ilk__eylem .ana-dokunma {
   align-items: center;
   text-align: center;
-}
-
-/* İlk ekranda "Tarayıcıda aç" tektir: sahnenin altında durur, üst bilgide yinelenmez. */
-body:has(.sahne) .as-ustbilgi__eylem {
-  display: none;
 }

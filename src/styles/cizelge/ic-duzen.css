@@ -1,4 +1,5 @@
-/* Bilgi sayfalarının düzeni: bölümler, sürümler, İndir'in başı, "Tarayıcıda aç" kümesi, süzme kutusu, adımlar. */
+/* Bilgi sayfalarının düzeni. İndir, Lisans, Yardım ve Yenilikler tek kalıptır: solda başlık, söz ve tek eylem; sağda
+   kapalı konular (components/cizelge/ic/Konu.astro). Özellikler'de her başlık bir satır, ayrıntısı kapalı kutudadır. */
 
 /* Betikle gizlenen (süzme, cihaz satırı) her şey gerçekten gizli kalır. */
 .as-akis [hidden],
@@ -12,154 +13,102 @@
 }
 
 /* Çapa cevabın içinde: soru satırı da görünsün ve işaretlensin. */
-.as-akis .as-sss [id] {
+.konular [id],
+[data-sonuclar] [id] {
   scroll-margin-block-start: var(--as-bosluk-9);
 }
 
-/* Kısa sayfaların listesi telefonda ve dar tablette yoktur: içerikten önce bir ekran bağlantı durmasın. */
-@media (max-width: 59.99rem) {
-  .ic-yalniz-genis {
-    display: none;
-  }
+/* ------------------------------------------------ konular: 21 px'lik satırlar, içinde sorular */
+.konular > details > summary {
+  font-size: var(--as-boy-4);
 }
 
-/* Bölümler alt alta: üstünde ince çizgi, önceki bölümle arasında iki yanı eşit olmayan boşluk (başlık kendi
-   metnine yakın durur). Süzülen bölüm ızgarada yer tutmaz. */
-.ic-govde {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--as-bosluk-6);
-}
-
-.ic-govde > *,
-.ic-dizi > * {
-  min-width: 0;
-}
-
-/* Kısa bölümler iki sütundur (dar ekranda alt alta, aynı sırayla). */
-.ic-dizi,
-.ic-dizi > div {
-  display: grid;
-  align-content: start;
-  gap: var(--as-bosluk-6);
-}
-
-.as-akis .ic-govde :is(.ozellik, .ic-dizi > div > section),
-.as-akis .ic-govde > section {
-  margin: 0;
-  padding-top: var(--as-bosluk-5);
-  border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
-}
-
-/* Kapalı kurulum kutusunun kendi çizgisi var; üstüne ikinci çizgi çekilmez. */
-.as-akis .ic-govde > #kurulum {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.ozellik,
-.ic-iki,
-.ic-tablolu {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: var(--as-bosluk-5) var(--as-bosluk-7);
-}
-
-/* Sürüm satırı (Yenilikler): solda adı ve altında tarihi, sağda değişenler. */
-.as-akis .surum:nth-child(n) {
-  display: grid;
-  gap: var(--as-bosluk-3) var(--as-bosluk-7);
-  margin: 0 0 var(--as-bosluk-7);
-  padding-top: var(--as-bosluk-6);
-  border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
-}
-
-.as-akis .surum > h2 {
-  margin: 0;
-}
-
-.surum__ek {
-  display: block;
-  margin-top: var(--as-bosluk-2);
+.konu-eki {
+  display: inline-block;
+  margin-inline-start: var(--as-bosluk-3);
   color: var(--as-soluk);
-  font-family: var(--as-yazi-arac);
   font-size: var(--as-boy-3);
   font-weight: 400;
 }
 
+.konular > details > div {
+  padding-block-start: var(--as-bosluk-2);
+}
+
+/* Konunun içindeki soru listesi konunun kenarından başlar. */
+.konular > details .as-sss {
+  margin-block-end: var(--as-bosluk-3);
+}
+
+.konular h3 {
+  font-size: var(--as-boy-3);
+}
+
+/* Listesi olan sayfa başı kapanışa bağlanır: arada akış yoktur. */
+main .as-sayfa-basi:has(.konular, .rehber-listesi) {
+  padding-block-end: var(--as-bosluk-8);
+}
+
+/* Sağdaki liste başlığın harfleriyle aynı yükseklikten başlar. */
 @media (min-width: 60rem) {
-  .as-akis .surum:nth-child(n) {
-    grid-template-columns: var(--iz);
-  }
-
-  .surum > h2 {
-    grid-column: 1 / 6;
-  }
-
-  .surum > ul {
-    grid-column: 6 / 13;
-  }
-
-  .surum > ul {
-    columns: 26rem;
-    column-gap: var(--as-bosluk-7);
-  }
-
-  .surum li {
-    break-inside: avoid;
+  .sayfa-basi__yan:has(.konular) {
+    padding-block-start: var(--as-bosluk-3);
   }
 }
 
-/* Yan yana düzende sürüm adı dar sütundadır, liste iki sütun. */
-@media (min-width: 96rem) {
-  .as-akis .surum:nth-child(n) {
-    grid-template-columns: 13rem minmax(0, 1fr);
-    column-gap: var(--as-bosluk-6);
-  }
-
-  .surum > :is(h2, ul) {
-    grid-column: auto;
-  }
-
-  .as-akis .surum:first-of-type {
-    padding-top: var(--as-bosluk-4);
-  }
-
-  .surum > ul {
-    columns: 24rem;
-  }
-}
-
-/* İndir'in başı: iki yol yan yana. */
-.ic-yollar {
+/* ------------------------------------------------ Özellikler */
+.ozellikler {
   display: grid;
-  gap: var(--as-bosluk-6);
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--as-bosluk-6) + var(--as-bosluk-2));
 }
 
-.ic-yollar > div {
-  align-content: start;
+/* Paketin bölüm çizgisi ve boşluğu burada ızgaranın aralığıdır. */
+.as-akis .ozellik:nth-child(n) {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-@media (min-width: 44rem) {
-  .ic-yollar {
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  }
+.ozellik.bes-yedi {
+  gap: var(--as-bosluk-4) var(--as-bosluk-7);
+}
+
+.ozellik p {
+  margin: 0;
+}
+
+.ozellik h3 {
+  font-size: var(--as-boy-3);
+}
+
+.ozellikler__kisa {
+  padding-block-start: var(--as-bosluk-6);
+  border-block-start: var(--as-hat-ayirir) solid var(--as-cizgi);
 }
 
 @media (min-width: 60rem) {
-  .ic-yollar {
-    grid-template-columns: var(--iz);
-    column-gap: var(--as-bosluk-7);
+  .ozellik.bes-yedi {
+    align-items: center;
+  }
+}
+
+/* 1536 px'in altında görüntü en çok 39rem eninde ve 23rem boyundadır: sayfa kısa kalır, taşan alt kısım
+   "Büyüt"te görünür. */
+@media (min-width: 64rem) and (max-width: 95.99rem) {
+  .ozellik .ekran.ekran--dolu {
+    max-width: 39rem;
   }
 
-  .ic-yollar > :nth-child(1) {
-    grid-column: 1 / 6;
+  .ozellik .ekran--dolu .as-aygit__ic {
+    max-height: 23rem;
+    overflow: hidden;
   }
+}
 
-  .ic-yollar > :nth-child(2) {
-    grid-column: 6 / 13;
-  }
+/* Dar sütunda tablo sık durur. */
+:is(.ozellik, .konular) .as-tablo :is(th, td) {
+  padding-block: var(--as-bosluk-2);
 }
 
 /* Telefon ve tablette betiğin yapacağı seçim (telefon satırı görünür, kurulum yolu gider) baştan uygulanır:
@@ -208,22 +157,7 @@
   }
 }
 
-/* Telefon ve tablette değişen söz (İndir başlığı). */
-.ic-yalniz-dokunma {
-  display: none;
-}
-
-@media (hover: none) and (pointer: coarse) {
-  .ic-yalniz-fare {
-    display: none;
-  }
-
-  .ic-yalniz-dokunma {
-    display: inline;
-  }
-}
-
-/* Yardım: süzme kutusu ve adımlar. */
+/* ------------------------------------------------ Yardım: süzme kutusu ve adımlar */
 .ic-suz {
   max-width: 30rem;
 }
@@ -236,33 +170,21 @@
   }
 }
 
-.ic-adimlar {
-  padding: 0;
-  list-style: none;
-}
-
 .ic-adimlar > li {
-  display: grid;
-  gap: var(--as-bosluk-5);
   max-width: none;
   margin: 0;
 }
 
 .ic-adimlar > li + li {
-  margin-block-start: var(--as-bosluk-7);
+  margin-block-start: var(--as-bosluk-6);
 }
 
-/* Akış masa zeminli kapanışla biter: zeminin değişmesi zaten ayırır. */
+.ic-adimlar {
+  padding: 0;
+  list-style: none;
+}
+
+/* Akış renkli zeminli kapanışla biter: zeminin değişmesi zaten ayırır. */
 main .as-akis:has(+ .kapanis) {
   padding-bottom: var(--as-bosluk-6);
-}
-
-/* Listenin sonu tablonun üstüne geçince tablonun başlığı listeden ayrılır. */
-.ozellik ul + .ozellik-tablosu {
-  padding-block-start: var(--as-bosluk-4);
-}
-
-/* Arama sonuçları tek sütundur: sıra yukarıdan aşağı okunur. */
-.ic-sonuclar .as-sss {
-  max-width: 48rem;
 }

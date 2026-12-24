@@ -1,13 +1,15 @@
 ---
-// Yenilikler: her sürüm bir satır; solda sürümün adı ve tarihi, sağda değişenler (geniş ekranda iki sütun).
+// Yenilikler: solda başlık, sağda sürümler; son sürüm açık, öncekiler kapalı gelir.
+import Konu from "../../../components/cizelge/ic/Konu.astro";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import Not from "../../../components/Not.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
-import { doldur, gunAdi } from "../../../lib/metin";
+import { urunUstu } from "../../../layouts/gezinti";
+import { gunAdi } from "../../../lib/metin";
 import { type Dil, dilYollari } from "../../../lib/site";
-import { bekleyenSurum, siradakiSurum, surumTarihi, yayinda } from "../../../veri/surum";
+import { bekleyenSurum, surumTarihi, yayinda } from "../../../veri/surum";
 import "../../../styles/cizelge/ic.css";
 
 export const getStaticPaths = dilYollari;
@@ -15,30 +17,27 @@ const dil = Astro.params.dil as Dil;
 const t = ceviri(dil).cizelge;
 const y = t.yenilikler;
 const capa = (ad: string) => ad.replace(".", "-");
-/** Adın altındaki söz: yayımlanmadıysa bu, yayımlandıysa tarihi. */
+/** Adın yanındaki söz: yayımlanmadıysa bu, yayımlandıysa tarihi. */
 const ek = (ad: string) => (bekleyenSurum(ad) ? `(${y.bekliyor})` : gunAdi(surumTarihi(ad)));
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/yenilikler/" baslik={y.seoBaslik} aciklama={y.seoAciklama}>
-  <div class="kisa-sayfa">
-  <SayfaBasi baslik={y.baslik} giris={y.giris}>
-    {!yayinda() && <Not class="ic-bekliyor" slot="yan">{doldur(y.bekleyenNot, { surum: siradakiSurum })}</Not>}
-  </SayfaBasi>
-  <div class="as-akis">
-    <div class="as-sayfa">
+  <SayfaBasi baslik={y.baslik} giris={y.giris} ust={urunUstu(dil)}>
+    {!yayinda() && <Not class="ic-bekliyor">{y.bekleyenNot}</Not>}
+    <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/indir/#guncelleme`}>{y.guncellemeBaglanti}</a></p>
+    <div class="as-sss konular" slot="yan">
       {
-        y.surumler.map((s) => (
-          <section class="surum" id={capa(s.surum)}>
-            <h2>
-              {y.surum} {s.surum}
-              {ek(s.surum) && <span class="surum__ek"><span class="as-gorunmez">, </span>{ek(s.surum)}</span>}
-            </h2>
+        y.surumler.map((s, n) => (
+          <Konu kimlik={capa(s.surum)} baslik={`${y.surum} ${s.surum}`} ek={ek(s.surum)} acik={n === 0}>
             <ul>{s.maddeler.map((m) => (<li>{m}</li>))}</ul>
-          </section>
+          </Konu>
         ))
       }
-      <p class="surum-sonu"><a class="as-baglanti--tek" href={`/${dil}/cizelge/indir/#guncelleme`}>{y.guncellemeBaglanti}</a></p>
     </div>
-  </div>
-  </div>
+  </SayfaBasi>
   <Kapanis dil={dil} soz={t.kapanis.dene} />
+  <script>
+    import { capayiIzle } from "../../../components/cizelge/ic/capa";
+
+    capayiIzle();
+  </script>
 </CizelgeTaban>

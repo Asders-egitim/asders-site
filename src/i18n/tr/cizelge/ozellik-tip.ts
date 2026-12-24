@@ -1,11 +1,14 @@
-// Özellikler bölümünün biçimi. Görsel adları gorseller.ts sahneleridir.
+// Özellikler bölümünün biçimi: `ozet` görünür (en çok iki cümle), gerisi "Ayrıntılar" kutusundadır. Görsel adları
+// gorseller.ts sahneleridir.
 import type { GorselAdi } from "./gorseller";
 import type { Madde } from "./madde";
 
 export interface Bolum {
   kimlik: string;
   baslik: string;
-  giris?: string;
+  ozet: string;
+  /** Görüntüsü olan bölüm kendi satırındadır; olmayanlar sayfanın sonunda iki sütundur. */
+  gorsel?: GorselAdi;
   maddeler?: readonly Madde[];
   /** İlk sütun satır başlığıdır; `sutunlar` kalan sütunların adlarıdır. */
   tablo?: {
@@ -13,15 +16,12 @@ export interface Bolum {
     sutunlar: readonly string[];
     satirlar: readonly (readonly string[])[];
     hepTablo?: boolean;
-    /** Uzun tablo açılır kutudadır: görüntülü bölümü uzatmaz. */
-    kapali?: boolean;
   };
   son?: readonly string[];
-  /** Açılır kutular: okuyanın çoğuna gerekmeyen uzun liste ve açıklama. */
+  /** Ara başlıklı uzun liste ve açıklamalar. */
   ayrintilar?: readonly {
     baslik: string;
     paragraflar?: readonly string[];
     maddeler?: readonly string[];
   }[];
-  gorseller?: readonly GorselAdi[];
 }

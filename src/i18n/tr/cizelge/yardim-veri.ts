@@ -9,7 +9,7 @@ export const veriVeYedek: YardimBolumu = {
       kimlik: "verim-nerede",
       soru: "Bilgilerim nerede duruyor?",
       yanit: [
-        "Kendi bilgisayarınızda. Ders programınız, öğretmen adları ve telefon numaraları bize gelmez. ASDers Çizelge’yi tarayıcıda kullanıyorsanız o tarayıcının içinde, bilgisayara kurduysanız o bilgisayarda durur.",
+        "Kendi bilgisayarınızda. Ders programınız, öğretmen adları ve telefon numaraları bize gelmez. ASDers Çizelge’yi tarayıcıda kullanıyorsanız o tarayıcının içinde, bilgisayara kurduysanız o bilgisayarda durur. Tarayıcının site verilerini silerseniz programınız da silinir; yedek alın.",
         "Çizelge’de parola yoktur; bilgisayarınızı kullanan kişi programı görebilir.",
       ],
       baglanti: { ad: "Programınız nerede durur, yedeği nerede?", yol: "cizelge/indir/#yedek" },

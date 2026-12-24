@@ -1,15 +1,18 @@
 ---
+// Yardım: solda başlık ve arama, sağda kapalı konular; her konunun içinde soruları. Yanıt bulunamazsa sayfa "Bize yazın"
+// ile biter.
 import EkranGoruntusu from "../../../components/cizelge/EkranGoruntusu.astro";
 import Dene from "../../../components/cizelge/ic/Dene.astro";
+import Konu from "../../../components/cizelge/ic/Konu.astro";
 import Madde from "../../../components/cizelge/ic/Madde.astro";
 import { sssSemasi } from "../../../components/cizelge/ic/yapisal";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import SoruListesi from "../../../components/cizelge/SoruListesi.astro";
-import Icindekiler from "../../../components/Icindekiler.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import { yardimSorulari } from "../../../i18n/tr/cizelge/yardim";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import { doldur } from "../../../lib/metin";
 import { type Dil, dilYollari } from "../../../lib/site";
 import "../../../styles/cizelge/ic.css";
 
@@ -17,7 +20,7 @@ export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const t = ceviri(dil).cizelge;
 const y = t.yardim;
-const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.kimlik}`, ad: b.baslik }));
+const yaz = `/${dil}/iletisim/?konu=takildim`;
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/yardim/" baslik={y.seoBaslik} aciklama={y.seoAciklama} jsonLdVeri={sssSemasi(yardimSorulari)}>
   <SayfaBasi baslik={y.baslik} giris={y.giris}>
@@ -27,42 +30,33 @@ const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.
     </div>
     <div role="status" class="ic-suz-durum">
       <span data-suz-durum data-bulundu={y.suz.bulundu} data-yok={y.suz.yok}></span>
-      <a data-suz-yaz hidden href={`/${dil}/iletisim/?konu=takildim`}>{t.eylem.bizeYazin}</a>
+      <a data-suz-yaz hidden href={yaz}>{t.eylem.bizeYazin}</a>
     </div>
-    <Icindekiler kimlik="konular" baglar={baglar} slot="yan" />
-  </SayfaBasi>
-  <div class="as-akis">
-    <div class="as-sayfa ic-govde">
-        {/* Arama sonuçları (suz.ts): en ilgili sorular buraya sırayla taşınır. */}
-        <section class="as-yigin ic-sonuclar" data-sonuclar aria-labelledby="sonuclar-baslik" hidden>
-          <h2 id="sonuclar-baslik">{y.suz.sonuclar}</h2>
-          <div class="as-sss"></div>
-        </section>
-        <section class="as-yigin" id={y.kilavuz.kimlik} data-bolum>
-          <h2>{y.kilavuz.baslik}</h2>
+    <Fragment slot="yan">
+      {/* Arama sonuçları (suz.ts): en ilgili sorular buraya sırayla taşınır. */}
+      <section class="as-yigin" data-sonuclar aria-labelledby="sonuclar-baslik" hidden>
+        <h2 id="sonuclar-baslik" class="kart-basligi">{y.suz.sonuclar}</h2>
+        <div class="as-sss"></div>
+      </section>
+      <div class="as-sss konular">
+        <Konu kimlik={y.kilavuz.kimlik} baslik={y.kilavuz.baslik} aranir>
           <ol class="ic-adimlar">
             {
               y.kilavuz.adimlar.map((a, n) => (
-                <li>
-                  <div class="as-yigin">
-                    <h3>{n + 1}. {a.baslik}</h3>
-                    {a.satirlar && <ul>{a.satirlar.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
-                    {a.metin && <p>{a.metin}</p>}
-                    {a.dene && <Dene dil={dil} />}
-                  </div>
-                  {a.gorsel && (
-                    <EkranGoruntusu dil={dil} ad={a.gorsel} oncelikli={n === 0} not={a.gorsel === "sihirbaz-ogretmen"} dolu />
-                  )}
+                <li class="as-yigin">
+                  <h3>{n + 1}. {a.baslik}</h3>
+                  {a.satirlar && <ul>{a.satirlar.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
+                  {a.metin && <p>{a.metin}</p>}
+                  {a.dene && <Dene dil={dil} />}
+                  {a.gorsel && <EkranGoruntusu dil={dil} ad={a.gorsel} not={a.gorsel === "sihirbaz-ogretmen"} dolu />}
                 </li>
               ))
             }
           </ol>
-          <p class="ic-don"><a class="as-baglanti--tek" href="#konular">{y.don}</a></p>
-        </section>
+        </Konu>
         {
           y.bolumler.map((b) => (
-            <section class:list={["as-yigin", "ic-sorular"]} id={b.kimlik} data-bolum>
-              <h2>{b.baslik}</h2>
+            <Konu kimlik={b.kimlik} baslik={b.baslik} ek={doldur(y.soruSayisi, { n: String(b.sorular.length) })} aranir>
               {b.giris && <p>{b.giris}</p>}
               {
                 b.uymaz && (
@@ -73,25 +67,20 @@ const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.
                 )
               }
               <SoruListesi sorular={b.sorular} dil={dil} />
-              <p class="ic-don"><a class="as-baglanti--tek" href="#konular">{y.don}</a></p>
-            </section>
+            </Konu>
           ))
         }
-        {/* Süzme bu bölümü gizlemez: soru bulunamayınca yol buradaki "Bize yazın"dır. */}
-        <section class="as-yigin" id={y.olmuyorsa.kimlik}>
-          <h2>{y.olmuyorsa.baslik}</h2>
-          <div class="ic-iki">
-            <ol>{y.olmuyorsa.adimlar.map((a) => (<li>{a}</li>))}</ol>
-            <div class="as-yigin">
-              <p>{y.olmuyorsa.program}</p>
-              <p><a class="as-dugme" href={`/${dil}/iletisim/?konu=takildim`}>{t.eylem.bizeYazin}</a></p>
-            </div>
-          </div>
-          <p class="ic-don"><a class="as-baglanti--tek" href="#konular">{y.don}</a></p>
-        </section>
-    </div>
-  </div>
-  <Kapanis dil={dil} soz={t.kapanis.dene} />
+        {/* Arama bu konuyu gizlemez. */}
+        <Konu kimlik={y.olmuyorsa.kimlik} baslik={y.olmuyorsa.baslik}>
+          <ol>{y.olmuyorsa.adimlar.map((a) => (<li>{a}</li>))}</ol>
+          <p>{y.olmuyorsa.program}</p>
+        </Konu>
+      </div>
+    </Fragment>
+  </SayfaBasi>
+  <Kapanis dil={dil} soz={y.kapanis}>
+    <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={yaz}>{t.eylem.bizeYazin}</a>
+  </Kapanis>
   <script>
     import { capayiIzle } from "../../../components/cizelge/ic/capa";
     import { suzmeyiKur } from "../../../components/cizelge/ic/suz";

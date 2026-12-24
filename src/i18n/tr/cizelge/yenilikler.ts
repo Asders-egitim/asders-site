@@ -4,7 +4,7 @@ export const yenilikler = {
   seoAciklama:
     "ASDers Çizelge’nin 7.0, 6.0 ve 5.0 sürümlerinde neler değişti: Excel’den liste alma, adım adım kurulum, Bugün sekmesi, Programlarım, yazdırma.",
   baslik: "Yenilikler",
-  giris: "ASDers Çizelge’nin her sürümünde işinize dokunan değişiklikleri buraya yazıyoruz.",
+  giris: "ASDers Çizelge’nin her sürümünde işinize dokunan değişiklikler.",
   surum: "Sürüm",
   bekliyor: "henüz yayımlanmadı",
   /** Kurulum dosyaları yayımlanmadan başın altında; sürüm numarası yalnız listenin başlığındadır. */
