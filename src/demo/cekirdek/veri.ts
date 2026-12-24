@@ -1,51 +1,84 @@
-// Örnek grup (Mezun Sayısal A): Salı'dan Pazar'a 6 gün, günde 7 saat, 36 ders saati. Adlar uydurmadır.
-import type { Ders, Durum } from "./tipler";
+// Örnek kurum: üç sınıf, on öğretmen, Salı'dan Pazar'a 6 gün, günde 7 saat, 90 ders saati. Adlar uydurmadır.
+// Bütün dersler iki saatliktir ve 1., 3. ya da 5. saatte başlar: öğle arası (4. saatten sonra) bölünmez.
+import type { Ders, Durum, Ogretmen, Sinif } from "./tipler";
 
-const SALI = 0;
-const CUMARTESI = 4;
-const PAZAR = 5;
+/** Bir dersin saat sayısı. */
+export const BLOK = 2;
+/** Derslerin başlayabildiği saatler. */
+export const BASLANGICLAR: readonly number[] = [0, 2, 4];
+/** Günün son saati: iki saatlik ders sığmaz, boş kalır. */
+export const SON_SAAT = 6;
 
-// [ad, öğretmen, haftalık saat, kimlik rengi]. Renkler, paketin 12 kimlik renginden
-// kırmızı-yeşil renk körlüğünde birbirinden en ayrık 9'udur.
-const DERSLER = [
-  ["Matematik", "Ayşe Hoca", 8, 8],
-  ["Türkçe", "Hasan Hoca", 6, 6],
-  ["Fizik", "Murat Hoca", 5, 3],
-  ["Geometri", "Kemal Hoca", 4, 4],
-  ["Kimya", "Zeynep Hoca", 4, 7],
-  ["Biyoloji", "Elif Hoca", 4, 11],
-  ["Tarih", "Nuray Hoca", 2, 1],
-  ["Coğrafya", "Serkan Hoca", 2, 12],
-  ["Felsefe", "Derya Hoca", 1, 2],
-] as const;
+const [SALI, CUMARTESI, PAZAR] = [0, 4, 5];
 
-/** Telefondaki PDF önizlemesinin öğretmeni: haftası en dolu olan. */
-export const telefonOgretmeni = "Ayşe Hoca";
+// Renkler uygulamanın paletinden, öğretmenlerin listedeki sırasıyla; iki temada aynıdır.
+const OGRETMENLER = [
+  { kod: "AU", ad: "Ayşe Uçar", soyad: "Uçar", brans: "Matematik", renk: 1 },
+  { kod: "HK", ad: "Hasan Kaya", soyad: "Kaya", brans: "Türkçe", renk: 2 },
+  { kod: "MÜ", ad: "Murat Ünal", soyad: "Ünal", brans: "Fizik", renk: 3 },
+  { kod: "KA", ad: "Kemal Acar", soyad: "Acar", brans: "Geometri", renk: 4 },
+  { kod: "ZK", ad: "Zeynep Koç", soyad: "Koç", brans: "Kimya", renk: 5 },
+  { kod: "EA", ad: "Elif Avcı", soyad: "Avcı", brans: "Biyoloji", renk: 6 },
+  { kod: "OT", ad: "Orhan Taş", soyad: "Taş", brans: "Matematik", renk: 10 },
+  { kod: "FE", ad: "Filiz Esen", soyad: "Esen", brans: "Edebiyat", renk: 12 },
+  { kod: "NE", ad: "Nuray Eren", soyad: "Eren", brans: "Tarih", renk: 7 },
+  { kod: "SŞ", ad: "Serkan Şen", soyad: "Şen", brans: "Coğrafya", renk: 8 },
+] as const satisfies readonly Ogretmen[];
 
-function dersSaatleri(): Ders[] {
-  return DERSLER.flatMap(([ad, ogretmen, saatSayisi, renk], sira) =>
-    Array.from({ length: saatSayisi }, (_, i) => ({
-      id: `${sira + 1}-${i + 1}`,
-      ad,
-      ogretmen,
-      renk,
-      yer: null,
-    })),
-  );
-}
+type Kod = (typeof OGRETMENLER)[number]["kod"];
+/** [öğretmen, haftada kaç ders (ikişer saat)] */
+type Yuk = readonly (readonly [Kod, number])[];
 
-export const ornekSinif: Durum = {
+const SAYISAL: Yuk = [
+  ["AU", 4],
+  ["HK", 3],
+  ["MÜ", 2],
+  ["KA", 2],
+  ["ZK", 2],
+  ["EA", 2],
+];
+const ESIT_AGIRLIK: Yuk = [
+  ["OT", 4],
+  ["FE", 3],
+  ["HK", 2],
+  ["KA", 2],
+  ["NE", 2],
+  ["SŞ", 2],
+];
+
+const SINIFLAR: readonly (readonly [Sinif, Yuk])[] = [
+  [{ id: "A", ad: "Mezun Sayısal A", renk: 1 }, SAYISAL],
+  [{ id: "B", ad: "Mezun Sayısal B", renk: 2 }, SAYISAL],
+  [{ id: "E", ad: "Mezun Eşit Ağırlık", renk: 3 }, ESIT_AGIRLIK],
+];
+
+const ogretmenBul = new Map<string, Ogretmen>(OGRETMENLER.map((o) => [o.kod, o]));
+
+const sinifinDersleri = ([sinif, yuk]: readonly [Sinif, Yuk]): Ders[] =>
+  yuk.flatMap(([kod, adet]) => {
+    const ogretmen = ogretmenBul.get(kod);
+    return ogretmen
+      ? Array.from({ length: adet }, (_, i) => ({
+          id: `${sinif.id}-${kod}-${i + 1}`,
+          sinif,
+          ogretmen,
+          yer: null,
+        }))
+      : [];
+  });
+
+/** Telefondaki PDF'in öğretmeni: üç sınıfa da girer, her gün başka saatlerde gelir. */
+export const TELEFON_OGRETMENI = "HK";
+
+export const ornekHafta: Durum = {
   gunSayisi: 6,
-  saatSayisi: 7,
-  // Boş 6 göz gün sonlarına dağılır; hafta sonu daha erken biter.
-  dizimSaati: [6, 7, 7, 6, 5, 5],
-  kurallar: {
-    gelmez: [{ ogretmen: "Ayşe Hoca", gun: SALI }],
-    baskaKurs: [
-      { ogretmen: "Murat Hoca", gun: CUMARTESI },
-      { ogretmen: "Murat Hoca", gun: PAZAR },
-    ],
-    gunlukSinir: 2,
-  },
-  dersler: dersSaatleri(),
+  siniflar: SINIFLAR.map(([sinif]) => sinif),
+  kapali: [
+    { ogretmen: "AU", gun: SALI },
+    { ogretmen: "MÜ", gun: CUMARTESI },
+    { ogretmen: "MÜ", gun: PAZAR },
+  ],
+  gunlukSinir: 2,
+  // Sıra dizme sırasıdır ve sabittir: dizme rastgelelik kullanmaz.
+  dersler: SINIFLAR.flatMap(sinifinDersleri),
 };

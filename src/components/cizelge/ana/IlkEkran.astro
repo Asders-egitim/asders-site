@@ -1,0 +1,27 @@
+---
+// Ana sayfanın ilk ekranı: başlık, tek cümle, deneme ve ücret satırı, "Tarayıcıda aç". Kısa tutulur: canlı
+// önizlemenin "Programı diz" düğmesi kaydırmadan görünmelidir; ilk ekranda dolu düğme yalnız odur. Dokunmatikte
+// "Bağlantıyı gönder" ve nedeni durur. Denemenin tam koşulu ve kurulum bilgisi önizlemenin altındadır.
+import { ceviri } from "../../../i18n";
+import type { Dil } from "../../../lib/site";
+import TarayicidaAc from "./TarayicidaAc.astro";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const ilk = ceviri(dil).cizelge.ana.ilkEkran;
+---
+<div class="sahne-kap ana-ilk">
+  <div class="ana-ilk-soz">
+    <h1>{ilk.baslik}</h1>
+    <p class="as-giris">{ilk.alt}</p>
+  </div>
+  <div class="ana-ilk-eylem">
+    <p data-guven>
+      {ilk.guven} <a href={`/${dil}/cizelge/lisans/`}>{ilk.fiyat}</a>
+    </p>
+    <TarayicidaAc dil={dil} aciklamali />
+  </div>
+</div>

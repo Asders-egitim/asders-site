@@ -28,64 +28,61 @@ async function indirmeGorunumu(page: Page): Promise<void> {
     await expect(bekliyor(page)).toHaveAttribute("href", "/tr/cizelge/indir/");
   }
 }
-const altKenar = (page: Page, secici: string) =>
-  page
-    .locator(secici)
-    .first()
-    .evaluate((e) => e.getBoundingClientRect().bottom + window.scrollY);
-
 test.describe("geniş ekran", () => {
   test.use({ viewport: { width: 1366, height: 768 } });
-
-  test("örnek kartının başlığı ve Programı diz düğmesi kaydırmadan görünür", async ({ page }) => {
-    await page.goto("/tr/cizelge/");
-    const dugme = page.locator("[data-demo] [data-dugme]");
-    await expect(dugme).toHaveText("Programı diz");
-    await page.evaluate(() => document.fonts.ready);
-    const alt = await dugme.evaluate((e) => e.getBoundingClientRect().bottom);
-    expect(alt).toBeLessThan(700);
-    await expect(page.locator("[data-demo] h2")).toBeInViewport({ ratio: 1 });
-  });
 
   test("Windows görünümü: sürüme göre düğme ya da gelecek satırı; Mac ve Bağlantıyı gönder yok", async ({
     page,
   }) => {
     await page.goto("/tr/cizelge/");
     await indirmeGorunumu(page);
-    // İlk ekran, örneğin altı, özelliklerin sonu, kapanış.
-    await expect(acan(page)).toHaveCount(4);
+    // İlk ekran ve örneğin altı; öbürleri sayfanın gerisinde.
+    await expect(
+      page.locator(".ana-ilk").getByRole("link", { name: "Tarayıcıda aç" }),
+    ).toBeVisible();
+    await expect(
+      page.locator(".ozet-kendi").getByRole("link", { name: "Tarayıcıda aç" }),
+    ).toBeVisible();
     await expect(gonder(page)).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Mac için bilgi" })).toHaveCount(0);
   });
 
-  test("deneme ve ücret cümlesi ilk düğmeden önce; ızgaranın gün başlıkları ilk ekranda", async ({
+  test("ilk ekranda kısa deneme satırı ve fiyat bağlantısı; tam koşul örneğin altındaki özet şeridinde", async ({
     page,
   }) => {
     await page.goto("/tr/cizelge/");
-    await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator("[data-guven]")).toContainText(
+    const satir = page.locator("[data-guven]");
+    await expect(satir).toHaveText(
+      "7 gün deneyin; hesap ve kart gerekmez. Sonrası yıllık, ücretli lisans. Fiyat ve lisans",
+    );
+    await expect(satir.getByRole("link")).toHaveAttribute("href", "/tr/cizelge/lisans/");
+    const kutular = page.locator(".ozet-kutular > li");
+    await expect(kutular).toHaveCount(3);
+    await expect(kutular.nth(0)).toContainText("size uygun değildir");
+    await expect(kutular.nth(1)).toContainText("bize gelmez");
+    await expect(kutular.nth(2)).toContainText(
       "7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar",
     );
-    await expect(page.locator(".ana-sonra")).toContainText("örneğe bakmak denemeyi başlatmaz");
-    const dugmeUstu = await acan(page)
-      .first()
-      .evaluate((e) => e.getBoundingClientRect().top);
-    expect(await altKenar(page, "[data-guven]")).toBeLessThanOrEqual(dugmeUstu);
-    expect(await altKenar(page, "[data-demo] thead th")).toBeLessThan(768);
+    await expect(kutular.getByRole("link")).toHaveCount(3);
+    await expect(page.locator(".ozet-olcek")).toContainText(
+      "Bu örnek üç sınıf. ASDers Çizelge bütün sınıfları ve öğretmenleri birlikte dizer",
+    );
+    await expect(page.locator(".ozet-kendi")).toContainText("örneğe bakmak denemeyi başlatmaz");
   });
 
   test("bütün bölüm başlıkları aynı sol kenardan başlar", async ({ page }) => {
     await page.goto("/tr/cizelge/");
-    // Her bölümün ilk başlığı; yan sütundaki ikinci başlıklar kendi sütununda durur.
-    const kenarlar = await page.locator("main > section").evaluateAll((b) =>
+    // İlk ekran sahnenin kabındadır (sahne.spec.ts). Gövdede her bölümün ilk başlığı tek hizada;
+    // yan sütundaki ikinci başlıklar kendi sütununda durur.
+    const kenarlar = await page.locator("main > section:not(.ana-masa)").evaluateAll((b) =>
       b.map((bolum) => {
-        const h = bolum.querySelector("h1, h2:not(.demo-baslik, .sahne-telefon-baslik)");
+        const h = bolum.querySelector("h2");
         const alan = document.createRange();
         alan.selectNodeContents(h as Element);
         return Math.round(alan.getBoundingClientRect().left);
       }),
     );
-    expect(kenarlar.length).toBeGreaterThan(8);
+    expect(kenarlar.length).toBeGreaterThanOrEqual(8);
     expect(new Set(kenarlar).size).toBe(1);
   });
 
@@ -120,10 +117,10 @@ test.describe("geniş ekran", () => {
 
   test("örneğin altındaki çağrı hafta dizilince dolu olur", async ({ page }) => {
     await page.goto("/tr/cizelge/");
-    const cagri = page.locator(".ana-sonra").getByRole("link", { name: "Tarayıcıda aç" });
+    const cagri = page.locator(".ozet-kendi").getByRole("link", { name: "Tarayıcıda aç" });
     const zemin = () => cagri.evaluate((e) => getComputedStyle(e).backgroundColor);
     const once = await zemin();
-    await page.locator("[data-demo] [data-dugme]").click();
+    await page.locator("[data-dugme]").click();
     await expect.poll(zemin).not.toBe(once);
   });
 
@@ -168,14 +165,11 @@ for (const [width, height] of [
   test.describe(`telefon ${width}x${height}`, () => {
     test.use({ viewport: { width, height }, isMobile: true, hasTouch: true });
 
-    test("ücret cümlesi ilk ekranda tam; örnek duyurusu büyük düğmeden önce", async ({ page }) => {
+    test("başlık ve ücret cümlesi ilk ekranda tam", async ({ page }) => {
       await page.goto("/tr/cizelge/");
       await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator(".ana-ilk h1")).toBeInViewport({ ratio: 1 });
       await expect(page.locator("[data-guven]")).toBeInViewport({ ratio: 1 });
-      const dugmeUstu = await gonder(page)
-        .first()
-        .evaluate((e) => e.getBoundingClientRect().top);
-      expect(await altKenar(page, ".ana-yalniz-dokunma")).toBeLessThanOrEqual(dugmeUstu);
     });
 
     test("paylaşım da pano da yoksa adres yazıyla görünür", async ({ page }) => {
@@ -199,17 +193,13 @@ for (const [ad, viewport] of [
   test.describe(`dokunmatik ${ad}`, () => {
     test.use({ viewport, isMobile: true, hasTouch: true });
 
-    test("örneğin aşağıda olduğu ilk ekranda söylenir ve oraya götürür", async ({ page }) => {
-      await page.goto("/tr/cizelge/");
-      const bag = page.getByRole("link", { name: "Aşağıda bir örnek hafta var; dokunup deneyin." });
-      await expect(bag).toBeInViewport();
-      await bag.click();
-      await expect(page.locator("[data-demo] h2")).toBeInViewport();
-    });
-
     test("Tarayıcıda aç yerine Bağlantıyı gönder; indirme düğmesi yok", async ({ page }) => {
       await page.goto("/tr/cizelge/");
-      await expect(gonder(page)).toHaveCount(4);
+      for (const yer of [".ana-ilk", ".ozet-kendi"]) {
+        await expect(
+          page.locator(yer).getByRole("link", { name: "Bağlantıyı gönder" }),
+        ).toBeVisible();
+      }
       await expect(acan(page)).toHaveCount(0);
       await expect(windows(page)).toHaveCount(0);
       await expect(bekliyor(page)).toHaveCount(0);
@@ -220,13 +210,40 @@ for (const [ad, viewport] of [
   });
 }
 
+for (const [width, height] of [
+  [820, 1180],
+  [1024, 1366],
+  [1366, 1024],
+] as const) {
+  test.describe(`dokunmatik ${width}`, () => {
+    test.use({ viewport: { width, height }, isMobile: true, hasTouch: true });
+
+    test("'kendi sınıflarınızla deneyin' tek sütundur, yazısı sıkışmaz", async ({ page }) => {
+      await page.goto("/tr/cizelge/");
+      const kutu = page.locator(".ozet-kendi");
+      const olcu = await kutu.evaluate((k) =>
+        [...k.children]
+          .map((o) => o.getBoundingClientRect())
+          .filter((r) => r.height > 0)
+          .map((r) => ({ en: r.width, ust: r.top, alt: r.bottom })),
+      );
+      expect(olcu.length).toBeGreaterThanOrEqual(3);
+      expect(olcu[0]?.en).toBeGreaterThan(280);
+      expect(olcu[1]?.en).toBeGreaterThan(280);
+      for (const [i, o] of olcu.entries()) {
+        if (i > 0) expect(o.ust).toBeGreaterThanOrEqual(olcu[i - 1]?.alt ?? 0);
+      }
+    });
+  });
+}
+
 test.describe("JS kapalı", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 1366, height: 768 } });
 
   test("varsayılan Windows görünümü kalır; sorular açılır", async ({ page }) => {
     await page.goto("/tr/cizelge/");
     await indirmeGorunumu(page);
-    await expect(acan(page)).toHaveCount(4);
+    await expect(acan(page).first()).toBeVisible();
     await page.locator(".as-sss summary").first().click();
     await expect(page.locator(".as-sss details").first().locator("p")).toBeVisible();
   });

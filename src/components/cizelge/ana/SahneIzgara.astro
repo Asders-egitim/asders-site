@@ -1,0 +1,95 @@
+---
+// Örneğin ızgarası: yarım haftanın tablosu (satır = sınıf, sütun = gün × ders saati). İki tablo vardır; betik
+// birini gösterir, betiksiz hâlde alt alta dururlar. Kart gözün içinde kalıcıdır: betik yalnız yazısını değiştirir.
+import { gozdeki } from "../../../demo/cekirdek/kurallar";
+import type { Durum } from "../../../demo/cekirdek/tipler";
+import { BASLANGICLAR, SON_SAAT } from "../../../demo/cekirdek/veri";
+import { demoTr as t } from "../../../i18n/tr/cizelge/demo";
+
+interface Props {
+  hafta: Durum;
+  gunler: readonly number[];
+}
+
+const { hafta, gunler } = Astro.props;
+const ilk = gunler[0] ?? 0;
+const son = gunler.at(-1) ?? 0;
+/** Uzun ara 4. dersten sonradır: araya ince bir sütun girer. */
+const saatler = [1, 2, 3, 4, "ara", 5, 6, 7] as const;
+const bloklar = [...BASLANGICLAR, SON_SAAT];
+---
+<table class="cz-izgara" aria-describedby="cz-klavye">
+  <caption class="as-gorunmez">{t.okuyucu.tablo(ilk, son)}</caption>
+  <colgroup>
+    <col class="cz-k-ad" />
+    {
+      gunler.flatMap((_, i) =>
+        saatler.map((s) => (
+          <col class:list={[s === "ara" ? "cz-k-ara" : "cz-k-saat", { "cz-k-fazla": i > 0 }]} />
+        )),
+      )
+    }
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col" rowspan="2" class="cz-kose">{t.uygulama.sinif}</th>
+      {
+        gunler.map((gun) => (
+          <th scope="colgroup" colspan="8" class="cz-gun" data-gun={gun} data-tek={gun % 2 === 1 ? "" : undefined}>
+            {t.gunler[gun]}
+          </th>
+        ))
+      }
+    </tr>
+    <tr>
+      {
+        gunler.flatMap((gun) =>
+          saatler.map((s) =>
+            s === "ara" ? (
+              <td class="cz-ara" data-gun={gun} aria-hidden="true" />
+            ) : (
+              <th scope="col" class="cz-saat" data-gun={gun} data-tek={gun % 2 === 1 ? "" : undefined}>{s}</th>
+            ),
+          ),
+        )
+      }
+    </tr>
+  </thead>
+  <tbody>
+    {
+      hafta.siniflar.map((sinif) => (
+        <tr>
+          <th scope="row" class="cz-satir-basi">
+            <span class="cz-nokta" data-renk={sinif.renk} aria-hidden="true" />
+            <span>{sinif.ad}</span>
+          </th>
+          {gunler.flatMap((gun) =>
+            bloklar.map((saat) => {
+              const ders = gozdeki(hafta, sinif.id, { gun, saat });
+              return (
+                <>
+                  {saat === 4 && <td class="cz-ara" data-gun={gun} aria-hidden="true" />}
+                  <td
+                    colspan={saat === SON_SAAT ? undefined : 2}
+                    data-sinif={sinif.id}
+                    data-gun={gun}
+                    data-saat={saat}
+                    data-tek={gun % 2 === 1 ? "" : undefined}
+                  >
+                    {saat !== SON_SAAT && (
+                      <span class="cz-kart" data-renk={ders?.ogretmen.renk} hidden={!ders} aria-hidden="true">
+                        <b>{ders?.ogretmen.soyad}</b>
+                        <span>{ders && t.kisaltma(ders.ogretmen.brans)}</span>
+                      </span>
+                    )}
+                    <span class="as-gorunmez">{ders && t.okuyucu.dersAdi(ders)}</span>
+                  </td>
+                </>
+              );
+            }),
+          )}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

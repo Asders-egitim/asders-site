@@ -9,23 +9,49 @@ export const ana = {
     "ASDers Çizelge; kurs, dershane ve etüt merkezinin ders programını dizer. Bir öğretmeni aynı saatte iki sınıfa koymaz. 7 gün deneyin, hesap gerekmez.",
   ilkEkran: {
     baslik: "Kursunuzun, dershanenizin ders programını ASDers Çizelge dizsin",
-    alt: "Öğretmenleri, dersleri ve kimin ne zaman gelemediğini yazın. Çizelge dersleri haftaya yerleştirir, bir öğretmeni aynı saatte iki sınıfa koymaz.",
+    alt: "Öğretmenleri, dersleri ve gelemedikleri saatleri yazın; Çizelge haftayı dizer, bir öğretmeni aynı saatte iki sınıfa, iki sınıfı aynı dersliğe koymaz.",
+    guven: "7 gün deneyin; hesap ve kart gerekmez. Sonrası yıllık, ücretli lisans.",
+    fiyat: "Fiyat ve lisans",
     acilir: "Kurmadan, Chrome gibi bir tarayıcıda açılır.",
-    kurulanBekliyor: "Bilgisayara kurulan sürüm {surum} ile gelecek.",
-    guven:
-      "7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar; bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.",
-    ilkKez: "İlk kez mi? Adım adım başlayın",
-    kimeUyar: "Kimlere uyar, kimlere uymaz?",
-    mac: "Mac’te tarayıcıdan kullanılır.",
-    macBaglanti: "Mac için bilgi",
     telefon:
       "Çizelge bilgisayar ekranı için yapıldı. Bağlantıyı kendinize gönderin, bilgisayarınızda açın.",
-    telefonOrnek: "Aşağıda bir örnek hafta var; dokunup deneyin.",
+  },
+  /** Örneğin hemen altı: üç özet kutu, örneğin ölçüsü ve ürüne geçiş. */
+  ornekOzet: {
+    baslik: "Kısaca",
+    kutular: [
+      {
+        baslik: "Kime uyar",
+        metin:
+          "Haftalık sabit grup dersi veren kurs, dershane ve etüt merkezine uyar. Okulda seçmeli ders, grup bölme, derse özel salon ya da nöbet gerekiyorsa size uygun değildir.",
+        baglanti: "Kimlere uyar, kimlere uymaz?",
+        adres: "/cizelge/yardim/#uyar-mi",
+      },
+      {
+        baslik: "Bilgileriniz",
+        metin: "Ders programınız bilgisayarınızda kalır, bize gelmez.",
+        baglanti: "Programınız sizde kalır",
+        adres: "/cizelge/#programiniz-sizde",
+      },
+      {
+        baslik: "Deneme ve ücret",
+        metin:
+          "7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar; bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.",
+        baglanti: "Fiyat için yazın",
+        adres: "/cizelge/lisans/#yaz",
+      },
+    ],
+    olcek:
+      "Bu örnek üç sınıf. ASDers Çizelge bütün sınıfları ve öğretmenleri birlikte dizer: en büyük denememizde 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi yerleşti. Bunu Çizelge 5.0 ile, örnek bir kurumun bilgileriyle, kendi bilgisayarımızda ölçtük.",
   },
   ornekSonra: {
     baslik: "Şimdi kendi sınıflarınızla deneyin",
     metin:
       "Bilgisayarda bilgilerinizi girin ya da önce hazır örnek okula bakın; örneğe bakmak denemeyi başlatmaz. Öğretmenlerin gelebildiği gün ve saatleri önceden toplayın.",
+    ilkKez: "İlk kez mi? Adım adım başlayın",
+    kurulanBekliyor: "Bilgisayara kurulan sürüm {surum} ile gelecek.",
+    mac: "Mac’te tarayıcıdan kullanılır.",
+    macBaglanti: "Mac için bilgi",
   },
   adimlar: {
     baslik: "Çizelge’de 3 adım",

@@ -1,85 +1,94 @@
-# 0009: Canlı dizme: saf çekirdek, ince DOM kenarı, kendiliğinden oynamaz
+# 0009: Canlı önizleme: uygulamanın gerçek ekranı, saf çekirdek, ince DOM kenarı
 
-Tarih: 2026-12-23
-Durum: Kabul edildi (aynı gün ikinci sürüm: 23 denetçi raporu; üçüncü sürüm: tur 2, 28 denetçi)
+Tarih: 2026-12-24
+Durum: Kabul edildi (dördüncü sürüm: önizleme = gerçek ekran; önceki sürümler 2026-12-23)
 Kapı: 2Y
 
 Ürün deposundan taşındı (ADR 0011); "ana sayfa" ürün ana sayfasıdır (`/tr/cizelge/`).
 
 ## Bağlam
 
-Ana sayfa ürünü küçültülmüş ekran görüntüsüyle değil, bir grubun haftasını gerçekten dizerek anlatır.
-Kurallar yanlış gösterilirse site ürün hakkında yanlış söz vermiş olur. Sitenin CSP'si satır içi stil ve
-betiğe izin vermez. İlk sürümde dolu göze bırakma hep reddediliyor, telefonda altı günün yarısı görünüyor,
-taşıma yalnız sürükleme ve klavyeyle yapılıyordu.
+Ana sayfadaki canlı örnek, siteye özgü sadeleştirilmiş bir çizimdi: günler sütun, saatler satır, tek sınıf.
+Uygulamanın dizme ekranı böyle değildir; ziyaretçi indirdiğinde başka bir şey görürdü. Tek sınıf, ürünün asıl
+sözünü ("bir öğretmeni aynı saatte iki sınıfa koymaz") de sınatmıyordu. Sitenin CSP'si satır içi stil ve betiğe
+izin vermez. Uygulamanın kaynağı özel, bu depo herkese açıktır.
 
 ## Karar
 
+### Önizleme = gerçek ekran
+
+- Ekran çerçevesinin içi yalnız ASDers Çizelge'nin **Program ekranıdır (Sınıf görünümü)**: satır = sınıf,
+  sütun = gün × ders saati, iki saatlik ders tek kart (soyad ve ders kısaltması, öğretmenin rengi). Yazı boyları
+  uygulamanın "Çok büyük" (%150) ayarıdır; `transform: scale` yoktur.
+- **Ölçülen sürüm:** `surum/6.1` dalı, 2026-12-24 (7.0 olarak çıkacak). **7.0 çıkmadan önce yeniden
+  karşılaştırılacak.** Kaynak alınmaz; görünüş ölçülerden ve ekran görüntülerinden yeniden yazılır.
+- Görünüşe ait değerler iki yerdedir: renk ve ölçek `src/demo/cz-belirtec.css` (`--cz-…`, açık ve koyu), sözler
+  `src/i18n/tr/cizelge/demo.ts` (`uygulama` bölümü aynen uygulamadan; `site` ve `okuyucu` sitenindir).
+- Çerçevenin dışı sitenin sesidir: davet, yönerge, "Baştan başla", üç kural, kısaltmalar, not. Çerçevede satış
+  metni, dışarıda uygulama taklidi olmaz.
+- Çalışmayan düğme çizilmez. Sekme sırası süstür (`aria-hidden`, imleçsiz); hepsi sığmıyorsa yerine pencere adı yazar.
+
+**Bilerek atlananlar:** Dosya, Ayarlar, İleri al, deneme satırı, program adı, durum göstergesi (uygulamada yeniden
+yazılıyor), Öğretmen görünümü, Kurallar, Daha fazla, yardım düğmesi, Hafta/Yarım hafta/Gün seçimi, havuzun
+sıralaması ve sınıf başlıkları, "Boş saatleri azalt", havuza geri bırakma, sabitleme (iğne), tek saatlik ders,
+başka sınıftaki dersle yer değiştirme.
+**Bilerek eklenen ya da değişen:** gün seçicinin yanında görünmeyen günlerin ders sayısı; satır 64 px (uygulama üç
+satırı 126 px'e gerer; geniş çerçevede 80 px); havuzda "+N" (uygulamada kart yarım görünür); şeritteki "Hepsi
+yerleşti" sonuç çubuğuyla birlikte de durur; neden çubuğu uzun cümleyi kesmez, aşağı uzar; dar çerçevede satır başı
+iki satıra sarar; öbür sınıfların satırları uygulamadakinden az solar
+(yazı okunur kalır).
+
+### Uygulama değişince
+
+1. Uygulamanın yeni derlemesi ile önizleme aynı genişliklerde (968, 720, 560, 340; açık ve koyu; boş, dizili, ret,
+   yer değiştirme) yan yana çekilir.
+2. Farklar `--cz-…` belirteçlerine ve `demo.ts`'in `uygulama` bölümüne işlenir; `e2e/cizelge/koyu.spec.ts`
+   tablosu yenilenir.
+3. Bu kaydın "Ölçülen sürüm" satırı güncellenir. CI uygulamayı okuyamaz (özel depo): adım elle yapılır.
+
 ### Yapı
 
-- `src/demo/cekirdek/` saf TypeScript'tir (veri, yerleştirici, kurallar, bırakma sonucu, geri alma); DOM ve
-  `src/` içe aktarmaz (dependency-cruiser `demo-cekirdek-saf`), kapsama ve mutasyon ayarı bu dizini de
-  kapsar. DOM kenarı `src/demo/*.ts`, düzen ve işaretler `src/demo/*.css`, sözler `src/i18n/tr/cizelge/demo.ts`.
-- CSP: stil ve betik ayrı dosyadadır; renk `data-renk`, işaretler `data-*`, sürüklenen kutunun konumu yalnız
-  CSSOM (`style.setProperty`), hareketler WAAPI ile verilir. `innerHTML`, `style=""`, `define:vars` yok.
-- Sunucu dizilmiş haftayı çizer (betiksiz hâl); betik dersleri gizli depoya alıp ders kümelerine sayar.
+- `src/demo/cekirdek/` saf TypeScript'tir (veri, yerleştirici, kurallar, bırakma sonucu, geri alma, öğretmenin
+  haftası); DOM ve `src/` içe aktarmaz (dependency-cruiser `demo-cekirdek-saf`), kapsama ve mutasyon ayarı bu
+  dizini de kapsar. DOM kenarı `src/demo/*.ts`, görünüş `src/demo/cz-*.css`.
+- Kartlar taşınmaz: her gözün kartı kalıcıdır, `ciz.ts` haftaya göre yazısını değiştirir. Odak düşmez, düzen oynamaz.
+- CSP: renk `data-renk`, işaretler `data-*`, sürüklenen hayaletin konumu yalnız CSSOM (`style.setProperty`).
+- Sunucu dizilmiş haftayı çizer (betiksiz hâl: iki yarım hafta alt alta); betik haftayı boşaltır.
+- Kaç gün görüneceğini CSS söyler (`--cz-gun`, `@container cz`), betik okur: geniş çerçevede yarım hafta, darda ve
+  dar dokunmatikte tek gün.
 
 ### Veri
 
-- Grup "Mezun Sayısal A" (hafta içi gündüz kursta olabilen grup mezunlardır). Salı-Pazar, günde 7 saat,
-  36 ders saati. Üç kural: Ayşe Hoca salı gelmiyor; Murat Hoca cumartesi ve pazar başka kursta; aynı
-  dersten günde en çok 2 saat.
-- `dizimSaati` yerleştiriciye her günün kaç saatini dolduracağını söyler (boş 6 göz gün sonlarına dağılır).
-  Kural değildir: elle daha alta taşınabilir.
-- Ders renkleri, paketin 12 kimlik renginden kırmızı-yeşil renk körlüğünde en ayrık 9'udur (CIEDE2000,
-  Machado benzetimi). Ad her zaman yazılıdır.
+- Üç sınıf (Mezun Sayısal A, B, Mezun Eşit Ağırlık), on öğretmen, 90 ders saati. Bütün dersler iki saatliktir ve 1.,
+  3. ya da 5. saatte başlar; 7. saat boş kalır. Adlar uydurmadır.
+- Kurallar: Ayşe Uçar salı kapalı; Murat Ünal cumartesi ve pazar kapalı; bir sınıf aynı dersten günde en çok 2 saat.
+  Bir öğretmen aynı saatte iki sınıfta olamaz.
+- Yerleştirici açgözlüdür, geri dönmez, rastgelelik kullanmaz. Ders sırası sabittir, sonuç testle birebir sabitlenir;
+  sınıfın günü 1. saatten başlar ve arada boş yer kalmaz.
 
 ### Davranış
 
-- Kendiliğinden oynamaz: okur "Programı diz"e (uygulamadaki sihirbazın düğme adı) basar. Kutular kümelerden
-  gözlere grup grup uçar (yaklaşık 2,2 sn); o dersin öğretmeninin giremediği günler kısa süre taranır.
-- Dolu göze bırakınca iki ders yer değiştirir (uygulamadaki gibi). Ret yalnız gerçek bir kural içindir.
-- Üç eşdeğer yol: sürükleme (fare 12 px ve gözden çıkınca; parmak 350 ms basılı tutuş,
-  kutu parmağın 56 px üstünde), tıkla-seç hedefe tıkla-bırak (WCAG 2.5.7), klavye. Izgara dizildikten sonra `grid` olur: tek Tab durağı,
-  odak gözlerdedir; gözün adı ders, öğretmen, gün ve saattir.
-- Tutulurken: olur = tam renk, çerçeve ve ✓; konamayan dolu kutu yalnız solar; tutulan dersin kural
-  yüzünden giremediği **boş** göz ince gri taralıdır. Dolu kutunun üstüne tarama çizilmez (yazıyı bozar,
-  ekranı alarma boğar); neden, göze gelince ve bırakınca durum satırında yazar, ilgili kural satırı da
-  kalın kenar ve zeminle vurgulanır. Zorlanmış renklerde solukluk yerine `GrayText` kullanılır.
-- Tek durum kutusu (`role="status"`) her genişlikte ızgaranın hemen üstünde, akıştadır: ilk satır ne
-  olduğunu, ikinci satır sıradaki işi (ya da nedeni) söyler. Bekleyen derslerle aynı yeri paylaşır; yer
-  baştan ayrıldığı için ızgara dizerken de taşırken de oynamaz. Ekranın altına yapışan şerit yoktur
-  (telefonda ızgarayı örtüyordu); ızgaranın üst kenarı ekrandan çıkınca ilk satır üstte yapışır, 30rem'den
-  alçak pencerede yapışmaz. Gün adları da ızgaradan çıkılana dek üstte kalır.
-- İkinci satır dokunma yoluna göredir: dokunmatik cihazda "dokunun", farede "tutup götürün ya da
-  tıklayın", klavyeyle ızgaradayken tuşlar.
-- "Programı diz"e basınca sayfa gerektiği kadar kayar: kutu (sığıyorsa üstündeki kurallar) ekrandan
-  çıkmadan ızgara, o da sığıyorsa altındaki çağrı görünür. Düğmeye klavyeyle basıldıysa dizme bitince
-  odak ızgaraya geçer; ikinci Enter haftayı silmez.
-- "Geri al" yalnız başarılı bir taşımanın ya da geri almanın ardından görünür; reddedilen bırakışta ve
-  ders tutulurken gizlidir. Her basış son taşımayı geri alır ve neyin döndüğünü söyler; Ctrl+Z aynısıdır.
-- Yer değiştirmede kurala takılan öbür dersse ileti bunu söyler (hangi ders hangi güne geçecekti).
-- Titreyen el: fare sürüklemesi ancak imleç 12 px'ten çok kayıp dersin gözünden çıkınca başlar; küçük
-  kayma komşu göze taşsa da basılan gözün tıklamasıdır.
-- Hepsi yerleşince bekleyen dersler görünmez olur ("Baştan" ile döner), yerleri kalır. Başlığın altındaki
-  iki cümle aynı yerde durur, haftanın hâline göre biri görünür.
-- Yazdırmada örnek basılmaz.
-- Düzen pencereye değil örneğin kutusuna bakar (`@container demo`): örnek aygıt çerçevesinin içinde
-  durur. Kutu 40rem'den darsa (ya da pencere 30rem'den alçaksa) altı gün birden sığar, kutuda ders
-  kısaltması yazar, açıklaması kartta aşağıdadır, kuralların başında aynı kısaltma durur. Izgara hiçbir genişlikte yana
-  kaymaz; bu yüzden kaydırma kabı yoktur.
-- Hareketi azalt ayarında süre belirteçleri 0'dır: anında yerleşir, söz ve renk aynı kalır.
+- Kendiliğinden oynamaz; dizme anlıktır (uygulamada da uçuş hareketi yoktur). Dizmenin kendisi de geri alınır.
+- Üç eşdeğer yol: sürükleme (fare 12 px ve gözden çıkınca; parmak 350 ms basılı tutuş), tıkla-seç hedefe
+  tıkla-bırak (WCAG 2.5.7), klavye (T/Enter/Boşluk, Esc, Ctrl+Z; ← → saat, ↑ ↓ sınıf, PageUp/PageDown gün). Dokunmada
+  yer değiştirmeyi ilk dokunuş sorar, ikincisi yapar. Görünmeyen güne: ok son günü geçince ya da ders gün okunda
+  bekleyince sayfa döner.
+- Reddedilen bırakışta ders elde kalır; neden çubukta ve bildirimde uygulamanın sözüyle yazar, ilgili kural
+  çerçevenin altında vurgulanır.
+- Ekran okuyucuya tek `role="status"` konuşur: fareyle gezerken susar, klavyede yalnız reddin nedenini, sonunda
+  sonucu söyler. Neden çubuğu ve bildirim canlı bölge değildir.
+- Çerçevenin boyu hiçbir hâlde değişmez: çubuğun ve havuzun yeri baştan ayrılır.
 
 ### Sahne
 
-- İlk ekranda örnek, paketin monitör çerçevesinde ve ölçeklenmeden durur; yanında (1320 px ve üstü) ya da
-  altında telefon, bir öğretmene (Ayşe Hoca) gönderilecek PDF'in önizlemesini gösterir.
-- Telefon örneğin haftasını salt okunur alır: kenar (`kenar.ts`) görünen hafta değiştikçe bir dinleyiciye
-  düz veri verir; programı çekirdekteki saf işlev (`cekirdek/program.ts`) çıkarır. Telefonda canlı bölge ve
-  odaklanılacak öge yoktur. Uygulamada eşitleme olmadığı için PDF'i kullanıcının gönderdiği yazılır.
+- 1320 px ve üstünde telefon ekranın yanında ve onunla aynı boydadır; darda hemen altındadır.
+- Telefon, uygulamanın öğretmenin telefonu için hazırladığı PDF'in düzenidir (Hasan Kaya: üç sınıf, altı gün). Çıktı
+  kendi renginde kalır: koyu görünümde de beyazdır. Eşitleme olmadığı için PDF'i kullanıcının gönderdiği yazılır.
+- Koyu görünüm yalnız `:root[data-tema="koyu"]` ile gelir; sistem tercihi izlenmez (uygulamadaki gibi).
 
 ## Sonuçlar
 
-- \+ Kurallar tarayıcısız sınanır; yeni bağımlılık yok.
+- \+ Ziyaretçi indireceği ekranı görür ve kurallarını sınar; kurallar tarayıcısız test edilir; yeni bağımlılık yok.
+- − Uygulama değiştikçe önizleme eskir; karşılaştırma elle yapılır.
 - − Yerleştirici ürünün motoru değildir; yalnız bu küçük örnek için yeterlidir.
-- − Ürünün elle konan dersi sabitlemesi ve "İleri al" örnekte yoktur.
+- − Aynı anda haftanın yarısı (darda bir günü) görünür; öğretmenin PDF'i bütün haftayı gösterir.

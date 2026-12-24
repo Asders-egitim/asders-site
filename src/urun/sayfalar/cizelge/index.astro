@@ -2,15 +2,14 @@
 import Adimlar from "../../../components/cizelge/ana/Adimlar.astro";
 import Excel from "../../../components/cizelge/ana/Excel.astro";
 import GunDegisti from "../../../components/cizelge/ana/GunDegisti.astro";
+import IlkEkran from "../../../components/cizelge/ana/IlkEkran.astro";
 import Kagitlar from "../../../components/cizelge/ana/Kagitlar.astro";
 import Kurucu from "../../../components/cizelge/ana/Kurucu.astro";
 import Sahne from "../../../components/cizelge/ana/Sahne.astro";
+import SahneOzet from "../../../components/cizelge/ana/SahneOzet.astro";
 import Sinirlar from "../../../components/cizelge/ana/Sinirlar.astro";
 import Sorular from "../../../components/cizelge/ana/Sorular.astro";
-import TarayicidaAc from "../../../components/cizelge/ana/TarayicidaAc.astro";
 import VeriLisans from "../../../components/cizelge/ana/VeriLisans.astro";
-import Demo from "../../../components/cizelge/Demo.astro";
-import IlkEkran from "../../../components/cizelge/IlkEkran.astro";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
@@ -45,19 +44,9 @@ const veri = jsonLd({
 ---
 <CizelgeTaban dil={dil} yol={YOL} baslik={a.seoBaslik} aciklama={a.seoAciklama} jsonLdVeri={veri}>
   <section class="as-bolum as-bolum--masa ana-masa">
-    <div class="as-sayfa">
-      <IlkEkran dil={dil} />
-    </div>
-    {/* Sahne `.as-sayfa`'nın içine konmaz: yan yanayken metin sütunundan geniştir. */}
-    <Sahne>
-      <Demo>
-        <div slot="sonra" class="ana-sonra">
-          <h3>{a.ornekSonra.baslik}</h3>
-          <p>{a.ornekSonra.metin}</p>
-          <TarayicidaAc dil={dil} aciklamali />
-        </div>
-      </Demo>
-    </Sahne>
+    <IlkEkran dil={dil} />
+    <Sahne />
+    <SahneOzet dil={dil} />
   </section>
   <Adimlar dil={dil} />
   <GunDegisti dil={dil} />

@@ -6,24 +6,13 @@
   display: contents;
 }
 
-.ana-dokunma,
-.ana-yalniz-dokunma {
-  display: none;
-}
-
-.ana-ilk [hidden] {
+.ana-dokunma {
   display: none;
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .ana-fare,
-  .ana-ilk .ana-fare-oge {
+  .ana-fare {
     display: none;
-  }
-
-  .ana-yalniz-dokunma {
-    display: block;
-    flex: 1 1 100%;
   }
 
   .ana-dokunma {
@@ -67,15 +56,10 @@
 /* ------------------------------------------------ ilk ekran */
 /* İki sınıflı seçici: paketin geniş ekrandaki .as-bolum boşluğunu geçer. */
 .as-bolum.ana-masa {
-  padding-block: var(--as-bosluk-2) var(--as-bosluk-6);
+  padding-block: var(--as-bosluk-3) 0;
 }
 
-.ana-masa {
-  display: flex;
-  flex-direction: column;
-  gap: var(--as-bosluk-2);
-}
-
+/* Başlık bloğu ve sahne aynı kapta, aynı sol kenardadır (sahne.css). */
 .ana-ilk {
   display: flex;
   flex-direction: column;
@@ -83,88 +67,40 @@
   gap: var(--as-bosluk-2);
 }
 
-/* Başlık ölçülüdür: 1366×657 pencerede "Programı diz" ve monitörün üstü ilk ekranda kalır. */
 .ana-ilk h1 {
   max-width: none;
-  font-size: clamp(1.875rem, 1.4rem + 1.2vw, 2.25rem);
 }
 
-.ana-ilk p {
-  max-width: 36rem;
-}
-
-.ana-ilk :is(.as-giris, .ana-guven) {
+.ana-ilk .as-giris {
   max-width: 46rem;
+  line-height: 1.4;
 }
 
-/* Dar telefonda (360×640) üst bilgi dört satırdır: ücret cümlesi yine ilk ekranda tam kalsın. */
-@media (max-width: 24rem) {
-  .ana-ilk {
-    gap: var(--as-bosluk-1);
-  }
-
-  .ana-ilk .as-giris {
-    font-size: 1.1875rem;
-  }
-}
-
-/* İki kısa cümle geniş ekranda tek satırda kalır: örnek ilk ekrana yaklaşır. */
-.ana-ilk-eylem > p {
-  max-width: 52rem;
-}
-
+.ana-ilk-soz,
 .ana-ilk-eylem {
   display: flex;
   flex-direction: column;
-  align-self: stretch;
+  align-items: flex-start;
   gap: var(--as-bosluk-2);
 }
 
-.ana-ilk-dugmeler {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--as-bosluk-3) var(--as-bosluk-5);
-}
-
-/* Örneğin altındaki tek çağrı: hafta dizilince dolu (birincil) olur. */
-.ana-sonra {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--as-bosluk-3);
-}
-
-/* Geniş kutuda söz solda, düğme sağda: kartın başındaki "Programı diz" ile aynı düzen. */
-@container demo (min-width: 46rem) {
-  .ana-sonra {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: var(--as-bosluk-6);
-  }
-
-  .ana-sonra > :not(.ana-fare, .ana-dokunma) {
-    grid-column: 1;
-  }
-
-  .ana-sonra > .ana-fare > .as-dugme,
-  .ana-sonra > .ana-dokunma {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    align-self: center;
-  }
-}
-
-.demo[data-dizildi] .ana-sonra .as-dugme {
-  --dugme-zemin: var(--as-vurgu);
-  --dugme-yazi: var(--as-vurgu-ustu);
-  --dugme-kenar: var(--as-vurgu);
-  --dugme-zemin-ustunde: var(--as-vurgu-koyu);
-  --dugme-kenar-ustunde: var(--as-vurgu-koyu);
-  --dugme-yazi-ustunde: var(--as-vurgu-ustu);
-}
-
-/* Kartın "p sınırsız" kuralı (demo.css) geçilsin: örneğin altındaki söz de okuma ölçüsünde. */
-.demo .ana-sonra p {
+.ana-ilk-eylem p {
   max-width: 36rem;
+}
+
+/* Dar telefonda "Programı diz" ilk ekranda kalsın: söz sıkı, düğme bloğu kısa. */
+@media (max-width: 39.99rem) {
+  .ana-ilk .as-giris {
+    font-size: var(--as-boy-3);
+  }
+}
+
+/* Geniş ekranda iki sütun: solda başlık ve tek cümle, sağda deneme satırı ve düğme. */
+@media (min-width: 82.5rem) {
+  .ana-ilk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: var(--as-bosluk-7);
+    align-items: end;
+  }
 }

@@ -1,49 +1,49 @@
 ---
-// Sahnenin telefonu: öğretmene gönderilecek PDF'in önizlemesi. Sunucu dizilmiş haftayı çizer (betiksiz
-// hâl); betikle örneğin haftasını izler (src/demo/telefon.ts). Uygulamayla eşitleme değildir: altındaki söz
-// bunu söyler. İçinde odaklanılacak öge ve canlı bölge yoktur.
+// Sahnenin telefonu: uygulamanın öğretmenin telefonu için hazırladığı PDF'in düzeni. Çıktı kendi renginde
+// kalır: koyu görünümde de beyazdır. Sunucu dizilmiş haftayı çizer (betiksiz hâl); betikle örneğin haftasını
+// izler (src/demo/telefon.ts). Uygulamayla eşitleme değildir: altındaki söz PDF'i kimin gönderdiğini söyler.
+// İçinde odaklanılacak öge ve canlı bölge yoktur.
 import Aygit from "@asders/tarz/astro/Aygit.astro";
 import { diz } from "../../../demo/cekirdek/diz";
 import { ogretmenProgrami } from "../../../demo/cekirdek/program";
-import { ornekSinif, telefonOgretmeni } from "../../../demo/cekirdek/veri";
+import { ornekHafta, TELEFON_OGRETMENI } from "../../../demo/cekirdek/veri";
 import { demoTr } from "../../../i18n/tr/cizelge/demo";
 
-const hafta = diz(ornekSinif);
+const hafta = diz(ornekHafta);
 if (!hafta) {
-  throw new Error("örnek grup dizilemiyor");
+  throw new Error("örnek hafta dizilemiyor");
 }
 const t = demoTr.telefon;
-const gunler = ogretmenProgrami(hafta.durum, telefonOgretmeni);
-const toplam = hafta.durum.dersler.filter((d) => d.ogretmen === telefonOgretmeni).length;
 ---
-<div class="sahne-telefon">
-  <h2 class="sahne-telefon-baslik">{t.baslik}</h2>
-  <Aygit tur="telefon" kaydir={false} ad={t.cerceveAdi}>
-    <div class="telefon-pdf" data-telefon>
-      <p class="telefon-ad">{t.ogretmen}</p>
-      <p>{t.brans}</p>
-      <p data-bos hidden>{t.bos}</p>
-      <div class="telefon-hafta" data-dolu>
-        <ol data-gunler>
-          {
-            gunler.map(({ gun, bloklar }) => (
-              <li>
-                <p>{demoTr.gunler[gun]}</p>
-                <ul>
-                  {bloklar.map(({ bas, son }) => (
-                    <li data-saat={`${bas}-${son}`}>
-                      <span>{t.saatler(bas, son)}</span>
-                      <b>{t.sinif}</b>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))
-          }
-        </ol>
-        <p>{t.toplam(toplam)}</p>
-      </div>
+<h2 class="sahne-telefon-baslik">{t.baslik}</h2>
+<Aygit tur="telefon" kaydir={false} ad={t.cerceveAdi} class="sahne-telefon">
+  <div class="telefon-pdf" data-telefon>
+    <p class="telefon-ad">{t.ad}</p>
+    {t.altSatirlar.map((satir) => <p>{satir}</p>)}
+    <div class="telefon-bos" data-bos hidden>
+      <p>{t.bos}</p>
+      {/* Boş hâlde soluk gün iskeleti: PDF'in günlere bölündüğü dizmeden önce de görünür. */}
+      <ol aria-hidden="true">
+        {demoTr.gunler.map((gun) => <li>{gun}</li>)}
+      </ol>
     </div>
-  </Aygit>
-  <p class="sahne-telefon-soz">{t.soz}</p>
-</div>
+    <ol class="telefon-gunler" data-gunler>
+      {
+        ogretmenProgrami(hafta, TELEFON_OGRETMENI).map(({ gun, dersler }) => (
+          <li>
+            <p>{demoTr.gunler[gun]}</p>
+            <ul>
+              {dersler.map(({ saat, sinif }) => (
+                <li data-renk={sinif.renk}>
+                  <span>{t.saatler(saat)}</span>
+                  <b>{sinif.ad}</b>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Aygit>
+<p class="sahne-telefon-soz">{t.soz}</p>

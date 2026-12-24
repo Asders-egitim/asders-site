@@ -1,4 +1,4 @@
-// Geri alma yığını: her elle taşımadan önceki hafta saklanır.
+// Geri alma yığını: dizmeden ve her elle taşımadan önceki hafta saklanır.
 import type { Durum } from "./tipler";
 
 export interface Gecmis {

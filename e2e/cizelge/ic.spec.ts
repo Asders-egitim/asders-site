@@ -247,7 +247,8 @@ test("iç sayfalarda sayfa başı ve metin ana sayfanın sol kenarından başlar
       .first()
       .evaluate((e) => Math.round(e.getBoundingClientRect().left));
   await page.goto("/tr/cizelge/");
-  const ana = await solKenar("main h1");
+  // Ana sayfada başlık sahnenin geniş kabındadır; gövde metinleri özet şeridinden başlayarak bu kenardadır.
+  const ana = await solKenar(".ozet-kutular");
   for (const yol of [
     ...SAYFALAR,
     "/tr/cizelge/lisans/",

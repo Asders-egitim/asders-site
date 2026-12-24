@@ -1,5 +1,6 @@
-// Elle bırakma: boş göze taşır, dolu gözde iki ders yer değiştirir. Ret yalnız gerçek bir kural içindir.
-import { dersBul, gozdeki, kuralEngeli, yerlestir } from "./kurallar";
+// Elle bırakma: boş göze taşır, dolu gözde aynı sınıfın iki dersi yer değiştirir. Ret yalnız gerçek bir
+// kural içindir. Ders kendi sınıfının satırından çıkmaz.
+import { dersBul, engelBul, gozdeki, yerlestir } from "./kurallar";
 import type { Ders, Durum, Engel, Yer } from "./tipler";
 
 export type Birakma =
@@ -7,60 +8,44 @@ export type Birakma =
   | { readonly tur: "takas"; readonly durum: Durum; readonly obur: Ders }
   /** Kendi gözü: hiçbir şey değişmez. */
   | { readonly tur: "kendisi" }
-  /** Aynı dersin başka saati: yer değiştirmek hiçbir şeyi değiştirmez. */
-  | { readonly tur: "ayniDers" }
-  /** `obur` doluysa kurala takılan tutulan ders değil, `gun` gününe geçecek olan öbür derstir. */
-  | {
-      readonly tur: "engel";
-      readonly neden: Engel;
-      readonly obur?: { readonly ders: Ders; readonly gun: number };
-    };
+  /** `gecemeyen` doluysa kurala takılan tutulan ders değil, onun eski yerine geçecek olan derstir. */
+  | { readonly tur: "engel"; readonly neden: Engel; readonly gecemeyen?: Ders };
 
 function takas(durum: Durum, ders: Ders, obur: Ders, yer: Yer): Birakma {
-  const sonra = yerlestir(yerlestir(durum, ders.id, yer), obur.id, ders.yer);
-  const neden = kuralEngeli(sonra, ders.id, yer.gun);
+  const kalkmis = yerlestir(yerlestir(durum, ders.id, null), obur.id, null);
+  const neden = engelBul(kalkmis, ders.id, yer);
   if (neden) {
     return { tur: "engel", neden };
   }
-  const gun = ders.yer?.gun;
-  const oburNeden = gun === undefined ? null : kuralEngeli(sonra, obur.id, gun);
-  return oburNeden && gun !== undefined
-    ? { tur: "engel", neden: oburNeden, obur: { ders: obur, gun } }
-    : { tur: "takas", durum: sonra, obur };
+  const konmus = yerlestir(kalkmis, ders.id, yer);
+  const oburNeden = ders.yer && engelBul(konmus, obur.id, ders.yer);
+  return oburNeden
+    ? { tur: "engel", neden: oburNeden, gecemeyen: obur }
+    : { tur: "takas", durum: yerlestir(konmus, obur.id, ders.yer), obur };
 }
 
 export function birakmaSonucu(durum: Durum, id: string, yer: Yer): Birakma {
   const ders = dersBul(durum, id);
-  const obur = gozdeki(durum, yer);
+  const obur = gozdeki(durum, ders.sinif.id, yer);
   if (obur?.id === id) {
     return { tur: "kendisi" };
-  }
-  if (obur?.ad === ders.ad) {
-    return { tur: "ayniDers" };
   }
   if (obur) {
     return takas(durum, ders, obur, yer);
   }
-  const neden = kuralEngeli(durum, id, yer.gun);
+  const neden = engelBul(durum, id, yer);
   return neden ? { tur: "engel", neden } : { tur: "tasindi", durum: yerlestir(durum, id, yer) };
 }
 
-/**
- * Ders tutulurken gözün işareti. "engel": tutulan ders o güne bir kural yüzünden giremez.
- * "yok": tutulan girebilir ama oradaki ders buraya gelemez (ya da aynı derstir).
- */
-export type Isaret = "kaynak" | "olur" | "engel" | "yok";
+/** Ders tutulurken kendi satırındaki gözün işareti. */
+export type Isaret = "kaynak" | "olur" | "takas" | "engel";
 
-export function isaret(durum: Durum, id: string, yer: Yer): Isaret {
-  const sonuc = birakmaSonucu(durum, id, yer);
-  switch (sonuc.tur) {
-    case "kendisi":
-      return "kaynak";
-    case "ayniDers":
-      return "yok";
-    case "engel":
-      return kuralEngeli(durum, id, yer.gun) ? "engel" : "yok";
-    default:
-      return "olur";
-  }
-}
+const ISARETLER: Readonly<Record<Birakma["tur"], Isaret>> = {
+  kendisi: "kaynak",
+  tasindi: "olur",
+  takas: "takas",
+  engel: "engel",
+};
+
+export const isaret = (durum: Durum, id: string, yer: Yer): Isaret =>
+  ISARETLER[birakmaSonucu(durum, id, yer).tur];

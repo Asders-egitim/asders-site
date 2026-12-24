@@ -1,0 +1,61 @@
+---
+// Önizlemenin hemen altı: üç özet kutu (kime uyar, bilgileriniz, deneme ve ücret), örneğin gerçek ölçüyle
+// farkı ve ürüne geçiş. İlk bölümün içindedir: sahneyle birlikte ilk ekranın sözünü tamamlar. Varsayılan görünüm Windows'tur; Mac'te betik kurulum satırını değiştirir. İndirilecek
+// sürüm yazılı değilken (surum.json) düğme basılmaz, yerine "gelecek" satırı durur.
+import { ceviri } from "../../../i18n";
+import { doldur } from "../../../lib/metin";
+import type { Dil } from "../../../lib/site";
+import { siradakiSurum, yayinda } from "../../../veri/surum";
+import TarayicidaAc from "./TarayicidaAc.astro";
+import "../../../styles/cizelge/sahne-ozet.css";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const { cizelge } = ceviri(dil);
+const { ornekOzet, ornekSonra, ilkEkran } = cizelge.ana;
+const yayimda = yayinda();
+---
+<div class="ozet">
+  <div class="as-sayfa ozet-kap">
+    <h2 class="as-gorunmez">{ornekOzet.baslik}</h2>
+    <ul class="ozet-kutular">
+      {
+        ornekOzet.kutular.map((k) => (
+          <li>
+            <h3>{k.baslik}</h3>
+            <p>{k.metin}</p>
+            <a class="as-baglanti--tek" href={`/${dil}${k.adres}`}>{k.baglanti}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="ozet-olcek">{ornekOzet.olcek}</p>
+    <div class="ozet-kendi">
+      <h3>{ornekSonra.baslik}</h3>
+      <p>{ornekSonra.metin}</p>
+      <TarayicidaAc dil={dil} aciklamali />
+      <p class="ozet-fare">
+        {ilkEkran.acilir}
+        {!yayimda && (
+          <a href={`/${dil}/cizelge/indir/`} data-windows>{doldur(ornekSonra.kurulanBekliyor, { surum: siradakiSurum })}</a>
+        )}
+        {yayimda && <a href={`/${dil}/cizelge/indir/#windows`} data-windows>{cizelge.eylem.windowsIndir}</a>}
+        <span data-mac hidden>
+          {ornekSonra.mac} <a href={`/${dil}/cizelge/indir/#mac`}>{ornekSonra.macBaglanti}</a>
+        </span>
+      </p>
+      <a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#baslangic`}>{ornekSonra.ilkKez}</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // iPad de "Mac" der; orada dokunmatik görünüm (CSS) zaten satırı gizler.
+  if (/^Mac/.test(navigator.platform)) {
+    document.querySelector("[data-windows]")?.setAttribute("hidden", "");
+    document.querySelector("[data-mac]")?.removeAttribute("hidden");
+  }
+</script>

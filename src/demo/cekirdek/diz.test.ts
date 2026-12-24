@@ -1,112 +1,196 @@
 import { describe, expect, it } from "vitest";
+import { birakmaSonucu, isaret } from "./birak";
 import { diz } from "./diz";
-import type { Durum } from "./tipler";
-import { ornekSinif } from "./veri";
+import type { Durum, Yer } from "./tipler";
+import { BASLANGICLAR, ornekHafta, SON_SAAT } from "./veri";
 
-/** Yerleşmiş bir haftanın bütün kuralları sağladığını kural kodundan bağımsız sayar. */
+/** Yerleşmiş bir haftanın çiğnediği kurallar; kural kodundan bağımsız sayar. */
 function ihlaller(durum: Durum): string[] {
-  const { gelmez, baskaKurs, gunlukSinir } = durum.kurallar;
   const sonuc: string[] = [];
-  const dolu = new Set<string>();
-  const gunluk = new Map<string, number>();
-  for (const { id, ad, ogretmen, yer } of durum.dersler) {
-    if (!yer || yer.gun >= durum.gunSayisi || yer.saat >= (durum.dizimSaati[yer.gun] ?? 0)) {
-      sonuc.push(`${id}: dizim alanında değil`);
+  const gorulen = new Set<string>();
+  const birKez = (anahtar: string): void => {
+    if (gorulen.has(anahtar)) sonuc.push(`iki kez: ${anahtar}`);
+    gorulen.add(anahtar);
+  };
+  for (const { id, sinif, ogretmen, yer } of durum.dersler) {
+    if (!yer || yer.gun < 0 || yer.gun > 5 || ![0, 2, 4].includes(yer.saat)) {
+      sonuc.push(`${id}: yeri yok ya da hafta dışında`);
       continue;
     }
-    const goz = `${yer.gun}:${yer.saat}`;
-    if (dolu.has(goz)) sonuc.push(`${id}: çakışma`);
-    dolu.add(goz);
-    if ([...gelmez, ...baskaKurs].some((g) => g.ogretmen === ogretmen && g.gun === yer.gun)) {
-      sonuc.push(`${id}: öğretmen yok`);
-    }
-    const anahtar = `${ad}/${yer.gun}`;
-    gunluk.set(anahtar, (gunluk.get(anahtar) ?? 0) + 1);
-    if ((gunluk.get(anahtar) ?? 0) > gunlukSinir) {
-      sonuc.push(`${id}: günlük sınır`);
-    }
+    birKez(`${sinif.ad}, gün ${yer.gun}, saat ${yer.saat}`);
+    birKez(`${ogretmen.ad}, gün ${yer.gun}, saat ${yer.saat}`);
+    // İki saatlik iki ders dört saat eder: günlük sınır 2 saattir.
+    birKez(`${sinif.ad}, ${ogretmen.brans}, gün ${yer.gun}`);
+    if (ogretmen.ad === "Ayşe Uçar" && yer.gun === 0) sonuc.push(`${id}: Uçar salı kapalı`);
+    if (ogretmen.ad === "Murat Ünal" && yer.gun >= 4) sonuc.push(`${id}: Ünal hafta sonu kapalı`);
   }
   return sonuc;
 }
 
-/** Sabit tohumlu sözde rastgele sayı (testler her koşuda aynı). */
-function uretec(tohum: number) {
-  let s = tohum;
-  return (n: number): number => {
-    s = (s * 48_271) % 2_147_483_647;
-    return s % n;
-  };
-}
+const dizili = (): Durum => {
+  const hafta = diz(ornekHafta);
+  if (!hafta) throw new Error("örnek dizilemedi");
+  return hafta;
+};
 
-function rastgeleDurum(tohum: number): Durum {
-  const r = uretec(tohum);
-  const ogretmenler = [...new Set(ornekSinif.dersler.map((d) => d.ogretmen))];
-  const biri = () => ({ ogretmen: ogretmenler[r(ogretmenler.length)] ?? "", gun: r(6) });
-  return { ...ornekSinif, kurallar: { gelmez: [biri()], baskaKurs: [biri()], gunlukSinir: 2 } };
-}
+/** Sınıf başına "gün: soyadlar"; boş göz "-". */
+const satir = (durum: Durum, sinif: string): string[] =>
+  Array.from({ length: 6 }, (_, gun) =>
+    BASLANGICLAR.map(
+      (saat) =>
+        durum.dersler.find((d) => d.sinif.id === sinif && d.yer?.gun === gun && d.yer.saat === saat)
+          ?.ogretmen.soyad ?? "-",
+    ).join(" "),
+  );
+
+const HER_YER: Yer[] = Array.from({ length: 6 }, (_, gun) =>
+  [...BASLANGICLAR, SON_SAAT].map((saat) => ({ gun, saat })),
+).flat();
+
+describe("örnek veri", () => {
+  it("üç sınıf, sınıf başına 30 saat; hiçbir dersin haftada dörtten çok bloğu yok", () => {
+    expect(ornekHafta.dersler).toHaveLength(45);
+    for (const { id } of ornekHafta.siniflar) {
+      const benim = ornekHafta.dersler.filter((d) => d.sinif.id === id);
+      expect(benim).toHaveLength(15);
+      const adetler = new Map<string, number>();
+      for (const d of benim) adetler.set(d.ogretmen.kod, (adetler.get(d.ogretmen.kod) ?? 0) + 1);
+      expect(Math.max(...adetler.values())).toBe(4);
+    }
+    expect(new Set(ornekHafta.dersler.map((d) => d.id)).size).toBe(45);
+  });
+});
 
 describe("diz", () => {
-  const sonuc = diz(ornekSinif);
-  const dersler = sonuc?.durum.dersler ?? [];
-
-  it("örnek grupta 36 dersin 36'sını kurallara uyarak yerleştirir", () => {
-    expect(sonuc).not.toBeNull();
-    expect(ihlaller(sonuc?.durum ?? ornekSinif)).toEqual([]);
-    expect(dersler.filter((d) => d.yer)).toHaveLength(36);
-    expect(dersler.map((d) => d.id)).toEqual(ornekSinif.dersler.map((d) => d.id));
+  it("bütün dersler yerleşir ve hiçbir kural çiğnenmez", () => {
+    expect(ihlaller(dizili())).toEqual([]);
   });
 
-  it("boş 6 göz gün sonlarına dağılır", () => {
-    const sayi = [0, 1, 2, 3, 4, 5].map((g) => dersler.filter((d) => d.yer?.gun === g).length);
-    expect(sayi).toEqual([6, 7, 7, 6, 5, 5]);
+  it("her çalıştırmada aynı hafta; dizilmiş haftadan başlansa da aynı", () => {
+    expect(dizili()).toEqual(dizili());
+    expect(diz(dizili())).toEqual(dizili());
+    expect(ornekHafta.dersler.every((d) => d.yer === null)).toBe(true);
   });
 
-  it("dersleri grup grup sırayla yerleştirir ve sonuç belirlenimcidir", () => {
-    expect(sonuc?.sira).toEqual(ornekSinif.dersler.map((d) => d.id));
-    expect(diz(ornekSinif)).toEqual(sonuc);
-    expect(diz(sonuc?.durum ?? ornekSinif)).toEqual(sonuc);
+  it("beklenen yerleşim: gün içinde boş ders arası ve tek dersli gün yok", () => {
+    const hafta = dizili();
+    expect(satir(hafta, "A")).toEqual([
+      "Kaya Ünal Koç",
+      "Uçar Kaya Avcı",
+      "Uçar Ünal Avcı",
+      "Uçar Acar -",
+      "Uçar Acar -",
+      "Kaya Koç -",
+    ]);
+    expect(satir(hafta, "B")).toEqual([
+      "Ünal Kaya Avcı",
+      "Kaya Uçar Koç",
+      "Ünal Uçar -",
+      "Acar Uçar Avcı",
+      "Kaya Koç -",
+      "Uçar Acar -",
+    ]);
+    expect(satir(hafta, "E")).toEqual([
+      "Taş Esen Şen",
+      "Taş Acar Şen",
+      "Taş Kaya -",
+      "Taş Kaya -",
+      "Esen Eren Acar",
+      "Esen Eren -",
+    ]);
   });
 
-  it("girdiyi bozmaz", () => {
-    const kopya = structuredClone(ornekSinif);
-    diz(ornekSinif);
-    expect(ornekSinif).toEqual(kopya);
-  });
-
-  it("farklı kurallarda da: ya kurallara uyan tam hafta ya da null (özellik testi)", () => {
-    let yerlesen = 0;
-    for (let tohum = 1; tohum <= 40; tohum++) {
-      const dizim = diz(rastgeleDurum(tohum));
-      if (!dizim) continue;
-      yerlesen++;
-      expect(ihlaller(dizim.durum)).toEqual([]);
-      expect(dizim.sira).toHaveLength(36);
+  it("her sınıfın günü 1. saatten başlar, iki dersin arasında boş yer kalmaz", () => {
+    const hafta = dizili();
+    for (const { id } of hafta.siniflar) {
+      for (const gun of satir(hafta, id)) {
+        expect(gun).toMatch(/^[^-]+$|^[^-]+( -)+$/);
+      }
     }
-    expect(yerlesen).toBeGreaterThan(30);
   });
 
-  it("çıkmazda geri döner", () => {
-    // Üstteki gözü açgözlü seçim kapar; B aynı dersten ikinci saati koyamayınca geri dönülür.
-    const durum: Durum = {
-      gunSayisi: 2,
-      saatSayisi: 1,
-      dizimSaati: [1, 1],
-      kurallar: { gelmez: [{ ogretmen: "B", gun: 1 }], baskaKurs: [], gunlukSinir: 1 },
-      dersler: [
-        { id: "a", ad: "A", ogretmen: "A", renk: 1, yer: null },
-        { id: "b", ad: "B", ogretmen: "B", renk: 2, yer: null },
-      ],
+  it("50 ms'den kısa sürer", () => {
+    dizili();
+    const bas = performance.now();
+    dizili();
+    expect(performance.now() - bas).toBeLessThan(50);
+  });
+
+  /**
+   * Yerleştirici geri dönmediği için sıraya duyarlıdır: dersler karışık sırayla verilince arada bir çözülemez.
+   * Sayfada bu olamaz: sıra `veri.ts`'te sabittir, dizmede rastgelelik yoktur, girdi hep aynı 45 derstir;
+   * yukarıdaki testler o tek sıranın sonucunu birebir sabitler.
+   */
+  it("karışık sırada ya bütün kurallara uyan bir hafta çıkar ya da null; yarım hafta çıkmaz", () => {
+    let tohum = 1;
+    const rastgele = (sinir: number): number => {
+      tohum = (tohum * 16_807) % 2_147_483_647;
+      return tohum % sinir;
     };
-    expect(diz(durum)?.durum.dersler.map((d) => d.yer?.gun)).toEqual([1, 0]);
+    let cozulen = 0;
+    for (let deneme = 0; deneme < 300; deneme++) {
+      const dersler = [...ornekHafta.dersler];
+      for (let i = dersler.length - 1; i > 0; i--) {
+        const j = rastgele(i + 1);
+        [dersler[i], dersler[j]] = [dersler[j] as never, dersler[i] as never];
+      }
+      const hafta = diz({ ...ornekHafta, dersler });
+      if (hafta) {
+        cozulen++;
+        expect(ihlaller(hafta)).toEqual([]);
+      }
+    }
+    expect(cozulen).toBeGreaterThan(250);
   });
 
-  it("sığmayan haftada null döndürür", () => {
-    expect(diz({ ...ornekSinif, gunSayisi: 1 })).toBeNull();
-    expect(diz({ ...ornekSinif, dizimSaati: [] })).toBeNull();
+  it("çözüm yoksa null döner", () => {
+    const kapali = Array.from({ length: 6 }, (_, gun) => ({ ogretmen: "HK", gun }));
+    expect(diz({ ...ornekHafta, kapali })).toBeNull();
+  });
+});
+
+/** Bir tek elle hamlenin denetimi ile sonucu tutuyor mu; tutmuyorsa sözü. */
+function tutarsizlik(hafta: Durum, id: string, yer: Yer): string | null {
+  const sonuc = birakmaSonucu(hafta, id, yer);
+  const gorunen = isaret(hafta, id, yer);
+  const ad = `${id} → ${yer.gun}.${yer.saat} ${sonuc.tur}`;
+  if (sonuc.tur === "kendisi") {
+    return gorunen === "kaynak" ? null : ad;
+  }
+  // Denetimden bağımsız: ders oraya, oradaki ders bunun yerine zorla konsa ne olurdu.
+  const ders = hafta.dersler.find((d) => d.id === id);
+  const obur = hafta.dersler.find(
+    (d) => d.sinif.id === ders?.sinif.id && d.yer?.gun === yer.gun && d.yer.saat === yer.saat,
+  );
+  const zorla: Durum = {
+    ...hafta,
+    dersler: hafta.dersler.map((d) => {
+      if (d.id === id) return { ...d, yer };
+      return d.id === obur?.id ? { ...d, yer: ders?.yer ?? null } : d;
+    }),
+  };
+  if (sonuc.tur === "engel") {
+    return gorunen === "engel" && ihlaller(zorla).length > 0 ? null : ad;
+  }
+  const dogru = ihlaller(sonuc.durum).length === 0;
+  const ayni = JSON.stringify(sonuc.durum) === JSON.stringify(zorla);
+  return dogru && ayni && gorunen === (obur ? "takas" : "olur") ? null : ad;
+}
+
+describe("olası bütün tek hamleler", () => {
+  it("denetimin izin verdiği hamle kurallara uyar, reddettiği gerçekten bir kuralı çiğner", () => {
+    const hafta = dizili();
+    const sorunlar = hafta.dersler.flatMap((d) =>
+      HER_YER.flatMap((yer) => tutarsizlik(hafta, d.id, yer) ?? []),
+    );
+    expect(sorunlar).toEqual([]);
   });
 
-  it("deneme sınırı dolunca aramayı bırakır", () => {
-    // 36 ders 35 göze sığmaz; sınır olmasaydı arama bitmezdi.
-    expect(diz({ ...ornekSinif, dizimSaati: [6, 7, 7, 6, 5, 4] })).toBeNull();
+  it("her dersin gidebileceği en az bir başka yer var", () => {
+    const hafta = dizili();
+    const sikisan = hafta.dersler.filter(
+      (d) => !HER_YER.some((yer) => ["olur", "takas"].includes(isaret(hafta, d.id, yer))),
+    );
+    expect(sikisan.map((d) => d.id)).toEqual([]);
   });
 });

@@ -21,7 +21,10 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Rehber                   | Yazı bölümü (`/tr/rehber/`); içerik koleksiyonunun adı `blog`.                                |
 | Lisans isteği            | Formun `lisans` türü: kurum adı, ad, e-posta, isteğe bağlı telefon, öğretmen ve bilgisayar sayısı, mesaj. |
 | Konu                     | Ürün açıkken iletişim formunda seçilen başlık: lisans, uyar (kurumuma uyar mı), takıldım, cizelge, başka. `takildim` iki ek soru açar (nerede, ekran). Üründen gelen bağlantı `?konu=cizelge` taşır. |
-| Canlı örnek              | Ürün ana sayfasında örnek haftayı dizen ve dersleri taşıtan parça (`src/demo`, ADR 0009).     |
+| Canlı örnek (uygulama önizlemesi) | Ürün ana sayfasında ekran çerçevesinin içi: uygulamanın Program ekranının çalışan, yeniden yazılmış bir bölümü (`src/demo`, ADR 0009). |
+| Sahne                    | Canlı örnek, yanındaki ya da altındaki öğretmen PDF'i (telefon) ve çerçevelerin dışındaki sözler. |
+| Göz, kart                | Izgarada bir dersin konabildiği yer ve oradaki ders; örnekte her ders iki saatlik tek karttır. |
+| Neden çubuğu, havuz      | Uygulamadaki adlarıyla: ne yapılacağını ya da neden konamadığını yazan satır; yerleşmeyi bekleyen dersler. |
 | Tarz                     | `@asders/tarz` ortak tasarım dili ve onu gösteren `/tr/tarz/` sayfası.                         |
 | Worker                   | Cloudflare Worker (`worker/`): statik varlıkları ve form ucunu sunar, güvenlik başlıklarını ekler. |
 | Core                     | `worker/core/`: saf kurallar; framework, ağ ve dosya sistemi bilmez.                          |
