@@ -54,7 +54,7 @@ export const lisans = {
     baslik: "Lisans nasıl yüklenir?",
     adimlar: [
       "Size gelen .mozaik-lisans dosyasını bilgisayarınıza kaydedin.",
-      "Çizelge’de “Ayarlar” menüsünü açın, “Hakkında”ya basın.",
+      "Çizelge’de “Ayarlar ve yardım” düğmesine basın, “Lisans” bölümünü açın.",
       "“Lisans dosyası yükle…” düğmesine basın ve dosyayı seçin.",
     ],
     bitmisse:

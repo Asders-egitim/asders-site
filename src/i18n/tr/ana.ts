@@ -102,7 +102,7 @@ export const ana = {
     // İki kurucu bu notu henüz onaylamadı; onaysız yayımlanmaz (RISKS.md).
     not: [
       "Biz baba oğuluz: biri öğretmen ve idareci, öbürü yazılımcı.",
-      "Kurslarda, dershanelerde, okullarda her dönem başında aynı iş masaya gelir: haftalık ders programı. Bir öğretmenin günü değişir, yerleşmiş dersler oynar. İlk ürünümüz ASDers Çizelge’yi bu iş için yaptık.",
+      "Kurslarda, dershanelerde, okullarda her dönem başında aynı iş masaya gelir: haftalık ders programı. Bir öğretmenin günü değişir, dizilmiş dersler oynar. İlk ürünümüz ASDers Çizelge’yi bu iş için yaptık.",
       "Bize yazarsanız mesajınızı Alparslan Semiz yanıtlar.",
     ],
     // Yalnız ürün açıkken: rehber sayfaları o zaman vardır.

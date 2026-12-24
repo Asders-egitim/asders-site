@@ -4,16 +4,12 @@ import type { Madde } from "./madde";
 
 /** Okulun kapsamı: tek cümle, her yerde aynı (site.config.json `kapsam` da bu cümleyle biter; testli). */
 export const okulKapsami =
-  "Seçmeli ders, grup bölme, derse göre salon ve nöbet listesi gerekmiyorsa okullar da kullanabilir.";
+  "Seçmeli ders, grup bölme ve nöbet listesi gerekmiyorsa okullar da kullanabilir.";
 
 export const uygunDegil: readonly Madde[] = [
   [
     "Grubu bölme ve seçmeli ders",
     "iki sınıfı birleştirmez, bir sınıfı gruplara bölmez, seçmeli ders düzenlemez. Her dersin bir sınıfı, bir öğretmeni olur.",
-  ],
-  [
-    "Derse göre salon",
-    "odayı derse göre seçmez, her gruba tek derslik yazılır. Laboratuvar, spor salonu, atölye ya da piyano odası aramaz.",
   ],
   ["Nöbet listesi", "hazırlamaz."],
   [

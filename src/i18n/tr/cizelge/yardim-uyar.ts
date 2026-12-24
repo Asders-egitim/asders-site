@@ -14,14 +14,14 @@ export const uyarMi: YardimBolumu = {
       soru: "Okulda da kullanılır mı?",
       acik: true,
       yanit: [
-        "Seçmeli ders, grup bölme, derse göre salon ve nöbet listesi gerekmiyorsa evet. Ders günlerini siz seçersiniz: Türkçe kullanımda yeni okul salıdan pazara hazır gelir, pazartesiden cumaya da yapabilirsiniz. Lise ve ortaokul için hazır ders saatleri vardır. Ama ASDers Çizelge sınıfları birleştirmez ve gruplara bölmez. Seçmeli ders, iki öğretmenli ders ve ortak laboratuvar düzenlemez; nöbet listesi de hazırlamaz. Okulunuzun haftası bunlara bağlıysa size uygun değildir.",
+        "Seçmeli ders, grup bölme ve nöbet listesi gerekmiyorsa evet. Ders günlerini siz seçersiniz: Türkçe kullanımda yeni okul salıdan pazara hazır gelir, pazartesiden cumaya da yapabilirsiniz. Lise ve ortaokul için hazır ders saatleri vardır. Laboratuvar ve spor salonu gibi ortak yerleri dersine bağlarsınız. Ama ASDers Çizelge sınıfları birleştirmez ve gruplara bölmez. Seçmeli ders ve iki öğretmenli ders düzenlemez; nöbet listesi de hazırlamaz. Okulunuzun haftası bunlara bağlıysa size uygun değildir.",
       ],
     },
     {
       kimlik: "neyi-yapmaz",
       soru: "ASDers Çizelge neyi yapmaz?",
       yanit: [
-        "Denemeden önce bilin. İlk dört maddeden biri size gerekiyorsa Çizelge size uygun değildir.",
+        "Denemeden önce bilin. İlk üç maddeden biri size gerekiyorsa Çizelge size uygun değildir.",
       ],
       sirasiz: true,
       maddeler: yapmadiklari,
@@ -87,7 +87,7 @@ export const uyarMi: YardimBolumu = {
       soru: "Müzik ya da resim kursuyuz, uyar mı?",
       yanit: [
         "Tek odada, sabit saatlerde yapılan atölye bir grup gibi yazılır. Branş düğmelerinde “Resim” yoksa “Başka…” ile yazarsınız.",
-        "Çizelge odayı derse göre seçmez, her gruba tek derslik yazılır. Bir grubunuz derse göre oda değiştiriyorsa (örneğin piyano odası) size uygun değildir.",
+        "Bir ders belli bir odada yapılıyorsa, örneğin piyano odasında, o odayı dersin yeri olarak seçersiniz. Bir ders aynı anda iki derslik kullanmaz.",
       ],
       ara: "resim atölyesi müzik kursu piyano grup dersi",
     },
@@ -114,9 +114,9 @@ export const uyarMi: YardimBolumu = {
       soru: "Belediye ya da halk eğitim kursuyuz, uyar mı?",
       yanit: [
         "Haftalık sabit saatlerde yürüyen kurslarda uyar. Haftanın yedi gününden istediklerinizi seçersiniz. Ders saatlerini siz yazarsınız, akşam saatleri de olur; istediğiniz güne ayrı saat verirsiniz.",
-        "Her grup Çizelge’de bir sınıftır ve sabit bir dersliği olur; aynı dersliği kullanan iki grup aynı saate konmaz.",
-        "Öğretici değişirse dersi yeni öğretmene aktarırsınız: ona uyan saatler yerinde kalır, uymayanlar bekleyen derslere döner.",
-        "Grupları birleştirmeniz ya da bölmeniz, bir grubu derse göre başka salona almanız ya da nöbet listesi hazırlamanız gerekiyorsa size uygun değildir. Çizelge binalar arası yol süresini de hesaba katmaz.",
+        "Her grup Çizelge’de bir sınıftır; aynı dersliğe aynı saatte iki ders konmaz. Atölye gibi bir yer isteyen dersi oraya bağlarsınız.",
+        "Öğretici değişirse dersi yeni öğretmene aktarırsınız: ona uyan saatler yerinde kalır, uymayanlar dizilmeyen derslere döner.",
+        "Grupları birleştirmeniz, bölmeniz ya da nöbet listesi hazırlamanız gerekiyorsa size uygun değildir. Çizelge binalar arası yol süresini de hesaba katmaz.",
         "Resmî kurumsanız satın alma ve fatura sorularınızı yazın, birlikte bakalım.",
       ],
       baglanti: { ad: "Lisans için yazın", yol: "cizelge/lisans/#yaz" },
@@ -133,7 +133,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "kac-ogretmen",
       soru: "Kaç öğretmene kadar kullanılır?",
       yanit: [
-        "Çizelge’de konmuş bir sınır yok. En büyük denememizde (Çizelge 5.0, örnek bir kurumun bilgileriyle) 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi yerleşti. Daha büyüğünü ölçmedik, kurumunuz büyükse önce kendi listenizle deneyin.",
+        "Çizelge’de konmuş bir sınır yok. En büyük denememizde (Çizelge 5.0, örnek bir kurumun bilgileriyle) 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi dizildi. Daha büyüğünü ölçmedik, kurumunuz büyükse önce kendi listenizle deneyin.",
       ],
     },
   ],

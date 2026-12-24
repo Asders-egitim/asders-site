@@ -119,14 +119,14 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "donem-ortasi",
       soru: "Dönem ortasında geçiyorum, bugünkü saatler aynı kalsın istiyorum.",
       yanit: [
-        "Hazır bir ders yerleşimi dosyadan alınmaz. Listelerinizi girin, sonra dersleri bekleyen derslerden bugünkü saatlerine elle koyun. Elle koyduğunuz ders sabitlenir; “Kalanı diz” düğmesine bastığınızda yerinden oynamaz.",
+        "Dizilmiş bir hafta dosyadan alınmaz. Listelerinizi girin, sonra dizilmeyen dersleri bugünkü saatlerine elle koyun. Elle koyduğunuz ders sabitlenir; “Kalanı diz” düğmesine bastığınızda yerinden oynamaz.",
       ],
     },
     {
       kimlik: "excel",
       soru: "Excel dosyam alınmıyor, ne yapayım?",
       yanit: [
-        "Dosyanın türüne bakın: .xlsx, .xlsm, .xls, .ods, .csv ve .tsv okunur. Dosya en çok 5 MB (megabayt) ve 5000 satır olmalı, parolası olmamalıdır. Çizelge bir sütunu tanımazsa size sorar. Yine olmazsa “Excel’den al…” penceresinden şablonu indirin; düğmede, henüz bilgi girmediyseniz “Boş Excel şablonunu indir”, girdiyseniz “Dolu Excel şablonunu indir” yazar. Listenizi şablona yapıştırın, sonra bu dosyayı “Excel’den al…” ile seçin.",
+        "Dosyanın türüne bakın: .xlsx, .xlsm, .xls, .ods, .csv ve .tsv okunur. Dosya en çok 5 MB (megabayt) ve 5000 satır olmalı, parolası olmamalıdır. Çizelge bir sütunu tanımazsa size sorar. Yine olmazsa “Öğretmenler” sekmesinde “Excel’den al”a basıp şablonu indirin. Henüz bilgi girmediyseniz bağlantıda “Boş Excel şablonunu indir” yazar. Girdiyseniz “Listelerinizi Excel olarak indir” yazar. Listenizi şablona yapıştırın, sonra bu dosyayı “Excel’den al” ile seçin.",
       ],
     },
     {
@@ -166,7 +166,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "teneffus",
       soru: "Teneffüs ve öğle arasını nasıl ayarlarım?",
       yanit: [
-        "“Okul” sekmesinde teneffüsün kaç dakika olduğunu yazarsınız. Öğle arasının (uzun aranın) hangi dersten sonra olacağını ve ne kadar süreceğini de orada seçersiniz.",
+        "“Okul” sekmesinde teneffüsün kaç dakika olduğunu yazarsınız. Öğle arasının hangi dersten sonra olacağını ve ne kadar süreceğini de orada seçersiniz.",
       ],
       baglanti: { ad: "Günler, saatler, tatiller", yol: "cizelge/ozellikler/#okul" },
       ara: "teneffüs öğle arası uzun ara yemek arası mola",
@@ -178,6 +178,15 @@ export const listeyiGirmek: YardimBolumu = {
         "Dersi yazarken haftaya nasıl bölüneceğini seçersiniz; haftada 5 saatlik bir ders 2+2+1 diye bölünebilir. İki ya da üç saatlik ders aynı günde art arda konur.",
       ],
       ara: "blok ders ikili ders art arda saat dağılımı",
+    },
+    {
+      kimlik: "ortak-yerler",
+      soru: "Laboratuvar ya da spor salonu gibi ortak yerleri nasıl tanımlarım?",
+      yanit: [
+        "“Okul” sekmesinde “Derslikler”e yeri ekleyin ve “Tür” sütunundan türünü seçin. Sonra “Branşlar”da “Nerede” sütunundan o türü ya da dersliği seçin. Tek bir ders için “Dersi düzenle” penceresindeki “Nerede” kutusunu kullanın. Çizelge aynı dersliğe aynı saatte iki ders koymaz; yer yetmezse söyler.",
+      ],
+      baglanti: { ad: "Derslikler ve dersin yeri", yol: "cizelge/ozellikler/#derslik" },
+      ara: "laboratuvar derslik salon spor salonu bilgisayar sınıfı atölye piyano odası ortak yer",
     },
   ],
 };

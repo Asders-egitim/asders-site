@@ -99,7 +99,7 @@ Yanıtınız ne kadar açıksa programınız o kadar az değişir:
 
 ## Bu adımları ASDers Çizelge’de yapın
 
-Topladığınız saatleri “Öğretmenler” sekmesindeki “Müsaitlik” (kim ne zaman gelemiyor) tablosuna girersiniz. Bütün günü ya da yalnız gelemediği saatleri kapatırsınız; Çizelge o saatlere ders koymaz. Haftada en çok kaç gün geleceğini “Kurallar”da öğretmene ayrıca yazarsınız. Listeniz Excel’deyse gelemediği günleri de “Excel’den al…” ile alırsınız.
+Topladığınız saatleri “Öğretmenler” sekmesindeki “Müsaitlik” (kim ne zaman gelemiyor) tablosuna girersiniz. Bütün günü ya da yalnız gelemediği saatleri kapatırsınız; Çizelge o saatlere ders koymaz. Haftada en çok kaç gün geleceğini “Kurallar”da öğretmene ayrıca yazarsınız. Listeniz Excel’deyse gelemediği günleri de “Excel’den al” ile alırsınız.
 
 İstek için ayrı bir işaret yoktur. O saati açık bırakın, programı dizdirdikten sonra dersi elle taşıyın. Öğretmenler Çizelge’ye kendileri giriş yapmaz; saatleri siz yazarsınız.
 

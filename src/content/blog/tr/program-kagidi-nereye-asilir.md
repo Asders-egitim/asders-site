@@ -84,9 +84,9 @@ Aynı kâğıt birden çok yerde asılıysa yerlerini bir kez not edin. Dosyadak
 
 ## Bu adımları ASDers Çizelge’de yapın
 
-“Yazdır ve gönder” sekmesinde sınıf, öğretmen ya da derslik programını seçersiniz. Bir kâğıda 1, 2 ya da 4 program sığar. “Çarşaf” A3 ya da A4 kâğıda yatay basılır. Kurumun adını, logosunu, geçerli olduğu tarihi ve imza yerini ekleyebilir, renkli ya da siyah beyaz baskı seçebilirsiniz. Basmadan önce kâğıdı ekranda görürsünüz. Programı daha önce ASDers Çizelge’den gönderdiyseniz, programı değişen öğretmenleri “Yalnız değişenler” ile seçip basabilirsiniz.
+“Yazdır ve gönder” sekmesinde sınıf, öğretmen ya da derslik programını seçersiniz. Bir kâğıda 1, 2 ya da 4 program sığar. “Bir kâğıtta” altında “Hepsi” (çarşaf) A3 ya da A4 kâğıda yatay basılır. Kurumun adını, logosunu, geçerli olduğu tarihi ve imza yerini ekleyebilir, renkli ya da siyah beyaz baskı seçebilirsiniz. Basmadan önce kâğıdı ekranda görürsünüz. Programı daha önce ASDers Çizelge’den gönderdiyseniz, programı değişen öğretmenleri “Yalnız değişenler” ile seçip basabilirsiniz.
 
-Veliye göndermek için “Gönder”de sınıfın satırındaki “PDF kaydet” düğmesine basar, dosyayı siz gönderirsiniz.
+Veliye göndermek için “Gönder”de sınıfın satırındaki “PDF” düğmesine basar, dosyayı siz gönderirsiniz.
 
 Girişteki günlük derslik listesini ASDers Çizelge hazır çıkarmaz. “Excel dosyası indir” ile haftayı Excel’e alıp oradan hazırlayabilirsiniz.
 
