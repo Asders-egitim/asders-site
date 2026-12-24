@@ -53,6 +53,9 @@ export const iletisim = {
   telefon: "Telefon",
   whatsapp: "WhatsApp",
   form: {
+    // Ürün kapalıyken ana sayfadan gelen "açılınca haber" isteğinin görünen konusu.
+    konuAdi: "Konu",
+    haberKonusu: "ASDers Çizelge’nin açılışı",
     ad: "Adınız ve soyadınız",
     kurum: "Kurumunuzun adı (isterseniz)",
     adres: "E-posta adresiniz ya da telefonunuz",

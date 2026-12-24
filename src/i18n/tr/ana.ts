@@ -11,13 +11,15 @@ export const ana = {
     baslik: "Okullar, kurslar ve dershaneler için eğitim yazılımları",
     alt: "İlk ürünümüz ASDers Çizelge, kursların ve dershanelerin haftalık ders programını dizer; hesap açmadan örnek bir haftada deneyebilirsiniz. Akıllı tahta uygulaması ve soru üretim atölyesi hazırlanıyor.",
     altKapali:
-      "İlk ürünümüz ASDers Çizelge, kursların ve dershanelerin haftalık ders programını dizer; henüz yayında değil. Akıllı tahta uygulaması ve soru üretim atölyesi hazırlanıyor.",
+      "İlk ürünümüz ASDers Çizelge, kursların ve dershanelerin haftalık ders programını dizer. Akıllı tahta uygulaması ve soru üretim atölyesi hazırlanıyor.",
     // Düğmelerin altındaki tek satır; ayrıntısı "Biz kimiz"dedir.
     kim: "Bir öğretmen ve idareci ile yazılımcı oğlu yapıyor.",
     // Açıkken ana düğme canlı örneğe gider; kapalıyken asıl iş yazmaktır.
     dugmeDene: "Örnek haftayı deneyin",
     dugmeYaz: "Bize yazın",
     dugmeUrunler: "Ürünlere bakın",
+    // Kapalıyken ilk ekranda ve ürün kartında: İletişim'e konusu seçili gider. Liste ya da söz yok.
+    haber: "Açılınca haber isterseniz yazın",
   },
   // İlk ekrandaki iki aygıtın (ekran ve telefon) altındaki söz (ürün açıkken).
   gorsel: "Uygulamanın gerçek ekranı ve öğretmenin telefonundaki PDF. Adlar örnektir.",
@@ -40,8 +42,6 @@ export const ana = {
       "ASDers Çizelge henüz yayında değil. Bilgisayarda çalışır: Windows’a kurulur ya da Chrome, Edge gibi bir tarayıcıda açılır. Telefonda kullanılmaz.",
     kapaliGuven:
       "Açıldığında 7 gün deneyebilirsiniz; süre kendi bilgilerinizi girdiğiniz ilk gün başlar, bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.",
-    kapaliSoru: "Çizelge hakkında sorunuz mu var?",
-    kapaliBag: "Bize yazın",
   },
   // Kapalı hâlde ilk ekranda duran örnek program kâğıdı. Adlar örnektir; renk, paketin kimlik rengi numarasıdır.
   ornek: {

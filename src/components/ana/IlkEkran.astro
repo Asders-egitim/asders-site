@@ -35,6 +35,7 @@ const iletisim = `/${dil}/iletisim/`;
           </Fragment>
         )}
       </div>
+      {!cizelgeAcik && <p><a class="as-baglanti--tek" href={`${iletisim}?konu=haber`}>{t.haber}</a></p>}
       <p class="ilk__kim">{t.kim}</p>
     </div>
     {cizelgeAcik ? (

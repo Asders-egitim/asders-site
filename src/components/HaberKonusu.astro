@@ -1,0 +1,26 @@
+---
+// Ürün kapalıyken ana sayfadaki "Açılınca haber isterseniz yazın" bağlantısı İletişim'e `?konu=haber` ile gelir:
+// konu seçili gelir (söz verilmez; yalnız e-postanın konusuna yazılır). Betik yoksa hiçbir şey değişmez.
+interface Props {
+  konu: string;
+  ad: string;
+}
+
+const { konu, ad } = Astro.props;
+---
+<p class="haber-konusu" data-haber hidden><strong>{konu}:</strong> {ad}</p>
+<input type="hidden" name="konu" value="haber" id="haber-konu" disabled />
+
+<script>
+  if (new URLSearchParams(location.search).get("konu") === "haber") {
+    const gizli = document.querySelector<HTMLInputElement>("#haber-konu");
+    if (gizli) gizli.disabled = false;
+    document.querySelector("[data-haber]")?.removeAttribute("hidden");
+  }
+</script>
+
+<style>
+  .haber-konusu {
+    margin: 0;
+  }
+</style>

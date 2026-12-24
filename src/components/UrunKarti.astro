@@ -1,7 +1,7 @@
 ---
 // Bir ürünün kartı (yalnız söz; ürünün görüntüsü ilk ekrandadır): adı, işi, anlatımı ve kimin için olduğu;
 // yanında ürün yayımlandıysa ürün sayfasına giden düğme ve deneme koşulu, yoksa ürünün durumu, gelecek zamanlı
-// deneme koşulu ve iletişim bağlantısı. Vurgu rengi /urunler.css'ten gelir.
+// deneme koşulu ve açılınca haber isteyenin yazacağı bağlantı. Vurgu rengi /urunler.css'ten gelir.
 import { ceviri } from "../i18n";
 import { cizelgeAcik, type Dil, type Urun } from "../lib/site";
 import { urunSinifi } from "../lib/urun-renk";
@@ -14,6 +14,7 @@ interface Props {
 
 const { dil, urun } = Astro.props;
 const s = ceviri(dil).ana.urunler;
+const haber = ceviri(dil).ana.ilkEkran.haber;
 ---
 
 <article class:list={["urun", "as-kagit", "as-kagit--genis-ic", urunSinifi(urun.kimlik)]}>
@@ -37,10 +38,7 @@ const s = ceviri(dil).ana.urunler;
       <Fragment>
         <Not>{s.kapali}</Not>
         <p>{s.kapaliGuven}</p>
-        <div>
-          <p>{s.kapaliSoru}</p>
-          <a class="as-baglanti--tek" href={`/${dil}/iletisim/`}>{s.kapaliBag}</a>
-        </div>
+        <p><a class="as-baglanti--tek" href={`/${dil}/iletisim/?konu=haber`}>{haber}</a></p>
       </Fragment>
     )}
   </div>
