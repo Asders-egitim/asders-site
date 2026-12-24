@@ -10,7 +10,6 @@ import Ayrintilar from "./Ayrintilar.astro";
 import Madde from "./Madde.astro";
 import OzellikTablosu from "./OzellikTablosu.astro";
 import { solMadde } from "./ozellik-duzeni";
-import Tablo from "./Tablo.astro";
 
 interface Props {
   dil: Dil;
@@ -41,15 +40,8 @@ const [ilk, kalan] = [maddeler.slice(0, bol), maddeler.slice(bol)];
     {bolum.giris && <p>{bolum.giris}</p>}
     {ilk.length > 0 && <ul>{ilk.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
     {!tabloYanda && bolum.son?.map((p) => (<p>{p}</p>))}
-    {!tabloYanda && ayrintilar && <Ayrintilar ayrintilar={ayrintilar} />}
-    {kutudaki && (
-      <div class="as-sss">
-        <details>
-          <summary><h3>{kutudaki.baslik}</h3></summary>
-          <Tablo ad={kutudaki.baslik} sutunlar={kutudaki.sutunlar} satirlar={kutudaki.satirlar} hepTablo />
-        </details>
-      </div>
-    )}
+    {!tabloYanda && ayrintilar && <Ayrintilar ayrintilar={ayrintilar} tablo={kutudaki} />}
+    {kutudaki && <div class="ozellik-acik-tablo"><OzellikTablosu tablo={kutudaki} /></div>}
   </div>
   {
     (gorselVar || tabloYanda) && (

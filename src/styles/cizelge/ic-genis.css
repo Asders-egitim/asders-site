@@ -183,3 +183,18 @@
     max-width: 40rem;
   }
 }
+
+/* Uzun tablo: 1536 px'ten itibaren görüntünün yanında açık durur (sözün sütunu boş kalmaz), altında açılır kutudadır. */
+.ozellik-acik-tablo {
+  display: none;
+}
+
+@media (min-width: 96rem) {
+  .ozellik-acik-tablo {
+    display: block;
+  }
+
+  .ozellik .as-sss .ozellik-kutu-tablo {
+    display: none;
+  }
+}
