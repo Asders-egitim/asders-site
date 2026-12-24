@@ -122,8 +122,7 @@ export const ana = {
       },
       {
         baslik: "Süre bitti diye programınız silinmez",
-        metin:
-          `Açıp bakar, dosyaya kaydedersiniz; o dosya ve eski hâli de yalnız bakmak için açılır${gelecekEki}. Değiştirmek, yazdırmak, PDF ya da Excel almak ve göndermek için lisans gerekir; kâğıdınızı süre bitmeden alın.`,
+        metin: `Açıp bakar, dosyaya kaydedersiniz; o dosya ve eski hâli de yalnız bakmak için açılır${gelecekEki}. Değiştirmek, yazdırmak, PDF ya da Excel almak ve göndermek için lisans gerekir; kâğıdınızı süre bitmeden alın.`,
       },
     ],
     dugme: "Lisans için yazın",

@@ -37,8 +37,7 @@ export const lisans = {
       "PDF ya da Excel almak",
       "WhatsApp ya da e-postayla göndermek",
     ],
-    uyari:
-      `Süre bitince kaydettiğiniz dosya ve eski hâli yalnız bakmak için açılır${gelecekEki}; değiştiremez, yazdıramaz, gönderemez, PDF ya da Excel alamazsınız. Kaydettiğiniz dosya Excel dosyası değildir, Excel’de açılmaz. Kâğıt, PDF ve Excel çıktınızı süre bitmeden alın.`,
+    uyari: `Süre bitince kaydettiğiniz dosya ve eski hâli yalnız bakmak için açılır${gelecekEki}; değiştiremez, yazdıramaz, gönderemez, PDF ya da Excel alamazsınız. Kaydettiğiniz dosya Excel dosyası değildir, Excel’de açılmaz. Kâğıt, PDF ve Excel çıktınızı süre bitmeden alın.`,
   },
   nedir: {
     baslik: "Lisans nedir?",
@@ -77,8 +76,7 @@ export const lisans = {
   birakirsa: {
     baslik: "ASDers bu işi bırakırsa ne olur?",
     metin: `Bilgisayara kurulu Çizelge ve “Mozaik.html” dosyası${gelecekEki}, lisans süreniz boyunca bize bağlanmadan çalışır; lisans internetsiz doğrulanır. Programlarınız kendi bilgisayarınızda durur.`,
-    tarayici:
-      `Tarayıcıda açılan sürüm bizim adresimizden gelir; adres kapanırsa çalışacağına söz veremeyiz. Yeni lisans da verilemez: süreniz dolunca programınız ve kaydettiğiniz dosya yalnız bakmak için açılır${gelecekEki}; değiştiremez, yazdıramaz, PDF ya da Excel alamazsınız.`,
+    tarayici: `Tarayıcıda açılan sürüm bizim adresimizden gelir; adres kapanırsa çalışacağına söz veremeyiz. Yeni lisans da verilemez: süreniz dolunca programınız ve kaydettiğiniz dosya yalnız bakmak için açılır${gelecekEki}; değiştiremez, yazdıramaz, PDF ya da Excel alamazsınız.`,
   },
   yazinca: {
     baslik: "Yazınca ne olur?",

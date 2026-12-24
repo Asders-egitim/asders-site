@@ -62,7 +62,9 @@ test.describe("üst bilgi", () => {
       await page.goto(LISANS);
       await satirlariSina(page, BOY[820]);
       const ust = page.locator("body > header");
-      await expect(ust.getByRole("button", { name: "Bağlantıyı kendinize gönderin" })).toBeVisible();
+      await expect(
+        ust.getByRole("button", { name: "Bağlantıyı kendinize gönderin" }),
+      ).toBeVisible();
       await expect(ust.getByRole("link", { name: "Tarayıcıda aç" })).toBeHidden();
     });
   });

@@ -46,7 +46,8 @@ async function tamEkran() {
 const buyuk = await tamEkran();
 ---
 <div class:list={["ekran", { "ekran--kucuk": kucuk }]} data-sahne={ad}>
-  <div class="ekran__resim">
+  {/* Koyu görünümde açık zeminli ekran görüntüsü parlamasın; kâğıt çerçevesi kâğıt kalır (paket). */}
+  <div class:list={["ekran__resim", { "as-gorsel--yumusat": sahne.cerceve !== "kagit" }]}>
     {
       sahne.cerceve === "yalin" ? (
         <div class="ekran__yalin">

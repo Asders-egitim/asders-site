@@ -17,14 +17,14 @@ olmayan okurlar var; gizli menü ve 18 px'ten küçük yazı kullanılmaz.
   "İletişim". Dördüncü bağlantı 390 px'te kaydırmanın arkasında kalıyor.
 - **Ürün satırı yalnız ürün sayfalarındadır** (`/tr/cizelge/…`): "ASDers Çizelge" adı, Özellikler, İndir, Lisans,
   Yardım ve "Tarayıcıda aç" (ürün ana sayfasında ikincil, öbürlerinde birincil; dokunmatik tablette yerine
-  "Bağlantıyı gönder"). Rehber kökte genel sayfadır: ürün satırı ve çivit vurgu yoktur.
+  "Bağlantıyı kendinize gönderin"). Rehber kökte genel sayfadır: ürün satırı ve çivit vurgu yoktur.
 - **Alt bilgi tektir:** ürün sütunu (açıkken ürün sayfaları; kapalıyken yalnız "ASDers Çizelge: haftalık ders
   programı" sözü, bağlantısız), ASDers sütunu ve açıkken Rehber. "Eski adı Mozaik" satırı yalnız ürün
   sayfalarında.
-- Parçalar `@asders/tarz` 0.3.0'dandır (`UstBilgi` `genel`/`urun`). Hangi bağlantının nerede olduğu tek saf
+- Parçalar `@asders/tarz` 0.4.0'dandır (`UstBilgi` `genel`/`urun`). Hangi bağlantının nerede olduğu tek saf
   modüldedir: `src/layouts/gezinti.ts` (`src/lib`'de olsaydı `i18n` ile klasör döngüsü kurardı).
-- Ölçüler e2e ile sınanır: iki satır 320 ve 360 px'te 179, 390'da 135, 1366'da 127 px'i geçmez; yazı en az
-  18 px; yana kayma yok.
+- Ölçüler e2e ile sınanır (0.4.0): iki satır 320 px'te 168, 360'ta 124, 390'da 120, 1366'da 112 px'i geçmez;
+  yazı en az 18 px; yana kayma yok.
 
 ## Değerlendirilen seçenekler
 
@@ -35,7 +35,7 @@ olmayan okurlar var; gizli menü ve 18 px'ten küçük yazı kullanılmaz.
 ## Sonuçlar
 
 - \+ Her sayfadan ürüne, iletişime ve kurucu notuna aynı yerden gidilir.
-- − Ürün sayfalarında üst bilgi telefonda 135-179 px yer kaplar.
+- − Ürün sayfalarında üst bilgi telefonda 119-163 px yer kaplar.
 - − Paketin alt bilgisinde bağlantısız satır yok: kapalıyken `href`siz `<a>` çizilir (RISKS.md).
 
 ## Çıkış planı

@@ -99,7 +99,7 @@
     grid-template-columns: minmax(0, 1fr) 20rem;
   }
 
-  body.genis .ic-makale > * {
+  body.genis .as-akis .as-sayfa.ic-makale > * {
     max-width: none;
   }
 
@@ -133,7 +133,7 @@
     column-gap: var(--as-bosluk-7);
   }
 
-  body.genis .ic-makale .ic-kutu > h2 {
+  body.genis .as-akis .ic-makale .ic-kutu > h2 {
     column-span: all;
   }
 

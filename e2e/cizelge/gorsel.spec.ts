@@ -8,6 +8,14 @@ import { expect, type Page, test } from "@playwright/test";
 const SAYFALAR = ["/tr/cizelge/", "/tr/cizelge/ozellikler/", "/tr/cizelge/yardim/"];
 // Tek kırpımlı sahneler: iki genişlikte de aynı kaynak gelir.
 const TEK_KIRPIM = ["ogretmen-saat", "kagit-telefon"];
+// Sahnenin çerçevesi; yazılmayan uygulama ekranıdır. "yalin": kendi kenarı olan küçük pencere.
+const TUR: Record<string, string> = {
+  carsaf: "kagit",
+  "kagit-sinif": "kagit",
+  "kagit-ogretmen": "kagit",
+  "kagit-telefon": "telefon",
+  "ogretmen-saat": "yalin",
+};
 const surum = JSON.parse(readFileSync("src/veri/surum.json", "utf8")) as { surum: string };
 
 /** Görünen her görüntünün sayfadaki genişliğinin, seçilen kaynağın `width` ölçüsüne oranı. */
@@ -55,7 +63,6 @@ test("her görüntü türünün çerçevesindedir; geniş ekranda tam 1:1, Büy�
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
-  const kagitlar = ["carsaf", "kagit-sinif", "kagit-ogretmen"];
   for (const yol of SAYFALAR) {
     await page.goto(yol);
     await page.evaluate(() => {
@@ -70,20 +77,17 @@ test("her görüntü türünün çerçevesindedir; geniş ekranda tam 1:1, Büy�
         const soz = x.querySelector(".as-buyut__soz") as HTMLElement;
         return {
           ad: (x as HTMLElement).dataset.sahne ?? "",
-          tur: /as-aygit--(ekran|kagit|telefon)|ekran__(yalin)/.exec(aygit.className)?.slice(1).find(Boolean),
+          tur: /as-aygit--(ekran|kagit|telefon)|ekran__(yalin)/
+            .exec(aygit.className)
+            ?.slice(1)
+            .find(Boolean),
           gorselSayisi: aygit.querySelectorAll("img").length,
           sozAltta: soz.getBoundingClientRect().top >= aygit.getBoundingClientRect().bottom,
         };
       }),
     );
     for (const c of cerceveler) {
-      const tur = kagitlar.includes(c.ad)
-        ? "kagit"
-        : c.ad === "kagit-telefon"
-          ? "telefon"
-          : c.ad === "ogretmen-saat"
-            ? "yalin"
-            : "ekran";
+      const tur = TUR[c.ad] ?? "ekran";
       expect(c, `${yol} ${c.ad}`).toEqual({ ad: c.ad, tur, gorselSayisi: 1, sozAltta: true });
     }
   }

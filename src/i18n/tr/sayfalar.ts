@@ -83,6 +83,19 @@ export const sayfalar = {
     giris:
       "Ders programı hazırlayan kişinin önünde bir masa, masanın üstünde kâğıtlar durur. Bilgisayar programlarımızı ve sitemizi bu düzene göre tasarlıyoruz. Bir ürünümüzü kullanan, öbüründe düğmenin yerini yeniden aramasın istiyoruz.",
     ilkelerBasligi: "Yedi ilke",
+    gorunumBasligi: "Görünüm",
+    gorunum: [
+      {
+        baslik: "Açık renk, koyu renk",
+        cumle:
+          "Sayfalar açık renkle başlar; bilgisayarınızın ya da telefonunuzun renk ayarını kendiliğinden izlemez. “Koyu renk” düğmesine basarsanız koyuya geçer ve seçiminiz tarayıcınızda hatırlanır. Yazdırırken sayfa yine açık renktir.",
+      },
+      {
+        baslik: "Aygıt çerçeveleri",
+        cumle:
+          "Ürünü gösterirken çerçeve, görülen şeyin nerede görüldüğünü söyler: program bilgisayar ekranında hazırlanır, öğretmen PDF’yi telefonunda okur, kâğıt panoya asılır. Koyu görünümde de kâğıt kâğıt kalır.",
+      },
+    ],
   },
   yok: {
     seoBaslik: "Sayfa bulunamadı",

@@ -21,13 +21,13 @@ const bicim = ["avif", "webp"] as const;
 ---
 <a class="uclu urun--cizelge" href={cizelge.adres}>
   <span class="uclu__sahne">
-    <Aygit tur="ekran" baslik={cizelge.ad} class="uclu__ekran">
+    <Aygit tur="ekran" baslik={cizelge.ad} class="uclu__ekran as-gorsel--yumusat">
       <Picture src={hafta} alt="" formats={[...bicim]} widths={[480, 720, 960, 1156]} sizes="(min-width: 64rem) 45vw, 90vw" loading="eager" fetchpriority="high" />
     </Aygit>
     <Aygit tur="kagit" yatay class="uclu__kagit">
       <Picture src={kagit} alt="" formats={[...bicim]} widths={[360, 560, 840]} sizes="(min-width: 64rem) 30vw, 60vw" loading="eager" />
     </Aygit>
-    <Aygit tur="telefon" kaydir={false} class="uclu__telefon">
+    <Aygit tur="telefon" kaydir={false} class="uclu__telefon as-gorsel--yumusat">
       <Picture src={telefon} alt="" formats={[...bicim]} widths={[240, 360, 540]} sizes="(min-width: 64rem) 14vw, 28vw" loading="eager" />
     </Aygit>
   </span>
