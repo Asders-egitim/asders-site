@@ -4,20 +4,20 @@ import { diz } from "./cekirdek/diz";
 import { gecmisKur, kaydet } from "./cekirdek/gecmis";
 import { ornekHafta } from "./cekirdek/veri";
 import { ciz, havuzuSigdir, toplamSaat } from "./ciz";
-import { bildirimiKapat, cubuguTazele, duyur } from "./cubuk";
+import { bildir, bildirimiKapat, cubuguTazele, duyur } from "./cubuk";
 import { geriAlVeOdaklan, izgarayaOdaklan } from "./geri";
 import { gorunumuIzle, gunuGoster, sayfaCevir } from "./gunler";
 import { klavyeyiBagla } from "./klavye";
 import { dizildiMi, parca, type Sahne, sahneKur } from "./sahne";
 import { surukleyiBagla } from "./surukle";
-import { vazgec } from "./tasima";
+import { gunDegisti, vazgec } from "./tasima";
 import type { HaftaIzleyici } from "./telefon";
 
 const VURGU_MS = 900;
 /** Ekranın kenarında bırakılan boşluk (CSS pikseli). */
 const PAY = 8;
 
-/** Gerektiği kadar kaydırır: neden çubuğu ekrandan çıkmadan çerçevenin tamamı görünür. */
+/** Gerektiği kadar kaydırır: neden çubuğu ekrandan çıkmadan çerçevenin olabildiğince çoğu görünür. */
 function gorunumeAl(sahne: Sahne): void {
   const cubuk = parca(sahne, "cubuk").getBoundingClientRect();
   const ekran = sahne.ekran.getBoundingClientRect();
@@ -69,7 +69,12 @@ function dugmeleriBagla(sahne: Sahne): void {
   });
   bas("geri", () => geriAlVeOdaklan(sahne));
   bas("bildirim-geri", () => geriAlVeOdaklan(sahne));
-  bas("bildirim-kapat", () => bildirimiKapat(sahne));
+  bas("bildirim-kapat", (olay) => {
+    bildirimiKapat(sahne);
+    if (olay.detail === 0) {
+      izgarayaOdaklan(sahne);
+    }
+  });
   bas("tamam", (olay) => {
     sahne.sonucta = false;
     cubuguTazele(sahne);
@@ -77,9 +82,21 @@ function dugmeleriBagla(sahne: Sahne): void {
       izgarayaOdaklan(sahne);
     }
   });
-  bas("vazgec", () => vazgec(sahne));
+  bas("vazgec", (olay) => {
+    vazgec(sahne, { don: true });
+    if (olay.detail === 0) {
+      izgarayaOdaklan(sahne);
+    }
+  });
+  // Süs sekmelere basan sessiz kalmaz; açık sekme "Program"dır.
+  bas("sekmeler", (olay) => {
+    if (!(olay.target as Element).closest(".cz-acik")) {
+      bildir(sahne, demoTr.eklenen.sekme, { geri: false });
+    }
+  });
   const cevir = (yon: -1 | 1) => (): void => {
     if (sayfaCevir(sahne, yon)) {
+      gunDegisti(sahne);
       duyur(sahne, demoTr.okuyucu.sayfa(sahne.ilkGun, sahne.ilkGun + sahne.gunAdedi - 1));
     }
   };

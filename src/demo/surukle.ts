@@ -5,12 +5,12 @@ import { demoTr } from "../i18n/tr/cizelge/demo";
 import { gozdeki } from "./cekirdek/kurallar";
 import { sayfaCevir } from "./gunler";
 import { dizildiMi, type Goz, ogeninGozu, parca, type Sahne } from "./sahne";
-import { birak, hedefle, tut, tutulanDers, vazgec } from "./tasima";
+import { birak, gunDegisti, hedefle, tut, tutulanDers, vazgec } from "./tasima";
 
 /** Bundan küçük kayma tıklamadır. */
 const ESIK = 12;
 const BASILI_TUTMA_MS = 350;
-/** Dokunmada hayalet parmağın bu kadar üstünde durur; yoksa parmak onu örter. */
+/** Dokunmada hayalet parmağın bu kadar üstünde durur; yoksa parmak onu örter. Hedef yine parmağın altındaki gözdür. */
 const PARMAK_PAYI = 56;
 /** Ders gün oklarının üstünde bu kadar beklerse sayfa döner. */
 const CEVIRME_MS = 600;
@@ -53,7 +53,12 @@ function oktaBekle(sahne: Sahne, s: Surukleme): void {
   }
   window.clearInterval(s.ok?.sayac);
   const yon = oge === parca(sahne, "onceki") ? -1 : 1;
-  s.ok = oge ? { oge, sayac: window.setInterval(() => sayfaCevir(sahne, yon), CEVIRME_MS) } : null;
+  const cevir = (): void => {
+    if (sayfaCevir(sahne, yon)) {
+      gunDegisti(sahne);
+    }
+  };
+  s.ok = oge ? { oge, sayac: window.setInterval(cevir, CEVIRME_MS) } : null;
 }
 
 function izle(sahne: Sahne, s: Surukleme): void {
@@ -61,16 +66,14 @@ function izle(sahne: Sahne, s: Surukleme): void {
     return;
   }
   const hayalet = parca(sahne, "hayalet");
-  const nokta = { x: s.x, y: s.dokunma ? s.y - PARMAK_PAYI : s.y };
   const kok = sahne.ekran.getBoundingClientRect();
   hayalet.hidden = false;
-  hayalet.style.setProperty("--x", `${nokta.x - kok.left}px`);
-  hayalet.style.setProperty("--y", `${nokta.y - kok.top}px`);
+  hayalet.style.setProperty("--x", `${s.x - kok.left}px`);
+  hayalet.style.setProperty("--y", `${s.y - (s.dokunma ? PARMAK_PAYI : 0) - kok.top}px`);
   oktaBekle(sahne, s);
-  // Üstte yapışan neden çubuğunun örttüğü göz hedef sayılmaz.
-  const ortulu = icinde(parca(sahne, "cubuk"), nokta);
-  const goz = sahne.gozler.find((g) => !g.oge.hidden && icinde(g.oge, nokta));
-  hedefle(sahne, goz && !ortulu ? goz : null);
+  if (!s.ok) {
+    hedefle(sahne, altindaki(sahne, s));
+  }
 }
 
 /** Sürüklerken işaretçi ekranın üst ya da alt kenarındaysa ve ızgara orada sürüyorsa sayfa kayar. */
@@ -140,6 +143,10 @@ function yeni(sahne: Sahne, olay: PointerEvent): Surukleme | null {
   return s;
 }
 
+/** İşaretçinin altındaki göz; görünmeyen gözün kutusu boştur. */
+const altindaki = (sahne: Sahne, s: Surukleme): Goz | null =>
+  sahne.gozler.find((g) => icinde(g.oge, s)) ?? null;
+
 /** İşaretçi kıpırdadı; false: bu bir sayfa kaydırmasıdır, sürükleme değil. */
 function kipirdadi(sahne: Sahne, s: Surukleme, olay: PointerEvent): boolean {
   s.x = olay.clientX;
@@ -186,7 +193,7 @@ function kaymayiBagla(sahne: Sahne): (olay: PointerEvent, suruklendi: boolean) =
 /** Parmak kalktı ya da fare bırakıldı. Basılı tutup kaldırdıysa ders elde kalır, hedefe dokunulur. */
 function sonlandir(sahne: Sahne, s: Surukleme): void {
   if (tutusta(sahne, s) && s.oynadi) {
-    birak(sahne, sahne.hedef);
+    birak(sahne, altindaki(sahne, s));
   }
 }
 
@@ -204,9 +211,9 @@ export function surukleyiBagla(sahne: Sahne): () => boolean {
     window.clearInterval(s.ok?.sayac);
     if (s.basladi) {
       yut = true;
-      sahne.surukleniyor = false;
       parca(sahne, "hayalet").hidden = true;
       sonuc(sahne, s);
+      sahne.surukleniyor = false;
     }
     s = null;
   };
@@ -221,7 +228,10 @@ export function surukleyiBagla(sahne: Sahne): () => boolean {
     }
   });
   window.addEventListener("pointerup", bitir(sonlandir));
-  window.addEventListener("pointercancel", bitir(vazgec));
+  window.addEventListener(
+    "pointercancel",
+    bitir((sahne) => vazgec(sahne)),
+  );
   window.addEventListener("scroll", () => s && izle(sahne, s), { passive: true });
   sahne.ekran.addEventListener(
     "touchmove",

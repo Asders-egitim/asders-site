@@ -20,7 +20,7 @@ const ilk = ceviri(dil).cizelge.ana.ilkEkran;
   </div>
   <div class="ana-ilk-eylem">
     <p data-guven>
-      {ilk.guven} <a href={`/${dil}/cizelge/lisans/`}>{ilk.fiyat}</a>
+      <span class="ana-fareli">{ilk.guven}</span><span class="ana-dokunmali">{ilk.guvenDokunma}</span> <a href={`/${dil}/cizelge/lisans/`}>{ilk.fiyat}</a>
     </p>
     <TarayicidaAc dil={dil} aciklamali />
   </div>

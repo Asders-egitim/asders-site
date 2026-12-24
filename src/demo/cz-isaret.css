@@ -7,21 +7,36 @@
   outline-offset: -3px;
 }
 
+/* Açık ders renginde de seçilsin diye halkanın içinde ince koyu bir çizgi durur. */
 .cz-izgara td:focus-visible > .cz-kart {
   outline: 3px solid var(--cz-accent);
   outline-offset: -3px;
+  box-shadow: inset 0 0 0 4px var(--cz-on-color);
 }
 
-/* Tutulan ders kendi yerinde: vurgu halkası. */
+/* Tutulan ders kendi yerinde: kesik koyu çerçeve. */
 .cz-izgara td[data-isaret="kaynak"] > .cz-kart {
-  outline: 3px solid var(--cz-accent);
+  outline: 3px dashed var(--cz-on-color);
   outline-offset: -3px;
 }
 
 .cz-izgara tbody td[data-isaret="olur"] {
   background-color: var(--cz-can-ok);
   background-image: radial-gradient(circle, var(--cz-ok) 0 0.25rem, transparent 0.28125rem);
-  background-size: auto;
+}
+
+/* Boş görünen ama yanındaki dersle yer değiştirten saat: ortasında "!". */
+.cz-izgara tbody td[data-isaret="takas"] {
+  background-color: var(--cz-can-warn);
+  background-image:
+    linear-gradient(var(--cz-warn), var(--cz-warn)), linear-gradient(var(--cz-warn), var(--cz-warn));
+  background-position:
+    center calc(50% - 3px),
+    center calc(50% + 8px);
+  background-repeat: no-repeat;
+  background-size:
+    3px 12px,
+    3px 4px;
 }
 
 .cz-izgara tbody td[data-isaret="engel"] {
@@ -31,7 +46,6 @@
     transparent 0 6px,
     color-mix(in srgb, var(--cz-bad) 28%, transparent) 6px 9px
   );
-  background-size: auto;
   cursor: not-allowed;
 }
 
@@ -65,33 +79,37 @@
   --cz-halka: var(--cz-warn);
 }
 
-/* Üstünde durulan göz. */
+/* Üstünde durulan hedef: dersin kaplayacağı iki saat birlikte boyanır, rengi sonucundur. */
 .cz-izgara tbody td[data-hedef]::after {
   content: "";
   position: absolute;
   z-index: 1;
   inset: 0;
-  border: 4px solid var(--cz-accent);
+  border: 4px solid var(--cz-warn);
   pointer-events: none;
 }
 
-.cz-izgara tbody td[data-hedef][data-isaret="olur"] {
-  background-color: var(--cz-drop-ok);
+.cz-izgara tbody td[data-hedef="kendisi"]::after {
+  display: none;
 }
 
-.cz-izgara tbody td[data-hedef][data-isaret="olur"]::after {
+.cz-izgara tbody td[data-hedef="tasindi"] {
+  background: var(--cz-drop-ok);
+}
+
+.cz-izgara tbody td[data-hedef="tasindi"]::after {
   border-color: var(--cz-ok);
 }
 
-.cz-izgara tbody td[data-hedef][data-isaret="takas"]::after {
-  border-color: var(--cz-warn);
+.cz-izgara tbody td[data-hedef="takas"] {
+  background-color: var(--cz-drop-warn);
 }
 
-.cz-izgara tbody td[data-hedef][data-isaret="engel"] {
+.cz-izgara tbody td[data-hedef="engel"] {
   background-color: var(--cz-drop-bad);
 }
 
-.cz-izgara tbody td[data-hedef][data-isaret="engel"]::after {
+.cz-izgara tbody td[data-hedef="engel"]::after {
   border-color: var(--cz-bad);
 }
 
@@ -102,11 +120,6 @@
 
 :root[data-tema="koyu"] .sahne[data-tutuyor] .cz-izgara tbody tr:not([data-etkin]) .cz-kart {
   background: color-mix(in srgb, var(--cz-renk) 84%, var(--cz-paper));
-}
-
-/* Üstte yapışan çubuk odaklanan gözü örtmesin. */
-.cz-izgara tbody td {
-  scroll-margin-block: calc(var(--cz-cubuk-boy) + 1rem) 1rem;
 }
 
 @media (hover: hover) {
@@ -153,7 +166,7 @@
   }
 
   .cz-izgara td[data-isaret="kaynak"] > .cz-kart {
-    border: 4px solid Highlight;
+    border: 4px dashed Highlight;
   }
 
   .cz-izgara tbody td[data-isaret="olur"]::before {

@@ -20,6 +20,8 @@ export interface Sinif {
   readonly id: string;
   readonly ad: string;
   readonly renk: number;
+  /** Sınıfın dersliği: öğretmenin PDF'inde yazar. */
+  readonly derslik: string;
 }
 
 /** İki saatlik ders (blok): ızgarada tek kart. */
@@ -43,8 +45,8 @@ export interface Durum {
 
 /** Bir dersin bir yere konmasını engelleyen şey. */
 export type Engel =
-  /** İki saat günün sonuna sığmıyor. */
-  | { readonly tur: "sigmaz" }
+  /** İki saatlik ders uzun teneffüsü bölüyor. */
+  | { readonly tur: "ara"; readonly gun: number }
   | { readonly tur: "kapali"; readonly ogretmen: Ogretmen; readonly yer: Yer }
   | {
       readonly tur: "mesgul";

@@ -9,9 +9,14 @@ export const ana = {
   seoAciklama:
     "ASDers Çizelge; kurs, dershane ve etüt merkezinin ders programını dizer. Bir öğretmeni aynı saatte iki sınıfa koymaz. 7 gün deneyin, hesap gerekmez.",
   ilkEkran: {
-    baslik: "Kursunuzun, dershanenizin ders programını ASDers Çizelge dizsin",
-    alt: "Öğretmenleri, dersleri ve gelemedikleri saatleri yazın; Çizelge haftayı dizer, bir öğretmeni aynı saatte iki sınıfa, iki sınıfı aynı dersliğe koymaz.",
-    guven: "7 gün deneyin; hesap ve kart gerekmez. Sonrası yıllık, ücretli lisans.",
+    baslik: "Dershane ve kurs programını ASDers Çizelge dizsin",
+    alt: "Öğretmenleri, dersleri, gelemedikleri saatleri yazın. Bir öğretmen aynı saatte iki sınıfa konmaz.",
+    /** Bilgisayarda düğmenin yanında durur: ne açılacağı ve denemenin ne zaman başladığı. */
+    guven:
+      "Uygulama bu pencerede açılır; kendi bilgilerinizi girmedikçe 7 gün başlamaz. Sonrası yıllık, ücretli lisans.",
+    /** Dokunmatikte uygulama açılmaz: bilgisayara gönderilir. */
+    guvenDokunma:
+      "Bilgisayarda 7 gün deneyin; hesap ve kart gerekmez. Sonrası yıllık, ücretli lisans.",
     fiyat: "Fiyat ve lisans",
     acilir: "Kurmadan, Chrome gibi bir tarayıcıda açılır.",
     telefon: "Çizelge bilgisayar ekranı için yapıldı.",

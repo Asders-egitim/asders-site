@@ -11,6 +11,7 @@ import SahneIzgara from "./ana/SahneIzgara.astro";
 import SahneSimge from "./ana/SahneSimge.astro";
 import "../../demo/cz-belirtec.css";
 import "../../demo/cz-kabuk.css";
+import "../../demo/cz-kutu.css";
 import "../../demo/cz-soz.css";
 import "../../demo/cz-izgara.css";
 import "../../demo/cz-isaret.css";
@@ -33,10 +34,10 @@ const kartlar = [...new Map(ornekHafta.dersler.map((d) => [`${d.sinif.id}-${d.og
   <div class="cz">
     <div class="cz-ust">
       <p class="cz-ad" aria-hidden="true">{u.ad}</p>
-      <ul class="cz-sekmeler" aria-hidden="true">
-        {u.sekmeler.map((ad, i) => <li class:list={[{ "cz-acik": i === 0 }]}>{ad}</li>)}
+      <ul class="cz-sekmeler" data-sekmeler aria-hidden="true">
+        {u.sekmeler.map(({ simge, ad }, i) => <li class:list={[{ "cz-acik": i === 0 }]}><SahneSimge ad={simge} />{ad}</li>)}
       </ul>
-      <button type="button" class="cz-dugme cz-geri" data-geri data-canli aria-label={u.geriAl} disabled>
+      <button type="button" class="cz-dugme cz-geri" data-geri data-canli aria-label={u.geriAl} title={u.geriAl} disabled>
         <SahneSimge ad="geri" /><span>{u.geriAl}</span>
       </button>
     </div>
@@ -46,14 +47,20 @@ const kartlar = [...new Map(ornekHafta.dersler.map((d) => [`${d.sinif.id}-${d.og
       </button>
       <p class="cz-bitti" data-duruk><SahneSimge ad="tamam" />{u.bitti}</p>
       <p class="cz-bitti" data-bitti data-canli hidden><SahneSimge ad="tamam" />{u.bitti}</p>
+      <div class="cz-bildirim" data-bildirim data-tur="bilgi" hidden>
+        <SahneSimge ad="bilgi" />
+        <p data-bildirim-metni></p>
+        <button type="button" class="cz-dugme" data-bildirim-geri>{u.geriAl}</button>
+        <button type="button" class="cz-dugme cz-simge" data-bildirim-kapat aria-label={u.kapat}>
+          <SahneSimge ad="kapat" />
+        </button>
+      </div>
     </div>
     <div class="cz-cubuk" data-cubuk data-tur="sade">
-      <div class="cz-cubuk-ic">
-        <p data-duruk>{u.sonuc(saat)}</p>
-        <p data-cubuk-metni data-canli>{u.once}</p>
-        <button type="button" class="cz-dugme" data-vazgec hidden>{u.vazgec}</button>
-        <button type="button" class="cz-dugme" data-tamam hidden>{u.tamam}</button>
-      </div>
+      <p data-duruk>{u.sonuc(saat)}</p>
+      <p data-cubuk-metni data-canli>{u.once}</p>
+      <button type="button" class="cz-dugme" data-vazgec hidden>{u.vazgec}</button>
+      <button type="button" class="cz-dugme" data-tamam hidden>{u.tamam}</button>
     </div>
     <fieldset class="cz-gunler" aria-label={u.gunSecici} data-canli>
       <button type="button" class="cz-dugme cz-simge" data-onceki aria-label={u.onceki.yarim} aria-disabled="true">
@@ -63,17 +70,15 @@ const kartlar = [...new Map(ornekHafta.dersler.map((d) => [`${d.sinif.id}-${d.og
       <button type="button" class="cz-dugme cz-simge" data-sonraki aria-label={u.sonraki.yarim}>
         <SahneSimge ad="ileri" />
       </button>
-      <span class="cz-gizli-sayi" data-gizli-sayi></span>
+      <p class="cz-uygun" data-uygun hidden><span>{t.eklenen.noktaliKutu} </span><b data-uygun-gunler></b></p>
     </fieldset>
     <div class="cz-izgaralar" data-izgaralar>
-      <SahneIzgara hafta={hafta} gunler={[0, 1, 2]} />
-      <SahneIzgara hafta={hafta} gunler={[3, 4, 5]} />
+      <SahneIzgara hafta={hafta} />
     </div>
     <p id="cz-klavye" class="as-gorunmez" data-canli>{t.okuyucu.klavye}</p>
-    <div class="cz-havuz">
-      <p data-duruk>{u.bitti}</p>
-      <p data-havuz-basi data-canli>{u.bekliyor(saat)}</p>
-      <ul data-bekleyen data-canli aria-label={u.havuzAdi}>
+    <div class="cz-havuz" data-havuz data-canli>
+      <p data-havuz-basi>{u.bekliyor(saat)}</p>
+      <ul data-bekleyen aria-label={u.havuzAdi}>
         {
           kartlar.map((d) => (
             <li class="cz-havuz-kart" data-renk={d.ogretmen.renk}>
@@ -83,14 +88,6 @@ const kartlar = [...new Map(ornekHafta.dersler.map((d) => [`${d.sinif.id}-${d.og
         }
         <li class="cz-havuz-kalan" hidden></li>
       </ul>
-      <div class="cz-bildirim" data-bildirim data-tur="bilgi" hidden>
-        <SahneSimge ad="bilgi" />
-        <p data-bildirim-metni></p>
-        <button type="button" class="cz-dugme" data-bildirim-geri>{u.geriAl}</button>
-        <button type="button" class="cz-dugme cz-simge" data-bildirim-kapat aria-label={u.kapat}>
-          <SahneSimge ad="kapat" />
-        </button>
-      </div>
     </div>
     <div class="cz-hayalet" data-hayalet hidden></div>
   </div>

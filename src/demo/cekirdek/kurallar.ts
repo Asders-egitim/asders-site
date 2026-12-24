@@ -1,6 +1,6 @@
 // Bir ders bir yere konabilir mi; konamıyorsa neden. Girdi hiç değiştirilmez.
 import type { Ders, Durum, Engel, Yer } from "./tipler";
-import { BLOK, SON_SAAT } from "./veri";
+import { ARA, BLOK, SON_BASLANGIC } from "./veri";
 
 export function dersBul(durum: Durum, id: string): Ders {
   const ders = durum.dersler.find((d) => d.id === id);
@@ -10,34 +10,56 @@ export function dersBul(durum: Durum, id: string): Ders {
   return ders;
 }
 
-const ayniYer = (a: Yer | null | undefined, b: Yer | null | undefined): boolean =>
-  a?.gun === b?.gun && a?.saat === b?.saat;
+/** Yerleşmiş ders o saati kaplıyor mu. */
+const kaplar = (ders: Ders, { gun, saat }: Yer): boolean =>
+  ders.yer?.gun === gun && saat >= ders.yer.saat && saat < ders.yer.saat + BLOK;
 
+/** Sınıfın o saatinde duran ders (dersin ikinci saati de sayılır). */
 export function gozdeki(durum: Durum, sinif: string, yer: Yer): Ders | undefined {
-  return durum.dersler.find((d) => d.yer && d.sinif.id === sinif && ayniYer(d.yer, yer));
+  return durum.dersler.find((d) => d.sinif.id === sinif && kaplar(d, yer));
 }
 
-/**
- * Dersi o yere koymayı engelleyen kural; gözün dolu olup olmadığına bakmaz. Sıra uygulamanınkidir: güne
- * sığmıyor, öğretmen kapalı, öğretmen başka sınıfta, sınıfın günlük sınırı.
- */
-export function engelBul(durum: Durum, id: string, yer: Yer): Engel | null {
-  const ders = dersBul(durum, id);
-  const { ogretmen, sinif } = ders;
-  if (yer.saat >= SON_SAAT) {
-    return { tur: "sigmaz" };
-  }
+/** Yerinden başlayan dersin kapladığı saatler. */
+export const saatleri = ({ gun, saat }: Yer): Yer[] =>
+  Array.from({ length: BLOK }, (_, i) => ({ gun, saat: saat + i }));
+
+/** Günün sonuna taşan yer, dersin bütünüyle sığdığı son saatten okunur (uygulamadaki gibi). */
+export const sigdir = ({ gun, saat }: Yer): Yer => ({ gun, saat: Math.min(saat, SON_BASLANGIC) });
+
+function kisiEngeli(durum: Durum, { id, ogretmen, sinif }: Ders, yer: Yer): Engel | null {
   if (durum.kapali.some((k) => k.ogretmen === ogretmen.kod && k.gun === yer.gun)) {
     return { tur: "kapali", ogretmen, yer };
   }
-  const oburleri = durum.dersler.filter(
-    (d) => d.id !== id && d.ogretmen.kod === ogretmen.kod && d.yer?.gun === yer.gun,
+  const baska = durum.dersler.find(
+    (d) =>
+      d.id !== id && d.ogretmen.kod === ogretmen.kod && d.sinif.id !== sinif.id && kaplar(d, yer),
   );
-  const baska = oburleri.find((d) => d.sinif.id !== sinif.id && d.yer?.saat === yer.saat);
-  if (baska) {
-    return { tur: "mesgul", ogretmen, yer, sinif: baska.sinif };
+  return baska ? { tur: "mesgul", ogretmen, yer, sinif: baska.sinif } : null;
+}
+
+/**
+ * Dersi o yere koymayı engelleyen kural; sınıfın o saatte dolu olup olmadığına bakmaz. Sıra uygulamanınkidir:
+ * uzun teneffüs, öğretmenin kapalı saati, öğretmen başka sınıfta, sınıfın günlük sınırı.
+ */
+export function engelBul(durum: Durum, id: string, yer: Yer): Engel | null {
+  const ders = dersBul(durum, id);
+  if (yer.saat < ARA && yer.saat + BLOK > ARA) {
+    return { tur: "ara", gun: yer.gun };
   }
-  const olan = (oburleri.filter((d) => d.sinif.id === sinif.id).length + 1) * BLOK;
+  for (const saat of saatleri(yer)) {
+    const engel = kisiEngeli(durum, ders, saat);
+    if (engel) {
+      return engel;
+    }
+  }
+  const ayniDers = durum.dersler.filter(
+    (d) =>
+      d.id !== id &&
+      d.sinif.id === ders.sinif.id &&
+      d.ogretmen.kod === ders.ogretmen.kod &&
+      d.yer?.gun === yer.gun,
+  );
+  const olan = (ayniDers.length + 1) * BLOK;
   return olan > durum.gunlukSinir
     ? { tur: "gunluk", ders, gun: yer.gun, sinir: durum.gunlukSinir, olan }
     : null;

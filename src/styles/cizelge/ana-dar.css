@@ -47,11 +47,6 @@
     font-size: var(--as-boy-3);
   }
 
-  /* "Hesap gerekmez" ilk ekranda zaten yazıyor. */
-  .sahne-davet {
-    display: none;
-  }
-
   .sahne {
     row-gap: var(--as-bosluk-2);
   }

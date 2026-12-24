@@ -22,7 +22,12 @@ function gunSatiri({ gun, dersler }: GunProgrami): HTMLLIElement {
   for (const { saat, sinif } of dersler) {
     const ders = document.createElement("li");
     ders.dataset.renk = `${sinif.renk}`;
-    ders.replaceChildren(yazili("span", demoTr.telefon.saatler(saat)), yazili("b", sinif.ad));
+    const yer = Object.assign(document.createElement("span"), { className: "telefon-sinif" });
+    yer.replaceChildren(
+      yazili("b", sinif.ad),
+      document.createTextNode(` ${demoTr.telefon.derslik(sinif.derslik)}`),
+    );
+    ders.replaceChildren(yazili("span", demoTr.telefon.saatler(saat)), yer);
     liste.appendChild(ders);
   }
   satir.replaceChildren(yazili("p", demoTr.gunler[gun] ?? ""), liste);

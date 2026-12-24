@@ -4,7 +4,7 @@ import { type Gecmis, gecmisKur } from "./cekirdek/gecmis";
 import type { Durum, Yer } from "./cekirdek/tipler";
 import type { HaftaIzleyici } from "./telefon";
 
-/** Izgaranın bir gözü: iki saatlik yer ya da günün tek kalan son saati. */
+/** Izgaranın bir gözü: bir ders saati. İki saatlik ders ilk saatinin gözündedir, ikincisininkini örter. */
 export interface Goz {
   readonly oge: HTMLElement;
   readonly sinif: string;
@@ -22,15 +22,22 @@ export interface Sahne {
   /** Elde tutulan ders ve üstünde durulan göz. */
   tutulan: string | null;
   hedef: Goz | null;
+  /** Dokunmada yer değiştirmesi sorulan göz: ikinci dokunuş değiştirir. */
+  soruldu: Goz | null;
+  /** Dersin alındığı andaki ilk görünen gün: vazgeçince oraya dönülür. */
+  tutulanGun: number;
   /** İşaretçiyle sürükleme sürüyor. */
   surukleniyor: boolean;
   /** Dizmenin sonucu çubukta duruyor ("Tamam" denene ya da hafta değişene dek). */
   sonucta: boolean;
-  /** Izgarada görünen ilk gün ve kaç gün göründüğü (yarım haftada 3, "Gün"de 1). */
+  /** Izgarada görünen ilk gün ve kaç gün göründüğü (haftada 6, yarım haftada 3, "Gün"de 1). */
   ilkGun: number;
   gunAdedi: number;
   /** Okurun son kullandığı yol. */
   kip: Kip;
+  /** Bildirimin ve reddin süre sayaçları. */
+  bildirimSayaci: number;
+  retSayaci: number;
 }
 
 /** Sahnedeki ögelerin veri nitelikleri ("data-…"). */
@@ -48,13 +55,16 @@ export type Parca =
   | "dugme"
   | "durum"
   | "geri"
-  | "gizli-sayi"
+  | "havuz"
   | "havuz-basi"
   | "hayalet"
   | "izgaralar"
   | "onceki"
+  | "sekmeler"
   | "sonraki"
   | "tamam"
+  | "uygun"
+  | "uygun-gunler"
   | "vazgec"
   | "yonerge";
 
@@ -83,7 +93,7 @@ export function sahneKur(kok: HTMLElement, durum: Durum, izle: HaftaIzleyici): S
   if (!ekran) {
     throw new Error("örneğin ekranı yok");
   }
-  // Satır satır: sınıfın bütün haftası art arda durur (iki tablo olsa da).
+  // Satır satır: sınıfın bütün haftası art arda durur.
   const gozler = [...ekran.querySelectorAll<HTMLElement>("td[data-saat]")].map(gozOku);
   const sira = (g: Goz): number =>
     durum.siniflar.findIndex((s) => s.id === g.sinif) * 100 + g.yer.gun * 10 + g.yer.saat;
@@ -95,16 +105,30 @@ export function sahneKur(kok: HTMLElement, durum: Durum, izle: HaftaIzleyici): S
     gecmis: gecmisKur(durum),
     tutulan: null,
     hedef: null,
+    soruldu: null,
+    tutulanGun: 0,
     surukleniyor: false,
     sonucta: false,
     ilkGun: 0,
     gunAdedi: 3,
     kip: window.matchMedia("(pointer: coarse)").matches ? "dokunma" : "fare",
+    bildirimSayaci: 0,
+    retSayaci: 0,
   };
 }
 
 export const dizildiMi = (sahne: Sahne): boolean =>
   sahne.gecmis.simdi.dersler.some((d) => d.yer !== null);
+
+export const gunGorunur = ({ ilkGun, gunAdedi }: Sahne, gun: number): boolean =>
+  gun >= ilkGun && gun < ilkGun + gunAdedi;
+
+/** İki saatlik dersin ikinci saati: gözü dersin kutusunun altında kalır. */
+export const ortulu = ({ oge }: Goz): boolean => oge.hasAttribute("data-ortulu");
+
+/** Çerçeve telefondaki kadar dar mı: uzun söz sığmaz, uygulamanın kısa sözü yazılır (piksel). */
+const DAR = 416;
+export const darMi = ({ ekran }: Sahne): boolean => ekran.clientWidth < DAR;
 
 export const gozBul = (sahne: Sahne, sinif: string, yer: Yer): Goz | undefined =>
   sahne.gozler.find((g) => g.sinif === sinif && g.yer.gun === yer.gun && g.yer.saat === yer.saat);

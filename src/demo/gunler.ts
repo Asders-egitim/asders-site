@@ -1,23 +1,12 @@
-// Izgarada görünen günler: geniş çerçevede yarım hafta, darda tek gün. Kaç gün görüneceğini CSS söyler
+// Izgarada görünen günler: en geniş çerçevede bütün hafta, sonra yarım hafta, darda tek gün. Kaç gün görüneceğini CSS söyler
 // (`--cz-gun`, kap sorgusu); betik yalnız okur, günleri gösterir ve sayfayı çevirir.
 import { demoTr } from "../i18n/tr/cizelge/demo";
-import { parca, type Sahne, yaz } from "./sahne";
+import { gunGorunur, ortulu, parca, type Sahne, yaz } from "./sahne";
+import { uygunGunleriYaz } from "./uygun";
 
 const GUN_SAYISI = 6;
 
 const sonGun = ({ ilkGun, gunAdedi }: Sahne): number => ilkGun + gunAdedi - 1;
-const gorunur = (sahne: Sahne, gun: number): boolean => gun >= sahne.ilkGun && gun <= sonGun(sahne);
-
-/** Görünmeyen günlerdeki derslerin sayısı: hafta sayfalıdır, dizilenin yarısı arkada kalır. */
-export function sayaciYaz(sahne: Sahne): void {
-  const gizli = sahne.gecmis.simdi.dersler.filter((d) => d.yer && !gorunur(sahne, d.yer.gun));
-  const oburIlk = sahne.ilkGun === 0 ? sahne.gunAdedi : 0;
-  const adlar =
-    sahne.gunAdedi === 1
-      ? demoTr.oburGunler(GUN_SAYISI - 1)
-      : demoTr.uygulama.aralik(oburIlk, oburIlk + sahne.gunAdedi - 1);
-  yaz(parca(sahne, "gizli-sayi"), gizli.length > 0 ? demoTr.gizliSayaci(adlar, gizli.length) : "");
-}
 
 function oklariYaz(sahne: Sahne): void {
   const { onceki, sonraki } = demoTr.uygulama;
@@ -33,21 +22,18 @@ function oklariYaz(sahne: Sahne): void {
 
 function gunleriGoster(sahne: Sahne): void {
   for (const oge of sahne.ekran.querySelectorAll<HTMLElement>("table [data-gun]")) {
-    oge.hidden = !gorunur(sahne, Number(oge.dataset.gun));
+    oge.hidden = !gunGorunur(sahne, Number(oge.dataset.gun));
   }
-  for (const tablo of sahne.ekran.querySelectorAll("table")) {
-    tablo.hidden = tablo.querySelector("th[data-gun]:not([hidden])") === null;
-    const baslik = tablo.querySelector("caption");
-    if (baslik) {
-      yaz(baslik, demoTr.okuyucu.tablo(sahne.ilkGun, sonGun(sahne)));
-    }
+  const baslik = sahne.ekran.querySelector("caption");
+  if (baslik) {
+    yaz(baslik, demoTr.okuyucu.tablo(sahne.ilkGun, sonGun(sahne)));
   }
 }
 
-/** Tab durağı görünmeyen günde kalırsa aynı satırın görünen ilk gününe geçer. */
-function duragiTasi(sahne: Sahne): void {
+/** Tab durağı görünmeyen günde ya da bir dersin altında kalırsa aynı satırın görünen ilk gününe geçer. */
+export function duragiTasi(sahne: Sahne): void {
   const durak = sahne.gozler.find((g) => g.oge.tabIndex === 0);
-  if (!durak?.oge.hidden) {
+  if (!durak || !(durak.oge.hidden || ortulu(durak))) {
     return;
   }
   const yeni = sahne.gozler.find((g) => g.sinif === durak.sinif && g.yer.gun === sahne.ilkGun);
@@ -64,7 +50,7 @@ export function gunuGoster(sahne: Sahne, gun: number): void {
   oklariYaz(sahne);
   gunleriGoster(sahne);
   duragiTasi(sahne);
-  sayaciYaz(sahne);
+  uygunGunleriYaz(sahne);
 }
 
 /** Oklar: bir sayfa geri (-1) ya da ileri (1). Çevrilecek sayfa yoksa false. */
