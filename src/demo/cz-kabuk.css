@@ -109,18 +109,9 @@
   padding: 0;
 }
 
-.cz-geri {
-  min-width: 3rem;
-}
-
-.cz-geri svg {
+.cz-ust .cz-simge svg {
   width: 1.15em;
   height: 1.15em;
-}
-
-/* Dar çerçevede yalnız simge durur; adı düğmenin erişilebilir adındadır. */
-.cz-geri > span {
-  display: none;
 }
 
 .cz .cz-ana {
@@ -179,12 +170,13 @@
 .cz-genis,
 .cz-kurallar,
 .cz-daha,
+.cz-dar-ek,
 .cz-gorunum {
   display: none;
 }
 
 .cz-program-adi {
-  margin-inline: auto;
+  margin-inline: auto 0.75rem;
   font-size: calc(1.0769 * var(--cz-rem));
   font-weight: 600;
 }
@@ -283,12 +275,12 @@
   background: var(--cz-accent-bg);
 }
 
-.cz-bastan-diz {
+.cz-bastan-diz,
+.sahne:not([data-dizildi], [data-duragan]) .cz-kurallar {
   margin-inline-start: auto;
 }
 
-/* Hafta dizilince "Programı diz"in yerini "Baştan diz…" alır; ders seçiliyken şerit ona ayrılır. */
-.sahne[data-sectiyor] :is(.cz-bastan-diz, .cz-kurallar),
+/* Hafta dizilince "Programı diz"in yerini "Baştan diz…" alır. */
 .sahne:not([data-dizildi], [data-duragan]) .cz-bastan-diz {
   display: none;
 }

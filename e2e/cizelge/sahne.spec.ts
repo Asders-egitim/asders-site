@@ -81,7 +81,7 @@ test.describe("öğretmenin PDF’i", () => {
 
 for (const [width, height, sinir] of [
   [1366, 657, ".cz-gun"],
-  [1366, 768, ".cz-izgara tbody tr:nth-child(2)"],
+  [1366, 768, ".cz-izgara tbody"],
   [1280, 720, ".cz-izgara tbody tr:nth-child(2)"],
   [1024, 768, ".cz-izgara tbody tr"],
   [390, 844, ".cz-ust"],
@@ -93,6 +93,22 @@ for (const [width, height, sinir] of [
       await expect(page.locator(secici).first()).toBeInViewport({ ratio: 1 });
     }
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+}
+
+for (const [width, height] of [
+  [1366, 768],
+  [1280, 720],
+] as const) {
+  test(`${width}×${height}: dizilince durum yeri ve üç sınıfın üçü de ekrandadır`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await dizilmis(page);
+    for (const secici of [".cz-cubuk", ".cz-izgara tbody"]) {
+      await expect(page.locator(secici)).toBeInViewport({ ratio: 1 });
+    }
   });
 }
 

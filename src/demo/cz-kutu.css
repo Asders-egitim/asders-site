@@ -44,13 +44,6 @@
   }
 }
 
-/* "Geri al" ve "İleri al" sözleri sığdığında yazar. */
-@container cz (min-width: 26rem) {
-  .cz-geri > span {
-    display: inline;
-  }
-}
-
 /* Uygulama dokunmatik dar ekranda "Gün" açar, öbürlerinde "Yarım hafta". */
 @container cz (min-width: 43rem) {
   .cz {
@@ -78,15 +71,8 @@
     display: flex;
   }
 
-  .cz-ust > :first-child {
-    margin-inline-end: auto;
-  }
-}
-
-/* Sekmelerin hepsi simgesiyle sığmıyorsa simgeler durmaz: kırpık sekme olmaz. */
-@container cz (min-width: 46rem) and (max-width: 53.99rem) {
-  .cz-sekmeler svg {
-    display: none;
+  .cz-program-adi {
+    display: block;
   }
 }
 
@@ -95,26 +81,26 @@
     --cz-kenar: 1rem;
   }
 
-  .cz-kurallar {
+  .cz-kurallar,
+  .cz-daha,
+  .cz-genis:not([hidden]) {
     display: inline-flex;
+  }
+
+  /* Ders eldeyken düğmeler görünüm düğmelerinin yanına gelir (uygulamadaki gibi). */
+  .sahne[data-sectiyor] .cz-bastan-diz {
+    margin-inline-start: 0.625rem;
   }
 }
 
-@container cz (min-width: 62rem) {
-  .cz-program-adi {
-    display: block;
-  }
-
-  .cz-ust > :first-child {
-    margin-inline-end: 0;
-  }
-
-  .cz-daha {
-    display: inline-flex;
+/* Uzun nedene yer açılır: çalışmayan iki düğme çekilir. */
+@container cz (min-width: 55rem) and (max-width: 79.99rem) {
+  .cz-cubuk[data-cok-uzun] .cz-genis:not([hidden]) {
+    display: none;
   }
 }
 
-/* En geniş çerçevede altı günün hepsi görünür, gün okları kalkar, durum yeri şeridin içindedir. */
+/* En geniş çerçevede altı günün hepsi görünür ve gün okları kalkar. */
 @container cz (min-width: 80rem) {
   .cz {
     --cz-gun: 6;
@@ -127,10 +113,6 @@
 
   .cz-sekmeler li {
     flex: 1;
-  }
-
-  .cz-genis:not([hidden]) {
-    display: inline-flex;
   }
 }
 

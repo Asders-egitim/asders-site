@@ -73,7 +73,9 @@ test("gün okları sayfayı çevirir; son sayfada ok durur", async ({ page }) =>
 test("tıkla-seç, tıkla-bırak: işaretler, boş göze taşıma, geri alma", async ({ page }) => {
   await dizilmis(page);
   await goz(page, "A", SALI, 2).click();
-  await expect(cubuk(page)).toHaveText("Yeşil saate basın: Sal 5, Sal 6, Çar 5…");
+  await expect(cubuk(page)).toHaveText(
+    /^Yeşil saate basın: Sal 5, Sal 6, Çar 5… · EA, \S+: yer değişir, sorar$/,
+  );
   await expect(goz(page, "A", SALI, 2)).toHaveAttribute("data-isaret", "kaynak");
   await expect(goz(page, "A", CARSAMBA, 4)).toHaveAttribute("data-isaret", "olur");
   await expect(goz(page, "A", CARSAMBA, 6)).toHaveAttribute("data-isaret", "olur");
@@ -217,9 +219,7 @@ for (const [ad, sinif, kaynak, hedef, saat, neden, kural] of [
     await expect(parca(page, "vazgec")).toBeVisible();
     // Aynı neden ikinci bir kutuda yinelenmez; ekran okuyucu bütün cümleyi duyar.
     await expect(parca(page, "bildirim")).toBeHidden();
-    await expect(durum(page)).toHaveText(
-      `Bırakılamadı, ders hâlâ elinizde: ${neden}. Başka saat seçin ya da Esc’ye basın.`,
-    );
+    await expect(durum(page)).toHaveText(`Bırakılamadı, ders hâlâ elinizde: ${neden}.`);
     await expect(goz(page, sinif, kaynak[0], kaynak[1])).toHaveAttribute("data-isaret", "kaynak");
     const vurgu = sahne(page).locator("[data-kural][data-etkin]");
     await expect(vurgu).toHaveCount(1);
@@ -287,7 +287,7 @@ test("dolu saat: yer değiştirmeden önce sorulur; Vazgeç bir şey değiştirm
 
   await page.keyboard.press("Control+z");
   await expect(kart(goz(page, "A", SALI, 0))).toHaveText("Avcı Biy");
-  await expect(bildirim(page)).toHaveText("4 saat eski yerine döndü");
+  await expect(bildirim(page)).toHaveText("Dersler eski yerine döndü");
   await expect(sahne(page).locator("td[data-sabit]")).toHaveCount(0);
   // Uygulamadaki gibi: dizmenin kendisi de bir adımdır; ileri alınca hafta geri gelir.
   await page.keyboard.press("Control+z");
@@ -460,7 +460,7 @@ test.describe("klavye", () => {
 
     await page.keyboard.press("t");
     await expect(durum(page)).toHaveText(
-      "Elif Avcı dersi alındı. Yeşil saate basın: Sal 5, Sal 6, Çar 5…",
+      /^Elif Avcı dersi alındı\. Yeşil saate basın: Sal 5, Sal 6, Çar 5… · HK, \S+: yer değişir, sorar$/,
     );
     await expect(cubuk(page)).toContainText("← → saat · Ctrl+← → uygun saat · ↑ ↓ gün");
     // Ders eldeyken satır değişmez: aşağı ok sonraki gündür, Ctrl ile yan ok uygun saate atlar.
@@ -489,8 +489,7 @@ test.describe("klavye", () => {
     await page.keyboard.press("PageUp");
     await expect(durum(page)).toHaveText("Konamaz: Ayşe Uçar o gün kapalı.");
     // Her Enter duyulur: aynı cümle de yeniden yazılır.
-    const ret =
-      "Bırakılamadı, ders hâlâ elinizde: Ayşe Uçar, Salı 1. saatte kapalı. Başka saat seçin ya da Esc’ye basın.";
+    const ret = "Bırakılamadı, ders hâlâ elinizde: Ayşe Uçar, Salı 1. saatte kapalı.";
     await page.keyboard.press("Enter");
     await expect(durum(page)).toHaveText(ret);
     const ilk = await durum(page).evaluate((e) => e.textContent);

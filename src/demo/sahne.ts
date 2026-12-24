@@ -30,6 +30,8 @@ export interface Sahne {
   tutulanGun: number;
   /** İşaretçiyle sürükleme sürüyor. */
   surukleniyor: boolean;
+  /** Eldeki ders sürüklenip konamadı: yeni saatine basılması bekleniyor. */
+  suruklendi: boolean;
   /** Izgarada görünen ilk gün ve kaç gün göründüğü (haftada 6, yarım haftada 3, "Gün"de 1). */
   ilkGun: number;
   gunAdedi: number;
@@ -37,6 +39,8 @@ export interface Sahne {
   kip: Kip;
   /** Bildirimin süre sayacı. */
   bildirimSayaci: number;
+  /** Şeritte geçici duran sözün süre sayacı. */
+  sozSayaci: number;
 }
 
 /** Sahnedeki ögelerin veri nitelikleri ("data-…"). */
@@ -111,10 +115,12 @@ export function sahneKur(kok: HTMLElement, durum: Durum, izle: HaftaIzleyici): S
     evetse: null,
     tutulanGun: 0,
     surukleniyor: false,
+    suruklendi: false,
     ilkGun: 0,
     gunAdedi: 3,
     kip: window.matchMedia("(pointer: coarse)").matches ? "dokunma" : "fare",
     bildirimSayaci: 0,
+    sozSayaci: 0,
   };
 }
 

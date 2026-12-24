@@ -8,7 +8,7 @@ import type { Ders, Durum } from "./cekirdek/tipler";
 import { bosBaslangiclar, bosNeden } from "./cekirdek/uygun";
 import { TELEFON_OGRETMENI } from "./cekirdek/veri";
 import { ciz, gozleriCiz } from "./ciz";
-import { bildir, bildirimiKapat, cubuguTazele, cubukYaz, duyur } from "./cubuk";
+import { bildir, bildirimiKapat, cubuguTazele, cubukYaz, duyur, gecerkenYaz } from "./cubuk";
 import { gunuGoster } from "./gunler";
 import { hedefiBoya, hedefiSil, kuralVurgula } from "./hedef";
 import { darMi, durakYap, type Goz, gozBul, gunGorunur, type Sahne } from "./sahne";
@@ -26,6 +26,7 @@ function birakildi(sahne: Sahne): void {
   hedefiSil(sahne);
   sahne.tutulan = null;
   sahne.secili = null;
+  sahne.suruklendi = false;
   sahne.kok.removeAttribute("data-tutuyor");
   for (const { oge } of sahne.gozler) {
     oge.removeAttribute("data-isaret");
@@ -55,25 +56,35 @@ function isaretleriKoy(sahne: Sahne, ders: Ders): void {
   }
 }
 
-/** Dersi alınca şeritte yazan: görünen yeşil saatler, öteki günlerdekiler ya da boş saatlerin neden almadığı. */
+/** Görünen günlerdeki sarı işaretler, satırdaki sırasıyla ve birer kez. */
+const sariIsaretler = (sahne: Sahne): string[] => [
+  ...new Set(
+    sahne.gozler
+      .filter((g) => gunGorunur(sahne, g.yer.gun))
+      .flatMap(({ oge }) => oge.dataset.harf ?? []),
+  ),
+];
+
+/** Dersi alınca şeritte yazan: görünen yeşil saatler, öteki günlerdekiler ya da boş saatlerin neden almadığı;
+ * sonunda sarı işaretlerin anlamı. */
 function alindiSozu(sahne: Sahne, ders: Ders): string {
   const { simdi } = sahne.gecmis;
   const yerler = bosBaslangiclar(simdi, ders.id);
   const gorunen = yerler.filter((yer) => gunGorunur(sahne, yer.gun));
+  const ek = uygulama.isaretEki(sariIsaretler(sahne));
   if (gorunen.length > 0) {
-    return uygulama.yesil(sahne.kip, gorunen);
+    return `${uygulama.yesil(sahne.kip, gorunen)}${ek}`;
   }
   if (yerler.length > 0) {
-    return uygulama.otekiGunler(yerler);
+    return `${uygulama.otekiGunler(yerler)}${ek}`;
   }
   const gunler = Array.from({ length: simdi.gunSayisi }, (_, gun) => gun);
-  return uygulama.yerYok(
-    bosNeden(
-      simdi,
-      ders.id,
-      gunler.filter((gun) => gunGorunur(sahne, gun)),
-    ),
+  const neden = bosNeden(
+    simdi,
+    ders.id,
+    gunler.filter((gun) => gunGorunur(sahne, gun)),
   );
+  return `${uygulama.yerYok(ders, neden)}${ek}`;
 }
 
 function alindiYaz(sahne: Sahne, ders: Ders): void {
@@ -144,7 +155,7 @@ export function hedefle(sahne: Sahne, goz: Goz | null): void {
   }
   hedefiSil(sahne);
   if (goz?.sinif !== ders.sinif.id) {
-    cubukYaz(sahne, uygulama.satirDisi(ders.sinif.ad), "uyari");
+    cubukYaz(sahne, uygulama.satirDisi(ders.sinif.ad), "engel");
     return;
   }
   sahne.hedef = goz;
@@ -220,11 +231,17 @@ function takasSor(sahne: Sahne, ders: Ders, sonuc: Extract<Konan, { tur: "takas"
 
 /** Konamadı: ders elde kalır; neden şeritte yazar. */
 function reddet(sahne: Sahne, goz: Goz, ders: Ders, sonuc: Engelli): void {
+  sahne.suruklendi = sahne.surukleniyor;
   sahne.surukleniyor = false;
   cubuguTazele(sahne);
   hedefle(sahne, goz);
-  hedefSozu(sahne, ders, sonuc);
-  duyur(sahne, uygulama.retBildirimi(uygulama.ret(sonuc), sahne.kip));
+  if (sahne.suruklendi) {
+    // Fare artık başka yerdedir: neden, işaretlerin anlamıyla birlikte (uygulamadaki gibi) sarı yazar.
+    cubukYaz(sahne, `${uygulama.ret(sonuc)}${uygulama.isaretEki(sariIsaretler(sahne))}`, "uyari");
+  } else {
+    hedefSozu(sahne, ders, sonuc);
+  }
+  duyur(sahne, uygulama.retBildirimi(uygulama.ret(sonuc)));
 }
 
 /** Dersin satırı dışına bırakıldı; tıklayarak taşırken ders elde kalır, sürüklenen yerine döner. */
@@ -235,7 +252,7 @@ function satirDisi(sahne: Sahne, ders: Ders, baskaSatir: boolean): void {
   }
   if (baskaSatir) {
     const soz = uygulama.satirDisi(ders.sinif.ad);
-    bildir(sahne, soz);
+    gecerkenYaz(sahne, soz);
     duyur(sahne, soz);
   }
 }

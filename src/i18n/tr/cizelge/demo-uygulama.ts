@@ -56,20 +56,24 @@ function engelSozu(neden: Engel): string {
 }
 
 /** Boş görünen saatler neden almıyor. */
-function bosSozu(neden: BosNeden | null): string {
+function bosSozu({ ogretmen }: Ders, neden: BosNeden | null): string {
   switch (neden) {
     case null:
-      return "Bu dersin gidebileceği boş saat yok.";
+      return "Bu dersin gidebileceği boş saat yok";
     case "derste":
-      return "Boş görünen saatlerde öğretmenin dersi var.";
+      return `${ogretmen.ad} boş görünen saatlerde başka sınıfta`;
     case "gelmiyor":
-      return "Öğretmen boş görünen saatlerde gelmiyor.";
+      return `${ogretmen.ad} boş görünen saatlerde gelmiyor`;
     case "sigmaz":
-      return "2 saatlik ders güne sığmıyor.";
+      return "2 saatlik ders güne sığmıyor";
     default:
-      return `${engelSozu(neden)}.`;
+      return engelSozu(neden);
   }
 }
+
+/** Satırdaki sarı işaretler ne demek: "HK, ⇄: yer değişir, sorar". */
+const isaretEki = (harfler: readonly string[]): string =>
+  harfler.length > 0 ? ` · ${harfler.slice(0, 2).join(", ")}: yer değişir, sorar` : "";
 
 /** En çok üç saat adıyla: "Çar 3, Per 5, Per 6…". */
 const saatListesi = (yerler: readonly Yer[]): string =>
@@ -78,35 +82,30 @@ const saatListesi = (yerler: readonly Yer[]): string =>
     .map(({ gun, saat }) => `${gunlerKisa[gun] ?? ""} ${saat + 1}`)
     .join(", ")}${yerler.length > 3 ? "…" : ""}`;
 
-/** Geri alınan ya da yeniden yapılan adımın adı. */
+const sabitAdimi = (saat: number, sabit: boolean): string =>
+  sabit ? `${saat} saat sabitlendi` : `${saat} saatin sabitlemesi kaldırıldı`;
+
+/** Geri alınca ne olduğu. */
 function geriAlindi(adim: Adim): string {
-  const [ilk] = adim.tur === "dizildi" ? [] : adim.dersler;
   if (adim.tur === "dizildi") {
     return `${adim.saat} saat haftadan çıktı`;
   }
+  const [ilk, ikinci] = adim.dersler;
   if (adim.tur === "tasindi") {
-    const tek = adim.dersler.length === 1 && ilk;
-    return `${tek ? kodluAd(ilk) : `${adim.dersler.length * 2} saat`} eski yerine döndü`;
+    return ilk && !ikinci ? `${kodluAd(ilk)} eski yerine döndü` : "Dersler eski yerine döndü";
   }
-  return `Geri alındı: ${sabitAdimi(adim)}`;
+  return sabitAdimi(adim.dersler.length * 2, adim.tur === "cozuldu");
 }
-
-const sabitAdimi = ({ tur, dersler }: Exclude<Adim, { tur: "dizildi" }>): string => {
-  const saat = dersler.length * 2;
-  return tur === "sabitlendi" ? `${saat} saat sabitlendi` : `${saat} saatin sabitlemesi kaldırıldı`;
-};
 
 function ileriAlindi(adim: Adim): string {
   if (adim.tur === "dizildi") {
     return `İleri alındı: ${adim.saat} saat dizildi`;
   }
+  const [ilk, ikinci] = adim.dersler;
   if (adim.tur === "tasindi") {
-    const [ilk, ikinci] = adim.dersler;
-    return ilk && !ikinci
-      ? `İleri alındı: ${kodluAd(ilk)} taşındı`
-      : `İleri alındı: ${adim.dersler.length * 2} saatin yeri değişti`;
+    return `İleri alındı: ${ilk && !ikinci ? `${kodluAd(ilk)} taşındı` : "dersler yer değiştirdi"}`;
   }
-  return `İleri alındı: ${sabitAdimi(adim)}`;
+  return `İleri alındı: ${sabitAdimi(adim.dersler.length * 2, adim.tur === "sabitlendi")}`;
 }
 
 const takasOlacak = (ders: Ders, obur: Ders): string =>
@@ -120,14 +119,7 @@ export const uygulama = {
   geriAl: "Geri al",
   ileriAl: "İleri al",
   ayarlar: "Ayarlar ve yardım",
-  sekmeler: [
-    { simge: "program", ad: "Program" },
-    { simge: "bugun", ad: "Bugün" },
-    { simge: "ogretmenler", ad: "Öğretmenler" },
-    { simge: "siniflar", ad: "Sınıflar" },
-    { simge: "yazdir", ad: "Yazdır ve gönder" },
-    { simge: "okul", ad: "Okul" },
-  ] as const,
+  sekmeler: ["Program", "Bugün", "Öğretmenler", "Sınıflar", "Yazdır ve gönder", "Okul"],
   ogretmen: "Öğretmen",
   sinif: "Sınıf",
   diz: "Programı diz",
@@ -148,9 +140,9 @@ export const uygulama = {
     `${kodluAd(ders)}${ders.yer ? ` (${dersYeri(ders.yer)})` : ""} alındı. ${KLAVYE_YOLU}`,
   yesil: (kip: Kip, yerler: readonly Yer[]): string =>
     `Yeşil saate ${kip === "dokunma" ? "dokunun" : "basın"}: ${saatListesi(yerler)}`,
-  otekiGunler: (yerler: readonly Yer[]): string =>
-    `Uygun saatler öteki günlerde: ${saatListesi(yerler)}`,
+  otekiGunler: (yerler: readonly Yer[]): string => `Uygun: ${saatListesi(yerler)}`,
   yerYok: bosSozu,
+  isaretEki,
   sabitlenmis: (ders: Ders): string => `${kodluAd(ders)} sabitlenmiş, yerinden oynamaz.`,
   /** Tıklayarak ve klavyeyle taşırken cevabın başında hangi saat olduğu yazar. */
   yerdeki: (yer: Yer, soz: string): string => `${dersYeri(yer)}: ${soz}`,
@@ -163,12 +155,8 @@ export const uygulama = {
   /** Dar çubukta: "Takas olmaz: {sebep}". */
   kisaRet: ({ neden, gecemeyen }: Ret): string =>
     `${gecemeyen ? "Takas olmaz: " : ""}${engelSozu(neden)}`,
-  retBildirimi: (neden: string, kip: Kip): string =>
-    `Bırakılamadı, ders hâlâ elinizde: ${neden}. ${
-      kip === "dokunma"
-        ? "Başka saat seçin ya da Vazgeç’e dokunun."
-        : "Başka saat seçin ya da Esc’ye basın."
-    }`,
+  /** Yalnız ekran okuyucuya: şeritte nedenin kendisi yazar. */
+  retBildirimi: (neden: string): string => `Bırakılamadı, ders hâlâ elinizde: ${neden}.`,
   takasOlacak,
   soru: {
     baslik: "Dersler yer değiştirsin mi?",
