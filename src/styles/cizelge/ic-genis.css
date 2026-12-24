@@ -41,7 +41,8 @@
     display: none;
   }
 
-  /* ---------------------------------------------- Özellikler: her bölüm kendi içinde sütunlu */
+  /* ---------------------------------------------- Özellikler: her bölüm kendi içinde sütunlu (okuma sırası
+     bölüm bölüm aşağı); madde, tablo, açılır kutu ve görüntü sütunlar arasında yarılmaz. */
   body.genis .as-akis .ic-ozellikler > section {
     display: block;
     columns: 35rem;
@@ -54,10 +55,12 @@
 
   body.genis .as-akis .ic-ozellikler > section > h2 {
     column-span: all;
-    margin-block-end: var(--as-bosluk-4);
   }
 
-  /* Tablo (başlığıyla), açılır kutu, görüntü ve madde sütunlar arasında yarılmaz; İndir'de not da. */
+  body.genis .ic-ozellikler :is(p, li) {
+    max-width: 40rem;
+  }
+
   body.genis .ic-ozellikler h3 {
     break-after: avoid;
   }
@@ -68,15 +71,15 @@
     break-inside: avoid;
   }
 
-  /* ---------------------------------------------- İndir ve Yenilikler: on iki sütunlu ızgara */
-  body.genis :is(.ic-indir, .ic-yenilikler) {
+  /* ---------------------------------------------- İndir: on iki sütunlu ızgara */
+  body.genis .ic-indir {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     align-items: start;
     gap: var(--as-bosluk-7);
   }
 
-  body.genis .as-akis div:is(.ic-indir, .ic-yenilikler) > * {
+  body.genis .as-akis div.ic-indir > * {
     grid-column: 1 / -1;
   }
 
@@ -106,22 +109,14 @@
     column-span: all;
   }
 
-  /* Yenilikler: üç sürüm yan yana, kartlar aynı boyda; uzun olanı iki sütun. */
-  body.genis .ic-yenilikler {
-    align-items: stretch;
-  }
-
-  body.genis .ic-yenilikler > #\37-0 {
-    grid-column: span 6;
-  }
-
-  body.genis .ic-yenilikler > :is(#\36-0, #\35-0) {
-    grid-column: span 3;
-  }
-
-  body.genis .as-akis .ic-yenilikler > #\37-0 ul {
-    columns: 2;
+  /* ---------------------------------------------- Yenilikler: sürümler üç sütunda akar. */
+  body.genis .as-akis .ic-yenilikler {
+    columns: 3;
     column-gap: var(--as-bosluk-6);
+  }
+
+  body.genis .as-akis .ic-yenilikler > section:nth-child(n) {
+    margin-block-end: var(--as-bosluk-6);
   }
 
   body.genis .ic-yenilikler li {
@@ -170,7 +165,7 @@
   }
 
   body.genis .ic-lisans #yaz form > :not(.as-alan) {
-    grid-column: 1 / -1;
+    grid-column: span 2;
   }
 
   body.genis .ic-lisans #yaz form > .as-alan:has(textarea) {

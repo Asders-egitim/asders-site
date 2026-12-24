@@ -21,6 +21,10 @@ main .as-bolum.ustsuz {
   margin: 0;
 }
 
+.kartlar > li {
+  max-width: 40rem;
+}
+
 /* Kart başlığı (h3 ya da betiksiz hâlin kutu başlığı): bölüm başlığı değil; araç yazısıyla. */
 .kart-basligi {
   font-family: var(--as-yazi-arac);

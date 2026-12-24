@@ -13,7 +13,15 @@ const t = ceviri(dil).kunye;
 ---
 
 <Taban dil={dil} yol="kunye/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <SayfaBasi baslik={t.baslik} giris={t.not} />
+  <SayfaBasi baslik={t.baslik} giris={t.not}>
+    <div class="as-kagit as-yigin" slot="yan">
+      <h2 class="kart-basligi">{t.ulasBaslik}</h2>
+      <Yollar dil={dil} />
+      <div class="as-dugmeler">
+        <a class="as-dugme as-dugme--birincil" href={`/${dil}/iletisim/`}>{t.ulasDugme}</a>
+      </div>
+    </div>
+  </SayfaBasi>
   <section class="as-bolum ustsuz">
     <div class="as-sayfa">
       <h2 class="as-gorunmez">{t.ayrintiBasligi}</h2>
@@ -33,13 +41,6 @@ const t = ceviri(dil).kunye;
               <dd><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></dd>
             </div>
           </dl>
-        </div>
-        <div class="as-kagit as-yigin">
-          <h3 class="kart-basligi">{t.ulasBaslik}</h3>
-          <Yollar dil={dil} />
-          <div class="as-dugmeler">
-            <a class="as-dugme as-dugme--birincil" href={`/${dil}/iletisim/`}>{t.ulasDugme}</a>
-          </div>
         </div>
         <div class="as-kagit as-yigin">
           <h3 class="kart-basligi">{t.ilgiliBaslik}</h3>

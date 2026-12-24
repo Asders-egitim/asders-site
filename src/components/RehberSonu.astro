@@ -1,5 +1,5 @@
 ---
-// Rehber yazılarının sonundaki ortak çağrı: ürünün bu işi nasıl yaptığı tek cümleyle; önce canlı örnek, sonra
+// Rehber yazılarının ortak çağrısı (sayfa başının sağında): ürünün bu işi nasıl yaptığı tek cümleyle; önce canlı örnek, sonra
 // uygulama (dokunmatikte "Bağlantıyı kendinize gönderin") ve deneme süresinin ne zaman başladığı.
 import { ceviri } from "../i18n";
 import { cizelge, type Dil } from "../lib/site";
@@ -12,7 +12,7 @@ interface Props {
 const { dil } = Astro.props;
 const t = ceviri(dil).cizelge;
 ---
-<div class="as-kagit as-kagit--duz as-yigin urun--cizelge rehber-sonu">
+<div class="as-kagit as-yigin urun--cizelge">
   <p class="as-giris">{t.rehberSonu.cumle}</p>
   <div class="ic-dene">
     <div class="as-dugmeler">
@@ -22,10 +22,3 @@ const t = ceviri(dil).cizelge;
     <p>{t.sureNotu}</p>
   </div>
 </div>
-
-<style>
-  .rehber-sonu {
-    margin-block: var(--as-bosluk-6) var(--as-bosluk-5);
-    border-top: 4px solid var(--as-vurgu);
-  }
-</style>

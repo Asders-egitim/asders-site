@@ -17,22 +17,23 @@ const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
 ---
 
 <Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={aciklama}>
-  <SayfaBasi baslik={t.baslik} giris={t.ozet} />
+  <SayfaBasi baslik={t.baslik} giris={t.ozet}>
+    <div class="as-kagit as-yigin" slot="yan">
+      <nav aria-label={sayfa.icindekiler}>
+        <ul class="bag-listesi icindekiler-iki">
+          {bolumler.map((b) => (
+            <li><a class="as-baglanti--tek" href={`#${b.kimlik}`}>{b.baslik}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <p>{sayfa.soru}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></p>
+      <p class="as-soluk">{t.tarih}</p>
+    </div>
+  </SayfaBasi>
   <section class="as-bolum ustsuz">
     <div class="as-sayfa">
       <h2 class="as-gorunmez">{sayfa.bolumlerBasligi}</h2>
       <div class="gizlilik">
-        <div class="as-kagit as-yigin">
-          <nav aria-label={sayfa.icindekiler}>
-            <ul class="bag-listesi">
-              {bolumler.map((b) => (
-                <li><a class="as-baglanti--tek" href={`#${b.kimlik}`}>{b.baslik}</a></li>
-              ))}
-            </ul>
-          </nav>
-          <p>{sayfa.soru}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></p>
-          <p class="as-soluk">{t.tarih}</p>
-        </div>
         {bolumler.map((b) => (
           <div class="as-kagit as-yigin" id={b.kimlik}>
             <h3 class="kart-basligi">{b.baslik}</h3>
@@ -59,5 +60,10 @@ const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
   p,
   li {
     overflow-wrap: break-word;
+  }
+
+  .icindekiler-iki {
+    columns: 16rem 2;
+    column-gap: var(--as-bosluk-5);
   }
 </style>

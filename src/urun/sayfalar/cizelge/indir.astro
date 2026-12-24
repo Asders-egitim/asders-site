@@ -39,12 +39,10 @@ const bolumler = [
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/indir/" baslik={i.seoBaslik} aciklama={i.seoAciklama}>
   <SayfaBasi baslik={i.baslik} giris={i.giris}>
+    {!yayimda && <Not class="ic-bekliyor">{sirada(i.bekliyor)}</Not>}
+    <p class="ic-cihaz" data-cihaz="mac" hidden>{i.cihaz.mac}</p>
+    <p class="ic-cihaz" data-cihaz="telefon" hidden>{i.cihaz.telefon}</p>
     <Fragment slot="yan">
-      {!yayimda && <Not class="ic-bekliyor">{sirada(i.bekliyor)}</Not>}
-      <p class="ic-cihaz" data-cihaz="mac" hidden>{i.cihaz.mac}</p>
-      <p class="ic-cihaz" data-cihaz="telefon" hidden>{i.cihaz.telefon}</p>
-    </Fragment>
-    <Fragment slot="alt">
       <div class="ic-yollar">
         <div class="as-yigin as-hat">
           <h2>
@@ -67,6 +65,8 @@ const bolumler = [
           }
         </div>
       </div>
+    </Fragment>
+    <Fragment slot="alt">
       <nav class="ic-atla" id="atla" aria-label={i.atla.etiket}>
         <ul>{i.atla.baglar.map((b) => (<li><a href={b.yol}>{b.ad}</a></li>))}</ul>
       </nav>

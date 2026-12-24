@@ -20,7 +20,9 @@ const { maddeler } = Astro.props;
 </ul>
 
 <style>
+  /* Dar sütunda yedi kart 4 + 3 dizilir: son sıra da satırı doldurur. */
   .satirlar li {
+    flex-basis: 20rem;
     display: grid;
     align-content: start;
     gap: var(--as-bosluk-3);

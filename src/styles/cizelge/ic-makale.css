@@ -78,7 +78,40 @@
 
 @media (min-width: 96rem) {
   body.genis .ic-makale {
-    grid-template-columns: minmax(0, 1fr) 20rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  body.genis .ic-makale > .as-icindekiler {
+    grid-area: 1 / 1;
+  }
+
+  body.genis .ic-makale > .as-icindekiler ul {
+    columns: 22rem;
+  }
+
+  body.genis .ic-makale > .ic-makale__metin {
+    grid-area: 2 / 1;
+  }
+
+  /* Öbür yazılar yazının altında yan yana. */
+  body.genis .ic-makale > .ic-makale__yan {
+    grid-area: 3 / 1;
+  }
+
+  body.genis .ic-makale .ic-obur {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--as-bosluk-5);
+  }
+
+  body.genis .ic-makale .ic-obur > li {
+    max-width: none;
+    margin: 0;
+  }
+
+  body.genis .ic-makale .ic-obur p {
+    max-width: 40rem;
   }
 
   body.genis .ic-makale .ic-yazi__giris > * {
@@ -95,18 +128,17 @@
     column-gap: var(--as-bosluk-7);
   }
 
-  /* Adımlar yan yana: her biri ince çizgiyle ayrılır (kutu yok), son sıradakiler satırı doldurur. */
+  /* Adımlar üç sütunda akar; her biri ince çizgiyle ayrılır (kutu yok), bir adım bölünmez. */
   body.genis .ic-makale .ic-yazi__bolumler {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--as-bosluk-6) var(--as-bosluk-7);
+    columns: 30rem 3;
+    column-gap: var(--as-bosluk-6);
   }
 
   body.genis .ic-makale .ic-yazi__bolum {
-    flex: 1 1 27rem;
-    min-width: 0;
-    padding-top: var(--as-bosluk-6);
+    margin-block: 0 var(--as-bosluk-6);
+    padding-top: var(--as-bosluk-5);
     border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
+    break-inside: avoid;
   }
 
   body.genis .ic-makale .ic-kutu {

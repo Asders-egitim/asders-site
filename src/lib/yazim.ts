@@ -1,7 +1,7 @@
-// Satır sonunda bölünmemesi gereken sözler (saf): derlenmiş HTML'in okunan düz yazısına paketin yazım düzeni
-// uygulanır ("e-posta" tireden, sayı biriminden kopmaz). Nitelikler, <head>, betik, stil ve kod aynen kalır.
-// Bağlantı, düğme, etiket, seçenek ve soru satırı da aynen kalır: adları kısa sözlerdir ve birebir okunur.
-import { yazimDuzelt } from "@asders/tarz/metin/yazim";
+// Satır sonunda bölünmemesi gereken sözler (saf): derlenmiş HTML'in okunan düz yazısında "e-posta" tireden
+// (görünmez bağlayıcı U+2060; paketin metin/yazim yolu), sayı biriminden (bölünmez boşluk) kopmaz. Nitelikler,
+// <head>, betik, stil ve kod aynen kalır. Bağlantı, düğme, etiket, seçenek ve soru satırı da aynen kalır: adları
+// kısa sözlerdir ve birebir okunur.
 
 /** Etiket (tırnak içindeki ">" etiketi bitirmez) ya da yorum. */
 const ETIKET = /(<!--[\s\S]*?-->|<(?:[^<>"']|"[^"]*"|'[^']*')+>)/;
@@ -20,9 +20,11 @@ const DOKUNULMAZ = new Set([
   "summary",
 ]);
 
-/** "12. sınıf" gibi sıra sayısı da sözünden kopmaz (paket yalnız rakamla biten sayıyı bağlar). */
+/** Sayıdan ("7.0", "12." de) sonraki boşluk ve "e-posta"nın tiresi. */
 const duzelt = (metin: string): string =>
-  yazimDuzelt(metin).replace(/(\d\.) (?=sınıf|ders|saat)/g, "$1\u00a0");
+  metin
+    .replace(/(?<=\d\.?) (?=\p{L})/gu, "\u00a0")
+    .replace(/(?<!\p{L})([Ee])-(?=posta)/gu, "$1-\u2060");
 
 export function htmlYazimi(html: string): string {
   let kapali = 0;

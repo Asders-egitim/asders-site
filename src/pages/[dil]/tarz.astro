@@ -14,16 +14,24 @@ const t = ceviri(dil).tarz;
 ---
 
 <Taban dil={dil} yol="tarz/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <SayfaBasi baslik={t.baslik} giris={t.giris} />
+  <SayfaBasi baslik={t.baslik} giris={t.giris}>
+    <div class="as-kagit as-yigin" id="gorunum" slot="yan">
+      <h2 class="kart-basligi">{t.gorunumBasligi}</h2>
+      {
+        t.gorunum.map((m) => (
+          <div>
+            <h3>{m.baslik}</h3>
+            <p>{m.cumle}</p>
+          </div>
+        ))
+      }
+    </div>
+  </SayfaBasi>
   <div class="as-akis">
     <div class="as-sayfa">
       <section class="as-yigin" id="ilkeler">
         <h2>{t.ilkelerBasligi}</h2>
         <Satirlar maddeler={tarz.ilkeler} />
-      </section>
-      <section class="as-yigin" id="gorunum">
-        <h2>{t.gorunumBasligi}</h2>
-        <Satirlar maddeler={t.gorunum} />
       </section>
     </div>
   </div>

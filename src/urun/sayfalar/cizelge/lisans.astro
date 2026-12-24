@@ -34,18 +34,17 @@ const baglar = [
       <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#yaz">{l.yazinDugme}</a>
       <TarayicidaAc dil={dil} aciklamali />
     </div>
+    <section id="deneme" class="as-kagit as-yigin" slot="yan">
+      <h2>{l.deneme.baslik}</h2>
+      <p>{l.deneme.metin}</p>
+      <p>{l.deneme.ipucu}</p>
+    </section>
   </SayfaBasi>
 
   <div class="as-akis">
     <div class="as-sayfa as-yanli">
       <Icindekiler kimlik="icindekiler" baglar={baglar} class="ic-yalniz-genis" />
       <div class="ic-yanli__metin ic-lisans">
-      <section id="deneme" class="as-yigin">
-        <h2>{l.deneme.baslik}</h2>
-        <p>{l.deneme.metin}</p>
-        <p>{l.deneme.ipucu}</p>
-      </section>
-
       <section id="sure-bitince" class="as-yigin">
         <h2>{l.bitince.baslik}</h2>
         <p>{l.bitince.giris}</p>

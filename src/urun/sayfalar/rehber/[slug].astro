@@ -71,6 +71,7 @@ const ld = {
         <time datetime={tarih.toISOString().slice(0, 10)}>{gunAdi(tarih)}</time>
       </p>
       <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
+      <RehberSonu dil={dil} slot="yan" />
     </SayfaBasi>
     <div class="as-akis">
       <div class="as-sayfa ic-makale">
@@ -85,7 +86,6 @@ const ld = {
           </div>
         </div>
         <div class="ic-makale__yan">
-          <RehberSonu dil={dil} />
           <section class="as-yigin">
             <h2>{r.obur}</h2>
             <ul class="ic-obur">

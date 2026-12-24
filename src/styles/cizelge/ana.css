@@ -91,6 +91,11 @@
     gap: var(--as-bosluk-6);
     align-items: end;
   }
+
+  /* Giriş iki satırda kalsın (gövde boyu): 1366×657'de "Programı diz" ve gün başlıkları görünür. */
+  .ana-ilk .as-giris {
+    font-size: var(--as-boy-3);
+  }
 }
 
 /* En geniş ekranda üç sütun: başlık, söz, deneme ve düğme yan yana. */

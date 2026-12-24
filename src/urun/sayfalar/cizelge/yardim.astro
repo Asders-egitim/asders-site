@@ -21,11 +21,13 @@ const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/yardim/" baslik={y.seoBaslik} aciklama={y.seoAciklama} jsonLdVeri={sssSemasi(yardimSorulari)}>
   <SayfaBasi baslik={y.baslik} giris={y.giris}>
-    <div class="ic-suz as-alan" data-suz-kabi hidden>
-      <label for="suz">{y.suz.etiket}</label>
-      <input class="as-girdi" type="search" id="suz" autocomplete="off" data-suz />
-    </div>
-    <p role="status" class="ic-suz-durum" data-suz-durum data-bulundu={y.suz.bulundu} data-yok={y.suz.yok}></p>
+    <Fragment slot="yan">
+      <div class="ic-suz as-alan" data-suz-kabi hidden>
+        <label for="suz">{y.suz.etiket}</label>
+        <input class="as-girdi" type="search" id="suz" autocomplete="off" data-suz />
+      </div>
+      <p role="status" class="ic-suz-durum" data-suz-durum data-bulundu={y.suz.bulundu} data-yok={y.suz.yok}></p>
+    </Fragment>
   </SayfaBasi>
   <div class="as-akis">
     <div class="as-sayfa as-yanli">
