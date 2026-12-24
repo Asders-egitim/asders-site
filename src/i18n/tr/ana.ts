@@ -4,9 +4,9 @@
 export const ana = {
   seoBaslik: "Okullar, kurslar ve dershaneler için yazılım",
   seoAciklama:
-    "ASDers, okullar, kurslar ve dershaneler için yazılım yapar. İlk ürünü ASDers Çizelge haftalık ders programını dizer; örneğini sayfada deneyebilirsiniz.",
+    "ASDers okullara, kurslara ve dershanelere yazılım yapar. İlk ürünü ASDers Çizelge haftalık ders programını dizer; örneğini sayfada deneyebilirsiniz.",
   /** Markanın tek tanıtım cümlesi; ana sayfada bir kez yazar. */
-  tanitim: "ASDers, okullar, kurslar ve dershaneler için yazılım yapar.",
+  tanitim: "ASDers okullara, kurslara ve dershanelere yazılım yapar.",
   urunler: {
     baslik: "Ürünler",
     /** Ürün yayımlanana kadar, eylemin yanında; sayfada bir kez. */

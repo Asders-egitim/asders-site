@@ -16,7 +16,7 @@ export const cerceve = {
   },
   altBilgi: {
     etiket: "Alt bilgi",
-    imza: "ASDers, okullar, kurslar ve dershaneler için yazılım yapar.",
+    imza: "ASDers okullara, kurslara ve dershanelere yazılım yapar.",
     urunler: "Ürünler",
     // Ürün yayımlanana kadar ürün sütununda yalnız bu söz durur, bağlantısız.
     urunSozu: "ASDers Çizelge: haftalık ders programı",

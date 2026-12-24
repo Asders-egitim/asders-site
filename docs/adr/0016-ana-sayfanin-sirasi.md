@@ -14,7 +14,7 @@ tanıtmıyor, ürünler altta liste olarak duruyordu. Önceki sözü de geçerli
 
 ### Sıra
 
-1. **Tanıtım:** tek cümle, "ASDers, okullar, kurslar ve dershaneler için yazılım yapar." Düğme, süs ve kurucu satırı yok.
+1. **Tanıtım:** tek cümle, "ASDers okullara, kurslara ve dershanelere yazılım yapar." Düğme, süs ve kurucu satırı yok.
 2. **Ürünler**, hemen altında, ziyaretçinin yana kaydırdığı şeritte (@asders/tarz `Serit`): "ASDers Çizelge" (canlı sahne,
    ADR 0014) ve "Sırada" (iki yazılım, iki renk alanında; yalnız adı ve "Hazırlanıyor", ekran çizilmez).
 3. **Biz kimiz:** iki kurucu, ad ve görev, en çok bir cümle.

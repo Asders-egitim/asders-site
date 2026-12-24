@@ -154,7 +154,7 @@ test("ana sayfa: tek eylem Açılınca haber verin; ürünün görüntüsü değ
     "href",
     "/tr/iletisim/",
   );
-  await expect(page.getByText(/dershaneler için yazılım yapar/)).toHaveCount(1);
+  await expect(page.getByText(/dershanelere yazılım yapar/)).toHaveCount(1);
   // Renkli şerit yok; yazılı görünüm düğmesi alttadır.
   await expect(page.locator(".as-mozaik")).toBeHidden();
   await expect(page.locator("[data-tema-dugmesi]")).toHaveCount(1);
