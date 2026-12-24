@@ -24,8 +24,8 @@ const MARKA = {
   en: { acik: ["", "contact/"], kapali: ["legal-notice/", "privacy/"] },
   de: { acik: ["", "kontakt/"], kapali: ["impressum/", "datenschutz/"] },
 };
-/** Bugün yalnız Türkçe olanlar (site.config.json `cizelgeDilleri`). */
-const URUN = /^tr\/(cizelge|rehber)\//;
+/** Yalnız Türkçe olanlar: rehber (ADR 0018). */
+const REHBER = /^tr\/rehber\//;
 
 function esik(anahtar: string): number {
   const metin = readFileSync(join(KOK, ".kapi-esikler.toml"), "utf8");
@@ -148,7 +148,7 @@ function denetle(DIST: string) {
         const kanonik = etiketler(html, "link").find((l) => l.rel === "canonical")?.href;
         expect(kanonik, "canonical yok").toBe(`${ORIGIN}/${ad}`);
         const alt = karsiliklar(html);
-        const diller = URUN.test(ad) ? ["tr"] : site.diller;
+        const diller = REHBER.test(ad) ? ["tr"] : site.diller;
         expect(alt.map((l) => l.hreflang)).toEqual([...diller, "x-default"]);
         const ingilizce = alt.find((l) => l.hreflang === "en")?.href ?? kanonik;
         const ana = /^[a-z]{2}\/$/.test(ad);

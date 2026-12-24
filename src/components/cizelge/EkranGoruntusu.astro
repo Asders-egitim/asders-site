@@ -20,6 +20,8 @@ interface Props {
   oncelikli?: boolean;
   /** Altına "adlar örnektir" notu; sayfada bir kez. */
   not?: boolean;
+  /** Görüntüler sayfanın dilinde değilse bunu söyleyen not; sayfada bir kez (Türkçede yoktur). */
+  dilNotu?: boolean;
   /** Görsel altı yazısı basılmaz: sözü çevresi söylüyor. */
   altyazisiz?: boolean;
   /** Küçük önizleme: çerçevenin genişliğine sığar (1:1 değil); okumak için "Büyüt". */
@@ -36,12 +38,13 @@ interface Props {
 
 const { dil, ad, oncelikli = false, not = false, altyazisiz = false, kucuk = false } = Astro.props;
 const { dolu = false, adim = false, tam: butun = false, kisaAd } = Astro.props;
-const { sahneler, ortakNot, yanCevir } = urunSozleri(dil).gorseller;
+const { sahneler, ortakNot, yanCevir, pencere, ...sozler } = urunSozleri(dil).gorseller;
 const sahne = sahneler[ad];
+const yaziDili = Astro.props.dilNotu ? sozler.dilNotu : undefined;
 
 const { temalar, ...tam } = await buyukGoruntu(ad);
 const ipucu = tam.width > tam.height ? { kaydirSozu: yanCevir } : {};
-const buyuk = { ...tam, ...ipucu, alt: sahne.buyukAlt };
+const buyuk = { ...tam, ...pencere, ...ipucu, alt: sahne.buyukAlt, yerel: dil };
 ---
 <div class:list={["ekran", { "ekran--kucuk": kucuk, "ekran--dolu": dolu, "ekran--adim": adim, "ekran--tam": butun && !kucuk }]} data-sahne={ad} {...temalar}>
   <div class="ekran__resim">
@@ -57,7 +60,8 @@ const buyuk = { ...tam, ...ipucu, alt: sahne.buyukAlt };
       </p>
     )
   }
-  <Buyut {...buyuk} ad={kisaAd ?? sahne.ad} gercekBoy="Büyüt" />
+  {yaziDili && <p class="ekran__altyazi ekran__dil">{yaziDili}</p>}
+  <Buyut {...buyuk} ad={kisaAd ?? sahne.ad} />
 </div>
 
 <script>

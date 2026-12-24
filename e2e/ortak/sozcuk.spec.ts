@@ -2,6 +2,9 @@
 // ve ilk ürün kartı; şeridin düğmeleriyle birlikte) en çok 25 sözcük. Ürün sayfalarının bütçesi ADR 0015'tedir; kapalı kutunun içi
 // görünen sayılmaz.
 import { expect, type Page, test } from "@playwright/test";
+import { adres } from "../../src/lib/adres";
+
+const DILLER = ["tr", "en", "de"] as const;
 
 /** Görünen sözcükler; cihazların içi ve yalnız ekran okuyucuya giden sözler sayılmaz. */
 const sozcukler = (page: Page, secici: string) =>
@@ -36,7 +39,7 @@ for (const [width, dil] of [1366, 390].flatMap((w) =>
   });
 }
 
-/** Ürün sayfaları: [yol, görünen sözcük, 1366 px'te boy, 390 px'te boy]. */
+/** Ürün sayfaları, üç dilde aynı bütçe: [yol, görünen sözcük, 1366 px'te boy, 390 px'te boy]. */
 const URUN = [
   ["", 260, 4200, 6000],
   ["ozellikler/", 160, 2900, 5500],
@@ -51,16 +54,17 @@ test.describe("ürün sayfaları", () => {
     test.skip(test.info().project.name !== "acik", "kapalı hâlde yok");
   });
 
-  for (const [yol, sozcuk, genisBoy, darBoy] of URUN) {
+  for (const [sayfa, sozcuk, genisBoy, darBoy, dil] of DILLER.flatMap((d) =>
+    URUN.map((u) => [...u, d] as const),
+  )) {
+    const yol = adres(dil, `cizelge/${sayfa}`);
     for (const [width, enCok] of [
       [1366, genisBoy],
       [390, darBoy],
     ] as const) {
-      test(`${width} /tr/cizelge/${yol}: en çok ${sozcuk} görünen sözcük, ${enCok} px`, async ({
-        page,
-      }) => {
+      test(`${width} ${yol}: en çok ${sozcuk} görünen sözcük, ${enCok} px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });
-        await page.goto(`/tr/cizelge/${yol}`);
+        await page.goto(yol);
         await page.evaluate(() => document.fonts.ready);
         const adet = await sozcukler(page, "main");
         const boy = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -71,13 +75,15 @@ test.describe("ürün sayfaları", () => {
     }
   }
 
-  test("ürün ana sayfası beş bölüm; bölümlerin sözcük bütçesi", async ({ page }) => {
-    await page.setViewportSize({ width: 1366, height: 800 });
-    await page.goto("/tr/cizelge/");
-    await expect(page.locator("main > section")).toHaveCount(5);
-    for (const [n, enCok] of [25, 40, 40, 25, 40].entries()) {
-      const adet = await sozcukler(page, `main > section:nth-of-type(${n + 1})`);
-      expect(adet, `${n + 1}. bölüm`).toBeLessThanOrEqual(enCok);
-    }
-  });
+  for (const dil of DILLER) {
+    test(`${dil}: ürün ana sayfası beş bölüm; bölümlerin sözcük bütçesi`, async ({ page }) => {
+      await page.setViewportSize({ width: 1366, height: 800 });
+      await page.goto(adres(dil, "cizelge/"));
+      await expect(page.locator("main > section")).toHaveCount(5);
+      for (const [n, enCok] of [25, 40, 40, 25, 40].entries()) {
+        const adet = await sozcukler(page, `main > section:nth-of-type(${n + 1})`);
+        expect.soft(adet, `${n + 1}. bölüm`).toBeLessThanOrEqual(enCok);
+      }
+    });
+  }
 });

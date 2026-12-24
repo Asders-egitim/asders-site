@@ -74,8 +74,11 @@ describe("kapalı hâl sızdırmaz", () => {
 
 describe("karşı örnek: açık hâlde denetim bunları bulur", () => {
   it("ürün sayfaları, ekran görüntüleri ve izler var", () => {
-    expect(urunSayfalari(ACIK_KLASOR).length).toBeGreaterThanOrEqual(11);
+    // Üç dilde altışar ürün sayfası; Türkçede ayrıca rehber ve RSS.
+    expect(urunSayfalari(ACIK_KLASOR).length).toBeGreaterThanOrEqual(3 * 6 + 5);
     expect(ekranKokenliler(ACIK_KLASOR).length).toBeGreaterThan(40);
-    expect(izTasiyanlar(ACIK_KLASOR)).toContain("tr/cizelge/index.html");
+    for (const dil of ["tr", "en", "de"]) {
+      expect(izTasiyanlar(ACIK_KLASOR)).toContain(`${dil}/cizelge/index.html`);
+    }
   });
 });

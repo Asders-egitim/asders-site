@@ -12,9 +12,11 @@ const DILLER: readonly Dil[] = ["tr", "en", "de"];
 export type Tur = "iletisim" | "lisans";
 
 /** Betiksiz gönderimin döneceği sayfa. Adresler sitenin yol tablosundadır (src/lib/adres.ts); test ikisini karşılaştırır. */
-const ILETISIM_YOLU: Record<Dil, string> = { tr: "iletisim/", en: "contact/", de: "kontakt/" };
-export const donusYolu = ({ tur, dil }: Yer): string =>
-  `/${dil}/${tur === "lisans" ? "cizelge/lisans/" : ILETISIM_YOLU[dil]}`;
+const DONUS: Record<Tur, Record<Dil, string>> = {
+  iletisim: { tr: "iletisim/", en: "contact/", de: "kontakt/" },
+  lisans: { tr: "cizelge/lisans/", en: "cizelge/licence/", de: "cizelge/lizenz/" },
+};
+export const donusYolu = ({ tur, dil }: Yer): string => `/${dil}/${DONUS[tur][dil]}`;
 
 /** Kutuya düşen e-posta Türkçedir; ziyaretçinin sayfası başka dildeyse konu ve gövde bunu söyler. */
 const DIL_ADI: Record<Dil, string> = { tr: "Türkçe", en: "İngilizce", de: "Almanca" };

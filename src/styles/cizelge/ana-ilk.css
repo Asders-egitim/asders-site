@@ -42,6 +42,11 @@ section.urun-ilk.as-bolum {
   min-height: 2.75rem;
 }
 
+/* Kısa adda da ("Help") dokunma hedefi 44 px enindedir. */
+.urun-ilk li a:not(:lang(tr)) {
+  min-width: 2.75rem;
+}
+
 /* Uygulamanın bütün ekranı: sayfanın enince, doğal boyundan (1200 px ve çerçevesi) büyük değil. Eni görüntüden değil
    kaptan gelir: görüntü inince çerçeve kaymaz. */
 .ekran.ekran--tam .as-aygit {

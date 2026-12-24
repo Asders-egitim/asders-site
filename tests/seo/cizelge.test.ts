@@ -81,7 +81,7 @@ describe("ürün kapalı", () => {
     const hepsi = dosyalar(false);
     expect(hepsi.map(([ad]) => ad)).toContain("sitemap.xml");
     const tasiyan = hepsi.filter(([, icerik]) =>
-      /\/tr\/(cizelge|rehber)|cizelge\.asders\.net/.test(icerik),
+      /\/(tr|en|de)\/(cizelge|rehber)|cizelge\.asders\.net/.test(icerik),
     );
     expect(tasiyan.map(([ad]) => ad)).toEqual([]);
   });
@@ -121,9 +121,12 @@ describe("ürün açık", () => {
   const GEZINTI: Record<string, string> = { en: "Main navigation", de: "Hauptnavigation" };
   it("her sayfada tek gezinti satırı; eski ad notu yalnız üründe", () => {
     for (const [ad, icerik] of sayfalar(true).filter(([d]) => d !== "index.html")) {
-      const urun = ad.startsWith("tr/cizelge/");
+      const urun = /^(tr|en|de)\/cizelge\//.test(ad);
       expect(gezintiler(icerik), ad).toEqual([GEZINTI[ad.slice(0, 2)] ?? "Ana gezinti"]);
-      expect(bolum(icerik, "footer").includes("eski adı Mozaik’ti"), ad).toBe(urun);
+      expect(
+        /eski adı Mozaik’ti|called Mozaik|früher Mozaik/.test(bolum(icerik, "footer")),
+        ad,
+      ).toBe(urun);
     }
   });
 
@@ -135,7 +138,7 @@ describe("ürün açık", () => {
   it("sekme başlığı: ürün sayfaları '| ASDers Çizelge', rehber ve ASDers sayfaları '| ASDers'", () => {
     for (const [ad, icerik] of sayfalar(true).filter(([d]) => d !== "index.html")) {
       const baslik = /<title>([^<]*)<\/title>/.exec(icerik)?.[1] ?? "";
-      const ek = ad.startsWith("tr/cizelge/") ? " | ASDers Çizelge" : " | ASDers";
+      const ek = /^(tr|en|de)\/cizelge\//.test(ad) ? " | ASDers Çizelge" : " | ASDers";
       expect(baslik.endsWith(ek), `${ad}: ${baslik}`).toBe(true);
     }
   });

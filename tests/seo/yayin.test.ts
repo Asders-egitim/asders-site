@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { adres } from "../../src/lib/adres";
 import { lisansAyristir } from "../../worker/core/lisans";
 import { mesajAyristir } from "../../worker/core/mesaj";
 import { ACIK_KLASOR, duzYazi, kapaliKlasor } from "../obur-hal";
@@ -14,6 +15,13 @@ const oku = (yol: string): string => duzYazi(readFileSync(join(ACIK_KLASOR, yol)
 const sayfa = (yol: string): string => oku(join("tr", yol, "index.html"));
 const eposta = `iletisim@${site.alanAdi}`;
 const FORM_SAYFASI = { iletisim: "iletisim", lisans: "cizelge/lisans" } as const;
+const DILLER = ["tr", "en", "de"] as const;
+/** Formun üç dildeki sayfaları: [ad, HTML]. */
+const formSayfalari = (tur: keyof typeof FORM_SAYFASI): [string, string][] =>
+  DILLER.map((dil) => {
+    const yol = adres(dil, `${FORM_SAYFASI[tur]}/`);
+    return [yol, oku(join(yol, "index.html"))];
+  });
 
 const ortamDosyasi = join(KOK, ".env.production");
 const formAcik =
@@ -39,41 +47,45 @@ function secenekler(html: string, ad: string): string[] {
 }
 
 describe.runIf(formAcik)("formlar yayına hazır", () => {
-  for (const [tur, yol] of Object.entries(FORM_SAYFASI)) {
-    it(`${tur}: form ucu, gerçek Turnstile site anahtarı ve bütün sonuç iletileri`, () => {
-      const html = sayfa(yol);
-      expect(html).toContain('action="/api/iletisim"');
-      const anahtarlar = nitelik(html, "data-sitekey");
-      expect(anahtarlar).toHaveLength(1);
-      expect(anahtarlar[0], "deneme ya da boş anahtar").toMatch(/^0x[\w-]{10,}$/);
-      const kimlikler = nitelik(html, "id");
-      for (const durum of ["gonderildi", "dogrulama-hatasi", "cok-fazla", "hata"]) {
-        expect(kimlikler, durum).toContain(durum);
-      }
-    });
+  for (const tur of ["iletisim", "lisans"] as const) {
+    it.each(formSayfalari(tur))(
+      "%s: form ucu, gerçek Turnstile site anahtarı ve bütün sonuç iletileri",
+      (_yol, html) => {
+        expect(html).toContain('action="/api/iletisim"');
+        const anahtarlar = nitelik(html, "data-sitekey");
+        expect(anahtarlar).toHaveLength(1);
+        expect(anahtarlar[0], "deneme ya da boş anahtar").toMatch(/^0x[\w-]{10,}$/);
+        const kimlikler = nitelik(html, "id");
+        for (const durum of ["gonderildi", "dogrulama-hatasi", "cok-fazla", "hata"]) {
+          expect(kimlikler, durum).toContain(durum);
+        }
+      },
+    );
   }
 
-  it("lisans formunun alanları Worker'ın okuduklarıyla aynı", () => {
+  it.each(formSayfalari("lisans"))("%s: alanlar Worker'ın okuduklarıyla aynı", (_yol, html) => {
     const beklenen = ["tur", "dil", ...Object.keys(lisansAyristir({}).alanlar), "website"];
-    expect(alanAdlari(sayfa(FORM_SAYFASI.lisans)).sort()).toEqual(beklenen.sort());
+    expect(alanAdlari(html).sort()).toEqual(beklenen.sort());
   });
 
-  it("iletişim formunun alanları ve seçenekleri Worker'ın tanıdıklarıyla aynı", () => {
-    const html = sayfa(FORM_SAYFASI.iletisim);
-    const beklenen = ["dil", ...Object.keys(mesajAyristir({}, true).alanlar), "website"];
-    expect(alanAdlari(html).sort()).toEqual(beklenen.sort());
-    const konular = secenekler(html, "konu");
-    expect(konular).toEqual(["", "lisans", "uyar", "takildim", "cizelge", "tahta", "baska"]);
-    for (const konu of konular.filter((k) => k !== "")) {
-      expect(mesajAyristir({ konu }, true).alanlar.konu, konu).toBe(konu);
-    }
-    const yerler = secenekler(html, "nerede");
-    expect(yerler).toHaveLength(7);
-    for (const nerede of yerler.filter((y) => y !== "")) {
-      const okunan = mesajAyristir({ konu: "takildim", nerede }, true).alanlar.nerede;
-      expect(okunan, nerede).toBe(nerede);
-    }
-  });
+  it.each(formSayfalari("iletisim"))(
+    "%s: alanlar ve seçenekler Worker'ınkilerle aynı",
+    (_yol, html) => {
+      const beklenen = ["dil", ...Object.keys(mesajAyristir({}, true).alanlar), "website"];
+      expect(alanAdlari(html).sort()).toEqual(beklenen.sort());
+      const konular = secenekler(html, "konu");
+      expect(konular).toEqual(["", "lisans", "uyar", "takildim", "cizelge", "tahta", "baska"]);
+      for (const konu of konular.filter((k) => k !== "")) {
+        expect(mesajAyristir({ konu }, true).alanlar.konu, konu).toBe(konu);
+      }
+      const yerler = secenekler(html, "nerede");
+      expect(yerler).toHaveLength(7);
+      for (const nerede of yerler.filter((y) => y !== "")) {
+        const okunan = mesajAyristir({ konu: "takildim", nerede }, true).alanlar.nerede;
+        expect(okunan, nerede).toBe(nerede);
+      }
+    },
+  );
 
   it("kapalı derlemede iletişim formunda konu ve ek sorular yok", () => {
     const html = duzYazi(
@@ -96,9 +108,13 @@ describe.runIf(formAcik)("formlar yayına hazır", () => {
         ...mesajAyristir({ adres: "x", mesaj: uzun }, true).hatalar,
       ],
     };
-    for (const [tur, liste] of Object.entries(kodlar)) {
-      const kimlikler = nitelik(sayfa(FORM_SAYFASI[tur as keyof typeof FORM_SAYFASI]), "id");
-      for (const kod of liste) expect(kimlikler, `${tur}: ${kod}`).toContain(`gecersiz-${kod}`);
+    for (const tur of ["lisans", "iletisim"] as const) {
+      for (const [yol, html] of formSayfalari(tur)) {
+        const kimlikler = nitelik(html, "id");
+        for (const kod of kodlar[tur]) {
+          expect(kimlikler, `${yol}: ${kod}`).toContain(`gecersiz-${kod}`);
+        }
+      }
     }
   });
 });

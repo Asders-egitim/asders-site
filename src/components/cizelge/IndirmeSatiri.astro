@@ -14,7 +14,7 @@ interface Props {
 
 const { dil, dosya, dugme } = Astro.props;
 const baglanti = indirmeBaglantisi(dosya);
-const bilgi = surumSatiri(urunSozleri(dil).indir.surum, surum.surum, gunAdi(surum.tarih), dosya.boyut);
+const bilgi = surumSatiri(urunSozleri(dil).indir.surum, surum.surum, gunAdi(surum.tarih, dil), dosya.boyut);
 ---
 {
   baglanti && (

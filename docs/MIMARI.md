@@ -1,6 +1,6 @@
 # Mimari Karar Belgesi: asders-site
 
-Tür: üç dilli marka, Türkçe ürün sitesi (ADR 0008, 0011, 0017) · Seviye: urun (`docs/adr/0001-seviye-ve-kapilar.md`) · Kademe: 1 (tek geliştirici)
+Tür: üç dilli marka ve ürün sitesi, Türkçe rehber (ADR 0011, 0017, 0018) · Seviye: urun (`docs/adr/0001-seviye-ve-kapilar.md`) · Kademe: 1 (tek geliştirici)
 
 > Üretimden sonra önce "Adım 0" doldurulur; `<...>` yer tutucuları gerçek değerlerle değişir. Yasal bilgiler (sorumlu, adres) bu belgede değil `site.config.json` içindedir. Kurallar: `temiz-mimari.md`, `kod-kalitesi.md`.
 

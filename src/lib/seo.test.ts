@@ -80,10 +80,10 @@ describe("jsonLd", () => {
       ad: "Ürün",
       eskiAd: "Eski",
       aciklama: "Açıklama",
-      adres: `${kok}/tr/urun/`,
+      adres: `${kok}/tr/cizelge/`,
       yayinciKimligi: `${kok}/#kurum`,
     });
-    const v = jsonLd({ ...girdi, yol: "urun/", ekDugumler: [program] });
+    const v = jsonLd({ ...girdi, yol: "cizelge/", ekDugumler: [program] });
     const dugumler = v["@graph"] as Record<string, unknown>[];
     expect(dugumler.map((d) => d["@type"])).toEqual(["WebPage", "SoftwareApplication"]);
     expect(dugumler[1]?.publisher).toEqual({ "@id": `${kok}/#kurum` });

@@ -2,15 +2,13 @@
 // Rehber dizini: solda başlık, sağda yazılar; her biri bütünüyle basılan bir kart.
 import { getCollection } from "astro:content";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
-import { urunSozleri } from "../../../i18n";
+import { rehber as r } from "../../../i18n/tr/cizelge/rehber";
 import Taban from "../../../layouts/Taban.astro";
 import { gunAdi } from "../../../lib/metin";
-import { type Dil, site, urunYollari } from "../../../lib/site";
+import { site, yolunDili } from "../../../lib/site";
 import { yayinTarihi } from "../../../lib/yayin-tarihi";
 
-export const getStaticPaths = urunYollari;
-const dil = Astro.params.dil as Dil;
-const r = urunSozleri(dil).rehber;
+const dil = yolunDili(Astro.url.pathname);
 const yazilar = (await getCollection("blog"))
   .filter((y) => y.id.startsWith(`${dil}/`))
   .sort((a, b) => a.data.sira - b.data.sira)
@@ -22,14 +20,14 @@ const yazilar = (await getCollection("blog"))
     <p>{r.yazar}</p>
     <p><a class="as-baglanti--tek" href={`/${dil}/rss.xml`}>{r.akis}</a></p>
     <Fragment slot="yan">
-      <h2 class="as-gorunmez">{urunSozleri(dil).rehberListesi}</h2>
+      <h2 class="as-gorunmez">{r.listeBasligi}</h2>
       <ul class="rehber-listesi">
         {
           yazilar.map((y) => (
             <li class="as-kagit as-yigin as-yigin--dar kart-tam">
               <h3 class="kart-basligi"><a href={y.adres}>{y.h1}</a></h3>
               <p class="as-kucuk as-soluk">
-                <time datetime={y.tarih.toISOString().slice(0, 10)}>{gunAdi(y.tarih)}</time>
+                <time datetime={y.tarih.toISOString().slice(0, 10)}>{gunAdi(y.tarih, dil)}</time>
               </p>
             </li>
           ))

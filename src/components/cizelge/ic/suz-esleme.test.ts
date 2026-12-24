@@ -1,26 +1,31 @@
 // Gündelik sorgular doğru soruya gider (tur 7 kullanılabilirlik denetiminin listesi).
 import { describe, expect, it } from "vitest";
-import { yardim } from "../../../i18n/tr/cizelge/yardim";
+import { urunSozleri } from "../../../i18n";
+import type { Dil } from "../../../lib/adres";
 import { aramaMetni, eslesenler } from "./suz-esleme";
 
-const sorular = yardim.bolumler.flatMap((b) =>
-  b.sorular.map((s) => ({
-    kimlik: s.kimlik,
-    kayit: {
-      soru: aramaMetni(s.soru),
-      ara: aramaMetni(s.ara ?? ""),
-      bolum: aramaMetni(b.baslik),
-      govde: aramaMetni(
-        [...s.yanit, ...(s.maddeler ?? []).flat(), s.son, s.baglanti?.ad].join(" "),
-      ),
-    },
-  })),
-);
-const ara = (sorgu: string): string[] =>
-  eslesenler(
-    sorgu,
-    sorular.map((s) => s.kayit),
-  ).map((i) => sorular[i]?.kimlik ?? "");
+const kur = (dil: Dil) => {
+  const sorular = urunSozleri(dil).yardim.bolumler.flatMap((b) =>
+    b.sorular.map((s) => ({
+      kimlik: s.kimlik,
+      kayit: {
+        soru: aramaMetni(s.soru, dil),
+        ara: aramaMetni(s.ara ?? "", dil),
+        bolum: aramaMetni(b.baslik, dil),
+        govde: aramaMetni(
+          [...s.yanit, ...(s.maddeler ?? []).flat(), s.son, s.baglanti?.ad].join(" "),
+          dil,
+        ),
+      },
+    })),
+  );
+  const kayitlar = sorular.map((s) => s.kayit);
+  return {
+    sorular,
+    ara: (sorgu: string) => eslesenler(sorgu, kayitlar, dil).map((i) => sorular[i]?.kimlik ?? ""),
+  };
+};
+const { sorular, ara } = kur("tr");
 
 describe("yardım araması", () => {
   it.each([
@@ -98,5 +103,86 @@ describe("yardım araması", () => {
   it("boş sorgu hepsini, anlamsız söz hiçbirini getirir", () => {
     expect(ara("  ")).toHaveLength(sorular.length);
     expect(ara("qqqxyz")).toEqual([]);
+  });
+});
+
+/** Her dilin kendi gündelik sözleri: [sorgu, ilk üçte beklenen soru]. */
+const SORGULAR = {
+  en: [
+    ["how much is it", "fiyat"],
+    ["price", "fiyat"],
+    ["is it free", "fiyat"],
+    ["buy a licence", "fiyat"],
+    ["trial expired", "lisans-bitti"],
+    ["trial ended", "lisans-bitti"],
+    ["mobile phone", "telefon"],
+    ["printer not working", "yazdirma"],
+    ["teacher off sick", "ogretmen-gelmedi"],
+    ["cover for absent teacher", "ogretmen-gelmedi"],
+    ["day off", "gelemedigi-saat"],
+    ["two branches", "iki-sube"],
+    ["double period", "blok-ders"],
+    ["lunch break", "teneffus"],
+    ["deleted my timetable", "kayip-program"],
+    ["backup", "yedek"],
+    ["my computer broke", "yedek"],
+    ["virus", "windows-uyarisi"],
+    ["sign up", "hesap"],
+    ["password", "hesap"],
+    ["offline", "internet"],
+    ["text too small", "gozum-zayif"],
+    ["import from excel", "gecis"],
+    ["add a teacher", "ogretmen-ekleme"],
+    ["gym", "ortak-yerler"],
+    ["evening classes", "aksam-hafta-sonu"],
+    ["parents", "veliye"],
+    ["new term", "yeni-donem"],
+  ],
+  de: [
+    ["was kostet das", "fiyat"],
+    ["preis", "fiyat"],
+    ["kostenlos", "fiyat"],
+    ["lizenz kaufen", "fiyat"],
+    ["testzeit abgelaufen", "lisans-bitti"],
+    ["handy", "telefon"],
+    ["drucker druckt nicht", "yazdirma"],
+    ["lehrer krank", "ogretmen-gelmedi"],
+    ["vertretung", "ogretmen-gelmedi"],
+    ["freier tag", "gelemedigi-saat"],
+    ["zwei standorte", "iki-sube"],
+    ["doppelstunde", "blok-ders"],
+    ["mittagspause", "teneffus"],
+    ["stundenplan gelöscht", "kayip-program"],
+    ["sicherung", "yedek"],
+    ["computer kaputt", "yedek"],
+    ["virus", "windows-uyarisi"],
+    ["passwort", "hesap"],
+    ["registrieren", "hesap"],
+    ["offline", "internet"],
+    ["schrift zu klein", "gozum-zayif"],
+    ["aus excel importieren", "gecis"],
+    ["lehrer hinzufügen", "ogretmen-ekleme"],
+    ["turnhalle", "ortak-yerler"],
+    ["raum", "ortak-yerler"],
+    ["abendkurs", "aksam-hafta-sonu"],
+    ["eltern", "veliye"],
+    ["neues halbjahr", "yeni-donem"],
+  ],
+} satisfies Record<string, [string, string][]>;
+
+describe.each(["en", "de"] as const)("%s araması", (dil) => {
+  const { sorular: hepsi, ara: bul } = kur(dil);
+
+  it.each(SORGULAR[dil])("%s → %s (ilk üçte)", (sorgu, kimlik) => {
+    const bulunan = bul(sorgu);
+    expect(bulunan.slice(0, 3), bulunan.join(" ")).toContain(kimlik);
+    expect(bulunan.length).toBeLessThanOrEqual(8);
+  });
+
+  it("boş sorgu hepsini, anlamsız söz hiçbirini getirir; büyük harf ve aksan fark etmez", () => {
+    expect(bul("  ")).toHaveLength(hepsi.length);
+    expect(bul("qqqxyz")).toEqual([]);
+    expect(bul("BACKUP")).toEqual(bul("backup"));
+    if (dil === "de") expect(bul("Raume")).toEqual(bul("RÄUME"));
   });
 });

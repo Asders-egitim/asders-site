@@ -10,7 +10,7 @@ import { ACIK_KLASOR, duzYazi, kapaliKlasor, metinDosyalari, PROVA_KLASOR } from
 
 const prova = surumSemasi.parse(JSON.parse(readFileSync(PROVA_SURUM, "utf8")));
 /** Beklentiler deneme verisinden türer: gün elle yazılmaz. */
-const provaGunu = gunAdi(prova.tarih);
+const provaGunu = gunAdi(prova.tarih, "tr");
 const sayfa = (yol: string): string =>
   duzYazi(readFileSync(join(PROVA_KLASOR, "tr", yol, "index.html"), "utf8"));
 const metinler = (klasor: string): string =>
@@ -33,6 +33,29 @@ describe("prova derlemesi", () => {
       expect(indir, d.ad).toContain(d.sha256);
     }
     expect(indir).toContain(`Sürüm ${prova.surum}, ${provaGunu}, 17 MB`);
+  });
+
+  it("İngilizce ve Almanca indirme sayfası da dört dosyaya bağlanır; tarih o dilde, 'gelecek' sözü yok", () => {
+    for (const [dil, yol, surumSozu] of [
+      ["en", "download", "Version"],
+      ["de", "herunterladen", "Version"],
+    ] as const) {
+      const html = duzYazi(
+        readFileSync(join(PROVA_KLASOR, dil, "cizelge", yol, "index.html"), "utf8"),
+      );
+      for (const d of prova.dosyalar) {
+        expect(html, d.ad).toContain(`/releases/download/v${prova.surum}/${d.ad}`);
+        expect(html, d.ad).toContain(d.sha256);
+      }
+      expect(html).toContain(`${surumSozu} ${prova.surum}, ${gunAdi(prova.tarih, dil)}, 17 MB`);
+    }
+    const yabanci = metinDosyalari(PROVA_KLASOR)
+      .filter(([ad]) => /^(en|de)\/cizelge\/.*\.html$/.test(ad))
+      .map(([, icerik]) => icerik)
+      .join("\n");
+    expect(yabanci).not.toMatch(
+      /from version 7\.0|not (available|released) yet|for now it runs|ab Version 7\.0|erscheint mit Version 7\.0|noch nicht (verfügbar|veröffentlicht)|derzeit läuft/,
+    );
   });
 
   it('sürüm çıkınca "ile gelecek" ve "henüz yayımlanmadı" sözü kalmaz', () => {

@@ -1,6 +1,7 @@
 ---
 // Öğretmen gelmediyse: "Bugün" sekmesinin görüntüsü ve iki cümle. Ayrıntısı Özellikler'dedir.
 import { urunSozleri } from "../../../i18n";
+import { adres } from "../../../lib/adres";
 import type { Dil } from "../../../lib/site";
 import EkranGoruntusu from "../EkranGoruntusu.astro";
 
@@ -16,7 +17,7 @@ const g = urunSozleri(dil).ana.gelmedi;
     <div class="as-yigin">
       <h2>{g.baslik}</h2>
       {g.cumleler.map((c) => (<p class="as-giris">{c}</p>))}
-      <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/ozellikler/`}>{g.hepsi}</a></p>
+      <p><a class="as-baglanti--tek" href={adres(dil, "cizelge/ozellikler/")}>{g.hepsi}</a></p>
     </div>
     <EkranGoruntusu dil={dil} ad="bugun" altyazisiz dolu />
   </div>

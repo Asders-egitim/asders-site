@@ -8,6 +8,7 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Ana dil (`anaDil`)       | Sözlerin yazıldığı ilk dil; dili belli olmayan istek (`Accept-Language` yok, bilinmeyen adres) buna düşer. |
 | Yol tablosu              | `src/lib/adres.ts`: sayfanın kimliği (Türkçe yolu) → her dildeki adresi (ADR 0017). |
 | Ürün dilleri (`cizelgeDilleri`) | Ürün sayfalarının yayımlandığı diller; ürün açıkken geçer. |
+| Arayüz adları görüntüsü | `tests/veri/arayuz-adlari.json`: ürün sayfalarının tırnak içinde andığı adların uygulamadaki İngilizcesi ve Almancası (ADR 0018). |
 | Örnek hafta              | Sahnenin haftası: Türkçede salı–pazar (`cekirdek/veri.ts`), İngilizce ve Almancada pazartesi–cuma (`cekirdek/okul.ts`). |
 | Yer tutucu               | `‹...›` ile işaretli, doldurulması gereken değer; doluncaya kadar `mimari_denetim` kırmızıdır.  |
 | Künye                    | Sağlayıcı ve sorumlu sayfası (`/tr/kunye/`; `/en/legal-notice/`, `/de/impressum/`); `noindex`, sitemap dışı.                          |

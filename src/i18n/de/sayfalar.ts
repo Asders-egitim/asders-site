@@ -2,10 +2,26 @@
 // adres, şirket bilgisi ve kanun adı yok (RISKS.md).
 import type { Sozler } from "../tr";
 
-const mesajNereye: Sozler["sayfalar"]["mesajNereye"] = {
+type Bolum = Sozler["sayfalar"]["mesajNereye"];
+
+/** Gizliliğin ürün açıkken de aynı kalan bölümleri (cizelge/yasal.ts yeniden kullanır). */
+export const mesajNereye: Bolum = {
   baslik: "Wohin geht Ihre Nachricht?",
   metin:
     "Ihre Nachricht kommt in unserem Postfach an. Die Website speichert keine weitere Kopie. Website, Bot-Prüfung und Zustellung der E-Mail laufen über Dienste von Cloudflare. Cloudflare ist ein Unternehmen aus den USA: Ihr Text, Ihre Internetadresse (IP) und Ihre Browserdaten können über Server außerhalb der Türkei laufen. Auch die Server unseres E-Mail-Anbieters können außerhalb der Türkei stehen. Cloudflare speichert eine Zeit lang Angaben zu den Anfragen, zum Beispiel zur Seite und zum Browser.",
+};
+
+export const gorunumSecimi =
+  "Ihre Auswahl („Hell“ oder „Dunkel“) wird nur in Ihrem Browser gespeichert; sie ist kein Cookie und erreicht uns nicht.";
+export const silme: Bolum = {
+  baslik: "Auskunft, Korrektur, Löschung",
+  metin:
+    "Sie können fragen, welche Daten wir von Ihnen haben, und sie korrigieren oder löschen lassen: Schreiben Sie an {eposta}. Auf Ihren Wunsch löschen wir die Daten. Ausgenommen sind Rechnungen und Lizenzdaten, die wir aufbewahren müssen.",
+};
+export const kime: Bolum = {
+  baslik: "Wer ist verantwortlich?",
+  metin:
+    "Für diese Daten ist ASDers (Adem Semiz und Alparslan Semiz) verantwortlich. Richten Sie Ihre Fragen an {eposta}.",
 };
 
 export const sayfalar: Sozler["sayfalar"] = {
@@ -42,7 +58,7 @@ export const sayfalar: Sozler["sayfalar"] = {
     bolumlerBasligi: "Abschnitte",
     soru: "Bei Fragen:",
     baslik: "Datenschutz",
-    ozet: "Wir zählen Ihre Besuche nicht und legen keine Cookies (kleine Dateien) auf Ihrem Computer ab. Uns erreicht nur, was Sie selbst senden: per Formular oder per E-Mail. Ihre Auswahl („Hell“ oder „Dunkel“) wird nur in Ihrem Browser gespeichert; sie ist kein Cookie und erreicht uns nicht.",
+    ozet: `Wir zählen Ihre Besuche nicht und legen keine Cookies (kleine Dateien) auf Ihrem Computer ab. Uns erreicht nur, was Sie selbst senden: per Formular oder per E-Mail. ${gorunumSecimi}`,
     bolumler: [
       {
         baslik: "Wenn Sie das Formular oder eine E-Mail senden",
@@ -55,21 +71,13 @@ export const sayfalar: Sozler["sayfalar"] = {
         metin:
           "Damit keine Bots das Formular ausfüllen, verwenden wir Cloudflare Turnstile. Die Prüfung beginnt, wenn Sie auf der Seite Kontakt das Formular berühren, anklicken oder in ein Feld wechseln. Anhand Ihrer Internetadresse und Ihrer Browserdaten versucht sie zu erkennen, ob Sie ein Bot sind. Außerdem wird Ihre Internetadresse kurz geprüft, damit niemand viele Nachrichten hintereinander senden kann.",
       },
-      {
-        baslik: "Auskunft, Korrektur, Löschung",
-        metin:
-          "Sie können fragen, welche Daten wir von Ihnen haben, und sie korrigieren oder löschen lassen: Schreiben Sie an {eposta}. Auf Ihren Wunsch löschen wir die Daten. Ausgenommen sind Rechnungen und Lizenzdaten, die wir aufbewahren müssen.",
-      },
+      silme,
       {
         baslik: "ASDers Çizelge",
         metin:
           "Diese Seite beschreibt derzeit nur diese Website und ihr Formular. Wenn ASDers Çizelge erscheint, ergänzen wir hier die Angaben dazu.",
       },
-      {
-        baslik: "Wer ist verantwortlich?",
-        metin:
-          "Für diese Daten ist ASDers (Adem Semiz und Alparslan Semiz) verantwortlich. Richten Sie Ihre Fragen an {eposta}.",
-      },
+      kime,
     ],
     tarih: "Zuletzt haben wir diese Seite im Dezember 2026 geändert.",
   },

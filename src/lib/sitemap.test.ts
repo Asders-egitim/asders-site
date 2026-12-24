@@ -21,7 +21,7 @@ describe("haritaGirdileri", () => {
     expect(girdiler.map((g) => g.yol)).toEqual(["", "cizelge/", "iletisim/", "rehber/"]);
     expect(girdiler.at(-1)?.gitYollari).toEqual([
       "r.astro",
-      "src/i18n/tr/cizelge",
+      "src/i18n/{dil}/cizelge",
       "src/content/blog",
     ]);
   });

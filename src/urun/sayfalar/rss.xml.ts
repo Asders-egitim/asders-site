@@ -1,17 +1,14 @@
-// Rehber RSS'i (dil başına): /<dil>/rss.xml. XML saf işlevle üretilir (lib/rss.ts).
+// Rehberin RSS'i: /tr/rss.xml (rehber yalnız Türkçedir). XML saf işlevle üretilir (lib/rss.ts).
 
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
-import { urunSozleri } from "../../i18n";
+import { rehber as t } from "../../i18n/tr/cizelge/rehber";
 import { rssXml } from "../../lib/rss";
-import { type Dil, kok, site, urunYollari } from "../../lib/site";
+import { kok, site } from "../../lib/site";
 import { yayinTarihi } from "../../lib/yayin-tarihi";
 
-export const getStaticPaths = urunYollari;
-
-export const GET: APIRoute = async ({ params }) => {
-  const dil = params.dil as Dil;
-  const t = urunSozleri(dil).rehber;
+export const GET: APIRoute = async () => {
+  const dil = "tr";
   const yazilar = (await getCollection("blog")).filter((y) => y.id.startsWith(`${dil}/`));
   const xml = rssXml(
     {

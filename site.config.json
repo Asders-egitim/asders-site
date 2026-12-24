@@ -4,7 +4,7 @@
   "alanAdi": "asders.net",
   "anaDil": "tr",
   "cizelgeAcik": false,
-  "cizelgeDilleri": ["tr"],
+  "cizelgeDilleri": ["tr", "en", "de"],
   "diller": ["tr", "en", "de"],
   "iletisim": {
     "telefon": "",
@@ -17,7 +17,6 @@
       "ad": "ASDers Çizelge",
       "kisaAd": "Çizelge",
       "eskiAd": "Mozaik",
-      "adres": "/tr/cizelge/",
       "uygulama": "https://cizelge.asders.net/",
       "tanim": "Haftalık ders programı",
       "vurgu": "cizelge"

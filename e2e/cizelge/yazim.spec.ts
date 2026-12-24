@@ -1,6 +1,7 @@
 // Okuma ölçüsü bütün sayfalarda: dar ekranda "e-posta" ve "sayı + birim" satır sonunda bölünmez; geniş ekranda
 // hiçbir paragraf ya da madde 40rem'den (640 px) geniş olmaz.
 import { expect, type Page, test } from "@playwright/test";
+import { YABANCI_URUN } from "../diller";
 
 const SAYFALAR = [
   "/tr/",
@@ -20,6 +21,7 @@ const SAYFALAR = [
   "/tr/gizlilik/",
   "/tr/tarz/",
   "/yok-boyle-bir-sayfa/",
+  ...YABANCI_URUN,
 ];
 
 /** Açılır kutular açık, yazı yüzleri gelmiş sayfa. */
@@ -33,7 +35,8 @@ async function hazirla(page: Page, yol: string): Promise<void> {
 
 /** İki satıra yayılan "e-posta…" ve "sayı birim" sözleri (önizlemenin ve büyütme penceresinin dışında). */
 function bolunenler(): string[] {
-  const desen = /[Ee]-\u2060?posta[\p{L}’]*|\d[\d.]*[ \u00a0](?:\p{Ll}|MB|GB|KB)[\p{L}’]*/gu;
+  const desen =
+    /[Ee]-\u2060?(?:posta|Mail)[\p{L}’]*|\d[\d.]*[ \u00a0](?:\p{Ll}|MB|GB|KB)[\p{L}’]*/gu;
   const sonuc: string[] = [];
   const yurutec = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let d = yurutec.nextNode(); d; d = yurutec.nextNode()) {
@@ -53,8 +56,10 @@ function bolunenler(): string[] {
 }
 
 for (const genislik of [390, 320]) {
-  test(`${genislik} px: "e-posta" ve sayı ile birimi hiçbir sayfada bölünmez`, async ({ page }) => {
-    test.setTimeout(90_000);
+  test(`${genislik} px: "e-posta" ("E-Mail") ve sayı ile birimi hiçbir sayfada bölünmez`, async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
     await page.setViewportSize({ width: genislik, height: 800 });
     const bolunen: string[] = [];
     for (const yol of SAYFALAR) {
@@ -67,7 +72,7 @@ for (const genislik of [390, 320]) {
 
 for (const genislik of [1920, 1366, 1024]) {
   test(`${genislik} px: hiçbir paragraf ya da madde 40rem'den geniş değil`, async ({ page }) => {
-    test.setTimeout(90_000);
+    test.setTimeout(150_000);
     await page.setViewportSize({ width: genislik, height: 900 });
     const genis: string[] = [];
     for (const yol of SAYFALAR) {

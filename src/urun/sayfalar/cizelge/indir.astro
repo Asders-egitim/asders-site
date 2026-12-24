@@ -12,15 +12,16 @@ import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import Not from "../../../components/Not.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { urunSozleri } from "../../../i18n";
+import { gonderOzellikleri } from "../../../i18n/gonder";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { urunUstu } from "../../../layouts/gezinti";
+import { adres } from "../../../lib/adres";
 import { doldur } from "../../../lib/metin";
-import { cizelgeGonder, type Dil, urunYollari } from "../../../lib/site";
+import { yolunDili } from "../../../lib/site";
 import { siradakiSurum, surum, yayinda } from "../../../veri/surum";
 import "../../../styles/cizelge/ic.css";
 
-export const getStaticPaths = urunYollari;
-const dil = Astro.params.dil as Dil;
+const dil = yolunDili(Astro.url.pathname);
 const t = urunSozleri(dil);
 const i = t.indir;
 const e = t.eylem;
@@ -45,7 +46,7 @@ const ozetler = surum.dosyalar.filter((d) => d.sha256 !== "");
         <Tablo ad={i.hangisi.baslik} sutunlar={i.hangisi.sutunlar} satirlar={i.hangisi.satirlar} />
         <p>{i.hangisi.kurulu}</p>
         <Not>{i.hangisi.not}</Not>
-        <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#baslangic`}>{i.hangisi.ilkKez}</a></p>
+        <p><a class="as-baglanti--tek" href={adres(dil, "cizelge/yardim/#baslangic")}>{i.hangisi.ilkKez}</a></p>
       </Konu>
       <Konu kimlik="windows" baslik={i.windows.baslik} acik={yayimda}><WindowsKurma dil={dil} /></Konu>
       <Konu kimlik="baska-yollar" baslik={i.baska.baslik}><BaskaYollar dil={dil} /></Konu>
@@ -55,7 +56,7 @@ const ozetler = surum.dosyalar.filter((d) => d.sha256 !== "");
       </Konu>
       <Konu kimlik="telefon" baslik={i.telefon.baslik}>
         <p>{i.telefon.metin}</p>
-        <div class="ic-gonder"><BaglantiGonder {...cizelgeGonder} /></div>
+        <div class="ic-gonder"><BaglantiGonder {...gonderOzellikleri(dil)} /></div>
       </Konu>
       <Konu kimlik="gerekenler" baslik={i.gerekenler.baslik}>
         <ul>{i.gerekenler.maddeler.map((m) => (<li>{m}</li>))}</ul>
@@ -64,7 +65,7 @@ const ozetler = surum.dosyalar.filter((d) => d.sha256 !== "");
         <Tablo ad={i.yedek.baslik} sutunlar={i.yedek.sutunlar} satirlar={i.yedek.satirlar} />
         <Not uyari>{i.yedek.uyari}</Not>
         <p>{i.yedek.telefonUyarisi}</p>
-        <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#kayip-program`}>{i.yedek.baglanti}</a></p>
+        <p><a class="as-baglanti--tek" href={adres(dil, "cizelge/yardim/#kayip-program")}>{i.yedek.baglanti}</a></p>
       </Konu>
       <Konu kimlik="guncelleme" baslik={i.guncelleme.baslik}>
         <ul>
@@ -72,7 +73,7 @@ const ozetler = surum.dosyalar.filter((d) => d.sha256 !== "");
           <li>{yayimda ? i.guncelleme.tekDosya : i.guncelleme.tekDosyaBekliyor}</li>
           <li>{i.guncelleme.uyari}</li>
         </ul>
-        <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yenilikler/`}>{i.guncelleme.degisen}</a></p>
+        <p><a class="as-baglanti--tek" href={adres(dil, "cizelge/yenilikler/")}>{i.guncelleme.degisen}</a></p>
       </Konu>
       <Konu kimlik="bilgi-islem" baslik={i.bt.baslik}>
         <p>{i.bt.giris}</p>
@@ -85,7 +86,7 @@ const ozetler = surum.dosyalar.filter((d) => d.sha256 !== "");
     </div>
   </SayfaBasi>
   <Kapanis dil={dil} soz={i.son.baslik}>
-    <a class="as-dugme as-dugme--buyuk" href={`/${dil}/cizelge/yardim/`}>{i.son.dugme}</a>
+    <a class="as-dugme as-dugme--buyuk" href={adres(dil, "cizelge/yardim/")}>{i.son.dugme}</a>
   </Kapanis>
   <script>
     import { capayiIzle } from "../../../components/cizelge/ic/capa";

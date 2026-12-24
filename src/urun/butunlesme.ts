@@ -5,8 +5,8 @@
 import { rename, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import type { AstroIntegration } from "astro";
-import { adres, MARKA_SAYFALARI, sayfaDilleri } from "../lib/adres.ts";
-import { URUN_ROTALARI } from "./yollar.ts";
+import { adres, type Dil, MARKA_SAYFALARI, sayfaDilleri } from "../lib/adres.ts";
+import { urunRotalari } from "./yollar.ts";
 
 const EKLER: Record<string, string> = {
   "virtual:urun/konu-alanlari": "./ekler/KonuAlanlari.astro",
@@ -33,7 +33,9 @@ const MARKA_ROTALARI: readonly Rota[] = [
   ...DILLI_404.map((dil) => ({ pattern: `/${dil}/404`, entrypoint: "src/sayfalar/404.astro" })),
 ];
 
-export function siteSayfalari(acik: boolean): AstroIntegration {
+/** `urunDilleri`: ürün sayfalarının yayımlandığı diller; ürün kapalıyken boş. */
+export function siteSayfalari(urunDilleri: readonly Dil[]): AstroIntegration {
+  const acik = urunDilleri.length > 0;
   const takma = Object.fromEntries(
     Object.entries(EKLER).map(([ad, dosya]) => [ad, tamYol(acik ? dosya : "./ekler/Bos.astro")]),
   );
@@ -44,7 +46,8 @@ export function siteSayfalari(acik: boolean): AstroIntegration {
         updateConfig({ vite: { resolve: { alias: takma } } });
         for (const r of MARKA_ROTALARI) injectRoute(r);
         if (!acik) return;
-        for (const r of URUN_ROTALARI) injectRoute({ pattern: r.desen, entrypoint: r.dosya });
+        for (const r of urunRotalari(urunDilleri))
+          injectRoute({ pattern: r.desen, entrypoint: r.dosya });
       },
       // Cloudflare bulunamayan adreste en yakın klasörün 404.html dosyasını verir; Astro `/en/404/index.html` yazar.
       "astro:build:done": async ({ dir }) => {

@@ -2,6 +2,7 @@
 // Sık sorulanlar (<details>, paketin `as-sss` listesi): betiksiz açılır. Kimliği olan soruya çapayla
 // gelinir; çapa cevabın kendisindedir, böylece tarayıcı kutuyu betiksiz de açabilir.
 import type { Madde } from "../../i18n/tr/cizelge/madde";
+import { adres } from "../../lib/adres";
 import type { Dil } from "../../lib/site";
 import MaddeSozu from "./ic/Madde.astro";
 
@@ -50,7 +51,7 @@ const { sorular, dil } = Astro.props;
             ))}
           {s.son && <p>{s.son}</p>}
           {[s.baglanti, s.ek].map(
-            (b) => b && <p><a class="as-baglanti--tek" href={`/${dil}/${b.yol}`}>{b.ad}</a></p>,
+            (b) => b && <p><a class="as-baglanti--tek" href={adres(dil, b.yol)}>{b.ad}</a></p>,
           )}
         </div>
       </details>

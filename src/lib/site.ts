@@ -15,8 +15,6 @@ export interface Urun {
   kisaAd: string;
   /** Yayındaki uygulamanın bugünkü adı; yalnız yapısal veride (`alternateName`). */
   eskiAd: string;
-  /** Ürünün bu sitedeki ana sayfası; yalnız `cizelgeAcik` iken basılır. */
-  adres: string;
   /** Tarayıcıda açılan hâli. */
   uygulama: string;
   tanim: string;
@@ -45,7 +43,7 @@ function urunBul(kimlik: string): Urun {
 
 /**
  * Ürün sayfalarının adı, kısa adı ve uygulama adresi. Marka (`site.marka`) her sayfada ASDers'tir; ürün kodu
- * ürünün adını buradan okur.
+ * ürünün adını buradan okur. Ürünün sitedeki adresi yol tablosundadır (`adres(dil, "cizelge/")`).
  */
 export const cizelge: Urun = urunBul("cizelge");
 
@@ -73,24 +71,8 @@ export const epostaIle = (cumle: string): string => cumle.replace("{eposta}", ep
 /** Sitenin kökü (sonda eğik çizgi yok). */
 export const kok = `https://${site.alanAdi}`;
 
-/**
- * "Bağlantıyı kendinize gönderin" (paketin BaglantiGonder'i) ürün sayfalarında neyi gönderir: ürünün adresi,
- * elle yazılacak kısa hâli ve iletinin başı.
- */
-export const cizelgeGonder = {
-  adres: `${kok}${cizelge.adres}`,
-  kisaAdres: `${site.alanAdi}${cizelge.adres.replace(/\/$/, "")}`,
-  baslik: `${cizelge.ad}, ${cizelge.tanim.toLocaleLowerCase("tr")}`,
-  /** Giden iletinin tamamı: ne işe yaradığı, deneme ve adres. */
-  metin: `${cizelge.ad} haftalık ders programını dizer; öğretmenin gelemediği saate ders koymaz. 7 gün denenir. Bilgisayarda açın: ${kok}${cizelge.adres}`,
-};
-
 /** `[dil]` dinamik yolu için getStaticPaths çıktısı: her dil bir sayfa kümesi üretir. */
-const yollar = (diller: readonly Dil[]) => diller.map((dil) => ({ params: { dil } }));
-
-export const dilYollari = () => yollar(site.diller);
-/** Ürün ve rehber sayfaları: yalnız yayımlandıkları diller. */
-export const urunYollari = () => yollar(urunDilleri);
+export const dilYollari = () => site.diller.map((dil) => ({ params: { dil } }));
 
 /** Tablodan eklenen sayfalarda (src/urun/butunlesme.ts) dil adresin ilk parçasıdır. */
 export function yolunDili(yol: string): Dil {

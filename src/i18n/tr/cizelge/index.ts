@@ -6,7 +6,6 @@ import { form, iletisim } from "./iletisim";
 import { indir } from "./indir";
 import { lisans } from "./lisans";
 import { ozellikler } from "./ozellikler";
-import { rehber } from "./rehber";
 import { yardim } from "./yardim";
 import { gizlilik } from "./yasal";
 import { yenilikler } from "./yenilikler";
@@ -23,5 +22,7 @@ export const cizelge = {
   yenilikler,
   iletisim,
   form,
-  rehber,
 };
+
+/** Tip kaynağı: İngilizce ya da Almancada eksik anahtar `npm run tip` ile derlemeyi kırar. */
+export type UrunSozleri = typeof cizelge;

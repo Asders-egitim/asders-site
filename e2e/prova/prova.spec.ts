@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { urunSayfalari } from "../diller";
 
 const prova = JSON.parse(readFileSync("tests/prova/surum.json", "utf8")) as {
   surum: string;
@@ -19,6 +20,8 @@ const SAYFALAR = [
   "/tr/cizelge/lisans/",
   "/tr/rehber/",
   "/tr/gizlilik/",
+  ...urunSayfalari("en"),
+  ...urunSayfalari("de"),
 ];
 
 /** "4 Ocak 2027" biçiminde; beklenti deneme verisinden türer. */
@@ -48,7 +51,9 @@ for (const yol of SAYFALAR) {
     for (const genislik of [1366, 390]) {
       await page.setViewportSize({ width: genislik, height: 844 });
       await page.goto(yol);
-      await expect(page.locator("main")).not.toContainText(/ile gelecek|henüz yayımlanmadı/);
+      await expect(page.locator("main")).not.toContainText(
+        /ile gelecek|henüz yayımlanmadı|from version 7|not (released|available) yet|ab Version 7|erscheint mit Version 7|noch nicht (veröffentlicht|verfügbar)/,
+      );
       const sonuc = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();

@@ -7,23 +7,23 @@ import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { urunSozleri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { urunUstu } from "../../../layouts/gezinti";
+import { adres } from "../../../lib/adres";
 import { gunAdi } from "../../../lib/metin";
-import { type Dil, urunYollari } from "../../../lib/site";
+import { yolunDili } from "../../../lib/site";
 import { bekleyenSurum, surumTarihi, yayinda } from "../../../veri/surum";
 import "../../../styles/cizelge/ic.css";
 
-export const getStaticPaths = urunYollari;
-const dil = Astro.params.dil as Dil;
+const dil = yolunDili(Astro.url.pathname);
 const t = urunSozleri(dil);
 const y = t.yenilikler;
 const capa = (ad: string) => ad.replace(".", "-");
 /** Adın yanındaki söz: yayımlanmadıysa bu, yayımlandıysa tarihi. */
-const ek = (ad: string) => (bekleyenSurum(ad) ? y.bekliyor : gunAdi(surumTarihi(ad)));
+const ek = (ad: string) => (bekleyenSurum(ad) ? y.bekliyor : gunAdi(surumTarihi(ad), dil));
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/yenilikler/" baslik={y.seoBaslik} aciklama={y.seoAciklama}>
   <SayfaBasi baslik={y.baslik} giris={y.giris} ust={urunUstu(dil)}>
     {!yayinda() && <Not class="ic-bekliyor">{y.bekleyenNot}</Not>}
-    <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/indir/#guncelleme`}>{y.guncellemeBaglanti}</a></p>
+    <p><a class="as-baglanti--tek" href={adres(dil, "cizelge/indir/#guncelleme")}>{y.guncellemeBaglanti}</a></p>
     <div class="as-sss konular" slot="yan">
       {
         y.surumler.map((s, n) => (

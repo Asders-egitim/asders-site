@@ -2,6 +2,7 @@
 // butunlesme.ts bunları `injectRoute` ile ekler ve site haritası yazar. Kapalıyken hiçbiri derlenmez, bu
 // yüzden ürün görselleri ve betikleri de derlemeye girmez (ADR 0011). Bu dosya yalnız veridir: sayfa
 // modüllerini içe aktarmaz (içe aktarsaydı betikleri kapalı derlemeye de sızardı).
+import { adres, type Dil, sayfaDilleri } from "../lib/adres.ts";
 import type { UrunSayfasi } from "../lib/sitemap";
 
 const KLASOR = "src/urun/sayfalar";
@@ -25,9 +26,17 @@ export interface UrunRotasi {
   dosya: string;
 }
 
-/** Açık derlemeye eklenen bütün rotalar: sabit sayfalar, rehber yazıları ve RSS. */
-export const URUN_ROTALARI: readonly UrunRotasi[] = [
-  ...URUN_SAYFALARI.map((s) => ({ desen: `/[dil]/${s.yol.replace(/\/$/, "")}`, dosya: s.dosya })),
-  { desen: "/[dil]/rehber/[slug]", dosya: `${KLASOR}/rehber/[slug].astro` },
-  { desen: "/[dil]/rss.xml", dosya: `${KLASOR}/rss.xml.ts` },
+/**
+ * Açık derlemeye eklenen bütün rotalar: sabit sayfalar yayımlandıkları her dilde kendi adresiyle (yol tablosu
+ * src/lib/adres.ts), rehber yazıları ve RSS yalnız Türkçe.
+ */
+export const urunRotalari = (diller: readonly Dil[]): UrunRotasi[] => [
+  ...URUN_SAYFALARI.flatMap((s) =>
+    sayfaDilleri(s.yol, diller).map((dil) => ({
+      desen: adres(dil, s.yol).replace(/\/$/, ""),
+      dosya: s.dosya,
+    })),
+  ),
+  { desen: "/tr/rehber/[slug]", dosya: `${KLASOR}/rehber/[slug].astro` },
+  { desen: "/tr/rss.xml", dosya: `${KLASOR}/rss.xml.ts` },
 ];

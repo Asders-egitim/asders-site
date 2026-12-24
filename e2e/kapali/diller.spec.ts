@@ -1,8 +1,8 @@
 // İngilizce ve Almanca sayfalar (ADR 0017): axe, dokunma hedefi, taşma, 320 px'te bölünmeyen sözcük, geniş dizilen yazı,
 // dil değiştirici, dildeki sahne, form ve 404. Sahnenin ölçüleri e2e/ortak/sahne.spec.ts'te üç dilde koşar.
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { YABANCI_SAYFALAR } from "../diller";
-import { kutulariAc, olc } from "../olcu";
+import { bolunenSozcukler, kucukHedefler, kutulariAc, olc } from "../olcu";
 import { ac, axe, cubuk, goz, kucuk, parca, sahne } from "../sahne-yollari";
 
 const TURNSTILE = "https://challenges.cloudflare.com/**";
@@ -11,34 +11,6 @@ test.use({ reducedMotion: "reduce" });
 test.beforeEach(async ({ page }) => {
   await page.route(TURNSTILE, (yol) => yol.abort());
 });
-
-const kucukHedefler = (page: Page) =>
-  page.locator("a:not(.as-atla), button, input:not([type=hidden]), textarea").evaluateAll((o) =>
-    o
-      .map((e) => ({ ad: e.textContent?.trim() || e.id, k: e.getBoundingClientRect() }))
-      .filter(({ k }) => k.width > 0 && (k.height < 43.5 || k.width < 43.5))
-      .map(({ ad, k }) => `${ad} ${Math.round(k.width)}x${Math.round(k.height)}`),
-  );
-
-/** Ortasından bölünen sözcükler; tire ve eğik çizgiden bölünmek olağandır. */
-const bolunenSozcukler = (page: Page) =>
-  page.evaluate(() => {
-    const sonuc: string[] = [];
-    const gezgin = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    for (let d = gezgin.nextNode(); d; d = gezgin.nextNode()) {
-      if (d.parentElement?.closest("script, style, .as-gorunmez, .kucuk")) continue;
-      for (const m of (d.textContent ?? "").matchAll(/[\p{L}\p{N}’]+/gu)) {
-        const alan = document.createRange();
-        alan.setStart(d, m.index);
-        alan.setEnd(d, m.index + m[0].length);
-        const satirlar = new Set(
-          [...alan.getClientRects()].filter((k) => k.width > 0.5).map((k) => Math.round(k.top / 4)),
-        );
-        if (satirlar.size > 1) sonuc.push(m[0]);
-      }
-    }
-    return sonuc;
-  });
 
 for (const yol of YABANCI_SAYFALAR) {
   for (const width of [1366, 683, 390]) {
@@ -143,8 +115,8 @@ const SAHNE = {
     gunler: ["Monday", "Tuesday", "Wednesday"],
     ilk: "Mon–Wed",
     son: "Wed–Fri",
-    hazir: "Timetable done",
-    yesil: "Click a green hour with a dot. ⇄ swaps lessons.",
+    hazir: "Timetable ready",
+    yesil: "Click a green period with a dot. ⇄ swaps lessons.",
     duyuru: "Showing Wednesday–Friday.",
     onde: "Phone in front.",
     kart: "Avcı Bio",

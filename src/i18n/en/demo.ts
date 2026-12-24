@@ -24,7 +24,7 @@ const site: Demo["site"] = {
 };
 
 function konamaz({ neden, gecemeyen }: Ret): string {
-  const takilan = gecemeyen ? `${gecemeyen.ogretmen.ad} cannot take the old place, ` : "";
+  const takilan = gecemeyen ? `${gecemeyen.ogretmen.ad} cannot move into the old slot, ` : "";
   switch (neden.tur) {
     case "ara":
       return "does not fit: a two-hour lesson would split the long break";
@@ -55,15 +55,15 @@ const okuyucu: Demo["okuyucu"] = {
   tablo: (ilk, son) =>
     `Weekly timetable for three classes; showing ${gunAraligi(takvim.gunler, ilk, son)}`,
   klavye:
-    "Move with the arrow keys; Page Up and Page Down change the day. T picks up a lesson, Enter drops it, Esc cancels, Ctrl+Z undoes. While you hold a lesson, the up and down arrows change the day; Ctrl with the left or right arrow goes to a free hour.",
-  dizildi: (saat) => `Timetable done, ${saat} lesson hours placed.`,
+    "Move with the arrow keys; Page Up and Page Down change the day. T picks up a lesson, Enter drops it, Esc cancels, Ctrl+Z undoes. While you hold a lesson, the up and down arrows change the day; Ctrl with the left or right arrow goes to a free period.",
+  dizildi: (saat) => `Timetable ready, ${saat} lesson hours placed.`,
   alindi: (ders, { yerler, yerYok, klavye }) =>
-    `${ders.ogretmen.ad} picked up. ${yerler.length > 0 ? `Fits: ${uygunSaatler(yerler)}` : yerYok}.${klavye ? " Ctrl with the left or right arrow goes to a free hour." : ""}`,
+    `${ders.ogretmen.ad} picked up. ${yerler.length > 0 ? `Fits: ${uygunSaatler(yerler)}` : yerYok}.${klavye ? " Ctrl with the left or right arrow goes to a free period." : ""}`,
   sonuc: { olur: "fits", takas: "swaps" },
   konamaz,
-  diziliyor: "Laying out.",
+  diziliyor: "Building the timetable.",
   bastanDizildi: (saat) =>
-    `The timetable was made again, ${saat} lesson hours. The lesson you moved is back in its old place.`,
+    `The timetable has been rebuilt, ${saat} lesson hours. The lesson you moved is back in its old place.`,
   tasindi: (ders) =>
     `${okunanDers(ders)}: moved${ders.yer ? ` to ${dersYeri(ders.yer)}` : ""}. Changed on the other devices too.`,
   yerDegisti: (ders, obur) =>

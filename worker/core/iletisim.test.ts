@@ -86,6 +86,8 @@ describe("dilSec, turSec ve dönüş yolu", () => {
     expect(donusYolu({ tur: "iletisim", dil: "tr" })).toBe("/tr/iletisim/");
     expect(donusYolu({ tur: "lisans", dil: "tr" })).toBe("/tr/cizelge/lisans/");
     expect(donusYolu({ tur: "iletisim", dil: "de" })).toBe("/de/kontakt/");
+    expect(donusYolu({ tur: "lisans", dil: "en" })).toBe("/en/cizelge/licence/");
+    expect(donusYolu({ tur: "lisans", dil: "de" })).toBe("/de/cizelge/lizenz/");
   });
 });
 

@@ -3,8 +3,6 @@ import { surumeGore } from "./surum-sozu";
 import { okulKapsami } from "./yapmaz";
 
 export const cerceve = {
-  /** ASDers sayfalarının alt bilgisinde, ürün açıkken. */
-  rehberBagi: "Rehber",
   /** Ürün sayfalarının alt bilgisinde. */
   eskiAd: "ASDers Çizelge’nin eski adı Mozaik’ti; inen dosyalarda ve simgede bu adı görürsünüz.",
   /** 404'te, ürün açıkken. */
@@ -22,17 +20,29 @@ export const cerceve = {
     /** Dokunmatikte uygulama açılmaz: bilgisayara gönderilir; nedeni. */
     dokunmatik: "Çizelge bilgisayar ekranı için yapıldı.",
   },
+  /** "Bağlantıyı kendinize gönderin" (paketin BaglantiGonder'i): giden ileti ve görünen sözler; `{adres}` doldurulur. */
+  gonder: {
+    baslik: "ASDers Çizelge, haftalık ders programı",
+    metin:
+      "ASDers Çizelge haftalık ders programını dizer; öğretmenin gelemediği saate ders koymaz. 7 gün denenir. Bilgisayarda açın: {adres}",
+    sozler: {
+      dugme: "Bağlantıyı kendinize gönderin",
+      grup: "Gönderme yolu",
+      whatsapp: "WhatsApp’la gönder",
+      eposta: "E-postayla gönder",
+      kopyala: "Bağlantıyı kopyala",
+      kopyalandi: "Kopyalandı",
+      elle: "Adresi seçip kopyalayın.",
+      adres: "Bağlantı adresi",
+      onceAdres: "ya da bilgisayarınızda",
+      sonraAdres: "yazın",
+      konu: "Bağlantı",
+    },
+  },
   /** Ürün sayfalarının kapanışındaki tek cümle. */
   kapanis: {
     dene: "Siz de deneyin",
     lisans: "Önce siz deneyin",
-  },
-  /** Rehber listesinin yalnız ekran okuyucuya görünen bölüm başlığı. */
-  rehberListesi: "Yazılar",
-  /** Rehber yazılarının sonundaki ortak çağrı (components/RehberSonu.astro). */
-  rehberSonu: {
-    cumle: "ASDers Çizelge ders programını sizin kurallarınızla dizer.",
-    dene: "Örnek haftayı deneyin",
   },
   gezinti: {
     ozellikler: "Özellikler",

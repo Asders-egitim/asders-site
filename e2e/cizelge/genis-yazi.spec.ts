@@ -2,9 +2,9 @@
 // düğmeler, telefonda konu satırları) %5 geniş yazıyla da aynı satır sayısında kalır, hiçbir şey taşmaz. Yazı ya da ölçü
 // değişince LINUX_PAYI yerelde 0,045em (%9) ile de denenmeli.
 import { expect, type Page, test } from "@playwright/test";
+import { urunSayfalari } from "../diller";
 
 const LINUX_PAYI = "body * { letter-spacing: 0.025em !important; }";
-const SAYFALAR = ["", "ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"];
 /** Boyu değişmemesi gerekenler. */
 const TEK_SATIR = [
   "body > header",
@@ -28,21 +28,25 @@ const boylar = (page: Page, seciciler: string[]) =>
         ),
     );
 
-for (const [width, height] of [
+const PENCERELER = [
   [1920, 1080],
   [1366, 768],
   [1280, 720],
   [820, 1180],
   [390, 844],
   [360, 740],
-] as const) {
-  test(`${width}: yazı %5 geniş dizilse de satır artmaz, taşma olmaz`, async ({ page }) => {
+] as const;
+
+for (const [width, height, dil] of PENCERELER.flatMap(([w, h]) =>
+  (["tr", "en", "de"] as const).map((d) => [w, h, d] as const),
+)) {
+  test(`${width} ${dil}: yazı %5 geniş dizilse de satır artmaz, taşma olmaz`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
     // 360 px'te uzun konu adı ikinci satıra inebilir; öbür genişliklerde inmez.
     const seciciler = width === 360 ? TEK_SATIR : [...TEK_SATIR, ".konular > details > summary"];
-    for (const yol of SAYFALAR) {
-      await page.goto(`/tr/cizelge/${yol}`);
+    for (const yol of urunSayfalari(dil)) {
+      await page.goto(yol);
       await page.evaluate(() => document.fonts.ready);
       const dar = await boylar(page, seciciler);
       await page.evaluate((css) => {

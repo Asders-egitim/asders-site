@@ -10,8 +10,24 @@ describe("adres", () => {
     expect(adres("en", "#biz")).toBe("/en/#biz");
   });
 
-  it("ürün ve rehber yolları olduğu gibi kalır; o dilde olmayan sayfaya adres verilmez", () => {
+  it("ürünün adı her dilde aynı, alt sayfaları çevrili; çapa korunur", () => {
     expect(adres("tr", "cizelge/lisans/#yaz")).toBe("/tr/cizelge/lisans/#yaz");
+    expect(adres("en", "cizelge/")).toBe("/en/cizelge/");
+    const alt = ["ozellikler", "indir", "lisans", "yardim", "yenilikler"];
+    expect(alt.map((a) => adres("en", `cizelge/${a}/`))).toEqual(
+      ["features", "download", "licence", "help", "whats-new"].map((a) => `/en/cizelge/${a}/`),
+    );
+    expect(alt.map((a) => adres("de", `cizelge/${a}/`))).toEqual(
+      ["funktionen", "herunterladen", "lizenz", "hilfe", "neuigkeiten"].map(
+        (a) => `/de/cizelge/${a}/`,
+      ),
+    );
+  });
+
+  it("o dilde olmayan ve tabloda olmayan sayfaya adres verilmez", () => {
+    expect(adres("tr", "rehber/bir-yazi/")).toBe("/tr/rehber/bir-yazi/");
+    expect(() => adres("en", "rehber/bir-yazi/")).toThrow("en dilinde yok");
+    expect(() => adres("tr", "cizelge/lisnas/")).toThrow("yol tablosunda yok");
     expect(() => adres("en", "tarz/")).toThrow("en dilinde yok");
   });
 });
@@ -22,6 +38,9 @@ describe("sayfaDilleri", () => {
       expect(sayfaDilleri(yol, ["tr"]), yol).toEqual(yol === "tarz/" ? ["tr"] : ["tr", "en", "de"]);
     }
     expect(sayfaDilleri("cizelge/", ["tr"])).toEqual(["tr"]);
+    expect(sayfaDilleri("cizelge/lisans/", ["tr", "en", "de"])).toEqual(["tr", "en", "de"]);
+    expect(sayfaDilleri("cizelge/", [])).toEqual([]);
+    expect(sayfaDilleri("rehber/", ["tr", "en", "de"])).toEqual(["tr"]);
     expect(sayfaDilleri("rehber/", [])).toEqual([]);
   });
 });
