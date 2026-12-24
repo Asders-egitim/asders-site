@@ -131,6 +131,45 @@ test("390×844: başlık tam, telefonun ızgarası kaydırmadan görünür", asy
   await expect(page.locator(".cz-izgara")).toBeInViewport({ ratio: 1 });
 });
 
+/** Öndeki cihazda en küçük yazı ve hedefler; kutusundan taşan yazılar. */
+const yaziOlcusu = (page: Page) =>
+  sahne(page)
+    .locator(".cz")
+    .evaluate((cz) => {
+      const gorunen = [...cz.querySelectorAll<HTMLElement>("*")].filter(
+        (e) =>
+          e.getClientRects().length > 0 &&
+          !e.closest(".as-gorunmez") &&
+          getComputedStyle(e).visibility === "visible",
+      );
+      const yazili = gorunen.filter((e) =>
+        [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim()),
+      );
+      const tasan = yazili.filter((e) => {
+        const alan = document.createRange();
+        alan.selectNodeContents(e);
+        // Saat, yanındaki yazısız sütuna taşabilir (yalnız derslerin başladığı saatler yazar).
+        const kutu = (
+          e.closest(
+            ".cz-kart, button, .cz-cubuk, .cz-sekmeler > li, .cz-satir-basi, .cz-gun, .cz-kose, .kisi-dersler, .kisi-gun-adi, .cz-soru-kutu",
+          ) ?? cz
+        ).getBoundingClientRect();
+        const yazi = alan.getBoundingClientRect();
+        return yazi.right > kutu.right + 1 || yazi.left < kutu.left - 1;
+      });
+      const boylar = (secici: string, yon: "width" | "height") =>
+        Math.min(
+          ...gorunen.filter((e) => e.matches(secici)).map((e) => e.getBoundingClientRect()[yon]),
+        );
+      return {
+        yazi: Math.min(...yazili.map((e) => Number.parseFloat(getComputedStyle(e).fontSize))),
+        dugme: Math.min(boylar("button", "width"), boylar("button", "height")),
+        ders: Math.min(boylar('td[colspan="2"]', "width"), boylar('td[colspan="2"]', "height")),
+        tasan: tasan.map((e) => e.textContent),
+        tasma: cz.scrollWidth - cz.clientWidth,
+      };
+    });
+
 for (const [width, onde] of [
   [1366, "ekran"],
   [1366, "tablet"],
@@ -145,43 +184,66 @@ for (const [width, onde] of [
     await page.setViewportSize({ width, height: 900 });
     await ac(page);
     if (onde !== "ekran") await kucuk(page, onde).click();
-    const olcu = await sahne(page)
-      .locator(".cz")
-      .evaluate((cz) => {
-        const gorunen = [...cz.querySelectorAll<HTMLElement>("*")].filter(
-          (e) =>
-            e.getClientRects().length > 0 &&
-            !e.closest(".as-gorunmez") &&
-            getComputedStyle(e).visibility === "visible",
-        );
-        const yazili = gorunen.filter((e) =>
-          [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim()),
-        );
-        const tasan = yazili.filter((e) => {
-          const alan = document.createRange();
-          alan.selectNodeContents(e);
-          // Saat, yanındaki yazısız sütuna taşabilir (yalnız derslerin başladığı saatler yazar).
-          const kutu = (e.closest(".cz-kart, button, .cz-cubuk") ?? cz).getBoundingClientRect();
-          const yazi = alan.getBoundingClientRect();
-          return yazi.right > kutu.right + 1 || yazi.left < kutu.left - 1;
-        });
-        const boylar = (secici: string, yon: "width" | "height") =>
-          Math.min(
-            ...gorunen.filter((e) => e.matches(secici)).map((e) => e.getBoundingClientRect()[yon]),
-          );
-        return {
-          yazi: Math.min(...yazili.map((e) => Number.parseFloat(getComputedStyle(e).fontSize))),
-          dugme: Math.min(boylar("button", "width"), boylar("button", "height")),
-          ders: Math.min(boylar('td[colspan="2"]', "width"), boylar('td[colspan="2"]', "height")),
-          tasan: tasan.map((e) => e.textContent),
-          tasma: cz.scrollWidth - cz.clientWidth,
-        };
-      });
+    const olcu = await yaziOlcusu(page);
     expect(olcu.yazi).toBeGreaterThanOrEqual(16);
     expect(olcu.dugme).toBeGreaterThanOrEqual(43.5);
     expect(olcu.ders).toBeGreaterThanOrEqual(44);
     expect(olcu.tasan).toEqual([]);
     expect(olcu.tasma).toBe(0);
+  });
+}
+
+/** Linux aynı yazıyı birkaç piksel geniş dizer: harf arası 0,025em, satırı yaklaşık %5 uzatır. */
+const LINUX_PAYI = "main * { letter-spacing: 0.025em !important; }";
+
+for (const [width, height] of [
+  [1366, 768],
+  [1280, 720],
+  [1024, 768],
+  [820, 1180],
+  [390, 844],
+  [360, 740],
+] as const) {
+  test(`${width}: yazı %5 geniş dizilse de taşan, sarkan ya da çakışan yok`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await ac(page);
+    const boy = () => page.locator(".on").evaluate((e) => e.getBoundingClientRect().height);
+    const satir = () =>
+      page.locator("main h1").evaluate((h) => {
+        const { lineHeight } = getComputedStyle(h);
+        return Math.round(h.getBoundingClientRect().height / Number.parseFloat(lineHeight));
+      });
+    const darken = [await boy(), await satir()];
+    await page.evaluate((css) => {
+      const stil = new CSSStyleSheet();
+      stil.replaceSync(css);
+      document.adoptedStyleSheets.push(stil);
+    }, LINUX_PAYI);
+    expect([await boy(), await satir()]).toEqual(darken);
+    const cihazlar = width < 704 ? [undefined] : ([undefined, "tablet", "telefon"] as const);
+    for (const cihaz of cihazlar) {
+      if (cihaz) await kucuk(page, cihaz).click();
+      for (const hal of ["duran", "ders elde", "ret"]) {
+        if (hal === "ders elde") await goz(page, "A", SALI, 0).click();
+        if (hal === "ret") await goz(page, "B", SALI, 0).click();
+        const ad = `${cihaz ?? "açılış"}, ${hal}`;
+        const olcu = await yaziOlcusu(page);
+        expect(olcu.tasan, ad).toEqual([]);
+        expect(olcu.tasma, ad).toBe(0);
+        expect(await ortulen(page), ad).toEqual([]);
+        const kesik = await page.locator(".cz").evaluate((e) => e.scrollHeight - e.clientHeight);
+        expect(kesik, ad).toBeLessThanOrEqual(0);
+        // Küçük cihazlarda da ad kutusuna sığar.
+        const kucukTasan = await sahne(page)
+          .locator(".kucuk:visible .ayna-goz:not([data-ortulu]), .kucuk:visible .ayna-gunu")
+          .evaluateAll((g) =>
+            g.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent),
+          );
+        expect(kucukTasan, ad).toEqual([]);
+      }
+      await page.keyboard.press("Escape");
+    }
+    expect(await tasma(page)).toBeLessThanOrEqual(0);
   });
 }
 
