@@ -1,6 +1,6 @@
 ---
 // Kime uyar, kime uymaz: önce olumlu cümle, sonra iki öbek (gerekiyorsa uygun olmayanlar; yalnız yapılmayanlar).
-// Sonunda Yardım'ın "Çizelge kurumuma uyar mı?" bölümüne bağlantı vardır (ilk ekran da oraya gider).
+// Girişin altında Yardım'ın "Çizelge kurumuma uyar mı?" bölümüne bağlantı vardır (ilk ekran da oraya gider).
 import { ceviri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
 import Madde from "../ic/Madde.astro";
@@ -13,17 +13,23 @@ const { dil } = Astro.props;
 const { yapmaz } = ceviri(dil).cizelge.ana;
 ---
 <section class="as-bolum ana-bolum">
-  <div class="as-sayfa as-yigin">
-    <h2 id="neyi-yapmaz">{yapmaz.baslik}</h2>
-    <p><strong>{yapmaz.uyar}</strong> {yapmaz.giris}</p>
-    <h3>{yapmaz.uygunDegilBaslik}</h3>
-    <ul class="ana-liste">
-      {yapmaz.uygunDegil.map((m) => (<li><Madde madde={m} /></li>))}
-    </ul>
-    <h3>{yapmaz.yapmazBaslik}</h3>
-    <ul class="ana-liste ana-liste--sik">
-      {yapmaz.liste.map((m) => (<li><Madde madde={m} /></li>))}
-    </ul>
-    <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#uyar-mi`}>{yapmaz.uyarBaglanti}</a></p>
+  <div class="as-sayfa as-yigin ana-uc">
+    <div class="ana-uc-giris as-yigin">
+      <h2 id="neyi-yapmaz">{yapmaz.baslik}</h2>
+      <p><strong>{yapmaz.uyar}</strong> {yapmaz.giris}</p>
+      <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#uyar-mi`}>{yapmaz.uyarBaglanti}</a></p>
+    </div>
+    <div class="as-yigin">
+      <h3>{yapmaz.uygunDegilBaslik}</h3>
+      <ul class="ana-liste">
+        {yapmaz.uygunDegil.map((m) => (<li><Madde madde={m} /></li>))}
+      </ul>
+    </div>
+    <div class="ana-uc-diger as-yigin">
+      <h3>{yapmaz.yapmazBaslik}</h3>
+      <ul class="ana-liste ana-liste--sik">
+        {yapmaz.liste.map((m) => (<li><Madde madde={m} /></li>))}
+      </ul>
+    </div>
   </div>
 </section>

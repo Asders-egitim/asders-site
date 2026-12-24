@@ -1,7 +1,8 @@
 /* Sahne: ekran çerçevesinde uygulamanın önizlemesi, yanında ya da altında öğretmenin PDF'i; çevresinde
    sitenin sözleri. Çerçeveler paketten (`.as-aygit`), uygulamanın içi src/demo/cz-*.css'ten gelir. */
 
-/* İlk ekranın sözü, sahne ve özet şeridi aynı kapta, aynı sol kenarda durur. */
+/* İlk ekranın sözü ve sahne, sayfanın öbür bölümleri ve üst bilgiyle aynı kaptadır (`.as-sayfa` ölçüsü):
+   her genişlikte tek sol kenar. Ekran çerçevesi kabı doldurur, telefon sabittir. */
 .sahne-kap,
 .sahne {
   width: 100%;
@@ -61,6 +62,12 @@
   margin: 0;
 }
 
+.sahne-ek {
+  display: flex;
+  flex-direction: column;
+  gap: var(--as-bosluk-2);
+}
+
 .sahne-notlar h3 {
   font-size: var(--as-boy-3);
 }
@@ -87,13 +94,6 @@
   background: var(--as-engel-zemin);
   color: var(--as-engel-murekkep);
   font-weight: 600;
-}
-
-/* En dar telefonda (320 px) kenar boşluğu daralır: iki saatlik göz 56 px'in altına inmez. */
-@media (max-width: 21.99rem) {
-  .sahne {
-    padding-inline: var(--as-bosluk-2);
-  }
 }
 
 @media (min-width: 40rem) {
@@ -144,12 +144,6 @@
 }
 
 @media (min-width: 82.5rem) {
-  .sahne-kap,
-  .sahne {
-    max-width: 82.5rem;
-    padding-inline: var(--as-bosluk-5);
-  }
-
   /* Yan yana: telefon ekranın boyundadır, üstleri ve altları aynı hizadadır. */
   .sahne {
     grid-template-columns: minmax(0, 1fr) 18.75rem;
@@ -180,10 +174,22 @@
   }
 }
 
-@media (min-width: 106.25rem) {
-  .sahne-kap,
-  .sahne {
-    max-width: 97.5rem;
+/* Geniş ekranda çerçevenin altındaki notlar iki sütun: kurallar solda, kısaltmalar ve not sağda. */
+@media (min-width: 96rem) {
+  .sahne-notlar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    column-gap: var(--as-bosluk-7);
+    align-content: start;
+  }
+
+  .sahne-notlar > :is(h3, ul, .sahne-hep) {
+    grid-column: 1;
+  }
+
+  .sahne-notlar > .sahne-ek {
+    grid-area: 1 / 2 / span 3;
   }
 }
 

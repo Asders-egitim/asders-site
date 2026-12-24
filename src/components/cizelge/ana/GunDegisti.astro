@@ -13,11 +13,15 @@ const g = ceviri(dil).cizelge.ana.gun;
 ---
 <section class="as-bolum as-bolum--arac ana-bolum">
   <div class="as-sayfa ana-ikili">
-    <div class="as-yigin">
-      <h2>{g.baslik}</h2>
-      {g.degisti.map((p) => (<p>{p}</p>))}
-      <h3>{g.gelmediBaslik}</h3>
-      <p>{g.gelmedi}</p>
+    <div class="ana-gun-soz as-yigin">
+      <div class="as-yigin">
+        <h2>{g.baslik}</h2>
+        {g.degisti.map((p) => (<p>{p}</p>))}
+      </div>
+      <div class="ana-gelmedi as-yigin">
+        <h3>{g.gelmediBaslik}</h3>
+        <p>{g.gelmedi}</p>
+      </div>
     </div>
     <EkranGoruntusu dil={dil} ad="bugun" not notlu />
   </div>

@@ -12,14 +12,14 @@ const { dil } = Astro.props;
 const { veri, lisansOzet } = ceviri(dil).cizelge.ana;
 ---
 <section class="as-bolum as-bolum--arac ana-bolum">
-  <div class="as-sayfa ana-yanyana">
-    <div class="as-yigin">
+  <div class="as-sayfa ana-yanyana ana-kosul-kap">
+    <div class="as-yigin ana-veri">
       <h2 id="programiniz-sizde">{veri.baslik}</h2>
       <p>{veri.metin}</p>
       <p>{veri.uyari}</p>
       <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#yedek`}>{veri.baglanti}</a></p>
     </div>
-    <div class="as-yigin">
+    <div class="as-yigin ana-lisans">
       <h2 id="deneme-ve-lisans">{lisansOzet.baslik}</h2>
       <dl class="ana-kosullar">
         {

@@ -18,7 +18,7 @@ const tekliler = [
 ] as const;
 ---
 <section class="as-bolum ana-bolum">
-  <div class="as-sayfa as-yigin as-yigin--genis">
+  <div class="as-sayfa as-yigin as-yigin--genis ana-kagit-kap">
     <div class="ana-yanyana">
       <h2>{k.baslik}</h2>
       <p>{k.metin}</p>
@@ -44,7 +44,9 @@ const tekliler = [
         </div>
       </div>
     </div>
-    <p>{k.olcu} <a href={`/${dil}/cizelge/ozellikler/#yazdir`}>{k.baglanti}</a></p>
-    <p>{k.basim}</p>
+    <div class="ana-olcu as-yigin">
+      <p>{k.olcu} <a href={`/${dil}/cizelge/ozellikler/#yazdir`}>{k.baglanti}</a></p>
+      <p>{k.basim}</p>
+    </div>
   </div>
 </section>

@@ -69,18 +69,59 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Yan yana iki kart eşit boydadır: yarım kalan boşluk olmaz. */
-  .ozet-kap > :is(.ozet-olcek, .ozet-kendi) {
+  /* İkinci sıra kutularla aynı sütunlara oturur: ölçüm sözü ilk sütunda, ürüne geçiş öbür ikisinde. */
+  .ozet-kap {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ozet-kap > .ozet-olcek {
+    align-self: start;
     max-width: none;
+    padding-block-start: var(--as-bosluk-3);
+    border-block-start: 3px solid var(--as-cizgi);
+  }
+
+  .ozet-kap > .ozet-kendi {
+    grid-column: 2 / -1;
     padding: var(--as-bosluk-5);
     border-radius: var(--as-kose-lg);
     background: var(--as-arac);
   }
+}
 
-  .ozet-kap > .ozet-olcek {
-    align-content: center;
-    font-size: var(--as-boy-4);
-    line-height: 1.5;
+/* Fareli geniş ekranda kartın içi iki sütun: solda ne yapılacağı, sağda düğme. Dokunmatikte tek sütun. */
+@media (min-width: 60rem) and (hover: hover) and (pointer: fine) {
+  .ozet-kap > .ozet-kendi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr;
+    align-items: start;
+    justify-items: start;
+    column-gap: var(--as-bosluk-6);
+  }
+
+  .ozet-kendi > :is(h3, p:not(.ozet-fare)) {
+    grid-column: 1;
+  }
+
+  .ozet-kendi > p:not(.ozet-fare) {
+    grid-row: 2 / -1;
+  }
+
+  .ozet-kendi :is(.ana-fare > .as-dugme, .ozet-fare, .ozet-ilk) {
+    grid-column: 2;
+  }
+
+  .ozet-kendi .ana-fare > .as-dugme {
+    grid-row: 1;
+  }
+
+  .ozet-kendi > .ozet-fare {
+    grid-row: 2;
+  }
+
+  .ozet-kendi > .ozet-ilk {
+    grid-row: 3;
   }
 }
 

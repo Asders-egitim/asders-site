@@ -95,12 +95,35 @@
   }
 }
 
-/* Geniş ekranda iki sütun: solda başlık ve tek cümle, sağda deneme satırı ve düğme. */
+/* Geniş ekranda iki sütun: solda başlık ve tek cümle, sağda deneme satırı ve düğme. Sağ sütun dardır:
+   başlık 72rem'lik kapta iki satırda kalır. */
 @media (min-width: 82.5rem) {
   .ana-ilk {
     display: grid;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: var(--as-bosluk-5);
+    align-items: end;
+  }
+}
+
+@media (min-width: 96rem) {
+  .ana-ilk {
     grid-template-columns: minmax(0, 1fr) 21rem;
     gap: var(--as-bosluk-7);
-    align-items: end;
+  }
+}
+
+/* En geniş ekranda üç sütun: başlık, söz, deneme ve düğme yan yana. */
+@media (min-width: 110rem) {
+  .ana-ilk {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem) 19rem;
+  }
+
+  .ana-ilk-soz {
+    display: contents;
+  }
+
+  .ana-ilk h1 {
+    margin: 0;
   }
 }

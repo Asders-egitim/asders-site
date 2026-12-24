@@ -12,8 +12,9 @@
   --cz-gun: 1;
   --cz-kenar: calc(0.6 * var(--cz-rem));
   --cz-cubuk-boy: 4rem;
-  --cz-havuz-boy: 9rem;
-  --cz-kart-en: 12.5rem;
+  /* Havuz tek sıra karttır; sığmayanlar "+N" ile sayılır. */
+  --cz-havuz-boy: 5rem;
+  --cz-kart-en: 11rem;
   --cz-aralik-en: 2.25em;
 
   position: relative;
@@ -225,11 +226,10 @@
   }
 }
 
-/* Dar çerçevede havuz kartı satıra tek sığar: iki satır kart ve sayaç görünsün. */
+/* Dar çerçevede uzun neden üç satıra sığsın. */
 @container cz (max-width: 25.99rem) {
   .cz {
     --cz-cubuk-boy: 5rem;
-    --cz-havuz-boy: 11rem;
   }
 }
 
@@ -255,7 +255,7 @@
 }
 
 /* Sekmelerin hepsi sığmıyorsa sıra hiç durmaz: kırpık sekme yerine pencerenin adı yazar. */
-@container cz (min-width: 46rem) {
+@container cz (min-width: 45rem) {
   .cz .cz-ad {
     display: none;
   }
@@ -265,11 +265,17 @@
   }
 }
 
-/* Çok geniş çerçeve: satırlar yükselir, ekranın oranı korunur. */
+/* Sekmelere yer: bu aralıkta geri al düğmesi yalnız simgedir. */
+@container cz (min-width: 45rem) and (max-width: 47.49rem) {
+  .cz-geri > span {
+    display: none;
+  }
+}
+
+/* Çok geniş çerçeve: kenar boşluğu da büyür. */
 @container cz (min-width: 70rem) {
   .cz {
     --cz-kenar: calc(1.54 * var(--cz-rem));
-    --cz-havuz-boy: 11rem;
   }
 }
 

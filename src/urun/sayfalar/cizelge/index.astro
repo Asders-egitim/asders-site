@@ -17,6 +17,7 @@ import { jsonLd, sayfaUrl, tamBaslik, urunDugumu } from "../../../lib/seo";
 import { cizelge, type Dil, dilYollari, kok, site } from "../../../lib/site";
 import "../../../styles/cizelge/ana.css";
 import "../../../styles/cizelge/ana-bolumler.css";
+import "../../../styles/cizelge/ana-genis.css";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
@@ -42,7 +43,7 @@ const veri = jsonLd({
   ],
 });
 ---
-<CizelgeTaban dil={dil} yol={YOL} baslik={a.seoBaslik} aciklama={a.seoAciklama} jsonLdVeri={veri}>
+<CizelgeTaban dil={dil} yol={YOL} baslik={a.seoBaslik} aciklama={a.seoAciklama} jsonLdVeri={veri} genis>
   <section class="as-bolum as-bolum--masa ana-masa">
     <IlkEkran dil={dil} />
     <Sahne />

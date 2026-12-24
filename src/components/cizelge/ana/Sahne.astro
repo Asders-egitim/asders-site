@@ -29,9 +29,11 @@ const t = demoTr.site;
     <ul class="sahne-kurallar">
       {t.kurallar.map((k) => <li data-kural={k.tur} data-kim={k.kim}>{k.metin}</li>)}
     </ul>
-    <p>{t.hepZaman}</p>
-    <p>{t.kisaltmalar}</p>
-    <p>{t.not}</p>
+    <p class="sahne-hep">{t.hepZaman}</p>
+    <div class="sahne-ek">
+      <p>{t.kisaltmalar}</p>
+      <p>{t.not}</p>
+    </div>
   </div>
   <p class="as-gorunmez" role="status" data-durum></p>
 </section>

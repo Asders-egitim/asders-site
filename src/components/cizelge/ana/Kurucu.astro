@@ -10,7 +10,7 @@ interface Props {
 const { dil } = Astro.props;
 const k = ceviri(dil).cizelge.ana.kurucu;
 ---
-<div class="as-yigin">
+<div class="as-yigin ana-kurucu">
   <h2>{k.baslik}</h2>
   <p>{k.metin}</p>
   <p>{k.yanit} <a href={`/${dil}/#biz`}>{k.baglanti}</a></p>
