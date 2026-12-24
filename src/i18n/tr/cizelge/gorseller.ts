@@ -101,7 +101,7 @@ const sahneler = {
       "Mezun Sayısal A sınıfının haftalık ders kâğıdının tamamı; altta öğretmen adları açık yazılı.",
   },
   carsaf: {
-    ad: "Bütün sınıflar kâğıdı görseli",
+    ad: "Pano çarşafı görseli",
     cerceve: "kagit",
     alt: "Bütün sınıfların kâğıdının köşesi: satırlarda yedi sınıf, sütunlarda gün ve ders saatleri. Salı günü Mezun Sayısal A’da “Trk HK”, “Tar NE”, “Fzk MÜ”, “Kim ZK”.",
     altyazi: "Bütün sınıfların haftası tek sayfada.",
