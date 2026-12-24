@@ -34,7 +34,9 @@ for (const yol of SAYFALAR) {
   for (const genislik of GENISLIKLER) {
     test(`${yol} ${genislik}: axe ihlali yok, yana kaymıyor, hedefler 44 px`, async ({ page }) => {
       await page.setViewportSize({ width: genislik, height: 844 });
-      await page.goto(yol, { waitUntil: "domcontentloaded" });
+      // Stil dosyaları yüklenmeden ölçülürse axe, biçimsiz bağlantı renginden düğme rengine geçişin ortasındaki
+      // kareyi görür; o yüzden "load" beklenir.
+      await page.goto(yol);
       // Robot denetimi forma girince istenir; engelli olduğu için uyarılı hâl taranır.
       if (yol === "/tr/iletisim/") {
         await page.locator("#iletisim-ad").focus();
