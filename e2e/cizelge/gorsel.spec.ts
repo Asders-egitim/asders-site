@@ -14,9 +14,6 @@ const TUR: Record<string, string> = {
   "kagit-ogretmen": "kagit",
   "kagit-telefon": "telefon",
 };
-// Telefonda 1:1 duramayan iki dar kırpım (yeniden çekilene dek küçülür, RISKS.md): uygulama taşımanın nedenini
-// 640 px ve altında göstermez, kırpım 660 px'te çekildi; "Bugün" tablosu 800 px'lik pencerede çekildi.
-const TELEFONDA_KUCULEN: Record<string, number> = { "tasi-neden": 0.52, bugun: 0.79 };
 const surum = JSON.parse(readFileSync("src/veri/surum.json", "utf8")) as { surum: string };
 
 /** Görünen her görüntünün sayfadaki genişliğinin, seçilen kaynağın `width` ölçüsüne oranı. */
@@ -54,8 +51,7 @@ for (const [ekran, boyut, dar] of [
       for (const g of hepsi) {
         expect(g.oran, `${yol} ${g.ad}`).toBeLessThanOrEqual(1.01);
         // 400 piksellik dar kırpım 390'lık telefonda binde birkaç eksik kalır.
-        const enAz = (dar && TELEFONDA_KUCULEN[g.ad ?? ""]) || 0.89;
-        expect(g.oran, `${yol} ${g.ad}`).toBeGreaterThanOrEqual(enAz);
+        expect(g.oran, `${yol} ${g.ad}`).toBeGreaterThanOrEqual(0.89);
         if (!TEK_KIRPIM.includes(g.ad ?? "")) expect(g.dar, `${yol} ${g.ad}`).toBe(dar);
       }
     }
