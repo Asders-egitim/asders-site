@@ -62,7 +62,7 @@ test.describe("telefonda kapanan bölümler", () => {
     await page.goto("/tr/cizelge/");
     for (const [kimlik, ac, kapa] of [
       ["telefon-onizleme", "PDF önizlemesini göster", "PDF önizlemesini gizle"],
-      ["sahne-devam", "Kısaltmalar ve notlar", "Kısaltmaları ve notları gizle"],
+      ["sahne-devam", "Bu önizleme hakkında", "Önizleme notlarını gizle"],
       ["gelmedi-yolu", "Gelmeyen öğretmen için ne yapılır?", "Gelmeyen öğretmen yanıtını gizle"],
       ["yapmaz-diger", "Yapmadığı öbür işler", "Öbür işleri gizle"],
     ] as const) {

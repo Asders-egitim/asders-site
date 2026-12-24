@@ -1,6 +1,7 @@
 ---
 // Ana sayfanın ilk ekranı: solda başlık, giriş, iki düğme ve kimin yaptığı; sağda ürünün kendisi. Ürün açıkken
-// gerçek ekran ve telefon görüntüsü (src/urun/ekler/AnaUclu.astro); kapalıyken ekran çerçevesinde örnek hafta.
+// gerçek ekran ve telefon görüntüsü (src/urun/ekler/AnaUclu.astro); kapalıyken kâğıt çerçevesinde örnek hafta (uygulama
+// ekranı değildir, pencere başlığı taşımaz).
 import AnaUclu from "virtual:urun/ana-uclu";
 import Aygit from "@asders/tarz/astro/Aygit.astro";
 import { ceviri } from "../../i18n";
@@ -17,7 +18,7 @@ const t = sozler.ilkEkran;
 const iletisim = `/${dil}/iletisim/`;
 ---
 <section class="as-bolum as-bolum--masa ilk">
-  <div class="as-sayfa ilk__ic">
+  <div class="as-sayfa bes-yedi ilk__ic">
     <div class="ilk__soz as-yigin">
       <h1 class="as-ilk-baslik">{t.baslik}</h1>
       <p class="as-giris">{cizelgeAcik ? t.alt : t.altKapali}</p>
@@ -39,7 +40,7 @@ const iletisim = `/${dil}/iletisim/`;
     {cizelgeAcik ? (
       <AnaUclu dil={dil} />
     ) : (
-      <Aygit tur="ekran" baslik={cizelge.ad} ad={sozler.ornek.resimAlti} adGorunur class="ilk__ornek urun--cizelge">
+      <Aygit tur="kagit" ad={sozler.ornek.resimAlti} adGorunur class="ilk__ornek urun--cizelge">
         <ProgramKagidi dil={dil} />
       </Aygit>
     )}
@@ -48,10 +49,7 @@ const iletisim = `/${dil}/iletisim/`;
 
 <style>
   .ilk__ic {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: var(--as-bosluk-6);
   }
 
   .ilk__soz {
@@ -69,23 +67,16 @@ const iletisim = `/${dil}/iletisim/`;
     max-width: 40rem;
   }
 
+  /* Kâğıt sütunu doldurur ve programın altında biter: boş A4 uzamaz. */
   .ilk__ic :global(.ilk__ornek) {
+    --aygit-en-cok: 100%;
+
     width: 100%;
     margin: 0;
   }
 
-  @media (min-width: 60rem) {
-    .ilk__ic {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-  }
-
-  /* Geniş ekranda görüntü sütunu büyür: ekran kendi ölçüsüne (578 px) yaklaşır, yazısı okunur. */
-  @media (min-width: 80rem) {
-    .ilk__ic {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: var(--as-bosluk-7);
-    }
+  .ilk__ic :global(.ilk__ornek > .as-aygit__govde) {
+    aspect-ratio: auto;
   }
 
   @media (min-width: 96rem) {

@@ -151,13 +151,28 @@ describe("diz", () => {
   });
 });
 
+/** Boş saat komşu dersi oynatmaz: iki saat sığmıyorsa reddedilir, göz de konamaz görünür. */
+function doluTutarli(hafta: Durum, id: string, yer: Yer): boolean {
+  const ders = hafta.dersler.find((d) => d.id === id);
+  const saatler = hafta.dersler
+    .filter((d) => d.id !== id && d.sinif.id === ders?.sinif.id && d.yer?.gun === yer.gun)
+    .flatMap((d) => (d.yer ? [d.yer.saat, d.yer.saat + 1] : []));
+  const bas = Math.min(yer.saat, 5);
+  const komsuDolu = saatler.includes(bas) || saatler.includes(bas + 1);
+  return !saatler.includes(yer.saat) && komsuDolu && isaret(hafta, id, yer) === "engel";
+}
+
 /** Bir tek elle hamlenin denetimi ile sonucu tutuyor mu; tutmuyorsa sözü. */
 function tutarsizlik(hafta: Durum, id: string, yer: Yer): string | null {
   const sonuc = birakmaSonucu(hafta, id, yer);
   const gorunen = isaret(hafta, id, yer);
-  const ad = `${id} → ${yer.gun}.${yer.saat} ${sonuc.tur}`;
+  const hukum = (tutarli: boolean): string | null =>
+    tutarli ? null : `${id} → ${yer.gun}.${yer.saat} ${sonuc.tur}`;
   if (sonuc.tur === "kendisi") {
-    return gorunen === "kaynak" ? null : ad;
+    return hukum(gorunen === "kaynak");
+  }
+  if (sonuc.tur === "engel" && sonuc.neden.tur === "dolu") {
+    return hukum(doluTutarli(hafta, id, yer));
   }
   // Denetimden bağımsız: ders oraya, oradaki ders bunun yerine zorla konsa ne olurdu.
   const ders = hafta.dersler.find((d) => d.id === id);
@@ -169,12 +184,7 @@ function tutarsizlik(hafta: Durum, id: string, yer: Yer): string | null {
         d.yer?.gun === yer.gun &&
         (saat === d.yer.saat || saat - 1 === d.yer.saat),
     );
-  const bas = Math.min(yer.saat, 5);
   const obur = saatteki(yer.saat);
-  if (sonuc.tur === "engel" && sonuc.neden.tur === "dolu") {
-    // Boş saat komşu dersi oynatmaz: iki saat sığmıyorsa reddedilir.
-    return !obur && (saatteki(bas) ?? saatteki(bas + 1)) && gorunen === "engel" ? null : ad;
-  }
   // Ders dolu yerdeki dersin başına, günün sonunda ise 6. saate iner.
   const inilen = obur?.yer ?? { ...yer, saat: Math.min(yer.saat, 5) };
   const zorla: Durum = {
@@ -185,11 +195,11 @@ function tutarsizlik(hafta: Durum, id: string, yer: Yer): string | null {
     }),
   };
   if (sonuc.tur === "engel") {
-    return gorunen === "engel" && ihlaller(zorla).length > 0 ? null : ad;
+    return hukum(gorunen === "engel" && ihlaller(zorla).length > 0);
   }
   const dogru = ihlaller(sonuc.durum).length === 0;
   const ayni = JSON.stringify(sonuc.durum) === JSON.stringify(zorla);
-  return dogru && ayni && gorunen === (obur ? "takas" : "olur") ? null : ad;
+  return hukum(dogru && ayni && gorunen === (obur ? "takas" : "olur"));
 }
 
 describe("olası bütün tek hamleler", () => {

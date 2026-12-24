@@ -55,7 +55,7 @@ test.describe("geniş ekran", () => {
     await page.goto("/tr/cizelge/");
     const satir = page.locator("[data-guven]");
     await expect(satir).toHaveText(
-      "Uygulama bu pencerede açılır; kendi bilgilerinizi girmedikçe 7 gün başlamaz. Sonrası yıllık, ücretli lisans. Fiyat ve lisans",
+      "7 gün deneme, bilgilerinizi girince başlar; sonrası ücretli. Fiyat ve lisans",
       { useInnerText: true },
     );
     // Aynı eylem ilk ekranda bir kez durur.
@@ -71,18 +71,20 @@ test.describe("geniş ekran", () => {
     await expect(kutular.getByRole("link")).toHaveCount(4);
   });
 
-  test("Kurumunuza göre: dört kısa yanıt, her biri Yardım'daki açık yanıtına gider", async ({
+  test("Kurumunuza göre: altı kısa yanıt, her biri Yardım'daki açık yanıtına gider", async ({
     page,
   }) => {
     await page.goto("/tr/cizelge/");
     const satirlar = page.locator(".ozet-kurum li");
-    await expect(satirlar).toHaveCount(4);
+    await expect(satirlar).toHaveCount(6);
     await expect(satirlar.nth(1)).toContainText("40 öğretmen, 24 sınıf ve 864 ders saati");
-    await expect(satirlar).not.toContainText(["5.0", "5.0", "5.0", "5.0"]);
+    // Ölçümün dipnotu ölçümün yanındadır.
+    await expect(satirlar.nth(1)).toContainText("Örnek bir kurumun bilgileriyle ölçtük.");
+    await expect(page.locator(".ozet-kurum")).not.toContainText("5.0");
     const adresler = await satirlar
       .getByRole("link")
       .evaluateAll((a) => a.map((x) => x.getAttribute("href") ?? ""));
-    expect(adresler).toHaveLength(4);
+    expect(adresler).toHaveLength(6);
     for (const adres of adresler) {
       await page.goto(adres);
       const kutu = page.locator(`details:has(> [id="${adres.split("#")[1]}"])`);
@@ -198,6 +200,15 @@ test.describe("geniş ekran", () => {
     expect(metin.match(/programınız silinmez/g)).toHaveLength(1);
     expect(metin.match(/7\.0/g) ?? []).toHaveLength(yayimda ? 0 : 1);
     expect(metin).not.toMatch(/punto|yazıcıda|Fiyat için yazın/);
+  });
+
+  test("öğretmenin gelemediği saat: ürün sayfasından Müsaitlik bölümüne görünür bağlantı", async ({
+    page,
+  }) => {
+    await page.goto("/tr/cizelge/");
+    await page.getByRole("link", { name: "“Müsaitlik” tablosunu görün" }).click();
+    await expect(page).toHaveURL("/tr/cizelge/ozellikler/#musaitlik");
+    await expect(page.locator("#musaitlik h2")).toBeInViewport();
   });
 
   test("Mac'te indirme düğmesi yerine bilgi satırı gelir", async ({ page }) => {

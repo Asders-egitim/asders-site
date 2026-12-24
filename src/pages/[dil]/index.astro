@@ -43,7 +43,7 @@ const veri = jsonLd({
   <IlkEkran dil={dil} />
   <Urunler dil={dil} />
   <section class="as-bolum ayrik">
-    <div class="as-sayfa ilke-biz">
+    <div class="as-sayfa bes-yedi ilke-biz">
       <div class="as-yigin as-yigin--genis" id="nasil">
         <h2>{t.ilkeler.baslik}</h2>
         <Satirlar maddeler={ilkeler} />
@@ -56,23 +56,12 @@ const veri = jsonLd({
 
 <style is:global>
   /* İlkeler ve mektup geniş ekranda yan yana; dar ekranda araları çizgiyle ayrılır. */
-  .ilke-biz {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: var(--as-bosluk-7);
-  }
-
   .ilke-biz > #biz {
     padding-top: var(--as-bosluk-6);
     border-top: 1px solid var(--as-cizgi);
   }
 
-  @media (min-width: 75rem) {
-    .ilke-biz {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-
+  @media (min-width: 60rem) {
     /* Dört ilke ikişerli: mektupla aynı boyda biter. */
     #nasil .satirlar > li {
       flex-basis: 15rem;

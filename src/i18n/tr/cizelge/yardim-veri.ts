@@ -17,6 +17,7 @@ export const veriVeYedek: YardimBolumu = {
     {
       kimlik: "yedek",
       soru: "Programımı nasıl yedeklerim?",
+      ara: "bilgisayar bozulursa bozuldu çöktü çalınırsa yedekleme",
       yanit: ["Yedek almanın yolu budur:"],
       maddeler: [
         "“Dosya” menüsünde “Başka bilgisayara götür…” düğmesine basın.",

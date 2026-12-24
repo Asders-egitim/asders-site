@@ -55,26 +55,24 @@ export const ana = {
           kimlik: "iki-sube",
           ad: "İki şubeniz varsa",
           metin:
-            "Her şube kendi programını yapacaksa uyar. Şubeler tek ekranda toplanmaz, merkezden yönetilmez.",
+            "Her şube kendi programını yapacaksa uyar; şubeler merkezden yönetilmez.",
         },
         {
           kimlik: "kac-ogretmen",
           ad: "40 öğretmeniniz varsa",
           metin:
             "En büyük denememizde 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi yerleşti.",
-          dipnot: "Örnek bir kurumun bilgileriyle, kendi bilgisayarımızda.",
+          dipnot: "Örnek bir kurumun bilgileriyle ölçtük.",
         },
         {
           kimlik: "aksam-hafta-sonu",
           ad: "Akşam ve hafta sonu kursuysanız",
-          metin:
-            "Günleri ve saatleri siz yazarsınız; hafta sonuna ayrı saat verirsiniz. Okula giden grubun gündüz saatlerini kapatırsınız.",
+          metin: "Günleri ve saatleri siz yazarsınız; hafta sonuna ayrı saat verirsiniz.",
         },
         {
           kimlik: "baska-kurum",
-          ad: "Öğretmeniniz başka kursta da çalışıyorsa",
-          metin:
-            "Oradaki saatlerini “Müsaitlik” tablosunda kapatırsınız; o saatlere ders konmaz. Öbür kurumun programı görünmez.",
+          ad: "Başka kursta da çalışan öğretmen",
+          metin: "Oradaki saatlerini “Müsaitlik” tablosunda kapatırsınız; o saatlere ders konmaz.",
         },
         {
           kimlik: "dil-kursu",
@@ -86,7 +84,7 @@ export const ana = {
           kimlik: "ogretmenim",
           ad: "Öğretmenseniz",
           metin:
-            "Uygulama kurmazsınız. Gelemediğiniz saatleri kurumunuza bildirirsiniz. Program değişince yeni PDF’nizi kurumunuz gönderir.",
+            "Uygulama kurmazsınız; gelemediğiniz saatleri kurumunuza bildirirsiniz. PDF’nizi kurumunuz gönderir.",
         },
       ],
     },

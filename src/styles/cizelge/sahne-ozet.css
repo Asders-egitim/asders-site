@@ -51,6 +51,11 @@
   gap: 0 var(--as-bosluk-5);
 }
 
+/* Notun zemini renklidir: bağlantı yazı renginde okunur (7:1). */
+.ana-masa .ozet .ozet-surum a:not(.as-dugme) {
+  color: inherit;
+}
+
 /* "Kurumunuza göre": sayfanın öbür bölümleri gibi başlık üstte, yanıtlar aynı üç sütunda; yanıtın adı bağlantıdır. */
 .ozet-kurum {
   display: grid;
@@ -82,7 +87,7 @@
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .ozet-surum {
+  .ozet .ozet-surum {
     display: none;
   }
 }
@@ -95,7 +100,7 @@
 
 @media (min-width: 82.5rem) {
   .ozet {
-    margin-block-start: 1.25rem;
+    margin-block-start: 1.125rem;
   }
 }
 

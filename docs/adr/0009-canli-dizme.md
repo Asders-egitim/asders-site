@@ -36,16 +36,26 @@ sıralaması ve sınıf başlıkları, "Boş saatleri azalt", havuza geri bırak
 saatlik ders, başka sınıftaki dersle yer değiştirme.
 **Bilerek eklenen ya da değişen:**
 
-- Ders eldeyken konacak yer görünen günlerde yoksa çubuk bunu söyler; gün okunun yanında görünmeyen günlerin noktalı
-  kutu sayısı yazar ("Cum 3 · Cmt 2"). Süs sekmeye basınca yalnız Program ekranının açık olduğu söylenir ve sekmeler
+- Ders eldeyken konacak yer görünen günlerde yoksa çubuk önce ne yapılacağını söyler ("Öbür günlere geçin: › Cum 3");
+  gün okunun yanındaki düğme görünmeyen günlerin noktalı kutu sayısını yazar ("Uygun yer: Cum 3, Cmt 2"), basınca o güne
+  geçer. Süs sekmeye basınca yalnız Program ekranının açık olduğu söylenir ve sekmeler
   biraz daha soluktur. Bu sözler `demo.ts`'in `eklenen` bölümündedir.
+- **Adlar tektir** (yedinci tur): satır başında sınıfın tam adı yazar (uygulama "Mezun A" diye kısaltır), iletiler dersi
+  kartındaki soyadla anar: "Kaya (Türkçe, Salı 3–4. saat)" (uygulama "HK Türkçe" yazar); havuz kartı ve sürüklenen kart da öyle.
+- Saat başlığında dersin başladığı saat, iki saatlik kutunun üstünde bir kez ve dakikasıyla yazar ("10:00"); uygulamadaki
+  gibi her saate yazılsa "10, 10" diye yinelenirdi.
+- **Konamayan saat yalnız soluk taralıdır.** Uygulamanın kırmızısı üstünde durulan ya da basılan saatte ve retten sonra
+  8 sn görünür. Reddin nedeni yalnız çubukta yazar (uygulama bildirimde de yazar).
+- **Boş saat komşu dersi oynatmaz:** iki saat sığmıyorsa uygulama yandaki dersle yer değiştirir, önizleme nedenini söyler.
+  "!" yalnız dolu, yer değiştirecek saattedir.
+- Telefonda bildirim çıkmaz: olan biten çubukta, "Geri al" ile yazar. Ders eldeyken üstteki "Geri al" yalnız dersi bırakır.
 - Yer değiştiremeyen iki derste uygulama oradaki dersi havuza kaldırabilir; önizleme reddeder ("Takas olmaz, …"):
   havuza geri bırakma burada yoktur.
 - Sürüklemenin reddinde uygulamanın "Yeşil bir kutu seçin." cümlesi yazılmaz: ders eldeyken değildir, yeşil kutu görünmez.
 - Telefondaki kadar dar çerçevede çubuk uygulamanın cümlesinin yalnız iş söyleyen yarısını yazar (uygulama "…" ile keser).
-- Satır boş haftada 64 (tek gün), 84 (yarım hafta) ve 104 px'tir (hafta); dizilince havuz kalkar, yeri üç satıra geçer
-  (91, 111, 131 px; uygulamada 120). Çerçevenin boyu değişmez. Havuz tek kart sırasıdır, sığmayanlar "+N" diye sayılır.
-- Bildirim şeridin sağında durur (telefonda üst sırayı da kaplar); çubuğu, gün oklarını ve ızgarayı örtmez. Neden çubuğu
+- Satır boş haftada 64 (tek gün), 84 (yarım hafta) ve 104 px'tir (hafta); alçak bilgisayar penceresinde 76 (≤ 912 px) ve
+  64 (≤ 768 px). Dizilince havuz kalkar, yeri üç satıra geçer (27'şer px; uygulamada satır 120). Çerçevenin boyu değişmez. Havuz tek kart sırasıdır, sığmayanlar "+N" diye sayılır.
+- Bildirim şeridin sağında durur; çubuğu, gün oklarını ve ızgarayı örtmez. Neden çubuğu
   akıştadır: yeri baştan ayrılır, sığmayan söz (büyük metin aralığı) onu uzatır, hiçbir şeyin üstüne binmez, sayfaya yapışmaz.
 - Öbür sınıfların satırları uygulamadakinden az solar (yazı okunur kalır).
 - Bekleyen haftada PDF'te uygulamanın "Bu programda dersiniz yok." sözü yerine ne olacağı yazar (bozuk sanılıyordu).
@@ -87,6 +97,8 @@ saatlik ders, başka sınıftaki dersle yer değiştirme.
   Bir öğretmen aynı saatte iki sınıfta olamaz.
 - Yerleştirici açgözlüdür, geri dönmez, rastgelelik kullanmaz. Ders sırası sabittir, sonuç testle birebir sabitlenir;
   sınıfın günü 1. saatten başlar ve arada boş yer kalmaz.
+- Sıra aranarak seçildi ve günün üçüncü dersi salıya en son konur: dizilmiş haftada her dersin göründüğü yarım haftada
+  (salı dersinin salı günü) en az bir boş uygun yeri vardır (testli). Bedeli: ilk sayfada 25 yerine 22 ders görünür.
 
 ### Davranış
 
@@ -96,8 +108,8 @@ saatlik ders, başka sınıftaki dersle yer değiştirme.
   yer değiştirmeyi ilk dokunuş sorar, ikincisi yapar. Görünmeyen güne: ok son günü geçince ya da ders gün okunda
   bekleyince sayfa döner.
 - Tıklayarak, dokunarak ya da klavyeyle reddedilen bırakışta ders elde kalır, sürüklenen ders yerine döner; söz hangisiyse
-  onu söyler (uygulamadaki gibi). Neden çubukta ve bildirimde yazar, ilgili kural çerçevenin altında vurgulanır.
-  Bildirim 10 sn'de, sürüklemenin nedeni 5,5 sn'de kapanır; yeni hedef, Vazgeç ve Esc hemen kapatır.
+  onu söyler (uygulamadaki gibi). Neden çubukta yazar, ilgili kural çerçevenin altında vurgulanır.
+  Bildirim 10 sn'de, reddin nedeni 8 sn'de kapanır (klavyede durur); yeni hedef, Vazgeç ve Esc hemen kapatır.
 - Dokunarak sürüklerken hedef parmağın altındaki gözdür; kart parmağın üstünde süzülür.
 - Ekran okuyucuya tek `role="status"` konuşur: fareyle gezerken susar, klavyede reddin nedenini, dokunmada yer
   değiştirme sorusunu, sonunda sonucu söyler. Aynı cümle yeniden söylenecekse yeniden yazılır. Neden çubuğu ve bildirim canlı bölge değildir.
@@ -109,10 +121,11 @@ saatlik ders, başka sınıftaki dersle yer değiştirme.
 - Sahne sayfanın kabındadır (üst bilgi ve öbür bölümlerle tek sol kenar; kap 1320 px'te 82,5rem, 1536 px'ten
   itibaren pencereyle büyür). 1320 px ve üstünde telefon ekranın yanında, sabit genişliktedir ve iki kasanın üstü ve
   altı aynı hizadadır (PDF bu düzende küçük yazılır ki yedi gün ekranın boyuna sığsın); işaretlerin açıklaması ve
-  yönerge ekranın hemen altında, telefonun sözü onların yanındadır. Darda telefon ekranın altındadır. 40rem'den dar
-  ekranda PDF, kısaltmalar ve notlar paketin `Acilir` parçasıyla kapalı gelir (`hidden="until-found"`: sayfa içi
-  arama ve çapa açar; yazdırmada açık basılır).
-- Telefon, uygulamanın öğretmenin telefonu için hazırladığı PDF'in düzenidir (Hasan Kaya: üç sınıf, altı gün). Çıktı
+  yönerge ekranın hemen altında, telefonun sözü onların yanındadır. Darda telefon ekranın altındadır. İlk ekranın sözü ve düğmesi sahnenin
+  iki sütunundadır. Çerçevenin altında yönerge, üç kural, işaretler ve "Baştan başla" durur; kısaltmalar ve notlar her
+  genişlikte "Bu önizleme hakkında" bölümünde, 40rem'den dar ekranda PDF de paketin `Acilir` parçasıyla kapalı gelir
+  (`hidden="until-found"`: sayfa içi arama ve çapa açar; yazdırmada açık basılır).
+- Telefon, uygulamanın öğretmenin telefonu için hazırladığı PDF'in düzenidir (Hasan Kaya: üç sınıf, beş gün; yazısı PDF'e gömülen IBM Plex Sans). Çıktı
   kendi düzeninde kalır; koyu görünümde zemini kâğıt tonudur (`#e7eaf0`; saf beyaz göz alır). Eşitleme olmadığı için PDF'i kullanıcının gönderdiği yazılır.
 - Koyu görünüm yalnız `:root[data-tema="koyu"]` ile gelir; sistem tercihi izlenmez (uygulamadaki gibi). Renkler
   yalnız `cz-belirtec.css`'tedir (`src/lib/sabit-renk.test.ts`). Ders kartlarının dar yazısını paketin

@@ -6,6 +6,25 @@ main .as-bolum.ustsuz {
   padding-top: 0;
 }
 
+/* ASDers ana sayfasının tek ızgarası: her bölümde ilk sütun 5/12, ikincisi 7/12. İkinci sütun bütün sayfada aynı
+   çizgiden başlar (e2e/ortak/izgara.spec.ts ölçer). */
+.bes-yedi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--as-bosluk-6) var(--as-bosluk-7);
+}
+
+.bes-yedi > * {
+  min-width: 0;
+}
+
+@media (min-width: 60rem) {
+  .bes-yedi {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
 /* Kart dizisi: satır dolar, son satırdaki kart kalan yeri alır. */
 .kartlar {
   display: flex;

@@ -43,7 +43,7 @@ export const ana = {
     kapaliSoru: "Çizelge hakkında sorunuz mu var?",
     kapaliBag: "Bize yazın",
   },
-  // ASDers Çizelge kartındaki örnek program kâğıdı. Adlar örnektir; renk, paketin kimlik rengi numarasıdır.
+  // Kapalı hâlde ilk ekranda duran örnek program kâğıdı. Adlar örnektir; renk, paketin kimlik rengi numarasıdır.
   ornek: {
     sinif: "Mezun Sayısal A",
     // `kisa`: dar kâğıtta görünen hâl; ekran okuyucu her genişlikte tam adı okur.
@@ -57,21 +57,21 @@ export const ana = {
     dersler: {
       mat: { ad: "Matematik", kisa: "Mat", soyad: "Uçar", ogretmen: "Ayşe Uçar", renk: 1 },
       tur: { ad: "Türkçe", kisa: "Trk", soyad: "Kaya", ogretmen: "Hasan Kaya", renk: 2 },
+      geo: { ad: "Geometri", kisa: "Geo", soyad: "Acar", ogretmen: "Kemal Acar", renk: 4 },
       fiz: { ad: "Fizik", kisa: "Fzk", soyad: "Ünal", ogretmen: "Murat Ünal", renk: 3 },
       kim: { ad: "Kimya", kisa: "Kim", soyad: "Koç", ogretmen: "Zeynep Koç", renk: 5 },
       biy: { ad: "Biyoloji", kisa: "Biy", soyad: "Avcı", ogretmen: "Elif Avcı", renk: 6 },
     },
-    // Satır ders saati, sütun gün. ASDers Çizelge canlı örneğinin dizilmiş haftasının ilk dört günü ve ilk beş saati
+    // Satır ders saati, sütun gün. ASDers Çizelge canlı örneğinin dizilmiş haftasının ilk dört günü ve ilk dört saati
     // (ürün deposundaki src/demo; aynı öğretmenler ve renkler). Salı sütununda Matematik yoktur: kural satırı.
     satirlar: [
-      ["tur", "mat", "mat", "mat"],
-      ["tur", "mat", "mat", "mat"],
-      ["fiz", "tur", "fiz", "fiz"],
-      ["fiz", "tur", "fiz", "kim"],
-      ["kim", "biy", "biy", "kim"],
+      ["biy", "mat", "kim", "mat"],
+      ["biy", "mat", "kim", "mat"],
+      ["tur", "fiz", "geo", "kim"],
+      ["tur", "fiz", "geo", "kim"],
     ],
     kural: "Ayşe Uçar salı gelmiyor",
-    resimAlti: "Bir haftadan dört gün, ilk beş saat. Sınıf ve adlar örnektir.",
+    resimAlti: "Örnek bir haftalık program: dört gün, ilk dört saat. Sınıf ve adlar örnektir.",
   },
   ilkeler: {
     baslik: "Nasıl çalışırız",

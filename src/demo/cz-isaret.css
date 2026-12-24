@@ -45,10 +45,6 @@
   background: var(--cz-tarama), color-mix(in srgb, var(--cz-renk) 55%, var(--cz-paper));
 }
 
-:root[data-tema="koyu"] .cz-izgara td[data-isaret="engel"] > .cz-kart {
-  background: var(--cz-tarama), color-mix(in srgb, var(--cz-renk) 84%, var(--cz-paper));
-}
-
 .cz-izgara td[data-isaret="takas"] > .cz-kart {
   position: relative;
   box-shadow: inset 0 0 0 3px var(--cz-warn);
@@ -62,6 +58,10 @@
   font-family: var(--cz-yazi);
   font-size: calc(0.9231 * var(--cz-rem));
   font-weight: 800;
+}
+
+:root[data-tema="koyu"] .cz-izgara td[data-isaret="engel"] > .cz-kart {
+  background: var(--cz-tarama), color-mix(in srgb, var(--cz-renk) 84%, var(--cz-paper));
 }
 
 /* Koyu temada halka açık renktir; açık ders renginde de seçilsin diye içine ince koyu bir çizgi gelir. */

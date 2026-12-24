@@ -91,7 +91,7 @@ test.describe("üst bilgi", () => {
       await expect(page.locator("body > header nav"), yol).toHaveCount(1);
       await expect(page.locator("body > footer"), yol).not.toContainText("eski adı Mozaik");
     }
-    await expect(page.locator('main a[href="https://cizelge.asders.net/"]')).toBeVisible();
+    await expect(page.locator('main a[href="https://cizelge.asders.net/"]:visible')).toHaveCount(1);
   });
 
   test("eski ad notu yalnız ürün sayfalarının alt bilgisinde", async ({ page }) => {

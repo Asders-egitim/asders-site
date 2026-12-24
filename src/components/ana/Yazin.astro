@@ -12,7 +12,7 @@ const { dil } = Astro.props;
 const t = ceviri(dil).ana.yaz;
 ---
 <section class="as-bolum as-bolum--masa">
-  <div class="as-sayfa yazin">
+  <div class="as-sayfa bes-yedi">
     <div class="as-yigin">
       <h2>{t.baslik}</h2>
       <p class="as-giris">{t.metin}</p>
@@ -20,6 +20,7 @@ const t = ceviri(dil).ana.yaz;
         <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={`/${dil}/iletisim/`}>{t.dugme}</a>
       </div>
     </div>
+    <div class="yazin__yan">
     <div class="as-hat as-yigin">
       <h3>{t.eposta}</h3>
       <Yollar dil={dil} />
@@ -30,11 +31,12 @@ const t = ceviri(dil).ana.yaz;
       <p>{t.nereye}</p>
       <p><a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.nereyeBag}</a></p>
     </div>
+    </div>
   </div>
 </section>
 
 <style>
-  .yazin {
+  .yazin__yan {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
@@ -45,9 +47,9 @@ const t = ceviri(dil).ana.yaz;
     overflow-wrap: anywhere;
   }
 
-  @media (min-width: 60rem) {
-    .yazin {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr);
+  @media (min-width: 75rem) {
+    .yazin__yan {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

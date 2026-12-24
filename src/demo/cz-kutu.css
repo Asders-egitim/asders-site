@@ -14,6 +14,21 @@
   }
 }
 
+/* En dar telefon: "Uygun yer" iki satıra sığsın, düzen oynamasın. */
+@container cz (max-width: 19.99rem) {
+  .cz .cz-gunler {
+    gap: 0.25rem;
+  }
+
+  .cz .cz-gunler .cz-simge {
+    width: 2.75rem;
+  }
+
+  .cz .cz-uygun {
+    padding-inline: 0.25rem;
+  }
+}
+
 /* "Geri al" sözü: sekme sırası yokken ve sıraya sığdığında. */
 @container cz (min-width: 26rem) and (max-width: 45.99rem) {
   .cz-geri > span {

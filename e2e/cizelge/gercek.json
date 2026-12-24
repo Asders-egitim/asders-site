@@ -1,6 +1,14 @@
 {
   "aciklama": "ASDers Çizelge'nin ekranından ölçülen değerler (ADR 0009). Uygulama değişince önce bu dosya, sonra src/demo/cz-belirtec.css ve src/i18n/tr/cizelge/demo.ts yenilenir. Sözlerdeki {ad} yerine uygulama değer koyar.",
   "olculen": { "dal": "surum/6.1", "tarih": "2026-12-24", "kayit": 2824 },
+  "sapmalar": {
+    "dersAdi": "Uygulama iletide dersi kısa kodla anar (“Mezun Sayısal A · HK Türkçe”); önizleme kartta yazan adla: “Mezun Sayısal A · Kaya (Türkçe, Salı 3–4. saat)”.",
+    "satirBasi": "Uygulama uzun sınıf adını kısaltır (“Mezun A”); önizleme tam adı yazar.",
+    "saat": "Uygulama her ders saatinin altına başladığı saati yazar (“10”, “10”); önizleme iki saatlik dersin başına, dakikasıyla (“10:00”).",
+    "retBildirimi": "Uygulama reddin nedenini hem çubukta hem bildirimde yazar; önizleme yalnız çubukta.",
+    "engelIsareti": "Uygulamada konamayan dolu saat kırmızı halkalı; önizlemede soluk taralı, kırmızı yalnız basılan saatte.",
+    "bosSaat": "Uygulamada sığmayan boş saate basınca komşu ders yer değiştirir; önizlemede nedeni yazar."
+  },
   "renkler": {
     "bg": ["#cfd8e4", "#010204"],
     "chrome": ["#f3f6fb", "#0c1015"],

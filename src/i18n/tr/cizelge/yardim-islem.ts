@@ -112,6 +112,7 @@ export const dizme: YardimBolumu = {
       yanit: [
         "Oradaki saatlerini “Müsaitlik” tablosunda kapatın, o saatlere ders konmaz. Çizelge öbür kurumun programını göremez; saatleri değişirse öğretmenin size söylemesi gerekir.",
       ],
+      ara: "başka kursta da çalışan öğretmen yarı zamanlı iki yerde",
     },
     {
       kimlik: "bos-saat",
@@ -215,6 +216,7 @@ export const lisansVeOdeme: YardimBolumu = {
         ad: "Açık kalanlar ve lisans gerektirenler",
         yol: "cizelge/lisans/#sure-bitince",
       },
+      ara: "deneme süresi bitti süre doldu lisans süresi bitince",
     },
     {
       kimlik: "lisans-yukleme",

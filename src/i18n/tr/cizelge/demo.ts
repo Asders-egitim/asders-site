@@ -1,5 +1,5 @@
 // Canlı dizmenin bütün sözleri. Sunucu (Demo.astro, Telefon.astro) ve tarayıcı (src/demo/) aynı tabloyu
-// okur. `uygulama` altındaki sözler ASDers Çizelge'nin ekranında yazdığı gibidir, değiştirilmez; `site`
+// okur. `uygulama` altındaki sözler ASDers Çizelge'nin ekranında yazdığı gibidir (tek fark: dersin adı kartındaki soyadla geçer); `site`
 // altındakiler çerçevenin dışında sitenin kendi sesidir; `eklenen` çerçevenin içinde uygulamada olmayan birkaç
 // sözdür (ADR 0009); `okuyucu` yalnız ekran okuyucuya gider.
 import type { Birakma } from "../../../demo/cekirdek/birak";

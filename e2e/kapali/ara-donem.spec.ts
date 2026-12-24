@@ -81,7 +81,7 @@ test("lisans isteği kabul edilmez: JSON 404, form Ürünler bölümüne döner"
   expect(form.headers().location).toBe("/tr/#urunler");
 });
 
-test("ana sayfa: asıl düğme Bize yazın; ilk ekranda ekran çerçevesinde okunur hafta, görüntü yok", async ({
+test("ana sayfa: asıl düğme Bize yazın; ilk ekranda kâğıtta örnek program, uygulama penceresi ve görüntü yok", async ({
   page,
 }) => {
   for (const genislik of [1366, 390, 320]) {
@@ -89,8 +89,9 @@ test("ana sayfa: asıl düğme Bize yazın; ilk ekranda ekran çerçevesinde oku
     // "load": stil dosyaları gelmeden ölçülen genişlik yanıltır.
     await page.goto("/tr/");
     const ilk = page.locator("main section").first();
-    await expect(ilk.locator(".as-aygit--ekran table caption")).toHaveText("Mezun Sayısal A");
-    await expect(ilk.locator(".as-aygit__ad")).toContainText("örnektir");
+    await expect(ilk.locator(".as-aygit--kagit table caption")).toHaveText("Mezun Sayısal A");
+    await expect(ilk.locator(".as-aygit--ekran, .as-aygit__baslik")).toHaveCount(0);
+    await expect(ilk.locator(".as-aygit__ad")).toContainText("Örnek bir haftalık program");
     await expect(ilk).toContainText("dizer; henüz yayında değil.");
     await expect(page.locator("main img")).toHaveCount(0);
     const tasma = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
