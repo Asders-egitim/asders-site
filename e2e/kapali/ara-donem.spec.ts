@@ -20,17 +20,22 @@ test("ürünün durumu bir kez yazar; hiçbir sayfada ürün bağlantısı yok",
   await page.goto("/tr/", { waitUntil: "domcontentloaded" });
   const ana = page.locator("main");
   expect((await ana.textContent())?.match(/henüz yayında değil/gi)).toHaveLength(1);
-  await expect(page.locator(".sahne-alt > p")).toHaveText(
-    "Derse basın, sonra noktalı saate. Çizelge henüz yayında değil.",
-    { useInnerText: true },
-  );
+  await expect(page.locator(".sahne-alt > p")).toHaveText("Bir derse basın.", {
+    useInnerText: true,
+  });
+  await expect(page.locator(".sahne-eylem > p")).toHaveText("Henüz yayında değil.");
   await expect(ana).not.toContainText(/\d\.\d|indir/i);
-  await expect(page.locator("#urunler h3")).toHaveText([
-    "ASDers Çizelge",
+  const urunler = page.locator("#urunler");
+  await expect(urunler.locator("h2")).toHaveText([
+    "ASDers Çizelge: Haftalık ders programı",
+    "Sırada",
+  ]);
+  await expect(urunler.locator("h3")).toHaveText([
     "Akıllı tahta uygulaması",
     "Soru üretim atölyesi",
   ]);
-  await expect(page.locator("#urunler a")).toHaveCount(0);
+  await expect(urunler.getByText("Hazırlanıyor")).toHaveCount(2);
+  await expect(urunler.locator("a")).toHaveCount(1);
   // Alt bilgideki ürün sözü bağlantı değildir.
   const altBilgi = page.locator("body > footer");
   await expect(altBilgi).toContainText("ASDers Çizelge: haftalık ders programı");
@@ -103,7 +108,7 @@ test("404'teki Ürünler sözü ana sayfadaki bölüme götürür", async ({ pag
   await axe(page);
   await page.getByRole("link", { name: /Ürünler bölümüne bakın/ }).click();
   await expect(page).toHaveURL(/\/tr\/#urunler$/);
-  await expect(page.locator("#urunler h2")).toBeInViewport();
+  await expect(page.locator("#urunler h2").first()).toBeInViewport();
 });
 
 test("ürün ve rehber adresleri 404 yerine Ürünler bölümüne geçici gider", async ({
@@ -136,12 +141,21 @@ test("ana sayfa: tek eylem Açılınca haber verin; ürünün görüntüsü değ
   await expect(dugmeler).toHaveText(["Açılınca haber verin"]);
   await expect(dugmeler).toHaveAttribute("href", "/tr/iletisim/?konu=haber");
   await expect(page.locator("main img")).toHaveCount(0);
-  await expect(page.locator("main > section")).toHaveCount(2);
-  await expect(page.locator("main h2")).toHaveText(["Ürünler", "Biz kimiz"]);
+  await expect(page.locator("main > section")).toHaveCount(3);
+  await expect(page.locator("main h2:not(.as-gorunmez)")).toHaveText([
+    "ASDers Çizelge: Haftalık ders programı",
+    "Biz kimiz",
+  ]);
   for (const ad of ["Adem Semiz", "Alparslan Semiz"]) {
     await expect(page.locator("#biz")).toContainText(ad);
   }
-  // Renkli şerit yok; görünüm düğmesi yalnız üsttedir.
+  // En altta tek satır iletişim; marka cümlesi sayfada bir kez (başlık) yazar.
+  await expect(page.locator("main > section").last().getByRole("link")).toHaveAttribute(
+    "href",
+    "/tr/iletisim/",
+  );
+  await expect(page.getByText(/dershaneler için yazılım yapar/)).toHaveCount(1);
+  // Renkli şerit yok; yazılı görünüm düğmesi alttadır.
   await expect(page.locator(".as-mozaik")).toBeHidden();
   await expect(page.locator("[data-tema-dugmesi]")).toHaveCount(1);
 });

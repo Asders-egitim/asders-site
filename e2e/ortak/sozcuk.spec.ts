@@ -1,5 +1,5 @@
-// Sözcük bütçesi (.arac/sade planı): ASDers ana sayfasında çerçevelerin dışında en çok 170, ilk ekranda (başlık, cümle,
-// sahnenin altındaki tek satır, eylem) en çok 25 sözcük. Ürün sayfalarının bütçesi ADR 0015'tedir; kapalı kutunun içi
+// Sözcük bütçesi (ADR 0016): ASDers ana sayfasında çerçevelerin dışında en çok 170, ilk ekranda (`[data-ilk-ekran]`: tanıtım
+// ve ilk ürün kartı; şeridin düğmeleriyle birlikte) en çok 25 sözcük. Ürün sayfalarının bütçesi ADR 0015'tedir; kapalı kutunun içi
 // görünen sayılmaz.
 import { expect, type Page, test } from "@playwright/test";
 
@@ -22,11 +22,11 @@ for (const width of [1366, 390]) {
   test(`${width}: ana sayfa bütçede; üst ve alt bilgiyle birlikte de`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/tr/");
-    const [ilk, ana, butun] = [
-      await sozcukler(page, "main .ilk"),
-      await sozcukler(page, "main"),
-      await sozcukler(page, "body"),
-    ];
+    await expect(page.locator("[data-ilk-ekran]")).toHaveCount(2);
+    const ilkEkran = ["[data-ilk-ekran]:has(h1)", "[data-ilk-ekran]:has(.sahne)"];
+    let ilk = await sozcukler(page, ".as-serit__secici");
+    for (const secici of ilkEkran) ilk += await sozcukler(page, secici);
+    const [ana, butun] = [await sozcukler(page, "main"), await sozcukler(page, "body")];
     test.info().annotations.push({ type: "sözcük", description: `${ilk}, ${ana}, ${butun}` });
     expect(ilk).toBeLessThanOrEqual(25);
     expect(ana).toBeLessThanOrEqual(170);

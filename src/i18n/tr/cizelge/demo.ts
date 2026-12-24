@@ -56,10 +56,9 @@ const uygunSaatler = (yerler: readonly Yer[]): string => {
 
 const site = {
   orneginAdi: "Deneme örneği: aynı program ekranda, tablette ve telefonda",
-  /** Sahnenin altındaki tek satır; ürün yayımlanana kadar ikinci cümle durumudur (ilk ekran en çok 25 sözcük). */
-  ornek: "Derse basın, sonra noktalı saate.",
+  /** Sahnenin altındaki tek satır; ürün açıkken ikinci cümlesi de vardır. */
+  ornek: "Bir derse basın.",
   ornekSonu: "Hiçbir şey kaydedilmez.",
-  ornekKapali: "Çizelge henüz yayında değil.",
   /** Betik yokken: basınca bir şey olmaz, basın denmez. */
   ornekDurgun: "Örnek bir haftalık program.",
   isaretlerBaslik: "İşaretler",

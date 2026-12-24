@@ -15,10 +15,7 @@
   --kasa-yazisi: var(--as-arac);
 
   width: 100%;
-  max-width: 108rem;
   margin-inline: auto;
-  padding-inline: 1.5rem;
-  scroll-margin-block-start: var(--as-bosluk-3);
 }
 
 /* Koyuda kasa zeminden bir ton açıktır; ayıran, ince açık kenarıdır. */
@@ -109,7 +106,7 @@
 }
 
 /* ------------------------------------------------ öndeki tablet ve telefon */
-@container sayfa (min-width: 43rem) {
+@container kart (min-width: 39.25rem) {
   /* Izgaranın sağında öbür günün ucu: yandaki telefon (öne tablet geçince de) oraya biner. */
   .sahne:not([data-onde="telefon"]) {
     --cz-pay: 1.25rem;
@@ -151,7 +148,7 @@
 /* ------------------------------------------------ yerler */
 /* Üç sütun: ortada öndeki cihaz, yanlarda küçüklerin dışarıda kalan parçası (`--dis`). Küçük cihaz ortadaki sütuna
    taşar, tabanı ekranınkinden `--sarkma` kadar aşağıdadır; sahnenin sözü ve düğmesi ikisinin arasında durur. */
-@container sayfa (min-width: 63rem) {
+@container kart (min-width: 57.5rem) {
   .sahne {
     --dis: calc(var(--telefon-en) - var(--kasa) - var(--cz-pay) + 0.25rem);
   }
@@ -190,7 +187,12 @@
 }
 
 /* Tablet boyu: ekran bütün eni alır, öbür ikisi alt köşelerinden aşağı sarkar. */
-@container sayfa (min-width: 43rem) and (max-width: 62.99rem) {
+@container kart (min-width: 39.25rem) and (max-width: 57.49rem) {
+  /* 704 pikselde de üç gün sığar. */
+  .sahne {
+    --kasa: clamp(0.5625rem, 6cqw - 1.75rem, 0.75rem);
+  }
+
   .sahne-cihazlar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-items: center;
@@ -212,10 +214,13 @@
   }
 
   .sahne[data-onde="tablet"] {
-    --kasa: 1.25rem;
+    --kasa: clamp(0.5625rem, 6cqw - 1.75rem, 1.25rem);
     --ayak: 0rem;
+  }
 
-    padding-inline: 1rem;
+  /* Telefon satırdan aşağı sarkar: söz ve eylem soldaki kısa cihazın altına girer (sahne-alt.css). */
+  .sahne:not([data-onde="telefon"]) .kucuk--telefon {
+    margin-block-end: -9rem;
   }
 
   .sahne[data-onde="telefon"] .kucuk {
@@ -228,7 +233,7 @@
 }
 
 /* Telefonda yalnız telefon: aynı ekran, telefon kasasında. */
-@container sayfa (max-width: 42.99rem) {
+@container kart (max-width: 39.24rem) {
   .sahne {
     --kasa: 0.5rem;
     --kose: 2.25rem;
@@ -237,13 +242,16 @@
     --cene: 0rem;
     --on-en: 23rem;
     --satir: 4.25rem;
-
-    padding-inline: 1rem;
   }
 
   .sahne-cihazlar {
     grid-template-columns: minmax(0, auto);
     justify-content: center;
+  }
+
+  /* Geniş gölge kartın kenarında kesilirdi. */
+  .on-kasa {
+    box-shadow: var(--as-kot-2);
   }
 
   .on-kasa > * {
@@ -257,9 +265,15 @@
   }
 }
 
+@container kart (max-width: 18rem) {
+  .sahne {
+    --kasa: 0.3125rem;
+  }
+}
+
 /* ------------------------------------------------ öne alma geçişi */
 @media (prefers-reduced-motion: no-preference) {
-  @container sayfa (min-width: 43rem) {
+  @container kart (min-width: 39.25rem) {
     .sahne[data-onde="ekran"] .on-kasa,
     .kucuk--ekran .kucuk-kasa {
       view-transition-name: cihaz-ekran;

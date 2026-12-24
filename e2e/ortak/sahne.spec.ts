@@ -14,7 +14,9 @@ const ortulen = (page: Page) =>
     const kasalar = [...kok.querySelectorAll(".kucuk, .kucuk-ad")]
       .filter((e) => e.getClientRects().length > 0)
       .map(kutu);
-    const eylem = [...(kok.parentElement?.querySelectorAll(".ilk__eylem :is(a, button, p)") ?? [])];
+    const eylem = [
+      ...(kok.parentElement?.querySelectorAll(".sahne-eylem :is(a, button, p)") ?? []),
+    ];
     return [
       ...kok.querySelectorAll(
         ".cz :is(th, td, button), .cz-ust, .cz-cubuk, .cz-kisi, .on-ad > span, .sahne-alt > *",
@@ -244,39 +246,48 @@ for (const [width, height] of [
   });
 }
 
+/** Marka tanıtımı ve uygulama birlikte (ADR 0016): başlık en çok iki satır, ızgaranın üç sınıf satırı kaydırmadan
+ * görünür. CI yazıyı geniş dizer: altında en az 24 px pay kalır. */
 for (const [width, height] of [
   [1440, 900],
   [1366, 768],
   [1280, 720],
+  [390, 844],
+  [390, 664],
 ] as const) {
-  test(`${width}×${height}: başlık, sahne, söz ve düğme birlikte ilk ekranda; öne alınan cihaz da sığar`, async ({
+  test(`${width}×${height}: tanıtım en çok iki satır, üç sınıf satırı ilk ekranda; öne alınan cihaz kesilmez`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height });
     await ac(page);
-    const dugme = page.locator(".ilk__eylem .as-dugme");
+    const h1 = page.locator("main h1");
+    await expect(h1).toBeInViewport({ ratio: 1 });
+    const satir = await h1.evaluate(
+      (h) => h.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(h).lineHeight),
+    );
+    expect(Math.round(satir)).toBeLessThanOrEqual(2);
+    expect((await kutu(page, "[data-ilk-ekran]:has(h1)")).height).toBeLessThanOrEqual(170);
+    const satirlar = sahne(page).locator("[data-izgaralar] tbody tr");
+    await expect(satirlar).toHaveCount(3);
+    const alt = await satirlar.last().evaluate((e) => e.getBoundingClientRect().bottom);
+    expect(height - alt).toBeGreaterThanOrEqual(24);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    if (width < 704) return;
     for (const cihaz of ["ekran", "telefon", "tablet"] as const) {
       if (cihaz !== "ekran") await kucuk(page, cihaz).click();
-      for (const secici of ["main h1", ".on", ".on-ad", ".sahne-alt > p"]) {
-        await expect(page.locator(secici), `${cihaz}, ${secici}`).toBeInViewport({ ratio: 1 });
-      }
-      // CI yazıyı geniş dizer: düğmenin altında her hâlde pay kalır.
-      const k = await dugme.boundingBox();
-      const pay = height - (k?.y ?? height) - (k?.height ?? 0);
-      expect(pay, cihaz).toBeGreaterThanOrEqual(24);
       // Alçak telefonda da öğretmenin haftası kesilmez.
       const kesik = await page.locator(".cz").evaluate((cz) => cz.scrollHeight - cz.clientHeight);
       expect(kesik, cihaz).toBeLessThanOrEqual(0);
     }
-    expect(await page.evaluate(() => window.scrollY)).toBe(0);
   });
 }
 
-test("390×844: başlık tam, telefonun ızgarası kaydırmadan görünür", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test("1440×900: söz ve eylem de ilk ekranda", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await ac(page);
-  await expect(page.locator("main h1")).toBeInViewport({ ratio: 1 });
-  await expect(page.locator("[data-izgaralar]")).toBeInViewport({ ratio: 1 });
+  await expect(page.locator(".sahne-alt > p")).toBeInViewport({ ratio: 1 });
+  const k = await kutu(page, ".sahne-eylem .as-dugme");
+  expect(900 - k.bottom).toBeGreaterThanOrEqual(24);
 });
 
 /** Öndeki cihazda en küçük yazı ve hedefler; kutusundan taşan yazılar. */

@@ -1,7 +1,7 @@
 # 0014: Cihaz sahnesi ve kapalı hâlde ürün parçası
 
 Tarih: 2026-12-24
-Durum: Kabul edildi (ADR 0011'in "canlıda ürünün hiçbir izi yok" sonucunu değiştirir)
+Durum: Kabul edildi (sahnenin yeri, ölçüsü ve ilk ekran kuralı ADR 0016 ile değişti; ADR 0011'in "canlıda ürünün hiçbir izi yok" sonucunu değiştirir)
 Kapı: 1Y
 
 ## Bağlam
@@ -19,7 +19,7 @@ sayfada bunun yerine durağan bir tablo ve uzun sözler vardı. Bugünkü çekir
   gösterir (üçüncü sürüm, 24 Aralık 2026: ana sayfadan sonraki ilk tık aynı sahneyi yeniden gösteriyordu).
 - Kapalı hâlde yasak kalanlar: ürün ve rehber sayfaları, onlara ve uygulamaya giden her adres, ekran görüntüleri, sürüm
   numarası, indirme sözü. `tests/seo/sizinti.test.ts` deseninden yalnız `data-demo` çıktı.
-- Kapalı hâlde "Çizelge henüz yayında değil." ana sayfada bir kez, sahnenin sözünde durur. Tek eylem "Açılınca haber
+- Kapalı hâlde "Çizelge henüz yayında değil." ana sayfada bir kez, eylemin yanında "Henüz yayında değil." olarak durur (ADR 0016). Tek eylem "Açılınca haber
   verin"dir (İletişim'e, konusu seçili); deneme ve lisans koşulu İletişim'deki kapalı kutudadır.
 
 ### Yapı

@@ -1,7 +1,7 @@
 # 0015: Tek satır gezinti ve kısa ürün sayfaları
 
 Tarih: 2026-12-24
-Durum: Kabul edildi (ADR 0012'nin yerini alır)
+Durum: Kabul edildi (görünüm düğmesi ADR 0016 ile simge oldu; ADR 0012'nin yerini alır)
 Kapı: 2Y
 
 ## Bağlam

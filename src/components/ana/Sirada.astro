@@ -1,0 +1,28 @@
+---
+// Şeridin ikinci kartı: hazırlanan iki yazılım, iki renk alanında. Yalnız adları ve "Hazırlanıyor" yazar; ekran çizilmez.
+// Alttaki işaret yazıdan ve çizgiden ibarettir (kalem izi, şık harfleri), ekran okuyucu görmez.
+import { ceviri } from "../../i18n";
+import type { Dil } from "../../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const t = ceviri(Astro.props.dil).ana.urunler;
+const [tahta, soru] = t.hazirlanan;
+---
+<div class="sirada">
+  <h2 class="as-gorunmez">{t.sirada}</h2>
+  <div class="sirada__alan">
+    <h3>{tahta}</h3>
+    <p>{t.durum}</p>
+    <svg class="sirada__iz" viewBox="0 0 320 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M6 96C34 20 62 8 74 34s-26 70-6 74 44-84 66-88-6 80 16 84 40-62 58-64-2 54 16 56 34-34 44-34 6 28 46 14" />
+    </svg>
+  </div>
+  <div class="sirada__alan">
+    <h3>{soru}</h3>
+    <p>{t.durum}</p>
+    <div class="sirada__siklar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>

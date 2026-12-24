@@ -1,0 +1,36 @@
+---
+// Ürünler, ziyaretçinin yana kaydırdığı şeritte (ADR 0016): ilk kart ASDers Çizelge ve canlı sahnesi, ikincisi sıradaki
+// iki yazılım. Ürünün adını şeridin düğmesi yazar; kartın başında ne olduğu durur. Eylem tektir: ürün açıkken ürüne,
+// kapalıyken açılış haberi istemeye. Şerit, düğmeleri ve betiği @asders/tarz'dandır.
+import Serit from "@asders/tarz/astro/Serit.astro";
+import { ceviri } from "../../i18n";
+import { cizelge, cizelgeAcik, type Dil } from "../../lib/site";
+import Sahne from "../sahne/Sahne.astro";
+import Sirada from "./Sirada.astro";
+import "../../styles/serit.css";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const t = ceviri(dil).ana.urunler;
+const eylem = cizelgeAcik
+  ? { ad: t.dugmeTani, href: cizelge.adres, sinif: "urun--cizelge" }
+  : { ad: t.dugmeHaber, href: `/${dil}/iletisim/?konu=haber`, sinif: "" };
+---
+<div class="as-sayfa urun-seridi">
+  <Serit ad={t.baslik} kimlik="urunler" slaytlar={[cizelge.ad, t.sirada]} sozler={t.serit}>
+    <div class="urun-karti" slot="slayt-1" data-ilk-ekran>
+      <div class="sahne-kabi">
+        <h2 class="kart-basligi"><span class="as-gorunmez urun-adi">{cizelge.ad}: </span>{cizelge.tanim}</h2>
+        <Sahne />
+        <div class="sahne-eylem">
+          {!cizelgeAcik && <p>{t.kapali}</p>}
+          <a class:list={["as-dugme", "as-dugme--birincil", eylem.sinif]} href={eylem.href}>{eylem.ad}</a>
+        </div>
+      </div>
+    </div>
+    <Sirada dil={dil} slot="slayt-2" />
+  </Serit>
+</div>

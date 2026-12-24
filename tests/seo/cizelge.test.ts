@@ -88,7 +88,7 @@ describe("ürün kapalı", () => {
 
   it("ana sayfada durum bir kez ve haber bağlantısı; indirme sözü yok", () => {
     const ana = bolum(Object.fromEntries(dosyalar(false))["tr/index.html"] ?? "", "main");
-    expect(ana.match(/Çizelge henüz yayında değil\./g)).toHaveLength(1);
+    expect(ana.match(/Henüz yayında değil\./g)).toHaveLength(1);
     expect(ana).toContain('href="/tr/iletisim/?konu=haber"');
     expect(ana).not.toMatch(/indirin|kurulum/i);
   });
@@ -104,7 +104,7 @@ describe("ürün açık", () => {
   it("ASDers sayfalarından ürüne: ana sayfa, iletişim ve 404 içeriği; üst satırda Çizelge ve Yardım", () => {
     const sayfa = Object.fromEntries(sayfalar(true));
     const govde: Record<string, string[]> = {
-      "tr/index.html": ["/tr/cizelge/", "/tr/cizelge/ozellikler/"],
+      "tr/index.html": ["/tr/cizelge/"],
       // Dönüş bağlantısı (gizli, betik açar), Lisans formu (konu seçilince) ve Yardım.
       "tr/iletisim/index.html": ["/tr/cizelge/", "/tr/cizelge/lisans/#yaz", "/tr/cizelge/yardim/"],
       "404.html": ["/tr/cizelge/"],

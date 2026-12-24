@@ -1,31 +1,39 @@
-// Ana sayfa: sahne ve tek bant. Sözcük bütçesi çerçevelerin dışında 170, ilk ekranda 25'tir (e2e/ortak/sozcuk.spec.ts).
-// Marka okullar, kurslar ve dershaneler için yazılım yapar. Gelecek ürünlerin yalnız adı yazılır. Ürünün adı "ASDers
-// Çizelge"dir: "ders programı" sözünün olduğu cümlede tam ad, başka yerde "Çizelge".
+// Ana sayfa (ADR 0016): marka kendini tanıtır, ürünler yana kayar, Biz kimiz, iletişim satırı. Sözcük bütçesi
+// çerçevelerin dışında 170, ilk ekranda 25'tir (e2e/ortak/sozcuk.spec.ts). Gelecek ürünlerin yalnız adı yazılır.
+// Ürünün adı "ASDers Çizelge"dir; başka yerde "Çizelge".
 export const ana = {
   seoBaslik: "Okullar, kurslar ve dershaneler için yazılım",
   seoAciklama:
-    "ASDers’i bir öğretmen ve idareci ile yazılımcı oğlu kurdu. Okul, kurs ve dershaneler için yazılım yapıyoruz. İlk ürünümüz ASDers Çizelge.",
-  ilkEkran: {
-    baslik: "Haftalık ders programınızı ASDers Çizelge dizsin.",
-    alt: "Kurslar, dershaneler ve okullar için.",
+    "ASDers, okullar, kurslar ve dershaneler için yazılım yapar. İlk ürünü ASDers Çizelge haftalık ders programını dizer; örneğini sayfada deneyebilirsiniz.",
+  /** Markanın tek tanıtım cümlesi; ana sayfada bir kez yazar. */
+  tanitim: "ASDers, okullar, kurslar ve dershaneler için yazılım yapar.",
+  urunler: {
+    baslik: "Ürünler",
+    /** Ürün yayımlanana kadar, eylemin yanında; sayfada bir kez. */
+    kapali: "Henüz yayında değil.",
     dugmeTani: "Çizelge’yi tanıyın",
     // İletişim'e konusu seçili gider. Liste ya da söz yok.
     dugmeHaber: "Açılınca haber verin",
-  },
-  urunler: {
-    baslik: "Ürünler",
-    ozellikler: "Özelliklere bakın",
-    durum: "Hazırlanıyor.",
+    sirada: "Sırada",
+    durum: "Hazırlanıyor",
     // Adından başka bilgi yok: açıklama, tarih ve bağlantı yazılmaz.
     hazirlanan: ["Akıllı tahta uygulaması", "Soru üretim atölyesi"],
+    /** Şeridin ekran okuyucudaki sözleri. */
+    serit: {
+      karusel: "kayan şerit",
+      slayt: "slayt",
+      secici: "Ürün seçin",
+      yol: "Yana kaydırılan ürünler",
+    },
   },
   biz: {
     baslik: "Biz kimiz",
-    // İki kurucu bu sözleri henüz onaylamadı; onaysız yayımlanmaz (RISKS.md).
-    cumleler: [
-      "Baba oğuluz: Adem Semiz öğretmen ve idareci, Alparslan Semiz yazılımcı.",
-      "Kurslarda, dershanelerde ve okullarda çok zaman alan işler için yazılım yapıyoruz.",
+    // İki kurucu adlarını ve görevlerini henüz onaylamadı; onaysız yayımlanmaz (RISKS.md).
+    cumle: "Baba oğuluz.",
+    kurucular: [
+      { ad: "Adem Semiz", gorev: "Öğretmen ve idareci" },
+      { ad: "Alparslan Semiz", gorev: "Yazılımcı" },
     ],
-    kurucular: ["Adem Semiz", "Alparslan Semiz"],
   },
+  iletisim: { soru: "Sorunuz mu var?", bag: "Bize yazın" },
 };

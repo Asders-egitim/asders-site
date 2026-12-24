@@ -3,7 +3,7 @@
    kadar dar değildir. */
 
 /* Izgaranın yazısı sığdığı kadar büyür; sığmayan sekme ve saatler çizilmez. */
-@container cz (max-width: 16.5rem) {
+@container cz (max-width: 16rem) {
   .cz {
     --cz-ad-en: 24cqw;
   }
@@ -28,7 +28,7 @@
 }
 
 /* Öğretmenin haftasında saat ve sınıf alt satıra kırılır. */
-@container cz (max-width: 16.5rem) {
+@container cz (max-width: 16rem) {
   .kisi-gun {
     align-items: start;
   }
