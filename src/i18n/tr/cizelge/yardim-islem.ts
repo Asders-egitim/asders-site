@@ -118,8 +118,8 @@ export const dizme: YardimBolumu = {
       kimlik: "bos-saat",
       soru: "Öğretmenin boş saatini sınırlayabilir miyim?",
       yanit: [
-        "Evet, “Mümkünse” olarak. “Program” sekmesinde “Kurallar”ı açıp “Öğretmenler dersler arasında az beklesin” kuralını işaretleyin. Kuralın adına basınca, örneğin günde en çok 1 boş saat seçersiniz.",
-        "Çizelge boş saatleri azaltmaya çalışır ve olmayan yerleri gösterir. Bu kural “Şart” yapılamaz, boş saatsiz program sözü de vermeyiz.",
+        "Evet, “Mümkünse” olarak. “Program” sekmesinde “Kurallar”ı açıp “Öğretmenler dersler arasında az beklesin” kuralını işaretleyin. Kuralın adına basıp sayıyı seçin, örneğin günde en çok 1 boş saat.",
+        "Çizelge boş saatleri azaltmaya çalışır ve kurala uymayan yerleri gösterir. Bu kural “Şart” yapılamaz, boş saatsiz program sözü de vermeyiz.",
       ],
     },
     {
@@ -173,7 +173,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "yazdirma",
       soru: "Kâğıda sığmıyor ya da renksiz çıkıyor.",
       yanit: [
-        "“Yazdır ve gönder” sekmesinde “Bir kâğıtta” altından 1’i seçin. “Hepsi” (çarşaf) seçiliyse “Kâğıt boyu” için “A3 yatay” seçin. Yazıcı penceresinde de aynı kâğıt boyu ve yönü seçili olsun; Safari’de bunu elle seçmeniz gerekir. Renk çıkmıyorsa “Renk” altında “Siyah beyaz”ın seçili olmadığına bakın. Yine olmazsa “Gönder”deki tabloda “PDF” deyip PDF’yi yazdırın.",
+        "“Yazdır ve gönder” sekmesinde kişi kâğıdı için “Bir kâğıtta” altından 1’i seçin. Çarşafta (“Hepsi”) “Kâğıt boyu” için “A3 yatay” seçin. Yazıcı penceresinde de aynı kâğıt boyu ve yönü seçili olsun; Safari’de bunu elle seçmeniz gerekir. Renk çıkmıyorsa “Renk” altında “Siyah beyaz”ın seçili olmadığına bakın. Yine olmazsa “Gönder”deki tabloda “PDF” deyip PDF’yi yazdırın.",
       ],
       ara: "yazdıramıyorum yazıcı basmıyor çıktı alamıyorum",
     },

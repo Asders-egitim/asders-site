@@ -160,7 +160,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
         paragraflar: [
           "Her kuralı “Kapalı” ya da “Mümkünse” yaparsınız, tabloda “Evet” yazanları “Şart” da yapabilirsiniz; sayısını da siz yazarsınız. “Kapalı”, o kuralı kullanmadığınız anlamına gelir. Uyulmayan “Mümkünse” kuralını Çizelge sayar ve gösterir.",
           "Kurumda kalınan saat, ilk dersten son derse kadardır; aradaki boş saatler dâhildir.",
-          "Boş saat kuralı “Şart” yapılamaz. “Öğretmenler dersler arasında az beklesin” kuralında günde en çok 1 boş saat seçebilirsiniz. Çizelge boş saatleri azaltmaya çalışır, olmayan yerleri gösterir.",
+          "Boş saat kuralı “Şart” yapılamaz. “Öğretmenler dersler arasında az beklesin” kuralında günde en çok 1 boş saat seçebilirsiniz. Çizelge boş saatleri azaltmaya çalışır, kurala uymayan yerleri gösterir.",
           "Öğle arası için ayrı bir ayar vardır: “2-3 saatlik dersler öğle arasının iki yanına bölünmesin”. Başlangıçta açıktır, isterseniz kapatırsınız.",
         ],
       },
