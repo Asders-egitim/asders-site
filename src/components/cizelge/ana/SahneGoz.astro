@@ -29,5 +29,6 @@ const ders = kaplayan?.yer?.saat === yer.saat ? kaplayan : undefined;
     <b aria-hidden="true">{ders?.ogretmen.soyad}</b>
     <span aria-hidden="true">{ders && t.kisaltma(ders.ogretmen.brans)}</span>
   </span>
+  <span class="cz-igne" aria-hidden="true" hidden={!ders?.sabit}></span>
   <span class="as-gorunmez">{ders && t.okuyucu.dersAdi(ders)}</span>
 </td>

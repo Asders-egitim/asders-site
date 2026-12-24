@@ -1,39 +1,48 @@
-/* Uygulama önizlemesinin söz söyleyen parçaları: neden çubuğu, bekleyen ders havuzu, bildirim. */
+/* Uygulama önizlemesinin söz söyleyen parçaları: durum yeri, bildirim ve soru. */
 
 .cz [data-tur="olur"] {
-  --cz-ton: var(--cz-ok);
+  --cz-ton: var(--cz-ok-ink);
   --cz-ton-bg: var(--cz-ok-bg);
-  --cz-ton-ink: var(--cz-ok-ink);
 }
 
 .cz [data-tur="uyari"] {
-  --cz-ton: var(--cz-warn);
+  --cz-ton: var(--cz-warn-ink);
   --cz-ton-bg: var(--cz-warn-bg);
-  --cz-ton-ink: var(--cz-warn-ink);
 }
 
 .cz [data-tur="engel"] {
-  --cz-ton: var(--cz-bad);
+  --cz-ton: var(--cz-bad-ink);
   --cz-ton-bg: var(--cz-bad-bg);
-  --cz-ton-ink: var(--cz-bad-ink);
 }
 
-/* ------------------------------------------------ neden çubuğu */
-/* Yeri baştan ayrılıdır: söz değişince ızgara oynamaz. Ayrılan yere sığmayan uzun neden (büyük metin aralığı)
-   çubuğu uzatır; gün oklarını ve başlıkları hiçbir zaman örtmez. */
-.cz-cubuk {
-  --cz-ton: var(--cz-hairline);
-  --cz-ton-bg: var(--cz-paper-sunk);
-  --cz-ton-ink: var(--cz-muted);
+/* ------------------------------------------------ durum yeri */
+/* Durum sözü ile bildirim aynı yeri paylaşır; yer baştan ayrılıdır. Sığmayan uzun söz (büyük metin aralığı) yeri
+   uzatır; gün oklarını ve başlıkları hiçbir zaman örtmez. */
+.cz-durum {
+  display: grid;
+  flex: 1 0 100%;
+  order: 1;
+  min-width: 0;
+  min-height: var(--cz-durum-boy);
+}
 
+.cz-durum > * {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.cz-cubuk {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: var(--cz-cubuk-boy);
-  padding: 0.0625rem var(--cz-kenar);
-  border-bottom: 1px solid var(--cz-ton);
-  background: var(--cz-ton-bg);
-  color: var(--cz-ton-ink);
+  gap: 0.3125rem;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: calc(1.0769 * var(--cz-rem));
+  font-weight: 600;
+  line-height: 1.15;
 }
 
 .cz-cubuk > p {
@@ -42,132 +51,104 @@
   text-wrap: wrap;
 }
 
-.cz-cubuk:not([data-tur="sade"]) {
-  font-weight: 600;
+/* Duran programın durumu: renkli nokta ve söz. */
+.cz-cubuk:is([data-tur="eksik"], [data-tur="hazir"])::before {
+  content: "";
+  flex: none;
+  width: 0.71875rem;
+  height: 0.71875rem;
+  border-radius: 999px;
+  background: var(--cz-ok);
 }
 
-.cz-cubuk[data-uzun] {
-  font-size: min(calc(0.9231 * var(--cz-rem)), 1.125rem);
+.cz-cubuk[data-tur="eksik"]::before {
+  background: var(--cz-warn);
+}
+
+.cz-cubuk:not([data-tur="eksik"], [data-tur="hazir"]) {
+  align-self: stretch;
+  border-color: var(--cz-ton);
+  background: var(--cz-ton-bg);
+  color: var(--cz-ton);
+}
+
+.cz-cubuk[data-uzun],
+.cz-bildirim[data-uzun] {
+  font-size: min(calc(0.9231 * var(--cz-rem)), 1.0625rem);
+  line-height: 1.1;
 }
 
 .cz-cubuk .cz-dugme {
   min-height: 2.75rem;
-  background: var(--cz-raised);
   color: inherit;
-  font-size: calc(1.0769 * var(--cz-rem));
-  font-weight: 600;
+  font-size: calc(0.9231 * var(--cz-rem));
 }
 
-/* Telefonda dar kesim: uzun neden ayrılan yere sığar. */
+.cz-cubuk .cz-sus {
+  border-color: color-mix(in srgb, var(--cz-ton) 40%, transparent);
+  color: color-mix(in srgb, var(--cz-ton) 85%, var(--cz-ton-bg));
+  font-weight: 400;
+}
+
+.cz-cubuk .cz-vazgec {
+  color: var(--cz-text);
+}
+
+/* Telefonda söz solda, düğmeler sağda alt alta. */
 @container cz (max-width: 25.99rem) {
-  .cz-cubuk > p {
+  .cz-cubuk {
     font-family: var(--cz-yazi-dar);
     font-size: 1.125rem;
-    line-height: 1.1;
-  }
-
-  .cz-cubuk[data-uzun] > p {
-    font-size: 1rem;
-  }
-
-  .cz-cubuk:not([data-tur="sade"]) > p {
     font-weight: 700;
   }
 
+  .cz-cubuk:not([data-tur="eksik"], [data-tur="hazir"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1875rem 0.5rem;
+    padding-inline-end: 0.1875rem;
+  }
+
+  .cz-cubuk:not([data-tur="eksik"], [data-tur="hazir"]) > p {
+    grid-row: 1 / span 2;
+  }
+
+  :is(.cz-cubuk, .cz-bildirim)[data-uzun] {
+    font-size: 1rem;
+  }
+
   .cz-cubuk .cz-dugme {
-    padding-inline: 0.5rem;
-    font-size: 1.125rem;
+    grid-column: 2;
+    font-size: 1rem;
   }
 }
 
-/* ------------------------------------------------ havuz ve bildirim */
-/* Hafta dizilince kalkar, yeri satırlara geçer. */
-.cz-havuz {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: var(--cz-havuz-boy);
-  padding: 0.5rem var(--cz-kenar) 0.25rem;
-  border-top: 1px solid var(--cz-line-dark);
-  background: var(--cz-chrome-2);
+/* Bütün hafta görünürken durum yeri şeridin ortasındadır. */
+@container cz (min-width: 80rem) {
+  .cz-durum {
+    flex: 1 1 0;
+    order: 0;
+    min-height: 3.875rem;
+    margin-inline-start: 0.625rem;
+  }
 }
 
-.cz-havuz > p {
-  min-height: 1.75rem;
-  font-weight: 700;
-}
-
-.cz-havuz ul {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  gap: 0.75rem 0.5rem;
-  align-content: start;
-  min-height: 0;
-  overflow: hidden;
-}
-
-/* Altındaki ikinci kenar: aynı dersin öbür saatleri kartın altında yığın durur. */
-.cz-havuz-kart {
-  display: flex;
-  flex: 1 1 var(--cz-kart-en);
-  align-items: center;
-  gap: 0.35em;
-  height: 1.8125rem;
-  padding-inline: 0.5rem;
-  border-radius: 5px;
-  background: var(--cz-renk);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--cz-on-color) 18%, transparent),
-    0 4px 0 -1px var(--cz-renk),
-    0 4px 0 0 color-mix(in srgb, var(--cz-on-color) 30%, transparent);
-  color: var(--cz-on-color);
-  font-family: var(--cz-yazi-dar);
-  font-size: 1rem;
-  white-space: nowrap;
-  cursor: default;
-}
-
-/* Uygulamadaki ad kalındır (700); gövdenin 600'ü ayrı bir dar yazı dosyası daha indirtirdi. */
-.cz-havuz-kart b {
-  font-weight: 700;
-}
-
-.cz-havuz-kart > span {
-  margin-inline-start: auto;
-}
-
-.cz-havuz-kalan {
-  display: flex;
-  height: 1.8125rem;
-  align-items: center;
-  color: var(--cz-muted);
-  font-weight: 600;
-}
-
-/* Şeridin sağında durur, uzarsa yukarı doğru açılır: çubuğu, gün oklarını ve ızgarayı örtmez. Telefonda hiç
-   çıkmaz: haber çubukta yazar (cubuk.ts). */
-.cz-serit:has(.cz-bildirim:not([hidden])) .cz-bitti {
-  visibility: hidden;
-}
-
+/* ------------------------------------------------ bildirim */
 .cz-bildirim {
-  position: absolute;
   z-index: 3;
-  inset: auto var(--cz-kenar) 0.3125rem auto;
   display: flex;
   align-items: center;
-  gap: 0.25rem 0.625rem;
-  width: fit-content;
-  max-width: min(46rem, 100% - 14rem);
+  gap: 0.25rem 0.3125rem;
+  max-width: 44rem;
   min-height: 3rem;
-  padding: 0.125rem 0.25rem 0.125rem 0.75rem;
+  padding: 0.0625rem 0.25rem 0.0625rem 0.625rem;
   border: 1px solid var(--cz-hairline);
-  border-inline-start: 4px solid var(--cz-accent);
-  border-radius: 12px;
+  border-inline-start: 3px solid var(--cz-accent);
+  border-radius: 14px;
   background: var(--cz-paper);
   box-shadow: var(--cz-golge);
-  font-size: min(calc(0.9231 * var(--cz-rem)), 1.125rem);
+  font-size: calc(1.0769 * var(--cz-rem));
+  line-height: 1.15;
 }
 
 .cz-bildirim[data-tur="uyari"] {
@@ -189,17 +170,126 @@
 
 .cz-bildirim .cz-dugme {
   min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  font-size: calc(0.9231 * var(--cz-rem));
 }
 
 .cz-bildirim .cz-simge {
   width: 2.75rem;
+  padding: 0;
   border-color: transparent;
   background: none;
 }
 
-@container cz (max-width: 42.99rem) {
+@container cz (max-width: 25.99rem) {
   .cz-bildirim {
-    width: calc(100% - 2 * var(--cz-kenar));
-    max-width: none;
+    font-family: var(--cz-yazi-dar);
+    font-size: 1.125rem;
+  }
+
+  .cz-bildirim > svg {
+    display: none;
+  }
+
+  .cz-bildirim .cz-dugme {
+    padding-inline: 0.375rem;
+    font-size: 1rem;
+  }
+
+  .cz-bildirim .cz-simge {
+    padding: 0;
+  }
+}
+
+/* Bildirim durunca altındaki durum sözü görünmez. */
+.cz-durum:has(> .cz-bildirim:not([hidden])) > .cz-cubuk {
+  visibility: hidden;
+}
+
+/* ------------------------------------------------ soru */
+/* Çerçevenin üstüne perde iner; kutu görünen yerin ortasında kalır. */
+.cz-soru {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--cz-perde);
+  backdrop-filter: blur(4px);
+}
+
+.cz-soru-kutu {
+  position: sticky;
+  inset-block: 1rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem 0.9375rem;
+  width: min(39rem, 100%);
+  padding: calc(1.5 * var(--cz-rem));
+  border: 1px solid var(--cz-hairline);
+  border-radius: 14px;
+  background: var(--cz-raised);
+  box-shadow: var(--cz-golge);
+  font-size: calc(1.1538 * var(--cz-rem));
+  line-height: 1.45;
+}
+
+.cz-soru-kutu > p {
+  grid-column: 2;
+  color: var(--cz-muted);
+}
+
+.cz-soru-kutu > .cz-soru-baslik {
+  color: var(--cz-text);
+  font-size: calc(1.3077 * var(--cz-rem));
+  font-weight: 600;
+  letter-spacing: -0.011em;
+  line-height: 1.25;
+}
+
+.cz-soru-im {
+  display: grid;
+  place-items: center;
+  width: 2.4375rem;
+  height: 2.4375rem;
+  border-radius: 999px;
+  background: var(--cz-accent-bg);
+  color: var(--cz-accent);
+  font-size: 1.125rem;
+}
+
+.cz-soru-dugmeler {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.625rem;
+  padding-block-start: 0.5rem;
+}
+
+.cz-soru-dugmeler .cz-dugme {
+  padding-inline: 0.9375rem;
+  font-size: inherit;
+}
+
+@container cz (max-width: 25.99rem) {
+  .cz-soru-kutu {
+    gap: 0.5rem 0.75rem;
+    padding: 1.25rem;
+    font-size: 1.125rem;
+  }
+
+  .cz-soru-kutu > .cz-soru-baslik {
+    align-self: center;
+    font-size: 1.3125rem;
+  }
+
+  .cz-soru-kutu > p {
+    grid-column: 1 / -1;
+  }
+
+  .cz-soru-kutu > .cz-soru-baslik {
+    grid-column: 2;
   }
 }

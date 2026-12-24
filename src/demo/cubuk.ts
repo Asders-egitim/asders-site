@@ -1,31 +1,34 @@
-// Söz söyleyen yerler. Neden çubuğu ve bildirim uygulamadaki gibidir ve yalnız gösterir; ekran okuyucuya tek
-// canlı bölge (`data-durum`) konuşur. Çerçevenin dışındaki yönerge sitenin sesidir.
+// Söz söyleyen yerler. Şeritteki durum yeri ve bildirim uygulamadaki gibidir ve yalnız gösterir; ekran okuyucuya
+// tek canlı bölge (`data-durum`) konuşur. Çerçevenin dışındaki yönerge sitenin sesidir.
 import { demoTr } from "../i18n/tr/cizelge/demo";
-import { darMi, dizildiMi, parca, type Sahne, yaz } from "./sahne";
+import { dizilmeyenSaat } from "./cekirdek/kurallar";
+import { dizildiMi, parca, type Sahne, secilenDers, yaz } from "./sahne";
 
-type Ton = "sade" | "olur" | "uyari" | "engel";
+/** `eksik` ve `hazir` duran programın durumudur (yalnız nokta); öbürleri ders eldeyken zemini boyar. */
+type Ton = "eksik" | "hazir" | "olur" | "uyari" | "engel";
 
-/** `uzun`: uzun cümle daha küçük yazılır; yine de sığmazsa çubuk uzar, hiçbir şeyi örtmez. */
-const UZUN = 70;
-/** Reddin nedeni ve kırmızısı bu kadar kalır. */
-const RET_MS = 8000;
+/** Uzun cümle daha küçük yazılır; yine de sığmazsa şerit uzar, hiçbir şeyi örtmez. */
+const UZUN = 46;
 /** Bildirimin ömrü; üstünde durulunca ya da odak içindeyken uzar. */
 const BILDIRIM_MS = 10_000;
 const BILDIRIM_EK_MS = 2000;
 
-export function cubukYaz(sahne: Sahne, metin: string, ton: Ton = "sade"): void {
-  window.clearTimeout(sahne.retSayaci);
+const { uygulama, site } = demoTr;
+
+export function cubukYaz(sahne: Sahne, metin: string, ton: Ton): void {
   const cubuk = parca(sahne, "cubuk");
   cubuk.dataset.tur = ton;
   cubuk.toggleAttribute("data-uzun", metin.length > UZUN);
   yaz(parca(sahne, "cubuk-metni"), metin);
-  parca(sahne, "cubuk-geri").hidden = true;
 }
 
 function yonerge(sahne: Sahne): string {
-  const { once, dizili, tutuyor, klavye } = demoTr.site.yonerge;
+  const { once, dizili, tutuyor, sabit, klavye } = site.yonerge;
   if (!dizildiMi(sahne)) {
     return once;
+  }
+  if (sahne.secili) {
+    return sabit;
   }
   if (sahne.kip === "klavye") {
     return klavye;
@@ -33,37 +36,35 @@ function yonerge(sahne: Sahne): string {
   return sahne.tutulan ? tutuyor : dizili;
 }
 
-/** Çubuğun hafta hâline göre yazdığı söz: dizmeden önce yol, dizilince sonuç, sonra taşıma ipucu. */
+/** Ders eldeyken ya da sabitlenmiş derse basılınca şeritte duran düğmeler. */
+function dugmeleriYaz(sahne: Sahne): void {
+  const sabit = sahne.secili !== null;
+  const elde = sahne.tutulan !== null;
+  // Klavyeyle ve sürüklerken yalnız "Vazgeç" durur (uygulamadaki gibi).
+  const basarak = elde && sahne.kip !== "klavye" && !sahne.surukleniyor;
+  parca(sahne, "vazgec").hidden = !(sabit || (elde && !sahne.surukleniyor));
+  parca(sahne, "sabitle").hidden = !(sabit || basarak);
+  parca(sahne, "duzenle").hidden = !(sabit || basarak);
+  parca(sahne, "cikar").hidden = !basarak;
+  yaz(parca(sahne, "sabitle"), sabit ? uygulama.sabitlemeyiKaldir : uygulama.yerineSabitle);
+  sahne.kok.toggleAttribute("data-sectiyor", sabit || elde);
+}
+
+/** Şeridin hafta hâline göre yazdığı: kaç ders saati dizilmedi, program hazır ya da ders sabitlenmiş. */
 export function cubuguTazele(sahne: Sahne): void {
-  const { uygulama } = demoTr;
-  const dizili = dizildiMi(sahne);
-  parca(sahne, "tamam").hidden = !sahne.sonucta || sahne.tutulan !== null;
-  parca(sahne, "vazgec").hidden = sahne.tutulan === null;
-  parca(sahne, "bitti").hidden = !dizili;
+  dugmeleriYaz(sahne);
   yaz(parca(sahne, "yonerge"), yonerge(sahne));
-  if (sahne.tutulan) {
-    return;
+  const sabit = secilenDers(sahne);
+  if (sabit) {
+    cubukYaz(sahne, uygulama.sabitlenmis(sabit), "uyari");
+  } else if (!sahne.tutulan) {
+    const kalan = dizilmeyenSaat(sahne.gecmis.simdi);
+    cubukYaz(
+      sahne,
+      kalan > 0 ? uygulama.dizilmedi(kalan) : uygulama.hazir,
+      kalan > 0 ? "eksik" : "hazir",
+    );
   }
-  if (sahne.sonucta) {
-    cubukYaz(sahne, uygulama.sonuc(sahne.gecmis.simdi.dersler.length * 2), "olur");
-  } else {
-    cubukYaz(sahne, dizili ? uygulama.ipucu[sahne.kip] : uygulama.once);
-  }
-}
-
-/** Çubuktaki söz birkaç saniye sonra yerini bırakır; araya yeni bir söz girerse sayaç durur (`cubukYaz`). */
-export function retBitince(sahne: Sahne, is: () => void): void {
-  window.clearTimeout(sahne.retSayaci);
-  sahne.retSayaci = window.setTimeout(is, RET_MS);
-}
-
-/** Reddedilen sürüklemenin nedeni birkaç saniye çubukta kalır, sonra çubuk kendi sözüne döner. */
-export function retiGoster(sahne: Sahne, neden: string, bitince: () => void): void {
-  cubukYaz(sahne, neden, "engel");
-  retBitince(sahne, () => {
-    bitince();
-    cubuguTazele(sahne);
-  });
 }
 
 /**
@@ -91,26 +92,23 @@ function omruBaslat(sahne: Sahne, sure: number): void {
   }, sure);
 }
 
-/** Telefonda bildirim başlığı ve çubuğu örterdi: olan biten çubuğun kendisinde, "Geri al" ile yazar. */
-function cubuktaBildir(sahne: Sahne, metin: string, geri: boolean): void {
-  cubukYaz(sahne, metin, geri ? "olur" : "sade");
-  parca(sahne, "cubuk-geri").hidden = !geri;
-  sahne.retSayaci = window.setTimeout(() => cubuguTazele(sahne), BILDIRIM_MS);
-}
-
 /**
- * Olan bitenin haberi; `geri` verilirse "Geri al" da durur. Süresi dolunca kapanır. Reddin nedeni burada
- * yinelenmez: yalnız çubukta yazar.
+ * Olan bitenin haberi, durum yerinin üstünde; süresi dolunca kapanır. `eylem`: yanındaki düğme ("Geri al" ya da
+ * "İleri al"). Ders eldeyken bildirim çıkmaz: neyin elde olduğu görünür kalsın diye söz şeritte yazar.
  */
-export function bildir(sahne: Sahne, metin: string, { geri }: { readonly geri: boolean }): void {
-  if (darMi(sahne)) {
-    cubuktaBildir(sahne, metin, geri);
+export function bildir(sahne: Sahne, metin: string, eylem?: "geri" | "ileri"): void {
+  if (sahne.tutulan) {
+    cubukYaz(sahne, metin, "uyari");
     return;
   }
   const kutu = parca(sahne, "bildirim");
-  kutu.dataset.tur = geri ? "bilgi" : "uyari";
+  const dugme = parca(sahne, "bildirim-eylem");
+  kutu.dataset.tur = eylem ? "bilgi" : "uyari";
+  kutu.toggleAttribute("data-uzun", metin.length > UZUN);
   yaz(parca(sahne, "bildirim-metni"), metin);
-  parca(sahne, "bildirim-geri").hidden = !geri;
+  dugme.hidden = !eylem;
+  dugme.dataset.bildirimEylem = eylem ?? "";
+  yaz(dugme, eylem === "ileri" ? uygulama.ileriAl : uygulama.geriAl);
   kutu.hidden = false;
   omruBaslat(sahne, BILDIRIM_MS);
 }

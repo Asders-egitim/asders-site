@@ -3,14 +3,15 @@ import { demoTr } from "../i18n/tr/cizelge/demo";
 import { diz } from "./cekirdek/diz";
 import { gecmisKur, kaydet } from "./cekirdek/gecmis";
 import { ornekHafta } from "./cekirdek/veri";
-import { ciz, havuzuSigdir, toplamSaat } from "./ciz";
-import { bildir, bildirimiKapat, cubuguTazele, duyur } from "./cubuk";
-import { geriAlVeOdaklan, izgarayaOdaklan } from "./geri";
-import { gorunumuIzle, gunuGoster, sayfaCevir, uygunGuneGec } from "./gunler";
+import { ciz, toplamSaat } from "./ciz";
+import { bildir, bildirimiKapat, duyur } from "./cubuk";
+import { adimVeOdaklan, izgarayaOdaklan } from "./geri";
+import { gorunumuIzle, gunuGoster, sayfaCevir } from "./gunler";
 import { klavyeyiBagla } from "./klavye";
 import { dizildiMi, parca, type Sahne, sahneKur } from "./sahne";
+import { soruyuKapat } from "./soru";
 import { surukleyiBagla } from "./surukle";
-import { gunDegisti, vazgec } from "./tasima";
+import { gunDegisti, sabitlemeyiCevir, vazgec } from "./tasima";
 import type { HaftaIzleyici } from "./telefon";
 
 const VURGU_MS = 900;
@@ -35,7 +36,6 @@ function programiDiz(sahne: Sahne, klavyeyle: boolean): void {
     return;
   }
   sahne.gecmis = kaydet(sahne.gecmis, hafta);
-  sahne.sonucta = true;
   bildirimiKapat(sahne);
   ciz(sahne);
   duyur(sahne, demoTr.okuyucu.dizildi(toplamSaat(hafta)));
@@ -46,19 +46,18 @@ function programiDiz(sahne: Sahne, klavyeyle: boolean): void {
 }
 
 function bastan(sahne: Sahne): void {
+  soruyuKapat(sahne);
   vazgec(sahne);
   sahne.gecmis = gecmisKur(ornekHafta);
-  sahne.sonucta = false;
   bildirimiKapat(sahne);
   gunuGoster(sahne, 0);
   ciz(sahne);
-  havuzuSigdir(sahne);
   duyur(sahne, demoTr.okuyucu.bosaldi);
 }
 
 type Bagla = (ad: Parameters<typeof parca>[1], is: (olay: MouseEvent) => void) => void;
 
-/** Oklar ve "Uygun yer" görünen günleri değiştirir; ders eldeyse elde kalır. */
+/** Oklar görünen günleri değiştirir; ders eldeyse elde kalır. */
 function gunleriBagla(sahne: Sahne, bas: Bagla): void {
   const gec = (cevrildi: boolean): void => {
     if (cevrildi) {
@@ -68,13 +67,13 @@ function gunleriBagla(sahne: Sahne, bas: Bagla): void {
   };
   bas("onceki", () => gec(sayfaCevir(sahne, -1)));
   bas("sonraki", () => gec(sayfaCevir(sahne, 1)));
-  bas("uygun", (olay) => {
-    gec(uygunGuneGec(sahne));
-    // Düğme yok olduysa odak düşmesin.
-    if (olay.detail === 0 && parca(sahne, "uygun").hidden) {
-      izgarayaOdaklan(sahne);
-    }
-  });
+}
+
+/** Düğme klavyeyle basıldıysa (detail 0) ve yok olduysa odak ızgaraya geçer. */
+function klavyedeOdaklan(sahne: Sahne, olay: MouseEvent): void {
+  if (olay.detail === 0) {
+    izgarayaOdaklan(sahne);
+  }
 }
 
 function dugmeleriBagla(sahne: Sahne): void {
@@ -87,32 +86,41 @@ function dugmeleriBagla(sahne: Sahne): void {
       parca(sahne, "dugme").focus();
     }
   });
-  bas("geri", () => geriAlVeOdaklan(sahne));
-  bas("bildirim-geri", () => geriAlVeOdaklan(sahne));
-  bas("cubuk-geri", () => geriAlVeOdaklan(sahne));
+  bas("geri", () => adimVeOdaklan(sahne, "geri"));
+  bas("ileri", () => adimVeOdaklan(sahne, "ileri"));
+  bas("bildirim-eylem", (olay) => {
+    const { bildirimEylem } = (olay.currentTarget as HTMLElement).dataset;
+    adimVeOdaklan(sahne, bildirimEylem === "ileri" ? "ileri" : "geri");
+  });
   bas("bildirim-kapat", (olay) => {
     bildirimiKapat(sahne);
-    if (olay.detail === 0) {
-      izgarayaOdaklan(sahne);
-    }
+    klavyedeOdaklan(sahne, olay);
   });
-  bas("tamam", (olay) => {
-    sahne.sonucta = false;
-    cubuguTazele(sahne);
-    if (olay.detail === 0) {
-      izgarayaOdaklan(sahne);
+  bas("sabitle", (olay) => {
+    const id = sahne.tutulan ?? sahne.secili;
+    if (id) {
+      sabitlemeyiCevir(sahne, id);
     }
+    klavyedeOdaklan(sahne, olay);
   });
   bas("vazgec", (olay) => {
     vazgec(sahne, { don: true });
-    if (olay.detail === 0) {
-      izgarayaOdaklan(sahne);
-    }
+    klavyedeOdaklan(sahne, olay);
   });
-  // Süs sekmelere basan sessiz kalmaz; açık sekme "Program"dır.
-  bas("sekmeler", (olay) => {
-    if (!(olay.target as Element).closest(".cz-acik")) {
-      bildir(sahne, demoTr.eklenen.sekme, { geri: false });
+  bas("soru-hayir", () => {
+    soruyuKapat(sahne);
+    izgarayaOdaklan(sahne);
+    duyur(sahne, demoTr.uygulama.vazgecildi);
+  });
+  bas("soru-evet", () => {
+    const { evetse } = sahne;
+    soruyuKapat(sahne);
+    evetse?.();
+  });
+  // Soluk duran düğmeye basan sessiz kalmaz.
+  sahne.ekran.addEventListener("click", (olay) => {
+    if ((olay.target as Element).closest("[data-sus]")) {
+      bildir(sahne, demoTr.eklenen.sus);
     }
   });
   gunleriBagla(sahne, bas);
@@ -125,7 +133,7 @@ function yolGoster(sahne: Sahne): void {
     if (yer && !dizildiMi(sahne)) {
       const dugme = parca(sahne, "dugme");
       dugme.setAttribute("data-vurgu", "");
-      duyur(sahne, demoTr.uygulama.once);
+      duyur(sahne, demoTr.site.yonerge.once);
       window.setTimeout(() => dugme.removeAttribute("data-vurgu"), VURGU_MS);
     }
   });
@@ -137,7 +145,7 @@ function kur(sahne: Sahne): void {
   klavyeyiBagla(sahne, surukleyiBagla(sahne));
   sahne.kok.setAttribute("data-hazir", "");
   ciz(sahne);
-  gorunumuIzle(sahne, () => havuzuSigdir(sahne));
+  gorunumuIzle(sahne);
   for (const duruk of sahne.kok.querySelectorAll("[data-duruk]")) {
     duruk.remove();
   }

@@ -3,6 +3,7 @@
 // olanaksız olurdu). Kart yerinde kalır, imleci bir hayalet izler; konumu yalnız --x/--y ile verilir (CSP).
 import { demoTr } from "../i18n/tr/cizelge/demo";
 import { gozdeki } from "./cekirdek/kurallar";
+import { cubuguTazele } from "./cubuk";
 import { sayfaCevir } from "./gunler";
 import { dizildiMi, type Goz, ogeninGozu, parca, type Sahne } from "./sahne";
 import { birak, gunDegisti, hedefle, tut, tutulanDers, vazgec } from "./tasima";
@@ -214,12 +215,13 @@ export function surukleyiBagla(sahne: Sahne): () => boolean {
       parca(sahne, "hayalet").hidden = true;
       sonuc(sahne, s);
       sahne.surukleniyor = false;
+      cubuguTazele(sahne);
     }
     s = null;
   };
 
+  window.addEventListener("pointerdown", () => (yut = false), { capture: true });
   sahne.ekran.addEventListener("pointerdown", (olay) => {
-    yut = false;
     s = dizildiMi(sahne) ? yeni(sahne, olay) : null;
   });
   window.addEventListener("pointermove", (olay) => {

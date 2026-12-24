@@ -1,6 +1,6 @@
-// Elle bırakma: boş yere taşır, dolu saatte aynı sınıfın iki dersi yer değiştirir. Boş saat komşu dersi
-// oynatmaz: iki saat sığmıyorsa nedeni söylenir. Ders kendi sınıfının satırından çıkmaz.
-import { dersBul, engelBul, gozdeki, saatleri, sigdir, yerlestir } from "./kurallar";
+// Elle bırakma: boş yere taşır; dolu saatte ya da iki saatin sığmadığı boş saatte aynı sınıfın iki dersi yer
+// değiştirir. Elle konan ders yerinde sabitlenir (uygulamadaki gibi). Ders kendi sınıfının satırından çıkmaz.
+import { dersBul, engelBul, gozdeki, saatleri, sabitle, sigdir, yerlestir } from "./kurallar";
 import type { Ders, Durum, Engel, Yer } from "./tipler";
 
 export type Birakma =
@@ -16,48 +16,56 @@ export type Birakma =
       readonly gecemeyen?: Ders;
     };
 
-/** `obur` yerinden kalkar, iki ders birbirinin başladığı saate geçer. */
+/**
+ * İki ders birbirinin başladığı saate geçer. `inilen`, basılan saatten başlasa dersin kaplayacağı yerdir: ret onun
+ * diliyle söylenir (6. saate basan 5. saati okumasın).
+ */
 function takas(kalkmis: Durum, ders: Ders, obur: Ders, inilen: Yer): Birakma {
   const yer = obur.yer ?? inilen;
+  const eski = ders.yer ?? inilen;
   const bos = yerlestir(kalkmis, obur.id, null);
   const neden = engelBul(bos, ders.id, yer);
   if (neden) {
-    // Neden, basılan saatin diliyle söylenir (6. saate basan 5. saati okumasın).
     return { tur: "engel", yer: inilen, neden: engelBul(bos, ders.id, inilen) ?? neden };
   }
   const konmus = yerlestir(bos, ders.id, yer);
-  const oburNeden = ders.yer && engelBul(konmus, obur.id, ders.yer);
+  const oburNeden = engelBul(konmus, obur.id, eski);
   return oburNeden
     ? { tur: "engel", yer: inilen, neden: oburNeden, gecemeyen: obur }
-    : { tur: "takas", durum: yerlestir(konmus, obur.id, ders.yer), yer, obur };
+    : {
+        tur: "takas",
+        durum: sabitle(yerlestir(konmus, obur.id, eski), [ders.id, obur.id], true),
+        yer,
+        obur,
+      };
 }
 
-/** `nereye`: basılan kutu. Sonucun `yer`i dersin gerçekten başlayacağı saattir. */
+/** `nereye`: basılan saat. Sonucun `yer`i dersin gerçekten başlayacağı saattir. */
 export function birakmaSonucu(durum: Durum, id: string, nereye: Yer): Birakma {
   const ders = dersBul(durum, id);
-  if (gozdeki(durum, ders.sinif.id, nereye)?.id === id) {
+  const sinif = ders.sinif.id;
+  if (gozdeki(durum, sinif, nereye)?.id === id) {
     return { tur: "kendisi", yer: ders.yer ?? nereye };
   }
   const kalkmis = yerlestir(durum, id, null);
   // Basılan saatte ders varsa o dersin başı okunur: iki saatlik ders tek kutudur.
-  const basilan = gozdeki(kalkmis, ders.sinif.id, nereye);
-  if (basilan) {
-    return takas(kalkmis, ders, basilan, basilan.yer ?? nereye);
-  }
-  const yer = sigdir(nereye);
-  const yandaki = saatleri(yer)
-    .map((saat) => gozdeki(kalkmis, ders.sinif.id, saat))
+  const yer = gozdeki(kalkmis, sinif, nereye)?.yer ?? sigdir(nereye);
+  const obur = saatleri(yer)
+    .map((saat) => gozdeki(kalkmis, sinif, saat))
     .find((d) => d !== undefined);
-  if (yandaki) {
-    return { tur: "engel", yer, neden: { tur: "dolu", ders: yandaki } };
+  if (obur?.sabit) {
+    return { tur: "engel", yer, neden: { tur: "sabit", ders: obur, yer: obur.yer ?? yer } };
+  }
+  if (obur) {
+    return takas(kalkmis, ders, obur, yer);
   }
   const neden = engelBul(kalkmis, id, yer);
   return neden
     ? { tur: "engel", yer, neden }
-    : { tur: "tasindi", durum: yerlestir(durum, id, yer), yer };
+    : { tur: "tasindi", durum: sabitle(yerlestir(durum, id, yer), [id], true), yer };
 }
 
-/** Ders tutulurken kendi satırındaki kutunun işareti. */
+/** Ders tutulurken kendi satırındaki saatin işareti. */
 export type Isaret = "kaynak" | "olur" | "takas" | "engel";
 
 const ISARETLER: Readonly<Record<Birakma["tur"], Isaret>> = {
@@ -67,5 +75,4 @@ const ISARETLER: Readonly<Record<Birakma["tur"], Isaret>> = {
   engel: "engel",
 };
 
-export const isaret = (durum: Durum, id: string, yer: Yer): Isaret =>
-  ISARETLER[birakmaSonucu(durum, id, yer).tur];
+export const isaret = (sonuc: Birakma): Isaret => ISARETLER[sonuc.tur];

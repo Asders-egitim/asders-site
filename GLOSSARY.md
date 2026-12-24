@@ -24,7 +24,8 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Canlı örnek (uygulama önizlemesi) | Ürün ana sayfasında ekran çerçevesinin içi: uygulamanın Program ekranının çalışan, yeniden yazılmış bir bölümü (`src/demo`, ADR 0009). |
 | Sahne                    | Canlı örnek, yanındaki ya da altındaki öğretmen PDF'i (telefon) ve çerçevelerin dışındaki sözler. |
 | Göz, kart                | Izgarada bir dersin konabildiği yer ve oradaki ders; örnekte her ders iki saatlik tek karttır. |
-| Neden çubuğu, havuz      | Uygulamadaki adlarıyla: ne yapılacağını ya da neden konamadığını yazan satır; yerleşmeyi bekleyen dersler. |
+| Durum yeri               | Önizlemenin şeridinde programın durumunu, uygun saatleri ya da neden konamadığını yazan yer; bildirim de orada çıkar. |
+| Dizilmeyen dersler       | Haftaya henüz konmamış dersler; ızgaranın altında durur, hafta dizilince kalkar.                           |
 | Dar ekran açılırı        | Telefonda uzun bir parçayı kapalı getiren oklu satır (paketin `Acilir` parçası); açıkken adı "gizle"; geniş ekranda yoktur. |
 | Durağan hâl              | Canlı örneğin betiği inmediyse ya da hata verdiyse sahnenin betiksiz hâli (`[data-duragan]`, `src/demo/bekci.js`). |
 | Koyu görünüm             | "Koyu renk" seçimi (`<html data-tema="koyu">`): site açık açılır, seçim tarayıcıda `asders-tema` anahtarında; kâğıt çerçevesi açık kalır. |

@@ -1,19 +1,22 @@
 ---
 // Çerçevenin içi: ASDers Çizelge'nin "Program" ekranının (Sınıf görünümü) canlı önizlemesi. Yerleşimi,
-// renkleri ve sözleri uygulamanınkidir (ADR 0009); çalışmayan düğme çizilmez, sekme sırası süstür. Sunucu
-// dizilmiş haftayı çizer (betiksiz hâl); betik haftayı boşaltır ve "Programı diz"i açar. Satır içi stil ve
-// betik yoktur (CSP): renk `data-renk` ile gelir.
+// renkleri ve sözleri uygulamanınkidir (ADR 0009). Burada çalışmayan parçalar soluktur, `aria-hidden` taşır ve
+// `data-sus` ile işaretlidir; dar çerçevede hiç çizilmez. Sunucu dizilmiş haftayı çizer (betiksiz hâl); betik
+// haftayı boşaltır ve "Programı diz"i açar. Satır içi stil ve betik yoktur (CSP): renk `data-renk` ile gelir.
 import { diz } from "../../demo/cekirdek/diz";
-import { bekleyenSaat } from "../../demo/cekirdek/kurallar";
+import { dizilmeyenSaat } from "../../demo/cekirdek/kurallar";
 import { BLOK, ornekHafta } from "../../demo/cekirdek/veri";
 import { demoTr as t } from "../../i18n/tr/cizelge/demo";
 import SahneIzgara from "./ana/SahneIzgara.astro";
 import SahneSimge from "./ana/SahneSimge.astro";
+import SahneSoru from "./ana/SahneSoru.astro";
 import "../../demo/cz-belirtec.css";
 import "../../demo/cz-kabuk.css";
 import "../../demo/cz-kutu.css";
 import "../../demo/cz-soz.css";
+import "../../demo/cz-dizilmeyen.css";
 import "../../demo/cz-izgara.css";
+import "../../demo/cz-olcu.css";
 import "../../demo/cz-isaret.css";
 
 const hafta = diz(ornekHafta);
@@ -21,75 +24,97 @@ if (!hafta) {
   throw new Error("örnek hafta dizilemiyor");
 }
 const u = t.uygulama;
-const saat = bekleyenSaat(ornekHafta);
-// Havuzda her sınıfın her dersi tek karttır; altındaki kâğıtlar haftadaki öbür saatleridir.
-const kartlar = [...new Map(ornekHafta.dersler.map((d) => [`${d.sinif.id}-${d.ogretmen.kod}`, d])).values()].map(
-  (d) => ({
-    ...d,
-    saat: BLOK * ornekHafta.dersler.filter((x) => x.sinif === d.sinif && x.ogretmen === d.ogretmen).length,
-  }),
-);
+const saat = dizilmeyenSaat(ornekHafta);
+// Dizilmeyen dersler sınıf sınıf durur; öğretmenin o sınıftaki bütün saatleri tek karttır.
+const kumeler = ornekHafta.siniflar.map((sinif) => {
+  const dersler = ornekHafta.dersler.filter((d) => d.sinif.id === sinif.id);
+  const ogretmenler = [...new Set(dersler.map((d) => d.ogretmen))].sort((a, b) => a.kod.localeCompare(b.kod, "tr"));
+  return {
+    sinif,
+    saat: BLOK * dersler.length,
+    kartlar: ogretmenler.map((o) => ({ ...o, saat: BLOK * dersler.filter((d) => d.ogretmen === o).length })),
+  };
+});
 ---
 <div class="cz-kap">
   <div class="cz">
     <div class="cz-ust">
-      <p class="cz-ad" aria-hidden="true">{u.ad}</p>
-      <ul class="cz-sekmeler" data-sekmeler aria-hidden="true">
-        {u.sekmeler.map(({ simge, ad }, i) => <li class:list={[{ "cz-acik": i === 0 }]}><SahneSimge ad={simge} />{ad}</li>)}
-      </ul>
+      <span class="cz-dugme cz-sus cz-orta" data-sus aria-hidden="true"><SahneSimge ad="dosya" />{u.dosya}<SahneSimge ad="asagi" /></span>
+      <span class="cz-program-adi" aria-hidden="true">{u.programAdi}</span>
       <button type="button" class="cz-dugme cz-geri" data-geri data-canli aria-label={u.geriAl} title={u.geriAl} disabled>
         <SahneSimge ad="geri" /><span>{u.geriAl}</span>
       </button>
+      <button type="button" class="cz-dugme cz-geri" data-ileri data-canli aria-label={u.ileriAl} title={u.ileriAl} disabled>
+        <SahneSimge ad="yeniden" /><span>{u.ileriAl}</span>
+      </button>
+      <span class="cz-dugme cz-sus cz-orta" data-sus aria-hidden="true"><SahneSimge ad="ayar" />{u.ayarlar}</span>
+      <ul class="cz-sekmeler" data-sekmeler aria-hidden="true">
+        {u.sekmeler.map(({ simge, ad }, i) => <li class:list={[{ "cz-acik": i === 0 }]} data-sus={i === 0 ? undefined : ""}><SahneSimge ad={simge} />{ad}</li>)}
+      </ul>
     </div>
     <div class="cz-serit">
+      <span class="cz-gorunum" aria-hidden="true">
+        <span class="cz-dugme cz-sus" data-sus><SahneSimge ad="ogretmenler" />{u.ogretmen}</span>
+        <span class="cz-dugme cz-basili"><SahneSimge ad="siniflar" />{u.sinif}</span>
+      </span>
+      <fieldset class="cz-gunler" aria-label={u.gunSecici} data-canli>
+        <button type="button" class="cz-dugme cz-simge" data-onceki aria-label={u.onceki.yarim} aria-disabled="true">
+          <SahneSimge ad="onceki" />
+        </button>
+        <b class="cz-dugme" data-aralik>{u.aralik(0, 2)}</b>
+        <button type="button" class="cz-dugme cz-simge" data-sonraki aria-label={u.sonraki.yarim}>
+          <SahneSimge ad="ileri" />
+        </button>
+      </fieldset>
       <button type="button" class="cz-dugme cz-ana" data-dugme data-canli>
         <SahneSimge ad="diz" />{u.diz}
       </button>
-      <p class="cz-bitti" data-duruk><SahneSimge ad="tamam" />{u.bitti}</p>
-      <p class="cz-bitti" data-bitti data-canli hidden><SahneSimge ad="tamam" />{u.bitti}</p>
-      <div class="cz-bildirim" data-bildirim data-tur="bilgi" hidden>
-        <SahneSimge ad="bilgi" />
-        <p data-bildirim-metni></p>
-        <button type="button" class="cz-dugme" data-bildirim-geri>{u.geriAl}</button>
-        <button type="button" class="cz-dugme cz-simge" data-bildirim-kapat aria-label={u.kapat}>
-          <SahneSimge ad="kapat" />
-        </button>
+      <div class="cz-durum">
+        <div class="cz-cubuk" data-cubuk data-tur="hazir">
+          <p data-duruk>{u.hazir}</p>
+          <p data-cubuk-metni data-canli>{u.dizilmedi(saat)}</p>
+          <button type="button" class="cz-dugme" data-sabitle hidden>{u.yerineSabitle}</button>
+          <span class="cz-dugme cz-sus cz-genis" data-sus data-cikar aria-hidden="true" hidden>{u.haftadanCikar}</span>
+          <span class="cz-dugme cz-sus cz-genis" data-sus data-duzenle aria-hidden="true" hidden>{u.dersiDuzenle}</span>
+          <button type="button" class="cz-dugme cz-vazgec" data-vazgec hidden>{u.vazgec}</button>
+        </div>
+        <div class="cz-bildirim" data-bildirim data-tur="bilgi" hidden>
+          <SahneSimge ad="bilgi" />
+          <p data-bildirim-metni></p>
+          <button type="button" class="cz-dugme" data-bildirim-eylem>{u.geriAl}</button>
+          <button type="button" class="cz-dugme cz-simge" data-bildirim-kapat aria-label={u.kapat}>
+            <SahneSimge ad="kapat" />
+          </button>
+        </div>
       </div>
+      <span class="cz-dugme cz-sus cz-bastan-diz" data-sus aria-hidden="true"><SahneSimge ad="bastan" />{u.bastanDiz}</span>
+      <span class="cz-dugme cz-sus cz-kurallar" data-sus aria-hidden="true"><SahneSimge ad="kurallar" />{u.kurallar}</span>
+      <span class="cz-dugme cz-sus cz-daha" data-sus aria-hidden="true"><SahneSimge ad="daha" />{u.dahaFazla}<SahneSimge ad="asagi" /></span>
     </div>
-    <div class="cz-cubuk" data-cubuk data-tur="sade">
-      <p data-duruk>{u.sonuc(saat)}</p>
-      <p data-cubuk-metni data-canli>{u.once}</p>
-      <button type="button" class="cz-dugme" data-vazgec hidden>{u.vazgec}</button>
-      <button type="button" class="cz-dugme" data-tamam hidden>{u.tamam}</button>
-      <button type="button" class="cz-dugme" data-cubuk-geri hidden>{u.geriAl}</button>
-    </div>
-    <fieldset class="cz-gunler" aria-label={u.gunSecici} data-canli>
-      <button type="button" class="cz-dugme cz-simge" data-onceki aria-label={u.onceki.yarim} aria-disabled="true">
-        <SahneSimge ad="onceki" />
-      </button>
-      <b data-aralik>{u.aralik(0, 2)}</b>
-      <button type="button" class="cz-dugme cz-simge" data-sonraki aria-label={u.sonraki.yarim}>
-        <SahneSimge ad="ileri" />
-      </button>
-      <button type="button" class="cz-dugme cz-uygun" data-uygun hidden><span><span class="cz-uygun-im" aria-hidden="true" />{t.eklenen.uygunYer} <b data-uygun-gunler></b></span></button>
-    </fieldset>
     <div class="cz-izgaralar" data-izgaralar>
       <SahneIzgara hafta={hafta} />
     </div>
     <p id="cz-klavye" class="as-gorunmez" data-canli>{t.okuyucu.klavye}</p>
     <div class="cz-havuz" data-havuz data-canli>
-      <p data-havuz-basi>{u.bekliyor(saat)}</p>
-      <ul data-bekleyen aria-label={u.havuzAdi}>
+      <p data-havuz-basi>{u.dizilmeyenler(saat)}</p>
+      <ul data-bekleyen aria-label={u.dizilmeyenAdi}>
         {
-          kartlar.map((d) => (
-            <li class="cz-havuz-kart" data-renk={d.ogretmen.renk}>
-              <b>{d.ogretmen.soyad}</b> {d.sinif.ad} <span>0/{d.saat}</span>
+          kumeler.map((k) => (
+            <li>
+              <p class="cz-havuz-sinif">
+                <span class="cz-havuz-im" data-renk={k.sinif.renk} aria-hidden="true" />{k.sinif.ad} <span>{k.saat}</span>
+              </p>
+              <ul>
+                {k.kartlar.map((o) => (
+                  <li class="cz-havuz-kart" data-renk={o.renk}><b>{o.kod}</b> <span>{k.sinif.ad}</span> <span>0/{o.saat}</span></li>
+                ))}
+              </ul>
             </li>
           ))
         }
-        <li class="cz-havuz-kalan" hidden></li>
       </ul>
     </div>
+    <SahneSoru />
     <div class="cz-hayalet" data-hayalet hidden></div>
   </div>
 </div>

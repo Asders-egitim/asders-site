@@ -47,6 +47,9 @@
   --cz-can-no: #fde4e2;
   /* Ders renginin üstündeki yazı iki temada aynıdır. */
   --cz-on-color: #1b1f24;
+  --cz-on-ink: #ffffff;
+  /* Soru açıkken çerçevenin üstüne inen perde. */
+  --cz-perde: rgb(16 24 40 / 0.45);
   --cz-golge: 0 4px 12px rgb(16 24 40 / 0.1), 0 12px 32px rgb(16 24 40 / 0.12);
 }
 
@@ -86,6 +89,7 @@
   --cz-can-ok: #224233;
   --cz-can-warn: #443a23;
   --cz-can-no: #3f2728;
+  --cz-perde: rgb(0 0 0 / 0.6);
   --cz-golge: 0 4px 12px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.6);
 }
 

@@ -2,7 +2,6 @@
 // (`--cz-gun`, kap sorgusu); betik yalnız okur, günleri gösterir ve sayfayı çevirir.
 import { demoTr } from "../i18n/tr/cizelge/demo";
 import { gunGorunur, ortulu, parca, type Sahne, yaz } from "./sahne";
-import { uygunGunler, uygunGunleriYaz } from "./uygun";
 
 const GUN_SAYISI = 6;
 
@@ -50,7 +49,6 @@ export function gunuGoster(sahne: Sahne, gun: number): void {
   oklariYaz(sahne);
   gunleriGoster(sahne);
   duragiTasi(sahne);
-  uygunGunleriYaz(sahne);
 }
 
 /** Oklar: bir sayfa geri (-1) ya da ileri (1). Çevrilecek sayfa yoksa false. */
@@ -63,26 +61,14 @@ export function sayfaCevir(sahne: Sahne, yon: -1 | 1): boolean {
   return true;
 }
 
-/** Elde duran dersin konabileceği sıradaki günü açar; ileride yoksa haftanın başındakini. */
-export function uygunGuneGec(sahne: Sahne): boolean {
-  const gunler = uygunGunler(sahne);
-  const hedef = gunler.find((g) => g.gun > sahne.ilkGun) ?? gunler[0];
-  if (!hedef) {
-    return false;
-  }
-  gunuGoster(sahne, hedef.gun);
-  return true;
-}
-
 /** Çerçevenin genişliği değişince görünüm yeniden seçilir; görünen ilk gün ekranda kalır. */
-export function gorunumuIzle(sahne: Sahne, degisti: () => void): void {
+export function gorunumuIzle(sahne: Sahne): void {
   const bak = (): void => {
     const adet = Number(getComputedStyle(sahne.ekran).getPropertyValue("--cz-gun")) || 3;
     if (adet !== sahne.gunAdedi) {
       sahne.gunAdedi = adet;
       gunuGoster(sahne, sahne.ilkGun);
     }
-    degisti();
   };
   new ResizeObserver(bak).observe(sahne.ekran);
   gunuGoster(sahne, 0);

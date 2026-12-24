@@ -1,7 +1,7 @@
 // DOM kenarının ortak durumu: ögeleri bulur, gözleri yerleriyle eşler.
 import type { Kip } from "../i18n/tr/cizelge/demo";
 import { type Gecmis, gecmisKur } from "./cekirdek/gecmis";
-import type { Durum, Yer } from "./cekirdek/tipler";
+import type { Ders, Durum, Yer } from "./cekirdek/tipler";
 import type { HaftaIzleyici } from "./telefon";
 
 /** Izgaranın bir gözü: bir ders saati. İki saatlik ders ilk saatinin gözündedir, ikincisininkini örter. */
@@ -22,22 +22,21 @@ export interface Sahne {
   /** Elde tutulan ders ve üstünde durulan göz. */
   tutulan: string | null;
   hedef: Goz | null;
-  /** Dokunmada yer değiştirmesi sorulan göz: ikinci dokunuş değiştirir. */
-  soruldu: Goz | null;
+  /** Basılan sabitlenmiş ders: elde değildir, şeritte "Sabitlemeyi kaldır" durur. */
+  secili: string | null;
+  /** Yer değiştirme sorusuna "Yer değiştir" denince yapılacak iş; soru kapalıyken null. */
+  evetse: (() => void) | null;
   /** Dersin alındığı andaki ilk görünen gün: vazgeçince oraya dönülür. */
   tutulanGun: number;
   /** İşaretçiyle sürükleme sürüyor. */
   surukleniyor: boolean;
-  /** Dizmenin sonucu çubukta duruyor ("Tamam" denene ya da hafta değişene dek). */
-  sonucta: boolean;
   /** Izgarada görünen ilk gün ve kaç gün göründüğü (haftada 6, yarım haftada 3, "Gün"de 1). */
   ilkGun: number;
   gunAdedi: number;
   /** Okurun son kullandığı yol. */
   kip: Kip;
-  /** Bildirimin ve reddin süre sayaçları. */
+  /** Bildirimin süre sayacı. */
   bildirimSayaci: number;
-  retSayaci: number;
 }
 
 /** Sahnedeki ögelerin veri nitelikleri ("data-…"). */
@@ -45,27 +44,29 @@ export type Parca =
   | "bastan"
   | "bekleyen"
   | "bildirim"
-  | "bildirim-geri"
+  | "bildirim-eylem"
   | "bildirim-kapat"
   | "bildirim-metni"
-  | "bitti"
+  | "cikar"
   | "cubuk"
-  | "cubuk-geri"
   | "cubuk-metni"
   | "aralik"
   | "dugme"
   | "durum"
+  | "duzenle"
   | "geri"
   | "havuz"
   | "havuz-basi"
   | "hayalet"
+  | "ileri"
   | "izgaralar"
   | "onceki"
-  | "sekmeler"
+  | "sabitle"
   | "sonraki"
-  | "tamam"
-  | "uygun"
-  | "uygun-gunler"
+  | "soru"
+  | "soru-evet"
+  | "soru-hayir"
+  | "soru-metni"
   | "vazgec"
   | "yonerge";
 
@@ -106,20 +107,23 @@ export function sahneKur(kok: HTMLElement, durum: Durum, izle: HaftaIzleyici): S
     gecmis: gecmisKur(durum),
     tutulan: null,
     hedef: null,
-    soruldu: null,
+    secili: null,
+    evetse: null,
     tutulanGun: 0,
     surukleniyor: false,
-    sonucta: false,
     ilkGun: 0,
     gunAdedi: 3,
     kip: window.matchMedia("(pointer: coarse)").matches ? "dokunma" : "fare",
     bildirimSayaci: 0,
-    retSayaci: 0,
   };
 }
 
 export const dizildiMi = (sahne: Sahne): boolean =>
   sahne.gecmis.simdi.dersler.some((d) => d.yer !== null);
+
+/** Basılan sabitlenmiş ders. */
+export const secilenDers = ({ secili, gecmis }: Sahne): Ders | undefined =>
+  gecmis.simdi.dersler.find((d) => d.id === secili);
 
 export const gunGorunur = ({ ilkGun, gunAdedi }: Sahne, gun: number): boolean =>
   gun >= ilkGun && gun < ilkGun + gunAdedi;
@@ -133,6 +137,13 @@ export const darMi = ({ ekran }: Sahne): boolean => ekran.clientWidth < DAR;
 
 export const gozBul = (sahne: Sahne, sinif: string, yer: Yer): Goz | undefined =>
   sahne.gozler.find((g) => g.sinif === sinif && g.yer.gun === yer.gun && g.yer.saat === yer.saat);
+
+/** Izgaranın tek Tab durağı bu göz olur. */
+export function durakYap(sahne: Sahne, goz: Goz | undefined): void {
+  for (const g of goz ? sahne.gozler : []) {
+    g.oge.tabIndex = g === goz ? 0 : -1;
+  }
+}
 
 export function ogeninGozu(sahne: Sahne, hedef: EventTarget | null): Goz | undefined {
   const oge = (hedef as Element | null)?.closest?.("td[data-saat]");
