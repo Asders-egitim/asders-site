@@ -2,7 +2,7 @@
 // parametredir; yerleşimler yapılandırmadan verir. Genel satır her sayfada aynıdır; ürün satırı yalnız ürün
 // sayfalarında basılır (rehber kökte, genel sayfadır). Satır başına dar ekranda en çok üç genel bağlantı.
 import { ceviri } from "../i18n";
-import { cizelge, type Dil, site } from "../lib/site";
+import { cizelge, type Dil, eposta, site } from "../lib/site";
 
 export interface Baglanti {
   ad: string;
@@ -47,10 +47,10 @@ const urunBaglari = (dil: Dil): Baglanti[] => {
 };
 
 /**
- * Ürün satırı: ad, dört bağlantı ve uygulamayı açan düğme. Ürün ana sayfasında düğme ikincildir (ilk ekranın
- * kendi birincil düğmesi var), öbür ürün sayfalarında birincil. `yol` dil önekinden sonraki yoldur.
+ * Ürün satırı: ad, dört bağlantı ve uygulamayı açan düğme. Düğme her sayfada çerçevelidir (ikincil): dolu olan,
+ * sayfanın kendi ana eylemidir.
  */
-export function urunSatiri(dil: Dil, yol: string) {
+export function urunSatiri(dil: Dil) {
   return {
     ad: cizelge.ad,
     adHref: `/${dil}/cizelge/`,
@@ -58,7 +58,7 @@ export function urunSatiri(dil: Dil, yol: string) {
     eylem: {
       ad: ceviri(dil).cizelge.eylem.tarayicidaAc,
       href: cizelge.uygulama,
-      tur: yol === "cizelge/" ? ("ikincil" as const) : ("birincil" as const),
+      tur: "ikincil" as const,
     },
   };
 }
@@ -79,9 +79,13 @@ function urunSutunu(dil: Dil, acik: boolean): Sutun {
   };
 }
 
-/** Tek alt bilgi: ürün sütunu, ASDers sütunu ve ürün açıkken rehber. */
+/**
+ * Tek alt bilgi, üç sütun: ürün bağlantıları, ASDers (ürün açıkken rehberle) ve e-posta. E-posta sağ üstte durur:
+ * iletişim öne çıkar (styles/genel.css).
+ */
 export function altBilgiSutunlari(dil: Dil, acik: boolean): Sutun[] {
   const t = ceviri(dil);
+  const rehber = acik ? [bag(dil, t.altBilgi.rehberBagi, "rehber/")] : [];
   const asders = {
     baslik: t.altBilgi.marka,
     baglantilar: [
@@ -89,11 +93,12 @@ export function altBilgiSutunlari(dil: Dil, acik: boolean): Sutun[] {
       bag(dil, t.gezinti.iletisim, "iletisim/"),
       bag(dil, t.altBilgi.kunye, "kunye/"),
       bag(dil, t.altBilgi.gizlilik, "gizlilik/"),
+      ...rehber,
     ],
   };
-  const rehber = {
-    baslik: t.altBilgi.rehber,
-    baglantilar: [bag(dil, t.altBilgi.rehberBagi, "rehber/")],
+  const yazin = {
+    baslik: t.iletisim.eposta,
+    baglantilar: [{ ad: eposta, href: `mailto:${eposta}` }],
   };
-  return [urunSutunu(dil, acik), asders, ...(acik ? [rehber] : [])];
+  return [urunSutunu(dil, acik), asders, yazin];
 }

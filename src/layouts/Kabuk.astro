@@ -15,7 +15,7 @@ import type { ImageMetadata } from "astro";
 import Seo from "../components/Seo.astro";
 import { ceviri } from "../i18n";
 import type { SayfaOzellikleri } from "../lib/seo";
-import { cizelgeAcik, type Dil, eposta, site } from "../lib/site";
+import { cizelgeAcik, type Dil, site } from "../lib/site";
 import { altBilgiSutunlari } from "./gezinti";
 import "../styles/genel.css";
 
@@ -62,7 +62,7 @@ const fontlar = [serifYolu, serifTurkceYolu, serifKalinYolu, sansYolu, sansTurkc
     >
       <TemaDugmesi slot="tema" />
       <Fragment slot="imza">
-        {t.altBilgi.imza}<br /><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
+        {t.altBilgi.imza}
         {urun && <span class="imza-satiri">{t.altBilgi.eskiAd}</span>}
       </Fragment>
     </AltBilgi>
