@@ -5,7 +5,7 @@ import type { Sozler } from "../tr";
 const mesajNereye: Sozler["sayfalar"]["mesajNereye"] = {
   baslik: "Wohin geht Ihre Nachricht?",
   metin:
-    "Ihre Nachricht kommt in unserem Postfach an. Die Website speichert keine weitere Kopie. Website, Bot-Prüfung und Zustellung der E-Mail laufen über Dienste von Cloudflare. Cloudflare ist ein Unternehmen aus den USA: Ihr Text, Ihre Internetadresse (IP) und Ihre Browserdaten können über Computer im Ausland laufen. Auch der Anbieter unseres Postfachs kann seine Computer im Ausland haben. Cloudflare speichert Anfragen eine Zeit lang, zum Beispiel Seite und Browser.",
+    "Ihre Nachricht kommt in unserem Postfach an. Die Website speichert keine weitere Kopie. Website, Bot-Prüfung und Zustellung der E-Mail laufen über Dienste von Cloudflare. Cloudflare ist ein Unternehmen aus den USA: Ihr Text, Ihre Internetadresse (IP) und Ihre Browserdaten können über Server außerhalb der Türkei laufen. Auch die Server unseres E-Mail-Anbieters können außerhalb der Türkei stehen. Cloudflare speichert eine Zeit lang Angaben zu den Anfragen, zum Beispiel zur Seite und zum Browser.",
 };
 
 export const sayfalar: Sozler["sayfalar"] = {
@@ -19,14 +19,18 @@ export const sayfalar: Sozler["sayfalar"] = {
     sunanDeger: "ASDers: Adem Semiz und Alparslan Semiz",
     ulke: "Land",
     eposta: "E-Mail",
-    not: "ASDers ist eine Marke von Adem Semiz und Alparslan Semiz. Der Name verbindet die Initialen der Gründer mit „ders“, dem türkischen Wort für Unterricht. Alparslan Semiz beantwortet Ihre Nachricht. Auch bei Fragen zu Rechnung und Zahlung schreiben Sie an die E-Mail-Adresse unten.",
+    not: "ASDers ist eine Marke von Adem Semiz und Alparslan Semiz. Der Name verbindet die Initialen der Gründer mit „ders“, dem türkischen Wort für Unterricht. Alparslan Semiz beantwortet Ihre Nachricht. Auch Fragen zu Rechnung und Zahlung können Sie an die E-Mail-Adresse unten senden.",
     ayrintiBasligi: "Angaben",
     ulasBaslik: "So erreichen Sie uns",
     ulasDugme: "Zum Formular",
     ilgiliBaslik: "Weitere Seiten",
     ilgili: [
       { ad: "Über uns", yol: "#biz", soz: "Wer hinter ASDers steht." },
-      { ad: "Datenschutz", yol: "gizlilik/", soz: "Wohin Formular und E-Mail gehen." },
+      {
+        ad: "Datenschutz",
+        yol: "gizlilik/",
+        soz: "Wohin Ihre Angaben aus Formular und E-Mail gehen.",
+      },
       { ad: "Kontakt", yol: "iletisim/", soz: "Stellen Sie Ihre Frage." },
     ],
   },
@@ -38,33 +42,33 @@ export const sayfalar: Sozler["sayfalar"] = {
     bolumlerBasligi: "Abschnitte",
     soru: "Bei Fragen:",
     baslik: "Datenschutz",
-    ozet: "Wir zählen Ihre Besuche nicht und legen keine Cookies (kleine Dateien) auf Ihrem Computer ab. Uns erreicht nur, was Sie selbst senden: per Formular oder per E-Mail. Ihre Wahl „Hell“ oder „Dunkel“ bleibt in Ihrem Browser; sie ist kein Cookie und erreicht uns nicht.",
+    ozet: "Wir zählen Ihre Besuche nicht und legen keine Cookies (kleine Dateien) auf Ihrem Computer ab. Uns erreicht nur, was Sie selbst senden: per Formular oder per E-Mail. Ihre Auswahl („Hell“ oder „Dunkel“) wird nur in Ihrem Browser gespeichert; sie ist kein Cookie und erreicht uns nicht.",
     bolumler: [
       {
         baslik: "Wenn Sie das Formular oder eine E-Mail senden",
         metin:
-          "Uns erreicht, was Sie ins Formular schreiben: Ihr Name, auf Wunsch Ihre Einrichtung, Ihre E-Mail-Adresse oder Telefonnummer und Ihre Nachricht. Bei einer E-Mail erreichen uns Ihre Adresse und Ihr Text. Wir verwenden das, um Ihnen zu antworten. Wir verkaufen es nicht und nutzen es nicht für Werbung.",
+          "Uns erreicht, was Sie ins Formular schreiben: Ihr Name, Ihre Einrichtung (falls angegeben), Ihre E-Mail-Adresse oder Telefonnummer und Ihre Nachricht. Bei einer E-Mail erreichen uns Ihre Adresse und Ihr Text. Diese Angaben verwenden wir, um Ihnen zu antworten. Wir verkaufen sie nicht und nutzen sie nicht für Werbung.",
       },
       mesajNereye,
       {
         baslik: "Bot-Prüfung",
         metin:
-          "Damit keine Bots das Formular ausfüllen, verwenden wir Cloudflare Turnstile. Die Prüfung beginnt, wenn Sie auf der Seite Kontakt das Formular berühren, anklicken oder in ein Feld wechseln. Anhand Ihrer Internetadresse und Ihrer Browserdaten versucht sie zu erkennen, ob Sie ein Bot sind. Ihre Internetadresse dient außerdem kurz dazu, viele Sendungen hintereinander zu stoppen.",
+          "Damit keine Bots das Formular ausfüllen, verwenden wir Cloudflare Turnstile. Die Prüfung beginnt, wenn Sie auf der Seite Kontakt das Formular berühren, anklicken oder in ein Feld wechseln. Anhand Ihrer Internetadresse und Ihrer Browserdaten versucht sie zu erkennen, ob Sie ein Bot sind. Außerdem wird Ihre Internetadresse kurz geprüft, damit niemand viele Nachrichten hintereinander senden kann.",
       },
       {
         baslik: "Auskunft, Korrektur, Löschung",
         metin:
-          "Sie können fragen, welche Daten wir von Ihnen haben, und sie korrigieren oder löschen lassen: Schreiben Sie an {eposta}. Wenn Sie die Löschung wünschen, löschen wir. Ausgenommen sind Rechnungen und Lizenzdaten, die wir aufbewahren müssen.",
+          "Sie können fragen, welche Daten wir von Ihnen haben, und sie korrigieren oder löschen lassen: Schreiben Sie an {eposta}. Auf Ihren Wunsch löschen wir die Daten. Ausgenommen sind Rechnungen und Lizenzdaten, die wir aufbewahren müssen.",
       },
       {
         baslik: "ASDers Çizelge",
         metin:
-          "Diese Seite beschreibt heute nur diese Website und ihr Formular. Wenn ASDers Çizelge erscheint, ergänzen wir hier die Angaben dazu.",
+          "Diese Seite beschreibt derzeit nur diese Website und ihr Formular. Wenn ASDers Çizelge erscheint, ergänzen wir hier die Angaben dazu.",
       },
       {
-        baslik: "Wen können Sie fragen?",
+        baslik: "Wer ist verantwortlich?",
         metin:
-          "Für diese Daten ist ASDers (Adem Semiz und Alparslan Semiz) verantwortlich. Schreiben Sie mit Ihren Fragen an {eposta}.",
+          "Für diese Daten ist ASDers (Adem Semiz und Alparslan Semiz) verantwortlich. Richten Sie Ihre Fragen an {eposta}.",
       },
     ],
     tarih: "Zuletzt haben wir diese Seite im Dezember 2026 geändert.",
@@ -75,7 +79,7 @@ export const sayfalar: Sozler["sayfalar"] = {
       "Unter dieser Adresse gibt es keine Seite. Der Link ist vielleicht alt oder die Adresse unvollständig. Gehen Sie zur Startseite oder schreiben Sie uns.",
     baslik: "Seite nicht gefunden",
     metin: "Vielleicht ist der Link alt oder die Adresse unvollständig.",
-    urun: "Sie suchen ASDers Çizelge? Sehen Sie auf der Startseite unter Produkte nach.",
+    urun: "Sie suchen ASDers Çizelge? Sehen Sie auf der Startseite unter „Produkte“ nach.",
     sayfalarBaslik: "Seiten dieser Website",
     sayfalar: [
       { ad: "Über uns", yol: "#biz", soz: "Wer hinter ASDers steht." },

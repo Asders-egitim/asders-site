@@ -46,7 +46,7 @@ describe.each(["en", "de"] as const)("%s sözleri", (dil) => {
   it("Türkçe söz sızmaz: ürün ve kişi adlarından başka Türkçe harf ve çevrilmemiş söz yok", () => {
     const trSoz = new Map(tr);
     for (const [yol, soz] of agac) {
-      expect(soz.replaceAll("Çizelge", ""), yol).not.toMatch(kural.turkce);
+      expect(soz.replace(/Çizelge|Türkiye/g, ""), yol).not.toMatch(kural.turkce);
       if (/\.yol$|dilAdi/.test(yol) && !yol.includes("serit")) continue;
       if (!AYNI.includes(soz) && !(dil === "de" && soz === "Telefon")) {
         expect(soz, yol).not.toBe(trSoz.get(yol));

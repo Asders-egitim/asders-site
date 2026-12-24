@@ -98,6 +98,28 @@ for (const yol of YABANCI_SAYFALAR) {
   });
 }
 
+for (const dil of ["en", "de"]) {
+  test(`${dil} 320 ve 360: tanıtım %9 geniş yazıyla da en çok iki satır; şeridin iki düğmesi yan yana`, async ({
+    page,
+  }) => {
+    for (const width of [320, 360]) {
+      await page.setViewportSize({ width, height: 740 });
+      await page.goto(`/${dil}/`);
+      await page.evaluate(() => document.fonts.ready);
+      const dugme = page.locator(".as-serit__secici button:visible");
+      const ustler = await dugme.evaluateAll((d) => d.map((e) => e.getBoundingClientRect().top));
+      expect(new Set(ustler).size, `${width}`).toBe(1);
+      const satir = await page.locator("main h1").evaluate((h) => {
+        const stil = new CSSStyleSheet();
+        stil.replaceSync("h1 { letter-spacing: 0.045em !important; }");
+        document.adoptedStyleSheets.push(stil);
+        return h.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(h).lineHeight);
+      });
+      expect(Math.round(satir), `${width}`).toBeLessThanOrEqual(2);
+    }
+  });
+}
+
 test("dil değiştirici aynı sayfanın karşılığına gider; açık dil işaretli; karşılığı olmayanda yok", async ({
   page,
 }) => {
@@ -215,19 +237,19 @@ const FORM = {
     yol: "/en/contact/",
     haber: "Subject: Release of ASDers Çizelge",
     bos: "Enter your name.",
-    tamam: "Thank you, we have received your message.",
+    tamam: "Thank you. We have received your message.",
     ozet: "Fields missing or incorrect: 3.",
-    uyari: "The bot check did not open",
+    uyari: "The bot check did not load",
     eylem: "Notify me",
   },
   de: {
     yol: "/de/kontakt/",
-    haber: "Betreff: Start von ASDers Çizelge",
+    haber: "Betreff: Veröffentlichung von ASDers Çizelge",
     bos: "Geben Sie Ihren Namen ein.",
     tamam: "Vielen Dank, Ihre Nachricht ist angekommen.",
-    ozet: "Fehlende oder falsche Felder: 3.",
-    uyari: "Die Bot-Prüfung hat sich nicht geöffnet",
-    eylem: "Benachrichtigen",
+    ozet: "Leere oder falsch ausgefüllte Felder: 3.",
+    uyari: "Die Bot-Prüfung konnte nicht geladen werden",
+    eylem: "Info zum Start",
   },
 } as const;
 

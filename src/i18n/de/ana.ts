@@ -2,17 +2,17 @@
 import type { Sozler } from "../tr";
 
 export const ana: Sozler["ana"] = {
-  seoBaslik: "Software für Schulen und Nachhilfeschulen",
+  seoBaslik: "Software für Schulen und Nachhilfeinstitute",
   seoAciklama:
-    "ASDers entwickelt Software für Schulen und Nachhilfeschulen. Das erste Produkt, ASDers Çizelge, erstellt den Stundenplan. Probieren Sie das Beispiel aus.",
-  tanitim: "ASDers entwickelt Software für Schulen und Nachhilfeschulen.",
+    "ASDers entwickelt Software für Schulen und Nachhilfeinstitute. Das erste Produkt, ASDers Çizelge, erstellt den Stundenplan. Probieren Sie das Beispiel aus.",
+  tanitim: "ASDers entwickelt Software für Schulen und Nachhilfeinstitute.",
   urunler: {
     baslik: "Produkte",
-    tanim: "Stundenplan für die Woche",
+    tanim: "Wochenstundenplan",
     kapali: "Noch nicht veröffentlicht.",
     dugmeTani: "Çizelge kennenlernen",
-    dugmeHaber: "Benachrichtigen",
-    sirada: "In Arbeit",
+    dugmeHaber: "Info zum Start",
+    sirada: "Als Nächstes",
     durum: "In Entwicklung",
     hazirlanan: ["App für digitale Tafeln", "Aufgaben-Werkstatt"],
     serit: {

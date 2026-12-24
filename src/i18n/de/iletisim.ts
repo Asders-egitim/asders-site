@@ -24,16 +24,20 @@ export const iletisim: Sozler["iletisim"] = {
       "Zur App für digitale Tafeln und zur Aufgaben-Werkstatt nennen wir noch keine Einzelheiten und keinen Termin. Wenn Sie so etwas brauchen, schreiben Sie uns.",
   },
   acilinca: {
-    baslik: "Wie wird ASDers Çizelge?",
+    baslik: "Was erwartet Sie bei ASDers Çizelge?",
     metin: [
-      "Es ist noch nicht veröffentlicht. Es läuft am Computer: unter Windows installiert oder in einem Browser wie Chrome oder Edge. Es öffnet sich auch im Browser des Smartphones, ist aber nicht für kleine Bildschirme gemacht.",
-      "Nach dem Start können Sie es 7 Tage testen. Die Testzeit beginnt an dem Tag, an dem Sie Ihre eigenen Daten eingeben. Sie brauchen kein Konto und keine Karte. Danach brauchen Sie eine kostenpflichtige Lizenz für ein Jahr.",
+      "Das Programm ist noch nicht veröffentlicht. Es läuft am Computer: unter Windows installiert oder in einem Browser wie Chrome oder Edge. Es öffnet sich auch im Browser des Smartphones, ist aber nicht für kleine Bildschirme gemacht.",
+      "Nach der Veröffentlichung können Sie es 7 Tage testen. Die Testzeit beginnt an dem Tag, an dem Sie zum ersten Mal eigene Daten eingeben. Sie brauchen kein Konto und keine Zahlungskarte. Danach brauchen Sie eine kostenpflichtige Jahreslizenz.",
     ],
   },
-  nereyeBag: "Zur Seite Datenschutz",
+  nereyeBag: "Zur Datenschutzseite",
   betiksiz: {
     baslik: "Das gehört in Ihre E-Mail:",
-    maddeler: ["Ihr Name", "Der Name Ihrer Einrichtung (optional)", "Ihre Frage"],
+    maddeler: [
+      "Ihr Name",
+      "Der Name Ihrer Einrichtung (optional)",
+      "Ihre Frage; für eine Lizenz auch die Zahl der Lehrkräfte, Standorte und Computer",
+    ],
     baglanti: "E-Mail mit Betreff öffnen",
   },
   eposta: "E-Mail",
@@ -41,11 +45,11 @@ export const iletisim: Sozler["iletisim"] = {
   whatsapp: "WhatsApp",
   form: {
     konuAdi: "Betreff",
-    haberKonusu: "Start von ASDers Çizelge",
+    haberKonusu: "Veröffentlichung von ASDers Çizelge",
     ad: "Ihr Name",
     kurum: "Name Ihrer Einrichtung (optional)",
     adres: "Ihre E-Mail-Adresse oder Telefonnummer",
-    adresYardim: "An diese Adresse oder Nummer schicken wir die Antwort.",
+    adresYardim: "Über diese Adresse oder Nummer antworten wir Ihnen.",
     mesaj: "Ihre Nachricht",
     mesajIstegeBagli: "Ihre Nachricht (optional)",
     sinir: "Mehr als 5000 Zeichen sind nicht möglich.",
@@ -56,27 +60,27 @@ export const iletisim: Sozler["iletisim"] = {
     gonderiliyor: "Wird gesendet",
     denetimBekleniyor: "Die Bot-Prüfung wird vorbereitet…",
     denetimTamamlanmadi:
-      "Die Bot-Prüfung ist nicht abgeschlossen. Kreuzen Sie das Kästchen oben an und senden Sie noch einmal.",
-    robotYeri: "Hier öffnet sich die Bot-Prüfung.",
-    ozet: "Fehlende oder falsche Felder: {sayi}.",
+      "Die Bot-Prüfung ist nicht abgeschlossen. Kreuzen Sie das Kästchen oben an und klicken Sie noch einmal auf „Senden“.",
+    robotYeri: "Hier erscheint die Bot-Prüfung.",
+    ozet: "Leere oder falsch ausgefüllte Felder: {sayi}.",
     tesekkur:
-      "Vielen Dank, Ihre Nachricht ist angekommen. Wir antworten an die E-Mail-Adresse oder Telefonnummer, die Sie angegeben haben.",
+      "Vielen Dank, Ihre Nachricht ist angekommen. Wir antworten Ihnen über die angegebene E-Mail-Adresse oder Telefonnummer.",
     yedekYol: "Statt des Formulars können Sie auch eine E-Mail schreiben:",
     balKovasi: "Dieses Feld leer lassen",
-    epostaKonusu: "Über ASDers",
+    epostaKonusu: "Anfrage zu ASDers",
     jsGerekli:
-      "Das Formular lässt sich nicht senden, weil in Ihrem Browser JavaScript ausgeschaltet ist, eine Einstellung, die diese Seite braucht. Schreiben Sie an {eposta}.",
+      "Das Formular lässt sich nicht senden, weil JavaScript in Ihrem Browser ausgeschaltet ist. Diese Seite braucht JavaScript. Schreiben Sie an {eposta}.",
     hata: {
       ad: "Geben Sie Ihren Namen ein.",
       iletisimBos: "Geben Sie eine E-Mail-Adresse oder Telefonnummer ein, damit wir Sie erreichen.",
       iletisimYanlis:
-        "Diese E-Mail-Adresse oder Telefonnummer scheint unvollständig. Schreiben Sie die E-Mail-Adresse wie ad@example.com, die Telefonnummer mit Ländervorwahl.",
+        "Diese E-Mail-Adresse oder Telefonnummer scheint unvollständig. Schreiben Sie die E-Mail-Adresse wie name@example.com, die Telefonnummer mit Ländervorwahl.",
       mesaj: "Schreiben Sie Ihre Frage in ein, zwei Sätzen.",
       uzun: "Ihre Nachricht ist zu lang. Kürzen Sie sie auf höchstens {sinir} Zeichen.",
       dogrulama:
         "Die Bot-Prüfung ist fehlgeschlagen. Ihre Nachricht wurde nicht gesendet. Klicken Sie noch einmal auf „Senden“.",
       dogrulamaAcilmadi:
-        "Die Bot-Prüfung hat sich nicht geöffnet, deshalb lässt sich das Formular nicht senden. Schreiben Sie an {eposta}.",
+        "Die Bot-Prüfung konnte nicht geladen werden, deshalb lässt sich das Formular nicht senden. Schreiben Sie an {eposta}.",
       gitmedi:
         "Ihre Nachricht konnte nicht gesendet werden. Prüfen Sie Ihre Internetverbindung und klicken Sie noch einmal auf „Senden“.",
       gitmediEposta: "Wenn es weiter nicht klappt, schreiben Sie an {eposta}.",

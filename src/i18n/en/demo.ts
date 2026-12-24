@@ -9,7 +9,7 @@ const site: Demo["site"] = {
   ornek: "Pick a lesson.",
   ornekSonu: "Nothing is saved.",
   ornekDurgun: "A sample weekly timetable.",
-  isaretlerBaslik: "Symbols",
+  isaretlerBaslik: "Key",
   isaretler: [
     { im: "olur", simge: "●", metin: "Fits" },
     { im: "takas", simge: "⇄", metin: "Swaps" },
@@ -53,12 +53,12 @@ const okuyucu: Demo["okuyucu"] = {
     return sonuc ? `${ad}, ${sonuc}` : ad;
   },
   tablo: (ilk, son) =>
-    `Weekly timetable of three classes; showing ${gunAraligi(takvim.gunler, ilk, son)}`,
+    `Weekly timetable for three classes; showing ${gunAraligi(takvim.gunler, ilk, son)}`,
   klavye:
-    "Move with the arrow keys; Page Up and Page Down change the day. T picks up a lesson, Enter drops it, Esc cancels, Ctrl+Z undoes. While you hold a lesson, up and down change the day; Ctrl with left or right goes to a free hour.",
+    "Move with the arrow keys; Page Up and Page Down change the day. T picks up a lesson, Enter drops it, Esc cancels, Ctrl+Z undoes. While you hold a lesson, the up and down arrows change the day; Ctrl with the left or right arrow goes to a free hour.",
   dizildi: (saat) => `Timetable done, ${saat} lesson hours placed.`,
   alindi: (ders, { yerler, yerYok, klavye }) =>
-    `${ders.ogretmen.ad} picked up. ${yerler.length > 0 ? `Fits: ${uygunSaatler(yerler)}` : yerYok}.${klavye ? " Ctrl with left or right goes to a free hour." : ""}`,
+    `${ders.ogretmen.ad} picked up. ${yerler.length > 0 ? `Fits: ${uygunSaatler(yerler)}` : yerYok}.${klavye ? " Ctrl with the left or right arrow goes to a free hour." : ""}`,
   sonuc: { olur: "fits", takas: "swaps" },
   konamaz,
   diziliyor: "Laying out.",

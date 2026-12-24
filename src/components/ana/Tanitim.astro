@@ -63,6 +63,17 @@ interface Props {
     }
   }
 
+  /* 320 px'te İngilizce ve Almanca da iki satır (%9 geniş yazıyla). */
+  @container sayfa (max-width: 351px) {
+    h1:lang(en) {
+      font-size: min(1.125rem, (100cqw - 2rem) / 6.6);
+    }
+
+    h1:lang(de) {
+      font-size: min(1.0625rem, (100cqw - 2rem) / var(--uzun-sozcuk));
+    }
+  }
+
   /* Alçak telefon: üç sınıf satırı ilk ekranda kalsın (styles/sahne-olcu.css). */
   @media (max-height: 47rem) {
     @container sayfa (max-width: 42.99rem) {

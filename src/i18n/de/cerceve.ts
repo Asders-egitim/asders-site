@@ -5,7 +5,7 @@ export const cerceve: Sozler["cerceve"] = {
   dilAdi: "Deutsch",
   atla: "Zum Inhalt",
   anaSayfaBagi: "Startseite",
-  tema: { ad: "Farben der Seite", acik: "Hell", koyu: "Dunkel" },
+  tema: { ad: "Darstellung", acik: "Hell", koyu: "Dunkel" },
   dilSecimi: { ust: "Sprache", alt: "Sprache wählen" },
   gezinti: {
     etiket: "Hauptnavigation",
@@ -15,15 +15,15 @@ export const cerceve: Sozler["cerceve"] = {
   },
   altBilgi: {
     etiket: "Fußbereich",
-    imza: "ASDers entwickelt Software für Schulen und Nachhilfeschulen.",
+    imza: "ASDers entwickelt Software für Schulen und Nachhilfeinstitute.",
     urunler: "Produkte",
-    urunSozu: "ASDers Çizelge: Stundenplan für die Woche",
+    urunSozu: "ASDers Çizelge: Software für Stundenpläne",
     marka: "ASDers",
     kunye: "Impressum",
     gizlilik: "Datenschutz",
   },
   ogAlt:
-    "Der Name ASDers, darunter die Zeilen „Software für Schulen und Nachhilfeschulen.“ und „Erstes Produkt: ASDers Çizelge, Stundenplan für die Woche“",
+    "Der Name ASDers, darunter die Zeilen „Software für Schulen und Nachhilfeinstitute.“ und „Erstes Produkt: ASDers Çizelge, Software für Stundenpläne“",
   semaAciklama:
-    "Eine Marke, die Bildungssoftware für Schulen und Nachhilfeschulen entwickelt. Gegründet von Adem Semiz und Alparslan Semiz. Das erste Produkt ist ASDers Çizelge und erstellt den Stundenplan.",
+    "Eine Marke, die Bildungssoftware für Schulen und Nachhilfeinstitute entwickelt. Gegründet von Adem Semiz und Alparslan Semiz. Das erste Produkt, ASDers Çizelge, erstellt den Stundenplan.",
 };

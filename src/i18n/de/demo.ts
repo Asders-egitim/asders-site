@@ -9,10 +9,10 @@ const site: Demo["site"] = {
   ornek: "Wählen Sie eine Stunde.",
   ornekSonu: "Nichts wird gespeichert.",
   ornekDurgun: "Ein Beispielstundenplan.",
-  isaretlerBaslik: "Zeichen",
+  isaretlerBaslik: "Legende",
   isaretler: [
     { im: "olur", simge: "●", metin: "Passt" },
-    { im: "takas", simge: "⇄", metin: "Tauscht" },
+    { im: "takas", simge: "⇄", metin: "Tausch möglich" },
     { im: "engel", simge: "✕", metin: "Passt nicht" },
   ],
   cihazlar: { ekran: "Computer", tablet: "Tablet", telefon: "Telefon" },
@@ -58,8 +58,8 @@ const okuyucu: Demo["okuyucu"] = {
     "Mit den Pfeiltasten bewegen; Bild auf und Bild ab wechseln den Tag. T nimmt eine Stunde auf, Eingabe legt sie ab, Esc bricht ab, Strg+Z macht rückgängig. Mit einer Stunde in der Hand wechseln Pfeil auf und ab den Tag; Strg mit Pfeil links oder rechts springt zu einer passenden Stunde.",
   dizildi: (saat) => `Plan fertig, ${saat} Unterrichtsstunden eingeplant.`,
   alindi: (ders, { yerler, yerYok, klavye }) =>
-    `${ders.ogretmen.ad} aufgenommen. ${yerler.length > 0 ? `Passt: ${uygunSaatler(yerler)}` : yerYok}.${klavye ? " Strg mit Pfeil links oder rechts springt zu einer passenden Stunde." : ""}`,
-  sonuc: { olur: "passt", takas: "tauscht" },
+    `Stunde von ${ders.ogretmen.ad} aufgenommen. ${yerler.length > 0 ? `Passt: ${uygunSaatler(yerler)}` : yerYok}.${klavye ? " Strg mit Pfeil links oder rechts springt zu einer passenden Stunde." : ""}`,
+  sonuc: { olur: "passt", takas: "Tausch möglich" },
   konamaz,
   diziliyor: "Wird erstellt.",
   bastanDizildi: (saat) =>

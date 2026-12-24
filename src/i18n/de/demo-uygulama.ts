@@ -67,7 +67,7 @@ export const ornek = okulOrnegi({
 });
 
 export const uygulama = {
-  programAdi: "Winter 2026/27",
+  programAdi: "1. Halbjahr 2026/27",
   geriAl: "Rückgängig",
   sekmeler: ["Stundenplan", "Heute", "Lehrkräfte", "Klassen", "Drucken und senden", "Schule"],
   sinif: "Klasse",

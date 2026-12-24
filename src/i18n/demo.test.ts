@@ -107,7 +107,7 @@ describe.each(["en", "de"] as const)("%s sahnesi", (dil) => {
     expect(t.okuyucu.alindi(ders, secenek)).toBe(
       dil === "en"
         ? "Ayşe Uçar picked up. Fits: Monday, period 5; Tuesday, period 5; Wednesday, period 5; and 1 more."
-        : "Ayşe Uçar aufgenommen. Passt: Montag, 5. Stunde; Dienstag, 5. Stunde; Mittwoch, 5. Stunde; und 1 weitere.",
+        : "Stunde von Ayşe Uçar aufgenommen. Passt: Montag, 5. Stunde; Dienstag, 5. Stunde; Mittwoch, 5. Stunde; und 1 weitere.",
     );
     expect(t.okuyucu.alindi(ders, { ...secenek, yerler: [] })).toMatch(/ X\.$/);
   });

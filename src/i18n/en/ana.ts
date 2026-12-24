@@ -12,7 +12,7 @@ export const ana: Sozler["ana"] = {
     kapali: "Not released yet.",
     dugmeTani: "See what Çizelge does",
     dugmeHaber: "Notify me",
-    sirada: "Up next",
+    sirada: "Coming next",
     durum: "In development",
     hazirlanan: ["Interactive whiteboard app", "Question-writing tool"],
     serit: {
@@ -26,7 +26,7 @@ export const ana: Sozler["ana"] = {
     baslik: "Who we are",
     cumle: "We are father and son.",
     kurucular: [
-      { ad: "Adem Semiz", gorev: "Teacher and administrator" },
+      { ad: "Adem Semiz", gorev: "Teacher and school administrator" },
       { ad: "Alparslan Semiz", gorev: "Software developer" },
     ],
   },

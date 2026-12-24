@@ -31,9 +31,9 @@ herkes `/en/`. 302, `Vary: Accept-Language`, `no-store`; çerez yok, seçim sakl
 ### Söz
 
 - Çeviri değil, o dilde yazım: İngiliz yazımı, tırnak “ ”; Almancada "Sie", tırnak „ “, "Lehrkraft". Ürünün adı
-  "ASDers Çizelge", yanında ne olduğu ("Weekly timetable", "Stundenplan für die Woche"). Fiyat, süre, uygunluk, kanun adı ve
+  "ASDers Çizelge", yanında ne olduğu ("Weekly timetable", "Wochenstundenplan"). Fiyat, süre, uygunluk, kanun adı ve
   hangi dilde yanıt verileceği yazılmaz (`src/i18n/diller.test.ts`).
-- Kurs ve dershane tek sözde toplandı: "tutoring centres", "Nachhilfeschulen" (uygulamanın sözleri). İki okur da "course
+- Kurs ve dershane tek sözde toplandı: "tutoring centres", "Nachhilfeinstitute" (uygulama "Nachhilfeschule" der; "Schulen und Nachhilfeschulen" yinelenirdi). İki okur da "course
   centre / Kursanbieter" ayrımını tanımaz, tanıtım iki satırda kalır.
 - "Impressum" yalnız Türkçe künyedeki bilgileri taşır; adres ya da şirket bilgisi uydurulmaz (`RISKS.md`).
 
