@@ -63,7 +63,7 @@ const iletisim = `/${dil}/iletisim/`;
   /* Başlık sütununa ve kısa ekrana (yakınlaştırma) göre küçülür; en çok 68 px. */
   h1 {
     max-width: 24ch;
-    font-size: clamp(2.125rem, min(1rem + 5.6vw, 9vh, 11.6cqi), 4.25rem);
+    font-size: clamp(2.125rem, min(1rem + 5.6vw, 9vh, 13.2cqi), 4.25rem);
   }
 
   .as-giris,
@@ -81,16 +81,17 @@ const iletisim = `/${dil}/iletisim/`;
     margin: 0;
   }
 
+  /* Görüntü sütunu söz sütunu kadardır: ekran 480, kâğıt 320, telefon 150 pikselin altına inmez. */
   @media (min-width: 64rem) {
     .ilk__ic {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
 
   /* Geniş ekranda söz sütunu büyür: yazı da sütunla büyür (yanındaki görüntüyle dengeli). */
   @media (min-width: 96rem) {
     .ilk__ic {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     }
 
     .ilk__soz {
