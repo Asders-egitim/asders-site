@@ -37,12 +37,11 @@ const urun = urunSatiri(dil);
     )}
   </UstBilgi>
   <slot />
+  <script>
+    // İletişim'e giden bağlantılar `?konu=cizelge` taşır: form konuyu seçer ve dönüş bağlantısını açar
+    // (src/urun/ekler/KonuAlanlari.astro). Kendi konusunu taşıyan bağlantıya dokunulmaz.
+    for (const bag of document.querySelectorAll<HTMLAnchorElement>('a[href$="/iletisim/"]')) {
+      bag.search = "?konu=cizelge";
+    }
+  </script>
 </Kabuk>
-
-<script>
-  // İletişim'e giden bağlantılar `?konu=cizelge` taşır: form konuyu seçer ve dönüş bağlantısını açar
-  // (src/urun/ekler/KonuAlanlari.astro). Kendi konusunu taşıyan bağlantıya dokunulmaz.
-  for (const bag of document.querySelectorAll<HTMLAnchorElement>('a[href$="/iletisim/"]')) {
-    bag.search = "?konu=cizelge";
-  }
-</script>

@@ -156,21 +156,20 @@ const bolumler = [
     </div>
   </div>
   <Kapanis dil={dil} soz={yayimda ? i.son.baslikYayinda : i.son.baslik} />
+  <script>
+    import { capayiIzle } from "../../../components/cizelge/ic/capa";
+
+    // Ziyaretçinin cihazına göre başta tek cümle. Betik yoksa Windows varsayılır (mac ve telefon satırı gizli).
+    function cihaz(): string {
+      if (matchMedia("(hover: none) and (pointer: coarse)").matches) return "telefon";
+      if (/Macintosh|Mac OS X/.test(navigator.userAgent)) return "mac";
+      return /Linux/.test(navigator.userAgent) ? "linux" : "windows";
+    }
+
+    const bu = cihaz();
+    for (const oge of document.querySelectorAll<HTMLElement>("[data-cihaz]")) {
+      oge.hidden = !(oge.dataset.cihaz ?? "").split(" ").includes(bu);
+    }
+    capayiIzle();
+  </script>
 </CizelgeTaban>
-
-<script>
-  import { capayiIzle } from "../../../components/cizelge/ic/capa";
-
-  // Ziyaretçinin cihazına göre başta tek cümle. Betik yoksa Windows varsayılır (mac ve telefon satırı gizli).
-  function cihaz(): string {
-    if (matchMedia("(hover: none) and (pointer: coarse)").matches) return "telefon";
-    if (/Macintosh|Mac OS X/.test(navigator.userAgent)) return "mac";
-    return /Linux/.test(navigator.userAgent) ? "linux" : "windows";
-  }
-
-  const bu = cihaz();
-  for (const oge of document.querySelectorAll<HTMLElement>("[data-cihaz]")) {
-    oge.hidden = !(oge.dataset.cihaz ?? "").split(" ").includes(bu);
-  }
-  capayiIzle();
-</script>

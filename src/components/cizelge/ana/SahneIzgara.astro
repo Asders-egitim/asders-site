@@ -17,6 +17,15 @@ const son = gunler.at(-1) ?? 0;
 /** Uzun ara 4. dersten sonradır: araya ince bir sütun girer. */
 const saatler = [1, 2, 3, 4, "ara", 5, 6, 7] as const;
 const bloklar = [...BASLANGICLAR, SON_SAAT];
+/** Gözü sınıf, gün ve saat başlıklarına bağlayan kimlikler (iki tablo ayrı gün taşır). */
+const kimlik = {
+  sinif: (sinif: string) => `cz-${ilk}-sinif-${sinif}`,
+  gun: (gun: number) => `cz-gun-${gun}`,
+  saat: (gun: number, saat: number) => `cz-saat-${gun}-${saat}`,
+};
+/** Blok iki saattir (günün son saati tek): sınıf, gün ve kapladığı saatler. */
+const basliklari = (sinif: string, gun: number, saat: number): string =>
+  [kimlik.sinif(sinif), kimlik.gun(gun), ...(saat === SON_SAAT ? [saat + 1] : [saat + 1, saat + 2]).map((n) => kimlik.saat(gun, n))].join(" ");
 ---
 <table class="cz-izgara" aria-describedby="cz-klavye">
   <caption class="as-gorunmez">{t.okuyucu.tablo(ilk, son)}</caption>
@@ -35,7 +44,7 @@ const bloklar = [...BASLANGICLAR, SON_SAAT];
       <th scope="col" rowspan="2" class="cz-kose">{t.uygulama.sinif}</th>
       {
         gunler.map((gun) => (
-          <th scope="colgroup" colspan="8" class="cz-gun" data-gun={gun} data-tek={gun % 2 === 1 ? "" : undefined}>
+          <th scope="colgroup" colspan="8" class="cz-gun" id={kimlik.gun(gun)} data-gun={gun} data-tek={gun % 2 === 1 ? "" : undefined}>
             {t.gunler[gun]}
           </th>
         ))
@@ -48,7 +57,7 @@ const bloklar = [...BASLANGICLAR, SON_SAAT];
             s === "ara" ? (
               <td class="cz-ara" data-gun={gun} aria-hidden="true" />
             ) : (
-              <th scope="col" class="cz-saat" data-gun={gun} data-tek={gun % 2 === 1 ? "" : undefined}>{s}</th>
+              <th scope="col" class="cz-saat" id={kimlik.saat(gun, s)} headers={kimlik.gun(gun)} data-gun={gun} data-tek={gun % 2 === 1 ? "" : undefined}>{s}</th>
             ),
           ),
         )
@@ -59,7 +68,7 @@ const bloklar = [...BASLANGICLAR, SON_SAAT];
     {
       hafta.siniflar.map((sinif) => (
         <tr>
-          <th scope="row" class="cz-satir-basi">
+          <th scope="row" class="cz-satir-basi" id={kimlik.sinif(sinif.id)}>
             <span class="cz-nokta" data-renk={sinif.renk} aria-hidden="true" />
             <span>{sinif.ad}</span>
           </th>
@@ -71,15 +80,16 @@ const bloklar = [...BASLANGICLAR, SON_SAAT];
                   {saat === 4 && <td class="cz-ara" data-gun={gun} aria-hidden="true" />}
                   <td
                     colspan={saat === SON_SAAT ? undefined : 2}
+                    headers={basliklari(sinif.id, gun, saat)}
                     data-sinif={sinif.id}
                     data-gun={gun}
                     data-saat={saat}
                     data-tek={gun % 2 === 1 ? "" : undefined}
                   >
                     {saat !== SON_SAAT && (
-                      <span class="cz-kart" data-renk={ders?.ogretmen.renk} hidden={!ders} aria-hidden="true">
-                        <b>{ders?.ogretmen.soyad}</b>
-                        <span>{ders && t.kisaltma(ders.ogretmen.brans)}</span>
+                      <span class="cz-kart" data-renk={ders?.ogretmen.renk} hidden={!ders}>
+                        <b aria-hidden="true">{ders?.ogretmen.soyad}</b>
+                        <span aria-hidden="true">{ders && t.kisaltma(ders.ogretmen.brans)}</span>
                       </span>
                     )}
                     <span class="as-gorunmez">{ders && t.okuyucu.dersAdi(ders)}</span>

@@ -82,12 +82,11 @@ const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.
     </div>
   </div>
   <Kapanis dil={dil} soz={t.kapanis.dene} />
+  <script>
+    import { capayiIzle } from "../../../components/cizelge/ic/capa";
+    import { suzmeyiKur } from "../../../components/cizelge/ic/suz";
+
+    suzmeyiKur();
+    capayiIzle();
+  </script>
 </CizelgeTaban>
-
-<script>
-  import { capayiIzle } from "../../../components/cizelge/ic/capa";
-  import { suzmeyiKur } from "../../../components/cizelge/ic/suz";
-
-  suzmeyiKur();
-  capayiIzle();
-</script>

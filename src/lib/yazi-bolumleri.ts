@@ -1,5 +1,5 @@
 // Rehber yazısının derlenmiş HTML'i (saf): giriş, "##" adımları ve sondaki ürün kutusu ayrı parçalar. Geniş
-// ekranda adımlar yan yana kart olur; cümle sütunlar arasında bölünmez.
+// ekranda adımlar sütunlara akar; cümle sütunlar arasında bölünmez.
 
 export interface YaziParcalari {
   giris: string;
@@ -14,6 +14,11 @@ export function yaziParcalari(ham: string): YaziParcalari {
   const html = ham.replaceAll("<table>", '<table class="as-tablo">');
   const i = html.indexOf('<div class="ic-kutu');
   const govde = i < 0 ? html : html.slice(0, i);
-  const [giris = "", ...bolumler] = govde.split(/(?=<h2[\s>])/);
+  const [ilk = "", ...bolumler] = govde.split(/(?=<h2[\s>])/);
+  // Yazıların başındaki kalın "Kısaca" satırı başlıktır: ekran okuyucu da başlık diye okusun (içindekilere girmez).
+  const giris = ilk.replace(
+    "<p><strong>Kısaca</strong></p>",
+    '<h2 class="kart-basligi">Kısaca</h2>',
+  );
   return { giris, bolumler, kutu: i < 0 ? "" : html.slice(i) };
 }

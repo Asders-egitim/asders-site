@@ -20,7 +20,7 @@ const t = ceviri(dil).ana.uclu;
 const bicim = ["avif", "webp"] as const;
 ---
 <a class="uclu urun--cizelge" href={cizelge.adres}>
-  <span class="uclu__sahne">
+  <div class="uclu__sahne">
     <Aygit tur="ekran" baslik={cizelge.ad} class="uclu__ekran as-gorsel--yumusat">
       <Picture src={hafta} alt="" formats={[...bicim]} widths={[480, 720, 960, 1156]} sizes="(min-width: 64rem) 38vw, 90vw" loading="eager" fetchpriority="high" />
     </Aygit>
@@ -30,7 +30,7 @@ const bicim = ["avif", "webp"] as const;
     <Aygit tur="telefon" kaydir={false} class="uclu__telefon as-gorsel--yumusat">
       <Picture src={telefon} alt="" formats={[...bicim]} widths={[240, 360, 540, 720]} sizes="(min-width: 96rem) 16vw, (min-width: 64rem) 13vw, 34vw" loading="eager" />
     </Aygit>
-  </span>
+  </div>
   <span class="uclu__soz">{t.altyazi} <span class="uclu__git">{t.baglanti}</span></span>
 </a>
 
