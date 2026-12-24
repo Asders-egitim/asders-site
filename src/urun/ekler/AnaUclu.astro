@@ -4,13 +4,11 @@
 // iki gün arasındaki boşlukta biter, hiçbir yazı kesilmez. Altında sözü ve tam ekranı açan "Tamamını gör".
 // Yalnız ürün açıkken derlenir (butunlesme.ts): kapalı hâlde görüntüler derlemeye girmez.
 
-import { getImage, Picture } from "astro:assets";
 import Aygit from "@asders/tarz/astro/Aygit.astro";
 import Buyut from "@asders/tarz/astro/Buyut.astro";
-import hafta from "../../assets/ekran/hafta-genis.png";
-import tam from "../../assets/ekran/hafta-tam.png";
-import telefon from "../../assets/ekran/kagit-telefon-dar.png";
+import EkranResmi from "../../components/cizelge/EkranResmi.astro";
 import { ceviri } from "../../i18n";
+import { buyukGoruntu } from "../../lib/ekran-dosyasi";
 import type { Dil } from "../../lib/site";
 import "../../styles/cizelge/ekran.css";
 
@@ -22,17 +20,19 @@ const { dil } = Astro.props;
 const { ana, cizelge } = ceviri(dil);
 const { sahneler, yanCevir } = cizelge.gorseller;
 const { hafta: ekran, "kagit-telefon": pdf } = sahneler;
-const bicim = ["avif", "webp"] as const;
-const { src } = await getImage({ src: tam, format: "webp", quality: 82 });
-const buyuk = { href: src, alt: ekran.buyukAlt, width: tam.width / 2, height: tam.height / 2 };
+const { temalar, ...tam } = await buyukGoruntu("hafta");
+const buyuk = { ...tam, alt: ekran.buyukAlt };
+// Kopyaların dosya pikselleri; ekranın en büyüğü çekimin kendi genişliğidir.
+const ekranOlcu = { pikseller: [480, 720, 960, 1150], boylar: "(min-width: 80rem) 38vw, (min-width: 60rem) 32vw, 92vw" };
+const telefonOlcu = { pikseller: [240, 360, 540, 720], boylar: "(min-width: 96rem) 18vw, (min-width: 60rem) 15vw, 60vw" };
 ---
-<div class="uclu ekran urun--cizelge">
+<div class="uclu ekran urun--cizelge" {...temalar}>
   <div class="uclu__sahne ekran__resim">
-    <Aygit tur="ekran" class="uclu__ekran as-gorsel--yumusat">
-      <Picture src={hafta} alt={ekran.alt} formats={[...bicim]} fallbackFormat="webp" widths={[480, 720, 960, 1156]} sizes="(min-width: 80rem) 38vw, (min-width: 60rem) 32vw, 92vw" loading="eager" fetchpriority="high" />
+    <Aygit tur="ekran" class="uclu__ekran">
+      <EkranResmi ad="hafta" alt={ekran.alt} akiskan={ekranOlcu} yatik ilkEkran="yuksek" />
     </Aygit>
     <Aygit tur="telefon" kaydir={false} class="uclu__telefon as-gorsel--yumusat">
-      <Picture src={telefon} alt={pdf.alt} formats={[...bicim]} fallbackFormat="webp" widths={[240, 360, 540, 720]} sizes="(min-width: 96rem) 18vw, (min-width: 60rem) 15vw, 60vw" loading="eager" />
+      <EkranResmi ad="kagit-telefon" alt={pdf.alt} akiskan={telefonOlcu} ilkEkran="hemen" />
     </Aygit>
   </div>
   <p class="uclu__soz">{ana.gorsel}</p>
@@ -74,11 +74,11 @@ const buyuk = { href: src, alt: ekran.buyukAlt, width: tam.width / 2, height: ta
     height: auto;
   }
 
-  /* PDF'in ilk dört günü: görüntü cumartesiyle pazar arasındaki boşlukta biter. */
+  /* PDF'in çarşambadan cumartesiye dört günü: görüntü cumartesiyle pazar arasındaki boşlukta biter. */
   .uclu :global(.uclu__telefon .as-aygit__ic) {
     min-height: 0;
     max-height: none;
-    aspect-ratio: 720 / 1312;
+    aspect-ratio: 720 / 1224;
     overflow: hidden;
   }
 
