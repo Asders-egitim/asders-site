@@ -25,7 +25,7 @@ export const dizme: YardimBolumu = {
         "Lässt sich eine Regel von „Pflicht“ auf „Wenn möglich“ stellen?",
         "Brauchen zu viele Stunden denselben Raum oder dieselbe Raumart?",
       ],
-      son: "Danach erneut „Rest einplanen“.",
+      son: "Klicken Sie danach erneut auf „Rest einplanen“.",
       ara: "nicht verteilt übrig fehlende stunden",
     },
     {
@@ -51,14 +51,14 @@ export const dizme: YardimBolumu = {
     },
     {
       kimlik: "ogretmen-degisti",
-      soru: "Der Tag einer Lehrkraft ändert sich: neu erstellen?",
+      soru: "Die Verfügbarkeit einer Lehrkraft ändert sich: neu erstellen?",
       ara: "lehrer weg gewechselt neuer lehrer tag geändert von vorn kündigung",
       yanit: [
         "Nein. Markieren Sie die neu gesperrten Stunden unter „Verfügbarkeit“ und klicken Sie auf „Auf andere Stunden legen“: Çizelge verschiebt nur diese Stunden in offene, unbelegte Zeiten. Angeheftete Stunden, auch von Hand gelegte, bleiben.",
         "Ist eine Lehrkraft gegangen, übergeben Sie den Unterricht: Passende Stunden bleiben, die übrigen kommen zu den nicht verteilten.",
       ],
       baglanti: {
-        ad: "Wenn sich der Tag einer Lehrkraft ändert",
+        ad: "Wenn sich die Verfügbarkeit einer Lehrkraft ändert",
         yol: "cizelge/ozellikler/#gun-degisti",
       },
     },
@@ -92,7 +92,7 @@ export const dizme: YardimBolumu = {
       kimlik: "ogretmen-gelmedi",
       soru: "Eine Lehrkraft fehlt heute. Was tun?",
       yanit: [
-        "Klicken Sie unter „Heute“ auf den Namen. Für jede offene Stunde stehen mögliche Vertretungen mit Grund. Haben Sie gewählt, senden Sie die Tagesliste selbst. Der Wochenstundenplan ändert sich nicht.",
+        "Klicken Sie unter „Heute“ auf den Namen. Für jede offene Stunde sehen Sie mögliche Vertretungen mit Begründung. Haben Sie gewählt, senden Sie die Tagesliste selbst. Der Wochenstundenplan ändert sich nicht.",
       ],
       ara: "vertretung vertretungsplan lehrer krank ausfall abwesend fehlt",
     },
@@ -109,7 +109,7 @@ export const dizme: YardimBolumu = {
       soru: "Kann ich etwas nur für diese Woche ändern?",
       yanit: [
         "Am selben Tag ja: Unter „Heute“ tragen Sie eine Vertretung ein, lassen die Stunde ausfallen oder verlegen sie mit „Eine Stunde ändern…“.",
-        "Auf einen anderen Tag geht das nicht. Klicken Sie dafür unter „Meine Stundenpläne“ auf „Mehr“, dann auf „Kopie anlegen…“, und ändern Sie die Kopie; das Original bleibt.",
+        "Nur für eine Woche lässt sich eine Stunde nicht auf einen anderen Tag verlegen. Klicken Sie stattdessen unter „Meine Stundenpläne“ auf „Mehr“, dann auf „Kopie anlegen…“, und ändern Sie die Kopie; das Original bleibt.",
       ],
       ara: "vorübergehend einmalig nachholstunde",
     },
@@ -151,7 +151,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       soru: "Wie bekommen Lehrkräfte ihren Plan?",
       yanit: [
         "Auf Papier oder als PDF. Gehen Sie unter „Drucken und senden“ zu „Senden“. Ist Nummer oder Adresse eingetragen, klicken Sie in der Zeile auf „WhatsApp“ oder „E-Mail“. Çizelge speichert das PDF und öffnet die Nachricht; anhängen und senden müssen Sie. „Der Reihe nach senden“ zeigt eine nach der anderen.",
-        "WhatsApp muss am Computer geöffnet sein.",
+        "WhatsApp oder WhatsApp Web muss geöffnet sein.",
       ],
       ara: "mailen whatsapp teilen kollegium verschicken",
     },
@@ -248,14 +248,14 @@ export const lisansVeOdeme: YardimBolumu = {
       ara: "wie viele computer geräte zweiter computer laptop",
       soru: "Kann ich die Lizenz auch zu Hause nutzen?",
       yanit: [
-        "Für wie viele Computer die Lizenz gilt, sagen wir Ihnen zusammen mit dem Preis. Nutzen Sie sie auch zu Hause, schreiben Sie das in der Anfrage. Die Datei wird auf jedem Computer und in jedem Browser einzeln geladen.",
+        "Für wie viele Computer die Lizenz gilt, sagen wir Ihnen zusammen mit dem Preis. Wenn Sie sie auch zu Hause nutzen, schreiben Sie das in der Anfrage. Die Datei wird auf jedem Computer und in jedem Browser einzeln geladen.",
       ],
     },
     {
       kimlik: "kim-yapiyor",
       soru: "Wer macht ASDers Çizelge?",
       yanit: [
-        "Vater und Sohn. Adem Semiz ist Lehrer, auch in der Schulverwaltung, und kennt die Arbeit am Stundenplan. Sein Sohn Alparslan Semiz ist Softwareentwickler und entwickelt ASDers Çizelge danach. Schreiben Sie uns, antwortet Alparslan Semiz.",
+        "Vater und Sohn. Adem Semiz ist Lehrer, auch in der Schulverwaltung, und kennt die Arbeit am Stundenplan. Sein Sohn Alparslan Semiz ist Softwareentwickler und richtet ASDers Çizelge daran aus. Schreiben Sie uns, antwortet Alparslan Semiz.",
       ],
       ara: "wer sind sie entwickler firma gründer hersteller",
     },
@@ -264,7 +264,7 @@ export const lisansVeOdeme: YardimBolumu = {
       soru: "Was, wenn ASDers damit aufhört?",
       yanit: [
         "Das installierte Çizelge und „Mozaik.html“ laufen bis zum Ende Ihrer Lizenz ohne uns. Für die Browserversion, die von unserer Adresse kommt, können wir das nicht versprechen. Neue Lizenzen gäbe es nicht; nach Ablauf öffnet sich der Stundenplan nur zum Ansehen.",
-        "Drucken und exportieren Sie (PDF, Excel) vor Ablauf.",
+        "Erstellen Sie Ausdrucke, PDF- und Excel-Dateien vor Ablauf.",
       ],
       baglanti: { ad: "Was, wenn ASDers aufhört?", yol: "cizelge/lisans/#birakirsa" },
       ara: "eingestellt schließt insolvenz",

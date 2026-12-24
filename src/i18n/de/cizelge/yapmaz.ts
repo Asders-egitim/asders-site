@@ -4,7 +4,7 @@ import type { Madde } from "../../tr/cizelge/madde";
 export const okulKapsami =
   "Auch Schulen können es nutzen, wenn sie keine Wahlfächer, keine geteilten Klassen und keinen Aufsichtsplan brauchen.";
 
-export const yapmazKisa = "Wahlfächer, geteilte Klassen und Aufsichtsplan gibt es nicht.";
+export const yapmazKisa = "Wahlfächer, geteilte Klassen und Aufsichtspläne plant Çizelge nicht.";
 
 export const uygunDegil: readonly Madde[] = [
   [
@@ -14,17 +14,17 @@ export const uygunDegil: readonly Madde[] = [
   ["Aufsichtsplan", "wird nicht erstellt."],
   [
     "Zusammenarbeit",
-    "Zwei Personen können nicht gleichzeitig arbeiten. Standorte erscheinen nicht auf einem Bildschirm; ein Stundenplan wandert als Datei von Ort zu Ort.",
+    "Zwei Personen können nicht gleichzeitig daran arbeiten. Standorte erscheinen nicht auf einem Bildschirm; ein Stundenplan wandert als Datei von Ort zu Ort.",
   ],
 ];
 
 export const yapmaz: readonly Madde[] = [
-  ["Einzelunterricht und Nachholstunden", "kein eigener Bereich."],
+  ["Einzelunterricht und Nachholstunden", "kein Bereich."],
   ["Stundenlänge", "für alle Klassen gleich."],
   ["Lernbetreuung und Probeklausuren", "werden nicht geplant."],
   ["Schülerverwaltung", "keine Anmeldung, Anwesenheit oder Gebühren."],
-  ["Mehrarbeit", "wird nicht berechnet."],
+  ["Mehrarbeitsvergütung", "wird nicht berechnet."],
   ["Andere Programme", "keine Verbindung, auch nicht zu e-Okul (Schulverwaltung der Türkei)."],
-  ["Nachrichten", "senden Sie selbst."],
+  ["Nachrichten", "werden nicht automatisch gesendet."],
   ["Handy-App", "gibt es nicht."],
 ];

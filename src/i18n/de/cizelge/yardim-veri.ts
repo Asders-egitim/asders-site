@@ -9,7 +9,7 @@ export const veriVeYedek: YardimBolumu = {
       kimlik: "verim-nerede",
       soru: "Wo liegen meine Daten?",
       yanit: [
-        "Auf Ihrem eigenen Computer. Stundenplan, Namen und Telefonnummern der Lehrkräfte erreichen uns nicht. Im Browser liegen sie in diesem Browser, installiert auf diesem Computer. Löschen Sie die Websitedaten, ist auch der Stundenplan weg; sichern Sie ihn.",
+        "Auf Ihrem eigenen Computer. Stundenplan, Namen und Telefonnummern der Lehrkräfte erreichen uns nicht. Nutzen Sie den Browser, liegen sie darin; ist Çizelge installiert, auf diesem Computer. Löschen Sie die Websitedaten, ist auch der Stundenplan weg; sichern Sie ihn.",
         "Ein Passwort hat Çizelge nicht; wer Ihren Computer benutzt, kann den Stundenplan sehen.",
       ],
       baglanti: { ad: "Wo liegen Stundenplan und Sicherung?", yol: "cizelge/indir/#yedek" },
@@ -21,26 +21,26 @@ export const veriVeYedek: YardimBolumu = {
       ara: "sicherung backup computer kaputt abgestürzt gestohlen kopie",
       yanit: ["So geht es:"],
       maddeler: [
-        "Klicken Sie im Menü „Datei“ auf „Auf einen anderen Computer mitnehmen…“.",
+        "Unter „Datei“: „Auf einen anderen Computer mitnehmen…“.",
         "Mehrere Stundenpläne? Häkchen bei „Alle meine Stundenpläne hineinlegen“ setzen.",
         "Klicken Sie auf „Datei erstellen“.",
         "Kopieren Sie die Datei auf einen USB-Stick oder mailen Sie sie sich.",
       ],
-      son: "Darin stehen auch Namen und Telefonnummern der Lehrkräfte. Nach Ablauf öffnet sie sich nur zum Ansehen.",
+      son: "Achten Sie darauf, wem Sie die Datei mit Namen und Telefonnummern der Lehrkräfte senden. Nach Ablauf öffnet sie sich nur zum Ansehen.",
       baglanti: { ad: "Automatische Sicherung", yol: "cizelge/indir/#yedek" },
     },
     {
       kimlik: "kayip-program",
       ara: "gelöscht löschen verschwunden verloren versehentlich rückgängig wiederherstellen zurückholen",
       soru: "Mein Stundenplan ist weg: Kommt er zurück?",
-      yanit: ["Ja, mit einer Sicherung oder einem früheren Stand."],
+      yanit: ["Ja, wenn eine Sicherung oder ein früherer Stand existiert."],
       maddeler: [
-        "Öffnen Sie den gewohnten Computer und Browser.",
-        "Sehen Sie im Menü „Datei“ bei „Meine Stundenpläne…“ unter „Gelöschte“ nach (30 Tage).",
-        "Inhalt beschädigt: „Frühere Stände ansehen…“, dann „Diesen Stand zurückholen“.",
-        "Websitedaten gelöscht: Sicherung mit „Aus Datei öffnen…“ öffnen.",
+        "Nutzen Sie den gewohnten Computer und Browser.",
+        "Öffnen Sie unter „Datei“ „Meine Stundenpläne…“; Gelöschtes bleibt 30 Tage unter „Gelöschte“.",
+        "Falscher Inhalt? „Frühere Stände ansehen…“, dann „Diesen Stand zurückholen“.",
+        "Fehlen die Websitedaten, öffnen Sie die Sicherung mit „Aus Datei öffnen…“.",
       ],
-      son: "Löschen Sie den Browserverlauf nicht. Nach Ablauf braucht das Zurückholen eine Lizenz.",
+      son: "Behalten Sie solange den Browserverlauf. Nach Ablauf ist eine Lizenz nötig.",
     },
     {
       kimlik: "internet",
@@ -78,14 +78,14 @@ export const veriVeYedek: YardimBolumu = {
       kimlik: "kaydettigim-dosya",
       soru: "Ich finde die gespeicherte Datei nicht.",
       yanit: [
-        "Sehen Sie im Ordner nach, den Sie beim Speichern gewählt haben. Kam im Browser kein Fenster, liegt sie unter „Downloads“. Ihr Name enthält Stundenplan und Datum und endet auf .json. Das installierte Çizelge sichert in den Ordner „Ders Programı“ unter „Dokumente“. In einem selbst gewählten Sicherungsordner heißt die Datei „ders-programi-tumu.json“.",
+        "Sehen Sie im Ordner nach, den Sie beim Speichern gewählt haben. Kam im Browser kein Fenster, liegt sie unter „Downloads“. Der Dateiname enthält den Namen des Stundenplans und das Datum und endet auf .json. Das installierte Çizelge sichert in den Ordner „Ders Programı“ unter „Dokumente“. In einem selbst gewählten Sicherungsordner heißt die Datei „ders-programi-tumu.json“.",
       ],
     },
     {
       kimlik: "yeni-donem",
       soru: "Muss ich die Listen im neuen Halbjahr neu eingeben?",
       yanit: [
-        "Nein. Im neuen Halbjahr bleiben Lehrkräfte, Klassen, Unterricht und Regeln; die Woche erstellen Sie neu. Ihr alter Stundenplan bleibt, wie er ist.",
+        "Nein. Im neuen Halbjahr bleiben Lehrkräfte, Klassen, Unterricht und Regeln; den Stundenplan erstellen Sie neu. Ihr alter Stundenplan bleibt, wie er ist.",
       ],
       baglanti: {
         ad: "Frühere Stände und neues Halbjahr",

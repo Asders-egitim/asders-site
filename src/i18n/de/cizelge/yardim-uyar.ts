@@ -8,14 +8,14 @@ export const uyarMi: YardimBolumu = {
   kimlik: "uyar-mi",
   baslik: "Passt ASDers Çizelge zu uns?",
   giris: `Es passt zu Nachhilfeinstituten und Lernzentren mit festem wöchentlichem Klassenunterricht. ${okulKapsami} Unterricht am Wochenende und Lehrkräfte, die auch anderswo arbeiten, sind kein Problem.`,
-  uymaz: { baslik: "Brauchen Sie das, passt es nicht zu Ihnen", maddeler: uygunDegil },
+  uymaz: { baslik: "Wenn Sie eines davon brauchen, passt es nicht", maddeler: uygunDegil },
   sorular: [
     {
       kimlik: "okul",
       soru: "Kann eine Schule es nutzen?",
       acik: true,
       yanit: [
-        "Ja, wenn Sie keine Wahlfächer, geteilten Klassen und keinen Aufsichtsplan brauchen. Die Unterrichtstage wählen Sie. Für „Gymnasium“ und „Mittelschule“ gibt es fertige Zeiten, wie sie in der Türkei üblich sind.",
+        "Ja, wenn Sie keine Wahlfächer, geteilten Klassen und keinen Aufsichtsplan brauchen. Die Unterrichtstage wählen Sie; gemeinsame Räume wie ein Labor ordnen Sie dem Unterricht zu. Für „Gymnasium“ und „Mittelschule“ gibt es fertige Zeiten, wie sie in der Türkei üblich sind.",
         "Klassen zusammenlegen oder Unterricht mit zwei Lehrkräften geht nicht. Hängt Ihre Woche davon ab, passt es nicht zu Ihnen.",
       ],
     },
@@ -23,7 +23,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "neyi-yapmaz",
       soru: "Was macht ASDers Çizelge nicht?",
       yanit: [
-        "Geteilte Klassen, Wahlfächer, Aufsichtsplan und gleichzeitiges Arbeiten gibt es nicht. Außerdem:",
+        "Brauchen Sie geteilte Klassen, Wahlfächer, Aufsichtspläne oder Zusammenarbeit, passt es nicht. Außerdem:",
       ],
       sirasiz: true,
       maddeler: yapmaz,
@@ -94,7 +94,7 @@ export const uyarMi: YardimBolumu = {
       soru: "Wir sind eine Musik- oder Kunstschule. Passt es?",
       yanit: [
         "Ein Workshop in einem Raum zu festen Zeiten wird wie eine Klasse eingetragen. Fehlt „Kunst“ bei den Fächern, geben Sie es über „Anderes…“ ein.",
-        "Findet Unterricht in einem bestimmten Raum statt, etwa im Klavierraum, wählen Sie diesen als Ort. Zwei Räume zugleich gehen nicht.",
+        "Findet Unterricht in einem bestimmten Raum statt, etwa im Klavierraum, wählen Sie diesen als Ort. Ein Unterricht kann nicht zwei Räume zugleich nutzen.",
       ],
       ara: "malen atelier musikschule klavier tanz",
     },
@@ -112,7 +112,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "dil-kursu",
       soru: "Wir sind eine Sprachschule. Passt es?",
       yanit: [
-        "Çizelge verteilt Ihre Abend- und Wochenendkurse und Lehrkräfte, die auch anderswo arbeiten. Eine eigene Stundenlänge je Klasse geht nicht; die Länge ändern Sie nur von Tag zu Tag.",
+        "Çizelge plant Ihre Abend- und Wochenendkurse, auch mit Lehrkräften, die anderswo arbeiten. Eine eigene Stundenlänge je Klasse geht nicht; die Länge ändern Sie nur von Tag zu Tag.",
       ],
       ara: "teilzeit abendgruppe englisch deutschkurs sprachkurs wochenende",
     },
@@ -120,8 +120,8 @@ export const uyarMi: YardimBolumu = {
       kimlik: "halk-egitim",
       soru: "Wir sind eine kommunale Einrichtung der Erwachsenenbildung. Passt es?",
       yanit: [
-        "Ja, für Kurse zu festen Wochenzeiten, auch abends. Jede Gruppe ist in Çizelge eine Klasse; Kurse mit Werkstatt verknüpfen Sie mit ihr. Wechselt die Kursleitung, übergeben Sie den Unterricht.",
-        "Nein, wenn Sie Klassen zusammenlegen oder teilen oder einen Aufsichtsplan brauchen. Wege zwischen Gebäuden berücksichtigt es nicht.",
+        "Ja, für Kurse zu festen Wochenzeiten, auch abends. Jede Gruppe ist in Çizelge eine Klasse. Braucht ein Kurs eine Werkstatt, ordnen Sie ihm diese zu. Wechselt die Kursleitung, übergeben Sie den Unterricht.",
+        "Nein, wenn Sie Klassen zusammenlegen oder teilen oder einen Aufsichtsplan brauchen. Wege zwischen Gebäuden zählen nicht mit. Fragen zu Beschaffung und Rechnung senden Sie uns.",
       ],
       baglanti: { ad: "Lizenz anfragen", yol: "cizelge/lisans/#yaz" },
       ara: "volkshochschule vhs stadt gemeinde beschaffung rechnung kursleiter abend",
@@ -138,7 +138,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "kac-ogretmen",
       soru: "Für wie viele Lehrkräfte reicht es?",
       yanit: [
-        "Eine feste Grenze hat Çizelge nicht. Unser größter Test (Çizelge 5.0, Beispieldaten) hatte 40 Lehrkräfte, 24 Klassen und 864 Unterrichtsstunden; alle wurden verteilt. Größeres haben wir nicht gemessen; testen Sie dann zuerst mit Ihren eigenen Listen.",
+        "Eine feste Grenze hat Çizelge nicht. Unser größter Test (Çizelge 5.0, Beispieldaten) hatte 40 Lehrkräfte, 24 Klassen und 864 Unterrichtsstunden; alle wurden verteilt. Größeres haben wir nicht gemessen; ist Ihre Einrichtung größer, testen Sie zuerst mit Ihren eigenen Listen.",
       ],
       ara: "wie viele lehrer klassen grenze maximum",
     },

@@ -33,7 +33,7 @@ export const kagitBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Tage",
-        "Sie wählen beliebige der sieben Wochentage. Auf Deutsch beginnt eine neue Schule mit Montag bis Freitag. Ein Tag kann 1 bis 16 Stunden haben.",
+        "Sie wählen beliebige der sieben Wochentage. In der deutschen Version sind bei einer neuen Schule Montag bis Freitag voreingestellt. Ein Tag kann 1 bis 16 Stunden haben.",
       ],
       [
         "Uhrzeiten",
@@ -61,11 +61,11 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Verteilen",
-        "Çizelge wählt einen verfügbaren Raum und legt nie zwei Stunden zur selben Zeit in einen Raum. Reicht der Platz nicht, sagt es das. Ein Unterricht kann nicht zwei Räume zugleich nutzen.",
+        "Çizelge wählt einen verfügbaren Raum und legt nie zwei Stunden zur selben Zeit in einen Raum. Reicht der Platz nicht, meldet Çizelge das. Ein Unterricht kann nicht zwei Räume zugleich nutzen.",
       ],
       [
         "Höchstzahl",
-        "Geben Sie bei der Einrichtung unter „Wie viele Klassenräume haben Sie?“ eine Zahl ein, liegen nie mehr Stunden zur selben Zeit.",
+        "Geben Sie beim ersten Einrichten unter „Wie viele Klassenräume haben Sie?“ eine Zahl ein, liegen nie mehr Stunden gleichzeitig, als diese Zahl angibt.",
       ],
       ["Auf dem Papier", "Auf dem Plan der Lehrkraft steht auch der Raum."],
     ],
@@ -169,7 +169,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "An Eltern",
-        "Klicken Sie unter „Senden“ in der Zeile der Klasse auf „PDF“; die Datei senden Sie den Eltern selbst. Çizelge verschickt keine Nachrichten an Eltern.",
+        "Klicken Sie unter „Senden“ in der Zeile der Klasse auf „PDF“; die Datei senden Sie den Eltern selbst. Çizelge verschickt von sich aus keine Nachrichten an Eltern.",
       ],
       [
         "Excel",
@@ -180,11 +180,11 @@ export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "programlarim",
     baslik: "„Meine Stundenpläne“: frühere Stände und neues Halbjahr",
-    ozet: "Im neuen Halbjahr bleiben Ihre Listen, die Woche wird geleert. Gelöschte Stundenpläne lassen sich 30 Tage lang zurückholen.",
+    ozet: "Im neuen Halbjahr bleiben Ihre Listen, der Stundenplan wird geleert. Gelöschte Stundenpläne lassen sich 30 Tage lang zurückholen.",
     maddeler: [
       [
         "Mehrere Stundenpläne",
-        "Wählen Sie im Menü „Datei“ „Neuer Stundenplan…“, dann „Neues Halbjahr“. Lehrkräfte, Klassen, Unterricht und Regeln bleiben, die Woche wird geleert. Ihr alter Stundenplan bleibt, wie er ist.",
+        "Wählen Sie im Menü „Datei“ „Neuer Stundenplan…“, dann „Neues Halbjahr“. Lehrkräfte, Klassen, Unterricht und Regeln bleiben, der Stundenplan wird geleert. Ihr alter Stundenplan bleibt, wie er ist.",
       ],
       [
         "Frühere Stände",

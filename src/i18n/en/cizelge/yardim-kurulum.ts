@@ -18,7 +18,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       yanit: [
         `No. Çizelge opens in your browser (the app you use to visit websites, such as Chrome or Edge). ${indirme}`,
       ],
-      baglanti: { ad: "Browser or Windows installation?", yol: "cizelge/indir/#hangisi" },
+      baglanti: { ad: "Open in a browser or install on Windows?", yol: "cizelge/indir/#hangisi" },
       ara: "download setup",
     },
     {
@@ -109,16 +109,16 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "gecis",
       soru: "I am moving from other software or Excel. Can I bring my data?",
       yanit: [
-        "You can bring your lists, but not a finished timetable. ASDers Çizelge reads lists of teachers, classes, lessons and unavailable days from an Excel file. Export the lists from your other software to Excel, or fill in our Excel template. You enter the rules again, then build the week.",
+        "You can bring your lists, but not a finished timetable. ASDers Çizelge reads lists of teachers, classes, lessons and unavailable days from an Excel file. Export the lists from your other software to Excel, or fill in our Excel template. You enter the rules again, then build the timetable.",
       ],
-      baglanti: { ad: "Taking lists from Excel", yol: "cizelge/ozellikler/#excel" },
+      baglanti: { ad: "Importing lists from Excel", yol: "cizelge/ozellikler/#excel" },
       ara: "import transfer switch migrate spreadsheet",
     },
     {
       kimlik: "donem-ortasi",
       soru: "I am switching mid-term and want to keep today’s periods.",
       yanit: [
-        "A finished week cannot be taken from a file. Enter your lists, then place the lessons by hand in their current periods. A lesson you place by hand is pinned; it does not move when you press “Place the rest”.",
+        "A finished timetable cannot be imported from a file. Enter your lists, then place the lessons by hand in their current periods. A lesson you place by hand is pinned; it does not move when you press “Place the rest”.",
       ],
     },
     {
@@ -133,7 +133,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "e-okul",
       soru: "Does it connect to other school software?",
       yanit: [
-        "No, it does not take data from other systems or send data to them. That includes e-Okul, the state school records system in Türkiye. You take your lists from Excel or type them in.",
+        "No, it does not take data from other systems or send data to them. That includes e-Okul, the state school records system in Türkiye. You import your lists from Excel or type them in.",
       ],
       ara: "integration sims arbor mis api e-okul",
     },
@@ -141,7 +141,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "gelemedigi-saat",
       soru: "How do I enter a day or period when a teacher cannot come?",
       yanit: [
-        "In the “Teachers” tab, open the “Availability” table and press the day. Then close the whole day or only the periods the teacher cannot come. Çizelge places no lessons there.",
+        "In the “Teachers” tab, open the “Availability” table and click the day. Then close the whole day or only the periods the teacher cannot come. Çizelge places no lessons there.",
       ],
       baglanti: { ad: "The “Availability” table", yol: "cizelge/ozellikler/#musaitlik" },
       ara: "day off unavailable not available availability part-time closed day leave",

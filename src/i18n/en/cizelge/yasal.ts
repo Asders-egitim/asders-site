@@ -27,7 +27,7 @@ export const gizlilik: UrunSozleri["gizlilik"] = {
     {
       baslik: "If you send an email or feedback",
       metin:
-        "If you email us, we receive your address, what you write and any files you attach. Feedback from inside Çizelge is also an email or a file that you send yourself. Your timetable file and teachers’ names are not added to it; error records may be.",
+        "If you email us, we receive your address, what you write and any files you attach. Feedback from inside Çizelge is also an email or a file that you send yourself. Your timetable file and teachers’ names are not added to it; error logs may be.",
     },
     mesajNereye,
     {
@@ -43,7 +43,7 @@ export const gizlilik: UrunSozleri["gizlilik"] = {
       maddeler: [
         "The backup file also holds teachers’ names and phone numbers. Keep this in mind when you email or share it.",
         `Çizelge does not send your timetable to us. The version that opens in a browser (${new URL(cizelge.uygulama).host}) uses the network for only two things: opening its own page and checking for a new version.`,
-        `Çizelge installed on a computer${surumeGore("", ` (coming with ${siradakiSurum})`)} uses the network only for updates. This happens when you press “Check for updates” and download the new version. If Microsoft WebView2 is missing on Windows, the installer downloads it from Microsoft.`,
+        `Çizelge installed on a computer${surumeGore("", ` (from version ${siradakiSurum})`)} uses the network only for updates. This happens when you press “Check for updates” and download the new version. If Microsoft WebView2 is missing on Windows, the installer downloads it from Microsoft.`,
       ],
     },
     kime,

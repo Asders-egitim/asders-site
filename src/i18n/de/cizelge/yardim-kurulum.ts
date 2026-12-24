@@ -33,7 +33,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "tarayici",
       soru: "In welchen Browsern läuft es?",
       yanit: [
-        "Wir empfehlen Chrome oder Edge; nur dort lässt sich ein Sicherungsordner wählen. ASDers Çizelge öffnet sich auch in Firefox und Safari, bei Tests mit der Technik von Safari funktionierte aber manches nicht. Speichern Sie dort selbst in eine Datei. Kommen Sie 7 Tage nicht vorbei, kann Safari Ihren Stundenplan löschen.",
+        "Wir empfehlen Chrome oder Edge; nur dort lässt sich ein Sicherungsordner wählen. ASDers Çizelge öffnet sich auch in Firefox und Safari, bei Tests mit der Technik von Safari funktionierte aber manches nicht. Speichern Sie dort selbst in eine Datei. Öffnen Sie Çizelge 7 Tage lang nicht, kann Safari Ihren Stundenplan löschen.",
       ],
     },
     {
@@ -87,7 +87,7 @@ export const kurulumVeTarayici: YardimBolumu = {
         `${surumeGore(
           "Stammt die Datei von unserer Seite „Herunterladen“",
           "Die Installationsdateien sind noch nicht verfügbar. Später gilt: Stammt die Datei von unserer Seite „Herunterladen“",
-        )}, klicken Sie auf „Weitere Informationen“, dann auf „Trotzdem ausführen“. Windows warnt, weil unsere Datei noch keine Signatur hat (Bestätigung des Herstellers), die es kennt. Sind Sie unsicher, installieren Sie nichts und öffnen Sie Çizelge im Browser.`,
+        )}, klicken Sie auf „Weitere Informationen“, dann auf „Trotzdem ausführen“. Windows warnt, weil unsere Datei noch keine Signatur (Herstellernachweis) hat, die Windows kennt. Sind Sie unsicher, installieren Sie nichts und öffnen Sie Çizelge im Browser.`,
       ],
       baglanti: { ad: "Unter Windows installieren", yol: "cizelge/indir/#windows" },
       ara: "virus schädlich sicher sicherheit warnung smartscreen",
@@ -110,7 +110,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "gecis",
       soru: "Ich wechsle von einem anderen Programm oder Excel. Kann ich Daten übernehmen?",
       yanit: [
-        "Ihre Listen ja, einen fertigen Stundenplan nicht. ASDers Çizelge liest Lehrkräfte, Klassen, Unterricht und nicht verfügbare Tage aus einer Excel-Datei. Exportieren Sie die Listen aus dem anderen Programm nach Excel oder füllen Sie unsere Excel-Vorlage aus. Regeln geben Sie neu ein, dann erstellen Sie die Woche.",
+        "Ihre Listen ja, einen fertigen Stundenplan nicht. ASDers Çizelge liest Lehrkräfte, Klassen, Unterricht und nicht verfügbare Tage aus einer Excel-Datei. Exportieren Sie die Listen aus dem anderen Programm nach Excel oder füllen Sie unsere Excel-Vorlage aus. Regeln geben Sie neu ein, dann erstellen Sie den Stundenplan.",
       ],
       baglanti: { ad: "Aus Excel übernehmen", yol: "cizelge/ozellikler/#excel" },
       ara: "import importieren umsteigen wechsel tabelle",
@@ -119,7 +119,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "donem-ortasi",
       soru: "Ich steige mitten im Halbjahr um. Die heutigen Zeiten sollen bleiben.",
       yanit: [
-        "Eine fertige Woche lässt sich nicht aus einer Datei übernehmen. Geben Sie Ihre Listen ein und legen Sie die Stunden von Hand auf die heutigen Zeiten. So gelegte Stunden sind angeheftet; „Rest einplanen“ verschiebt sie nicht.",
+        "Ein fertiger Stundenplan lässt sich nicht aus einer Datei übernehmen. Geben Sie Ihre Listen ein und legen Sie die Stunden von Hand auf die heutigen Zeiten. So gelegte Stunden sind angeheftet; „Rest einplanen“ verschiebt sie nicht.",
       ],
     },
     {
@@ -185,7 +185,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "ortak-yerler",
       soru: "Wie lege ich gemeinsame Räume wie Labor oder Sporthalle an?",
       yanit: [
-        "Fügen Sie den Ort unter „Schule“ bei „Räume“ hinzu und wählen Sie die „Art“. Wählen Sie diese Art oder den Raum dann unter „Fächer“ bei „Wo“, für einzelnen Unterricht im Fenster „Stunde bearbeiten“. Çizelge legt nie zwei Stunden zur selben Zeit in einen Raum; reicht der Platz nicht, sagt es das.",
+        "Fügen Sie den Ort unter „Schule“ bei „Räume“ hinzu und wählen Sie die „Art“. Wählen Sie diese Art oder den Raum dann unter „Fächer“ bei „Wo“, für einzelnen Unterricht im Fenster „Stunde bearbeiten“. Çizelge legt nie zwei Stunden zur selben Zeit in einen Raum; reicht der Platz nicht, meldet Çizelge das.",
       ],
       baglanti: { ad: "Räume und Unterrichtsort", yol: "cizelge/ozellikler/#derslik" },
       ara: "labor raum räume klassenzimmer turnhalle sporthalle computerraum werkstatt klavierraum",

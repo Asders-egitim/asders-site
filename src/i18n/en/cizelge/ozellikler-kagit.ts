@@ -15,7 +15,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Handing over",
-        "You can hand a lesson over to another teacher. Periods that suit the new teacher stay in place; the others go back to the lessons not placed. Çizelge tells you how many hours before you hand it over.",
+        "You can hand a lesson over to another teacher. Periods that suit the new teacher stay in place; the others go back to the lessons not placed. Before you hand it over, Çizelge tells you how many hours that will be.",
       ],
       ["Two subjects", "A teacher can have two subjects."],
       [
@@ -33,7 +33,7 @@ export const kagitBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Days",
-        "You choose any of the seven days of the week. In English, a new school starts with Monday to Friday. A day can have 1 to 16 lessons.",
+        "You choose any of the seven days of the week. In the English version, a new school is set to Monday to Friday by default. A day can have 1 to 16 lessons.",
       ],
       [
         "Hours",
@@ -49,7 +49,7 @@ export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "derslik",
     baslik: "Rooms and where a lesson takes place",
-    ozet: "Tie a lesson that needs a place such as a laboratory to that place. Two lessons never share a room in the same period.",
+    ozet: "Assign a lesson that needs a laboratory, for example, to that place. Two lessons never share a room in the same period.",
     maddeler: [
       [
         "Room type",
@@ -73,14 +73,14 @@ export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "excel",
     baslik: "“Take from Excel”",
-    ozet: "You take lists of teachers, classes, lessons and unavailable days from a file. A finished timetable cannot be taken.",
+    ozet: "You can import lists of teachers, classes, lessons and unavailable days. A finished timetable cannot be imported.",
     maddeler: [
       [
         "Where",
-        "The “Take from Excel” button is in the “Teachers” and “Classes” tabs. You choose your file or paste what you copied from a table. You can also download a list from Google Sheets as an Excel file and take it.",
+        "The “Take from Excel” button is in the “Teachers” and “Classes” tabs. You choose your file or paste what you copied from a table. You can also download a list from Google Sheets as an Excel file and import it.",
       ],
       [
-        "What is taken",
+        "What is imported",
         "Teachers, classes, lessons and unavailable days. The file can be up to 5 MB and 5000 rows, and must not have a password.",
       ],
       [
@@ -89,11 +89,11 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Summary",
-        "Before taking the list you see how many entries are new, how many will change and how many stay the same. None of your entries are deleted. One press of “Undo” puts everything back.",
+        "Before importing, you see how many entries are new, how many will change and how many stay the same. None of your entries are deleted. One press of “Undo” puts everything back.",
       ],
       [
         "Finished timetable",
-        "A finished timetable cannot be taken; you place the lessons in ASDers Çizelge. If today’s periods are to stay the same, place the lessons by hand: a lesson placed by hand is pinned.",
+        "A finished timetable cannot be imported; you place the lessons in ASDers Çizelge. If today’s periods are to stay the same, place the lessons by hand: a lesson placed by hand is pinned.",
       ],
     ],
     tablo: {
@@ -180,11 +180,11 @@ export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "programlarim",
     baslik: "“My timetables”: earlier states and a new term",
-    ozet: "In a new term your lists stay and the week is emptied. A deleted timetable can be restored for 30 days.",
+    ozet: "In a new term your lists stay and the timetable is cleared. A deleted timetable can be restored for 30 days.",
     maddeler: [
       [
         "More than one timetable",
-        "In the “File” menu choose “New timetable…”, then “New term”. Teachers, classes, lessons and rules stay; the week is emptied. Your old timetable stays as it is.",
+        "In the “File” menu choose “New timetable…”, then “New term”. Teachers, classes, lessons and rules stay; the timetable is cleared. Your old timetable stays as it is.",
       ],
       [
         "Earlier states",

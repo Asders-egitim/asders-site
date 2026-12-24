@@ -24,7 +24,7 @@ const kilavuz: Yardim["kilavuz"] = {
       satirlar: [
         [
           "Auf dem Computer",
-          "Wählen Sie „Ich habe eine Liste auf dem Computer“ und geben Sie sie an. Tage und Stunden fragt Çizelge einmal ab, wenn Sie auf „Stundenplan erstellen“ klicken; stimmen sie nicht, wählen Sie „Tage ändern“.",
+          "Wählen Sie „Ich habe eine Liste auf dem Computer“ und dann Ihre Datei. Tage und Stunden fragt Çizelge einmal ab, wenn Sie auf „Stundenplan erstellen“ klicken; stimmen sie nicht, wählen Sie „Tage ändern“.",
         ],
         [
           "Noch nicht",
@@ -91,7 +91,7 @@ export const yardim: Yardim = {
       "Löschen Sie weder Browserverlauf noch Websitedaten; sonst kann auch Ihr Stundenplan weg sein.",
       "Speichern Sie Ihren Stundenplan in eine Datei.",
       "Laden Sie die Seite neu, oder schließen und öffnen Sie Çizelge.",
-      "Nutzen Sie Firefox oder Safari, öffnen Sie die gespeicherte Datei in Chrome oder Edge.",
+      "Wenn Sie Firefox oder Safari nutzen, öffnen Sie die gespeicherte Datei in Chrome oder Edge.",
       "Hilft das nicht, schreiben Sie uns: wo Sie Çizelge öffnen, was Sie gemacht haben und was genau auf dem Bildschirm steht.",
     ],
     program:

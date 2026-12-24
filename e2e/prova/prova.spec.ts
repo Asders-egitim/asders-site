@@ -52,7 +52,7 @@ for (const yol of SAYFALAR) {
       await page.setViewportSize({ width: genislik, height: 844 });
       await page.goto(yol);
       await expect(page.locator("main")).not.toContainText(
-        /ile gelecek|henüz yayımlanmadı|comes with 7|not (released|available) yet|kommt mit 7|noch nicht (veröffentlicht|verfügbar)/,
+        /ile gelecek|henüz yayımlanmadı|from version 7|not (released|available) yet|ab Version 7|erscheint mit Version 7|noch nicht (veröffentlicht|verfügbar)/,
       );
       const sonuc = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])

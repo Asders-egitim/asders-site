@@ -3,7 +3,7 @@ import type { UrunSozleri } from "../../tr/cizelge";
 
 /** Süre bitince ne olduğu tek sözdür: Lisans sayfası ve Yardım aynısını yazar. */
 export const sureBitince =
-  "Ihr Stundenplan wird nicht gelöscht; Sie können ihn weiter öffnen und ansehen. Bearbeiten, Erstellen, Drucken, PDF- oder Excel-Export und Senden brauchen eine Lizenz.";
+  "Nach Ablauf wird Ihr Stundenplan nicht gelöscht; Sie können ihn weiter ansehen. Bearbeiten, Erstellen, Drucken, PDF- oder Excel-Export und Senden brauchen dann eine Lizenz.";
 
 export const lisans: UrunSozleri["lisans"] = {
   seoBaslik: "Lizenz",
@@ -38,7 +38,7 @@ export const lisans: UrunSozleri["lisans"] = {
       "Per WhatsApp oder E-Mail senden",
     ],
     uyari:
-      "Die gespeicherte Datei ist keine Excel-Datei und öffnet sich nicht in Excel. Drucken und exportieren Sie (PDF, Excel) vor Ablauf.",
+      "Die gespeicherte Datei ist keine Excel-Datei und öffnet sich nicht in Excel. Erstellen Sie Ausdrucke, PDF- und Excel-Dateien vor Ablauf.",
   },
   nedir: {
     baslik: "Was ist eine Lizenz?",
@@ -85,7 +85,7 @@ export const lisans: UrunSozleri["lisans"] = {
     baslik: "Was passiert nach Ihrer Anfrage?",
     adimlar: [
       "Alparslan Semiz beantwortet Ihre Nachricht.",
-      "Er nennt Ihnen den Preis, die Zahl der Computer und Standorte und den Zahlungsweg.",
+      "Er nennt Ihnen den Preis, für wie viele Computer und Standorte er gilt, und den Zahlungsweg.",
       "Sind wir uns einig, kommt die Lizenzdatei per E-Mail, und Sie laden sie wie oben beschrieben.",
     ],
     sure: "Schreiben Sie vor Ablauf der Testzeit, damit Sie weiterarbeiten können, während Sie auf unsere Antwort warten.",
@@ -96,7 +96,7 @@ export const lisans: UrunSozleri["lisans"] = {
     baslik: "Lizenz anfragen",
     not: "Unverbindlich, keine Bestellung.",
     giris: "Drei Felder genügen.",
-    ekle: "Auf Wunsch: Telefon, Anzahl und Nachricht",
+    ekle: "Optional: Telefon, Zahl der Lehrkräfte und Computer, Nachricht",
     epostaKonusu: "Lizenz für ASDers Çizelge",
     kurum: "Name Ihrer Einrichtung (sonst Ihr eigener Name)",
     ad: "Ihr Name",

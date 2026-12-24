@@ -8,13 +8,13 @@ const TEK_SAYI = "One number for all";
 export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "program",
-    baslik: "Build the week",
+    baslik: "Build the timetable",
     ozet: "Press “Build the timetable”; Çizelge places the lessons by your rules.",
     gorsel: "hafta",
     maddeler: [
       [
         "Building",
-        "“Place the rest” places the remaining lessons by your rules. When the week is empty, this button is called “Build the timetable”.",
+        "“Place the rest” places the remaining lessons by your rules. When the timetable is empty, this button is called “Build the timetable”.",
       ],
       [
         "Stopping and pinning",
@@ -41,7 +41,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
     ozet: "Drag it; where it cannot go, you see why.",
     gorsel: "tasi-neden",
     maddeler: [
-      ["Moving", "Drag the lesson, or press the lesson and then its new period."],
+      ["Moving", "Drag the lesson, or click the lesson, then its new period."],
       [
         "Suitable periods",
         "Suitable periods are marked and say “You can drop it here.” Where the lesson cannot go, the reason is written.",
@@ -63,16 +63,16 @@ export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "sigmayan",
     baslik: "When a lesson does not fit",
-    ozet: "You see how many hours are left, any reason and suggestions.",
+    ozet: "You see what is unplaced and, where possible, why and what might help.",
     gorsel: "sigmayinca",
     maddeler: [
       [
         "The reason",
-        "If closed periods and rules are very tight, some lessons may not be placed. Çizelge says how many lesson hours are left and, if it can find it, why.",
+        "If closed periods and rules are very tight, some lessons may not be placed. Çizelge says how many lesson hours are unplaced and, if it can find it, why.",
       ],
       [
         "The suggestion",
-        "If it can, it also suggests what could change so that the lesson fits; for example, a teacher coming for one more hour. “Try” shows how the week would look; if you do not like it, undo it. The installed Çizelge searches faster than the one in a browser.",
+        "If it can, it also suggests what could change so that the lesson fits; for example, a teacher coming for one more hour. “Try” shows how the timetable would look; if you do not like it, undo it. The installed Çizelge searches faster than the one in a browser.",
       ],
       [
         "A lesson not placed",
@@ -82,7 +82,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
   },
   {
     kimlik: "musaitlik",
-    baslik: "“Availability”: who cannot come when",
+    baslik: "“Availability”: who is unavailable, and when",
     ozet: "Close a teacher’s unavailable days or periods; no lesson goes there.",
     gorsel: "musaitlik",
     maddeler: [
@@ -101,14 +101,14 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Closing later",
-        "If you close a period after the week is built, the lesson is not deleted; it is marked with “!”. You can have it moved with “Move to other periods”.",
+        "If you close a period after the timetable is built, the lesson is not deleted; it is marked with “!”. You can have it moved with “Move to other periods”.",
       ],
     ],
   },
   {
     kimlik: "gun-degisti",
-    baslik: "If a teacher’s day changes",
-    ozet: "You do not need to build the week again. “Move to other periods” moves only the lessons in those periods.",
+    baslik: "If a teacher’s availability changes",
+    ozet: "You do not need to build the timetable again. “Move to other periods” moves only the lessons in those periods.",
     maddeler: [
       [
         "Mark it",
@@ -181,12 +181,12 @@ export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "bugun",
     baslik: "“Today”: who covers an absence",
-    ozet: "Press the name; possible substitutes are listed with the reason.",
+    ozet: "Click the name; possible substitutes are listed with the reason.",
     gorsel: "bugun-gonder",
     maddeler: [
       [
         "Who is absent",
-        "Under “Who is absent?”, press the teacher’s name. You choose when they are away: all day, morning, afternoon or from a certain lesson on.",
+        "Under “Who is absent?”, click the teacher’s name. You choose when they are away: all day, morning, afternoon or from a certain lesson on.",
       ],
       [
         "Suggestions",
@@ -202,7 +202,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "If you know in advance",
-        "Go to that date (with the arrows or the date button at the top), then press the teacher’s name. You choose who covers that day’s lessons ahead of time.",
+        "Go to that date (with the arrows or the date button at the top), then click the teacher’s name. You choose who covers that day’s lessons ahead of time.",
       ],
       [
         "This week only",

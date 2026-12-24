@@ -3,7 +3,7 @@ import type { UrunSozleri } from "../../tr/cizelge";
 
 /** Süre bitince ne olduğu tek sözdür: Lisans sayfası ve Yardım aynısını yazar. */
 export const sureBitince =
-  "Your timetable is not deleted; you can still open and view it. Editing, building, printing, PDF or Excel export and sending need a licence.";
+  "When your time is up, your timetable is not deleted; you can still view it. Editing, building, printing, PDF or Excel export and sending then need a licence.";
 
 export const lisans: UrunSozleri["lisans"] = {
   seoBaslik: "Licence",
@@ -15,7 +15,7 @@ export const lisans: UrunSozleri["lisans"] = {
   deneme: {
     baslik: "How the 7 days work",
     metin:
-      "The trial starts on the first day you enter your own data in Çizelge or take it from a file. Opening it and looking around does not start the trial. “Look at an example school” does not start it; “Load the sample school” does. For 7 days you can use everything. You do not need an account or a payment card.",
+      "The trial starts on the first day you enter your own data in Çizelge or import it from a file. Opening it and looking around does not start the trial. “Look at an example school” does not start it; “Load the sample school” does. For 7 days you can use everything. You do not need an account or a payment card.",
     ipucu:
       "Before you start entering data, collect the days and hours when your teachers are available. That leaves all 7 days for the trial itself.",
   },
@@ -68,18 +68,18 @@ export const lisans: UrunSozleri["lisans"] = {
     metin:
       "Çizelge does not bring branches together on a shared screen. Each branch keeps its own timetable on its own computer. There are no head-office reports, user accounts or permissions.",
     ogretmen:
-      "It also cannot see when a teacher who works at two branches is booked at both. In each branch’s timetable, you close the periods the teacher spends at the other branch.",
+      "Nor does it detect clashes for a teacher who works at two branches. In each branch’s timetable, you close the periods the teacher spends at the other branch.",
     dosya:
       "Each branch can send its timetable to head office as a file. There, “Open from file…” adds it as a separate timetable and does not overwrite the others. All branches must use the same version of ASDers Çizelge.",
     sonuc:
-      "If each branch makes its own timetable, Çizelge suits you. If you want to manage them all from one place, it does not.",
+      "If each branch makes its own timetable, Çizelge is right for you. If you want to manage them all from one place, it is not.",
   },
   birakirsa: {
     baslik: "What if ASDers stops?",
     metin:
       "Çizelge installed on a computer and the “Mozaik.html” file work without connecting to us for as long as your licence lasts; the licence is checked offline. Your timetables stay on your own computer.",
     tarayici:
-      "The version that opens in a browser comes from our address; if that address closes, we cannot promise it will work. New licences could not be issued either: when yours ends, your timetable and saved file open to view only. You could not edit, print, send, or export to PDF or Excel.",
+      "The browser version is served from our web address; if that site goes offline, we cannot promise it will work. New licences could not be issued either: when yours ends, your timetable and saved file open to view only. You could not edit, print, send, or export to PDF or Excel.",
   },
   yazinca: {
     baslik: "After you write",
@@ -96,12 +96,12 @@ export const lisans: UrunSozleri["lisans"] = {
     baslik: "Request a licence",
     not: "Not an order; no commitment.",
     giris: "Three fields are enough.",
-    ekle: "Add phone, numbers, message (optional)",
+    ekle: "Add phone, school size or message (optional)",
     epostaKonusu: "ASDers Çizelge licence",
     kurum: "School or centre (or your own name)",
     ad: "Your name",
     eposta: "Your email address",
-    epostaYardim: "We send our reply and your licence file here.",
+    epostaYardim: "We reply and send your licence file here.",
     telefon: "Your phone number (optional)",
     telefonYardim: "Fill this in if you would like to talk on the phone.",
     ogretmen: "How many teachers do you have? (optional)",

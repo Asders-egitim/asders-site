@@ -25,7 +25,7 @@ const programBolumu = {
   maddeler: [
     "In der Sicherung stehen auch Namen und Telefonnummern der Lehrkräfte. Denken Sie daran, wenn Sie die Datei per E-Mail senden oder teilen.",
     `Çizelge sendet Ihren Stundenplan nicht an uns. Die Browserversion (${new URL(cizelge.uygulama).host}) nutzt das Netz nur für zwei Dinge: um die eigene Seite zu öffnen und nach neuen Versionen zu sehen.`,
-    `Das installierte Çizelge${surumeGore("", ` (kommt mit ${siradakiSurum})`)} nutzt das Netz nur für Aktualisierungen: wenn Sie auf „Nach Aktualisierungen suchen“ klicken und die neue Version herunterladen. Fehlt unter Windows Microsoft WebView2, lädt die Installation es von Microsoft.`,
+    `Das installierte Çizelge${surumeGore("", ` (ab Version ${siradakiSurum})`)} nutzt das Netz nur für Aktualisierungen: wenn Sie auf „Nach Aktualisierungen suchen“ klicken und die neue Version herunterladen. Fehlt unter Windows Microsoft WebView2, lädt die Installation es von Microsoft.`,
   ],
 };
 

@@ -10,7 +10,7 @@ export const iletisim: UrunSozleri["iletisim"] = {
   konular: {
     "": "Choose",
     lisans: "Licence and price",
-    uyar: "Does it suit us?",
+    uyar: "Is it right for us?",
     takildim: "I got stuck using ASDers Çizelge",
     cizelge: "About ASDers Çizelge",
     tahta: "Whiteboard app or question-writing tool",
@@ -49,8 +49,8 @@ export const iletisim: UrunSozleri["iletisim"] = {
 export const form: UrunSozleri["form"] = {
   ...ortak.form,
   bilgi:
-    "ASDers (Adem and Alparslan Semiz) receives this by email, to reply to you and, if you wish, prepare your licence.",
-  gizlilik: "Where does it go?",
+    "This is emailed to ASDers (Adem and Alparslan Semiz). We use it to reply and, if you wish, prepare your licence.",
+  gizlilik: "Privacy",
   robotYeri: "The bot check appears here.",
   yedekYol: "Or email us:",
   epostaKonusu: "ASDers Çizelge licence request",

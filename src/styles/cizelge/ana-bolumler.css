@@ -126,7 +126,7 @@ section.ana-bolum.as-bolum {
   text-align: center;
 }
 
-/* “Size uyar mı?” bağlantısı iki satıra bölünmez. */
+/* “Size uyar mı?” bağlantısı iki satıra bölünmez; satıra hiç sığmıyorsa (%200 yazı) kendi içinde sarar. */
 #neyi-yapmaz a {
-  white-space: nowrap;
+  display: inline-block;
 }
