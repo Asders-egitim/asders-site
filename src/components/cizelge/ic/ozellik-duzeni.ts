@@ -46,7 +46,7 @@ export function solMadde(maddeler: readonly Madde[], oran: number): number {
 }
 
 /** Kısa bölümün bir sütundaki yaklaşık boyu (px): başlık payı ve satırlar. */
-export function bolumBoyu(b: Bolum, harf: number): number {
+function bolumBoyu(b: Bolum, harf: number): number {
   const sozler: readonly Madde[] = [b.giris ?? "", ...(b.maddeler ?? []), ...(b.son ?? [])];
   const satirlar = sozler.reduce<number>((t, m) => t + boyu(m, harf), 0);
   return BASLIK + satirlar + (b.ayrintilar?.length ?? 0) * KUTU;

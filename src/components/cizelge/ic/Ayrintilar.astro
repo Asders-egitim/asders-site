@@ -26,7 +26,8 @@ const { ayrintilar, tablo } = Astro.props;
   {tablo && (
     <details class="ozellik-kutu-tablo">
       <summary><h3>{tablo.baslik}</h3></summary>
-      <Tablo ad={tablo.baslik} sutunlar={tablo.sutunlar} satirlar={tablo.satirlar} hepTablo />
+      {/* Geniş ekrandaki açık tabloyla aynı ad iki bölgeye verilmez. */}
+      <Tablo ad={`${tablo.baslik}, liste`} sutunlar={tablo.sutunlar} satirlar={tablo.satirlar} hepTablo />
     </details>
   )}
 </div>

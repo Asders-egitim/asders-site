@@ -1,6 +1,7 @@
 ---
 // Ürün kapalıyken ana sayfadaki "Açılınca haber isterseniz yazın" bağlantısı İletişim'e `?konu=haber` ile gelir:
-// konu seçili gelir (söz verilmez; yalnız e-postanın konusuna yazılır). Betik yoksa hiçbir şey değişmez.
+// konu seçili gelir (söz verilmez; yalnız e-postanın konusuna yazılır). Alanı betik ekler: kapalı formun
+// durağan hâlinde konu alanı yoktur, betik yoksa hiçbir şey değişmez.
 interface Props {
   konu: string;
   ad: string;
@@ -9,13 +10,18 @@ interface Props {
 const { konu, ad } = Astro.props;
 ---
 <p class="haber-konusu" data-haber hidden><strong>{konu}:</strong> {ad}</p>
-<input type="hidden" name="konu" value="haber" id="haber-konu" disabled />
 
 <script>
-  if (new URLSearchParams(location.search).get("konu") === "haber") {
-    const gizli = document.querySelector<HTMLInputElement>("#haber-konu");
-    if (gizli) gizli.disabled = false;
-    document.querySelector("[data-haber]")?.removeAttribute("hidden");
+  const yer = document.querySelector("[data-haber]");
+  if (yer && new URLSearchParams(location.search).get("konu") === "haber") {
+    const alan = document.createElement("input");
+    alan.type = "hidden";
+    alan.name = "konu";
+    alan.id = "haber-konu";
+    // Gönderimden sonraki sıfırlama da değeri korur.
+    alan.defaultValue = "haber";
+    yer.parentNode?.insertBefore(alan, yer);
+    yer.removeAttribute("hidden");
   }
 </script>
 

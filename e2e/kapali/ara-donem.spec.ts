@@ -31,7 +31,9 @@ test("kartta düğme yerine durum ve iletişim; hiçbir sayfada ürün bağlant�
     "/tr/iletisim/?konu=haber",
   );
   // "Henüz yayında değil" sayfada bir kez, ürün kartında.
-  expect((await page.locator("main").innerText()).match(/henüz yayında değil/gi)).toHaveLength(1);
+  expect((await page.locator("main").textContent())?.match(/henüz yayında değil/gi)).toHaveLength(
+    1,
+  );
   // Alt bilgideki ürün sözü bağlantı değildir.
   const altBilgi = page.locator("body > footer");
   await expect(altBilgi).toContainText("ASDers Çizelge: haftalık ders programı");
@@ -56,10 +58,9 @@ test("iletişimde ürün soruları için de bu sayfadaki form", async ({ page })
 test("açılınca haber bağlantısı: konu seçili gelir ve gönderimde taşınır", async ({ page }) => {
   await page.goto("/tr/iletisim/");
   await expect(page.locator("[data-haber]")).toBeHidden();
-  await expect(page.locator("#haber-konu")).toBeDisabled();
+  await expect(page.locator("#haber-konu")).toHaveCount(0);
   await page.goto("/tr/iletisim/?konu=haber");
   await expect(page.locator("[data-haber]")).toHaveText("Konu: ASDers Çizelge’nin açılışı");
-  await expect(page.locator("#haber-konu")).toBeEnabled();
   await expect(page.locator("#haber-konu")).toHaveValue("haber");
   await axe(page);
 });

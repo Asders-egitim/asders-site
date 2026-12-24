@@ -10,6 +10,8 @@ const ACIK = [
   "/tr/cizelge/yardim/",
   "/tr/rehber/dershane-ders-programi-hazirlama/",
   "/tr/rehber/ogretmenden-gelemedigi-saatleri-isteme/",
+  "/tr/rehber/ogretmen-degisince-ders-programi/",
+  "/tr/rehber/program-kagidi-nereye-asilir/",
 ];
 const EKRANLAR = [
   [1366, 768],

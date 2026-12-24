@@ -22,7 +22,8 @@ function sorulariTopla(bolumler: readonly HTMLElement[]): Soru[] {
     const bolum = aramaMetni(b.querySelector("h2")?.textContent ?? "");
     return [...b.querySelectorAll<HTMLDetailsElement>(".as-sss > details")].map((oge) => {
       const yer = document.createComment("soru");
-      oge.before(yer);
+      // Worker tipleri DOM'un `before`/`after`/`append` imzalarını gölgeler: eski adlar kullanılır.
+      oge.parentNode?.insertBefore(yer, oge);
       const [soru, ...govde] = [...oge.children].map((c) => c.textContent ?? "");
       const kayit = {
         soru: aramaMetni(soru ?? ""),
@@ -50,7 +51,7 @@ export function suzmeyiKur(): void {
   const sorular = sorulariTopla(bolumler);
   const suz = (): void => {
     const bos = aramaMetni(kutu.value) === "";
-    for (const s of sorular) s.yer.after(s.oge);
+    for (const s of sorular) s.yer.parentNode?.insertBefore(s.oge, s.yer.nextSibling);
     const bulunan = bos
       ? []
       : eslesenler(
@@ -59,7 +60,7 @@ export function suzmeyiKur(): void {
         );
     for (const i of bulunan) {
       const soru = sorular[i];
-      if (soru) liste.append(soru.oge);
+      if (soru) liste.appendChild(soru.oge);
     }
     for (const b of bolumler) {
       b.hidden = !bos;
