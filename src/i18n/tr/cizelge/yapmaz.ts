@@ -8,7 +8,7 @@ export const okulKapsami =
 
 export const uygunDegil: readonly Madde[] = [
   [
-    "Grubu bölme ve seçmeli ders",
+    "Sınıfı bölme ve seçmeli ders",
     "iki sınıfı birleştirmez, bir sınıfı gruplara bölmez, seçmeli ders düzenlemez. Her dersin bir sınıfı, bir öğretmeni olur.",
   ],
   ["Nöbet listesi", "hazırlamaz."],
@@ -25,7 +25,7 @@ export const yapmaz: readonly Madde[] = [
   ],
   [
     "Ders süresi",
-    "her gruba ayrı ders süresi veremezsiniz; aynı gün bütün gruplar aynı saatleri kullanır.",
+    "her sınıfa ayrı ders süresi veremezsiniz; aynı gün bütün sınıflar aynı saatleri kullanır.",
   ],
   [
     "Etüt ve deneme sınavı",

@@ -26,7 +26,7 @@ export const ana = {
     kutular: [
       {
         baslik: "Kime uyar",
-        metin: `Haftalık sabit grup dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami} Laboratuvar gibi ortak yerler dersine bağlanır.`,
+        metin: `Haftalık sabit sınıf dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami} Laboratuvar gibi ortak yerler dersine bağlanır.`,
         baglar: [{ ad: "Kimlere uyar, kimlere uymaz?", yol: "yardim/#uyar-mi" }],
       },
       {
@@ -77,7 +77,7 @@ export const ana = {
           kimlik: "dil-kursu",
           ad: "Dil kursuysanız",
           metin:
-            "Gruplarınızı ve yarı zamanlı öğretmenlerinizi dizer. Gruplara ayrı ders süresi verilmez.",
+            "Sınıflarınızı ve yarı zamanlı öğretmenlerinizi dizer. Sınıflara ayrı ders süresi verilmez.",
         },
         {
           kimlik: "ogretmenim",
@@ -154,7 +154,7 @@ export const ana = {
   },
   yapmaz: {
     baslik: "Çizelge neyi yapmaz",
-    giris: "Çizelge haftalık sabit sınıf derslerini dizer; her grubunuz Çizelge’de bir sınıftır.",
+    giris: "Çizelge haftalık sabit sınıf derslerini dizer.",
     uygunDegilBaslik: "Bunlar gerekiyorsa size uygun değildir",
     uygunDegil,
     yapmazBaslik: "Bunları yapmaz",
