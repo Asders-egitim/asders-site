@@ -1,0 +1,44 @@
+---
+// Yenilikler: her sürüm bir satır; solda sürümün adı ve tarihi, sağda değişenler (geniş ekranda iki sütun).
+import Kapanis from "../../../components/cizelge/Kapanis.astro";
+import Not from "../../../components/Not.astro";
+import SayfaBasi from "../../../components/SayfaBasi.astro";
+import { ceviri } from "../../../i18n";
+import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import { doldur, gunAdi } from "../../../lib/metin";
+import { type Dil, dilYollari } from "../../../lib/site";
+import { bekleyenSurum, siradakiSurum, surumTarihi, yayinda } from "../../../veri/surum";
+import "../../../styles/cizelge/ic.css";
+
+export const getStaticPaths = dilYollari;
+const dil = Astro.params.dil as Dil;
+const t = ceviri(dil).cizelge;
+const y = t.yenilikler;
+const capa = (ad: string) => ad.replace(".", "-");
+/** Adın altındaki söz: yayımlanmadıysa bu, yayımlandıysa tarihi. */
+const ek = (ad: string) => (bekleyenSurum(ad) ? `(${y.bekliyor})` : gunAdi(surumTarihi(ad)));
+---
+<CizelgeTaban genis dil={dil} yol="cizelge/yenilikler/" baslik={y.seoBaslik} aciklama={y.seoAciklama}>
+  <div class="kisa-sayfa">
+  <SayfaBasi baslik={y.baslik} giris={y.giris}>
+    {!yayinda() && <Not class="ic-bekliyor" slot="yan">{doldur(y.bekleyenNot, { surum: siradakiSurum })}</Not>}
+  </SayfaBasi>
+  <div class="as-akis">
+    <div class="as-sayfa">
+      {
+        y.surumler.map((s) => (
+          <section class="surum" id={capa(s.surum)}>
+            <h2>
+              {y.surum} {s.surum}
+              {ek(s.surum) && <span class="surum__ek"><span class="as-gorunmez">, </span>{ek(s.surum)}</span>}
+            </h2>
+            <ul>{s.maddeler.map((m) => (<li>{m}</li>))}</ul>
+          </section>
+        ))
+      }
+      <p class="surum-sonu"><a class="as-baglanti--tek" href={`/${dil}/cizelge/indir/#guncelleme`}>{y.guncellemeBaglanti}</a></p>
+    </div>
+  </div>
+  </div>
+  <Kapanis dil={dil} soz={t.kapanis.dene} />
+</CizelgeTaban>

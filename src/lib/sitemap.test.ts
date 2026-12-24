@@ -8,45 +8,72 @@ const sayfalar = [
   "./[dil]/kunye.astro",
   "./[dil]/gizlilik.astro",
 ];
+const bos = { sayfalar: [], urun: [], blog: [], diller };
 
 describe("haritaGirdileri", () => {
   it("noindex sayfalar (kunye, gizlilik, tarz) haritaya girmez", () => {
-    const yollar = haritaGirdileri({ sayfalar, blog: [], diller }).map((g) => g.yol);
+    const yollar = haritaGirdileri({ ...bos, sayfalar }).map((g) => g.yol);
     expect(yollar).toEqual(["", "iletisim/"]);
     expect(NOINDEX_SAYFALAR).toEqual(["kunye", "gizlilik", "tarz"]);
   });
 
-  it("blog yazıları dil başına gruplanır; yazı yoksa blog girdisi çıkmaz", () => {
+  it("alt klasördeki ürün sayfaları kendi yoluyla girer; ana sayfa ile karışmaz", () => {
+    const urun = [
+      { yol: "cizelge/", dosya: "src/urun/sayfalar/cizelge/index.astro" },
+      { yol: "rehber/", dosya: "r.astro", kaynaklar: ["src/content/blog"] },
+    ];
+    const girdiler = haritaGirdileri({ ...bos, sayfalar, urun });
+    expect(girdiler.map((g) => g.yol)).toEqual(["", "cizelge/", "iletisim/", "rehber/"]);
+    expect(girdiler.at(-1)?.gitYollari).toEqual([
+      "r.astro",
+      "src/i18n/tr/cizelge",
+      "src/content/blog",
+    ]);
+  });
+
+  it("rehber yazıları dil başına gruplanır; yazı yoksa yazı girdisi çıkmaz", () => {
     const blog = [
       "../content/blog/tr/ilk-yazi.md",
       "../content/blog/en/ilk-yazi.md",
       "../content/blog/tr/ikinci.md",
     ];
-    const girdiler = haritaGirdileri({ sayfalar: [], blog, diller });
-    expect(girdiler.map((g) => g.yol)).toEqual(["blog/", "blog/ikinci/", "blog/ilk-yazi/"]);
-    expect(girdiler[1]?.diller).toEqual(["tr"]);
-    expect(girdiler[2]?.diller).toEqual(["en", "tr"]);
-    expect(haritaGirdileri({ sayfalar: [], blog: [], diller })).toEqual([]);
+    const girdiler = haritaGirdileri({ ...bos, blog });
+    expect(girdiler.map((g) => g.yol)).toEqual(["rehber/ikinci/", "rehber/ilk-yazi/"]);
+    expect(girdiler[0]?.diller).toEqual(["tr"]);
+    expect(girdiler[1]?.diller).toEqual(["en", "tr"]);
+    expect(haritaGirdileri(bos)).toEqual([]);
+  });
+});
+
+describe("lastmod kaynakları", () => {
+  it("her sayfa kendi sözlerine bakar: birinin değişmesi öbürünün tarihini oynatmaz", () => {
+    const [ana, iletisim] = haritaGirdileri({ ...bos, sayfalar });
+    expect(ana?.gitYollari).toEqual([
+      "src/pages/[dil]/index.astro",
+      "src/i18n/tr/ana.ts",
+      "src/components/ana",
+    ]);
+    expect(iletisim?.gitYollari).toEqual([
+      "src/pages/[dil]/iletisim.astro",
+      "src/i18n/tr/iletisim.ts",
+    ]);
   });
 });
 
 describe("urlKayitlari ve sitemapXml", () => {
-  const girdiler = haritaGirdileri({ sayfalar, blog: [], diller });
+  const girdiler = haritaGirdileri({ ...bos, sayfalar });
   const kok = "https://ornek.example.com";
 
   it("lastmod git'ten gelir; yol {dil} yer tutucusunu doldurur", () => {
     const sorulan: string[][] = [];
-    const kayitlar = urlKayitlari(
-      haritaGirdileri({ sayfalar: [], blog: ["../content/blog/tr/a.md"], diller }),
-      {
-        kok,
-        anaDil: "tr",
-        lastmod: (yollar) => {
-          sorulan.push(yollar);
-          return "2026-05-06";
-        },
+    const kayitlar = urlKayitlari(haritaGirdileri({ ...bos, blog: ["../content/blog/tr/a.md"] }), {
+      kok,
+      anaDil: "tr",
+      lastmod: (yollar) => {
+        sorulan.push(yollar);
+        return "2026-05-06";
       },
-    );
+    });
     expect(sorulan).toContainEqual(["src/content/blog/tr/a.md"]);
     expect(kayitlar.every((k) => k.lastmod === "2026-05-06")).toBe(true);
   });

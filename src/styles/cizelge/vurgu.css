@@ -1,0 +1,4 @@
+/* Ürün sayfalarının paket stili ve vurgusu TEK modülde: ayrı ayrı içe aktarılınca Vite paketin ortak parçasını
+   iki yerleşim arasında bölüyor ve varsayılan mürekkep vurgusu ürün vurgusundan sonra bağlanabiliyor. */
+@import "@asders/tarz/css/hepsi.css";
+@import "@asders/tarz/css/urun/cizelge.css";

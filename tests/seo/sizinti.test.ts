@@ -1,0 +1,76 @@
+// Kapalı hâlin sızıntı denetimi (ADR 0011): ürün sayfaları üretilmediği gibi ürün görselleri, canlı örneğin
+// betiği ve stili, ürün eklerinin betiği de derlemeye girmez. Açık hâl karşı örnektir: aynı denetim orada
+// bulduğu için kapalı hâlde boş dönmesi anlamlıdır.
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+import { basename, join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { ACIK_KLASOR, kapaliKlasor, metinDosyalari, tumDosyalar } from "../obur-hal";
+
+const VARLIK = join(import.meta.dirname, "..", "..", "src", "assets");
+/** Uygulama ekran görüntüleri ve ürünün paylaşım görseli. */
+const ekranlar = [
+  ...readdirSync(join(VARLIK, "ekran")).map((ad) => join(VARLIK, "ekran", ad)),
+  join(VARLIK, "og-cizelge.png"),
+].map((yol) => ({ govde: basename(yol, ".png"), ozet: ozet(yol) }));
+
+function ozet(dosya: string): string {
+  return createHash("sha256").update(readFileSync(dosya)).digest("hex");
+}
+
+/** Adı ya da içeriği bir uygulama ekran görüntüsünden gelen dosyalar. */
+function ekranKokenliler(klasor: string): string[] {
+  return tumDosyalar(klasor).filter((ad) => {
+    const dosya = basename(ad);
+    const adiyla = ekranlar.some((e) => dosya.startsWith(`${e.govde}.`));
+    return adiyla || ekranlar.some((e) => e.ozet === ozet(join(klasor, ad)));
+  });
+}
+
+/** Yalnız ürün sayfalarında ya da ürün eklerinde bulunan izler (canlı örnek, süzme, konu alanları). */
+const URUN_IZLERI =
+  /data-demo|demo-ders|demo-kume|data-suz|data-gonder(?!iliyor)|takildim|iletisim-konu|cizelge\.asders\.net|\/tr\/(cizelge|rehber)/;
+
+const izTasiyanlar = (klasor: string): string[] =>
+  metinDosyalari(klasor)
+    .filter(([, icerik]) => URUN_IZLERI.test(icerik))
+    .map(([ad]) => ad);
+
+const urunSayfalari = (klasor: string): string[] =>
+  tumDosyalar(klasor).filter((ad) => /^tr\/(cizelge|rehber)\/|^tr\/rss\.xml$/.test(ad));
+
+/** `_astro` altında olup hiçbir sayfa, stil ya da betiğin adını anmadığı dosyalar. */
+function sahipsizler(klasor: string): string[] {
+  const metinler = metinDosyalari(klasor).map(([, icerik]) => icerik);
+  return tumDosyalar(klasor)
+    .filter((ad) => ad.startsWith("_astro/"))
+    .filter((ad) => !metinler.some((m) => m.includes(basename(ad))));
+}
+
+const kapali = kapaliKlasor();
+
+describe("kapalı hâl sızdırmaz", () => {
+  it("ürün, rehber ve RSS sayfası yok", () => {
+    expect(urunSayfalari(kapali)).toEqual([]);
+  });
+
+  it("ekran görüntülerinden ve ürünün paylaşım görselinden gelen hiçbir dosya yok", () => {
+    expect(ekranKokenliler(kapali)).toEqual([]);
+  });
+
+  it("canlı örneğin ve ürün eklerinin betiği, stili ve izi yok", () => {
+    expect(izTasiyanlar(kapali)).toEqual([]);
+  });
+
+  it("_astro altında sayfaların anmadığı dosya yok (toplu içe aktarma sızıntısı)", () => {
+    expect(sahipsizler(kapali)).toEqual([]);
+  });
+});
+
+describe("karşı örnek: açık hâlde denetim bunları bulur", () => {
+  it("ürün sayfaları, ekran görüntüleri ve izler var", () => {
+    expect(urunSayfalari(ACIK_KLASOR).length).toBeGreaterThanOrEqual(11);
+    expect(ekranKokenliler(ACIK_KLASOR).length).toBeGreaterThan(40);
+    expect(izTasiyanlar(ACIK_KLASOR)).toContain("tr/cizelge/index.html");
+  });
+});

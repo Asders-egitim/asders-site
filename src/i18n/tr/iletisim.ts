@@ -9,6 +9,46 @@ export const iletisim = {
   giris: "Mesajınızı Alparslan Semiz yanıtlar.",
   // Ürünün Yardım ve Lisans sayfaları gelene kadar ürün soruları da bu sayfadan.
   cizelge: "ASDers Çizelge hakkında da buradan yazabilirsiniz.",
+  // Yalnız ürün açıkken: ürünün sözlerindeki konu seçeneklerine eklenen ikisi (sıra KonuAlanlari.astro'da) ve
+  // üründen gelen ziyaretçinin dönüş bağlantısı.
+  urunKonulari: { uyar: "Kurumuma uyar mı?", cizelge: "ASDers Çizelge hakkında" },
+  donus: "ASDers Çizelge’ye dönün",
+  // Yan sütunun yalnız ekran okuyucuya görünen bölüm başlığı ve ilk kartın başlığı.
+  bilgiBasligi: "Yazmadan önce",
+  yanBaslik: "Başka yollar",
+  // "Mesajınızda neler olsun?": yanıtı kolaylaştıracak bilgiler; hiçbiri zorunlu değildir.
+  ne: {
+    baslik: "Mesajınızda neler olsun?",
+    genel: [
+      "Kurumunuzun türünü ve adını",
+      "Size hangi yoldan döneceğimizi: e-posta ya da telefon",
+      "Sorunuzu bir iki cümleyle",
+    ],
+    urun: [
+      { konu: "Lisans ve fiyat", cumle: "Öğretmen, şube ve bilgisayar sayısını yazın." },
+      { konu: "Kurumuma uyar mı?", cumle: "Günlerinizi, sınıf ve öğretmen sayınızı yazın." },
+      { konu: "Kullanırken takıldım", cumle: "Nerede açtığınızı ve ekranda ne yazdığını yazın." },
+      {
+        konu: "Akıllı tahta ya da soru üretim atölyesi",
+        cumle: "Kademeyi yazın; tahta için kaç tahtanız olduğunu da ekleyin.",
+      },
+    ],
+  },
+  // Gizlilik kartı; cümlelerin tamamı Gizlilik sayfasındadır.
+  nereyeBag: "Gizlilik sayfasını okuyun",
+  // Betik kapalıyken form yoktur: e-postaya ne yazılacağı ve konusu yazılı bağlantı.
+  betiksiz: {
+    baslik: "E-postaya şunları yazın:",
+    maddeler: [
+      "Adınızı ve soyadınızı",
+      "Kurumunuzun adını (isterseniz)",
+      "Sorunuzu; lisans için öğretmen, şube ve bilgisayar sayısını",
+    ],
+    baglanti: "Konusu yazılı e-posta açın",
+    // Lisans formunun betiksiz uyarısına eklenen cümle (i18n/form-kabugu.ts).
+    lisans:
+      "E-postaya kurumunuzun adını, adınızı, kaç öğretmeniniz olduğunu ve kaç bilgisayarda kullanacağınızı yazın.",
+  },
   eposta: "E-posta",
   telefon: "Telefon",
   whatsapp: "WhatsApp",
@@ -38,11 +78,11 @@ export const iletisim = {
     jsGerekli:
       "Tarayıcınızda JavaScript (sayfaların çalışması için gereken bir ayar) kapalı olduğu için form gönderilemiyor. {eposta} adresine yazın.",
     hata: {
-      ad: "Adınızı yazmadınız. Adınızı ve soyadınızı yazın.",
-      iletisimBos: "E-posta ya da telefon yazmadınız. Size ulaşabilmemiz için birini yazın.",
+      ad: "Adınızı ve soyadınızı yazın.",
+      iletisimBos: "Size ulaşabilmemiz için e-posta ya da telefon yazın.",
       iletisimYanlis:
         "Bu e-posta ya da telefon eksik görünüyor. E-postayı ad@example.com biçiminde, telefonu alan koduyla yazın.",
-      mesaj: "Mesajınızı yazmadınız. Sorunuzu bir iki cümleyle yazın.",
+      mesaj: "Sorunuzu bir iki cümleyle yazın.",
       uzun: "Mesajınız çok uzun. {sinir} harfi geçmeyecek biçimde kısaltın.",
       dogrulama: "Robot olmadığınız anlaşılamadı. Mesajınız gitmedi. Yeniden “Gönder”e basın.",
       dogrulamaAcilmadi:

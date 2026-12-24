@@ -1,13 +1,16 @@
 ---
 // İletişim formu: paketin ortak kabuğu ve alanları. Betikle fetch + JSON gider, sunucu hatasında yazılan metin
 // kaybolmaz. Robot denetimi açılamazsa ya da betik kapalıysa paketin yedek yolu formun başında e-posta verir.
+// Ürün sayfaları açıkken başına konu seçimi ve ek sorular gelir (src/urun/ekler/KonuAlanlari.astro).
+
+import KonuAlanlari from "virtual:urun/konu-alanlari";
 import Alan from "@asders/tarz/astro/Alan.astro";
 import FormKabugu from "@asders/tarz/astro/FormKabugu.astro";
 import { EN_UZUN_MESAJ } from "@asders/tarz/form/denetim";
-import type { Durum } from "@asders/tarz/form/durumlar";
 import { ceviri } from "../i18n";
+import { formDurumlari } from "../i18n/durumlar";
 import { siteAnahtari } from "../lib/form-bayragi";
-import { type Dil, eposta, epostaIle } from "../lib/site";
+import { cizelgeAcik, type Dil, eposta, epostaIle } from "../lib/site";
 
 interface Props {
   dil: Dil;
@@ -16,17 +19,17 @@ interface Props {
 const { dil } = Astro.props;
 const t = ceviri(dil).iletisim.form;
 const h = t.hata;
-const durumlar: Durum[] = [
-  ["gonderildi", t.tesekkur, true],
-  ["dogrulama-hatasi", h.dogrulama, false],
-  ["cok-fazla", h.cok, false],
-  ["hata", `${h.gitmedi} ${epostaIle(h.gitmediEposta)}`, false],
-  ["gecersiz-ad", h.ad, false],
-  ["gecersiz-iletisim-bos", h.iletisimBos, false],
-  ["gecersiz-iletisim-yanlis", h.iletisimYanlis, false],
-  ["gecersiz-mesaj", h.mesaj, false],
-  ["gecersiz-uzun", h.uzun.replace("{sinir}", String(EN_UZUN_MESAJ)), false],
-];
+const cizelge = ceviri(dil).cizelge.iletisim;
+const durumlar = formDurumlari({
+  form: t,
+  tesekkur: t.tesekkur,
+  eposta,
+  adresBos: h.iletisimBos,
+  adresYanlis: h.iletisimYanlis,
+  ek: cizelgeAcik ? [["gecersiz-konu", cizelge.konuHatasi, false]] : [],
+});
+// Yardım sözü yalnız "takıldım" konusunda görünür (KonuAlanlari.astro).
+const mesajYardimi = cizelgeAcik ? { yardim: cizelge.takildim.mesajYardim } : {};
 const metinler = {
   dugme: t.dugme,
   gonderiliyor: t.gonderiliyor,
@@ -48,6 +51,7 @@ const yedek = { eposta, uyari: epostaIle(h.dogrulamaAcilmadi), konu: t.epostaKon
   metinler={metinler}
   yedek={yedek}
 >
+  <KonuAlanlari dil={dil} />
   <Alan ad="ad" kimlik="iletisim-ad" etiket={t.ad} otomatik="name" denetim="metin" bos={h.ad} enUzun={100} />
   <Alan ad="kurum" kimlik="iletisim-kurum" etiket={t.kurum} otomatik="organization" enUzun={150} />
   <Alan
@@ -62,9 +66,9 @@ const yedek = { eposta, uyari: epostaIle(h.dogrulamaAcilmadi), konu: t.epostaKon
     yanlis={h.iletisimYanlis}
     enUzun={200}
   />
-  <Alan ad="mesaj" kimlik="iletisim-mesaj" etiket={t.mesaj} tur="textarea" denetim="metin" bos={h.mesaj} enUzun={EN_UZUN_MESAJ} sinirSozu={t.sinir} />
-  <div>
-    <p>{t.bilgi}</p>
+  <Alan ad="mesaj" kimlik="iletisim-mesaj" etiket={t.mesaj} tur="textarea" {...mesajYardimi} denetim="metin" bos={h.mesaj} enUzun={EN_UZUN_MESAJ} sinirSozu={t.sinir} />
+  <p class="soz-bag">
+    <span>{t.bilgi}</span>
     <a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.gizlilik}</a>
-  </div>
+  </p>
 </FormKabugu>

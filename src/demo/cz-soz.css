@@ -1,0 +1,205 @@
+/* Uygulama önizlemesinin söz söyleyen parçaları: neden çubuğu, bekleyen ders havuzu, bildirim. */
+
+.cz [data-tur="olur"] {
+  --cz-ton: var(--cz-ok);
+  --cz-ton-bg: var(--cz-ok-bg);
+  --cz-ton-ink: var(--cz-ok-ink);
+}
+
+.cz [data-tur="uyari"] {
+  --cz-ton: var(--cz-warn);
+  --cz-ton-bg: var(--cz-warn-bg);
+  --cz-ton-ink: var(--cz-warn-ink);
+}
+
+.cz [data-tur="engel"] {
+  --cz-ton: var(--cz-bad);
+  --cz-ton-bg: var(--cz-bad-bg);
+  --cz-ton-ink: var(--cz-bad-ink);
+}
+
+/* ------------------------------------------------ neden çubuğu */
+/* Yeri baştan ayrılıdır: söz değişince ızgara oynamaz. Ayrılan yere sığmayan uzun neden (büyük metin aralığı)
+   çubuğu uzatır; gün oklarını ve başlıkları hiçbir zaman örtmez. */
+.cz-cubuk {
+  --cz-ton: var(--cz-hairline);
+  --cz-ton-bg: var(--cz-paper-sunk);
+  --cz-ton-ink: var(--cz-muted);
+
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--cz-cubuk-boy);
+  padding: 0.0625rem var(--cz-kenar);
+  border-bottom: 1px solid var(--cz-ton);
+  background: var(--cz-ton-bg);
+  color: var(--cz-ton-ink);
+}
+
+.cz-cubuk > p {
+  flex: 1;
+  min-width: 0;
+  text-wrap: wrap;
+}
+
+.cz-cubuk:not([data-tur="sade"]) {
+  font-weight: 600;
+}
+
+.cz-cubuk[data-uzun] {
+  font-size: min(calc(0.9231 * var(--cz-rem)), 1.125rem);
+}
+
+.cz-cubuk .cz-dugme {
+  min-height: 2.75rem;
+  background: var(--cz-raised);
+  color: inherit;
+  font-size: calc(1.0769 * var(--cz-rem));
+  font-weight: 600;
+}
+
+/* Telefonda dar kesim: uzun neden ayrılan yere sığar. */
+@container cz (max-width: 25.99rem) {
+  .cz-cubuk > p {
+    font-family: var(--cz-yazi-dar);
+    font-size: 1.125rem;
+    line-height: 1.1;
+  }
+
+  .cz-cubuk[data-uzun] > p {
+    font-size: 1rem;
+  }
+
+  .cz-cubuk:not([data-tur="sade"]) > p {
+    font-weight: 700;
+  }
+
+  .cz-cubuk .cz-dugme {
+    padding-inline: 0.5rem;
+    font-size: 1.125rem;
+  }
+}
+
+/* ------------------------------------------------ havuz ve bildirim */
+/* Hafta dizilince kalkar, yeri satırlara geçer. */
+.cz-havuz {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--cz-havuz-boy);
+  padding: 0.5rem var(--cz-kenar) 0.25rem;
+  border-top: 1px solid var(--cz-line-dark);
+  background: var(--cz-chrome-2);
+}
+
+.cz-havuz > p {
+  min-height: 1.75rem;
+  font-weight: 700;
+}
+
+.cz-havuz ul {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.75rem 0.5rem;
+  align-content: start;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Altındaki ikinci kenar: aynı dersin öbür saatleri kartın altında yığın durur. */
+.cz-havuz-kart {
+  display: flex;
+  flex: 1 1 var(--cz-kart-en);
+  align-items: center;
+  gap: 0.35em;
+  height: 1.8125rem;
+  padding-inline: 0.5rem;
+  border-radius: 5px;
+  background: var(--cz-renk);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--cz-on-color) 18%, transparent),
+    0 4px 0 -1px var(--cz-renk),
+    0 4px 0 0 color-mix(in srgb, var(--cz-on-color) 30%, transparent);
+  color: var(--cz-on-color);
+  font-family: var(--cz-yazi-dar);
+  font-size: 1rem;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* Uygulamadaki ad kalındır (700); gövdenin 600'ü ayrı bir dar yazı dosyası daha indirtirdi. */
+.cz-havuz-kart b {
+  font-weight: 700;
+}
+
+.cz-havuz-kart > span {
+  margin-inline-start: auto;
+}
+
+.cz-havuz-kalan {
+  display: flex;
+  height: 1.8125rem;
+  align-items: center;
+  color: var(--cz-muted);
+  font-weight: 600;
+}
+
+/* Şeridin sağında durur, uzarsa yukarı doğru açılır: çubuğu, gün oklarını ve ızgarayı örtmez. Telefonda hiç
+   çıkmaz: haber çubukta yazar (cubuk.ts). */
+.cz-serit:has(.cz-bildirim:not([hidden])) .cz-bitti {
+  visibility: hidden;
+}
+
+.cz-bildirim {
+  position: absolute;
+  z-index: 3;
+  inset: auto var(--cz-kenar) 0.3125rem auto;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+  width: fit-content;
+  max-width: min(46rem, 100% - 14rem);
+  min-height: 3rem;
+  padding: 0.125rem 0.25rem 0.125rem 0.75rem;
+  border: 1px solid var(--cz-hairline);
+  border-inline-start: 4px solid var(--cz-accent);
+  border-radius: 12px;
+  background: var(--cz-paper);
+  box-shadow: var(--cz-golge);
+  font-size: min(calc(0.9231 * var(--cz-rem)), 1.125rem);
+}
+
+.cz-bildirim[data-tur="uyari"] {
+  border-inline-start-color: var(--cz-warn);
+}
+
+.cz-bildirim > svg {
+  color: var(--cz-accent);
+}
+
+.cz-bildirim[data-tur="uyari"] > svg {
+  color: var(--cz-warn);
+}
+
+.cz-bildirim > p {
+  flex: 1;
+  min-width: 0;
+}
+
+.cz-bildirim .cz-dugme {
+  min-height: 2.75rem;
+}
+
+.cz-bildirim .cz-simge {
+  width: 2.75rem;
+  border-color: transparent;
+  background: none;
+}
+
+@container cz (max-width: 42.99rem) {
+  .cz-bildirim {
+    width: calc(100% - 2 * var(--cz-kenar));
+    max-width: none;
+  }
+}

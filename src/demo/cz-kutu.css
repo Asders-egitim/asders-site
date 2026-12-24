@@ -1,0 +1,128 @@
+/* Önizlemenin kutusu genişledikçe değişenler (`@container cz`) ve zorlanmış renkler. cz-kabuk.css'ten sonra gelir. */
+
+/* ------------------------------------------------ kutunun genişliği */
+@container cz (min-width: 26rem) {
+  .cz {
+    --cz-cubuk-boy: 4rem;
+  }
+}
+
+/* Dar çerçevede uzun neden dört satıra sığsın. */
+@container cz (max-width: 25.99rem) {
+  .cz {
+    --cz-cubuk-boy: 5.375rem;
+  }
+}
+
+/* En dar telefon: "Uygun yer" iki satıra sığsın, düzen oynamasın. */
+@container cz (max-width: 19.99rem) {
+  .cz .cz-gunler {
+    gap: 0.25rem;
+  }
+
+  .cz .cz-gunler .cz-simge {
+    width: 2.75rem;
+  }
+
+  .cz .cz-uygun {
+    padding-inline: 0.25rem;
+  }
+}
+
+/* "Geri al" sözü: sekme sırası yokken ve sıraya sığdığında. */
+@container cz (min-width: 26rem) and (max-width: 45.99rem) {
+  .cz-geri > span {
+    display: inline;
+  }
+}
+
+@container cz (min-width: 60rem) {
+  .cz-geri > span {
+    display: inline;
+  }
+}
+
+/* Uygulama dokunmatik dar ekranda "Gün" açar, öbürlerinde "Yarım hafta". */
+@container cz (min-width: 43rem) {
+  .cz {
+    --cz-gun: 3;
+    --cz-aralik-en: 4.2em;
+  }
+}
+
+@media (pointer: coarse) and (max-width: 62.49rem) {
+  .cz {
+    --cz-gun: 1;
+  }
+}
+
+@container cz (min-width: 55rem) {
+  .cz {
+    --cz-kenar: 1rem;
+    --cz-cubuk-boy: 3rem;
+  }
+}
+
+/* Sekmelerin hepsi sığmıyorsa sıra hiç durmaz: kırpık sekme yerine pencerenin adı yazar. */
+@container cz (min-width: 46rem) and (max-width: 53.99rem) {
+  .cz .cz-sekmeler svg {
+    display: none;
+  }
+}
+
+@container cz (min-width: 46rem) {
+  .cz .cz-ad {
+    display: none;
+  }
+
+  .cz .cz-sekmeler {
+    display: flex;
+  }
+}
+
+/* En geniş çerçevede altı günün hepsi görünür, gün okları kalkar (uygulamanın geniş pencerede yaptığı). */
+@container cz (min-width: 80rem) {
+  .cz {
+    --cz-gun: 6;
+    --cz-kenar: calc(1.54 * var(--cz-rem));
+  }
+
+  .cz .cz-gunler {
+    display: none;
+  }
+
+  .cz .cz-sekmeler {
+    gap: 0.75rem;
+  }
+}
+
+/* ------------------------------------------------ zorlanmış renkler */
+@media (forced-colors: active) {
+  .cz-havuz-kart {
+    border: 1px solid CanvasText;
+  }
+
+  /* Süs sekmeler düğme gibi kutulanmaz; basılamayan düğme soluk yazılır. */
+  .cz-sekmeler li {
+    border: 0;
+    color: GrayText;
+  }
+
+  .cz-sekmeler .cz-acik {
+    color: CanvasText;
+    text-decoration: underline;
+  }
+
+  .cz-dugme:is(:disabled, [aria-disabled="true"]) {
+    border: 1px dashed GrayText;
+    color: GrayText;
+  }
+
+  .cz-uygun-im {
+    border: 0.25rem solid Highlight;
+  }
+
+  .cz .cz-ana {
+    border: 2px solid ButtonText;
+  }
+}

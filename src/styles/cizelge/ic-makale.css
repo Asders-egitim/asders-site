@@ -1,0 +1,143 @@
+/* Rehber yazısı: solda 40rem'lik okuma sütunu (bölüm başlığı metnin üstünde), sağda "Bu sayfada" ve ürüne çağrı. Yan
+   sütun geniş ekranda yazıyla birlikte aşağı iner (yapışır) ama yalnız kendi sütununda; pencereye sığmıyorsa yapışmaz.
+   1024 px'in altında tek sütun: "Bu sayfada" yazının başında, çağrı sonunda. Öbür yazılar en altta üç karttır. */
+.ic-makale__metin {
+  max-width: 40rem;
+}
+
+.ic-makale__yan {
+  display: grid;
+  gap: var(--as-bosluk-5);
+}
+
+.ic-makale__genis {
+  display: none;
+}
+
+@media (max-width: 63.99rem) {
+  .yedi-bes.ic-makale {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  /* Sayfa başı da aynı iki sütundadır: "Kısaca", "Bu sayfada" ile aynı kenardan başlar. */
+  .yazi .yedi-bes {
+    grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+  }
+
+  .ic-makale__dar {
+    display: none;
+  }
+
+  .ic-makale__genis {
+    display: block;
+  }
+
+  .ic-makale > .ic-makale__metin {
+    grid-area: 1 / 1;
+  }
+
+  .ic-makale > .ic-makale__yan {
+    grid-area: 1 / 2;
+  }
+}
+
+/* Çok geniş ekranda yan sütun da ikiye ayrılır: sağ yarı boş kalmaz. */
+@media (min-width: 96rem) {
+  .ic-makale__yan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--as-bosluk-7);
+  }
+}
+
+/* Yüksekliğe sığma: yan sütun 82,5rem'den itibaren en çok 535 px, 80-82,5rem arasında 820 px'tir (testli). */
+@media (min-width: 82.5rem) and (min-height: 36rem), (min-width: 80rem) and (min-height: 54rem) {
+  .ic-makale__yan {
+    position: sticky;
+    top: var(--as-bosluk-5);
+  }
+}
+
+/* ------------------------------------------------ yazının ritmi: başlık kendi metnine yakın, öncekinden uzak */
+.ic-kutu > * + *,
+.ic-yazi > * + *,
+.ic-yazi__bolum > div > * + * {
+  margin-block-start: var(--as-bosluk-4);
+}
+
+.as-akis .ic-yazi > .ic-yazi__bolum {
+  margin-block: var(--as-bosluk-7) 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.as-akis .ic-yazi :is(.ic-yazi__bolum, .ic-kutu) > h2 {
+  margin-block: 0 var(--as-bosluk-3);
+}
+
+.as-akis .ic-yazi__bolum > div > h3 {
+  margin-block: var(--as-bosluk-6) var(--as-bosluk-2);
+}
+
+.as-akis .ic-yazi__bolum > div > h3 + * {
+  margin-block-start: 0;
+}
+
+@media (max-width: 39.99rem) {
+  .as-akis .ic-yazi > .ic-yazi__bolum {
+    margin-block-start: 2.25rem;
+  }
+}
+
+/* Yazının sonundaki ürün bölümü: ince çizgiyle ayrılır. */
+.ic-yazi > .ic-kutu {
+  margin-block-start: var(--as-bosluk-7);
+  padding-top: var(--as-bosluk-6);
+  border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
+}
+
+/* İleti ve tablonun düğmeleri (yazi-araclari.ts ekler). */
+.yazi-arac-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--as-bosluk-2) var(--as-bosluk-4);
+}
+
+.yazi-arac-satiri > [role="status"] {
+  font-weight: 600;
+}
+
+@media print {
+  .yazi-arac,
+  .yazi-arac-satiri,
+  .ic-makale__yan,
+  .ic-makale__dar,
+  .ic-obur {
+    display: none;
+  }
+
+  /* "Yalnız iletiyi ve tabloyu yazdır": başlık, sayfa başı ve öbür bölümler basılmaz. */
+  :root[data-baski="araclar"]
+    :is(.as-sayfa-basi, .ic-yazi > :not([data-basilir]), [data-basilir] > div > p) {
+    display: none;
+  }
+
+  /* Tablo ayrı kâğıttadır, enini doldurur; elle yazılacak gözler çizgilidir. */
+  :root[data-baski="araclar"] .ic-makale__metin {
+    max-width: none;
+  }
+
+  :root[data-baski="araclar"] [data-basilir]:has([data-yazdir]) {
+    break-before: page;
+    margin-block-start: 0;
+  }
+
+  :root[data-baski="araclar"] [data-yazdir] :is(th, td) {
+    padding: 0.375rem 0.5rem;
+    border: 1px solid var(--as-cizgi-koyu);
+    line-height: 1.3;
+  }
+}

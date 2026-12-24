@@ -15,14 +15,15 @@
       "kimlik": "cizelge",
       "ad": "ASDers Çizelge",
       "kisaAd": "Çizelge",
+      "eskiAd": "Mozaik",
       "adres": "/tr/cizelge/",
       "uygulama": "https://cizelge.asders.net/",
-      "dugme": "ASDers Çizelge’yi inceleyin",
+      "dugme": "ASDers Çizelge’yi tanıyın",
       "tanim": "Haftalık ders programı",
-      "metin": "Öğretmenleri, dersleri ve kimin ne zaman gelemediğini yazarsınız, Çizelge dersleri haftaya yerleştirir. Bir öğretmeni aynı saatte iki sınıfa koymaz. Sonra panoya, her sınıfa ve her öğretmene ayrı kâğıt basarsınız. Kurs, dershane ve etüt merkezleri içindir; seçmeli dersi ve grup bölmesi olmayan okullarda da kullanılır.",
-      "vurgu": "derzaman",
-      "uygulamaDugme": "Tarayıcıda aç",
-      "guven": "7 günlük deneme, Çizelge’yi ilk açtığınızda başlar; bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir."
+      "metin": "Öğretmenleri, dersleri ve kimin ne zaman gelemediğini yazarsınız, Çizelge dersleri haftaya yerleştirir.",
+      "kapsam": "ASDers Çizelge kurs, dershane ve etüt merkezleri içindir. Seçmeli ders, grup bölme, derse göre salon ve nöbet listesi gerekmiyorsa okullar da kullanabilir.",
+      "vurgu": "cizelge",
+      "guven": "7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar; bu sürede her şeyi kullanırsınız, hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir."
     }
   ],
   "yasal": {

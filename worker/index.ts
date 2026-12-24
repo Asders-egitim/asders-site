@@ -1,26 +1,23 @@
-// Worker bağlama noktası (tek yer): istekleri yönlendirir, geri kalanını statik varlıklara verir ve
-// HER yanıta güvenlik başlıklarını (CSP dahil) uygular. Saf mantık worker/core/ altındadır.
-import { asilAdres, asilaYonlendir, jsonYanit, yonlendir } from "./core/yanit";
+// Worker bağlama noktası (tek yer): ürün ayarını okur, yönlendiriciyi çağırır ve HER yanıta güvenlik
+// başlıklarını (CSP dahil) uygular. Saf mantık worker/core/ altındadır.
+import yapilandirma from "../site.config.json";
+import { dizinDisi } from "./core/onizleme";
 import type { Env } from "./env";
 import { guvenlikBasliklari } from "./guvenlik";
-import { iletisimUcu } from "./iletisim/ucu";
+import { etiketiKapat } from "./onizleme";
+import { yonlendirici } from "./yonlendirici";
 
 export type { Env } from "./env";
 
-async function yonlendirici(istek: Request, env: Env): Promise<Response> {
-  // http ile ya da www ön ekiyle gelen istek asıl adrese (https, ön eksiz) gider.
-  const asil = asilAdres(istek.url, env.ALAN_ADI, env.HTTPS_ZORLA === "evet");
-  if (asil !== null) return asilaYonlendir(asil, env.ALAN_ADI);
-  const yol = new URL(istek.url).pathname;
-  // Kök adres ana dile gider; sayfalar /<dil>/ altındadır.
-  if (yol === "/") return yonlendir(`/${env.ANA_DIL}/`, 301);
-  if (yol === "/saglik") return jsonYanit(200, { durum: "tamam" });
-  if (yol === "/api/iletisim") return iletisimUcu(istek, env);
-  return env.ASSETS.fetch(istek);
-}
+// Ürünün açık hâli yerelde `wrangler dev --define CIZELGE_ACIK_DERLEME:true --assets build/dist-acik` ile
+// denenir (e2e). Canlıda sabit tanımlı değildir: site.config.json geçer; site derlemesiyle aynı kaynak.
+declare const CIZELGE_ACIK_DERLEME: boolean | undefined;
+const urunAcik =
+  typeof CIZELGE_ACIK_DERLEME === "boolean" ? CIZELGE_ACIK_DERLEME : yapilandirma.cizelgeAcik;
 
 export default {
   async fetch(istek: Request, env: Env): Promise<Response> {
-    return guvenlikBasliklari(await yonlendirici(istek, env));
+    const yanit = guvenlikBasliklari(await yonlendirici(istek, env, urunAcik));
+    return env.ONIZLEME === "evet" ? dizinDisi(etiketiKapat(yanit)) : yanit;
   },
 } satisfies ExportedHandler<Env>;

@@ -1,7 +1,9 @@
 ---
-// Tarz: yedi tasarım ilkesi, paketin tarz.json verisinden. noindex; gezintide ve sitemap'te yoktur.
+// Tarz: yedi tasarım ilkesi (paketin tarz.json verisinden) ve görünüm: koyu renk ile aygıt çerçeveleri. noindex;
+// gezintide ve sitemap'te yoktur.
 import tarz from "@asders/tarz/tarz.json";
 import Satirlar from "../../components/Satirlar.astro";
+import SayfaBasi from "../../components/SayfaBasi.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { type Dil, dilYollari } from "../../lib/site";
@@ -12,15 +14,22 @@ const t = ceviri(dil).tarz;
 ---
 
 <Taban dil={dil} yol="tarz/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <div class="as-sayfa-basi">
-    <div class="as-sayfa as-sayfa--sola as-yigin">
-      <h1>{t.baslik}</h1>
-      <p class="as-giris">{t.giris}</p>
+  <SayfaBasi baslik={t.baslik} giris={t.giris}>
+    <div class="blok as-yigin" id="gorunum" slot="yan">
+      <h2 class="kart-basligi">{t.gorunumBasligi}</h2>
+      {
+        t.gorunum.map((m) => (
+          <div>
+            <h3>{m.baslik}</h3>
+            <p>{m.cumle}</p>
+          </div>
+        ))
+      }
     </div>
-  </div>
+  </SayfaBasi>
   <div class="as-akis">
-    <div class="as-sayfa as-sayfa--sola">
-      <section class="as-yigin">
+    <div class="as-sayfa">
+      <section class="as-yigin" id="ilkeler">
         <h2>{t.ilkelerBasligi}</h2>
         <Satirlar maddeler={tarz.ilkeler} />
       </section>

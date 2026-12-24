@@ -1,0 +1,36 @@
+---
+import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
+import OzellikBolumu from "../../../components/cizelge/ic/OzellikBolumu.astro";
+import { obekler } from "../../../components/cizelge/ic/ozellik-duzeni";
+import Kapanis from "../../../components/cizelge/Kapanis.astro";
+import SayfaBasi from "../../../components/SayfaBasi.astro";
+import { ceviri } from "../../../i18n";
+import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import { type Dil, dilYollari } from "../../../lib/site";
+import "../../../styles/cizelge/ic.css";
+
+export const getStaticPaths = dilYollari;
+const dil = Astro.params.dil as Dil;
+const t = ceviri(dil).cizelge;
+const s = t.ozellikler;
+const ilkGorsel = s.bolumler.flatMap((b) => b.gorseller ?? [])[0] ?? "";
+const baglar = s.bolumler.map((b) => ({ yol: `#${b.kimlik}`, ad: b.baslik }));
+---
+<CizelgeTaban genis dil={dil} yol="cizelge/ozellikler/" baslik={s.seoBaslik} aciklama={s.seoAciklama}>
+  <SayfaBasi baslik={s.baslik} giris={s.giris}>
+    <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#neyi-yapmaz`}>{s.yapmaz}</a></p>
+    <Icindekiler kimlik="icindekiler" baglar={baglar} slot="yan" />
+  </SayfaBasi>
+  <div class="as-akis">
+    <div class="as-sayfa ic-govde">
+      {
+        obekler(s.bolumler).map((o) => (
+          <div class:list={[{ "ic-dizi": o.length > 1 }]}>
+            {o.map((b) => (<OzellikBolumu dil={dil} bolum={b} ilkGorsel={ilkGorsel} don={s.don} />))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <Kapanis dil={dil} soz={t.kapanis.dene} />
+</CizelgeTaban>

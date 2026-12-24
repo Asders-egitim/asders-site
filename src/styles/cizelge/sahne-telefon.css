@@ -1,0 +1,201 @@
+/* Sahnenin telefonu: öğretmene gidecek PDF. Uygulamanın telefon için hazırladığı çıktının düzenidir; çıktı
+   kendi renginde kalır: koyu görünümde de beyaz kâğıt, siyah yazı (belirteçler src/demo/cz-belirtec.css). Yazısı PDF'e
+   gömülen IBM Plex Sans'tır. */
+
+.sahne .sahne-telefon {
+  --aygit-genislik: 18.75rem;
+
+  max-width: 100%;
+  margin: 0;
+}
+
+.sahne-telefon-baslik {
+  display: flex;
+  flex-direction: column;
+  gap: var(--as-bosluk-2);
+}
+
+.sahne .sahne-telefon-baslik h2 {
+  margin: 0;
+  font-family: var(--as-yazi-arac);
+  font-size: var(--as-boy-3);
+  font-weight: 600;
+  line-height: var(--as-satir-siki);
+}
+
+.sahne .sahne-telefon-soz {
+  max-width: 40rem;
+  margin: 0;
+}
+
+.sahne .sahne-telefon .as-aygit__ic {
+  background: var(--cz-pdf-kagit);
+}
+
+.telefon-pdf {
+  color: var(--cz-pdf-yazi);
+  color-scheme: light;
+  font-family: var(--as-yazi-arac);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.telefon-pdf :is(p, li) {
+  max-width: none;
+  margin: 0;
+}
+
+.telefon-pdf :is(ol, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.telefon-pdf .telefon-ad {
+  margin-block-end: var(--as-bosluk-1);
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.telefon-gunler > li {
+  margin-block-start: 0.4375rem;
+}
+
+/* Boş hâlde soluk gün iskeleti. */
+.telefon-bos > p {
+  margin-block: var(--as-bosluk-3);
+}
+
+.telefon-bos ol {
+  display: grid;
+  gap: 2.375rem;
+}
+
+.telefon-bos li {
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--cz-pdf-iskelet-cizgi);
+  background: var(--cz-pdf-iskelet);
+  color: var(--cz-pdf-iskelet-yazi);
+  font-weight: 700;
+}
+
+/* Gün bandı: PDF'teki gri dolgu ve ince siyah çerçeve. */
+.telefon-gunler > li > p {
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--cz-pdf-yazi);
+  background: var(--cz-pdf-bant);
+  font-weight: 700;
+}
+
+.telefon-gunler ul > li {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  gap: 0.25rem;
+  margin-block-start: var(--as-bosluk-1);
+  padding-inline-start: 0.375rem;
+  border-inline-start: 5px solid var(--cz-renk);
+}
+
+/* PDF'teki gibi: derslik sınıf adının satırında başlar, sığmazsa sarar. */
+.telefon-gunler .telefon-sinif {
+  font-weight: 700;
+  text-wrap: wrap;
+}
+
+.telefon-gunler li > span:first-child {
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------ ekranın yanında */
+@media (min-width: 82.5rem) {
+  /* Yan yana: iki kasanın üstü ve altı aynı hizada (paketin sahnesi gibi); işaretler, yönerge ve kurallar ekranın
+   * altında, telefonun sözü onların yanındadır. */
+  .sahne {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 18.75rem;
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas:
+      "davet davet tbaslik"
+      "ekran ekran telefon"
+      "yonerge yonerge tsoz"
+      "kurallar isaretler tsoz"
+      "hakkinda bastan tsoz";
+    row-gap: var(--as-bosluk-2);
+  }
+
+  .sahne-alt,
+  .sahne-notlar {
+    display: contents;
+  }
+
+  .sahne-yonerge {
+    grid-area: yonerge;
+    max-width: none;
+    margin: 0;
+  }
+
+  .sahne-kural-kutusu {
+    grid-area: kurallar;
+    gap: var(--as-bosluk-1);
+  }
+
+  .sahne-kurallar {
+    gap: 0;
+  }
+
+  /* Çerçevenin altı kısa durur: özet şeridi ilk kaydırmada gelir. */
+  :is(.sahne-yonerge, .sahne-kurallar, .sahne-isaretler) {
+    line-height: 1.4;
+  }
+
+  .sahne-isaretler {
+    grid-area: isaretler;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .sahne-hakkinda {
+    grid-area: hakkinda;
+  }
+
+  .sahne-bastan {
+    grid-area: bastan;
+    justify-self: end;
+    align-self: start;
+    min-height: 2.75rem;
+  }
+
+  .sahne .sahne-telefon,
+  .sahne > .sahne-ekran {
+    align-self: stretch;
+  }
+
+  .sahne .sahne-telefon > .as-aygit__govde {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .sahne .sahne-telefon .as-aygit__ic {
+    flex: 1;
+  }
+
+  /* Yedi günün tamamı ekranın boyuna sığsın: PDF küçük resim ölçüsündedir. */
+  .sahne .telefon-pdf {
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+
+  .sahne .telefon-gunler > li {
+    margin-block-start: var(--as-bosluk-1);
+  }
+
+  .sahne .telefon-gunler ul > li {
+    margin-block-start: 0.125rem;
+  }
+
+  .sahne .sahne-telefon-soz {
+    max-width: 18.75rem;
+  }
+}

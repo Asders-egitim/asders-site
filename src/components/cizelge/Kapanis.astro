@@ -1,0 +1,23 @@
+---
+// Ürün sayfalarının kapanışı, hepsinde aynı: masa zemini, tek cümle ve tek eylem. Yuva boşsa eylem uygulamayı
+// açan düğmedir (dokunmatikte "Bağlantıyı kendinize gönderin"); sayfanın ana işi başkaysa yuvaya yazılır.
+import type { Dil } from "../../lib/site";
+import TarayicidaAc from "./ana/TarayicidaAc.astro";
+
+interface Props {
+  dil: Dil;
+  soz: string;
+  /** Sayfada dolu düğme zaten varsa (Lisans) kapanışınki çerçeveli durur. */
+  birincil?: boolean;
+}
+
+const { dil, soz, birincil = true } = Astro.props;
+---
+<section class="as-bolum as-bolum--masa kapanis">
+  <div class="as-sayfa kapanis__ic">
+    <h2>{soz}</h2>
+    <div class="ic-dene">
+      <TarayicidaAc dil={dil} birincil={birincil} />
+    </div>
+  </div>
+</section>

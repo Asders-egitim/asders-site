@@ -9,7 +9,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/derle.ts yayin acik prova",
+    "build:acik": "node scripts/derle.ts acik",
     "preview": "wrangler dev --local --var HTTPS_ZORLA:hayir",
     "kur": "npm ci --ignore-scripts && npx lefthook install",
     "kontrol": "node scripts/kontrol.ts kapi iz mimari lint tip tipler:kontrol uzunluk kopya sinir is-akisi araclar olu-kod build test kuru",
@@ -29,12 +30,12 @@
     "mutasyon": "stryker run",
     "tipler": "WRANGLER_SEND_METRICS=false wrangler types --include-runtime=false --strict-vars=false",
     "tipler:kontrol": "node scripts/tipler-kontrol.ts",
-    "kuru": "WRANGLER_SEND_METRICS=false wrangler deploy --dry-run --outdir .wrangler/kuru",
+    "kuru": "WRANGLER_SEND_METRICS=false wrangler deploy --env=\"\" --dry-run --outdir .wrangler/kuru && WRANGLER_SEND_METRICS=false wrangler deploy --env onizleme --dry-run --outdir .wrangler/kuru-onizleme",
     "e2e": "npm run build && playwright test",
     "prepare": "lefthook install || true"
   },
   "dependencies": {
-    "@asders/tarz": "git+https://github.com/Asders-egitim/asders-tarz.git#v0.2.2",
+    "@asders/tarz": "git+https://github.com/Asders-egitim/asders-tarz.git#v0.5.1",
     "astro": "^7.4.13"
   },
   "devDependencies": {
@@ -49,6 +50,7 @@
     "@types/node": "^24.19.2",
     "@vitest/coverage-istanbul": "^5.1.1",
     "dependency-cruiser": "^18.8.0",
+    "html-validate": "^11.30.0",
     "jscpd": "5.4.3",
     "knip": "^6.46.0",
     "lefthook": "^2.2.2",

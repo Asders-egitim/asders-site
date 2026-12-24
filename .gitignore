@@ -4,12 +4,15 @@ node_modules/
 .dev.vars
 .env
 dist/
+# Ürün sayfaları açık derleme (npm run build:acik); yayınlanmaz.
+build/
 coverage/
 reports/
 .stryker-tmp/
 test-results/
 playwright-report/
 .lighthouseci/
+.lighthouseci-mobil/
 *.log
 __pycache__/
 *.pyc

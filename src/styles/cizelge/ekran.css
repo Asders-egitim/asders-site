@@ -1,0 +1,177 @@
+/* Ekran görüntüleri (EkranGoruntusu.astro): çerçeve, sözü, maddeleri, "Büyüt" ve büyütme penceresi. */
+
+.ekran {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--as-bosluk-3);
+  min-width: 0;
+}
+
+.ekran__resim {
+  align-self: stretch;
+  min-width: 0;
+}
+
+.ekran__resim[data-acilir] {
+  cursor: zoom-in;
+}
+
+/* Çerçeve görüntüye oturur (iki yanda beyaz bant yok) ve sola yaslıdır: bütün görüntüler aynı ince çerçevede,
+   aynı sol kenarda. Görüntü 1:1 kalır. */
+.ekran .as-aygit--ekran,
+.ekran .as-aygit--kagit {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Üç küçük kâğıt kendi sütununu doldurur. */
+.ekran--kucuk .as-aygit--kagit {
+  width: 100%;
+}
+
+.ekran picture {
+  display: block;
+}
+
+.ekran picture img {
+  margin-inline: auto;
+}
+
+.ekran .as-aygit__ic img {
+  border: 0;
+  box-shadow: none;
+}
+
+/* Koyu görünümde bu iri, açık zeminli görüntüler paketin ölçüsünden (0,88) biraz daha kısılır. Görüntünün en soluk
+   yazısı zeminine 7,1:1 kalır; büyütme penceresinde kısılmaz. */
+@media screen {
+  :root[data-tema="koyu"] .ekran > .as-gorsel--yumusat picture img {
+    opacity: 0.84;
+  }
+}
+
+/* Telefondaki PDF 360 px'lik görüntüdür: çerçeve ona göre genişler, görüntü küçülmez. */
+.ekran .as-aygit--telefon {
+  width: fit-content;
+  margin: 0;
+}
+
+/* Telefon ekranı PDF'in başını gösterir; tamamı "Büyüt"te. */
+.ekran .as-aygit--telefon .as-aygit__ic {
+  min-height: 0;
+  max-height: 34.25rem;
+  overflow: hidden;
+}
+
+/* Küçük önizleme: görüntü çerçevenin genişliğine sığar. */
+.ekran.ekran--kucuk picture img {
+  width: 100%;
+  height: auto;
+}
+
+.ekran--kucuk .as-aygit--kagit {
+  --aygit-bosluk: var(--as-bosluk-2);
+
+  min-width: 0;
+}
+
+.ekran--kucuk .as-aygit--kagit .as-aygit__ic:has(> picture) {
+  padding: var(--as-bosluk-2);
+}
+
+/* Dar ekranda kâğıdın boşluğu azalır: görüntü küçülmesin. 320 px'te paket boşluğu tümden kaldırır. */
+@media (min-width: 20.01rem) and (max-width: 39.99rem) {
+  .ekran .as-aygit--kagit .as-aygit__ic:has(> picture) {
+    padding-inline: var(--as-bosluk-2);
+  }
+}
+
+/* Bilgi sayfalarında görüntüler tek genişliktedir: sütunu kenardan kenara doldurur. */
+@media (min-width: 64rem) {
+  .ekran.ekran--dolu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--as-bosluk-3) var(--as-bosluk-5);
+  }
+
+  .ekran--dolu > .ekran__resim {
+    grid-column: 1 / -1;
+  }
+
+  .ekran.ekran--dolu .as-aygit {
+    --aygit-en-cok: 100%;
+
+    width: 100%;
+  }
+
+  .ekran.ekran--dolu .as-aygit__govde {
+    aspect-ratio: auto;
+  }
+
+  .ekran.ekran--dolu picture img {
+    width: 100%;
+    height: auto;
+  }
+
+  .ekran--dolu .as-buyut > a {
+    margin-top: calc(-1 * var(--as-bosluk-2));
+  }
+}
+
+.ekran__altyazi {
+  margin: 0;
+  color: var(--as-soluk);
+}
+
+.ekran__not {
+  display: block;
+}
+
+.ekran__notlar {
+  margin: 0;
+}
+
+.ekran__notlar li {
+  margin-block-end: var(--as-bosluk-1);
+}
+
+.ekran > .as-ekran {
+  margin: 0;
+}
+
+/* ------------------------------------------------ büyütme penceresi */
+
+/* Fareli geniş ekran: pencere sayfanın neredeyse bütün genişliğini alır ve yüksekliği görsele uyar.
+   Küçük ve dokunmatik ekranda paketin kenarsız tam ekranı geçerlidir. */
+@media (min-width: 44rem) and (min-height: 30.01rem) and (pointer: fine) {
+  .ekran .as-pencere {
+    width: 96vw;
+  }
+
+  .ekran .as-pencere[data-sigdir] {
+    height: fit-content;
+  }
+
+  .ekran .as-pencere[data-sigdir] .as-pencere__ic > img[width] {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 9rem);
+  }
+}
+
+/* Dokunmatikte ipucu sığdırılmış hâlde de görünür: geniş görsel telefonda küçük açılır. */
+@media (hover: none) and (pointer: coarse) {
+  .ekran:not([data-sahne="kagit-telefon"]) .as-pencere[data-sigdir] .as-pencere__ipucu {
+    display: block;
+  }
+}
+
+/* "Büyüt": sığdırılmış hâlden her zaman daha iri (telefondaki PDF kendi ölçüsünde durur). */
+.ekran:not([data-sahne="kagit-telefon"]) .as-pencere:not([data-sigdir]) .as-pencere__ic img {
+  min-width: 140%;
+  height: auto;
+}

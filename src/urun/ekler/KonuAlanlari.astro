@@ -1,0 +1,86 @@
+---
+// ASDers iletişim formunun başına, ürün sayfaları açıkken eklenen alanlar: üründen gelene dönüş bağlantısı,
+// konu seçimi, "Lisans ve fiyat" seçilince Lisans formuna bağlantı, "Kullanırken takıldım" seçilince iki ek
+// soru (CSS :has). Betik kapalıyken ek sorular hep açıktır: `?konu=` okunamaz.
+import Alan from "@asders/tarz/astro/Alan.astro";
+import { ceviri } from "../../i18n";
+import { cizelge, type Dil } from "../../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const i = ceviri(dil).cizelge.iletisim;
+const ek = ceviri(dil).iletisim;
+const k = i.konular;
+// Değerler Worker'ın tanıdıklarıdır (worker/core/mesaj.ts).
+const konular: [string, string][] = [
+  ["", k[""]],
+  ["lisans", k.lisans],
+  ["uyar", ek.urunKonulari.uyar],
+  ["takildim", k.takildim],
+  ["cizelge", ek.urunKonulari.cizelge],
+  ["tahta", k.tahta],
+  ["baska", k.baska],
+];
+const yerler = Object.entries(i.takildim.yerler);
+---
+<p class="donus" data-donus hidden><a class="as-baglanti--tek" href={cizelge.adres}>{ek.donus}</a></p>
+<Alan ad="konu" kimlik="iletisim-konu" etiket={i.konu} tur="secim" secenekler={konular} denetim="metin" bos={i.konuHatasi} />
+<p class="lisans-notu">
+  {i.lisansNotu}
+  <a class="as-baglanti--tek" href={`/${dil}/cizelge/lisans/#yaz`}>{i.lisansBaglantisi}</a>
+</p>
+<div class="takildim as-yigin">
+  <Alan ad="nerede" kimlik="iletisim-nerede" etiket={i.takildim.nerede} tur="secim" secenekler={yerler} />
+  <Alan ad="ekran" kimlik="iletisim-ekran" etiket={i.takildim.ekran} yardim={i.takildim.ekranYardim} enUzun={500} />
+</div>
+
+<script>
+  // Üç küçük iş: adresteki `?konu=` seçimi (ör. Yardım'daki "Bize yazın"), üründen gelene dönüş bağlantısı ve
+  // yalnız "takıldım" konusunda görünen yardım sözünün alana bağlanması.
+  const konu = document.getElementById("iletisim-konu") as HTMLSelectElement | null;
+  const mesaj = document.getElementById("iletisim-mesaj");
+  const YARDIM = "iletisim-mesaj-yardim";
+
+  function yardimiBagla(): void {
+    const liste = (mesaj?.getAttribute("aria-describedby") ?? "")
+      .split(" ")
+      .filter((k) => k !== "" && k !== YARDIM);
+    if (konu?.value === "takildim") liste.unshift(YARDIM);
+    if (liste.length > 0) mesaj?.setAttribute("aria-describedby", liste.join(" "));
+    else mesaj?.removeAttribute("aria-describedby");
+  }
+
+  const istenen = new URLSearchParams(location.search).get("konu");
+  if (konu && istenen && [...konu.options].some((o) => o.value === istenen)) {
+    konu.value = istenen;
+    // Bu ikisi dışındaki konular ürün sayfalarından gelir.
+    if (!["baska", "tahta"].includes(istenen)) document.querySelector("[data-donus]")?.removeAttribute("hidden");
+  }
+  konu?.addEventListener("change", yardimiBagla);
+  konu?.form?.addEventListener("reset", () => setTimeout(yardimiBagla));
+  yardimiBagla();
+</script>
+
+<style is:global>
+  /* :has ya da `scripting` bilmeyen tarayıcıda kural düşer ve iki soru hep görünür: hiçbir şey kaybolmaz. */
+  @media (scripting: enabled) {
+    form:not(:has(#iletisim-konu option[value="takildim"]:checked)) :is(.takildim, #iletisim-mesaj-yardim) {
+      display: none;
+    }
+  }
+  /* Geniş kartta (FormDuzeni.astro) iki ek soru da yan yana. */
+  @container (min-width: 34rem) {
+    form > .takildim {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      column-gap: var(--as-bosluk-5);
+    }
+  }
+  form:not(:has(#iletisim-konu option[value="lisans"]:checked)) .lisans-notu {
+    display: none;
+  }
+</style>

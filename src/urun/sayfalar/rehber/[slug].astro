@@ -1,0 +1,107 @@
+---
+import { getImage } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
+import ogGorsel from "../../../assets/og.png";
+import { yaziSemasi } from "../../../components/cizelge/ic/yapisal";
+import RehberSonu from "../../../components/RehberSonu.astro";
+import SayfaBasi from "../../../components/SayfaBasi.astro";
+import { ceviri } from "../../../i18n";
+import Taban from "../../../layouts/Taban.astro";
+import { gunAdi } from "../../../lib/metin";
+import { type Dil, kok, site } from "../../../lib/site";
+import { yayinTarihi } from "../../../lib/yayin-tarihi";
+import { yaziParcalari } from "../../../lib/yazi-bolumleri";
+import "../../../styles/cizelge/ic.css";
+import "../../../styles/cizelge/ic-makale.css";
+
+export async function getStaticPaths() {
+  const hepsi = await getCollection("blog");
+  return hepsi.map((yazi) => {
+    const [dil, slug] = yazi.id.split("/") as [Dil, string];
+    const diller = hepsi.filter((y) => y.id.endsWith(`/${slug}`)).map((y) => y.id.split("/")[0] as Dil);
+    return { params: { dil, slug }, props: { yazi, diller } };
+  });
+}
+
+const { yazi, diller } = Astro.props;
+const dil = Astro.params.dil as Dil;
+const slug = Astro.params.slug as string;
+const r = ceviri(dil).cizelge.rehber;
+const { headings } = await render(yazi);
+// İçerik bizim depomuzdaki markdown'dır; başındaki "Kısaca" listesi başlığın yanına ayrılır.
+const parca = yaziParcalari(yazi.rendered?.html ?? "");
+if (parca.metin === "") throw new Error(`rehber yazısının derlenmiş HTML'i boş: ${yazi.id}`);
+const bolumler = headings.filter((h) => h.depth === 2).map((h) => ({ yol: `#${h.slug}`, ad: h.text }));
+const oburYazilar = (await getCollection("blog"))
+  .filter((y) => y.id.startsWith(`${dil}/`) && y.id !== yazi.id)
+  .sort((a, b) => a.data.sira - b.data.sira)
+  .map((y) => ({ ...y.data, adres: `/${dil}/rehber/${y.id.split("/")[1]}/` }));
+const { h1, baslik, aciklama } = yazi.data;
+const tarih = yayinTarihi(yazi.data.tarih);
+const sema = yaziSemasi({
+  baslik: h1,
+  aciklama,
+  tarih,
+  dil,
+  url: `${kok}/${dil}/rehber/${slug}/`,
+  yazarlar: r.yazarlar,
+  yayinci: { ad: site.marka, adres: `${kok}/${dil}/` },
+});
+// Yayıncı ana sayfadaki kuruluş düğümüyle aynıdır (@id); görsel paylaşım görselidir.
+const gorsel = await getImage({ src: ogGorsel, width: 1200, height: 630, format: "png" });
+const ld = {
+  ...sema,
+  image: new URL(gorsel.src, `${kok}/`).href,
+  publisher: {
+    "@type": "Organization",
+    "@id": `${kok}/#kurum`,
+    name: site.marka,
+    url: `${kok}/${dil}/`,
+    logo: `${kok}/simge-512.png`,
+  },
+};
+---
+<Taban dil={dil} yol={`rehber/${slug}/`} diller={diller} baslik={baslik} aciklama={aciklama} jsonLdVeri={ld}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title={`${site.marka} ${r.baslik}`} href={`/${dil}/rss.xml`} />
+  <article class="yazi">
+    <SayfaBasi baslik={h1}>
+      <p class="as-soluk">
+        {r.yazar}<br />
+        <time datetime={tarih.toISOString().slice(0, 10)}>{gunAdi(tarih)}</time>
+      </p>
+      <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
+      {parca.kisaca && <div class="blok as-yigin" slot="yan" set:html={parca.kisaca} />}
+    </SayfaBasi>
+    <div class="as-akis">
+      <div class="as-sayfa yedi-bes ic-makale">
+        <div class="ic-makale__yan">
+          <Icindekiler kimlik="icindekiler" baglar={bolumler} />
+          <div class="ic-makale__genis"><RehberSonu dil={dil} /></div>
+        </div>
+        <div class="ic-makale__metin ic-yazi" set:html={parca.metin} />
+        <div class="ic-makale__dar"><RehberSonu dil={dil} /></div>
+      </div>
+    </div>
+    <section class="as-bolum as-bolum--arac ic-obur">
+      <div class="as-sayfa as-yigin as-yigin--genis">
+        <h2>{r.obur}</h2>
+        <ul class="kartlar">
+          {
+            oburYazilar.map((y) => (
+              <li class="as-kagit as-yigin kart-tam">
+                <h3 class="kart-basligi"><a href={y.adres}>{y.h1}</a></h3>
+                <p>{y.aciklama}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </article>
+  <script>
+    import { yaziAraclariniKur } from "../../../components/cizelge/ic/yazi-araclari";
+
+    yaziAraclariniKur();
+  </script>
+</Taban>

@@ -1,0 +1,156 @@
+/* Bilgi sayfaları geniş ekranda: sağ yarı boş kalmaz. Bölümler on iki sütunda yan yana gelir, metnin yanında
+   görüntüsü durur (yarı yarıya; 1536 px'ten itibaren metin 5/12, görüntü 7/12); satır uzatılmaz. */
+/* 1024 px'ten itibaren iki sütun: metin ve görüntü, adımlar, kısa bölümler. */
+@media (min-width: 64rem) {
+  .ozellik--yanli,
+  .ic-iki {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Kısa bölümler sütunlarda akar (yukarıdan aşağı okunur); bölüm bölünmez. */
+  .ic-dizi {
+    display: block;
+    columns: 2;
+    column-gap: var(--as-bosluk-7);
+  }
+
+  .as-akis .ic-govde > .ic-dizi > section {
+    margin-block-end: var(--as-bosluk-5);
+    break-inside: avoid;
+  }
+
+  /* Yardım'ın adımları: görüntü kendi adımının altındadır, adım bölünmez. */
+  .ic-adimlar {
+    columns: 2;
+    column-gap: var(--as-bosluk-7);
+  }
+
+  .ic-adimlar > li:nth-child(n) {
+    margin-block: 0 var(--as-bosluk-6);
+    break-inside: avoid;
+  }
+
+  /* Görüntüsü ve uzun tablosu olan bölüm: metin ve görüntü solda, tablo sağda. */
+  .ozellik--uc {
+    grid-template-rows: auto 1fr;
+  }
+
+  .ozellik--uc > .ozellik__tam {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  /* Yarım sütundaki tablo sık durur. */
+  .ozellik--yanli .as-tablo :is(th, td) {
+    padding-block: var(--as-bosluk-2);
+  }
+
+  .ozellik__tam th[scope="row"] {
+    width: 46%;
+  }
+}
+
+@media (min-width: 75rem) {
+  .ic-don--dar {
+    display: none;
+  }
+
+  .ic-govde {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--as-bosluk-5) var(--as-bosluk-7);
+  }
+
+  .ic-govde > * {
+    grid-column: 1 / -1;
+  }
+
+  .ic-dizi {
+    columns: 3;
+  }
+
+  /* ---------------------------------------------- İndir */
+  /* Tablo en çok 64rem; yanındaki not kalan yeri alır. */
+  .ic-tablolu {
+    grid-template-columns: minmax(0, 64rem) minmax(20rem, 1fr);
+  }
+
+  .ic-govde > :is(#mac, #telefon, #gerekenler) {
+    grid-column: span 4;
+  }
+
+  .ic-govde > :is(#guncelleme, #bilgi-islem) {
+    grid-column: span 6;
+  }
+
+  .ic-govde > #windows {
+    grid-column: span 7;
+  }
+
+  .ic-govde > #baska-yollar {
+    grid-column: span 5;
+  }
+
+  /* Kapalı kurulum kutusunun içi: aynı iki bölüm yan yana. */
+  #kurulum details > .as-yigin {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: var(--as-bosluk-5) var(--as-bosluk-7);
+  }
+
+  #kurulum details > .as-yigin > p {
+    grid-column: 1 / -1;
+  }
+
+  .as-akis #kurulum section:nth-child(n) {
+    margin: 0;
+    padding-top: var(--as-bosluk-5);
+    border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
+  }
+
+  /* ---------------------------------------------- Lisans */
+  .ic-govde > #deneme {
+    grid-column: span 5;
+  }
+
+  .ic-govde > #sure-bitince {
+    grid-column: span 7;
+  }
+
+  /* ---------------------------------------------- Yardım: soruların ızgarası. Açılan soru yalnız kendi sırasını
+     uzatır, sorular sütun değiştirmez. */
+  .ic-sorular .as-sss {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: var(--as-bosluk-7);
+  }
+
+  .ic-uymaz ul {
+    columns: 2;
+    column-gap: var(--as-bosluk-7);
+  }
+
+  .ic-uymaz li {
+    break-inside: avoid;
+  }
+}
+
+@media (min-width: 96rem) {
+  .ozellik--yanli {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .ozellik--uc {
+    grid-template-rows: auto;
+  }
+
+  .ozellik--uc > .ozellik__tam {
+    grid-area: 2 / 1 / auto / span 2;
+    max-width: 64rem;
+  }
+
+  .ic-sorular .as-sss {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

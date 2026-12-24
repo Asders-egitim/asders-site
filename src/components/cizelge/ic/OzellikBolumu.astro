@@ -1,0 +1,54 @@
+---
+// Özellikler'in bir bölümü. Geniş ekranda iki sütun: solda başlık, giriş ve maddeler; sağda görüntü ya da tablo
+// (`yan`). Uzun listenin sonu görüntünün altına geçer, iki sütun birlikte biter. Görüntüsü de olan
+// bölümün tablosu üçüncü parçadır (ic-genis.css). Dar ekranda aynı sırayla alt alta.
+import type { Bolum } from "../../../i18n/tr/cizelge/ozellik-tip";
+import { ekranDosyasi } from "../../../lib/ekran-dosyasi";
+import type { Dil } from "../../../lib/site";
+import EkranGoruntusu from "../EkranGoruntusu.astro";
+import Ayrintilar from "./Ayrintilar.astro";
+import Madde from "./Madde.astro";
+import OzellikTablosu from "./OzellikTablosu.astro";
+import { solMadde } from "./ozellik-duzeni";
+
+interface Props {
+  dil: Dil;
+  bolum: Bolum;
+  /** Sayfanın ilk görseli: beklemeden iner, altında not yazılır. */
+  ilkGorsel: string;
+  /** "İçindekilere dön" bağlantısının sözü. */
+  don: string;
+}
+
+const { dil, bolum, ilkGorsel, don } = Astro.props;
+const { maddeler = [], gorseller = [], tablo, ayrintilar } = bolum;
+const gorselVar = gorseller.length > 0;
+const dosya = gorseller[0] && ekranDosyasi(`${gorseller[0]}-genis`);
+const bol = dosya ? solMadde(maddeler, dosya.height / dosya.width) : maddeler.length;
+const [ilk, kalan] = [maddeler.slice(0, bol), maddeler.slice(bol)];
+const tabloYanda = tablo !== undefined && !gorselVar;
+---
+<section class:list={["ozellik", { "ozellik--yanli": gorselVar || tabloYanda, "ozellik--uc": gorselVar && tablo }]} id={bolum.kimlik}>
+  <div class="as-yigin">
+    <h2>{bolum.baslik}</h2>
+    {bolum.giris && <p>{bolum.giris}</p>}
+    {ilk.length > 0 && <ul>{ilk.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
+    {!tabloYanda && bolum.son?.map((p) => (<p>{p}</p>))}
+    {!tabloYanda && ayrintilar && <Ayrintilar ayrintilar={ayrintilar} />}
+  </div>
+  {
+    (gorselVar || tabloYanda) && (
+      <div class="as-yigin">
+        {gorseller.map((ad) => (
+          <EkranGoruntusu dil={dil} ad={ad} oncelikli={ad === ilkGorsel} not={ad === ilkGorsel} dolu />
+        ))}
+        {kalan.length > 0 && <ul>{kalan.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
+        {tabloYanda && <OzellikTablosu tablo={tablo} />}
+        {tabloYanda && bolum.son?.map((p) => (<p>{p}</p>))}
+        {tabloYanda && ayrintilar && <Ayrintilar ayrintilar={ayrintilar} />}
+      </div>
+    )
+  }
+  {tablo && !tabloYanda && <div class="ozellik__tam"><OzellikTablosu tablo={tablo} /></div>}
+  <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{don}</a></p>
+</section>

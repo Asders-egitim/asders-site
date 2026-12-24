@@ -1,0 +1,11 @@
+---
+// Ters tırnak arasındaki sözleri `kod` olarak basar.
+import { kodParcalari } from "../../../lib/metin";
+
+interface Props {
+  metin: string;
+}
+
+const parcalar = kodParcalari(Astro.props.metin);
+---
+{parcalar.map((p, n) => (n % 2 === 1 ? <code>{p}</code> : p))}

@@ -1,0 +1,116 @@
+/* Önizlemenin altındaki özet şeridi: üç kutu, sürüm notu ve kurum türüne göre altı kısa yanıt. Sayfanın öbür bölümleriyle aynı
+   üç sütunlu ızgarada ve aynı aralıktadır (ana-bolumler.css). */
+.ozet {
+  margin-block-start: var(--as-bosluk-5);
+  padding-block: var(--as-bosluk-6) 0;
+  background: var(--as-kagit);
+}
+
+/* Kâğıt zeminde bağlantı ürün renginde okunur; masanın kuralı burada geçmez. */
+.ana-masa .ozet a:not(.as-dugme) {
+  color: var(--as-vurgu);
+}
+
+.ana-masa .ozet a:not(.as-dugme):visited {
+  color: var(--as-vurgu-koyu);
+}
+
+.ozet-kap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--as-bosluk-5);
+}
+
+.ozet ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--as-bosluk-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ozet :is(p, li) {
+  max-width: 36rem;
+  margin: 0;
+}
+
+.ozet h3 {
+  margin: 0;
+}
+
+.ozet-kutular li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--as-bosluk-2);
+}
+
+.ozet-baglar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--as-bosluk-5);
+}
+
+/* Notun zemini renklidir: bağlantı yazı renginde okunur (7:1). */
+.ana-masa .ozet .ozet-surum a:not(.as-dugme) {
+  color: inherit;
+}
+
+/* "Kurumunuza göre": sayfanın öbür bölümleri gibi başlık üstte, yanıtlar aynı üç sütunda; yanıtın adı bağlantıdır. */
+.ozet-kurum {
+  display: grid;
+  gap: var(--as-bosluk-5);
+  padding-block-start: var(--as-bosluk-4);
+}
+
+.ozet-kurum h2 {
+  margin: 0;
+}
+
+.ozet-kurum h3 {
+  margin-block-end: var(--as-bosluk-1);
+}
+
+.ozet-kurum h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.ozet .ozet-surum {
+  justify-self: start;
+  max-width: 40rem;
+}
+
+.ozet-surum [hidden] {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .ozet .ozet-surum {
+    display: none;
+  }
+}
+
+@media (min-width: 44rem) {
+  .ozet-kurum ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 82.5rem) {
+  .ozet {
+    margin-block-start: 1.125rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .ozet .ozet-kutular {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ozet-kurum > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--as-bosluk-4);
+  }
+}

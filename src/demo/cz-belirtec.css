@@ -1,0 +1,155 @@
+/* Uygulama önizlemesinin belirteçleri (`--cz-…`): ASDers Çizelge'nin ekranından ölçülen renkler, sitenin
+   `--as-…` belirteçlerinden ayrı durur. Koyu değerler uygulamanın koyu temasıdır. Değer değişirse
+   e2e/cizelge/koyu.spec.ts'teki tablo da değişir (ADR 0009). */
+
+.cz,
+.sahne-isaretler {
+  /* Uygulamanın "Çok büyük" yazı ayarı (%150): bütün boylar bunun katıdır, okurun yazı ayarını izler. */
+  --cz-rem: 1.21875rem;
+  --cz-yazi: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  /* Ders kartlarının dar kesimi ortak paketten gelir (0.4.0); yoksa geniş kesimle yazılır. */
+  --cz-yazi-dar: var(--as-yazi-dar, "IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif);
+
+  --cz-bg: #cfd8e4;
+  --cz-chrome: #f3f6fb;
+  --cz-chrome-2: #ecf0f6;
+  --cz-chrome-lit: #fcfdff;
+  --cz-paper: #ffffff;
+  --cz-paper-sunk: #f1f5fa;
+  --cz-raised: #ffffff;
+  --cz-band: #f8fafd;
+  --cz-hairline: #e0e4eb;
+  --cz-line: #c6cdd7;
+  --cz-line-dark: #8a93a0;
+  --cz-border-strong: #6d7784;
+  --cz-day-edge: #5b6572;
+  --cz-text: #131a25;
+  --cz-muted: #464d58;
+  --cz-accent: #373bdb;
+  --cz-accent-bg: #e1ecff;
+  --cz-on-accent: #ffffff;
+  --cz-ana-ust: color-mix(in oklab, #ffffff 8%, var(--cz-accent));
+  --cz-ana-alt: var(--cz-accent);
+  --cz-ok: #177431;
+  --cz-ok-bg: #d5f0dc;
+  --cz-ok-ink: #0e5422;
+  --cz-warn: #8a6100;
+  --cz-warn-bg: #fdf0cf;
+  --cz-warn-ink: #654600;
+  --cz-bad: #b0201c;
+  --cz-bad-bg: #fbdcda;
+  --cz-bad-ink: #8d1814;
+  --cz-drop-ok: #a8e6bd;
+  --cz-drop-warn: #fbe09a;
+  --cz-drop-bad: #f7bcb7;
+  --cz-can-ok: #d0f2db;
+  --cz-can-warn: #fdeec9;
+  --cz-can-no: #fde4e2;
+  /* Ders renginin üstündeki yazı iki temada aynıdır. */
+  --cz-on-color: #1b1f24;
+  --cz-golge: 0 4px 12px rgb(16 24 40 / 0.1), 0 12px 32px rgb(16 24 40 / 0.12);
+}
+
+:root[data-tema="koyu"] :is(.cz, .sahne-isaretler) {
+  --cz-bg: #010204;
+  --cz-chrome: #0c1015;
+  --cz-chrome-2: #070a0e;
+  --cz-chrome-lit: #151a20;
+  --cz-paper: #16191e;
+  --cz-paper-sunk: #0b0e12;
+  --cz-raised: #1d2127;
+  --cz-band: #1a1e23;
+  --cz-hairline: #242930;
+  --cz-line: #39404a;
+  --cz-line-dark: #78818f;
+  --cz-border-strong: #717a88;
+  --cz-day-edge: #a3adbb;
+  --cz-text: #e8edf5;
+  --cz-muted: #b6bec9;
+  --cz-accent: #8eb2ff;
+  --cz-accent-bg: #1b2857;
+  --cz-on-accent: #070d25;
+  --cz-ana-ust: var(--cz-accent);
+  --cz-ana-alt: color-mix(in oklab, #000000 10%, var(--cz-accent));
+  --cz-ok: #74e79f;
+  --cz-ok-bg: #123521;
+  --cz-ok-ink: #74e79f;
+  --cz-warn: #f3cf6d;
+  --cz-warn-bg: #3b2d07;
+  --cz-warn-ink: #f3cf6d;
+  --cz-bad: #ff9089;
+  --cz-bad-bg: #401614;
+  --cz-bad-ink: #ff9089;
+  --cz-drop-ok: #1d5c39;
+  --cz-drop-warn: #634c0c;
+  --cz-drop-bad: #6b2622;
+  --cz-can-ok: #224233;
+  --cz-can-warn: #443a23;
+  --cz-can-no: #3f2728;
+  --cz-golge: 0 4px 12px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.6);
+}
+
+/* Telefondaki PDF bir çıktıdır: kendi renginde kalır. Koyu görünüm bu değerleri BİLEREK değiştirmez. */
+.sahne-telefon {
+  --cz-pdf-kagit: #ffffff;
+  --cz-pdf-yazi: #000000;
+  --cz-pdf-bant: #e6e6e6;
+  --cz-pdf-iskelet: #f4f4f4;
+  --cz-pdf-iskelet-cizgi: #c4c4c4;
+  --cz-pdf-iskelet-yazi: #4d4d4d;
+}
+
+/* Sitenin koyu görünümünde PDF saf beyaz durmaz: paketin kâğıt çerçevesinin tonu (göz almasın; yazı 7:1). */
+@media screen {
+  :root[data-tema="koyu"] .sahne-telefon {
+    --cz-pdf-kagit: #e7eaf0;
+    --cz-pdf-bant: #d5d9e1;
+    --cz-pdf-iskelet: #dde1e8;
+    --cz-pdf-iskelet-cizgi: #b3b9c3;
+    --cz-pdf-iskelet-yazi: #383c43;
+  }
+}
+
+/* Öğretmen ve sınıf renkleri: paketin kimlik renkleri uygulamanın paletidir. */
+.cz [data-renk="1"],
+.telefon-pdf [data-renk="1"] {
+  --cz-renk: var(--as-kimlik-1);
+}
+
+.cz [data-renk="2"],
+.telefon-pdf [data-renk="2"] {
+  --cz-renk: var(--as-kimlik-2);
+}
+
+.cz [data-renk="3"],
+.telefon-pdf [data-renk="3"] {
+  --cz-renk: var(--as-kimlik-3);
+}
+
+.cz [data-renk="4"] {
+  --cz-renk: var(--as-kimlik-4);
+}
+
+.cz [data-renk="5"] {
+  --cz-renk: var(--as-kimlik-5);
+}
+
+.cz [data-renk="6"] {
+  --cz-renk: var(--as-kimlik-6);
+}
+
+.cz [data-renk="7"] {
+  --cz-renk: var(--as-kimlik-7);
+}
+
+.cz [data-renk="8"] {
+  --cz-renk: var(--as-kimlik-8);
+}
+
+.cz [data-renk="10"] {
+  --cz-renk: var(--as-kimlik-10);
+}
+
+.cz [data-renk="12"] {
+  --cz-renk: var(--as-kimlik-12);
+}

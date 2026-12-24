@@ -1,0 +1,86 @@
+// İletişim formu (saf): alanlar, doğrulama ve e-posta metni. Ürün sayfaları açıkken konu seçilmek
+// zorundadır; "Kullanırken takıldım" seçilince iki isteğe bağlı soru daha taşınır (nerede açıldığı,
+// ekranda yazan söz). Kapalıyken form bu üç alanı göndermez ve gelse de yok sayılır.
+import { adHatasi, adresHatasi, cokSatir, mesajHatasi, metin, SINIRLAR, tekSatir } from "./alanlar";
+
+const KONULAR = {
+  lisans: "Lisans ve fiyat",
+  uyar: "Kurumuma uyar mı?",
+  takildim: "Kullanırken takıldım",
+  cizelge: "ASDers Çizelge hakkında",
+  tahta: "Akıllı tahta ya da soru üretim atölyesi",
+  baska: "Başka bir konu",
+} as const;
+
+const YERLER = {
+  tarayici: "Tarayıcıda",
+  windows: "Bilgisayara kurulu Çizelge'de",
+  kurmadan: "Kurmadan çalışan dosyada",
+  "tek-dosya": "Mozaik.html dosyasında",
+  linux: "Linux'ta",
+  bilmiyorum: "Bilmiyorum",
+} as const;
+
+export interface MesajAlanlari {
+  konu: keyof typeof KONULAR | "";
+  ad: string;
+  kurum: string;
+  adres: string;
+  nerede: keyof typeof YERLER | "";
+  ekran: string;
+  mesaj: string;
+}
+
+function secim<T extends string>(secenekler: Record<T, string>, ham: unknown): T | "" {
+  return (Object.keys(secenekler) as T[]).find((k) => k === ham) ?? "";
+}
+
+export function mesajAyristir(
+  ham: Record<string, unknown>,
+  urunAcik: boolean,
+): { alanlar: MesajAlanlari; hatalar: string[] } {
+  const konu = urunAcik ? secim(KONULAR, ham.konu) : "";
+  const takildim = konu === "takildim";
+  const alanlar: MesajAlanlari = {
+    konu,
+    ad: metin(ham.ad),
+    kurum: metin(ham.kurum).slice(0, SINIRLAR.kurum),
+    adres: metin(ham.adres),
+    nerede: takildim ? secim(YERLER, ham.nerede) : "",
+    ekran: takildim ? metin(ham.ekran).slice(0, SINIRLAR.ekran) : "",
+    mesaj: metin(ham.mesaj),
+  };
+  const hatalar = [
+    ...(urunAcik && konu === "" ? ["konu"] : []),
+    ...adHatasi(alanlar.ad),
+    ...adresHatasi(alanlar.adres, true),
+    ...mesajHatasi(alanlar.mesaj),
+  ];
+  return { alanlar, hatalar };
+}
+
+/**
+ * Konu satırında kullanıcının yazdığı hiçbir şey yoktur (ADR 0004): yalnız seçilen konu ve programın
+ * açıldığı yer, ikisi de sabit listeden.
+ */
+export function mesajMetni(a: MesajAlanlari): { konu: string; metin: string } {
+  const konu = a.konu === "" ? "" : KONULAR[a.konu];
+  const yer = a.nerede === "" ? "" : YERLER[a.nerede];
+  const secilen = [konu, yer].filter(Boolean).join(", ");
+  const satirlar = [
+    ...(konu ? [`Konu: ${konu}`] : []),
+    `Ad: ${tekSatir(a.ad)}`,
+    ...(a.kurum ? [`Kurum: ${tekSatir(a.kurum)}`] : []),
+    `Dönüş adresi: ${tekSatir(a.adres)}`,
+    ...(a.konu === "takildim"
+      ? [
+          `Nerede açıyor: ${yer || "seçilmedi"}`,
+          `Ekranda yazan: ${tekSatir(a.ekran) || "yazılmadı"}`,
+        ]
+      : []),
+  ];
+  return {
+    konu: `İletişim formu (${secilen ? `ASDers: ${secilen}` : "ASDers"})`,
+    metin: `${satirlar.join("\n")}\n\n${cokSatir(a.mesaj)}\n`,
+  };
+}

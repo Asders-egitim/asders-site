@@ -1,0 +1,57 @@
+/* Alt bilginin sitedeki düzeni (layouts/Kabuk.astro yükler; parça @asders/tarz'dandır). */
+
+/* ------------------------------------------------ alt bilgi: ürün | ASDers ve rehber | e-posta */
+/* İletişim öne çıkar: adres kalın ve sağ üstte. Adres bölünmez: sütunu en az adres kadardır. */
+.as-altbilgi__ic > div:last-child a {
+  font-weight: 600;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+@media (min-width: 44rem) {
+  .as-altbilgi .as-altbilgi__ic {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(max-content, 1fr);
+  }
+}
+
+/* Geniş ekranda görünüm düğmesi e-postanın altındaki boş yerde durur, kendi satırını açmaz. */
+@media (min-width: 60rem) {
+  .as-altbilgi > .as-sayfa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .as-altbilgi__ic,
+  .as-altbilgi__tema {
+    grid-area: 1 / 1;
+  }
+
+  .as-altbilgi .as-altbilgi__tema {
+    align-self: end;
+    justify-self: end;
+    width: calc((100% - 2 * var(--as-bosluk-6)) / 3);
+    padding-block: 0 var(--as-bosluk-7);
+  }
+}
+
+/* Telefonda: ürün ve ASDers yan yana, e-posta altlarında boydan boya. */
+@media (max-width: 43.99rem) {
+  .as-altbilgi .as-altbilgi__ic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--as-bosluk-4);
+    padding-block: var(--as-bosluk-6);
+  }
+
+  .as-altbilgi__ic > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Çok büyütülmüş dar ekranda (240 px) adres satıra sığmaz: yalnız orada kırılır. */
+@media (max-width: 15rem) {
+  .as-altbilgi__ic > div:last-child a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

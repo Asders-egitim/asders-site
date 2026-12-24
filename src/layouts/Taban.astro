@@ -1,93 +1,33 @@
 ---
-// Tek taban yerleşim: <head> (Seo), atlama bağlantısı, üst bilgi, içerik ve alt bilgi.
-// Satır içi script/stil yoktur (CSP). Stiller derlemede ayrı CSS dosyasına çıkar.
+// ASDers sayfalarının (ve kökteki rehberin) yerleşimi: ortak kabuk ve tek satırlı üst bilgi. Vurgu
+// mürekkeptir; ürün kartının rengi /urunler.css'ten gelir.
 import "@asders/tarz/css/hepsi.css";
 import "@asders/tarz/css/urun/asders.css";
-import AltBilgi from "@asders/tarz/astro/AltBilgi.astro";
+import "../styles/asders.css";
+import TemaDugmesi from "@asders/tarz/astro/TemaDugmesi.astro";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
-import sansYolu from "@asders/tarz/yazi/ibm-plex-sans-latin-wght-normal.woff2?url";
-import sansTurkceYolu from "@asders/tarz/yazi/ibm-plex-sans-turkce-wght-normal.woff2?url";
-import serifYolu from "@asders/tarz/yazi/ibm-plex-serif-latin-500-normal.woff2?url";
-import serifTurkceYolu from "@asders/tarz/yazi/ibm-plex-serif-turkce-500-normal.woff2?url";
-import Seo from "../components/Seo.astro";
-import { ceviri } from "../i18n";
-import { type Dil, eposta, site } from "../lib/site";
+import type { SayfaOzellikleri } from "../lib/seo";
+import type { Dil } from "../lib/site";
+import { genelSatir } from "./gezinti";
+import Kabuk from "./Kabuk.astro";
 
-interface Props {
+interface Props extends SayfaOzellikleri {
   dil: Dil;
-  /** Dil önekinden sonraki yol ("" ya da "iletisim/"); 404 gibi dilsiz sayfada verilmez. */
-  yol?: string;
-  baslik: string;
-  aciklama: string;
-  noindex?: boolean;
-  jsonLdVeri?: Record<string, unknown>;
 }
 
 const { dil, ...seo } = Astro.props;
-const t = ceviri(dil);
-const ev = `/${dil}/`;
-const bizBagi = { ad: t.gezinti.biz, href: `${ev}#biz` };
-const iletisimBagi = { ad: t.gezinti.iletisim, href: `${ev}iletisim/` };
-const menu = [
-  { ad: t.gezinti.urunler, href: `${ev}#urunler` },
-  { ad: t.gezinti.nasil, href: `${ev}#nasil` },
-  bizBagi,
-  iletisimBagi,
-];
-const sutunlar = [
-  {
-    baslik: t.altBilgi.urunler,
-    baglantilar: site.urunler.map((u) => ({
-      ad: `${u.ad}: ${u.tanim.toLocaleLowerCase("tr")}`,
-      // Ürün sayfaları bu siteye gelene kadar satır ana sayfadaki ürün kartına gider.
-      href: `${ev}#urunler`,
-    })),
-  },
-  {
-    baslik: t.altBilgi.marka,
-    baglantilar: [
-      bizBagi,
-      iletisimBagi,
-      { ad: t.altBilgi.kunye, href: `${ev}kunye/` },
-      { ad: t.altBilgi.gizlilik, href: `${ev}gizlilik/` },
-    ],
-  },
-];
+const suAn = seo.yol === undefined ? "" : `/${dil}/${seo.yol}`;
 ---
-<!doctype html>
-<html lang={dil}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preload" href={serifYolu} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={serifTurkceYolu} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={sansYolu} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={sansTurkceYolu} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+<Kabuk dil={dil} {...seo} genis>
+  <Fragment slot="head">
     <link rel="stylesheet" href="/urunler.css" />
-    <Seo dil={dil} {...seo} />
-  </head>
-  <body>
-    <a class="as-atla" href="#icerik">{t.atla}</a>
-    <UstBilgi
-      ad={site.marka}
-      adHref={ev}
-      adEtiketi={`${site.marka}, ${t.anaSayfaBagi}`}
-      menu={menu}
-      suAn={`${ev}${seo.yol ?? ""}`}
-      menuAdi={t.gezinti.etiket}
-    />
-    <main id="icerik" tabindex="-1"><slot /></main>
-    <AltBilgi ad={t.altBilgi.etiket} telif={`© ${new Date().getFullYear()} ${site.marka}`} sutunlar={sutunlar}>
-      <Fragment slot="imza">
-        {t.altBilgi.imza}<br /><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
-      </Fragment>
-    </AltBilgi>
-  </body>
-</html>
+    <slot name="head" />
+  </Fragment>
+  <UstBilgi slot="ust" genel={genelSatir(dil)} suAn={suAn}>
+    <TemaDugmesi slot="ust-sag" />
+  </UstBilgi>
+  <slot />
+</Kabuk>
 
 <style is:global>
   /* Kısa sayfada alt bilgi ekranın dibinde durur; son bölüm boşluğu kendi zeminiyle doldurur. */
@@ -104,19 +44,5 @@ const sutunlar = [
 
   main > :last-child {
     flex: 1 0 auto;
-  }
-
-  /* İç sayfada başlık ile akış arasında tek boşluk kalır. */
-  .as-sayfa-basi + .as-akis {
-    padding-top: 0;
-  }
-
-  /* Robot denetimi kutusunun yeri baştan ayrılır. Paket (0.2.2) yeri forma ilk dokunuşta açıyor; o dokunuş
-     "Gönder" ise düğme 65 px kayıyor ve tıklama kayboluyor. Pakette düzelince bu kural silinir. */
-  @media (scripting: enabled) {
-    .as-formkabugu .cf-turnstile {
-      min-height: 65px;
-      line-height: 0;
-    }
   }
 </style>

@@ -1,0 +1,110 @@
+---
+// Ortak kabuk: <head> (yazı ön yüklemesi, simgeler, Seo), atlama bağlantısı, içerik ve tek alt bilgi.
+// ASDers sayfaları (Taban) ve ürün sayfaları (CizelgeTaban) bunu sarar; her sarmal kendi stilini ve üst
+// bilgisini verir. Koyu görünüm: erken betik burada, düğme alt bilgide (üst bilgidekini sarmallar koyar).
+// Satır içi script/stil yoktur (CSP).
+import AltBilgi from "@asders/tarz/astro/AltBilgi.astro";
+import TemaDugmesi from "@asders/tarz/astro/TemaDugmesi.astro";
+import temaErken from "@asders/tarz/js/tema-erken.js?url";
+import sansYolu from "@asders/tarz/yazi/ibm-plex-sans-latin-wght-normal.woff2?url";
+import sansTurkceYolu from "@asders/tarz/yazi/ibm-plex-sans-turkce-wght-normal.woff2?url";
+import serifYolu from "@asders/tarz/yazi/ibm-plex-serif-latin-500-normal.woff2?url";
+import serifKalinYolu from "@asders/tarz/yazi/ibm-plex-serif-latin-600-normal.woff2?url";
+import serifTurkceYolu from "@asders/tarz/yazi/ibm-plex-serif-turkce-500-normal.woff2?url";
+import type { ImageMetadata } from "astro";
+import Seo from "../components/Seo.astro";
+import { ceviri } from "../i18n";
+import type { SayfaOzellikleri } from "../lib/seo";
+import { cizelgeAcik, type Dil, eposta, site } from "../lib/site";
+import { altBilgiSutunlari } from "./gezinti";
+import "../styles/genel.css";
+import "../styles/alt-bilgi.css";
+
+interface Props extends SayfaOzellikleri {
+  dil: Dil;
+  /** Paylaşım görseli (öntanım: ASDers'inki). */
+  paylasim?: { gorsel: ImageMetadata; alt: string };
+  /** Ürün sayfası: alt bilgiye eski ad satırı eklenir. */
+  urun?: boolean;
+  /** Geniş ekranda kap genişler (styles/asders.css). */
+  genis?: boolean;
+}
+
+const { dil, urun = false, genis = false, ...seo } = Astro.props;
+const t = ceviri(dil);
+// Üst bilgideki "ASDers" adı serif 600'dür ve her sayfada görünür.
+const fontlar = [serifYolu, serifTurkceYolu, serifKalinYolu, sansYolu, sansTurkceYolu];
+---
+<!doctype html>
+<html lang={dil}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f3f6fb" />
+    {/* Kayıtlı "Koyu renk" seçimi stillerden ve boyamadan önce uygulanır (dış dosya; CSP script-src 'self'). */}
+    <script is:inline src={temaErken}></script>
+    {fontlar.map((yol) => <link rel="preload" href={yol} as="font" type="font/woff2" crossorigin />)}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <slot name="head" />
+    <Seo dil={dil} {...seo} />
+  </head>
+  <body class:list={{ genis }}>
+    <a class="as-atla" href="#icerik">{t.atla}</a>
+    <slot name="ust" />
+    <main id="icerik" tabindex="-1"><slot /></main>
+    <AltBilgi
+      ad={t.altBilgi.etiket}
+      telif={`© ${new Date().getFullYear()} ${site.marka}`}
+      sutunlar={altBilgiSutunlari(dil, cizelgeAcik)}
+      baski={{ adres: `${site.alanAdi}${Astro.url.pathname}`, eposta }}
+    >
+      <TemaDugmesi slot="tema" />
+      <Fragment slot="imza">
+        {t.altBilgi.imza}
+        {urun && <span class="imza-satiri">{t.altBilgi.eskiAd}</span>}
+      </Fragment>
+    </AltBilgi>
+  </body>
+</html>
+
+<style is:global>
+  /* İçeriğe atlayınca bütün sayfa odak halkasıyla çevrelenmez. */
+  main:focus {
+    outline: none;
+  }
+
+  /* İç sayfada başlık ile akış arasında tek boşluk kalır. */
+  .as-sayfa-basi + .as-akis {
+    padding-top: 0;
+  }
+
+  main .as-sayfa-basi:has(+ .as-akis) {
+    padding-bottom: var(--as-bosluk-6);
+  }
+
+  .imza-satiri {
+    display: block;
+  }
+
+  /* Alt bilgideki imzada tek sözlük son satır kalmaz. */
+  body > footer p {
+    text-wrap: pretty;
+  }
+
+  /* Bağlantı olmayan söz (ürün yayımlanmadan) bağlantı gibi davranmaz. */
+  body > footer li a:not([href]):hover {
+    text-decoration: none;
+  }
+
+  /* Kâğıtta üst ve alt bilgi paketçe gizlenir; sayfanın altındaki renkli zemin de basılmaz. */
+  @media print {
+    html,
+    body {
+      background: none;
+    }
+  }
+</style>

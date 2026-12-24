@@ -1,0 +1,23 @@
+---
+// Özellikler'in açılır ayrıntıları (paketin `as-sss` listesi).
+import type { Bolum } from "../../../i18n/tr/cizelge/ozellik-tip";
+
+interface Props {
+  ayrintilar: NonNullable<Bolum["ayrintilar"]>;
+}
+
+const { ayrintilar } = Astro.props;
+---
+<div class="as-sss">
+  {
+    ayrintilar.map((a) => (
+      <details>
+        <summary><h3>{a.baslik}</h3></summary>
+        <div class="as-yigin">
+          {a.maddeler && <ul>{a.maddeler.map((m) => (<li>{m}</li>))}</ul>}
+          {a.paragraflar?.map((p) => (<p>{p}</p>))}
+        </div>
+      </details>
+    ))
+  }
+</div>

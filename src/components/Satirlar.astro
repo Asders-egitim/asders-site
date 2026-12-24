@@ -1,7 +1,7 @@
 ---
-// Sakin iki sütunlu liste: solda başlık, sağda cümlesi. Numara, simge ve kart yoktur.
+// İlkeler: başlık, cümlesi ve varsa tek bağlantı. Basılan bir şey olmadığı için kutu yoktur; üstlerinde ince çizgi.
 interface Props {
-  maddeler: { baslik: string; cumle: string }[];
+  maddeler: { baslik: string; cumle: string; baglanti?: { ad: string; href: string } }[];
 }
 
 const { maddeler } = Astro.props;
@@ -10,9 +10,10 @@ const { maddeler } = Astro.props;
 <ul class="satirlar">
   {
     maddeler.map((m) => (
-      <li>
+      <li class="blok">
         <h3>{m.baslik}</h3>
         <p>{m.cumle}</p>
+        {m.baglanti && <a class="as-baglanti--tek" href={m.baglanti.href}>{m.baglanti.ad}</a>}
       </li>
     ))
   }
@@ -20,6 +21,9 @@ const { maddeler } = Astro.props;
 
 <style>
   .satirlar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--as-bosluk-6) var(--as-bosluk-7);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -27,20 +31,13 @@ const { maddeler } = Astro.props;
 
   .satirlar li {
     display: grid;
-    gap: var(--as-bosluk-2) var(--as-bosluk-6);
+    align-content: start;
+    gap: var(--as-bosluk-2);
     max-width: none;
     margin: 0;
-    padding-block: var(--as-bosluk-5);
-    border-top: 1px solid var(--as-cizgi);
   }
 
   h3 {
-    font-size: var(--as-boy-4);
-  }
-
-  @media (min-width: 44rem) {
-    .satirlar li {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    }
+    margin: 0;
   }
 </style>

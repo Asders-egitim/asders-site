@@ -1,0 +1,52 @@
+---
+// "Biz kimiz": başlık ve tek blok kısa mektup (metindir: kutu değil, üstünde ince çizgi; sonunda markanın adının
+// kökeni ve iki imza).
+import { ceviri } from "../../i18n";
+import { cizelgeAcik, type Dil } from "../../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const t = ceviri(dil).ana.biz;
+---
+<div class="as-yigin" id="biz">
+  <h2>{t.baslik}</h2>
+  <div class="blok as-yigin">
+    {t.not.map((paragraf) => <p>{paragraf}</p>)}
+    <p>{t.ad}</p>
+    <ul class="imzalar">
+      {t.imzalar.map((imza) => (
+        <li>
+          <span class="ad">{imza.ad}</span>
+          <span class="as-soluk">{imza.gorev}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  {cizelgeAcik && <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{t.rehber}</a></p>}
+</div>
+
+<style>
+  /* Mektubun sonundaki iki imza: metnin devamı, ayrı kart değil. */
+  .imzalar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--as-bosluk-3) var(--as-bosluk-7);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .imzalar li {
+    display: grid;
+    margin: 0;
+  }
+
+  .ad {
+    font-family: var(--as-yazi-anlati);
+    font-size: var(--as-boy-4);
+    font-weight: 500;
+  }
+</style>

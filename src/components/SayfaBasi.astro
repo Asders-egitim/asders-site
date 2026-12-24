@@ -1,0 +1,35 @@
+---
+// İç sayfaların başı, her sayfada aynı kurgu: h1, altında giriş (ve varsayılan yuva); sağ sütun isteğe
+// bağlıdır (`yan` yuvası: "Bu sayfada" listesi ya da kısa bilgi) ve başlıkla üstten hizalıdır. `alt` yuvası iki
+// sütunun altında boydan boya durur. Sütunlar 7/12 ve 5/12'dir, sağdaki sayfanın sağ kenarına dayanır: bütün
+// sayfalarda aynı (styles/genel.css, `.yedi-bes`).
+interface Props {
+  baslik: string;
+  giris?: string;
+}
+
+const { baslik, giris } = Astro.props;
+---
+<div class="as-sayfa-basi">
+  <div class="as-sayfa yedi-bes">
+    <div class="as-yigin sayfa-basi__soz">
+      <h1>{baslik}</h1>
+      {giris && <p class="as-giris">{giris}</p>}
+      <slot />
+    </div>
+    {
+      Astro.slots.has("yan") && (
+        <div class="as-yigin sayfa-basi__yan">
+          <slot name="yan" />
+        </div>
+      )
+    }
+    {
+      Astro.slots.has("alt") && (
+        <div class="as-yigin sayfa-basi__alt">
+          <slot name="alt" />
+        </div>
+      )
+    }
+  </div>
+</div>

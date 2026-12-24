@@ -1,16 +1,19 @@
-// sitemap.xml (derleme zamanında): sayfa ve blog dosyalarından türer; lastmod git geçmişinden gelir.
+// sitemap.xml (derleme zamanında): sayfa dosyalarından, ürün açıkken ürün yol tablosundan ve rehber
+// yazılarından türer; lastmod git geçmişinden gelir.
 // CI=true iken sığ klon/git yokluğu derlemeyi kırar (lib/git-tarih.ts); yerelde lastmod yazılmaz.
 import type { APIRoute } from "astro";
 import { ciMi, gercekGit, sonDegisiklikGunu, tarihceKullanilabilir } from "../lib/git-tarih";
-import { kok, site } from "../lib/site";
+import { cizelgeAcik, kok, site } from "../lib/site";
 import { haritaGirdileri, sitemapXml, urlKayitlari } from "../lib/sitemap";
+import { URUN_SAYFALARI } from "../urun/yollar";
 
 export const GET: APIRoute = () => {
   const git = gercekGit();
   const tarihce = tarihceKullanilabilir({ git, ci: ciMi(process.env) });
   const girdiler = haritaGirdileri({
     sayfalar: Object.keys(import.meta.glob("./*/*.astro")),
-    blog: Object.keys(import.meta.glob("../content/blog/*/*.md")),
+    urun: cizelgeAcik ? URUN_SAYFALARI : [],
+    blog: cizelgeAcik ? Object.keys(import.meta.glob("../content/blog/*/*.md")) : [],
     diller: site.diller,
   });
   const kayitlar = urlKayitlari(girdiler, {

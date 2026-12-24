@@ -1,0 +1,74 @@
+---
+// Ana sayfanın Ürünler bölümü: solda başlık ve hazırlanan iki yazılım, sağda ürün kartı.
+import { ceviri } from "../../i18n";
+import { cizelgeAcik, type Dil, site } from "../../lib/site";
+import UrunKarti from "../UrunKarti.astro";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const t = ceviri(dil).ana.urunler;
+const s = t.sirada;
+---
+<section class="as-bolum" id="urunler">
+  <div class="as-sayfa bes-yedi urunler">
+    <div class="urunler__baslik as-yigin">
+      <h2>{t.baslik}</h2>
+      <p>{cizelgeAcik ? t.giris : t.girisKapali}</p>
+    </div>
+    <div class="urunler__kartlar as-yigin">
+      {site.urunler.map((urun) => <UrunKarti dil={dil} urun={urun} />)}
+    </div>
+    <div class="urunler__sirada as-yigin">
+      <h3>{s.baslik}</h3>
+      <ul>
+        {s.adlar.map((ad) => (
+          <li>
+            <span>{ad}</span> <span class="as-soluk">{s.durum}</span>
+          </li>
+        ))}
+      </ul>
+      <p>{s.not}</p>
+      <a class="as-baglanti--tek" href={`/${dil}/iletisim/${cizelgeAcik ? "?konu=tahta" : ""}`}>{s.yaz}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    max-width: 40rem;
+    margin: 0;
+    padding-block: var(--as-bosluk-3);
+    border-top: 1px solid var(--as-cizgi);
+  }
+
+  @media (min-width: 60rem) {
+    .urunler {
+      grid-template-areas:
+        "baslik kartlar"
+        "sirada kartlar";
+      grid-template-rows: auto 1fr;
+    }
+
+    .urunler__baslik {
+      grid-area: baslik;
+    }
+
+    .urunler__kartlar {
+      grid-area: kartlar;
+    }
+
+    .urunler__sirada {
+      grid-area: sirada;
+    }
+  }
+</style>

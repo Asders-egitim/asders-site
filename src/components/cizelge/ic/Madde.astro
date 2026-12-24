@@ -1,0 +1,11 @@
+---
+// Liste maddesinin sözü: çiftse girişi kalın ("Girişi: açıklaması").
+import type { Madde } from "../../../i18n/tr/cizelge/madde";
+
+interface Props {
+  madde: Madde;
+}
+
+const { madde } = Astro.props;
+---
+{typeof madde === "string" ? madde : (<><strong>{madde[0]}:</strong> {madde[1]}</>)}

@@ -12,16 +12,19 @@ export interface Urun {
   ad: string;
   /** Cümle içinde, karışmayacağı yerde kullanılan kısa ad. */
   kisaAd: string;
+  /** Yayındaki uygulamanın bugünkü adı; yalnız yapısal veride (`alternateName`). */
+  eskiAd: string;
   /** Ürünün bu sitedeki ana sayfası; yalnız `cizelgeAcik` iken basılır. */
   adres: string;
   /** Tarayıcıda açılan hâli. */
   uygulama: string;
   /** Ürün sayfasına götüren düğmenin sözü. */
   dugme: string;
-  /** Uygulamayı açan düğmenin sözü. */
-  uygulamaDugme: string;
   tanim: string;
+  /** Ne yaptığını anlatan tek cümle. */
   metin: string;
+  /** Kimin için olduğu; ürünün dar kapsamı. */
+  kapsam: string;
   /** Deneme ve lisans koşulu. */
   guven: string;
   /** @asders/tarz içindeki css/urun/<vurgu>.css dosyasının adı. */
@@ -41,8 +44,20 @@ export const site = {
   urunler: yapilandirma.urunler as Urun[],
 };
 
+function urunBul(kimlik: string): Urun {
+  const urun = site.urunler.find((u) => u.kimlik === kimlik);
+  if (urun === undefined) throw new Error(`site.config.json urunler içinde ${kimlik} yok`);
+  return urun;
+}
+
 /**
- * ASDers Çizelge yayımlandı mı. Kapalıyken siteden ürüne giden hiçbir bağlantı basılmaz (README "6.1 günü").
+ * Ürün sayfalarının adı, kısa adı ve uygulama adresi. Marka (`site.marka`) her sayfada ASDers'tir; ürün kodu
+ * ürünün adını buradan okur.
+ */
+export const cizelge: Urun = urunBul("cizelge");
+
+/**
+ * ASDers Çizelge yayımlandı mı. Kapalıyken siteden ürüne giden hiçbir bağlantı basılmaz (README "7.0 günü").
  * `CIZELGE_ACIK` yalnız testlerin öbür hâli derlemesi içindir; yayında `site.config.json` geçer.
  */
 export const cizelgeAcik: boolean =
@@ -57,6 +72,18 @@ export const epostaIle = (cumle: string): string => cumle.replace("{eposta}", ep
 
 /** Sitenin kökü (sonda eğik çizgi yok). */
 export const kok = `https://${site.alanAdi}`;
+
+/**
+ * "Bağlantıyı kendinize gönderin" (paketin BaglantiGonder'i) ürün sayfalarında neyi gönderir: ürünün adresi,
+ * elle yazılacak kısa hâli ve iletinin başı.
+ */
+export const cizelgeGonder = {
+  adres: `${kok}${cizelge.adres}`,
+  kisaAdres: `${site.alanAdi}${cizelge.adres.replace(/\/$/, "")}`,
+  baslik: `${cizelge.ad}, ${cizelge.tanim.toLocaleLowerCase("tr")}`,
+  /** Giden iletinin tamamı: ne işe yaradığı, deneme ve adres. */
+  metin: `${cizelge.ad} haftalık ders programını dizer; öğretmenin gelemediği saate ders koymaz. 7 gün denenir. Bilgisayarda açın: ${kok}${cizelge.adres}`,
+};
 
 /** `[dil]` dinamik yolu için getStaticPaths çıktısı: her dil bir sayfa kümesi üretir. */
 export function dilYollari(): { params: { dil: Dil } }[] {

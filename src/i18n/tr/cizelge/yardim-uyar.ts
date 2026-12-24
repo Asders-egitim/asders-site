@@ -1,0 +1,140 @@
+// Yardım: "ASDers Çizelge kurumuma uyar mı?" soruları.
+import { lisans } from "./lisans";
+import { okulKapsami, uygunDegil, yapmadiklari } from "./yapmaz";
+import type { YardimBolumu } from "./yardim-tip";
+
+export const uyarMi: YardimBolumu = {
+  kimlik: "uyar-mi",
+  baslik: "ASDers Çizelge kurumuma uyar mı?",
+  giris: `Haftalık sabit grup dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami} Hafta sonu dersleri ve başka kurumda da çalışan öğretmenler sorun değil.`,
+  uymaz: { baslik: "Bunlar gerekiyorsa size uygun değildir", maddeler: uygunDegil },
+  sorular: [
+    {
+      kimlik: "okul",
+      soru: "Okulda da kullanılır mı?",
+      acik: true,
+      yanit: [
+        "Seçmeli ders, grup bölme, derse göre salon ve nöbet listesi gerekmiyorsa evet. Ders günlerini siz seçersiniz: Türkçe kullanımda yeni okul salıdan pazara hazır gelir, pazartesiden cumaya da yapabilirsiniz. Lise ve ortaokul için hazır ders saatleri vardır. Ama ASDers Çizelge sınıfları birleştirmez ve gruplara bölmez. Seçmeli ders, iki öğretmenli ders ve ortak laboratuvar düzenlemez; nöbet listesi de hazırlamaz. Okulunuzun haftası bunlara bağlıysa size uygun değildir.",
+      ],
+    },
+    {
+      kimlik: "neyi-yapmaz",
+      soru: "ASDers Çizelge neyi yapmaz?",
+      yanit: [
+        "Denemeden önce bilin. İlk dört maddeden biri size gerekiyorsa Çizelge size uygun değildir.",
+      ],
+      sirasiz: true,
+      maddeler: yapmadiklari,
+    },
+    {
+      kimlik: "karma",
+      soru: "Karma kurumuz: grup, birebir ve atölye",
+      yanit: [
+        "Grup derslerinize uyar. Birebir dersler için ayrı bir bölüm yok. Tek odada, sabit saatlerde yapılan atölye bir grup gibi yazılır. 7 günlük denemede grup derslerinizle deneyin; birebir için bize yazın, birlikte bakalım.",
+      ],
+      baglanti: { ad: "Bize yazın", yol: "iletisim/?konu=baska" },
+      ara: "karma kurum grup dersi birebir özel ders resim atölyesi müzik",
+    },
+    {
+      kimlik: "iki-sube",
+      soru: "İki şubemiz var, uyar mı?",
+      yanit: [lisans.subeler.metin, lisans.subeler.ogretmen, lisans.subeler.sonuc],
+      baglanti: { ad: "Birden çok şubeniz mi var?", yol: "cizelge/lisans/#subeler" },
+      ara: "2 şube iki şubeli şubeler",
+    },
+    {
+      kimlik: "buyuk-okul",
+      soru: "Büyük bir okulum var, ASDers Çizelge yeter mi?",
+      yanit: [
+        "Seçmeli ders, grup bölme ve nöbet listesi gerekiyorsa hayır, size uygun değildir. Gerekmiyorsa kendi listenizle deneyin; en büyük denememiz 40 öğretmen ve 24 sınıftı.",
+      ],
+    },
+    {
+      kimlik: "kucuk-kurum",
+      soru: "Kurumum küçük, bana fazla gelir mi?",
+      yanit: [
+        "5 öğretmenli bir etüt merkezi de kullanabilir. Öğretmen azsa yazacağınız liste de kısadır; kuralları ve derslikleri boş bırakabilirsiniz. İşinize yarayıp yaramadığını 7 günlük denemede kendi listenizle görürsünüz.",
+      ],
+    },
+    {
+      kimlik: "etut",
+      soru: "Etüt merkeziyiz, uyar mı?",
+      yanit: [
+        "Sınıf dersleriniz için evet; öğrenciye birebir etüt saati yazacaksanız hayır. Çizelge haftalık sabit sınıf derslerini dizer ve öğretmenin soru çözüm saatini ayırır.",
+      ],
+    },
+    {
+      kimlik: "birebir",
+      soru: "Birebir ders veriyoruz, uyar mı?",
+      yanit: [
+        "Çizelge sınıf ve grup dersleri için yapıldı; birebir ders için ayrı bir bölümü yoktur, tek seferlik telafi dersini de başka güne yazmaz.",
+      ],
+      baglanti: {
+        ad: "Grup ve birebir birlikte veriyorsanız buraya bakın",
+        yol: "cizelge/yardim/#karma",
+      },
+    },
+    {
+      kimlik: "tek-basina",
+      soru: "Tek başıma özel ders veriyorum, uyar mı?",
+      yanit: [
+        "Çizelge kurumlar için yapıldı; tek başınıza ders veriyorsanız öğrenci, ücret ve telafi takibi bulamazsınız.",
+        "Lisans bir kurum adına yazılır; kurumunuz yoksa yazın, birlikte bakalım.",
+      ],
+    },
+    {
+      kimlik: "muzik-resim",
+      soru: "Müzik ya da resim kursuyuz, uyar mı?",
+      yanit: [
+        "Tek odada, sabit saatlerde yapılan atölye bir grup gibi yazılır. Branş düğmelerinde “Resim” yoksa “Başka…” ile yazarsınız.",
+        "Çizelge odayı derse göre seçmez, her gruba tek derslik yazılır. Bir grubunuz derse göre oda değiştiriyorsa (örneğin piyano odası) size uygun değildir.",
+      ],
+      ara: "resim atölyesi müzik kursu piyano grup dersi",
+    },
+    {
+      kimlik: "aksam-hafta-sonu",
+      soru: "Akşam ve hafta sonu kursuyuz, uyar mı?",
+      yanit: [
+        "Evet. Ders günlerini ve saatlerini siz yazarsınız; akşam saatleri de olur, hafta sonuna ayrı saat verirsiniz.",
+        "Okula giden grubun gündüz saatlerini “Sınıflar” sekmesindeki “Müsaitlik” tablosunda kapatırsınız; o saatlere ders konmaz.",
+      ],
+      baglanti: { ad: "“Müsaitlik” tablosu", yol: "cizelge/ozellikler/#musaitlik" },
+      ara: "akşam kursu hafta içi akşam cumartesi pazar okuldan sonra",
+    },
+    {
+      kimlik: "dil-kursu",
+      soru: "Yabancı dil kursuyuz, uyar mı?",
+      yanit: [
+        "Çizelge akşam ve hafta sonu gruplarınızı ve başka yerde de çalışan öğretmenlerinizi dizer. Her gruba ayrı ders süresi veremezsiniz; süreyi yalnız gün gün değiştirirsiniz.",
+      ],
+      ara: "yarı zamanlı part time akşam grubu ingilizce dil okulu hafta sonu",
+    },
+    {
+      kimlik: "halk-egitim",
+      soru: "Belediye ya da halk eğitim kursuyuz, uyar mı?",
+      yanit: [
+        "Haftalık sabit saatlerde yürüyen kurslarda uyar. Haftanın yedi gününden istediklerinizi seçersiniz. Ders saatlerini siz yazarsınız, akşam saatleri de olur; istediğiniz güne ayrı saat verirsiniz.",
+        "Her grup Çizelge’de bir sınıftır ve sabit bir dersliği olur; aynı dersliği kullanan iki grup aynı saate konmaz.",
+        "Öğretici değişirse dersi yeni öğretmene aktarırsınız: ona uyan saatler yerinde kalır, uymayanlar bekleyen derslere döner.",
+        "Grupları birleştirmeniz ya da bölmeniz, bir grubu derse göre başka salona almanız ya da nöbet listesi hazırlamanız gerekiyorsa size uygun değildir. Çizelge binalar arası yol süresini de hesaba katmaz.",
+        "Resmî kurumsanız satın alma ve fatura sorularınızı yazın, birlikte bakalım.",
+      ],
+      baglanti: { ad: "Lisans için yazın", yol: "cizelge/lisans/#yaz" },
+      ara: "halk eğitim merkezi belediye meslek sanat kursu usta öğretici akşam",
+    },
+    {
+      kimlik: "yurt-disi",
+      soru: "Türkiye dışında kullanılır mı?",
+      yanit: [
+        "Kullanılır. Çizelge Türkçe, İngilizce, Almanca, İspanyolca ve Fransızca çalışır, kâğıtlar da o dilde çıkar. Yalnız hafta sonu ders veren bir kurs da o günleri seçer. Hazır resmî tatil listesi yalnız Türkçe kullanımda gelir ve Türkiye’nin tatilleridir; öbür tatilleri elle yazarsınız.",
+      ],
+    },
+    {
+      kimlik: "kac-ogretmen",
+      soru: "Kaç öğretmene kadar kullanılır?",
+      yanit: [
+        "Çizelge’de konmuş bir sınır yok. En büyük denememizde (Çizelge 5.0, örnek bir kurumun bilgileriyle) 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi yerleşti. Daha büyüğünü ölçmedik, kurumunuz büyükse önce kendi listenizle deneyin.",
+      ],
+    },
+  ],
+};

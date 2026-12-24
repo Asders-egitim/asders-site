@@ -1,0 +1,26 @@
+---
+// Kurulum dosyaları yayımlanmadan: kurulum anlatımının tamamı tek kapalı başlığın altında. İçindeki çapaya
+// (#windows, #linux) gelince kutu açılır (capa.ts).
+import { ceviri } from "../../../i18n";
+import { doldur } from "../../../lib/metin";
+import type { Dil } from "../../../lib/site";
+import { siradakiSurum } from "../../../veri/surum";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const k = ceviri(dil).cizelge.indir.kapali;
+---
+<section class="as-yigin" id="kurulum">
+  <div class="as-sss">
+    <details>
+      <summary><h2>{k.baslik}</h2></summary>
+      <div class="as-yigin">
+        <p>{doldur(k.giris, { surum: siradakiSurum })}</p>
+        <slot />
+      </div>
+    </details>
+  </div>
+</section>

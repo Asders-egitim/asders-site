@@ -1,0 +1,227 @@
+// Özellikler: haftayı dizme, elle taşıma, kurallar ve günlük işler.
+import type { Bolum } from "./ozellik-tip";
+
+export const dizmeBolumleri: readonly Bolum[] = [
+  {
+    kimlik: "program",
+    baslik: "“Program” sekmesi: haftayı dizdirin",
+    maddeler: [
+      [
+        "Dizme",
+        "“Kalanı diz” bekleyen dersleri kurallarınıza göre yerleştirir. Hafta boşken bu düğmenin adı “Programı diz” olur.",
+      ],
+      [
+        "Durdurma ve sabitleme",
+        "Dizme sürerken durdurabilirsiniz. Sabitlediğiniz dersler yerinden oynamaz. Bir ders başka türlü sığmıyorsa sabitlemedikleriniz yer değiştirebilir; Çizelge bunu size söyler.",
+      ],
+      [
+        "Boş saatler",
+        "Dersler yerleşince Çizelge öğretmenlerin ve sınıfların boş saatlerini azaltmaya çalışır. Yine de arada boş saat kalabilir.",
+      ],
+      [
+        "Baştan dizme",
+        "“Yeniden yap” sabitlemediğiniz dersleri baştan yerleştirir. Daha az saat yerleşirse eldeki programınız korunur.",
+      ],
+      ["Görünüm", "Haftalık programa öğretmenlere göre ya da sınıflara göre bakabilirsiniz."],
+      [
+        "Renkler",
+        "Ders kutularının rengi öğretmene, sınıfa, dersliğe ya da branşa göre değişir. Öğretmenin ve sınıfın rengini hazır 36 renkten seçersiniz.",
+      ],
+    ],
+    gorseller: ["hafta"],
+  },
+  {
+    kimlik: "elle",
+    baslik: "Dersi elle taşıyın",
+    maddeler: [
+      ["Taşıma", "Dersi sürükleyin ya da önce derse, sonra yeni saatine basın."],
+      [
+        "Uygun saat",
+        "Uygun saatler işaretlenir ve “Buraya bırakılabilir” yazar. Dersin konamayacağı yerde nedeni yazar.",
+      ],
+      [
+        "Yer değiştirme",
+        "Dersi dolu bir saate bırakırsanız ve kurallar izin verirse iki ders yer değiştirir; ikisi de sabitlenir.",
+      ],
+      [
+        "Sabitleme",
+        "Elle koyduğunuz ders kendiliğinden sabitlenir. “Sabitle” ve “Sabitlemeyi kaldır” ile bunu değiştirirsiniz.",
+      ],
+      [
+        "Geri alma",
+        "“Geri al” ve “İleri al” düğmeleri ekranın üstünde hep durur; Çizelge açık kaldığı sürece son 30 işlemi hatırlar.",
+      ],
+    ],
+    gorseller: ["tasi-neden"],
+  },
+  {
+    kimlik: "sigmayan",
+    baslik: "Ders sığmayınca ne olur?",
+    maddeler: [
+      [
+        "Nedeni",
+        "Kapalı saatler ve kurallar çok sıkıysa bazı dersler yerleşmeyebilir. Çizelge kaç saatin yerleşmediğini yazar, bulabildiyse nedenini söyler.",
+      ],
+      [
+        "Öneri",
+        `Bulabilirse dersin sığması için neyin değişebileceğini de önerir; örneğin bir öğretmenin bir saat daha gelmesini. “Dene” ile haftanın nasıl olacağını görür, beğenmezseniz geri alırsınız. Bilgisayara kurulu Çizelge öneriyi tarayıcıdakinden daha hızlı arar.`,
+      ],
+      [
+        "Bekleyen ders",
+        "Bekleyen derse sağ tıklayıp (dokunmatik ekranda basılı tutup) “Neden bekliyor?” deyin.",
+      ],
+    ],
+    gorseller: ["sigmayinca"],
+  },
+  {
+    kimlik: "musaitlik",
+    baslik: "“Müsaitlik”: kim ne zaman gelemiyor",
+    maddeler: [
+      [
+        "Öğretmenler",
+        "“Öğretmenler” sekmesindeki “Müsaitlik” tablosunda her satır bir öğretmen, her sütun bir gündür. Gelemediği günü ya da saati kapatırsınız.",
+      ],
+      [
+        "Sınıflar",
+        "“Sınıflar” sekmesinde aynı tablo sınıflar içindir. Okula giden grubun gündüz saatlerini burada kapatırsınız.",
+      ],
+      ["Derslik ve ders", "Dersliğin ve tek bir dersin de kapalı saatleri olabilir."],
+      [
+        "İstenmeyen saat",
+        "Kapalı saat kesindir, oraya ders konmaz. Öğretmen “Bu saati istemem” derse bunun için ayrı bir işaret yoktur. Saati açık bırakın, programı dizdirdikten sonra dersi elle taşıyın.",
+      ],
+      [
+        "Sonradan kapatma",
+        "Dizilmiş haftada bir saati sonradan kapatırsanız ders silinmez, “!” ile işaretlenir. “Başka saate diz” düğmesiyle taşıtırsınız.",
+      ],
+    ],
+    gorseller: ["ogretmen-saat"],
+  },
+  {
+    kimlik: "gun-degisti",
+    baslik: "Öğretmenin günü değişti: “Başka saate diz”",
+    giris: "Haftayı baştan dizmeniz gerekmez.",
+    maddeler: [
+      [
+        "İşaretleyin",
+        "“Müsaitlik” tablosunda yeni kapalı günü ya da saati işaretleyin. O saatlerde kalan dersler silinmez; haftalık programda “!” ile görünür.",
+      ],
+      [
+        "Taşıtın",
+        "“Başka saate diz” düğmesine basın. Çizelge yalnız o dersleri açık ve boş saatlere taşır. Sabit dersler, elle koyduklarınız da, yerinde kalır.",
+      ],
+      ["Kalanı", "Yeri bulunamayan ders yerinde kalır; Çizelge bunu söyler, siz elle taşırsınız."],
+    ],
+    gorseller: ["musaitlik"],
+  },
+  {
+    kimlik: "kurallar",
+    baslik: "Kurallar: “Şart” mı, “Mümkünse” mi?",
+    giris:
+      "“Şart” dediğiniz kural bozulmaz. “Mümkünse” dediğiniz kural gerekirse aşılır ve sayılır.",
+    tablo: {
+      baslik: "Sizin açıp kapattığınız kurallar",
+      sutunlar: ["“Şart” olur mu?", "Sayı"],
+      /** Kısa hücreli tablo: dar ekranda da tablo kalır. */
+      hepTablo: true,
+      satirlar: [
+        ["Öğretmenin arka arkaya verdiği en çok ders", "Evet", "Okul geneli; öğretmene ayrıca"],
+        ["Öğretmenin günde verdiği en çok ders", "Evet", "Okul geneli; öğretmene ayrıca"],
+        ["Öğretmenin günde verdiği en az ders", "Hayır", "Okul geneli; öğretmene ayrıca"],
+        ["Öğretmenin haftada geldiği en çok gün", "Evet", "Okul geneli; öğretmene ayrıca"],
+        ["Öğretmenin günde kurumda kaldığı en çok saat", "Evet", "Okul geneli; öğretmene ayrıca"],
+        [
+          "Sınıfın aynı dersten günde gördüğü en çok saat",
+          "Evet",
+          "Okul geneli; sınıfa ve derse ayrıca",
+        ],
+        ["Bir dersin iki günü arasındaki en az boş gün", "Evet", "Okul geneli; derse ayrıca"],
+        ["Öğretmenin dersleri arasındaki en çok boş saat", "Hayır", "Hepsi için tek sayı"],
+        ["Sınıfın dersleri arasındaki en çok boş saat", "Hayır", "Hepsi için tek sayı"],
+      ],
+    },
+    ayrintilar: [
+      {
+        baslik: "ASDers Çizelge’nin her zaman uyduğu sekiz kural",
+        maddeler: [
+          "Bir öğretmen aynı saatte iki sınıfta olmaz.",
+          "Bir sınıfın aynı saatte iki dersi olmaz.",
+          "Aynı dersliği kullanan iki sınıf aynı saate konmaz. Dersliği yazılmamış sınıf için bu denetim yapılmaz.",
+          "Öğretmenin, sınıfın, dersliğin ve dersin kapalı saatine ders konmaz.",
+          "Öğretmenin “Soru çözüm saati”ne ders konmaz.",
+          "“Aynı gün olmasın” dediğiniz iki ders aynı güne gelmez.",
+          "İki ya da üç saatlik ders aynı günde art arda konur; haftada 5 saatlik bir ders 2+2+1 diye bölünebilir.",
+          "Sabitlediğiniz ders yerinden oynamaz.",
+        ],
+      },
+      {
+        baslik: "Ayrıntı: “Kapalı”, boş saat ve uzun ara",
+        paragraflar: [
+          "Her kuralı “Kapalı” ya da “Mümkünse” yaparsınız, tabloda “Evet” yazanları “Şart” da yapabilirsiniz; sayısını da siz yazarsınız. “Kapalı”, o kuralı kullanmadığınız anlamına gelir. Aşılan “Mümkünse” kuralını Çizelge sayar ve gösterir.",
+          "Kurumda kalınan saat, ilk dersten son derse kadardır; aradaki boşluklar dâhildir.",
+          "Boş saat kuralı “Şart” yapılamaz. Örneğin “günde en çok 1 boş saat” yazarsanız Çizelge boşlukları azaltmaya çalışır, sınırın aşıldığı günleri gösterir.",
+          "Uzun ara için ayrı bir ayar vardır: “2-3 saatlik dersler uzun aranın iki yanına bölünmesin.” Başlangıçta açıktır, isterseniz kapatırsınız.",
+        ],
+      },
+    ],
+    gorseller: ["kurallar"],
+  },
+  {
+    kimlik: "bugun",
+    baslik: "“Bugün” sekmesi: gelmeyenin dersine kim girecek",
+    maddeler: [
+      [
+        "Kim gelmedi",
+        "“Kim gelmedi?” altında öğretmenin adına basarsınız. Ne zaman olmayacağını seçersiniz: bütün gün, öğleden önce, öğleden sonra ya da belli bir dersten başlayarak.",
+      ],
+      [
+        "Öneriler",
+        "Boş kalan her ders için o saatte boş olan öğretmenler sıralanır. Her adın yanında neden önerildiği yazar: branşı, o gün hangi dersler arasında kurumda olduğu ve bu ay kaç kez başkasının dersine girdiği.",
+      ],
+      [
+        "Yerine koyma",
+        "“Önerilenleri koy” boş dersleri tek basışta doldurur. Biri kabul etmezse “Kabul etmedi” deyin, Çizelge başkasını önerir. Kimse girmeyecekse “Boş geçsin” dersiniz.",
+      ],
+      [
+        "Telafi",
+        "Ayrı bir bölümü yoktur. “Bir dersi değiştir…” ile bir dersi aynı gün içinde başka saate alabilirsiniz; başka güne telafi yazılamaz. “Sınıf gezide…” ile sınıfın o günkü dersleri kaldırılır.",
+      ],
+      [
+        "Önceden biliniyorsa",
+        "Tarihi o güne getirin (oklarla ya da “Tarih seç” ile), sonra öğretmenin adına basın. O günün derslerine girecekleri önceden seçersiniz.",
+      ],
+      [
+        "Yalnız bu hafta",
+        "Bir dersi yalnız bu haftalığına başka güne taşıyamazsınız. Aynı gün içinde saatini değiştirir, yerine birini koyar ya da dersi boş geçirirsiniz.",
+      ],
+      [
+        "Günün listesi",
+        "Yazdırır, WhatsApp için kopyalar ya da e-postada açarsınız. Listeyi siz gönderirsiniz.",
+      ],
+      [
+        "Ay raporu",
+        "“Ay raporu” kimin kaç kez başkasının dersine girdiğini ve kimin kaç gün gelmediğini sayar. Ders sayısına yalnız başkasının yerine girilen dersler katılır. Ücret hesaplamaz. Raporu Excel dosyasına kaydedebilirsiniz.",
+      ],
+      [
+        "Haftalık program",
+        "Bu sekmede yazdıklarınız seçtiğiniz tarihe aittir. Haftalık programınız değişmez.",
+      ],
+    ],
+    gorseller: ["bugun-gonder"],
+  },
+  {
+    kimlik: "deneme-etut",
+    baslik: "Deneme, soru çözüm ve etüt saatleri",
+    maddeler: [
+      [
+        "Soru çözüm",
+        "Öğretmenin sayfasındaki “Soru çözüm saatleri” bölümünde günü ve ders saatini seçip “Ekle” düğmesine basın. O saate ders konmaz. Saat, öğretmen kâğıdında ayrı bir kutuda görünür, sınıf kâğıdında görünmez.",
+      ],
+      [
+        "Deneme sınavı",
+        "Çizelge deneme saati planlamaz. Her hafta aynı saatteyse o saati sınıfın “Müsaitlik” tablosunda kapatın. Tek bir güne özelse “Bugün” sekmesinde “Sınıf gezide…” ile o günün derslerini kaldırın.",
+      ],
+      ["Etüt", "Çizelge öğrenciye etüt yazmaz."],
+    ],
+  },
+];

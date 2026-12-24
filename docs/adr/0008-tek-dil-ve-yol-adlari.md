@@ -1,7 +1,7 @@
 # 0008: Yalnız Türkçe, Türkçe yol adları ve ürün listesi
 
 Tarih: 2026-12-23
-Durum: Kabul edildi
+Durum: Kabul edildi (ürün sayfaları ve rehber yolları: ADR 0011)
 Kapı: 1Y
 
 ## Bağlam
@@ -16,8 +16,9 @@ dershane ve okul yöneticileridir; bütün metin Türkçedir. Yol adları yayın
   ile `/tr/` adresine gider.
 - **Yol adları:** `impressum` -> `kunye`, `datenschutz` -> `gizlilik` (ikisi de `noindex`, haritada yok).
 - **Sözler bölüm dosyalarında:** `src/i18n/tr.ts` yalnız birleştirir, metin `src/i18n/tr/<bolum>.ts` içindedir.
-- **Ürünler yapılandırmada:** `site.config.json` `urunler`. Yeni ürün bir satır ve paketteki
-  `css/urun/<vurgu>.css` dosyasıdır; vurgu `/urunler.css` içinde ürün sınıfıyla kapsanır.
+- **Ürünler yapılandırmada:** `site.config.json` `urunler`. Yeni ürün kartı bir satır ve paketteki
+  `css/urun/<vurgu>.css` dosyasıdır; vurgu `/urunler.css` içinde ürün sınıfıyla kapsanır. Ürünün kendi sayfaları
+  ayrıca yazılır (ADR 0011).
 - **İletişim alanları:** `iletisim` içindeki boş alan çizilmez; e-posta yalnız @ öncesiyle tutulur. Form
   `PUBLIC_ILETISIM_FORMU=acik` ile derlenince çizilir.
 

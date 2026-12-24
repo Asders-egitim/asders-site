@@ -37,6 +37,8 @@ const seo: TestProjectInlineConfiguration = {
   test: {
     name: "seo",
     environment: "node",
+    // Yayın ayarı açıksa kapalı hâl testlerden önce bir kez derlenir.
+    globalSetup: ["tests/obur-hal.ts"],
     include: ["tests/seo/**/*.test.ts"],
   },
 };
@@ -45,7 +47,7 @@ export default defineConfig({
   test: {
     coverage: {
       provider: "istanbul",
-      include: ["worker/core/**/*.ts"],
+      include: ["worker/core/**/*.ts", "src/demo/cekirdek/**/*.ts"],
       exclude: ["**/*.test.ts"],
       reporter: ["text", "json-summary"],
       // Saf çekirdekte kapsama eşiği; düşürmek yasak (docs/MIMARI.md).

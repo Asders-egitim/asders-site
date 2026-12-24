@@ -1,0 +1,70 @@
+---
+// İlk ekranın sahnesi: ekran çerçevesinde uygulamanın canlı önizlemesi, yanında (1320 px ve üstü) ya da hemen
+// altında öğretmenin PDF'i. Çerçevenin içi yalnız uygulamadır; davet, yönerge, "Baştan başla", kurallar ve
+// notlar sitenin sesidir ve dışarıda durur. Ölçekleme yoktur.
+import Acilir from "@asders/tarz/astro/Acilir.astro";
+import Aygit from "@asders/tarz/astro/Aygit.astro";
+import Simge from "@asders/tarz/astro/Simge.astro";
+// Ders kartlarının dar kesimi: uygulamanınki. Yalnız önizlemesi olan bu sayfa yükler.
+import "@asders/tarz/css/yazi-condensed.css";
+import bekci from "../../../demo/bekci.js?url";
+import { demoTr } from "../../../i18n/tr/cizelge/demo";
+import Demo from "../Demo.astro";
+import Telefon from "./Telefon.astro";
+import "../../../styles/cizelge/sahne.css";
+import "../../../styles/cizelge/sahne-telefon.css";
+
+const t = demoTr.site;
+---
+<section class="sahne" id="ornek" data-demo aria-label={t.orneginAdi}>
+  <p class="sahne-davet" data-canli>{t.davet}</p>
+  <Aygit tur="ekran" class="sahne-ekran">
+    <Demo />
+  </Aygit>
+  <div class="sahne-alt">
+    <p class="sahne-nerede sahne-dar">{t.nerede}</p>
+    <p class="sahne-yonerge" data-duruk>{t.yonerge.duruk}</p>
+    <p class="sahne-yonerge" data-canli data-yonerge>{t.yonerge.once}</p>
+    <ul class="sahne-isaretler" data-canli aria-label={t.isaretlerBaslik}>
+      {t.isaretler.map(({ im, metin }) => (
+        <li><span class="sahne-im" data-im={im} aria-hidden="true">{im === "takas" ? "!" : ""}</span>{metin}</li>
+      ))}
+    </ul>
+  </div>
+  <Telefon />
+  <div class="sahne-notlar">
+    <div class="sahne-kural-kutusu">
+    <h3>{t.kurallarBaslik}</h3>
+    <ul class="sahne-kurallar">
+      {t.kurallar.map((k) => (
+        <li class="as-simgeli" data-kural={k.tur} data-kim={k.kim}>
+          <Simge ad="onay" />
+          <span>{k.metin}</span>
+        </li>
+      ))}
+    </ul>
+    </div>
+    <Acilir ac={t.notlariGoster} kapa={t.notlariGizle} id="sahne-devam" medya="all" class="sahne-hakkinda">
+      <div class="sahne-ek">
+        <p data-kural="mesgul">{t.hepZaman}</p>
+        <p>{t.kisaltmalar}</p>
+        {t.notlar.map((n) => <p>{n}</p>)}
+      </div>
+    </Acilir>
+    <button type="button" class="as-dugme sahne-bastan" data-bastan hidden>{t.bastan}</button>
+  </div>
+  <p class="as-gorunmez" role="status" data-durum></p>
+</section>
+<script is:inline defer src={bekci}></script>
+
+<script>
+  import { baslat } from "../../../demo/kenar";
+  import { telefonaYaz } from "../../../demo/telefon";
+
+  // Bağlama noktası: telefon önizlemesi sayfada varsa örneğin haftasını o da okur.
+  const kok = document.querySelector<HTMLElement>("[data-demo]");
+  const telefon = document.querySelector<HTMLElement>("[data-telefon]");
+  if (kok) {
+    baslat(kok, telefon ? telefonaYaz(telefon) : undefined);
+  }
+</script>

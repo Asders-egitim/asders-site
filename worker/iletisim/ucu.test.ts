@@ -56,11 +56,16 @@ function json(alanlar: unknown): Request {
 }
 
 const kur = (env: Env, basari = true) => portlariKur(env, turnstileFetch(basari));
+/** Ürün kapalı (bugünkü canlı hâl) ve açık uçlar. */
+const uc = (istek: Request, env: Env, portlar?: IletisimPortlari) =>
+  iletisimUcu(istek, env, { urunAcik: false, portlar });
+const acikUc = (istek: Request, env: Env, portlar?: IletisimPortlari) =>
+  iletisimUcu(istek, env, { urunAcik: true, portlar });
 
 describe("geçerli gönderim", () => {
   it("sahte send_email ile gider: alıcı CONTACT_TO, yanıt adresi form e-postası; JSON 200", async () => {
     const { env, posta } = ortam();
-    const y = await iletisimUcu(json(formAlanlari), env, kur(env));
+    const y = await uc(json(formAlanlari), env, kur(env));
     expect(y.status).toBe(200);
     expect(await y.json()).toEqual({ durum: "gonderildi" });
     expect(posta).toHaveLength(1);
@@ -72,14 +77,14 @@ describe("geçerli gönderim", () => {
 
   it("JS'siz form: 303 ile /<dil>/iletisim/#gonderildi adresine döner", async () => {
     const { env } = ortam();
-    const y = await iletisimUcu(form(formAlanlari), env, kur(env));
+    const y = await uc(form(formAlanlari), env, kur(env));
     expect(y.status).toBe(303);
     expect(y.headers.get("location")).toBe("/tr/iletisim/#gonderildi");
   });
 
   it("bilinmeyen dil ana dile (ANA_DIL) düşer", async () => {
     const { env } = ortam();
-    const y = await iletisimUcu(form({ ...formAlanlari, dil: "fr" }), env, kur(env));
+    const y = await uc(form({ ...formAlanlari, dil: "fr" }), env, kur(env));
     expect(y.headers.get("location")).toBe("/tr/iletisim/#gonderildi");
   });
 });
@@ -87,20 +92,16 @@ describe("geçerli gönderim", () => {
 describe("reddedilenler", () => {
   it("Turnstile geçersiz: 403, e-posta yok; formda #dogrulama-hatasi", async () => {
     const { env, posta } = ortam();
-    const y = await iletisimUcu(json(formAlanlari), env, kur(env, false));
+    const y = await uc(json(formAlanlari), env, kur(env, false));
     expect(y.status).toBe(403);
     expect(posta).toHaveLength(0);
-    const f = await iletisimUcu(form(formAlanlari), env, kur(env, false));
+    const f = await uc(form(formAlanlari), env, kur(env, false));
     expect(f.headers.get("location")).toBe("/tr/iletisim/#dogrulama-hatasi");
   });
 
   it("honeypot dolu: bota başarılı görünür ama e-posta gönderilmez", async () => {
     const { env, posta } = ortam();
-    const y = await iletisimUcu(
-      json({ ...formAlanlari, website: "https://spam.example" }),
-      env,
-      kur(env),
-    );
+    const y = await uc(json({ ...formAlanlari, website: "https://spam.example" }), env, kur(env));
     expect(y.status).toBe(200);
     expect(await y.json()).toEqual({ durum: "gonderildi" });
     expect(posta).toHaveLength(0);
@@ -108,7 +109,7 @@ describe("reddedilenler", () => {
 
   it("hız sınırı aşımı (Workers Rate Limiting bağlaması): 429 ve Retry-After; e-posta yok", async () => {
     const { env, posta } = ortam({}, { hiz: false });
-    const y = await iletisimUcu(json(formAlanlari), env, kur(env));
+    const y = await uc(json(formAlanlari), env, kur(env));
     expect(y.status).toBe(429);
     expect(y.headers.get("retry-after")).toBe("60");
     expect(await y.json()).toEqual({ durum: "cok-fazla" });
@@ -117,7 +118,7 @@ describe("reddedilenler", () => {
 
   it("CONTACT_TO yoksa 503 (yapılandırılmamış); hiçbir şey gönderilmez", async () => {
     const { env, posta } = ortam({ CONTACT_TO: undefined });
-    const y = await iletisimUcu(json(formAlanlari), env);
+    const y = await uc(json(formAlanlari), env);
     expect(y.status).toBe(503);
     expect(await y.json()).toEqual({ hata: "yapilandirilmamis" });
     expect(posta).toHaveLength(0);
@@ -125,36 +126,32 @@ describe("reddedilenler", () => {
 
   it("sırlar yokken form gönderimi ham JSON değil, sayfadaki hata iletisine döner", async () => {
     const { env } = ortam({ CONTACT_TO: undefined });
-    const y = await iletisimUcu(form(formAlanlari), env);
+    const y = await uc(form(formAlanlari), env);
     expect(y.status).toBe(303);
     expect(y.headers.get("location")).toBe("/tr/iletisim/#hata");
   });
 
   it("form: geçersiz girdi ilk hatalı alanın iletisine döner", async () => {
     const { env } = ortam();
-    const y = await iletisimUcu(form({ ...formAlanlari, adres: "" }), env, kur(env));
+    const y = await uc(form({ ...formAlanlari, adres: "" }), env, kur(env));
     expect(y.headers.get("location")).toBe("/tr/iletisim/#gecersiz-iletisim-bos");
   });
 
   it("Turnstile gizli anahtarı yoksa da 503", async () => {
     const { env } = ortam({ TURNSTILE_SECRET_KEY: undefined });
-    expect((await iletisimUcu(json(formAlanlari), env)).status).toBe(503);
+    expect((await uc(json(formAlanlari), env)).status).toBe(503);
   });
 
   it("geçersiz alanlar: 422 ve alan adları", async () => {
     const { env } = ortam();
-    const y = await iletisimUcu(json({ ...formAlanlari, mesaj: "" }), env, kur(env));
+    const y = await uc(json({ ...formAlanlari, mesaj: "" }), env, kur(env));
     expect(y.status).toBe(422);
     expect(await y.json()).toEqual({ durum: "gecersiz", alanlar: ["mesaj"] });
   });
 
   it("çok büyük form gönderimi ham JSON değil, sayfadaki hata iletisine döner", async () => {
     const { env } = ortam();
-    const y = await iletisimUcu(
-      form({ ...formAlanlari, mesaj: "x".repeat(30_000) }),
-      env,
-      kur(env),
-    );
+    const y = await uc(form({ ...formAlanlari, mesaj: "x".repeat(30_000) }), env, kur(env));
     expect(y.headers.get("location")).toBe("/tr/iletisim/#hata");
   });
 
@@ -162,7 +159,7 @@ describe("reddedilenler", () => {
     const { env } = ortam();
     const istek = json(formAlanlari);
     istek.headers.set("content-length", "900000");
-    expect((await iletisimUcu(istek, env, kur(env))).status).toBe(413);
+    expect((await uc(istek, env, kur(env))).status).toBe(413);
   });
 
   it("e-posta gönderimi patlarsa 502; günlükte adım ve neden var, kişisel veri yok", async () => {
@@ -173,7 +170,7 @@ describe("reddedilenler", () => {
       CONTACT_EMAIL: { send: async () => Promise.reject(hata) } as unknown as SendEmail,
     });
     const kayit = vi.spyOn(console, "error").mockImplementation(() => {});
-    expect((await iletisimUcu(json(formAlanlari), env, kur(env))).status).toBe(502);
+    expect((await uc(json(formAlanlari), env, kur(env))).status).toBe(502);
     expect(kayit.mock.calls).toEqual([
       ["iletisim: e-posta başarısız (Error, E_SENDER_NOT_VERIFIED)"],
     ]);
@@ -183,31 +180,19 @@ describe("reddedilenler", () => {
   it("GET 405 (Allow: POST); başka kaynaktan POST 403; çok büyük gövde 413; bozuk JSON 422", async () => {
     const { env } = ortam();
     const portlar = kur(env);
-    const get = await iletisimUcu(
-      new Request("https://ornek.example.com/api/iletisim"),
-      env,
-      portlar,
-    );
+    const get = await uc(new Request("https://ornek.example.com/api/iletisim"), env, portlar);
     expect(get.status).toBe(405);
     expect(get.headers.get("allow")).toBe("POST");
-    const yabanci = await iletisimUcu(
-      form(formAlanlari, { origin: "https://kotu.example" }),
-      env,
-      portlar,
-    );
+    const yabanci = await uc(form(formAlanlari, { origin: "https://kotu.example" }), env, portlar);
     expect(yabanci.status).toBe(403);
-    const buyuk = await iletisimUcu(
-      json({ ...formAlanlari, mesaj: "x".repeat(30_000) }),
-      env,
-      portlar,
-    );
+    const buyuk = await uc(json({ ...formAlanlari, mesaj: "x".repeat(30_000) }), env, portlar);
     expect(buyuk.status).toBe(413);
     const bozuk = new Request("https://ornek.example.com/api/iletisim", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: "{bozuk",
     });
-    expect((await iletisimUcu(bozuk, env, portlar)).status).toBe(422);
+    expect((await uc(bozuk, env, portlar)).status).toBe(422);
   });
 
   it("aynı kaynaktan (Origin eşit) gönderim kabul edilir; IP hız anahtarına girer", async () => {
@@ -220,15 +205,106 @@ describe("reddedilenler", () => {
         },
       } as unknown as RateLimit,
     });
-    const y = await iletisimUcu(json(formAlanlari), env, kur(env));
+    const y = await uc(json(formAlanlari), env, kur(env));
     expect(y.status).toBe(200);
     expect(sorulan).toEqual(["iletisim:203.0.113.7"]);
-    const ayni = await iletisimUcu(
+    const ayni = await uc(
       form(formAlanlari, { origin: "https://ornek.example.com" }),
       env,
       kur(env),
     );
     expect(ayni.status).toBe(303);
+  });
+});
+
+describe("ürün kapalıyken lisans isteği", () => {
+  const istek = {
+    tur: "lisans",
+    ad: "Ayşe",
+    kurum: "Örnek Kurs",
+    eposta: "ayse@example.com",
+    "cf-turnstile-response": "jeton",
+  };
+
+  it("hiçbir şey gönderilmez, Turnstile'a gidilmez; JSON 404, form Ürünler bölümüne döner", async () => {
+    const { env, posta } = ortam();
+    let soruldu = 0;
+    const portlar = portlariKur(env, async () => {
+      soruldu += 1;
+      return Response.json({ success: true });
+    });
+    const y = await uc(json(istek), env, portlar);
+    expect(y.status).toBe(404);
+    expect(await y.json()).toEqual({ hata: "kapali" });
+    const f = await uc(form(istek), env, portlar);
+    expect(f.status).toBe(303);
+    expect(f.headers.get("location")).toBe("/tr/#urunler");
+    expect(posta).toHaveLength(0);
+    expect(soruldu).toBe(0);
+  });
+
+  it("sırlar yokken de 503 değil, aynı ret", async () => {
+    const { env } = ortam({ CONTACT_TO: undefined });
+    expect((await uc(json(istek), env)).status).toBe(404);
+  });
+});
+
+describe("ürün açıkken lisans isteği ve form dönüşleri", () => {
+  const istek = {
+    tur: "lisans",
+    ad: "Ayşe",
+    kurum: "Örnek Kurs",
+    eposta: "ayse@example.com",
+    "cf-turnstile-response": "jeton",
+  };
+  const iletisim = { ...formAlanlari, konu: "baska" };
+
+  it("gider ve /tr/cizelge/lisans/ sayfasına döner", async () => {
+    const { env, posta } = ortam();
+    const y = await acikUc(form(istek), env, kur(env));
+    expect(y.headers.get("location")).toBe("/tr/cizelge/lisans/#gonderildi");
+    expect(posta[0]?.subject).toBe("Lisans isteği (ASDers Çizelge)");
+  });
+
+  it("lisans formunun alanları e-postaya uçtan uca taşınır", async () => {
+    const { env, posta } = ortam();
+    const alanlar = {
+      ...istek,
+      telefon: "0532 000 00 00",
+      ogretmen: "12",
+      mesaj: "İki bilgisayar.",
+    };
+    const y = await acikUc(form(alanlar), env, kur(env));
+    expect(y.headers.get("location")).toBe("/tr/cizelge/lisans/#gonderildi");
+    expect(posta[0]?.subject).toBe("Lisans isteği (ASDers Çizelge, 12 öğretmen)");
+    expect(posta[0]?.text).toContain("Kurum: Örnek Kurs");
+    expect(posta[0]?.text).toContain("Telefon: 0532 000 00 00");
+    expect(posta[0]?.text).toContain("İki bilgisayar.");
+  });
+
+  it("iletişim formunun konusu ve iki ek sorusu e-postaya uçtan uca taşınır", async () => {
+    const { env, posta } = ortam();
+    const alanlar = { ...formAlanlari, konu: "takildim", nerede: "linux", ekran: "Lisans gerekli" };
+    const y = await acikUc(json(alanlar), env, kur(env));
+    expect(y.status).toBe(200);
+    expect(posta[0]?.subject).toBe("İletişim formu (ASDers: Kullanırken takıldım, Linux'ta)");
+    expect(posta[0]?.text).toContain("Ekranda yazan: Lisans gerekli");
+  });
+
+  it("hata kodları formun kendi sayfasındaki iletinin kimliğine dönüşür", async () => {
+    const { env } = ortam();
+    const lisans = await acikUc(form({ ...istek, telefon: "12" }), env, kur(env));
+    expect(lisans.headers.get("location")).toBe("/tr/cizelge/lisans/#gecersiz-telefon");
+    const konusuz = await acikUc(form({ ...iletisim, konu: "" }), env, kur(env));
+    expect(konusuz.headers.get("location")).toBe("/tr/iletisim/#gecersiz-konu");
+  });
+
+  it("sırlar yokken ve gövde büyükken form gönderimi sayfadaki hata iletisine döner", async () => {
+    const { env } = ortam({ CONTACT_TO: undefined });
+    const y = await acikUc(form(istek), env);
+    expect(y.headers.get("location")).toBe("/tr/cizelge/lisans/#hata");
+    const buyuk = await acikUc(form({ ...istek, not: "x".repeat(30_000) }), env);
+    expect(buyuk.headers.get("location")).toBe("/tr/iletisim/#hata");
   });
 });
 
@@ -278,9 +354,9 @@ describe("adaptörler", () => {
     const yanitla = (hostname: string) => async () => Response.json({ success: true, hostname });
     const { env } = ortam({ ENVIRONMENT: "production" });
     const baska = portlariKur(env, yanitla("baska.example"));
-    expect((await iletisimUcu(json(formAlanlari), env, baska)).status).toBe(403);
+    expect((await uc(json(formAlanlari), env, baska)).status).toBe(403);
     const bizim = portlariKur(env, yanitla("ornek.example.com"));
-    expect((await iletisimUcu(json(formAlanlari), env, bizim)).status).toBe(200);
+    expect((await uc(json(formAlanlari), env, bizim)).status).toBe(200);
   });
 
   it("postaci yanıt adresi yoksa replyTo yazmaz; hizSiniri bağlamanın sonucunu döndürür", async () => {

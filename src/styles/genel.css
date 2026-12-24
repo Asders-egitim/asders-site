@@ -1,0 +1,259 @@
+/* Her sayfanın ortak ölçüsü (Kabuk yükler; ürün sayfaları dahil): aynı işe tek ölçü.
+ * Genişlik eşikleri (sitenin CSS'inde yenisi açılmaz): 40rem telefon, 44rem tablet, 60rem masaüstü, 64rem metin
+ * ve görsel yan yana, 75rem üç sütun, 96rem geniş ekran. İstisna yalnız sahne (82,5rem yan yana telefon, 110rem üç sütunlu baş)
+ * ve 320 px'lik görsel dolgusu (20rem).
+ * Bölüm ritmi tektir: 60rem ve üstünde 48 px, dar ekranda 32 px; iç sayfa başının h1 üstü de odur. Başlık ölçeği
+ * paketindir: h1 52 px (--as-boy-7), h2 36 px (--as-boy-6). h3 (kart
+ * ve sütun başlığı) 21 px; 26 px yalnız ürün adı (UrunKarti), 18 px yalnız soru satırıdır. */
+main .as-bolum,
+main .as-bolum--siki,
+main .as-akis,
+main .as-sayfa-basi {
+  padding-block: var(--as-bosluk-6);
+}
+
+@media (min-width: 60rem) {
+  main .as-bolum,
+  main .as-bolum--siki,
+  main .as-akis,
+  main .as-sayfa-basi {
+    padding-block: var(--as-bosluk-7);
+  }
+}
+
+main h3 {
+  font-size: var(--as-boy-4);
+}
+
+/* Hiçbir satır 80 harfi geçmez (e2e/yerlesim-olcu.ts ölçer): paragraf ve madde 33,5rem, kendi dolgusu olan not ve form
+   sözü 40rem. Geniş alan satır uzatarak değil sütunla dolar. */
+main {
+  --as-olcu: 33.5rem;
+}
+
+main .as-not,
+main .as-icindekiler__baslik,
+main .as-formkabugu p,
+main .as-adimlar > li {
+  max-width: 40rem;
+}
+
+/* ------------------------------------------------ tek ızgara: söz 7/12, yanındaki 5/12, sağ kenara dayanır */
+/* Sayfa başı, form ile "ne olur" kutusu ve rehber yazısı aynı iki sütundadır: kenarlar sayfa boyunca aynı yerde. */
+.yedi-bes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--as-bosluk-6) var(--as-bosluk-7);
+}
+
+.yedi-bes > * {
+  min-width: 0;
+}
+
+@media (min-width: 60rem) {
+  .yedi-bes {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* Kısa sayfalar (Künye, Gizlilik, Yenilikler): çok geniş ekranda sayfa başı soldaki sütun, içerik onun yanındadır;
+ * kısa yazı bir köşede kalmaz. */
+@media (min-width: 96rem) {
+  .kisa-sayfa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    column-gap: var(--as-bosluk-7);
+    padding-inline: max(
+      var(--as-kenar-boslugu),
+      (100% - var(--as-sayfa)) /
+      2 +
+      var(--as-kenar-boslugu)
+    );
+    background: var(--as-kagit);
+  }
+
+  .kisa-sayfa .as-sayfa {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .kisa-sayfa > .as-sayfa-basi .yedi-bes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* İçeriğin üstü başlığın üstüyle aynı hizada. */
+  main .kisa-sayfa > :is(.as-bolum.ustsuz, .as-akis) {
+    padding-block: var(--as-bosluk-7);
+  }
+}
+
+/* İç sayfa başı (components/SayfaBasi.astro): h1 ve giriş solda, "Bu sayfada" ya da kısa bilgi sağda. */
+.sayfa-basi__soz > * {
+  max-width: 40rem;
+}
+
+.sayfa-basi__alt {
+  grid-column: 1 / -1;
+}
+
+/* Sayfanın içindekiler listesi tektir: sayfa başının sağında, akışta (yapışmaz), sığdığı kadar sütunda. */
+main .as-icindekiler {
+  position: static;
+  max-height: none;
+  margin: 0;
+  overflow: visible;
+}
+
+main .as-icindekiler ul {
+  columns: 13rem 2;
+  column-gap: var(--as-bosluk-4);
+}
+
+main .as-icindekiler a {
+  padding-inline: var(--as-bosluk-2) 0;
+}
+
+/* Fareyle iki satırlık bağlantı sık durur; hedef yine en az 44 px. */
+@media (pointer: fine) {
+  main .as-icindekiler a {
+    padding-block: var(--as-bosluk-1);
+  }
+}
+
+/* Metin öbeği: kutu değil, üstünde ince çizgi. Kart yalnız basılan ya da ayrı duran nesnedir (form, ürün, çağrı). */
+.blok {
+  min-width: 0;
+  padding-top: var(--as-bosluk-4);
+  border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
+}
+
+/* Bağımsız öbekler sütunlara akar (yukarıdan aşağı okunur); öbek bölünmez. */
+.bloklar {
+  columns: 24rem;
+  column-gap: var(--as-bosluk-7);
+}
+
+.bloklar > * {
+  margin-block-end: var(--as-bosluk-6);
+  break-inside: avoid;
+}
+
+/* Öbek başlığı (h2 ya da h3): araç yazısıyla, 21 px. */
+.kart-basligi {
+  font-family: var(--as-yazi-arac);
+  font-size: var(--as-boy-4);
+  font-weight: 600;
+}
+
+.as-yigin > h2.kart-basligi:not(:last-child) {
+  margin-bottom: calc(var(--as-bosluk-2) - var(--as-yigin-boslugu));
+}
+
+/* ------------------------------------------------ form (components/FormDuzeni.astro): iki formda aynı kart */
+.form-duzeni {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--as-bosluk-6) var(--as-bosluk-7);
+}
+
+@media (min-width: 60rem) {
+  .form-duzeni {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+@media (min-width: 96rem) {
+  .form-duzeni {
+    grid-template-columns: minmax(0, 46rem) minmax(0, 1fr);
+  }
+}
+
+.form-karti {
+  max-width: 46rem;
+  container-type: inline-size;
+}
+
+/* Bir cümle ve yanında tek bağlantısı; sığmazsa bağlantı alta iner. */
+.soz-bag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--as-bosluk-3);
+}
+
+/* Kart yeterince genişse alanlar ikişerlidir. Etiket, kutu, yardım ve hata satırları iki alanda ortaktır (subgrid):
+   etiketi iki satıra kıran alanın kutusu yanındakinden aşağı kaymaz. */
+@container (min-width: 34rem) {
+  .form-karti form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0 var(--as-bosluk-5);
+  }
+
+  .form-karti form > * {
+    grid-column: 1 / -1;
+    margin-block-end: var(--as-bosluk-4);
+  }
+
+  .form-karti form > .as-alan:not(:has(textarea, select, #iletisim-adres)) {
+    grid-column: auto;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+
+  /* Mesajdan önce tek kalan alan satırı doldurur. */
+  .form-karti form > .as-alan:nth-child(odd of .as-alan):has(+ .as-alan > textarea) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ------------------------------------------------ ürün sayfalarının kapanışı (cizelge/Kapanis.astro) */
+.kapanis__ic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--as-bosluk-5) var(--as-bosluk-7);
+}
+
+.kapanis h2 {
+  margin: 0;
+}
+
+/* Dokunmatik tabletin üst bilgisinde iki satırlık gönderme düğmesi 48 px'te kalsın: paket 0.5.1'de de satır 1 px
+ * uzatıyor (116 yerine 117). */
+.as-ustbilgi__dokunmatik .as-gonder__dugme {
+  line-height: 1.15;
+}
+
+/* Kâğıtta basılacak düğme yoktur: tek cümlelik kapanış, arama kutusu ve "konulara dön" bağlantıları da basılmaz. */
+@media print {
+  main .as-bolum.kapanis,
+  main .ic-suz,
+  main .ic-don {
+    display: none;
+  }
+}
+
+/* İletişim yolu: simge sözün solunda. */
+.yol {
+  gap: var(--as-bosluk-2);
+}
+
+/* Geniş ekranda sayfa dolu durur: `genis` sayfalarda (ASDers, rehber, ürün sayfaları) kap 1320 px'ten itibaren
+ * 82,5rem (ürün ana sayfasında ekranın yanında telefon sığar), 1536 px'ten itibaren pencereyle büyür; üst bilgi,
+ * gövde ve alt bilgi hepsi aynı kenardan başlar. */
+@media (min-width: 82.5rem) {
+  body.genis {
+    --as-sayfa: 82.5rem;
+  }
+}
+
+@media (min-width: 96rem) {
+  body.genis {
+    --as-sayfa: clamp(82.5rem, 96vw, 120rem);
+  }
+}

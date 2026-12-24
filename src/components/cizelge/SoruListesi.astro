@@ -1,0 +1,59 @@
+---
+// Sık sorulanlar (<details>, paketin `as-sss` listesi): betiksiz açılır. Kimliği olan soruya çapayla
+// gelinir; çapa cevabın kendisindedir, böylece tarayıcı kutuyu betiksiz de açabilir.
+import type { Madde } from "../../i18n/tr/cizelge/madde";
+import type { Dil } from "../../lib/site";
+import MaddeSozu from "./ic/Madde.astro";
+
+interface Baglanti {
+  ad: string;
+  yol: string;
+}
+
+interface Soru {
+  soru: string;
+  kimlik?: string;
+  /** Paragraflar. */
+  yanit: readonly string[];
+  maddeler?: readonly Madde[];
+  /** Maddeler sırayla yapılacak adımlar değilse noktalı liste. */
+  sirasiz?: boolean;
+  son?: string;
+  baglanti?: Baglanti;
+  ek?: Baglanti;
+  /** Görünmeyen arama sözleri (Yardım'ın süzme kutusu okur). */
+  ara?: string;
+  /** Sayfa açılınca yanıtı görünür. */
+  acik?: boolean;
+}
+
+interface Props {
+  sorular: readonly Soru[];
+  /** Cevap altındaki bağlantının dil öneki. */
+  dil?: Dil;
+}
+
+const { sorular, dil = "tr" } = Astro.props;
+---
+<div class="as-sss">
+  {
+    sorular.map((s) => (
+      <details data-ara={s.ara} open={s.acik}>
+        <summary><h3>{s.soru}</h3></summary>
+        <div class="as-yigin" id={s.kimlik}>
+          {s.yanit.map((p) => (<p>{p}</p>))}
+          {s.maddeler &&
+            (s.sirasiz ? (
+              <ul>{s.maddeler.map((m) => (<li><MaddeSozu madde={m} /></li>))}</ul>
+            ) : (
+              <ol>{s.maddeler.map((m) => (<li><MaddeSozu madde={m} /></li>))}</ol>
+            ))}
+          {s.son && <p>{s.son}</p>}
+          {[s.baglanti, s.ek].map(
+            (b) => b && <p><a class="as-baglanti--tek" href={`/${dil}/${b.yol}`}>{b.ad}</a></p>,
+          )}
+        </div>
+      </details>
+    ))
+  }
+</div>

@@ -1,0 +1,34 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./build/dist-prova",
+      "url": [
+        "http://localhost/tr/index.html",
+        "http://localhost/tr/cizelge/index.html",
+        "http://localhost/tr/cizelge/indir/index.html",
+        "http://localhost/tr/cizelge/ozellikler/index.html",
+        "http://localhost/tr/cizelge/lisans/index.html",
+        "http://localhost/tr/cizelge/yardim/index.html",
+        "http://localhost/tr/cizelge/yenilikler/index.html"
+      ],
+      "numberOfRuns": 3,
+      "settings": { "preset": "desktop" }
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["error", { "minScore": 0.9 }],
+        "categories:accessibility": ["error", { "minScore": 1 }],
+        "categories:best-practices": ["error", { "minScore": 0.9 }],
+        "document-title": "error",
+        "meta-description": "error",
+        "hreflang": "error",
+        "canonical": "error",
+        "link-text": "error",
+        "image-alt": "error",
+        "html-has-lang": "error",
+        "total-byte-weight": ["error", { "maxNumericValue": 512000 }]
+      }
+    },
+    "upload": { "target": "filesystem", "outputDir": ".lighthouseci" }
+  }
+}

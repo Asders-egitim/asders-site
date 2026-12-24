@@ -23,22 +23,47 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
 | ------------------------------------ | --------------------------------------------------------------------------------------------- |
 | `npm run kontrol` (= `npm run kontrol`) | kapı uyumu, biome, `astro check`, Worker tipi kayması, dosya uzunluğu, jscpd, dependency-cruiser (0 modül kırmızı), knip, derleme, `wrangler deploy --dry-run`, vitest (birim, kenar, SEO) + kapsama |
 | `npm run tipler`                     | `worker-configuration.d.ts` yeniden üretilir (`wrangler types`); `wrangler.jsonc` değişince çalıştır ve commit et |
-| `npm run kuru`                       | `wrangler deploy --dry-run --outdir .wrangler/kuru` (önce `npm run build`; ağsız, hesapsız)    |
+| `npm run kuru`                       | asıl ve önizleme ortamı için `wrangler deploy --dry-run` (önce `npm run build`; ağsız, hesapsız) |
 | `npm run dev`                        | Astro geliştirme sunucusu                                                                     |
 | `npm run preview`                    | derlenmiş site + Worker, yerelde (`wrangler dev --local`)                                     |
-| `npm run e2e`                        | derler, Playwright testlerini koşar: JS kapalı gezinti, axe, telefonda yana kayma, iletişim formu, CSP (CI'da da). `PORT` öntanım 8790 |
+| `npm run build`                      | üç derleme: `dist/`, `build/dist-acik` ve prova `build/dist-prova` (`scripts/derle.ts`; Windows'ta da) |
+| `npm run build:acik`                 | yalnız açık hâli `build/dist-acik`'a derler                                                     |
+| `npm run e2e`                        | derler, Playwright testlerini üç hâlde koşar: JS kapalı gezinti, axe, telefonda yana kayma, iki form, canlı örnek, CSP (CI'da da). `PORT` öntanım 8790 |
 | `npm run mutasyon`                   | StrykerJS, `worker/core` (puan < %60 ise kırmızı; haftalık CI) |
 
 ## Yapı
 
 - `src/`: Astro sayfaları (statik çıktı `dist/`). `worker/index.ts`: Worker bağlama noktası; `worker/core/`: saf mantık.
+- ASDers sayfaları `src/pages/`; ürün ve rehber sayfaları `src/urun/sayfalar/` (yol tablosu `src/urun/yollar.ts`).
+  Ürün parçaları `src/components/cizelge/`, sözleri `src/i18n/tr/cizelge/`, canlı örnek `src/demo/` (ADR 0009),
+  uygulama görüntüleri `src/assets/ekran/`, rehber yazıları `src/content/blog/`, sürüm bilgisi `src/veri/surum.json`.
+  Yerleşimler: `Kabuk.astro` (tek alt bilgi) üzerinde `Taban.astro` (ASDers ve rehber) ve `CizelgeTaban.astro`
+  (ürün); hangi bağlantının nerede olduğu `src/layouts/gezinti.ts` (ADR 0012).
 - `site.config.json`: alan adı, ana dil (`tr`), diller, yasal bilgiler, iletişim alanları ve ürün listesi: tek yapılandırma.
-- Ortak tarz `@asders/tarz` paketindendir (`file:../asders-tarz`). Yeni ürün: `urunler` listesine bir satır (`vurgu` = paketteki `css/urun/<vurgu>.css`).
+- Ortak tarz `@asders/tarz` paketindendir (yayımlanmış etikete sabit, ADR 0010). Yeni ürün: `urunler` listesine bir satır (`vurgu` = paketteki `css/urun/<vurgu>.css`).
 - Satır içi script/stil yok; CSP ve güvenlik başlıkları Worker'dan gelir.
 - `worker-configuration.d.ts`: `wrangler types --include-runtime=false --strict-vars=false` çıktısı, commit'lidir; `npm run kontrol` yeniden üretip karşılaştırır,
   `wrangler.jsonc`'e bağlama ya da değişken eklenince `npm run tipler` ve commit gerekir. TypeScript derlemesine katılmaz (elle yazılmış `worker/env.ts` asıl tiptir;
   gerekçe `docs/adr/0007-worker-tipleri.md`). Telemetri kapalıdır (`WRANGLER_SEND_METRICS=false`).
 - Derleme `lastmod` için git geçmişi ister: CI'da `fetch-depth: 0`; sığ klonda `CI=true` iken derleme açık mesajla kırılır.
+
+## Gezinti
+
+- **Genel satır** her sayfada ve iki hâlde de aynı: "ASDers" (`/tr/`), "Ürünler" (`/tr/#urunler`), "Biz kimiz",
+  "İletişim". En çok üç bağlantı: dördüncüsü 390 px'te görünmez. Ürün sayfalarında "Ürünler" etkin görünür ve
+  "İletişim"e giden bağlantılar `?konu=cizelge` taşır (`CizelgeTaban.astro`).
+- **Ürün satırı** yalnız `/tr/cizelge/…` sayfalarında: "ASDers Çizelge", Özellikler, İndir, Lisans, Yardım,
+  "Tarayıcıda aç" (dokunmatik tablette "Bağlantıyı kendinize gönderin"). Rehber sayfalarında yoktur.
+- **Alt bilgi** tek: ürün sütunu, ASDers sütunu ve (ürün açıkken) Rehber. Yeni bağlantı `gezinti.ts`'e yazılır.
+- **Geniş ekran:** ASDers, rehber ve ürün sayfalarında (`genis`) kap 1320 px'ten itibaren 82,5rem, 1536 px'ten
+  itibaren pencereyle büyür (`styles/genel.css`); üst bilgi, gövde ve alt bilgi aynı kenardadır. Sütunlar: ürün
+  ana sayfası `styles/cizelge/ana-bolumler.css`, ürün bilgi sayfaları `ic-genis.css`, rehber yazısı `ic-makale.css`.
+  Bölüm ritmi her sayfada 48 px (dar ekranda 32 px). Ürün ana sayfasının telefon sıkılaştırması `ana-dar.css`'te.
+- **Koyu görünüm** (paket 0.4.0): site açık renkle başlar, makinenin tercihini izlemez; "Açık renk / Koyu renk"
+  düğmesi her genişlikte üst bilgide ve alt bilgide (dar ekranda "Açık / Koyu"). Seçim `localStorage` (`asders-tema`) içindedir; erken betik
+  `Kabuk.astro`'da stillerden önce gelir. Sitenin CSS'inde sabit renk yazılmaz: `--as-…` belirteci kullanılır
+  (uçtan uca denetim `e2e/ortak/tema.spec.ts`: axe ve 7:1).
+- **Paylaşım görselleri:** `src/assets/og.png` (ASDers ve rehber), `src/assets/og-cizelge.png` (ürün sayfaları).
 
 ## SEO, diller ve yasal sayfalar
 
@@ -54,36 +79,104 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
 
 ## Ara dönem: `cizelgeAcik`
 
-Ders programı ürünü ASDers Çizelge, uygulamanın 6.1 sürümüyle yayımlanacak; asders.net ondan önce yayında. Ürünün
-ayrı bir sitesi yoktur: sayfaları bu sitede `/tr/cizelge/` altında açılacak (henüz yok). `site.config.json` içinde
-`cizelgeAcik: false` iken siteden ürün sayfasına ve uygulamaya hiçbir bağlantı basılmaz: ürün kartında düğmelerin
-yerine ürünün durumu, deneme koşulu ve iletişim bağlantısı durur. `true` iken değişen yalnız karttır: iki düğme
-(`urunler[].adres` ve `urunler[].uygulama`). Alt bilgi ve 404 iki hâlde de ana sayfadaki Ürünler bölümüne gider,
-ürün soruları iki hâlde de ASDers iletişim formuna gelir.
+Ders programı ürünü ASDers Çizelge, uygulamanın 7.0 sürümüyle yayımlanacak; asders.net ondan önce yayında. Ürünün
+ayrı bir sitesi yoktur: sayfaları bu depodadır (`/tr/cizelge/…`, rehber `/tr/rehber/…`; ADR 0011).
 
-**6.1 günü, sırayla:**
+`site.config.json` içinde `cizelgeAcik: false` iken (bugün):
 
-1. Ürün sayfaları bu siteye taşınmış olmalı (`/tr/cizelge/`); yoksa karttaki "inceleyin" düğmesi 404'e gider.
-2. Uygulama `urunler[].uygulama` adresinde açılmış olmalı (adres henüz kesin değil, `RISKS.md`).
-3. `site.config.json` içinde `cizelgeAcik: true` yap, `npm run kontrol`, commit et ve `main`'e gönder (yeniden
-   yayınlanır).
-4. Canlıda karttaki iki düğmeyi dene.
+- Ürün, rehber ve RSS sayfaları **derlenmez**; ekran görüntüleri, canlı örneğin betiği ve stili `dist/`'e girmez.
+- ASDers ana sayfasının ilk ekranında gerçek ekran görüntüleri yerine küçük HTML örnek hafta durur; ürün kartında
+  düğmelerin yerine ürünün durumu, deneme koşulu ve iletişim bağlantısı. Alt bilgide ürünün adı bağlantısızdır.
+- `/tr/cizelge` ve `/tr/rehber` altındaki adresler 302 ile `/tr/#urunler`'e gider; lisans isteği kabul edilmez.
+- İletişim formu konu sormaz; gizlilik yalnız siteyi ve formunu anlatır.
 
-İki hâl de sınanır: `tests/seo/cizelge.test.ts` ve `e2e/ara-donem.spec.ts` öbür hâli `CIZELGE_ACIK` ortam
-değişkeniyle ayrıca derler. Bu değişken yalnız testler içindir; yayın ortamında verilmez.
+`true` iken: ürün sayfaları ve rehber açılır; ana sayfanın ilk ekranında ekran ve telefon (gerçek görüntüler) ve
+canlı örneğe düğme, karttan ürün sayfasına yol; alt bilgiye ürün sayfaları ve rehber; iletişim formuna konu
+seçimi ve takıldım soruları; gizlilik lisans formunu ve uygulamayı da anlatır.
+
+### Üç derleme hattı
+
+| Klasör | Ne | Nasıl |
+| --- | --- | --- |
+| `dist/` | Yayınlanan; bayrak yalnız `site.config.json`'daki değerle | `npm run build` |
+| `build/dist-acik/` | Bayrak zorla açık; yayınlanmaz, git'e girmez | `npm run build` ya da `npm run build:acik` |
+| `build/dist-prova/` | Açık ve sürüm bilgisi dolu **prova** (deneme verisi `tests/prova/surum.json`); açılış gününün indirme dalı | `npm run build` |
+
+Açık hâli yerelde görmek:
+
+```bash
+npm run build
+npx wrangler dev --local --var HTTPS_ZORLA:hayir --define CIZELGE_ACIK_DERLEME:true --assets build/dist-acik
+```
+
+`CIZELGE_ACIK`, `PROVA_SURUM` ve `CIZELGE_ACIK_DERLEME` yalnız yerel deneme ve testler içindir; `npm run build`
+ilk ikisini kabuktan almaz, yayın ortamında hiçbiri verilmez.
+
+`npm run kontrol` üç hâli de derler ve sınar (SEO, sızıntı, ara dönem ve prova testleri). `npm run e2e` üç sunucu
+açar: `kapali` projesi `dist/`'e `PORT`'ta (öntanım 8790), `acik` projesi `build/dist-acik`'a, `prova` projesi
+`build/dist-prova`'ya sonraki iki portta koşar. CI'da uçtan uca testler ayrı `e2e` işinde üç dilimdedir (`kapali` ve
+`prova` birlikte, `acik` ikiye bölünmüş; `.github/workflows/ci.yml`). CI'da `site-denetim` yayınlanan `dist/`'i, `site-denetim-prova`
+prova derlemesini Lighthouse ve lychee ile denetler.
+
+### 7.0 günü, sırayla
+
+1. Uygulama `https://cizelge.asders.net/` adresinde açılmış olmalı (`urunler[].uygulama`). `RISKS.md` içindeki
+   "Açılıştan önce" satırları kapatılır (ör. ürün metninde ad değişiminin editör okuması).
+2. GitHub'daki uygulama deposunda herkese açık `v7.0.0` sürümü ve dört dosya, adları `src/veri/surum.json`
+   içindekilerle birebir (indirme adresi `src/veri/surum.ts` içindeki `KOK`, etiket ve dosya adından kurulur).
+3. `src/veri/surum.json` doldurulur: `surum` "7.0.0" biçiminde, `tarih`, `gecmis[0].tarih`, her dosyanın boyutu
+   ve SHA-256'sı. İndirme düğmeleri gelir, "7.0 ile gelecek" sözleri kendiliğinden kalkar. Uygulamada adı değişen
+   ekran görüntüleri yeniden çekilir ve canlı önizleme uygulamayla yeniden karşılaştırılır (`RISKS.md`). Sürüme göre
+   dallanan testler (`e2e/cizelge/ana.spec.ts`, `demo.spec.ts`, `gorsel.spec.ts`, `ic.spec.ts`) dosyayı kendileri
+   okur; beklentilerde elle yazılmış gün yoktur.
+4. `lychee.toml` içindeki `cizelge.asders.net` dışlaması silinir. `wa.me` paylaşım adresleri ile dört indirme
+   bağlantısı bağlantı denetiminin dışındadır (aynı dosya): 7. adımda elle denenir.
+5. `site.config.json` içinde `cizelgeAcik: true`, `npm run kontrol`, `npm run e2e`, commit ve `main`. Yayın
+   için repo değişkeni `CF_ENABLED` `true` olmalı (değilse deploy işi sessizce atlanır).
+6. Önizleme kapatılır (ADR 0013 "Çıkış planı"). Silinecekler ve değişecekler:
+   - `wrangler.jsonc` `env.onizleme`; `package.json` `kuru` komutunun `--env onizleme` yarısı;
+   - `worker/core/onizleme.ts`, `worker/onizleme.ts` ve testleri (`worker/core/onizleme.test.ts`,
+     `worker/onizleme.test.ts`);
+   - `worker/index.ts` (`dizinDisi`, `etiketiKapat` satırı), `worker/yonlendirici.ts` (`onizlemeDosyasi` dalı),
+     `worker/iletisim/ucu.ts` (`POSTA_ALANI` yedeği, `konuOnEki`) ve `adaptorler.ts` (`konuOnEki` alanı);
+   - `worker/env.ts` `ONIZLEME` ve `POSTA_ALANI`; sonra `npm run tipler` (`worker-configuration.d.ts`);
+   - bu dosyadaki "Önizleme" bölümü; panelden `asders-site-onizleme` Worker'ı ve `onizleme.asders.net` DNS kaydı.
+7. Canlıda dene: üst bilgideki "Ürünler", ana sayfanın iki ürün düğmesi, `/tr/cizelge/`, İndir'den dört dosyanın
+   her biri, bir "WhatsApp’la gönder", iki formdan birer gerçek gönderim, `/tr/rehber/`, `/sitemap.xml`.
+8. Geri alma: `npx wrangler deployments list` + `npx wrangler rollback <kimlik>`, ardından `git revert`.
+
+## Önizleme (onizleme.asders.net)
+
+Ürün sayfaları açık hâli yayın öncesinde telefonda ve tablette denemek için ayrı bir Worker'dır
+(`asders-site-onizleme`, ADR 0013). Arama motorlarına kapalıdır (her yanıtta `X-Robots-Tag: noindex, nofollow`,
+her sayfada aynı robots etiketi, site haritası yok; `robots.txt` taramaya izin verir ki bunlar okunabilsin), ama
+adresi bilen açabilir. Sayfaların kanonik adresi asıl siteyi gösterir.
+
+İlk kurulumda sırlar (asıl Worker'daki değerlerle; hiçbir dosyaya yazılmaz):
+
+```bash
+npx wrangler secret put CONTACT_TO --env onizleme
+npx wrangler secret put TURNSTILE_SECRET_KEY --env onizleme
+```
+
+Her yüklemede:
+
+```bash
+npm run build:acik                     # build/dist-acik'ı üretir
+npx wrangler deploy --env onizleme
+```
+
+`onizleme.asders.net` DNS kaydını deploy açar; Turnstile bileşeni `asders.net` alt alanlarını kapsar. Formdan
+gönderilen mesajlar asıl kutuya düşer. Yüklemeden denemek: `npx wrangler deploy --env onizleme --dry-run`.
+Asıl yayın `--env=""` ile yapılır (CI).
 
 ## Modüller
 
-Seçilen modüller `.copier-answers.yml` içinde `moduller` olarak durur (bu üründe modül yok); ayrıntı `docs/adr/0005-moduller.md`.
+Seçilen modüller `.copier-answers.yml` içinde `moduller` olarak durur (bu üründe: blog; adres `/tr/rehber/`); ayrıntı `docs/adr/0005-moduller.md`.
 
-- **blog:** `src/content/blog/<dil>/<slug>.md` (başlık, açıklama, tarih), `/<dil>/blog/` ve `/<dil>/rss.xml`; yazılar SEO testi kapsamındadır.
-- **waitlist:** `/<dil>/bekleme/` ve `/api/bekleme`: Turnstile + honeypot, D1 (AB jurisdiction'ında), çift onay e-postası,
-  e-postadaki bağlantıyla abonelikten çıkma ve silme, onaysız kayıtların 48 saat sonra günlük cron ile silinmesi. Ödeme yoktur.
-  İlk kurulum: `npx wrangler d1 migrations apply asders-site-bekleme --remote` (veritabanı ilk `wrangler deploy`'da AB jurisdiction'ında
-  otomatik oluşur). Onay e-postaları `send_email` bağlamasıyla (Cloudflare Email Sending) herhangi bir alıcıya gider: gönderen alan adı
-  (`bekleme@<alan adı>`) Cloudflare'de doğrulanmış olmalıdır.
-- **alt-alan:** `wrangler.jsonc` içinde ikinci bir `custom_domain` route'u (`app.asders.net`); aynı Worker sunar.
-  Ayrı bir uygulama çalışacaksa route'u o uygulamanın Worker'ına taşı.
+- **blog:** rehber yazıları `src/content/blog/<dil>/<slug>.md` (başlık, açıklama, tarih), adres `/<dil>/rehber/` ve
+  `/<dil>/rss.xml`; yazılar SEO testi kapsamındadır. Ürün kapalıyken derlenmez.
+- Bekleme listesi ve alt alan modülleri bu üründe yoktur.
 
 ## Derleme değişkenleri (sır değildir)
 
@@ -115,13 +208,12 @@ Worker secret: `npx wrangler secret put CONTACT_TO`. Secret yenileme: aynı komu
 ## Deploy
 
 `.github/workflows/ci.yml` içindeki `deploy` işi hazırdır ama repo değişkeni `CF_ENABLED=true` olana dek kendini atlar
-(GitHub > Settings > Secrets and variables > Actions > Variables).
+(GitHub > Settings > Secrets and variables > Actions > Variables). Deploy `kontrol`, üç `e2e` dilimi, `sir` ve
+`site-denetim` yeşilse koşar.
 
 Yayından önce, sırayla:
 
-1. **Paket bağı:** `asders-tarz`'ı GitHub'a gönder, `v0.2.2` etiketini at ve etiketi de gönder. Sonra
-   `package.json` içinde `file:../asders-tarz` yerine `github:Asders-egitim/asders-tarz#v0.2.2` yaz,
-   `npm install --ignore-scripts`, kilidi commit et. Yoksa CI derleyemez.
+1. **Paket bağı:** `@asders/tarz` yayımlanmış etikete sabit olmalı (`package.json`, ADR 0010).
 2. **Alan adı:** `asders.net` Cloudflare hesabında olmalı (`wrangler.jsonc` `routes`, `custom_domain`: DNS kaydını
    deploy kendisi açar). `www.asders.net` için panelden `https://asders.net` adresine 301 yönlendirme kuralı
    (ve o ada vekilli bir DNS kaydı) ekle.
@@ -135,7 +227,8 @@ Yayından önce, sırayla:
 6. Yasal bilgiler ve alan adı gerçek değerlerle dolu olmalı (`mimari_denetim` yeşil); `cizelgeAcik` ürünün o günkü
    hâliyle tutmalı (yukarıda).
 7. GitHub'da `production` Environment'ı (onay kuralıyla); Secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`;
-   değişken `CF_ENABLED=true`. Deploy yalnız `main`'e push'ta ve kontrol, sır taraması, site denetimi yeşilse çalışır.
+   değişken `CF_ENABLED=true`. Deploy yalnız `main`'e push'ta ve kontrol, e2e, sır taraması, site denetimi yeşilse
+   çalışır.
 8. **Panel:** Always Use HTTPS açık; Bot Fight Mode ve otomatik Web Analytics kapalı ("çerez yok, sayım yok" sözü);
    Workers Logs süresi Gizlilik metniyle tutarlı mı; HSTS `includeSubDomains` yazar, her alt alanın sertifikası
    hazır olsun.

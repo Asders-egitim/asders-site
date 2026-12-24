@@ -1,11 +1,11 @@
 ---
-// Bir ürün: adı, işi, anlatımı, koşulu ve iki bağlantısı; yanında ürünün örnek kâğıdı. Vurgu rengi
-// /urunler.css'ten gelir. Ürün henüz yayımlanmadıysa bağlantıların yerine ürünün durumu, gelecek
-// zamanlı deneme koşulu ve iletişim bağlantısı durur.
+// Bir ürünün kartı (yalnız söz; ürünün görüntüsü ilk ekrandadır): adı, işi, anlatımı ve kimin için olduğu;
+// yanında ürün yayımlandıysa ürün sayfasına giden düğme ve deneme koşulu, yoksa ürünün durumu, gelecek zamanlı
+// deneme koşulu ve iletişim bağlantısı. Vurgu rengi /urunler.css'ten gelir.
 import { ceviri } from "../i18n";
 import { cizelgeAcik, type Dil, type Urun } from "../lib/site";
 import { urunSinifi } from "../lib/urun-renk";
-import ProgramKagidi from "./ProgramKagidi.astro";
+import Not from "./Not.astro";
 
 interface Props {
   dil: Dil;
@@ -16,22 +16,26 @@ const { dil, urun } = Astro.props;
 const s = ceviri(dil).ana.urunler;
 ---
 
-<article class:list={["as-ikili", "urun", urunSinifi(urun.kimlik)]}>
+<article class:list={["urun", "as-kagit", "as-kagit--genis-ic", urunSinifi(urun.kimlik)]}>
   <div class="as-yigin">
     <h3>{urun.ad}</h3>
     <p class="as-giris">{urun.tanim}</p>
     <p>{urun.metin}</p>
+    <p>{urun.kapsam}</p>
+  </div>
+  <div class="as-yigin">
     {cizelgeAcik ? (
       <Fragment>
-        <p>{urun.guven}</p>
         <div class="as-dugmeler">
-          <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={urun.adres}>{urun.dugme}</a>
-          <a class="as-dugme as-dugme--buyuk uygulama" href={urun.uygulama}>{urun.uygulamaDugme}</a>
+          {/* Ekranda tek dolu düğme: ilk ekranınki. Karttaki ikincildir. */}
+          <a class="as-dugme" href={urun.adres}>{urun.dugme}</a>
+          <a class="as-baglanti--tek" href={`${urun.adres}ozellikler/`}>{s.ozellikBag}</a>
         </div>
+        <p class="as-soluk">{urun.guven}</p>
       </Fragment>
     ) : (
       <Fragment>
-        <p class="as-not">{s.kapali}</p>
+        <Not>{s.kapali}</Not>
         <p>{s.kapaliGuven}</p>
         <div>
           <p>{s.kapaliSoru}</p>
@@ -40,18 +44,26 @@ const s = ceviri(dil).ana.urunler;
       </Fragment>
     )}
   </div>
-  {urun.kimlik === "cizelge" && <ProgramKagidi dil={dil} />}
 </article>
 
 <style>
   .urun {
-    align-items: start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--as-bosluk-6);
   }
 
-  /* Uygulama klavye ve fare ister: telefonda ve tablette düğmesi basılmaz. */
-  @media (max-width: 63.99rem), (pointer: coarse) {
-    .uygulama {
-      display: none;
+  /* Ürün adı vurgu renginde ve bir boy büyük (tek 26 px başlık): kartın kimliği adla belli olur. */
+  h3 {
+    color: var(--as-vurgu);
+    font-size: var(--as-boy-5);
+  }
+
+  /* Daha darda kart tek sütundur: iki sütun düğmenin adını iki satıra kırardı. */
+  @media (min-width: 82.5rem) {
+    .urun {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
 </style>

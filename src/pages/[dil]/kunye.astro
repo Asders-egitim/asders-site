@@ -1,5 +1,8 @@
 ---
-// Künye: metin ve yapılandırmadaki yasal adres (açık adres gelene kadar yalnız ülke). noindex: sitemap'te yok.
+// Künye: kim sorumlu (yapılandırmadaki yasal adresle; açık adres gelene kadar yalnız ülke), nasıl ulaşılır ve
+// ilgili sayfalar; kutusuz öbekler. noindex: sitemap'te yok.
+import SayfaBasi from "../../components/SayfaBasi.astro";
+import Yollar from "../../components/Yollar.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { type Dil, dilYollari, eposta, site } from "../../lib/site";
@@ -10,35 +13,67 @@ const t = ceviri(dil).kunye;
 ---
 
 <Taban dil={dil} yol="kunye/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <div class="as-sayfa-basi">
-    <div class="as-sayfa as-sayfa--sola">
-      <h1>{t.baslik}</h1>
+  <div class="kisa-sayfa">
+  <SayfaBasi baslik={t.baslik} giris={t.not}>
+    <div class="blok as-yigin" slot="yan">
+      <h2 class="kart-basligi">{t.ulasBaslik}</h2>
+      <Yollar dil={dil} />
+      <div class="as-dugmeler">
+        <a class="as-dugme as-dugme--birincil" href={`/${dil}/iletisim/`}>{t.ulasDugme}</a>
+      </div>
     </div>
-  </div>
-  <div class="as-akis">
-    <div class="as-sayfa as-sayfa--sola">
-      <section class="as-yigin as-yigin--genis">
-        <dl class="as-yigin as-yigin--genis">
-          <div>
-            <dt>{t.sunan}</dt>
-            <dd>{t.sunanDeger}</dd>
-          </div>
-          <div>
-            <dt>{t.ulke}</dt>
-            <dd>{site.yasal.adres}</dd>
-          </div>
-          <div>
-            <dt>{t.eposta}</dt>
-            <dd><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></dd>
-          </div>
-        </dl>
-        <p>{t.not}</p>
-      </section>
+  </SayfaBasi>
+  <section class="as-bolum ustsuz">
+    <div class="as-sayfa">
+      <h2 class="as-gorunmez">{t.ayrintiBasligi}</h2>
+      <div class="yedi-bes">
+        <div class="blok">
+          <dl class="kunye">
+            <div>
+              <dt>{t.sunan}</dt>
+              <dd>{t.sunanDeger}</dd>
+            </div>
+            <div>
+              <dt>{t.ulke}</dt>
+              <dd>{site.yasal.adres}</dd>
+            </div>
+            <div>
+              <dt>{t.eposta}</dt>
+              <dd><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="blok as-yigin">
+          <h3 class="kart-basligi">{t.ilgiliBaslik}</h3>
+          <ul class="bag-listesi">
+            {t.ilgili.map((b) => (
+              <li>
+                <a class="as-baglanti--tek" href={`/${dil}/${b.yol}`}>{b.ad}</a>
+                <p>{b.soz}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
+  </section>
   </div>
 </Taban>
 
 <style>
+  .kunye {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--as-bosluk-5);
+  }
+
+  /* Yan yana düzende bilgiler alt alta durur: yanında ilgili sayfalar. */
+  @media (min-width: 96rem) {
+    .kunye {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   dt {
     font-weight: 600;
   }

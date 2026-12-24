@@ -1,0 +1,98 @@
+/* ASDers sayfaları ve rehber (Taban yükler): yan başlık ve kart düzeni ortaktır. Geniş ekranda kabın
+ * genişlemesi genel.css'tedir. */
+
+/* Sayfa başının hemen altındaki bölüm: başlığın boşluğu yeter. */
+main .as-bolum.ustsuz {
+  padding-top: 0;
+}
+
+/* ASDers ana sayfasının tek ızgarası: her bölümde ilk sütun 5/12, ikincisi 7/12. İkinci sütun bütün sayfada aynı
+   çizgiden başlar (e2e/ortak/izgara.spec.ts ölçer). */
+.bes-yedi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--as-bosluk-6) var(--as-bosluk-7);
+}
+
+.bes-yedi > * {
+  min-width: 0;
+}
+
+@media (min-width: 60rem) {
+  .bes-yedi {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* Kart dizisi: satır dolar, son satırdaki kart kalan yeri alır. */
+.kartlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--as-bosluk-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kartlar > * {
+  flex: 1 1 17rem;
+  margin: 0;
+}
+
+.kartlar > li {
+  max-width: 40rem;
+}
+
+/* Tek bağlantılı kart bütünüyle basılır (titreyen el için büyük hedef); üstünde kenar vurgu rengini alır. */
+.kart-tam {
+  position: relative;
+  transition:
+    border-color var(--as-sure-hizli) var(--as-yay),
+    box-shadow var(--as-sure-hizli) var(--as-yay);
+}
+
+.kart-tam:hover {
+  border-color: var(--as-vurgu);
+  box-shadow: var(--as-kot-2);
+}
+
+.kart-tam a {
+  min-height: 2.75rem;
+}
+
+.kart-tam h3 a {
+  display: block;
+}
+
+.kart-tam a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--as-kose-lg);
+}
+
+.kart-tam a:focus-visible {
+  outline: none;
+}
+
+.kart-tam a:focus-visible::after {
+  outline: var(--as-odak);
+  outline-offset: var(--as-odak-boslugu);
+}
+
+/* Kart içindeki bağlantı listesi. */
+.bag-listesi {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bag-listesi li {
+  margin: 0;
+}
+
+/* Bağlantının 44 px'lik hedefi sözünden uzak durmasın. */
+.bag-listesi p {
+  margin-block: calc(-1 * var(--as-bosluk-2)) var(--as-bosluk-2);
+}

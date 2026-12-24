@@ -1,25 +1,49 @@
 ---
+// Bulunamayan sayfa: ne olduğu ve dönüş düğmeleri; yanında sitedeki sayfalar.
+import SayfaBasi from "../components/SayfaBasi.astro";
 import { ceviri } from "../i18n";
 import Taban from "../layouts/Taban.astro";
-import { site } from "../lib/site";
+import { cizelge, cizelgeAcik, site } from "../lib/site";
 
-const t = ceviri(site.anaDil).yok;
+const dil = site.anaDil;
+const t = ceviri(dil).yok;
 ---
 
-<Taban dil={site.anaDil} noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <div class="as-sayfa-basi">
-    <div class="as-sayfa as-sayfa--sola as-yigin">
-      <h1>{t.baslik}</h1>
-      <p class="as-giris">{t.metin}</p>
-      <p><a class="as-baglanti--tek" href={`/${site.anaDil}/#urunler`}>{t.urun}</a></p>
+<Taban dil={dil} noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
+  <SayfaBasi baslik={t.baslik} giris={t.metin}>
+    <p>
+      <a class="as-baglanti--tek" href={cizelgeAcik ? cizelge.adres : `/${dil}/#urunler`}>{cizelgeAcik ? t.urunAcik : t.urun}</a>
+    </p>
+    <div class="as-dugmeler">
+      <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={`/${dil}/`}>{t.anaSayfa}</a>
+      <a class="as-dugme as-dugme--buyuk" href={`/${dil}/iletisim/`}>{t.yaz}</a>
     </div>
-  </div>
-  <div class="as-akis">
-    <div class="as-sayfa as-sayfa--sola">
-      <div class="as-dugmeler">
-        <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={`/${site.anaDil}/`}>{t.anaSayfa}</a>
-        <a class="as-dugme as-dugme--buyuk" href={`/${site.anaDil}/iletisim/`}>{t.yaz}</a>
-      </div>
-    </div>
-  </div>
+    <Fragment slot="yan">
+      <h2 class="kart-basligi">{t.sayfalarBaslik}</h2>
+      <ul class="kartlar">
+        {t.sayfalar.map((s) => (
+          <li class="as-kagit kart-tam">
+            <a class="as-baglanti--tek" href={`/${dil}/${s.yol}`}>{s.ad}</a>
+            <p>{s.soz}</p>
+          </li>
+        ))}
+      </ul>
+    </Fragment>
+  </SayfaBasi>
 </Taban>
+
+<style>
+  /* Çok geniş ekranda kartlar sayfanın yarısından geniş alır. */
+  @media (min-width: 96rem) {
+    :global(.as-sayfa-basi .yedi-bes) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+
+  /* Dört sayfa kartı iki sıra, iki sütun. */
+  @media (min-width: 44rem) {
+    .kartlar > li {
+      flex-basis: 40%;
+    }
+  }
+</style>

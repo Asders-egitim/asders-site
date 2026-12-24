@@ -1,0 +1,58 @@
+---
+import Adimlar from "../../../components/cizelge/ana/Adimlar.astro";
+import GunDegisti from "../../../components/cizelge/ana/GunDegisti.astro";
+import IlkEkran from "../../../components/cizelge/ana/IlkEkran.astro";
+import Kagitlar from "../../../components/cizelge/ana/Kagitlar.astro";
+import Kurucu from "../../../components/cizelge/ana/Kurucu.astro";
+import Sahne from "../../../components/cizelge/ana/Sahne.astro";
+import SahneOzet from "../../../components/cizelge/ana/SahneOzet.astro";
+import Sinirlar from "../../../components/cizelge/ana/Sinirlar.astro";
+import Sorular from "../../../components/cizelge/ana/Sorular.astro";
+import Kapanis from "../../../components/cizelge/Kapanis.astro";
+import { ceviri } from "../../../i18n";
+import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import { jsonLd, sayfaUrl, tamBaslik, urunDugumu } from "../../../lib/seo";
+import { cizelge, type Dil, dilYollari, kok, site } from "../../../lib/site";
+import "../../../styles/cizelge/ana.css";
+import "../../../styles/cizelge/ana-bolumler.css";
+import "../../../styles/cizelge/ana-dar.css";
+
+export const getStaticPaths = dilYollari;
+const dil = Astro.params.dil as Dil;
+const t = ceviri(dil).cizelge;
+const a = t.ana;
+const YOL = "cizelge/";
+const veri = jsonLd({
+  kok,
+  dil,
+  yol: YOL,
+  ad: site.marka,
+  baslik: tamBaslik(a.seoBaslik, cizelge.ad),
+  aciklama: a.seoAciklama,
+  ekDugumler: [
+    urunDugumu({
+      ad: cizelge.ad,
+      eskiAd: cizelge.eskiAd,
+      aciklama: t.programTarifi,
+      adres: sayfaUrl({ kok, dil, yol: YOL }),
+      // Organization düğümü yalnız ASDers ana sayfasında yazılır; burada kimliğiyle bağlanır.
+      yayinciKimligi: `${kok}/#kurum`,
+    }),
+  ],
+});
+---
+<CizelgeTaban dil={dil} yol={YOL} baslik={a.seoBaslik} aciklama={a.seoAciklama} jsonLdVeri={veri} genis>
+  <section class="as-bolum as-bolum--masa ana-masa">
+    <IlkEkran dil={dil} />
+    <Sahne />
+    <SahneOzet dil={dil} />
+  </section>
+  <Adimlar dil={dil} />
+  <GunDegisti dil={dil} />
+  <Kagitlar dil={dil} />
+  <Sinirlar dil={dil} />
+  <Sorular dil={dil}>
+    <Kurucu dil={dil} />
+  </Sorular>
+  <Kapanis dil={dil} soz={a.kapanis.baslik} />
+</CizelgeTaban>

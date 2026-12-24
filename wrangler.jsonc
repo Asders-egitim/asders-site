@@ -32,5 +32,38 @@
   "routes": [
     { "pattern": "asders.net", "custom_domain": true },
     { "pattern": "www.asders.net", "custom_domain": true }
-  ]
+  ],
+  // Önizleme (onizleme.asders.net): ürün sayfaları açık derleme, arama motorlarına kapalı (README "Önizleme",
+  // ADR 0013). Bağlamalar ortamlara geçmez, burada yeniden yazılır. Sırlar aynı adlarla `--env onizleme`.
+  // `npm run build` sonrası `wrangler deploy --env onizleme`; asıl yayın `--env=""` (CI).
+  "env": {
+    "onizleme": {
+      "name": "asders-site-onizleme",
+      "workers_dev": false,
+      "preview_urls": false,
+      "assets": {
+        "directory": "./build/dist-acik",
+        "binding": "ASSETS",
+        "run_worker_first": true,
+        "not_found_handling": "404-page",
+        "html_handling": "auto-trailing-slash"
+      },
+      "define": { "CIZELGE_ACIK_DERLEME": "true" },
+      "vars": {
+        "ENVIRONMENT": "production",
+        "ONIZLEME": "evet",
+        "ALAN_ADI": "onizleme.asders.net",
+        // Email Routing asıl alanda kurulu: gönderen adresi asıl yayındakiyle aynıdır.
+        "POSTA_ALANI": "asders.net",
+        "ANA_DIL": "tr",
+        "HTTPS_ZORLA": "evet"
+      },
+      "send_email": [{ "name": "CONTACT_EMAIL" }],
+      "ratelimits": [
+        { "name": "HIZ_SINIRI", "namespace_id": "1004", "simple": { "limit": 5, "period": 60 } }
+      ],
+      "observability": { "enabled": true, "head_sampling_rate": 1 },
+      "routes": [{ "pattern": "onizleme.asders.net", "custom_domain": true }]
+    }
+  }
 }

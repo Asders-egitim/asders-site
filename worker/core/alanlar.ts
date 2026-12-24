@@ -1,8 +1,15 @@
-// İletişim formu alanlarının saf denetimleri. Hata kodları sayfadaki durum iletisinin kimliğine dönüşür
-// (`#gecersiz-<kod>`). Uzunluk her zaman düzenli ifadeden ÖNCE denetlenir: aşırı uzun girdi işlemci süresi
-// harcatamasın. Kurallar ürün sitesiyle aynıdır (ADR 0004 "Sertleştirme").
+// Form alanlarının saf denetimleri (iletişim ve lisans isteği ortak kullanır). Hata kodları sayfadaki durum
+// iletisinin kimliğine dönüşür (`#gecersiz-<kod>`). Uzunluk her zaman düzenli ifadeden ÖNCE denetlenir:
+// aşırı uzun girdi işlemci süresi harcatamasın (ADR 0004 "Sertleştirme").
 
-export const SINIRLAR = { ad: 100, kurum: 150, adres: 200, telefon: 40, mesaj: 5000 } as const;
+export const SINIRLAR = {
+  ad: 100,
+  kurum: 150,
+  adres: 200,
+  telefon: 40,
+  ekran: 500,
+  mesaj: 5000,
+} as const;
 
 // Virgül, noktalı virgül, tırnak ve ayraçlar yok: tek alana ikinci adres ya da görünen ad sığdırılamaz.
 const EPOSTA = /^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[\]\\]+$/;
@@ -24,16 +31,18 @@ export const cokSatir = (m: string): string => m.replace(/(?![\n\t])[\p{Cc}\p{Cf
 
 export const epostaMi = (v: string): boolean => v.length <= SINIRLAR.adres && EPOSTA.test(v);
 
-const telefonMu = (v: string): boolean =>
+export const telefonMu = (v: string): boolean =>
   v.length <= SINIRLAR.telefon && TELEFON.test(v) && v.replace(/\D/g, "").length >= EN_AZ_RAKAM;
 
 export function adHatasi(ad: string): string[] {
   return ad === "" || ad.length > SINIRLAR.ad ? ["ad"] : [];
 }
 
-export function adresHatasi(adres: string): string[] {
+/** `telefonOlur` false ise yalnız e-posta kabul edilir. */
+export function adresHatasi(adres: string, telefonOlur: boolean): string[] {
   if (adres === "") return ["iletisim-bos"];
-  return epostaMi(adres) || telefonMu(adres) ? [] : ["iletisim-yanlis"];
+  const uygun = epostaMi(adres) || (telefonOlur && telefonMu(adres));
+  return uygun ? [] : ["iletisim-yanlis"];
 }
 
 export function mesajHatasi(mesaj: string): string[] {

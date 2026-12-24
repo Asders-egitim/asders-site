@@ -1,0 +1,39 @@
+{
+  "surum": "",
+  "tarih": "",
+  "gecmis": [
+    { "surum": "7.0", "tarih": "" },
+    { "surum": "6.0", "tarih": "2026-12-23" },
+    { "surum": "5.0", "tarih": "2026-12-22" }
+  ],
+  "dosyalar": [
+    {
+      "kimlik": "windows",
+      "ad": "Mozaik-Kurulum.exe",
+      "sistem": "Windows",
+      "boyut": "",
+      "sha256": ""
+    },
+    {
+      "kimlik": "windows-tasinabilir",
+      "ad": "Mozaik.exe",
+      "sistem": "Windows",
+      "boyut": "",
+      "sha256": ""
+    },
+    {
+      "kimlik": "linux",
+      "ad": "Mozaik-linux-x86_64.AppImage",
+      "sistem": "Linux",
+      "boyut": "",
+      "sha256": ""
+    },
+    {
+      "kimlik": "tek-dosya",
+      "ad": "Mozaik.html",
+      "sistem": "Her bilgisayar",
+      "boyut": "",
+      "sha256": ""
+    }
+  ]
+}

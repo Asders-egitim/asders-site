@@ -1,32 +1,56 @@
 ---
-// Gizlilik bildirimi. noindex: sitemap'te yok.
+// Gizlilik bildirimi: sağ üstte "Bu sayfada", altında kutusuz bölümler genişliğe göre bir ile dört sütuna akar
+// (okuma sırası sütun içinde yukarıdan aşağıyadır). noindex: sitemap'te yok.
+import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
+import SayfaBasi from "../../components/SayfaBasi.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
-import { type Dil, dilYollari, epostaIle } from "../../lib/site";
+import { cizelgeAcik, type Dil, dilYollari, eposta, epostaIle } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
-const t = ceviri(dil).gizlilik;
+const sayfa = ceviri(dil).gizlilik;
+// Ürün sayfaları açıkken lisans formu ve uygulama da anlatılır.
+const t = cizelgeAcik ? ceviri(dil).cizelge.gizlilik : sayfa;
+const liste: readonly { baslik: string; metin: string; maddeler?: readonly string[] }[] = t.bolumler;
+const bolumler = liste.map((b, sira) => ({ ...b, kimlik: `bolum-${sira + 1}` }));
+const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
 ---
 
-<Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <div class="as-sayfa-basi">
-    <div class="as-sayfa as-sayfa--sola as-yigin">
-      <h1>{t.baslik}</h1>
-      <p class="as-giris">{t.ozet}</p>
+<Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={aciklama}>
+  <div class="kisa-sayfa">
+  <SayfaBasi baslik={t.baslik} giris={t.ozet}>
+    <p>{sayfa.soru}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></p>
+    <p class="as-soluk">{t.tarih}</p>
+    <Icindekiler kimlik="icindekiler" baglar={bolumler.map((b) => ({ yol: `#${b.kimlik}`, ad: b.baslik }))} slot="yan" />
+  </SayfaBasi>
+  <section class="as-bolum ustsuz">
+    <div class="as-sayfa">
+      <h2 class="as-gorunmez">{sayfa.bolumlerBasligi}</h2>
+      <div class="bloklar">
+        {bolumler.map((b) => (
+          <div class="blok as-yigin" id={b.kimlik}>
+            <h3 class="kart-basligi">{b.baslik}</h3>
+            <p>{epostaIle(b.metin)}</p>
+            {b.maddeler && <ul>{b.maddeler.map((m) => <li>{m}</li>)}</ul>}
+          </div>
+        ))}
+      </div>
     </div>
-  </div>
-  <div class="as-akis">
-    <div class="as-sayfa as-sayfa--sola">
-      {t.bolumler.map((b) => (
-        <section class="as-yigin">
-          <h2>{b.baslik}</h2>
-          <p>{epostaIle(b.metin)}</p>
-        </section>
-      ))}
-      <section>
-        <p class="as-soluk">{t.tarih}</p>
-      </section>
-    </div>
+  </section>
   </div>
 </Taban>
+
+<style>
+  p,
+  li {
+    overflow-wrap: break-word;
+  }
+
+  /* Başlık sütununun yanında üç sütun. */
+  @media (min-width: 96rem) {
+    .bloklar {
+      columns: 21rem;
+    }
+  }
+</style>

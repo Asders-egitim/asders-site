@@ -1,0 +1,228 @@
+/* Bilgi sayfalarının düzeni: bölümler, sürümler, İndir'in başı, "Tarayıcıda aç" kümesi, süzme kutusu, adımlar. */
+
+/* Betikle gizlenen (süzme, cihaz satırı) her şey gerçekten gizli kalır. */
+.as-akis [hidden],
+.as-sayfa-basi [hidden] {
+  display: none;
+}
+
+/* Çapayla gelinen başlık pencerenin tepesine yapışmasın. */
+.as-akis [id] {
+  scroll-margin-block-start: var(--as-bosluk-5);
+}
+
+/* Çapa cevabın içinde: soru satırı da görünsün ve işaretlensin. */
+.as-akis .as-sss [id] {
+  scroll-margin-block-start: var(--as-bosluk-9);
+}
+
+/* Kısa sayfaların listesi telefonda ve dar tablette yoktur: içerikten önce bir ekran bağlantı durmasın. */
+@media (max-width: 59.99rem) {
+  .ic-yalniz-genis {
+    display: none;
+  }
+}
+
+/* Bölümler alt alta: üstünde ince çizgi, önceki bölümle arasında iki yanı eşit olmayan boşluk (başlık kendi
+   metnine yakın durur). Süzülen bölüm ızgarada yer tutmaz. */
+.ic-govde {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--as-bosluk-6);
+}
+
+.ic-govde > *,
+.ic-dizi > * {
+  min-width: 0;
+}
+
+.ic-dizi {
+  display: grid;
+  gap: var(--as-bosluk-6);
+}
+
+.as-akis .ic-govde :is(.ozellik, .ic-dizi > section),
+.as-akis .ic-govde > section {
+  margin: 0;
+  padding-top: var(--as-bosluk-5);
+  border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
+}
+
+/* Kapalı kurulum kutusunun kendi çizgisi var; üstüne ikinci çizgi çekilmez. */
+.as-akis .ic-govde > #kurulum {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ozellik,
+.ic-iki,
+.ic-tablolu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--as-bosluk-5) var(--as-bosluk-7);
+}
+
+/* Sürüm satırı (Yenilikler): solda adı ve altında tarihi, sağda değişenler. */
+.as-akis .surum:nth-child(n) {
+  display: grid;
+  gap: var(--as-bosluk-3) var(--as-bosluk-7);
+  margin: 0 0 var(--as-bosluk-7);
+  padding-top: var(--as-bosluk-6);
+  border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
+}
+
+.as-akis .surum > h2 {
+  margin: 0;
+}
+
+.surum__ek {
+  display: block;
+  margin-top: var(--as-bosluk-2);
+  color: var(--as-soluk);
+  font-family: var(--as-yazi-arac);
+  font-size: var(--as-boy-3);
+  font-weight: 400;
+}
+
+@media (min-width: 60rem) {
+  .as-akis .surum:nth-child(n) {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+
+  .surum > ul {
+    columns: 26rem;
+    column-gap: var(--as-bosluk-7);
+  }
+
+  .surum li {
+    break-inside: avoid;
+  }
+}
+
+/* Yan yana düzende sürüm adı dar sütundadır, liste iki sütun. */
+@media (min-width: 96rem) {
+  .as-akis .surum:nth-child(n) {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    column-gap: var(--as-bosluk-6);
+  }
+
+  .as-akis .surum:first-of-type {
+    padding-top: var(--as-bosluk-4);
+  }
+
+  .surum > ul {
+    columns: 24rem;
+  }
+}
+
+/* İndir'in başı: iki yol yan yana. */
+.ic-yollar {
+  display: grid;
+  gap: var(--as-bosluk-6);
+}
+
+.ic-yollar > div {
+  align-content: start;
+}
+
+@media (min-width: 44rem) {
+  .ic-yollar {
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+}
+
+/* Telefon ve tablette betiğin yapacağı seçim (telefon satırı görünür, kurulum yolu gider) baştan uygulanır:
+   sayfa betik gelince kaymaz. Betiksizken ikisi de eski hâlinde kalır. */
+@media (hover: none) and (pointer: coarse) and (scripting: enabled) {
+  .as-sayfa-basi .ic-cihaz[data-cihaz="telefon"] {
+    display: block;
+  }
+
+  .as-sayfa-basi [data-cihaz="windows linux"] {
+    display: none;
+  }
+}
+
+.ic-cihaz,
+.ic-bekliyor {
+  font-weight: 600;
+}
+
+/* "Tarayıcıda aç" (dokunmatikte "Bağlantıyı kendinize gönderin") sola yaslı. */
+.ic-dene {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--as-bosluk-2);
+}
+
+.ic-dene > p {
+  margin: 0;
+}
+
+.ic-dene .ana-dokunma {
+  align-items: flex-start;
+  flex: none;
+  max-width: 100%;
+  text-align: start;
+}
+
+.ic-dene .ana-dokunma .as-gonder {
+  align-items: flex-start;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .ic-fare-soz {
+    display: none;
+  }
+}
+
+/* Telefon ve tablette değişen söz (İndir başlığı). */
+.ic-yalniz-dokunma {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .ic-yalniz-fare {
+    display: none;
+  }
+
+  .ic-yalniz-dokunma {
+    display: inline;
+  }
+}
+
+/* Yardım: süzme kutusu ve adımlar. */
+.ic-suz {
+  max-width: 30rem;
+}
+
+/* Kutu betikle görünür olur: yeri baştan ayrılır, sayfa sonradan aşağı kaymaz (betiksizken yer de yoktur). */
+@media (scripting: enabled) {
+  .as-sayfa-basi .ic-suz[hidden] {
+    display: grid;
+    visibility: hidden;
+  }
+}
+
+.ic-adimlar {
+  padding: 0;
+  list-style: none;
+}
+
+.ic-adimlar > li {
+  display: grid;
+  gap: var(--as-bosluk-5);
+  max-width: none;
+  margin: 0;
+}
+
+.ic-adimlar > li + li {
+  margin-block-start: var(--as-bosluk-7);
+}
+
+/* Akış masa zeminli kapanışla biter: zeminin değişmesi zaten ayırır. */
+main .as-akis:has(+ .kapanis) {
+  padding-bottom: var(--as-bosluk-6);
+}

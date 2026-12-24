@@ -1,0 +1,55 @@
+---
+// Karşılaştırma tablosu (paketin `as-tablo` stili). Her satırın ilk hücresi satır başlığıdır. Dar ekranda
+// tablonun yerini satır satır kutular alır; yana kaydırma gerekmez. Aynı anda yalnız biri görünür
+// (öbürü `display: none`, ekran okuyucu da duymaz).
+interface Props {
+  ad: string;
+  sutunlar: readonly string[];
+  satirlar: readonly (readonly string[])[];
+  /** Hücreleri kısa tablo: dar ekranda da tablo kalır, kutu basılmaz. */
+  hepTablo?: boolean | undefined;
+}
+
+const { ad, sutunlar, satirlar, hepTablo = false } = Astro.props;
+// Dar ekranda da duran tablo yana kayabilir: sarmalı klavyeyle odaklanır.
+const kap = hepTablo ? ({ tabindex: "0", role: "region", "aria-label": ad } as const) : {};
+---
+<div class="as-tablo-kap" {...kap}>
+  <table class:list={["as-tablo", "ic-tablo", { "ic-tablo--hep": hepTablo }]} aria-label={ad}>
+    <thead>
+      <tr>
+        <td></td>
+        {sutunlar.map((s) => (<th scope="col">{s}</th>))}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        satirlar.map(([baslik, ...hucreler]) => (
+          <tr>
+            <th scope="row">{baslik}</th>
+            {hucreler.map((h) => (<td>{h}</td>))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+{
+  !hepTablo && (
+    <ul class="ic-kartlar" aria-label={ad}>
+      {satirlar.map(([baslik, ...hucreler]) => (
+        <li>
+          <strong>{baslik}</strong>
+          <dl>
+            {hucreler.map((h, i) => (
+              <div>
+                <dt>{sutunlar[i]}</dt>
+                <dd>{h}</dd>
+              </div>
+            ))}
+          </dl>
+        </li>
+      ))}
+    </ul>
+  )
+}

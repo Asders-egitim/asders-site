@@ -1,0 +1,26 @@
+---
+// İndirme düğmesi ve altında yalnız bilinen sürüm bilgisi. Yayımlanmış sürüm yazılı değilse hiçbir şey
+// basılmaz.
+import { ceviri } from "../../i18n";
+import { gunAdi, surumSatiri } from "../../lib/metin";
+import type { Dil } from "../../lib/site";
+import { type Dosya, indirmeBaglantisi, surum } from "../../veri/surum";
+
+interface Props {
+  dil: Dil;
+  dosya: Dosya;
+  dugme: string;
+}
+
+const { dil, dosya, dugme } = Astro.props;
+const baglanti = indirmeBaglantisi(dosya);
+const bilgi = surumSatiri(ceviri(dil).cizelge.indir.surum, surum.surum, gunAdi(surum.tarih), dosya.boyut);
+---
+{
+  baglanti && (
+    <div class="as-yigin as-yigin--dar">
+      <p><a class="as-dugme as-dugme--buyuk" href={baglanti}>{dugme}</a></p>
+      <p class="as-kucuk as-soluk">{bilgi}</p>
+    </div>
+  )
+}
