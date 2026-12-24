@@ -102,6 +102,8 @@ function basla(sahne: Sahne, s: Surukleme): void {
   const ders = tutulanDers(sahne);
   const hayalet = parca(sahne, "hayalet");
   hayalet.dataset.renk = `${ders?.ogretmen.renk ?? ""}`;
+  // Yalnız göze görünen bir gölgedir; aynı ders ızgarada okunur.
+  hayalet.setAttribute("aria-hidden", "true");
   // Uygulamadaki gibi: elde taşınan kartta öğretmenin kısa adı yazar.
   hayalet.replaceChildren(
     Object.assign(document.createElement("b"), { textContent: ders?.ogretmen.kod ?? "" }),

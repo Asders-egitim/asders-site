@@ -3,7 +3,7 @@
 
 /* Okuma ölçüsü: satır 80 harfi geçmez. */
 .ana-bolum :is(p, li, dd) {
-  max-width: 36rem;
+  max-width: 40rem;
 }
 
 /* İki sütun: solda başlık (ya da bir konu), sağda metni (ya da öbür konu). */

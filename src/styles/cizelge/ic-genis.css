@@ -105,7 +105,7 @@
     column-span: all;
   }
 
-  body.genis .ic-indir :is(#hangisi, #yedek) .ic-tablo {
+  body.genis .ic-indir :is(#hangisi, #yedek) .as-tablo-kap {
     column-span: all;
   }
 
