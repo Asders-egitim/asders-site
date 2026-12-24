@@ -25,7 +25,7 @@
   margin: 0;
 }
 
-.sahne [hidden] {
+.sahne [hidden]:not([hidden="until-found"]) {
   display: none;
 }
 
@@ -191,7 +191,13 @@
     grid-area: alt;
   }
 
-  .sahne > .sahne-telefon {
+  /* Geniş ekranda açılır kutu yoktur: içindekiler sahnenin ızgarasına kendileri dizilir. */
+  .sahne-acilir,
+  .sahne-acilir > .as-acilir__govde {
+    display: contents;
+  }
+
+  .sahne .sahne-telefon {
     grid-area: telefon;
   }
 
@@ -208,27 +214,6 @@
   }
 }
 
-@media (min-width: 82.5rem) {
-  /* Yan yana: üstleri aynı hizada. Telefon daha uzundur; işaretler ve yönerge ekranın hemen altına, onun yanına girer. */
-  .sahne {
-    grid-template-columns: minmax(0, 1fr) 18.75rem;
-    grid-template-rows: auto auto 1fr auto;
-    grid-template-areas:
-      "davet tbaslik"
-      "ekran telefon"
-      "alt telefon"
-      "notlar tsoz";
-  }
-
-  .sahne > .sahne-telefon {
-    align-self: start;
-  }
-
-  .sahne > .sahne-telefon-soz {
-    max-width: 18.75rem;
-  }
-}
-
 /* Geniş ekranda çerçevenin altındaki notlar iki sütun: kurallar solda, kısaltmalar ve not sağda. */
 @media (min-width: 96rem) {
   .sahne-notlar {
@@ -239,11 +224,12 @@
     align-content: start;
   }
 
-  .sahne-notlar > :is(h3, ul, .sahne-hep) {
+  .sahne-notlar > :is(h3, ul),
+  .sahne-notlar .sahne-hep {
     grid-column: 1;
   }
 
-  .sahne-notlar > .sahne-ek {
+  .sahne-notlar .sahne-ek {
     display: flex;
     grid-area: 1 / 2 / span 3;
   }
@@ -256,7 +242,7 @@
   }
 
   .sahne > .sahne-ekran,
-  .sahne > .sahne-telefon.sahne-telefon {
+  .sahne .sahne-telefon.sahne-telefon {
     margin-block-start: calc(-1 * var(--as-bosluk-1));
   }
 }

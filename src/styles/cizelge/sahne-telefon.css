@@ -1,7 +1,7 @@
 /* Sahnenin telefonu: öğretmene gidecek PDF. Uygulamanın telefon için hazırladığı çıktının düzenidir; çıktı
    kendi renginde kalır: koyu görünümde de beyaz kâğıt, siyah yazı (belirteçler src/demo/cz-belirtec.css). Yazısı PDF'teki gibi Helvetica ailesidir. */
 
-.sahne > .sahne-telefon {
+.sahne .sahne-telefon {
   --aygit-genislik: 18.75rem;
 
   max-width: 100%;
@@ -97,4 +97,52 @@
 
 .telefon-gunler li > span:first-child {
   white-space: nowrap;
+}
+
+/* ------------------------------------------------ ekranın yanında */
+@media (min-width: 82.5rem) {
+  /* Yan yana: iki kasanın üstü ve altı aynı hizada (paketin sahnesi gibi); işaretler, yönerge ve kurallar ekranın
+   * altında, telefonun sözü onların yanındadır. */
+  .sahne {
+    grid-template-columns: minmax(0, 1fr) 18.75rem;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "davet tbaslik"
+      "ekran telefon"
+      "alt tsoz"
+      "notlar tsoz";
+  }
+
+  .sahne .sahne-telefon,
+  .sahne > .sahne-ekran {
+    align-self: stretch;
+  }
+
+  .sahne .sahne-telefon > .as-aygit__govde {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .sahne .sahne-telefon .as-aygit__ic {
+    flex: 1;
+  }
+
+  /* Yedi günün tamamı ekranın boyuna sığsın: PDF küçük resim ölçüsündedir. */
+  .sahne .telefon-pdf {
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+
+  .sahne .telefon-gunler > li {
+    margin-block-start: var(--as-bosluk-1);
+  }
+
+  .sahne .telefon-gunler ul > li {
+    margin-block-start: 0.125rem;
+  }
+
+  .sahne .sahne-telefon-soz {
+    max-width: 18.75rem;
+  }
 }

@@ -2,20 +2,21 @@
 // İlk ekranın sahnesi: ekran çerçevesinde uygulamanın canlı önizlemesi, yanında (1320 px ve üstü) ya da hemen
 // altında öğretmenin PDF'i. Çerçevenin içi yalnız uygulamadır; davet, yönerge, "Baştan başla", kurallar ve
 // notlar sitenin sesidir ve dışarıda durur. Ölçekleme yoktur.
+import Acilir from "@asders/tarz/astro/Acilir.astro";
 import Aygit from "@asders/tarz/astro/Aygit.astro";
 import Simge from "@asders/tarz/astro/Simge.astro";
 // Ders kartlarının dar kesimi: uygulamanınki. Yalnız önizlemesi olan bu sayfa yükler.
 import "@asders/tarz/css/yazi-condensed.css";
+import bekci from "../../../demo/bekci.js?url";
 import { demoTr } from "../../../i18n/tr/cizelge/demo";
 import Demo from "../Demo.astro";
-import DarAc from "./DarAc.astro";
 import Telefon from "./Telefon.astro";
 import "../../../styles/cizelge/sahne.css";
 import "../../../styles/cizelge/sahne-telefon.css";
 
 const t = demoTr.site;
 ---
-<section class="sahne" id="ornek" data-demo data-dar-kap aria-label={t.orneginAdi}>
+<section class="sahne" id="ornek" data-demo aria-label={t.orneginAdi}>
   <p class="sahne-davet" data-canli>{t.davet}</p>
   <Aygit tur="ekran" class="sahne-ekran">
     <Demo />
@@ -42,15 +43,17 @@ const t = demoTr.site;
         </li>
       ))}
     </ul>
-    <p class="sahne-hep" data-kural="mesgul">{t.hepZaman}</p>
-    <DarAc ad="notlar" hedef="sahne-ek" soz={t.notlariGoster} />
-    <div class="sahne-ek" id="sahne-ek">
-      <p class="sahne-kisalt">{t.kisaltmalar}</p>
-      {t.notlar.map((n) => <p>{n}</p>)}
-    </div>
+    <Acilir ac={t.notlariGoster} kapa={t.notlariGizle} id="sahne-devam" class="sahne-acilir">
+      <p class="sahne-hep" data-kural="mesgul">{t.hepZaman}</p>
+      <div class="sahne-ek">
+        <p class="sahne-kisalt">{t.kisaltmalar}</p>
+        {t.notlar.map((n) => <p>{n}</p>)}
+      </div>
+    </Acilir>
   </div>
   <p class="as-gorunmez" role="status" data-durum></p>
 </section>
+<script is:inline defer src={bekci}></script>
 
 <script>
   import { baslat } from "../../../demo/kenar";

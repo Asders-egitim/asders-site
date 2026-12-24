@@ -52,18 +52,6 @@
   }
 }
 
-/* Uygulama ekranı: ince kenar, ayaksız. */
-.ekran .as-aygit--ekran > .as-aygit__ayak {
-  display: none;
-}
-
-@media (min-width: 40rem) {
-  .ekran .as-aygit--ekran {
-    --aygit-kalinlik: 0.375rem;
-    --aygit-kose: var(--as-kose-md);
-  }
-}
-
 /* Telefondaki PDF 360 px'lik görüntüdür: çerçeve ona göre genişler, görüntü küçülmez. */
 .ekran .as-aygit--telefon {
   width: fit-content;

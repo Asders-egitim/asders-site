@@ -3,12 +3,12 @@
 // kalır: koyu görünümde de beyazdır. Sunucu dizilmiş haftayı çizer (betiksiz hâl); betikle örneğin haftasını
 // izler (src/demo/telefon.ts). Uygulamayla eşitleme değildir: altındaki söz PDF'i kimin gönderdiğini söyler.
 // İçinde odaklanılacak öge ve canlı bölge yoktur.
+import Acilir from "@asders/tarz/astro/Acilir.astro";
 import Aygit from "@asders/tarz/astro/Aygit.astro";
 import { diz } from "../../../demo/cekirdek/diz";
 import { ogretmenProgrami } from "../../../demo/cekirdek/program";
 import { ornekHafta, TELEFON_OGRETMENI } from "../../../demo/cekirdek/veri";
 import { demoTr } from "../../../i18n/tr/cizelge/demo";
-import DarAc from "./DarAc.astro";
 
 const hafta = diz(ornekHafta);
 if (!hafta) {
@@ -18,36 +18,37 @@ const t = demoTr.telefon;
 ---
 <div class="sahne-telefon-baslik">
   <h2>{t.baslik}</h2>
-  <DarAc ad="pdf" hedef="telefon-pdf" soz={t.goster} />
 </div>
-<Aygit tur="telefon" kaydir={false} ad={t.cerceveAdi} class="sahne-telefon">
-  <div class="telefon-pdf" id="telefon-pdf" data-telefon>
-    <p class="telefon-ad">{t.ad}</p>
-    {t.altSatirlar.map((satir) => <p>{satir}</p>)}
-    <div class="telefon-bos" data-bos hidden>
-      <p>{t.bos}</p>
-      {/* Boş hâlde soluk gün iskeleti: PDF'in günlere bölündüğü dizmeden önce de görünür. */}
-      <ol aria-hidden="true">
-        {demoTr.gunler.map((gun) => <li>{gun}</li>)}
+<Acilir ac={t.goster} kapa={t.gizle} id="telefon-onizleme" class="sahne-acilir">
+  <Aygit tur="telefon" kaydir={false} ad={t.cerceveAdi} class="sahne-telefon">
+    <div class="telefon-pdf" id="telefon-pdf" data-telefon>
+      <p class="telefon-ad">{t.ad}</p>
+      {t.altSatirlar.map((satir) => <p>{satir}</p>)}
+      <div class="telefon-bos" data-bos hidden>
+        <p>{t.bos}</p>
+        {/* Boş hâlde soluk gün iskeleti: PDF'in günlere bölündüğü dizmeden önce de görünür. */}
+        <ol aria-hidden="true">
+          {demoTr.gunler.map((gun) => <li>{gun}</li>)}
+        </ol>
+      </div>
+      <ol class="telefon-gunler" data-gunler>
+        {
+          ogretmenProgrami(hafta, TELEFON_OGRETMENI).map(({ gun, dersler }) => (
+            <li>
+              <p>{demoTr.gunler[gun]}</p>
+              <ul>
+                {dersler.map(({ saat, sinif }) => (
+                  <li data-renk={sinif.renk}>
+                    <span>{t.saatler(saat)}</span>
+                    <span class="telefon-sinif"><b>{sinif.ad}</b> {t.derslik(sinif.derslik)}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
       </ol>
     </div>
-    <ol class="telefon-gunler" data-gunler>
-      {
-        ogretmenProgrami(hafta, TELEFON_OGRETMENI).map(({ gun, dersler }) => (
-          <li>
-            <p>{demoTr.gunler[gun]}</p>
-            <ul>
-              {dersler.map(({ saat, sinif }) => (
-                <li data-renk={sinif.renk}>
-                  <span>{t.saatler(saat)}</span>
-                  <span class="telefon-sinif"><b>{sinif.ad}</b> {t.derslik(sinif.derslik)}</span>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))
-      }
-    </ol>
-  </div>
-</Aygit>
-<p class="sahne-telefon-soz">{t.soz}</p>
+  </Aygit>
+  <p class="sahne-telefon-soz">{t.soz}</p>
+</Acilir>

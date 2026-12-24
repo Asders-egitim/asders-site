@@ -3,8 +3,9 @@
 import { expect, test } from "@playwright/test";
 import { olc } from "../olcu";
 
-/** Genişlik başına tek satırlı üst bilginin en büyük yüksekliği (@asders/tarz 0.4.0). */
-const BOY = { 320: 90, 360: 46, 390: 46, 820: 62, 1366: 64 } as const;
+/** Genişlik başına tek satırlı üst bilginin en büyük yüksekliği (@asders/tarz 0.5.1: telefonda görünüm düğmesi
+ * adın yanında, menü alt satırda). */
+const BOY = { 320: 89, 360: 89, 390: 89, 820: 61, 1366: 61 } as const;
 
 for (const [genislik, boy] of Object.entries(BOY)) {
   test(`${genislik} px: tek satırlı üst bilgi, üç bağlantı, 18 px, taşma yok`, async ({ page }) => {

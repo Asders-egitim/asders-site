@@ -1,9 +1,9 @@
 ---
 // Öğretmenin günü değişti ya da gelmedi: tek bölüm, tek görsel ("Bugün" sekmesi).
+import Acilir from "@asders/tarz/astro/Acilir.astro";
 import { ceviri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
 import EkranGoruntusu from "../EkranGoruntusu.astro";
-import DarAc from "./DarAc.astro";
 
 interface Props {
   dil: Dil;
@@ -18,10 +18,11 @@ const g = ceviri(dil).cizelge.ana.gun;
     <div class="ana-izgara ana-gun">
       <div class="as-yigin">
         {g.degisti.map((p) => (<p>{p}</p>))}
-        <div class="ana-gelmedi as-yigin" data-dar-kap>
+        <div class="ana-gelmedi as-yigin">
           <h3>{g.gelmediBaslik}</h3>
-          <DarAc ad="gelmedi" hedef="gelmedi-yolu" soz={g.gelmediGoster} />
-          <p id="gelmedi-yolu">{g.gelmedi}</p>
+          <Acilir ac={g.gelmediGoster} kapa={g.gelmediGizle} id="gelmedi-yolu">
+            <p>{g.gelmedi}</p>
+          </Acilir>
         </div>
         <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/ozellikler/`}>{g.hepsi}</a></p>
       </div>

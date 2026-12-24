@@ -1,43 +1,9 @@
 /* Telefonda (40rem'den dar) ürün ana sayfası kısa durur: tekrar eden cümle bir kez yazar, uzun parçalar düğmeyle
-   açılır (ana/DarAc.astro), kâğıtlar yan yana gelir. Bilgi silinmez. */
-/* İki sınıflı seçici: paketin `.as-dugme` dizilişini geçer. */
-.as-dugme.dar-ac {
-  display: none;
-}
-
+   açılır (paketin Acilir parçası: sayfa içi arama ve çapa bölümü açar), kâğıtlar yan yana gelir. Bilgi silinmez. */
 @media (max-width: 39.99rem) {
-  @media (scripting: enabled) {
-    .as-dugme.dar-ac {
-      display: inline-flex;
-      align-self: flex-start;
-      justify-self: start;
-    }
-
-    .dar-ac::after {
-      content: "+" / "";
-      margin-inline-start: var(--as-bosluk-2);
-      font-weight: 600;
-    }
-
-    .dar-ac[aria-expanded="true"]::after {
-      content: "−" / "";
-    }
-
-    main [data-dar-kap]:not([data-acik-pdf]) :is(.sahne-telefon, .sahne-telefon-soz),
-    main [data-dar-kap]:not([data-acik-notlar]) :is(.sahne-hep, .sahne-ek),
-    main .ana-gelmedi:not([data-acik-gelmedi]) > p,
-    main [data-dar-kap]:not([data-acik-yapmaz]) .ana-diger ul {
-      display: none;
-    }
-  }
-
   /* ------------------------------------------------ ilk ekran: "Programı diz" ilk ekranda kalsın */
   .ana-ilk .ana-dokunma {
     gap: var(--as-bosluk-2);
-  }
-
-  .ana-ilk .as-gonder {
-    gap: var(--as-bosluk-1);
   }
 
   .ana-ilk .as-gonder__dugme {
@@ -94,7 +60,9 @@
     grid-column: 1 / -1;
   }
 
+  /* Küçük önizleme iki satır arasında biter (PDF'in başı: ad, ders, kurum, basım günü); yazı ortadan kesilmez. */
   .ana-cikti__dar .ekran .as-aygit--telefon .as-aygit__ic {
-    max-height: 9rem;
+    max-height: none;
+    aspect-ratio: 720 / 248;
   }
 }

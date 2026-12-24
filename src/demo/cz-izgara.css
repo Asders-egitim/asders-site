@@ -168,24 +168,34 @@
 
 /* Betik var ama henüz çalışmadı: dizilmiş hâl bir an görünüp kaybolmasın, gün sayısı da baştan doğru olsun. */
 @media (scripting: enabled) {
-  .sahne:not([data-hazir]) :is(.cz-kart, .telefon-gunler) {
+  .sahne:not([data-hazir], [data-duragan]) :is(.cz-kart, .telefon-gunler) {
     visibility: hidden;
   }
 
   @container cz (max-width: 79.99rem) {
-    .sahne:not([data-hazir]) .cz-izgara :is([data-gun="3"], [data-gun="4"], [data-gun="5"]) {
+    .sahne:not([data-hazir], [data-duragan])
+      .cz-izgara
+      :is([data-gun="3"], [data-gun="4"], [data-gun="5"]) {
       display: none;
     }
   }
 
   @container cz (max-width: 42.99rem) {
-    .sahne:not([data-hazir]) .cz-izgara [data-gun]:not([data-gun="0"]) {
+    .sahne:not([data-hazir], [data-duragan]) .cz-izgara [data-gun]:not([data-gun="0"]) {
       display: none;
     }
   }
 }
 
 /* Betiksiz hâl bütün haftadır; çerçeve darsa ızgara yana kayar. */
+.sahne[data-duragan] .cz-izgaralar {
+  overflow-x: auto;
+}
+
+.sahne[data-duragan] .cz-izgara {
+  min-width: 80rem;
+}
+
 @media (scripting: none) {
   .cz-izgaralar {
     overflow-x: auto;
@@ -220,7 +230,7 @@
 /* Yarım hafta: satır yükselir, kartın oranı uygulamanınkine yaklaşır (uygulamada satır 120 px). */
 @container cz (min-width: 43rem) {
   .cz-izgaralar {
-    --cz-satir-bos: 5rem;
+    --cz-satir-bos: 5.25rem;
   }
 }
 

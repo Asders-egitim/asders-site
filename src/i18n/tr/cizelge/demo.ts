@@ -189,6 +189,7 @@ const site = {
   nerede: "Bilgisayardaki Program ekranından bir bölüm; Çizelge bilgisayar ekranı için yapıldı.",
   kisaltmaVar: "Kısaltmalar aşağıda.",
   notlariGoster: "Kısaltmalar ve notlar",
+  notlariGizle: "Kısaltmaları ve notları gizle",
   orneginAdi: "Deneme örneği",
   bastan: "Baştan başla",
   yonerge: {
@@ -222,7 +223,7 @@ const site = {
   notlar: [
     "Bu, uygulamanın Program ekranının sadeleştirilmiş kopyası; yazı ayarı “Çok büyük”. Uygulama daha küçük yazıyla açılır, boyunu siz seçersiniz.",
     "Öbür sekmeler burada çalışmaz. Üstteki menüler, durum göstergesi, Öğretmen görünümü, Kurallar ve bekleyen derslere geri koyma yok.",
-    "Uygulamada taşıdığınız ders yerinde sabitlenir, burada sabitlenmez. Uygulama aynı derslerden başka bir hafta dizebilir. Adlar uydurmadır.",
+    "Uygulamada taşıdığınız ders yerinde sabitlenir, burada sabitlenmez. Uygulama aynı derslerden başka bir hafta dizebilir. Adlar örnektir.",
   ],
 };
 
@@ -275,6 +276,7 @@ export const demoTr = {
   telefon: {
     baslik: "Öğretmene göndereceğiniz PDF",
     goster: "PDF önizlemesini göster",
+    gizle: "PDF önizlemesini gizle",
     cerceveAdi: "PDF önizlemesi",
     ad: "Hasan Kaya (HK) · Haftalık ders programı",
     altSatirlar: ["Türkçe", "Örnek Kurs", "Basım: 23.12.2026 09:00"],

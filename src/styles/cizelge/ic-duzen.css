@@ -100,6 +100,22 @@
   }
 }
 
+/* Yan yana düzende sürüm adı dar sütundadır, liste iki sütun. */
+@media (min-width: 96rem) {
+  .as-akis .surum:nth-child(n) {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    column-gap: var(--as-bosluk-6);
+  }
+
+  .as-akis .surum:first-of-type {
+    padding-top: var(--as-bosluk-4);
+  }
+
+  .surum > ul {
+    columns: 24rem;
+  }
+}
+
 /* İndir'in başı: iki yol yan yana. */
 .ic-yollar {
   display: grid;
@@ -154,10 +170,6 @@
 
 .ic-dene .ana-dokunma .as-gonder {
   align-items: flex-start;
-}
-
-.ic-dene .as-gonder__adres {
-  text-align: start;
 }
 
 @media (hover: none) and (pointer: coarse) {

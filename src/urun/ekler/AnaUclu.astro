@@ -74,18 +74,12 @@ const buyuk = { href: src, alt: ekran.buyukAlt, width: tam.width / 2, height: ta
     height: auto;
   }
 
-  .uclu :global(.uclu__telefon) {
-    --aygit-kalinlik: 0.375rem;
-    --aygit-kose: 1.5rem;
-  }
-
   /* PDF'in ilk dört günü: görüntü cumartesiyle pazar arasındaki boşlukta biter. */
   .uclu :global(.uclu__telefon .as-aygit__ic) {
     min-height: 0;
     max-height: none;
     aspect-ratio: 720 / 1312;
     overflow: hidden;
-    border-radius: 1rem;
   }
 
   @media (max-width: 43.99rem) {

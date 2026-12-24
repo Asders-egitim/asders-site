@@ -35,7 +35,7 @@
     "prepare": "lefthook install || true"
   },
   "dependencies": {
-    "@asders/tarz": "git+https://github.com/Asders-egitim/asders-tarz.git#v0.5.0",
+    "@asders/tarz": "git+https://github.com/Asders-egitim/asders-tarz.git#v0.5.1",
     "astro": "^7.4.13"
   },
   "devDependencies": {

@@ -117,6 +117,7 @@ export const ana = {
     hepsi: "Bütün özelliklere bakın",
     gelmediBaslik: "O gün gelmediyse",
     gelmediGoster: "Gelmeyen öğretmen için ne yapılır?",
+    gelmediGizle: "Gelmeyen öğretmen yanıtını gizle",
     gelmedi:
       "“Bugün” sekmesinde adına basın. Boş kalan her ders için o saatte boş olan öğretmenler, branşlarıyla sıralanır; gelip gelemeyeceğini siz sorun. Haftalık programınız değişmez.",
   },
@@ -147,6 +148,7 @@ export const ana = {
     uygunDegil,
     yapmazBaslik: "Bunları yapmaz",
     goster: "Yapmadığı öbür işler",
+    gizle: "Öbür işleri gizle",
     liste: yapmaz,
     uyarBaglanti: "Çizelge kurumuma uyar mı?",
   },

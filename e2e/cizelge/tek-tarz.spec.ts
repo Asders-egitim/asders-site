@@ -24,6 +24,7 @@ test("dolu düğme: ASDers sayfalarında mürekkep, üründe ve ürüne giderken
   page,
 }) => {
   for (const [yol, renk] of [
+    ["/tr/", MUREKKEP],
     ["/tr/iletisim/", MUREKKEP],
     ["/tr/kunye/", MUREKKEP],
     ["/tr/yok/", MUREKKEP],
@@ -90,12 +91,12 @@ test("metin sayfalarında kart yok; kartlar basılan, form ya da çağrıdır", 
 
 test("kâğıtta sayfanın sonunda adres ve e-posta; ekranda görünmez", async ({ page }) => {
   await page.goto("/tr/cizelge/lisans/");
-  const satir = page.locator(".kagit-adresi");
+  const satir = page.locator(".as-baski-kunye");
   await expect(satir).toBeHidden();
   await page.emulateMedia({ media: "print" });
   await expect(satir).toBeVisible();
   const adres = await page.locator('footer a[href^="mailto:"]').textContent();
-  await expect(satir).toHaveText(`asders.net/tr/cizelge/lisans/ · ${adres}`);
+  await expect(satir.locator("span")).toHaveText(["asders.net/tr/cizelge/lisans/", `${adres}`]);
 });
 
 test("alt bilgide e-posta bölünmez (büyütülmüş ekranda da); ürün bağlantıları tek sütun", async ({

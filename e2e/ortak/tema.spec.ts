@@ -81,14 +81,19 @@ test.describe("makine koyu isterken", () => {
 test.describe("telefon", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-  test("düğme alt bilgide, 44 px; üst bilgide yok", async ({ page }) => {
+  test("düğme üst bilgide ve alt bilgide, 44 px; üstteki seçimi alttaki de gösterir", async ({
+    page,
+  }) => {
     await page.goto("/tr/");
-    await expect(page.locator("body > header [data-tema-dugmesi]")).toBeHidden();
-    const dugme = page.locator("body > footer").getByRole("button", { name: "Koyu renk" });
-    await expect(dugme).toBeVisible();
-    expect((await dugme.boundingBox())?.height).toBeGreaterThanOrEqual(44);
-    await dugme.tap();
+    const ust = page.locator("body > header").getByRole("button", { name: "Koyu renk" });
+    const alt = page.locator("body > footer").getByRole("button", { name: "Koyu renk" });
+    for (const dugme of [ust, alt]) {
+      await expect(dugme).toBeVisible();
+      expect((await dugme.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    }
+    await ust.tap();
     await expect(kok(page)).toHaveAttribute("data-tema", "koyu");
+    await expect(alt).toHaveAttribute("aria-pressed", "true");
   });
 });
 
@@ -97,7 +102,8 @@ test.describe("betik kapalı", () => {
 
   test("tema düğmesi hiç görünmez", async ({ page }) => {
     await page.goto("/tr/");
-    await expect(page.locator("[data-tema-dugmesi]")).toHaveCount(2);
+    await expect(page.locator("body > footer [data-tema-dugmesi]")).toHaveCount(1);
+    await expect(page.locator("body > header [data-tema-dugmesi]")).not.toHaveCount(0);
     for (const kutu of await page.locator("[data-tema-dugmesi]").all()) {
       await expect(kutu).toBeHidden();
     }

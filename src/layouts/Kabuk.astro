@@ -18,6 +18,7 @@ import type { SayfaOzellikleri } from "../lib/seo";
 import { cizelgeAcik, type Dil, eposta, site } from "../lib/site";
 import { altBilgiSutunlari } from "./gezinti";
 import "../styles/genel.css";
+import "../styles/alt-bilgi.css";
 
 interface Props extends SayfaOzellikleri {
   dil: Dil;
@@ -55,11 +56,11 @@ const fontlar = [serifYolu, serifTurkceYolu, serifKalinYolu, sansYolu, sansTurkc
     <a class="as-atla" href="#icerik">{t.atla}</a>
     <slot name="ust" />
     <main id="icerik" tabindex="-1"><slot /></main>
-    <p class="kagit-adresi">{site.alanAdi}{Astro.url.pathname} · {eposta}</p>
     <AltBilgi
       ad={t.altBilgi.etiket}
       telif={`© ${new Date().getFullYear()} ${site.marka}`}
       sutunlar={altBilgiSutunlari(dil, cizelgeAcik)}
+      baski={{ adres: `${site.alanAdi}${Astro.url.pathname}`, eposta }}
     >
       <TemaDugmesi slot="tema" />
       <Fragment slot="imza">
