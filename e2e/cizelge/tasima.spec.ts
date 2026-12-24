@@ -310,6 +310,8 @@ for (const [width, height] of [
     test("basılı tutup sürükleyince hedef parmağın altındaki gözdür ve boyanır", async ({
       page,
     }) => {
+      // "Programı diz"den sonraki yumuşak kaydırma ölçü alınırken sürmesin: iki gözün yeri aynı andan olsun.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await dizilmis(page);
       await goz(page, "A", SALI, 0).evaluate((e) =>
         e.scrollIntoView({ block: "center", behavior: "instant" }),

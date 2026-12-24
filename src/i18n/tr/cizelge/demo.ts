@@ -215,7 +215,7 @@ const site = {
     { tur: "gunluk", kim: "", metin: "Bir sınıf aynı dersten günde en çok 2 saat görür." },
   ],
   hepZaman: "Bir öğretmen aynı saatte iki sınıfa konmaz; bu kural hep geçerlidir.",
-  kisaltmalar: `Kartta üstte öğretmenin soyadı, altta dersin kısaltması yazar: ${Object.entries(
+  kisaltmalar: `Kartta üstte öğretmenin soyadı, altta dersin kısaltması yazar. Kısaltmalar: ${Object.entries(
     kisaltmalar,
   )
     .map(([ad, kisa]) => `${kisa} ${ad}`)

@@ -215,6 +215,11 @@
     display: none;
   }
 
+  /* Bildirimin altında kalan üstteki "Geri al" yarım görünen bir hedef olmasın (bildirimin kendi "Geri al"ı var). */
+  .cz:has(.cz-bildirim:not([hidden])) .cz-geri {
+    visibility: hidden;
+  }
+
   .cz-bildirim > p {
     grid-area: 1 / 1 / 3;
   }

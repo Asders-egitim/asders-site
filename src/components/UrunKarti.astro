@@ -60,7 +60,8 @@ const s = ceviri(dil).ana.urunler;
     font-size: var(--as-boy-5);
   }
 
-  @media (min-width: 60rem) {
+  /* 1024'te kart dardır: iki sütun düğmenin adını iki satıra kırardı. */
+  @media (min-width: 75rem) {
     .urun {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
