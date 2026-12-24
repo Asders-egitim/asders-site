@@ -64,9 +64,9 @@
 /* Alçak bilgisayar penceresi (1366×768, 1280×720): yazı küçülmez, satırlar ve ayak kısalır. */
 @media (min-width: 64rem) and (max-height: 51.99rem) {
   .ilk {
-    --on-boy: 28.25rem;
+    --on-boy: 28rem;
     --satir: 3.25rem;
-    --sarkma: 5.625rem;
+    --sarkma: 5.875rem;
     --alt-boy: 7.5rem;
     --telefon-satir: 2.875rem;
   }

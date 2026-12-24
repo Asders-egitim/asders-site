@@ -84,8 +84,12 @@ section.ana-bolum.as-bolum {
 
 @media (max-width: 43.99rem) {
   .ana-bolum .uc-es {
-    gap: var(--as-bosluk-4);
+    gap: 1.25rem;
     margin-block-start: var(--as-bosluk-4);
+  }
+
+  .ana-bolum .ana-kagitlar > li > h3 {
+    margin-block-end: var(--as-bosluk-2);
   }
 
   .ana-bolum .bes-yedi {

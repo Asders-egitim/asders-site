@@ -3,7 +3,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
 const SORULAR = [
-  "Okulda da kullanılır mı?",
+  "Öğretmenin günü değişti, baştan mı dizeceğim?",
   "Bütün dersler kendiliğinden dizilir mi?",
   "Deneme nasıl işliyor?",
   "Lisans kaç para, nasıl ödenir?",
@@ -55,6 +55,27 @@ test.describe("geniş ekran", () => {
       expect(boy - (dugme?.y ?? boy) - (dugme?.height ?? 0)).toBeGreaterThanOrEqual(24);
     });
   }
+
+  test("deneme ve ücret ilk düğmenin altında, kutu açmadan görünür", async ({ page }) => {
+    await page.goto("/tr/cizelge/");
+    const satir = page.locator(".ilk").getByText("7 gün deneyin; sonrası ücretli lisans.");
+    await expect(satir).toBeInViewport({ ratio: 1 });
+    const [dugme, k] = [
+      await page.locator(".ilk .ana-fare .as-dugme").boundingBox(),
+      await satir.boundingBox(),
+    ];
+    expect(k?.y ?? 0).toBeGreaterThan((dugme?.y ?? 0) + (dugme?.height ?? 0));
+    // İkisi de ortadadır ve yan cihazların arasındadır.
+    const [tablet, telefon] = [
+      await page.locator(".kucuk--tablet").boundingBox(),
+      await page.locator(".kucuk--telefon").boundingBox(),
+    ];
+    for (const o of [dugme, k]) {
+      expect((o?.x ?? 0) + (o?.width ?? 0) / 2).toBeCloseTo(1366 / 2, 0);
+      expect(o?.x ?? 0).toBeGreaterThan((tablet?.x ?? 0) + (tablet?.width ?? 0));
+      expect((o?.x ?? 0) + (o?.width ?? 0)).toBeLessThan(telefon?.x ?? 0);
+    }
+  });
 
   test("neyi yapmaz tek cümledir; bağlantısı Yardım'ın kurum konusunu açar", async ({ page }) => {
     await page.goto("/tr/cizelge/");
@@ -146,6 +167,13 @@ for (const [width, height] of [
       await expect(page.locator(".cz-serit")).toBeInViewport({ ratio: 1 });
     });
 
+    test("telefonda bilgisayar için yapıldığı düğmenin üstünde yazar", async ({ page }) => {
+      await page.goto("/tr/cizelge/");
+      await expect(
+        page.locator(".ilk").getByText("Çizelge bilgisayar ekranı için yapıldı."),
+      ).toBeVisible();
+    });
+
     test("paylaşım penceresi yoksa üç yol ve elle yazılacak adres görünür", async ({ page }) => {
       await page.addInitScript(() => {
         Object.defineProperty(navigator, "share", { get: () => undefined });
@@ -207,6 +235,6 @@ test.describe("JS kapalı", () => {
     await page.goto("/tr/cizelge/");
     await expect(acan(page).first()).toBeVisible();
     await page.locator(".as-sss summary").first().click();
-    await expect(page.locator(".as-sss details").first().locator("p")).toBeVisible();
+    await expect(page.locator(".as-sss details").first().locator("p").first()).toBeVisible();
   });
 });

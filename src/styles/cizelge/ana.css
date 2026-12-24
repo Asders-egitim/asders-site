@@ -30,8 +30,7 @@
 
 /* İlk düğmenin altındaki tek satır. */
 .ana-deneme {
-  flex: 1 1 100%;
-  max-width: none;
+  max-width: 40rem;
   margin: var(--as-bosluk-2) 0 0;
   line-height: 1.35;
   text-align: center;
@@ -39,6 +38,8 @@
 
 /* Sahnenin altında gönderme kutusu da ortadadır. */
 .ilk__eylem .ana-dokunma {
+  flex: none;
+  width: 100%;
   align-items: center;
   gap: var(--as-bosluk-2);
   text-align: center;

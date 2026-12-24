@@ -47,9 +47,11 @@ export const dizme: YardimBolumu = {
     },
     {
       kimlik: "ogretmen-degisti",
-      soru: "Bir öğretmen ayrıldı ya da günü değişti, baştan mı dizeceğim?",
+      soru: "Öğretmenin günü değişti, baştan mı dizeceğim?",
+      ara: "öğretmen ayrıldı değişti gitti yeni öğretmen geldi günü değişti baştan",
       yanit: [
-        "Hayır. Dersi yeni öğretmene aktarın: ona uyan saatler yerinde kalır, uymayanlar dizilmeyen derslere döner. Yalnız gün değiştiyse “Müsaitlik” tablosunda yeni kapalı saatleri işaretleyip “Başka saate diz” düğmesine basın: Çizelge yalnız o saatlerde kalan dersleri açık ve boş saatlere taşır. Sabit dersler, elle koyduklarınız da, yerinde kalır.",
+        "Hayır. “Müsaitlik” tablosunda yeni kapalı saatleri işaretleyip “Başka saate diz” düğmesine basın: Çizelge yalnız o saatlerde kalan dersleri açık ve boş saatlere taşır. Sabit dersler, elle koyduklarınız da, yerinde kalır.",
+        "Öğretmen ayrıldıysa dersi yeni öğretmene aktarın: ona uyan saatler yerinde kalır, uymayanlar dizilmeyen derslere döner.",
       ],
       baglanti: {
         ad: "Öğretmen değişince ders programı nasıl düzeltilir?",

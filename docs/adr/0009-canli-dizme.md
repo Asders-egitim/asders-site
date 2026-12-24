@@ -37,15 +37,23 @@ haftası. Çizilmeyen her düğmenin sözü `gercek.json`'dan düştü.
 
 - **"Programı diz" hep basılabilir ve sormaz.** Uygulama dizili programı "Baştan diz…" ile, sorarak yeniden dizer. Sahnede
   kaybedilecek bir şey yoktur; düğme dizmenin kendisini gösterir ve haftayı başa döndürür.
+- **Dizme izlenir ve sonucu söylenir.** Dersler 1,4 saniyede tek tek oturur, şeritte "Diziliyor…" yazar. Elle taşınan ders
+  eski yerine döndüyse uygulamanın sözü "Hafta baştan dizildi." durum yerinde 8 saniye durur ve "Geri al" belirginleşir.
+- **"Yeşil saate basın. ⇄ işaretli dersle yer değişir."** Uygulama saatleri sayar ve sarı işaretleri öğretmenin baş
+  harfleriyle açıklar ("EA, KA: yer değişir"); kartlarda soyad yazdığı için ziyaretçi eşleyemedi. Boş sarı saatte de harf
+  yerine ⇄ durur. Ekran okuyucu ayrıca uygun saatleri tam adlarıyla duyar.
+- **Konamayan dolu kart ✕ taşır:** uygulamada yalnız kenar rengiyle ayrılır.
+- **"Geri al" gün oklarından öncedir:** telefonda durum sözünün yanına sığar, ızgaradan geriye giden odak ilk "Vazgeç"i bulur.
 - **Sabitleme yok.** Uygulama elle konan dersi sabitler ve bildirir. Sahnede aynı ders hemen yeniden taşınabilir; çekirdeğin
-  sabitleme kuralı durur, DOM kenarı kaldırır. Bildirim de yoktur: "Geri al" şerittedir.
+  sabitleme kuralı durur, DOM kenarı kaldırır. Taşımanın bildirimi de yoktur: "Geri al" şerittedir.
 - **Haftadan çıkma yok.** Uygulama yer değiştiremeyen dersin yerini "Çıkar ve buraya koy" ile verir (sarı); sahne o saati
   kırmızı gösterir ve nedenini yazar.
 - **Hiçbir söz kesilmez.** Uygulama uzun nedeni "…" ile keser; sahne kısa nedeni bütünüyle yazar.
 - **Öbür sınıfların satırları** ders eldeyken uygulamadakinden az solar: yazı okunur kalır.
 - Uygulama öğretmenin başka sınıftaki dersini de yer değiştirmeyi dener; sahne öğretmenin o sınıfta olduğunu yazar.
 - **Öğretmenin haftası** uygulamanın kişi sayfasındaki tablodan sadeleştirildi: gün başına renkli dersler, kapalı gün taralı.
-- Başlıkta saat yalnız derslerin başladığı sütunlarda yazar (1, 3, 5): 16 pikselden küçülmeden yan yana sığsın.
+- Başlıkta saat yalnız derslerin başladığı sütunlarda (1, 3, 5) ve yanındaki çizgiye değmeden sığdığı ende yazar: 16
+  pikselden küçülmez.
 
 ### Uygulama değişince
 
@@ -87,7 +95,7 @@ haftası. Çizilmeyen her düğmenin sözü `gercek.json`'dan düştü.
 
 ### Davranış
 
-- Kendiliğinden oynamaz. Ziyaretçinin yaptığı iş görünür geçişle olur: dersler bir saniyede sırayla oturur, taşınan ders
+- Kendiliğinden oynamaz. Ziyaretçinin yaptığı iş görünür geçişle olur: dersler 1,4 saniyede sırayla oturur, taşınan ders
   yeni yerine kayar, öbür cihazlarda bir kez parlar. "Hareketi azalt"ta hepsi anlıktır.
 - Üç eşdeğer yol: sürükleme (fare 12 px ve gözden çıkınca; parmak 350 ms basılı tutuş), tıkla-seç hedefe
   tıkla-bırak (WCAG 2.5.7), klavye (T/Enter/Boşluk, Esc, Ctrl+Z; ← → saat, ↑ ↓ sınıf, ders eldeyken ↑ ↓ gün ve Ctrl+← → uygun saat, PageUp/PageDown gün).
@@ -97,8 +105,8 @@ haftası. Çizilmeyen her düğmenin sözü `gercek.json`'dan düştü.
   şeritte 8 sn durur (uygulamadaki gibi).
   Neden şeritte yazar.
 - Dokunarak sürüklerken hedef parmağın altındaki gözdür; kart parmağın üstünde süzülür.
-- Ekran okuyucuya tek `role="status"` konuşur: fareyle gezerken susar, klavyede reddin nedenini, sonunda
-  sonucu söyler. Aynı cümle yeniden söylenecekse yeniden yazılır. Durum yeri canlı bölge değildir.
+- Ekran okuyucuya tek `role="status"` konuşur: gezerken susar (klavyede nedeni odaklanan gözün adı taşır), ders
+  alınınca uygun saatleri, sonunda sonucu söyler. Aynı cümle yeniden söylenecekse yeniden yazılır. Durum yeri canlı bölge değildir.
 - Şeridin yeri baştan ayrılıdır: ders ele alınınca ya da neden yazınca düzen oynamaz.
 - Örnek hiçbir şeyi saklamaz ve göndermez (davetteki "hiçbir şey kaydedilmez" buna dayanır).
 

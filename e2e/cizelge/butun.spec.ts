@@ -54,28 +54,36 @@ for (const width of [390, 360]) {
   });
 }
 
-test("kapalı kutular: Özellikler'de yalnız Ayrıntılar, hepsi kapalı gelir, yazdırırken açılır ve geri kapanır", async ({
+test("kapalı kutular: Özellikler'de yedi Ayrıntılar, Daha fazlası ve on konusu; hepsi kapalı gelir, yazdırırken açılır ve geri kapanır", async ({
   page,
 }) => {
   await page.goto("/tr/cizelge/ozellikler/");
   const kutular = page.locator("main details");
   const kapali = page.locator("main details:not([open])");
-  await expect(kutular).toHaveCount(17);
-  await expect(kapali).toHaveCount(17);
+  await expect(kutular).toHaveCount(18);
+  await expect(kapali).toHaveCount(18);
   // Metin DOM'dadır: sayfa içi arama bulur.
   await expect(page.locator("#kurallar details")).toContainText("her zaman uyduğu sekiz kural");
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
   await expect(kapali).toHaveCount(0);
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
-  await expect(kapali).toHaveCount(17);
+  await expect(kapali).toHaveCount(18);
   await page.locator("#kurallar summary").click();
   await expect(
     page.locator("#kurallar").getByText("Bir öğretmen aynı saatte iki sınıfta olmaz."),
   ).toBeVisible();
 });
 
-test("çapa kapalı konuyu açar: İndir, Lisans, Yardım ve Yenilikler", async ({ page }) => {
-  for (const adres of ["indir/#yedek", "lisans/#subeler", "yardim/#uyar-mi", "yenilikler/#5-0"]) {
+test("çapa kapalı konuyu ve onu saran bölümü açar: Özellikler, İndir, Lisans, Yardım, Yenilikler", async ({
+  page,
+}) => {
+  for (const adres of [
+    "ozellikler/#excel",
+    "indir/#yedek",
+    "lisans/#subeler",
+    "yardim/#uyar-mi",
+    "yenilikler/#5-0",
+  ]) {
     await page.goto(`/tr/cizelge/${adres}`);
     const konu = page.locator(`[id="${adres.split("#")[1]}"]`);
     await expect(konu, adres).toBeVisible();

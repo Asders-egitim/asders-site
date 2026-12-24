@@ -75,7 +75,17 @@ main .as-sayfa-basi:has(.konular, .rehber-listesi) {
 .ozellikler {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
+  gap: 2.5rem;
+}
+
+@media (min-width: 60rem) {
+  .ozellikler {
+    gap: 1.25rem;
+  }
+}
+
+.as-sayfa-basi .bes-yedi:has(.ozellikler__yapmaz) {
+  row-gap: var(--as-bosluk-2);
 }
 
 /* Sayfanın başı tek satırdır: solda ad, sağda neyi yapmadığı; ardından doğrudan görüntüler gelir. */
@@ -120,6 +130,10 @@ main .as-sayfa-basi:has(.ozellikler__yapmaz) {
 
 .ozellikler > .ozellikler__daha > summary {
   font-size: var(--as-boy-5);
+}
+
+.ozellikler__daha h3 {
+  margin-block-start: var(--as-bosluk-3);
 }
 
 .ozellikler__daha > .konular {
