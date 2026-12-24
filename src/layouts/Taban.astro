@@ -15,8 +15,8 @@ import Kabuk from "./Kabuk.astro";
 
 interface Props extends SayfaOzellikleri {
   dil: Dil;
-  /** Alt bilgide marka cümlesi yazmaz (ana sayfada başlık odur). */
-  imzasiz?: boolean;
+  /** Ana sayfa: tek satırlık alt bilgi (components/SadeAltBilgi.astro). */
+  sade?: boolean;
 }
 
 const { dil, ...seo } = Astro.props;

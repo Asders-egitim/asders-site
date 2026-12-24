@@ -4,8 +4,8 @@ export const cerceve = {
   dilAdi: "Türkçe",
   atla: "İçeriğe geç",
   anaSayfaBagi: "ana sayfa",
-  /** Görünüm düğmeleri: üst bilgide simge (adı `koyu`), alt bilgide iki yazılı düğme. */
-  tema: { ad: "Sayfanın rengi", acik: "Açık renk", koyu: "Koyu renk" },
+  /** Görünüm düğmesi yalnız simgedir (üst bilgi); bu, ekran okuyucudaki adıdır. */
+  tema: { koyu: "Koyu renk" },
   /** Dil bağlantılarının ekran okuyucudaki adı: üstte ve altta. */
   dilSecimi: { ust: "Dil", alt: "Dil seçimi" },
   gezinti: {

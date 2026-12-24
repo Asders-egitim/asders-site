@@ -83,8 +83,9 @@ for (const width of [1366, 1536, 1920]) {
       await page.evaluate(() => document.fonts.ready);
       const { sapan, sayi } = await olc(page);
       expect(sapan, yol).toEqual([]);
-      // Alt bilgi ve en az bir içerik kabı ölçülmüş olmalı.
-      expect(sayi, yol).toBeGreaterThanOrEqual(2);
+      // Alt bilgi ve en az bir içerik kabı ölçülmüş olmalı; ana sayfanın sade alt bilgisi sütunsuzdur (ADR 0016).
+      const anaSayfa = /^\/(tr|en|de)\/$/.test(yol);
+      expect(sayi, yol).toBeGreaterThanOrEqual(anaSayfa ? 1 : 2);
     }
   });
 }

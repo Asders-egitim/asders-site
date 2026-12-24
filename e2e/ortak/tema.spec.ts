@@ -42,9 +42,9 @@ test.describe("makine koyu isterken", () => {
     await page.goto("/tr/");
     await expect(kok(page)).not.toHaveAttribute("data-tema", "koyu");
     const acikZemin = await renk(page, "body > header .as-ustbilgi", "backgroundColor");
-    // Üstte yalnız simge: adı sabit, durumu `aria-pressed`. Altta yazılı ikili; ikisi eşzamanlıdır.
+    // Tek düğme, üstte ve yalnız simge: adı sabit, durumu `aria-pressed`. Alt bilgide yazılı ikili yoktur.
     const ust = page.locator("body > header").getByRole("button", { name: "Koyu renk" });
-    const alt = page.locator("body > footer [data-tema-dugmesi]");
+    await expect(page.locator("[data-tema-dugmesi]")).toHaveCount(0);
     await expect(ust).toHaveCount(1);
     await expect(ust).toHaveText("");
     await expect(ust).toHaveAttribute("title", "Koyu renk");
@@ -52,10 +52,6 @@ test.describe("makine koyu isterken", () => {
     await ust.click();
     await expect(kok(page)).toHaveAttribute("data-tema", "koyu");
     await expect(ust).toHaveAttribute("aria-pressed", "true");
-    await expect(alt.getByRole("button", { name: "Koyu renk" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
     await expect
       .poll(() => renk(page, "body > header .as-ustbilgi", "backgroundColor"))
       .not.toBe(acikZemin);
@@ -67,7 +63,7 @@ test.describe("makine koyu isterken", () => {
     await expect(kok(page)).toHaveAttribute("data-tema", "koyu");
     await page.goto("/tr/iletisim/");
     await expect(kok(page)).toHaveAttribute("data-tema", "koyu");
-    await alt.getByRole("button", { name: "Açık renk" }).click();
+    await ust.click();
     await expect(ust).toHaveAttribute("aria-pressed", "false");
     await page.reload();
     await expect(kok(page)).not.toHaveAttribute("data-tema", "koyu");
@@ -102,13 +98,11 @@ test.describe("telefon", () => {
 test.describe("betik kapalı", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 1366, height: 768 } });
 
-  test("tema düğmeleri hiç görünmez", async ({ page }) => {
+  test("tema düğmesi hiç görünmez", async ({ page }) => {
     await page.goto("/tr/");
-    const dugmeler = page.locator("[data-tema-dugmesi], [data-tema-cevir]");
-    await expect(dugmeler).toHaveCount(2);
-    for (const kutu of await dugmeler.all()) {
-      await expect(kutu).toBeHidden();
-    }
+    const dugme = page.locator("[data-tema-dugmesi], [data-tema-cevir]");
+    await expect(dugme).toHaveCount(1);
+    await expect(dugme).toBeHidden();
   });
 });
 

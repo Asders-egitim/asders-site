@@ -5,7 +5,7 @@ export const cerceve: Sozler["cerceve"] = {
   dilAdi: "English",
   atla: "Skip to content",
   anaSayfaBagi: "home page",
-  tema: { ad: "Page colours", acik: "Light mode", koyu: "Dark mode" },
+  tema: { koyu: "Dark mode" },
   dilSecimi: { ust: "Language", alt: "Choose a language" },
   gezinti: {
     etiket: "Main navigation",

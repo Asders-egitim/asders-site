@@ -11,7 +11,7 @@ export const mesajNereye: Bolum = {
 };
 
 export const gorunumSecimi =
-  "Your choice of “Light mode” or “Dark mode” is stored only in your browser; it is not a cookie and does not reach us.";
+  "Your choice of light or dark mode is stored only in your browser; it is not a cookie and does not reach us.";
 export const silme: Bolum = {
   baslik: "Seeing, correcting or deleting your information",
   metin:

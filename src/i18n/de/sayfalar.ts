@@ -12,7 +12,7 @@ export const mesajNereye: Bolum = {
 };
 
 export const gorunumSecimi =
-  "Ihre Auswahl („Hell“ oder „Dunkel“) wird nur in Ihrem Browser gespeichert; sie ist kein Cookie und erreicht uns nicht.";
+  "Ihre Auswahl (helle oder dunkle Darstellung) wird nur in Ihrem Browser gespeichert; sie ist kein Cookie und erreicht uns nicht.";
 export const silme: Bolum = {
   baslik: "Auskunft, Korrektur, Löschung",
   metin:

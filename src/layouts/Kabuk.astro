@@ -1,10 +1,9 @@
 ---
 // Ortak kabuk: <head> (yazı ön yüklemesi, simgeler, Seo), atlama bağlantısı, içerik ve tek alt bilgi.
 // ASDers sayfaları (Taban) ve ürün sayfaları (CizelgeTaban) bunu sarar; her sarmal kendi stilini ve üst
-// bilgisini verir. Koyu görünüm: erken betik burada, düğmeyi üst bilgiye sarmallar koyar.
+// bilgisini verir. Koyu görünüm: erken betik burada, simge düğmesini üst bilgiye sarmallar koyar.
 // Satır içi script/stil yoktur (CSP).
 import AltBilgi from "@asders/tarz/astro/AltBilgi.astro";
-import TemaDugmesi from "@asders/tarz/astro/TemaDugmesi.astro";
 import temaErken from "@asders/tarz/js/tema-erken.js?url";
 import sansYolu from "@asders/tarz/yazi/ibm-plex-sans-latin-wght-normal.woff2?url";
 import sansTurkceYolu from "@asders/tarz/yazi/ibm-plex-sans-turkce-wght-normal.woff2?url";
@@ -12,6 +11,7 @@ import serifYolu from "@asders/tarz/yazi/ibm-plex-serif-latin-500-normal.woff2?u
 import serifKalinYolu from "@asders/tarz/yazi/ibm-plex-serif-latin-600-normal.woff2?url";
 import serifTurkceYolu from "@asders/tarz/yazi/ibm-plex-serif-turkce-500-normal.woff2?url";
 import type { ImageMetadata } from "astro";
+import SadeAltBilgi from "../components/SadeAltBilgi.astro";
 import Seo from "../components/Seo.astro";
 import { ceviri, urunSozleri } from "../i18n";
 import type { SayfaOzellikleri } from "../lib/seo";
@@ -27,15 +27,18 @@ interface Props extends SayfaOzellikleri {
   paylasim?: { gorsel: ImageMetadata; alt: string };
   /** Ürün sayfası: alt bilgiye eski ad satırı eklenir. */
   urun?: boolean;
-  /** Alt bilgide marka cümlesi yazmaz (ana sayfada başlık odur). */
-  imzasiz?: boolean;
+  /** Ana sayfa: tek satırlık alt bilgi (components/SadeAltBilgi.astro). */
+  sade?: boolean;
   /** Geniş ekranda kap genişler (styles/asders.css). */
   genis?: boolean;
 }
 
-const { dil, urun = false, imzasiz = false, genis = false, ...seo } = Astro.props;
+const { dil, urun = false, sade = false, genis = false, ...seo } = Astro.props;
 const t = ceviri(dil);
 // Üst bilgideki "ASDers" adı serif 600'dür ve her sayfada görünür.
+const telif = `© ${new Date().getFullYear()} ${site.marka}`;
+const baski = { adres: `${site.alanAdi}${Astro.url.pathname}`, eposta };
+const diller = dilBaglari(dil, seo.yol, seo.diller);
 const fontlar = [serifYolu, serifTurkceYolu, serifKalinYolu, sansYolu, sansTurkceYolu];
 ---
 <!doctype html>
@@ -55,24 +58,22 @@ const fontlar = [serifYolu, serifTurkceYolu, serifKalinYolu, sansYolu, sansTurkc
     <slot name="head" />
     <Seo dil={dil} {...seo} />
   </head>
-  <body class:list={{ genis, imzasiz }}>
+  <body class:list={{ genis }}>
     <a class="as-atla" href="#icerik">{t.atla}</a>
     <slot name="ust" />
     <main id="icerik" tabindex="-1"><slot /></main>
-    <AltBilgi
-      ad={t.altBilgi.etiket}
-      telif={`© ${new Date().getFullYear()} ${site.marka}`}
-      sutunlar={altBilgiSutunlari(dil, urunAcik(dil))}
-      baski={{ adres: `${site.alanAdi}${Astro.url.pathname}`, eposta }}
-      diller={dilBaglari(dil, seo.yol, seo.diller)}
-      dillerAdi={t.dilSecimi.alt}
-    >
-      <TemaDugmesi slot="tema" {...t.tema} />
-      <Fragment slot="imza">
-        {!imzasiz && t.altBilgi.imza}
-        {urun && <span class="imza-satiri">{urunSozleri(dil).eskiAd}</span>}
-      </Fragment>
-    </AltBilgi>
+    {
+      sade ? (
+        <SadeAltBilgi dil={dil} telif={telif} baski={baski} diller={diller} />
+      ) : (
+        <AltBilgi ad={t.altBilgi.etiket} telif={telif} sutunlar={altBilgiSutunlari(dil, urunAcik(dil))} baski={baski} diller={diller} dillerAdi={t.dilSecimi.alt}>
+          <Fragment slot="imza">
+            {t.altBilgi.imza}
+            {urun && <span class="imza-satiri">{urunSozleri(dil).eskiAd}</span>}
+          </Fragment>
+        </AltBilgi>
+      )
+    }
   </body>
 </html>
 

@@ -22,13 +22,13 @@
 /* Geniş ekranda sayfanın on iki sütunu (genel.css): ürünler 1-5, ASDers 6-8, e-posta 9-12; ikinci sütun sayfanın
    ikinci sütunuyla aynı çizgidedir. */
 @media (min-width: 60rem) {
-  .as-altbilgi > .as-sayfa {
+  .as-altbilgi > .as-sayfa:not(.sade) {
     display: grid;
     grid-template-columns: var(--iz);
     column-gap: var(--as-bosluk-7);
   }
 
-  .as-altbilgi > .as-sayfa > * {
+  .as-altbilgi > .as-sayfa:not(.sade) > * {
     grid-column: 1 / -1;
   }
 
@@ -65,13 +65,9 @@
   }
 }
 
-/* Ana sayfada marka cümlesini başlık yazar: alt bilgide yalnız telif kalır. */
-.imzasiz .as-imza > :first-child {
-  display: none;
-}
-
-.imzasiz .as-altbilgi .as-imza > :last-child {
-  grid-column: 1 / -1;
+/* Dil adları sütunların altında tek satır; üst boşluğu sütunlarınki kadardır. */
+.as-altbilgi .as-altbilgi__ic {
+  padding-block-end: var(--as-bosluk-5);
 }
 
 /* Telefonda: ürün ve ASDers yan yana, e-posta altlarında boydan boya. */
