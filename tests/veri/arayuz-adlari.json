@@ -7,7 +7,7 @@
       "Blöcke von 2–3 Stunden dürfen nicht über die Mittagspause gehen"
     ],
     "A3 yatay": ["A3 landscape", "A3 quer"],
-    "Açık": ["Open", "Offen"],
+    "Açık renk": ["Light", "Hell"],
     "Aklımda ya da kâğıtta": ["In my head or on paper", "Im Kopf oder auf Papier"],
     "Ara ve yap": ["Search and do", "Suchen und ausführen"],
     "Atölye": ["Workshop", "Werkstatt"],
@@ -149,7 +149,7 @@
     "Silinenler": ["Deleted", "Gelöschte"],
     "Siyah beyaz": ["Black and white", "Schwarzweiß"],
     "Sonra devam et": ["Continue later", "Später weitermachen"],
-    "Soru çözüm saati": ["Help period", "Übungsstunde"],
+    "Soru çözüm saati": ["Study period", "Übungsstunde"],
     "Soru çözüm saatleri…": ["Study periods…", "Übungsstunden…"],
     "Spor salonu": ["Sports hall", "Sporthalle"],
     "Şart": ["Required", "Pflicht"],

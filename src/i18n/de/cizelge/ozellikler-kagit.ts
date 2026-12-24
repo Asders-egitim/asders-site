@@ -145,7 +145,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ["Wie viel passt", basimOlcusu],
       [
         "Ansicht",
-        "Es gibt vier Ansichten: „Klassisch“, „Schlicht“, „Wand“ und „Karten“. Die Farbe ist „Voll“, „Offen“ oder „Schwarzweiß“. Leere Tage und Stunden lassen sich ausblenden.",
+        "Es gibt vier Ansichten: „Klassisch“, „Schlicht“, „Wand“ und „Karten“. Die Farbe ist „Voll“, „Hell“ oder „Schwarzweiß“. Leere Tage und Stunden lassen sich ausblenden.",
       ],
       [
         "Kopf und Fuß des Blatts",

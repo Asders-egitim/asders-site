@@ -144,7 +144,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ["Ne kadarı sığar", basimOlcusu],
       [
         "Görünüm",
-        "Dört görünüm vardır: “Klasik”, “Sade”, “Duvar”, “Kart”. Renk “Dolu”, “Açık” ya da “Siyah beyaz” olur. Boş gün ve saatleri gizleyebilirsiniz.",
+        "Dört görünüm vardır: “Klasik”, “Sade”, “Duvar”, “Kart”. Renk “Dolu”, “Açık renk” ya da “Siyah beyaz” olur. Boş gün ve saatleri gizleyebilirsiniz.",
       ],
       [
         "Kâğıdın başı ve altı",

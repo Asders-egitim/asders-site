@@ -161,7 +161,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
           "A class never has two lessons in the same period.",
           "Two lessons never go in the same room in the same period. This is not checked if the class’s room and the lesson’s place are blank and there is no room limit.",
           "No lesson goes in a closed period of a teacher, class, room or lesson.",
-          "No lesson goes in a teacher’s “Help period”.",
+          "No lesson goes in a teacher’s “Study period”.",
           "Two lessons marked “Not on the same day” never fall on one day.",
           "A lesson of two or three hours runs back to back on one day; a lesson of 5 hours a week can be split 2+2+1.",
           "A lesson you have pinned does not move.",
