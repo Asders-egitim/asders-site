@@ -53,8 +53,11 @@ test.describe("geniş ekran", () => {
     await page.goto("/tr/cizelge/");
     const satir = page.locator("[data-guven]");
     await expect(satir).toHaveText(
-      "7 gün deneyin; hesap ve kart gerekmez. Sonrası yıllık, ücretli lisans. Fiyat ve lisans",
+      "Uygulama bu pencerede açılır; kendi bilgilerinizi girmedikçe 7 gün başlamaz. Sonrası yıllık, ücretli lisans. Fiyat ve lisans",
+      { useInnerText: true },
     );
+    // Aynı eylem ilk ekranda bir kez durur.
+    await expect(page.locator("header .as-ustbilgi__eylem")).toBeHidden();
     await expect(satir.getByRole("link")).toHaveAttribute("href", "/tr/cizelge/lisans/");
     const kutular = page.locator(".ozet-kutular > li");
     await expect(kutular).toHaveCount(3);

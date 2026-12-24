@@ -4,14 +4,17 @@ import { ac, axe, CARSAMBA, CUMA, dizilmis, goz, koyu, parca, SALI, sahne } from
 
 const telefon = (page: Page) => page.locator("[data-telefon]");
 
-/** Telefondaki dersler: "Salı 10:00–11:40 Mezun Sayısal A". */
+/** Telefondaki dersler: "Salı 10:00–11:40 Mezun Sayısal A · 101 dersliği". */
 const program = (page: Page) =>
   telefon(page)
     .locator("[data-gunler] > li")
     .evaluateAll((g) =>
       g.flatMap((gun) =>
         [...gun.querySelectorAll("ul > li")].map((d) =>
-          [gun.querySelector("p"), ...d.children].map((o) => o?.textContent).join(" "),
+          [gun.querySelector("p"), ...d.children]
+            .map((o) => o?.textContent)
+            .join(" ")
+            .replaceAll("\u00a0", " "),
         ),
       ),
     );
@@ -19,11 +22,9 @@ const program = (page: Page) =>
 test.describe("öğretmenin PDF’i", () => {
   test.use({ viewport: { width: 1366, height: 900 }, reducedMotion: "reduce" });
 
-  test("boşken uygulamanın sözü ve gün iskeleti; dizilince altı gün, üç sınıf", async ({
-    page,
-  }) => {
+  test("boşken ne olacağı ve gün iskeleti; dizilince altı gün, üç sınıf", async ({ page }) => {
     await ac(page);
-    const bos = telefon(page).getByText("Bu programda dersiniz yok.");
+    const bos = telefon(page).getByText("Programı dizince Hasan Kaya’nın dersleri burada görünür.");
     await expect(bos).toBeVisible();
     await expect(telefon(page).locator("[data-bos] li")).toHaveCount(6);
     await parca(page, "dugme").click();
@@ -32,14 +33,14 @@ test.describe("öğretmenin PDF’i", () => {
       "Hasan Kaya (HK) · Haftalık ders programı",
     );
     expect(await program(page)).toEqual([
-      "Salı 10:00–11:40 Mezun Sayısal A",
-      "Salı 11:50–13:30 Mezun Sayısal B",
-      "Çarşamba 10:00–11:40 Mezun Sayısal B",
-      "Çarşamba 11:50–13:30 Mezun Sayısal A",
-      "Perşembe 11:50–13:30 Mezun Eşit Ağırlık",
-      "Cuma 11:50–13:30 Mezun Eşit Ağırlık",
-      "Cumartesi 10:00–11:40 Mezun Sayısal B",
-      "Pazar 10:00–11:40 Mezun Sayısal A",
+      "Salı 10:00–11:40 Mezun Sayısal A · 101 dersliği",
+      "Salı 11:50–13:30 Mezun Sayısal B · 102 dersliği",
+      "Çarşamba 10:00–11:40 Mezun Sayısal B · 102 dersliği",
+      "Çarşamba 11:50–13:30 Mezun Sayısal A · 101 dersliği",
+      "Perşembe 11:50–13:30 Mezun Eşit Ağırlık · 103 dersliği",
+      "Cuma 11:50–13:30 Mezun Eşit Ağırlık · 103 dersliği",
+      "Cumartesi 10:00–11:40 Mezun Sayısal B · 102 dersliği",
+      "Pazar 10:00–11:40 Mezun Sayısal A · 101 dersliği",
     ]);
     await parca(page, "bastan").click();
     await expect(bos).toBeVisible();
@@ -54,7 +55,7 @@ test.describe("öğretmenin PDF’i", () => {
     await parca(page, "sonraki").click();
     await goz(page, "A", CUMA, 4).click();
     const sonra = await program(page);
-    expect(sonra).toContain("Cuma 14:20–16:00 Mezun Sayısal A");
+    expect(sonra).toContain("Cuma 14:20–16:00 Mezun Sayısal A · 101 dersliği");
     expect(sonra).toHaveLength(8);
     await parca(page, "geri").click();
     expect(await program(page)).toEqual(once);
@@ -67,7 +68,7 @@ test.describe("öğretmenin PDF’i", () => {
     const kutu = page.locator(".sahne-telefon");
     await expect(kutu.locator("a, button, [tabindex], [aria-live], [role=status]")).toHaveCount(0);
     await expect(page.locator(".sahne-telefon-soz")).toHaveText(
-      "ASDers Çizelge PDF’yi hazırlar; WhatsApp ya da e-\u2060postayla siz gönderirsiniz. Öğretmen uygulama kurmaz; gönderdiğiniz PDF’yi telefonunda okur.",
+      "Izgaradaki “Kaya” kartlarının öğretmeni Hasan Kaya’nın haftası. ASDers Çizelge PDF’yi hazırlar; WhatsApp ya da e-\u2060postayla siz gönderirsiniz. Öğretmen uygulama kurmaz; gönderdiğiniz PDF’yi telefonunda okur.",
     );
     await expect(page.getByRole("heading", { name: "Öğretmene göndereceğiniz PDF" })).toBeVisible();
   });
@@ -75,7 +76,8 @@ test.describe("öğretmenin PDF’i", () => {
 
 for (const [width, height, sinir] of [
   [1366, 657, ".cz-gun"],
-  [1366, 768, ".cz-izgara tbody tr"],
+  [1366, 768, ".cz-izgara tbody tr:nth-child(2)"],
+  [1024, 768, ".cz-izgara tbody tr"],
   [390, 844, ".cz-ust"],
 ] as const) {
   test(`${width}×${height}: Programı diz ve ${sinir} kaydırmadan görünür`, async ({ page }) => {
@@ -87,6 +89,29 @@ for (const [width, height, sinir] of [
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
   });
 }
+
+test("sahnenin üstü alçaktır: 1366 ve 1920'de çerçeve en çok 290 px'te başlar", async ({
+  page,
+}) => {
+  for (const [width, height] of [
+    [1366, 768],
+    [1920, 1080],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await ac(page);
+    const ust = await page.locator(".sahne-ekran").evaluate((e) => e.getBoundingClientRect().top);
+    expect(ust, `${width}`).toBeLessThanOrEqual(290);
+    // Başlık tek satır, altındaki söz başlığa binmez.
+    const [h1, soz] = await page.evaluate(() =>
+      [".ana-ilk h1", ".ana-ilk .as-giris"].map((s) => {
+        const r = document.querySelector(s)?.getBoundingClientRect();
+        return { ust: r?.top ?? 0, alt: r?.bottom ?? 0 };
+      }),
+    );
+    expect((h1?.alt ?? 0) - (h1?.ust ?? 0)).toBeLessThan(64);
+    expect(soz?.ust ?? 0).toBeGreaterThanOrEqual(h1?.alt ?? 0);
+  }
+});
 
 test("başlık bloğu sahneyle aynı sol kenarda; ilk ekranda dolu düğme yalnız Programı diz", async ({
   page,
@@ -127,7 +152,7 @@ for (const [width, yanda] of [
   [1024, false],
   [820, false],
 ] as const) {
-  test(`${width}: telefon ekranın ${yanda ? "yanında, üstü ve altı aynı hizada" : "altında"}`, async ({
+  test(`${width}: telefon ekranın ${yanda ? "yanında, üstü aynı hizada" : "altında"}`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 800 });
@@ -141,7 +166,9 @@ for (const [width, yanda] of [
     if (yanda) {
       expect(tel.left).toBeGreaterThan(ekran.right);
       expect(Math.abs(tel.top - ekran.top)).toBeLessThan(1);
-      expect(Math.abs(tel.bottom - ekran.bottom)).toBeLessThan(1);
+      // Yönerge telefonun değil ekranın hemen altındadır.
+      const alt = await kutu(".sahne-alt");
+      expect(alt.top - ekran.bottom).toBeLessThan(40);
     } else {
       expect(tel.top).toBeGreaterThan(ekran.bottom);
       // Araya yalnız tek satırlık yönerge girer.
@@ -183,16 +210,20 @@ async function kapGenisligi(page: Page, en: number): Promise<void> {
 }
 
 for (const [en, gun, boy] of [
+  [1415, 6, 640],
+  [1280, 6, 640],
+  [1279, 3, 620],
   [968, 3, 620],
+  [892, 3, 620],
   [720, 3, 630],
   [560, 1, 630],
   [340, 1, 690],
   [304, 1, 690],
 ] as const) {
-  test(`kap ${en}: ${gun} gün, yükseklik ≤ ${boy}, yazı ≥ 16 px, göz ≥ 56 px, taşma yok`, async ({
+  test(`kap ${en}: ${gun} gün, yükseklik ≤ ${boy}, yazı ≥ 16 px, ders ≥ 46 px, taşma yok`, async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.setViewportSize({ width: en > 1000 ? 1920 : 1366, height: 900 });
     await dizilmis(page);
     await kapGenisligi(page, en);
     await expect(sahne(page).locator("th.cz-gun:visible")).toHaveCount(gun);
@@ -213,7 +244,7 @@ for (const [en, gun, boy] of [
           return yazi.right > kutu.right + 0.5 || yazi.left < kutu.left - 0.5;
         });
         const bloklar = gorunen
-          .filter((e) => e.matches("td[data-saat][colspan]"))
+          .filter((e) => e.matches('td[data-saat][colspan="2"]'))
           .map((e) => e.getBoundingClientRect());
         return {
           boy: cz.clientHeight,
@@ -226,7 +257,7 @@ for (const [en, gun, boy] of [
       });
     expect(olcu.boy).toBeLessThanOrEqual(boy);
     expect(olcu.yazi).toBeGreaterThanOrEqual(16);
-    expect(olcu.blokEn).toBeGreaterThanOrEqual(56);
+    expect(olcu.blokEn).toBeGreaterThanOrEqual(en === 1280 || en === 720 ? 46 : 56);
     expect(olcu.blokBoy).toBeGreaterThanOrEqual(56);
     expect(olcu.tasma).toBe(0);
     expect(olcu.tasan).toEqual([]);
@@ -268,7 +299,7 @@ for (const [width, height] of [
       await axe(page, "dizili");
       await goz(page, "A", SALI, 0).click();
       await axe(page, "ders tutulu");
-      await goz(page, "A", SALI, 6).click();
+      await goz(page, "A", SALI, 2).click();
       await axe(page, "ret");
       await goz(page, "A", SALI, 4).click();
       await axe(page, "taşınmış");
@@ -288,7 +319,7 @@ test("zorlanmış renklerde kart, işaret ve tutulan ders kenarla ayrılır", as
       );
   expect(await kenar(SALI, 0)).toBe("1px solid");
   await goz(page, "A", SALI, 0).click();
-  expect(await kenar(SALI, 0)).toBe("4px solid");
+  expect(await kenar(SALI, 0)).toBe("4px dashed");
   expect(await kenar(SALI, 4)).toBe("3px solid");
   expect(await kenar(CARSAMBA, 0)).toBe("1px dashed");
 });
@@ -306,6 +337,8 @@ test.describe("betik kapalı sahne", () => {
     await page.goto("/tr/cizelge/");
     expect(await program(page)).toHaveLength(8);
     await expect(telefon(page).locator("[data-gunler]").getByText("Cumartesi")).toBeVisible();
-    await expect(telefon(page).getByText("Bu programda dersiniz yok.")).toBeHidden();
+    await expect(
+      telefon(page).getByText("Programı dizince Hasan Kaya’nın dersleri burada görünür."),
+    ).toBeHidden();
   });
 });

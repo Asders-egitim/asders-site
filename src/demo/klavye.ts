@@ -138,7 +138,8 @@ function disariyiIzle(sahne: Sahne): void {
       "[data-izgaralar], .cz-gunler, [data-cubuk], [data-bildirim]",
     ) != null;
   sahne.ekran.addEventListener("focusout", (olay) => {
-    if (olay.relatedTarget && !icerde(olay.relatedTarget)) {
+    // Fareyle basınca odak sayfanın kendisine geçebilir; o yolu aşağıdaki tıklama dinler.
+    if (sahne.kip === "klavye" && olay.relatedTarget && !icerde(olay.relatedTarget)) {
       vazgec(sahne);
     }
   });

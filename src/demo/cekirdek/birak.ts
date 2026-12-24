@@ -22,7 +22,8 @@ function takas(kalkmis: Durum, ders: Ders, obur: Ders, inilen: Yer): Birakma {
   const bos = yerlestir(kalkmis, obur.id, null);
   const neden = engelBul(bos, ders.id, yer);
   if (neden) {
-    return { tur: "engel", yer: inilen, neden };
+    // Neden, basılan saatin diliyle söylenir (6. saate basan 5. saati okumasın).
+    return { tur: "engel", yer: inilen, neden: engelBul(bos, ders.id, inilen) ?? neden };
   }
   const konmus = yerlestir(bos, ders.id, yer);
   const oburNeden = ders.yer && engelBul(konmus, obur.id, ders.yer);
@@ -37,8 +38,9 @@ export function birakmaSonucu(durum: Durum, id: string, nereye: Yer): Birakma {
   if (gozdeki(durum, ders.sinif.id, nereye)?.id === id) {
     return { tur: "kendisi", yer: ders.yer ?? nereye };
   }
-  const yer = sigdir(nereye);
   const kalkmis = yerlestir(durum, id, null);
+  // Basılan saatte ders varsa o dersin başı okunur: iki saatlik ders tek kutudur.
+  const yer = gozdeki(kalkmis, ders.sinif.id, nereye)?.yer ?? sigdir(nereye);
   const obur = saatleri(yer)
     .map((saat) => gozdeki(kalkmis, ders.sinif.id, saat))
     .find((d) => d !== undefined);

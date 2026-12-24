@@ -12,9 +12,16 @@ const hafta = (...yerler: [string, number, number][]): Durum =>
 const yer = (gun: number, saat: number): Yer => ({ gun, saat });
 
 describe("engelBul", () => {
-  it("boş haftada olur; günün son saatine iki saat sığmaz", () => {
-    expect(engelBul(ornekHafta, "A-HK-1", yer(0, 0))).toBeNull();
-    expect(engelBul(ornekHafta, "A-HK-1", yer(0, 6))).toEqual({ tur: "sigmaz" });
+  it("boş haftada olur; iki saatlik ders uzun teneffüsü bölmez", () => {
+    for (const saat of [0, 1, 2, 4, 5]) {
+      expect(engelBul(ornekHafta, "A-HK-1", yer(0, saat))).toBeNull();
+    }
+    expect(engelBul(ornekHafta, "A-HK-1", yer(0, 3))).toEqual({ tur: "ara", gun: 0 });
+  });
+
+  it("öğretmenin öbür sınıftaki dersi yalnız bir saat örtüşse de engeldir; çakışan saati söyler", () => {
+    const d = hafta(["B-HK-1", 2, 5]);
+    expect(engelBul(d, "A-HK-1", yer(2, 4))).toMatchObject({ tur: "mesgul", yer: yer(2, 5) });
   });
 
   it("öğretmenin kapalı günü yalnız ona kapalıdır", () => {
@@ -61,7 +68,30 @@ describe("birakmaSonucu", () => {
     expect(sonuc.tur).toBe("tasindi");
     expect(sonuc.tur === "tasindi" && dersBul(sonuc.durum, "A-KA-1").yer).toEqual(yer(2, 2));
     expect(dersBul(d, "A-KA-1").yer).toEqual(yer(1, 0));
-    expect(birakmaSonucu(d, "A-KA-1", yer(1, 0))).toEqual({ tur: "kendisi" });
+    for (const saat of [0, 1]) {
+      expect(birakmaSonucu(d, "A-KA-1", yer(1, saat))).toEqual({
+        tur: "kendisi",
+        yer: yer(1, 0),
+      });
+    }
+  });
+
+  it("günün son saatine bırakılan ders 6. saatten başlar; kendi eski saatiyle örtüşebilir", () => {
+    const d = hafta(["A-KA-1", 1, 4]);
+    for (const saat of [5, 6]) {
+      expect(birakmaSonucu(d, "A-KA-1", yer(2, saat))).toMatchObject({
+        tur: "tasindi",
+        yer: yer(2, 5),
+      });
+    }
+    expect(birakmaSonucu(d, "A-KA-1", yer(1, 6))).toMatchObject({ tur: "tasindi", yer: yer(1, 5) });
+  });
+
+  it("yanındaki boş saatten dolu saate taşan ders oradaki dersle, onun başladığı saatte yer değiştirir", () => {
+    const d = hafta(["A-KA-1", 1, 0], ["A-ZK-1", 2, 4]);
+    const sonuc = birakmaSonucu(d, "A-KA-1", yer(2, 6));
+    expect(sonuc).toMatchObject({ tur: "takas", yer: yer(2, 4), obur: { id: "A-ZK-1" } });
+    expect("durum" in sonuc && dersBul(sonuc.durum, "A-ZK-1").yer).toEqual(yer(1, 0));
   });
 
   it("dolu gözde iki ders yer değiştirir; öbür sınıfın aynı saatteki dersi yerinde kalır", () => {
