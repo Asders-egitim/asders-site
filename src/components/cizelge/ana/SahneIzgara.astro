@@ -3,7 +3,7 @@
 // çerçevenin genişliği seçer (src/demo/gunler.ts). Her saatin gözü ve kartı kalıcıdır: betik yalnız yazısını
 // değiştirir, iki saatlik dersin ikinci gözü örtülür. Betiksiz hâl dizilmiş haftadır, darsa yana kayar.
 import type { Durum } from "../../../demo/cekirdek/tipler";
-import { ARA, GUNDEKI_SAAT } from "../../../demo/cekirdek/veri";
+import { ARA, BASLANGICLAR, BLOK, GUNDEKI_SAAT } from "../../../demo/cekirdek/veri";
 import { kimlik } from "../../../demo/kimlik";
 import { demoTr as t } from "../../../i18n/tr/cizelge/demo";
 import SahneGoz from "./SahneGoz.astro";
@@ -34,7 +34,7 @@ const tek = (gun: number) => (gun % 2 === 1 ? "" : undefined);
   </colgroup>
   <thead>
     <tr>
-      <th scope="col" rowspan="2" class="cz-kose">{t.uygulama.sinif}</th>
+      <th scope="col" rowspan="3" class="cz-kose">{t.uygulama.sinif}</th>
       {
         gunler.map((gun) => (
           <th scope="colgroup" colspan={GUNDEKI_SAAT + 1} class="cz-gun" id={kimlik.gun(gun)} data-gun={gun} data-tek={tek(gun)}>
@@ -51,11 +51,28 @@ const tek = (gun: number) => (gun % 2 === 1 ? "" : undefined);
               {saat === ARA && <td class="cz-ara" data-gun={gun} aria-hidden="true" />}
               <th scope="col" class="cz-saat" id={kimlik.saat({ gun, saat })} headers={kimlik.gun(gun)} data-gun={gun} data-ilk={saat === 0 ? "" : undefined} data-tek={tek(gun)} title={t.uygulama.zil(saat)}>
                 {saat + 1}
-                <span aria-hidden="true">{t.uygulama.zilSaati(saat)}</span>
               </th>
             </>
           )),
         )
+      }
+    </tr>
+    {/* Dersin başladığı saat, iki saatlik kutunun üstünde: tek saate yazılsa "10, 10" gibi yinelenirdi. */}
+    <tr aria-hidden="true">
+      {
+        gunler.flatMap((gun) => (
+          <>
+            {BASLANGICLAR.map((saat) => (
+              <>
+                {saat === ARA && <td class="cz-ara" data-gun={gun} />}
+                <td class="cz-zil" colspan={BLOK} data-gun={gun} data-ilk={saat === 0 ? "" : undefined} data-tek={tek(gun)}>
+                  {t.uygulama.zilBasi(saat)}
+                </td>
+              </>
+            ))}
+            <td class="cz-zil" data-gun={gun} data-tek={tek(gun)} />
+          </>
+        ))
       }
     </tr>
   </thead>
@@ -65,8 +82,7 @@ const tek = (gun: number) => (gun % 2 === 1 ? "" : undefined);
         <tr>
           <th scope="row" class="cz-satir-basi" id={kimlik.sinif(sinif.id)}>
             <span class="cz-nokta" data-renk={sinif.renk} aria-hidden="true" />
-            <span aria-hidden="true">{t.uygulama.satirBasi(sinif.ad)}</span>
-            <span class="as-gorunmez">{sinif.ad}</span>
+            <span>{sinif.ad}</span>
           </th>
           {gunler.flatMap((gun) =>
             saatler.map((saat) => (

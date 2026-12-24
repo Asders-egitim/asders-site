@@ -9,10 +9,10 @@ export const ana = {
     "ASDers Çizelge; kurs, dershane ve etüt merkezinin ders programını dizer. Bir öğretmeni aynı saatte iki sınıfa koymaz. 7 gün deneyin, hesap gerekmez.",
   ilkEkran: {
     baslik: "Dershane ve kurs programını ASDers Çizelge dizsin",
-    alt: "Öğretmenleri, dersleri, gelemedikleri saatleri yazın. Bir öğretmen aynı saatte iki sınıfa konmaz.",
-    /** Bilgisayarda düğmenin yanında durur: ne açılacağı ve denemenin ne zaman başladığı. */
-    guven:
-      "Uygulama bu pencerede açılır; kendi bilgilerinizi girmedikçe 7 gün başlamaz. Sonrası yıllık, ücretli lisans.",
+    /** Geniş ekranda tek satırdır (en çok 80 harf); denemenin sözü de öyle. */
+    alt: "Öğretmenlerin gelemediği saatleri yazın; kimse aynı saatte iki sınıfa konmaz.",
+    /** Bilgisayarda düğmenin yanında durur: deneme ne zaman başlar, sonrası ne. */
+    guven: "7 gün deneme, bilgilerinizi girince başlar; sonrası ücretli.",
     /** Dokunmatikte uygulama açılmaz: bilgisayara gönderilir. */
     guvenDokunma:
       "Bilgisayarda 7 gün deneyin; hesap ve kart gerekmez. Sonrası yıllık, ücretli lisans.",
@@ -20,7 +20,7 @@ export const ana = {
     acilir: "Kurmadan, Chrome gibi bir tarayıcıda açılır.",
     telefon: "Çizelge bilgisayar ekranı için yapıldı.",
   },
-  /** Örneğin hemen altı: üç özet kutu, kurum türüne göre dört kısa yanıt, ölçümün dipnotu ve sürüm notu. */
+  /** Örneğin hemen altı: üç özet kutu, sürüm notu ve kurum türüne göre altı kısa yanıt. */
   ornekOzet: {
     baslik: "Kısaca",
     kutular: [
@@ -40,7 +40,7 @@ export const ana = {
         kimlik: "deneme-ve-lisans",
         baslik: "Deneme ve ücret",
         metin:
-          "7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar; bu sürede her şey açıktır. Sonrası için bir yıllık, ücretli lisans gerekir. Süre bitince programınız silinmez.",
+          "7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar; bu sürede her şey açıktır. Sonrası için bir yıllık, ücretli lisans gerekir. Süre bitince programınız silinmez; açıp bakabilirsiniz.",
         baglar: [
           { ad: "Lisans için yazın", yol: "lisans/#yaz" },
           { ad: "Süre bitince ne olur?", yol: "lisans/#sure-bitince" },
@@ -62,12 +62,25 @@ export const ana = {
           ad: "40 öğretmeniniz varsa",
           metin:
             "En büyük denememizde 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi yerleşti.",
+          dipnot: "Örnek bir kurumun bilgileriyle, kendi bilgisayarımızda.",
+        },
+        {
+          kimlik: "aksam-hafta-sonu",
+          ad: "Akşam ve hafta sonu kursuysanız",
+          metin:
+            "Günleri ve saatleri siz yazarsınız; hafta sonuna ayrı saat verirsiniz. Okula giden grubun gündüz saatlerini kapatırsınız.",
+        },
+        {
+          kimlik: "baska-kurum",
+          ad: "Öğretmeniniz başka kursta da çalışıyorsa",
+          metin:
+            "Oradaki saatlerini “Müsaitlik” tablosunda kapatırsınız; o saatlere ders konmaz. Öbür kurumun programı görünmez.",
         },
         {
           kimlik: "dil-kursu",
           ad: "Dil kursuysanız",
           metin:
-            "Akşam ve hafta sonu gruplarınızı, yarı zamanlı öğretmenlerinizi dizer. Gruplara ayrı ders süresi verilmez.",
+            "Gruplarınızı ve yarı zamanlı öğretmenlerinizi dizer. Gruplara ayrı ders süresi verilmez.",
         },
         {
           kimlik: "ogretmenim",
@@ -76,8 +89,6 @@ export const ana = {
             "Uygulama kurmazsınız. Gelemediğiniz saatleri kurumunuza bildirirsiniz. Program değişince yeni PDF’nizi kurumunuz gönderir.",
         },
       ],
-      dipnot:
-        "40 öğretmenli deneme: Çizelge 5.0, örnek bir kurumun bilgileri, kendi bilgisayarımız.",
     },
     bekliyor: "Bugün tarayıcıda kullanılır; bilgisayara kurulan sürüm {surum} ile gelecek.",
     mac: "Mac’te tarayıcıda kullanılır.",
@@ -110,10 +121,11 @@ export const ana = {
   gun: {
     baslik: "Öğretmenin günü değişti ya da gelmedi",
     degisti: [
-      "Yeni kapalı saatini “Müsaitlik” (kim ne zaman gelemiyor) tablosunda işaretleyin. “Başka saate diz” yalnız o saatlerde kalan dersleri taşır, sabitledikleriniz oynamaz.",
+      "“Öğretmenler” sekmesindeki “Müsaitlik” tablosunda yeni kapalı saatini işaretleyin. “Başka saate diz” yalnız o saatlerde kalan dersleri taşır, sabitledikleriniz oynamaz.",
       "Öğretmen ayrılırsa dersini başka öğretmene aktarırsınız; uyan saatler yerinde kalır.",
       "Programı değişen öğretmenleri seçip yalnız onlara yeni PDF gönderirsiniz; gönderen sizsiniz.",
     ],
+    musaitlik: "“Müsaitlik” tablosunu görün",
     hepsi: "Bütün özelliklere bakın",
     gelmediBaslik: "O gün gelmediyse",
     gelmediGoster: "Gelmeyen öğretmen için ne yapılır?",

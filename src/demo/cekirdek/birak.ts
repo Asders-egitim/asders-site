@@ -1,5 +1,5 @@
-// Elle bırakma: boş yere taşır, dolu yerde aynı sınıfın iki dersi yer değiştirir. Ret yalnız gerçek bir
-// kural içindir. Ders kendi sınıfının satırından çıkmaz.
+// Elle bırakma: boş yere taşır, dolu saatte aynı sınıfın iki dersi yer değiştirir. Boş saat komşu dersi
+// oynatmaz: iki saat sığmıyorsa nedeni söylenir. Ders kendi sınıfının satırından çıkmaz.
 import { dersBul, engelBul, gozdeki, saatleri, sigdir, yerlestir } from "./kurallar";
 import type { Ders, Durum, Engel, Yer } from "./tipler";
 
@@ -40,12 +40,16 @@ export function birakmaSonucu(durum: Durum, id: string, nereye: Yer): Birakma {
   }
   const kalkmis = yerlestir(durum, id, null);
   // Basılan saatte ders varsa o dersin başı okunur: iki saatlik ders tek kutudur.
-  const yer = gozdeki(kalkmis, ders.sinif.id, nereye)?.yer ?? sigdir(nereye);
-  const obur = saatleri(yer)
+  const basilan = gozdeki(kalkmis, ders.sinif.id, nereye);
+  if (basilan) {
+    return takas(kalkmis, ders, basilan, basilan.yer ?? nereye);
+  }
+  const yer = sigdir(nereye);
+  const yandaki = saatleri(yer)
     .map((saat) => gozdeki(kalkmis, ders.sinif.id, saat))
     .find((d) => d !== undefined);
-  if (obur) {
-    return takas(kalkmis, ders, obur, yer);
+  if (yandaki) {
+    return { tur: "engel", yer, neden: { tur: "dolu", ders: yandaki } };
   }
   const neden = engelBul(kalkmis, id, yer);
   return neden

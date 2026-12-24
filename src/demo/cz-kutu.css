@@ -5,10 +5,6 @@
   .cz {
     --cz-cubuk-boy: 4rem;
   }
-
-  .cz-uygun > span {
-    display: inline;
-  }
 }
 
 /* Dar çerçevede uzun neden dört satıra sığsın. */
@@ -107,7 +103,7 @@
     color: GrayText;
   }
 
-  .cz-uygun::before {
+  .cz-uygun-im {
     border: 0.25rem solid Highlight;
   }
 

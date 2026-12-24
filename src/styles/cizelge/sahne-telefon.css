@@ -1,5 +1,6 @@
 /* Sahnenin telefonu: öğretmene gidecek PDF. Uygulamanın telefon için hazırladığı çıktının düzenidir; çıktı
-   kendi renginde kalır: koyu görünümde de beyaz kâğıt, siyah yazı (belirteçler src/demo/cz-belirtec.css). Yazısı PDF'teki gibi Helvetica ailesidir. */
+   kendi renginde kalır: koyu görünümde de beyaz kâğıt, siyah yazı (belirteçler src/demo/cz-belirtec.css). Yazısı PDF'e
+   gömülen IBM Plex Sans'tır. */
 
 .sahne .sahne-telefon {
   --aygit-genislik: 18.75rem;
@@ -34,7 +35,7 @@
 .telefon-pdf {
   color: var(--cz-pdf-yazi);
   color-scheme: light;
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: var(--as-yazi-arac);
   font-size: 1rem;
   line-height: 1.25;
 }
@@ -88,11 +89,17 @@
 
 .telefon-gunler ul > li {
   display: grid;
-  grid-template-columns: 5.75rem minmax(0, 1fr);
-  gap: 0.375rem;
+  grid-template-columns: 6em minmax(0, 1fr);
+  gap: 0.25rem;
   margin-block-start: var(--as-bosluk-1);
   padding-inline-start: 0.375rem;
   border-inline-start: 5px solid var(--cz-renk);
+}
+
+/* PDF'teki gibi: derslik sınıf adının satırında başlar, sığmazsa sarar. */
+.telefon-gunler .telefon-sinif {
+  font-weight: 700;
+  text-wrap: wrap;
 }
 
 .telefon-gunler li > span:first-child {
@@ -104,13 +111,59 @@
   /* Yan yana: iki kasanın üstü ve altı aynı hizada (paketin sahnesi gibi); işaretler, yönerge ve kurallar ekranın
    * altında, telefonun sözü onların yanındadır. */
   .sahne {
-    grid-template-columns: minmax(0, 1fr) 18.75rem;
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 18.75rem;
+    grid-template-rows: auto auto auto auto 1fr;
     grid-template-areas:
-      "davet tbaslik"
-      "ekran telefon"
-      "alt tsoz"
-      "notlar tsoz";
+      "davet davet tbaslik"
+      "ekran ekran telefon"
+      "yonerge yonerge tsoz"
+      "kurallar isaretler tsoz"
+      "hakkinda bastan tsoz";
+    row-gap: var(--as-bosluk-2);
+  }
+
+  .sahne-alt,
+  .sahne-notlar {
+    display: contents;
+  }
+
+  .sahne-yonerge {
+    grid-area: yonerge;
+    max-width: none;
+    margin: 0;
+  }
+
+  .sahne-kural-kutusu {
+    grid-area: kurallar;
+    gap: var(--as-bosluk-1);
+  }
+
+  .sahne-kurallar {
+    gap: 0;
+  }
+
+  /* Çerçevenin altı kısa durur: özet şeridi ilk kaydırmada gelir. */
+  :is(.sahne-yonerge, .sahne-kurallar, .sahne-isaretler) {
+    line-height: 1.4;
+  }
+
+  .sahne-isaretler {
+    grid-area: isaretler;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .sahne-hakkinda {
+    grid-area: hakkinda;
+  }
+
+  .sahne-bastan {
+    grid-area: bastan;
+    justify-self: end;
+    align-self: start;
+    min-height: 2.75rem;
   }
 
   .sahne .sahne-telefon,

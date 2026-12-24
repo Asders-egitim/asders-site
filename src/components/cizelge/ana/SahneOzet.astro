@@ -1,12 +1,13 @@
 ---
-// Önizlemenin hemen altı: üç özet kutu (kime uyar, programınız sizde kalır, deneme ve ücret), kurum türüne göre
-// dört kısa yanıt (her biri Yardım'daki yanıtına bağlı) ve sayfadaki tek sürüm notu. Deneme ve ücret ana sayfada
+// Önizlemenin hemen altı: üç özet kutu (kime uyar, programınız sizde kalır, deneme ve ücret), sayfadaki tek sürüm
+// notu ve kurum türüne göre altı kısa yanıt (her biri Yardım'daki yanıtına bağlı). Deneme ve ücret ana sayfada
 // yalnız burada anlatılır. Varsayılan görünüm Windows'tur; Mac'te betik kurulum satırını değiştirir.
 import Simge from "@asders/tarz/astro/Simge.astro";
 import { ceviri } from "../../../i18n";
 import { doldur } from "../../../lib/metin";
 import type { Dil } from "../../../lib/site";
 import { siradakiSurum, yayinda } from "../../../veri/surum";
+import Not from "../../Not.astro";
 import "../../../styles/cizelge/sahne-ozet.css";
 
 interface Props {
@@ -40,31 +41,29 @@ const SIMGELER = ["onay", "kilit", "takvim"] as const;
         ))
       }
     </ul>
+    <Not class="ozet-surum">
+      {yayimda ? (
+        <a href={`${kok}indir/#windows`} data-windows>{cizelge.eylem.windowsIndir}</a>
+      ) : (
+        <a href={`${kok}indir/`} data-windows>{doldur(o.bekliyor, { surum: siradakiSurum })}</a>
+      )}
+      <span data-mac hidden>
+        {o.mac} <a href={`${kok}indir/#mac`}>{o.macBaglanti}</a>
+      </span>
+    </Not>
     <div class="ozet-kurum">
-      <h3 id="kurumunuza-gore">{o.kurum.baslik}</h3>
+      <h2 id="kurumunuza-gore">{o.kurum.baslik}</h2>
       <ul>
         {
           o.kurum.liste.map((k) => (
             <li>
-              <a class="as-baglanti--tek" href={`${kok}yardim/#${k.kimlik}`}>{k.ad}</a>
+              <h3><a href={`${kok}yardim/#${k.kimlik}`}>{k.ad}</a></h3>
               <p>{k.metin}</p>
+              {k.dipnot && <p class="as-soluk">{k.dipnot}</p>}
             </li>
           ))
         }
       </ul>
-      <div class="ozet-not">
-        <p class="ozet-surum">
-          {yayimda ? (
-            <a href={`${kok}indir/#windows`} data-windows>{cizelge.eylem.windowsIndir}</a>
-          ) : (
-            <a href={`${kok}indir/`} data-windows>{doldur(o.bekliyor, { surum: siradakiSurum })}</a>
-          )}
-          <span data-mac hidden>
-            {o.mac} <a href={`${kok}indir/#mac`}>{o.macBaglanti}</a>
-          </span>
-        </p>
-        <p class="as-soluk">{o.kurum.dipnot}</p>
-      </div>
     </div>
   </div>
 </div>

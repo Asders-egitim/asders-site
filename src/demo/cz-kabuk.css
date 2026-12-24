@@ -242,28 +242,22 @@
   background: var(--cz-accent-bg);
 }
 
-/* Görünmeyen günlerdeki noktalı kutular; başındaki nokta ızgaradakinin aynısıdır. */
-.cz-uygun {
+/* Görünmeyen günlerdeki noktalı kutular; basınca o güne geçer. Başındaki nokta ızgaradakinin aynısıdır. */
+.cz .cz-uygun {
+  min-height: 2.75rem;
   color: var(--cz-ok-ink);
+  font-family: var(--cz-yazi-dar);
   font-size: 1rem;
   line-height: 1.15;
+  text-align: start;
+  white-space: normal;
 }
 
-.cz-uygun::before {
-  content: "";
+.cz-uygun-im {
   display: inline-block;
   width: 0.5rem;
   height: 0.5rem;
   margin-inline-end: 0.3rem;
   border-radius: 999px;
   background: var(--cz-ok);
-}
-
-.cz-uygun > b {
-  display: inline;
-  font-family: var(--cz-yazi-dar);
-}
-
-.cz-uygun > span {
-  display: none;
 }

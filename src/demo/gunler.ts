@@ -2,7 +2,7 @@
 // (`--cz-gun`, kap sorgusu); betik yalnız okur, günleri gösterir ve sayfayı çevirir.
 import { demoTr } from "../i18n/tr/cizelge/demo";
 import { gunGorunur, ortulu, parca, type Sahne, yaz } from "./sahne";
-import { uygunGunleriYaz } from "./uygun";
+import { uygunGunler, uygunGunleriYaz } from "./uygun";
 
 const GUN_SAYISI = 6;
 
@@ -60,6 +60,17 @@ export function sayfaCevir(sahne: Sahne, yon: -1 | 1): boolean {
     return false;
   }
   gunuGoster(sahne, gun);
+  return true;
+}
+
+/** Elde duran dersin konabileceği sıradaki günü açar; ileride yoksa haftanın başındakini. */
+export function uygunGuneGec(sahne: Sahne): boolean {
+  const gunler = uygunGunler(sahne);
+  const hedef = gunler.find((g) => g.gun > sahne.ilkGun) ?? gunler[0];
+  if (!hedef) {
+    return false;
+  }
+  gunuGoster(sahne, hedef.gun);
   return true;
 }
 

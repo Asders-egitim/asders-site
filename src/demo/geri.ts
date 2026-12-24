@@ -7,13 +7,17 @@ import { geriAlAdim, vazgec } from "./tasima";
 export const izgarayaOdaklan = (sahne: Sahne): void =>
   sahne.gozler.find((g) => g.oge.tabIndex === 0)?.oge.focus({ preventScroll: true });
 
-/** Son adımı geri alır; odak ızgaraya, hafta boşaldıysa "Programı diz"e geçer. */
+/** Son adımı geri alır; odak ızgaraya, hafta boşaldıysa "Programı diz"e geçer. Ders eldeyken yalnız onu bırakır:
+ * bir ders alıp vazgeçen okurun haftası boşalmasın. */
 export function geriAlVeOdaklan(sahne: Sahne): void {
   const odak = document.activeElement;
   // Okur sayfanın başka yerindeyken Ctrl+Z'ye basarsa odağı elinden alınmaz.
   const bizde = !odak || odak === document.body || sahne.kok.contains(odak);
-  vazgec(sahne);
-  geriAlAdim(sahne);
+  if (sahne.tutulan) {
+    vazgec(sahne, { don: true });
+  } else {
+    geriAlAdim(sahne);
+  }
   if (!dizildiMi(sahne)) {
     havuzuSigdir(sahne);
   }

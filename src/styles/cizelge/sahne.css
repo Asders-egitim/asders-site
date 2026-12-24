@@ -52,6 +52,10 @@
   margin: 0;
 }
 
+.sahne-alt > .sahne-yonerge {
+  flex-basis: 100%;
+}
+
 /* Izgaranın işaretleri ne demek: küçük örnekler. Hafta dizilince görünür. */
 .sahne-isaretler {
   display: none;
@@ -100,18 +104,34 @@
 }
 
 .sahne-im[data-im="engel"] {
-  border: 2px solid var(--cz-bad);
   background: repeating-linear-gradient(
     135deg,
-    var(--cz-can-no) 0 4px,
-    color-mix(in srgb, var(--cz-bad) 28%, var(--cz-can-no)) 4px 6px
+    var(--cz-paper) 0 4px,
+    color-mix(in srgb, var(--cz-text) 30%, var(--cz-paper)) 4px 6px
   );
 }
 
-.sahne-notlar {
+.sahne-notlar,
+.sahne-kural-kutusu {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--as-bosluk-2);
+}
+
+.sahne-hakkinda {
+  align-self: stretch;
+}
+
+.sahne-hakkinda > .as-acilir__dugme {
+  justify-content: flex-start;
+  width: fit-content;
+  min-height: 2.75rem;
+  padding-block: 0;
+}
+
+.sahne-hakkinda .sahne-ek {
+  padding-block-start: var(--as-bosluk-2);
 }
 
 .sahne-notlar :is(h3, p, li) {
@@ -157,15 +177,6 @@
     display: none;
   }
 
-  /* Kısaltmaların anlamı ızgaraya yakın durur. */
-  .sahne-ek {
-    display: contents;
-  }
-
-  .sahne-notlar .sahne-kisalt {
-    order: -1;
-  }
-
   /* Telefon ızgaranın hemen altında, sözü ve kurallar yanında. */
   .sahne {
     grid-template-columns: auto minmax(0, 1fr);
@@ -191,7 +202,7 @@
     grid-area: alt;
   }
 
-  /* Geniş ekranda açılır kutu yoktur: içindekiler sahnenin ızgarasına kendileri dizilir. */
+  /* PDF önizlemesi yalnız telefonda kapanır: burada içindekiler sahnenin ızgarasına kendileri dizilir. */
   .sahne-acilir,
   .sahne-acilir > .as-acilir__govde {
     display: contents;
@@ -211,27 +222,6 @@
 
   .sahne-notlar {
     grid-area: notlar;
-  }
-}
-
-/* Geniş ekranda çerçevenin altındaki notlar iki sütun: kurallar solda, kısaltmalar ve not sağda. */
-@media (min-width: 96rem) {
-  .sahne-notlar {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto auto 1fr;
-    column-gap: var(--as-bosluk-7);
-    align-content: start;
-  }
-
-  .sahne-notlar > :is(h3, ul),
-  .sahne-notlar .sahne-hep {
-    grid-column: 1;
-  }
-
-  .sahne-notlar .sahne-ek {
-    display: flex;
-    grid-area: 1 / 2 / span 3;
   }
 }
 

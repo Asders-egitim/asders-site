@@ -73,25 +73,27 @@
   text-transform: uppercase;
 }
 
-/* Ders saatinin altında başladığı saat: "1 / 10". */
-.cz-izgara thead .cz-saat {
-  height: 2.375rem;
+/* Saat başlığı iki alçak sıradır. */
+.cz-izgara thead tr + tr > :is(th, td) {
+  height: 1.1875rem;
+}
+
+/* Ders sırası; altında, iki saatlik kutunun üstünde dersin başladığı saat ("10:00"). */
+.cz-izgara thead :is(.cz-saat, .cz-zil) {
   border-inline-end: 1px solid var(--cz-line);
-  border-block-end: 1px solid var(--cz-line);
   color: var(--cz-muted);
   font-weight: 400;
   line-height: 1;
 }
 
-.cz-saat > span {
-  display: block;
-  margin-block-start: 0.125rem;
+.cz-izgara thead .cz-zil {
+  border-block-end: 1px solid var(--cz-line);
   font-family: var(--cz-yazi-dar);
   font-size: calc(0.8462 * var(--cz-rem));
 }
 
 /* Gün sınırı: her günün ilk saatinin solu. */
-.cz-izgara thead .cz-saat[data-ilk],
+.cz-izgara thead [data-ilk],
 .cz-izgara tbody [data-saat="0"] {
   border-inline-start: 3px solid var(--cz-day-edge);
 }
@@ -121,7 +123,6 @@
   flex: none;
   width: 0.5625rem;
   height: 0.5625rem;
-  margin-inline-end: 0.25rem;
   border: 1px solid color-mix(in srgb, var(--cz-on-color) 45%, transparent);
   border-radius: 999px;
   background: var(--cz-renk);
@@ -234,22 +235,24 @@
   }
 }
 
-/* Geniş çerçevede satır başı uygulamadaki gibidir: 146 px, sınıfın renk noktası ve kısa adı. */
+/* Geniş çerçevede satır başı uygulamadaki gibidir: 146 px ve sınıfın renk noktası; ad tamdır, iki satıra sarar. */
 @container cz (min-width: 53rem) {
   .cz-izgaralar {
     --cz-ad-en: 9.125rem;
   }
 
   .cz-izgara .cz-satir-basi {
-    padding-inline-start: 0.125rem;
+    position: relative;
+    padding-inline-start: 1.125rem;
     font-family: var(--cz-yazi);
     font-size: var(--cz-rem);
     letter-spacing: -0.01em;
-    white-space: nowrap;
   }
 
   .cz-nokta {
-    display: inline-block;
+    position: absolute;
+    inset: calc(50% - 0.28125rem) auto auto 0.25rem;
+    display: block;
   }
 }
 
@@ -257,6 +260,20 @@
 @container cz (min-width: 80rem) {
   .cz-izgaralar {
     --cz-satir-bos: 6.5rem;
+  }
+}
+
+/* Dizüstü penceresi (1440×900): dizilen üç sınıf da ilk ekrana sığsın. */
+@media (min-width: 60rem) and (max-height: 57rem) {
+  .cz-izgaralar.cz-izgaralar {
+    --cz-satir-bos: 4.75rem;
+  }
+}
+
+/* Alçak bilgisayar penceresi (1366×768, 1280×720): dizmeden önce de sonra da ilk iki sınıf kaydırmadan görünsün. */
+@media (min-width: 60rem) and (max-height: 48rem) {
+  .cz-izgaralar.cz-izgaralar {
+    --cz-satir-bos: 4rem;
   }
 }
 

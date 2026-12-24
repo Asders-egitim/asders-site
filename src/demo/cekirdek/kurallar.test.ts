@@ -87,11 +87,13 @@ describe("birakmaSonucu", () => {
     expect(birakmaSonucu(d, "A-KA-1", yer(1, 6))).toMatchObject({ tur: "tasindi", yer: yer(1, 5) });
   });
 
-  it("yanındaki boş saatten dolu saate taşan ders oradaki dersle, onun başladığı saatte yer değiştirir", () => {
+  it("boş saate iki saat sığmıyorsa komşu ders oynamaz: neden komşu dersi söyler", () => {
     const d = hafta(["A-KA-1", 1, 0], ["A-ZK-1", 2, 4]);
-    const sonuc = birakmaSonucu(d, "A-KA-1", yer(2, 6));
-    expect(sonuc).toMatchObject({ tur: "takas", yer: yer(2, 4), obur: { id: "A-ZK-1" } });
-    expect("durum" in sonuc && dersBul(sonuc.durum, "A-ZK-1").yer).toEqual(yer(1, 0));
+    expect(birakmaSonucu(d, "A-KA-1", yer(2, 6))).toMatchObject({
+      tur: "engel",
+      yer: yer(2, 5),
+      neden: { tur: "dolu", ders: { id: "A-ZK-1" } },
+    });
   });
 
   it("dolu gözde iki ders yer değiştirir; öbür sınıfın aynı saatteki dersi yerinde kalır", () => {

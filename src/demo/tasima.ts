@@ -13,8 +13,8 @@ import {
   cubuguTazele,
   cubukYaz,
   duyur,
+  retBitince,
   retiGoster,
-  uyariyiKapat,
 } from "./cubuk";
 import { gunuGoster } from "./gunler";
 import { hedefiBoya, hedefiSil, kuralVurgula } from "./hedef";
@@ -79,7 +79,6 @@ export function gunDegisti(sahne: Sahne): void {
   if (ders) {
     hedefiSil(sahne);
     sahne.soruldu = null;
-    uyariyiKapat(sahne);
     alindiYaz(sahne, ders);
   }
 }
@@ -115,7 +114,6 @@ export function hedefle(sahne: Sahne, goz: Goz | null): void {
     return;
   }
   hedefiSil(sahne);
-  uyariyiKapat(sahne);
   if (goz?.sinif !== ders.sinif.id) {
     cubukYaz(sahne, uygulama.satirDisi(ders.sinif.ad));
     return;
@@ -204,19 +202,24 @@ function tasi(sahne: Sahne, ders: Ders, sonuc: Extract<Birakma, { durum: unknown
 function geriKoy(sahne: Sahne, sonuc: Extract<Birakma, { tur: "engel" }>): void {
   vazgec(sahne);
   kuralVurgula(sahne, sonuc);
-  retiGoster(sahne, retSozu(sahne, sonuc), () => kuralVurgula(sahne, null));
   const soz = uygulama.tasinmadi(uygulama.ret(sonuc));
-  bildir(sahne, soz, { geri: false });
+  const kisa = darMi(sahne) ? uygulama.kisaRet(sonuc) : soz;
+  retiGoster(sahne, kisa, () => kuralVurgula(sahne, null));
   duyur(sahne, soz);
 }
 
-/** Konamadı: ders elde kalır, işaretler durur; neden çubukta ve bildirimde yazar. */
+/** Konamadı: ders elde kalır; neden çubukta yazar, kırmızısıyla birlikte birkaç saniye sonra söner. */
 function reddet(sahne: Sahne, goz: Goz, sonuc: Extract<Birakma, { tur: "engel" }>): void {
   hedefle(sahne, goz);
-  hedefSozu(sahne, dersBul(sahne.gecmis.simdi, sahne.tutulan ?? ""), sonuc);
-  const soz = uygulama.retBildirimi(uygulama.ret(sonuc), sahne.kip);
-  bildir(sahne, soz, { geri: false });
-  duyur(sahne, soz);
+  const ders = dersBul(sahne.gecmis.simdi, sahne.tutulan ?? "");
+  hedefSozu(sahne, ders, sonuc);
+  if (sahne.kip !== "klavye") {
+    retBitince(sahne, () => {
+      hedefiSil(sahne);
+      alindiYaz(sahne, ders);
+    });
+  }
+  duyur(sahne, uygulama.retBildirimi(uygulama.ret(sonuc), sahne.kip));
 }
 
 /** Dersin satırı dışına bırakıldı; tıklayarak taşırken ders elde kalır, sürüklenen yerine döner. */
@@ -226,7 +229,13 @@ function satirDisi(sahne: Sahne, ders: Ders, baskaSatir: boolean): void {
     vazgec(sahne);
   }
   const soz = baskaSatir ? uygulama.satirDisi(ders.sinif.ad) : uygulama.vazgecildi;
-  bildir(sahne, soz, { geri: false });
+  if (!baskaSatir) {
+    bildir(sahne, soz, { geri: false });
+  } else if (surukleniyor) {
+    retiGoster(sahne, soz, () => undefined);
+  } else {
+    cubukYaz(sahne, soz, "uyari");
+  }
   duyur(sahne, soz);
 }
 

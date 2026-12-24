@@ -61,6 +61,7 @@ const kartlar = [...new Map(ornekHafta.dersler.map((d) => [`${d.sinif.id}-${d.og
       <p data-cubuk-metni data-canli>{u.once}</p>
       <button type="button" class="cz-dugme" data-vazgec hidden>{u.vazgec}</button>
       <button type="button" class="cz-dugme" data-tamam hidden>{u.tamam}</button>
+      <button type="button" class="cz-dugme" data-cubuk-geri hidden>{u.geriAl}</button>
     </div>
     <fieldset class="cz-gunler" aria-label={u.gunSecici} data-canli>
       <button type="button" class="cz-dugme cz-simge" data-onceki aria-label={u.onceki.yarim} aria-disabled="true">
@@ -70,7 +71,7 @@ const kartlar = [...new Map(ornekHafta.dersler.map((d) => [`${d.sinif.id}-${d.og
       <button type="button" class="cz-dugme cz-simge" data-sonraki aria-label={u.sonraki.yarim}>
         <SahneSimge ad="ileri" />
       </button>
-      <p class="cz-uygun" data-uygun hidden><span>{t.eklenen.noktaliKutu} </span><b data-uygun-gunler></b></p>
+      <button type="button" class="cz-dugme cz-uygun" data-uygun hidden><span><span class="cz-uygun-im" aria-hidden="true" />{t.eklenen.uygunYer} <b data-uygun-gunler></b></span></button>
     </fieldset>
     <div class="cz-izgaralar" data-izgaralar>
       <SahneIzgara hafta={hafta} />
@@ -82,7 +83,7 @@ const kartlar = [...new Map(ornekHafta.dersler.map((d) => [`${d.sinif.id}-${d.og
         {
           kartlar.map((d) => (
             <li class="cz-havuz-kart" data-renk={d.ogretmen.renk}>
-              <b>{d.ogretmen.kod}</b> {d.sinif.ad} <span>0/{d.saat}</span>
+              <b>{d.ogretmen.soyad}</b> {d.sinif.ad} <span>0/{d.saat}</span>
             </li>
           ))
         }

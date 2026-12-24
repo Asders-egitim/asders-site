@@ -67,7 +67,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "birebir",
       soru: "Birebir ders veriyoruz, uyar mı?",
       yanit: [
-        "Çizelge sınıf ve grup dersleri için yapıldı; birebir ders için ayrı bir bölümü yoktur, telafi dersini de başka güne yazmaz.",
+        "Çizelge sınıf ve grup dersleri için yapıldı; birebir ders için ayrı bir bölümü yoktur, tek seferlik telafi dersini de başka güne yazmaz.",
       ],
       baglanti: {
         ad: "Grup ve birebir birlikte veriyorsanız buraya bakın",
@@ -90,6 +90,16 @@ export const uyarMi: YardimBolumu = {
         "Çizelge odayı derse göre seçmez, her gruba tek derslik yazılır. Bir grubunuz derse göre oda değiştiriyorsa (örneğin piyano odası) size uygun değildir.",
       ],
       ara: "resim atölyesi müzik kursu piyano grup dersi",
+    },
+    {
+      kimlik: "aksam-hafta-sonu",
+      soru: "Akşam ve hafta sonu kursuyuz, uyar mı?",
+      yanit: [
+        "Evet. Ders günlerini ve saatlerini siz yazarsınız; akşam saatleri de olur, hafta sonuna ayrı saat verirsiniz.",
+        "Okula giden grubun gündüz saatlerini “Sınıflar” sekmesindeki “Müsaitlik” tablosunda kapatırsınız; o saatlere ders konmaz.",
+      ],
+      baglanti: { ad: "“Müsaitlik” tablosu", yol: "cizelge/ozellikler/#musaitlik" },
+      ara: "akşam kursu hafta içi akşam cumartesi pazar okuldan sonra",
     },
     {
       kimlik: "dil-kursu",

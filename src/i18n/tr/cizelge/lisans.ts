@@ -1,6 +1,10 @@
 // Lisans sayfası: deneme, süre bitince, lisans dosyası, kapsam, şubeler ve istek formunun sözleri.
 import { surumNotu } from "./surum-sozu";
 
+/** Süre bitince ne olduğu tek sözdür: Lisans sayfası ve Yardım aynısını yazar. */
+export const sureBitince =
+  "Süre bitince programınız silinmez; açıp bakabilirsiniz. Değiştirmek, dizdirmek, yazdırmak, PDF ya da Excel almak ve göndermek için lisans gerekir.";
+
 export const lisans = {
   seoBaslik: "Lisans",
   seoAciklama:
@@ -8,7 +12,7 @@ export const lisans = {
   baslik: "Lisans",
   giris:
     "ASDers Çizelge’nin lisansı ücretlidir ve bir yıllıktır. Fiyatı şimdilik sitede belirtmiyoruz. Bize yazın, söyleyelim. Önce 7 gün deneyebilirsiniz." +
-    surumNotu(" Süre bitince dosyanızı bakmak için açmak da o sürümle gelir."),
+    surumNotu(),
   yazinDugme: "Lisans için yazın",
   deneme: {
     baslik: "7 gün nasıl işler?",
@@ -19,8 +23,7 @@ export const lisans = {
   },
   bitince: {
     baslik: "Süre bitince ne olur?",
-    giris:
-      "Ders programlarınız silinmez. Deneme süreniz ya da lisansınız bitse de onları açıp bakabilir, dosyaya kaydedebilirsiniz.",
+    giris: sureBitince,
     acikBaslik: "Açık kalanlar",
     acik: [
       "Programlarınıza bakmak, birinden öbürüne geçmek",
