@@ -90,14 +90,15 @@
   }
 }
 
-/* Büyük görüntüler sayfada tek endedir ve sütunun ortasında durur. En, en dar kırpımın doğal eni (526 px) ve çerçevesi
+/* Büyük görüntüler sayfada tek endedir ve sütunun ortasında durur (kutu sütunu doldurur, kenar
+   payı içeridedir). En, en dar kırpımın doğal eni (526 px) ve çerçevesi
    kadardır: hiçbiri büyütülmez, yazı keskin kalır. */
 @media (min-width: 64rem) {
   .ekran.ekran--dolu {
     --goruntu-eni: 33.625rem;
 
-    width: min(100%, var(--goruntu-eni));
-    margin-inline: auto;
+    align-self: stretch;
+    padding-inline: max(0px, (100% - var(--goruntu-eni)) / 2);
   }
 
   .ekran.ekran--dolu .as-aygit {

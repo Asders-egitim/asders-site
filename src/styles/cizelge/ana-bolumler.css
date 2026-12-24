@@ -88,7 +88,6 @@ section.ana-bolum.as-bolum {
 
 /* Öğretmenin PDF'i dardır (360 px): kendi boyunda, ortada. */
 .ekran-resmi picture:not([class]) img {
-  height: auto;
   max-width: 22.5rem;
   margin-inline: auto;
 }
