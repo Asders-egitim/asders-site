@@ -28,6 +28,7 @@ main h3 {
 /* Hiçbir paragraf ya da madde 40rem'den geniş olmaz (paketin ölçüsü 35rem; not ve form sözü sütununu doldurur).
    Geniş alan satır uzatarak değil sütunla dolar. */
 main .as-not,
+main .as-icindekiler__baslik,
 main .as-formkabugu p,
 main .as-adimlar > li {
   max-width: 40rem;
@@ -69,6 +70,11 @@ main .as-adimlar > li {
 
 .kapanis h2 {
   margin: 0;
+}
+
+/* Dokunmatik tabletin üst bilgisinde iki satırlık gönderme düğmesi 48 px'te kalsın (paketin ölçüsünde 1 px taşıyor). */
+.as-ustbilgi__dokunmatik .as-gonder__dugme {
+  line-height: 1.15;
 }
 
 /* İletişim yolu: simge sözün solunda. */

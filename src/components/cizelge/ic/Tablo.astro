@@ -11,25 +11,29 @@ interface Props {
 }
 
 const { ad, sutunlar, satirlar, hepTablo = false } = Astro.props;
+// Dar ekranda da duran tablo yana kayabilir: sarmalı klavyeyle odaklanır.
+const kap = hepTablo ? { tabindex: "0", role: "region", "aria-label": ad } : {};
 ---
-<table class:list={["as-tablo", "ic-tablo", { "ic-tablo--hep": hepTablo }]} aria-label={ad}>
-  <thead>
-    <tr>
-      <td></td>
-      {sutunlar.map((s) => (<th scope="col">{s}</th>))}
-    </tr>
-  </thead>
-  <tbody>
-    {
-      satirlar.map(([baslik, ...hucreler]) => (
-        <tr>
-          <th scope="row">{baslik}</th>
-          {hucreler.map((h) => (<td>{h}</td>))}
-        </tr>
-      ))
-    }
-  </tbody>
-</table>
+<div class="as-tablo-kap" {...kap}>
+  <table class:list={["as-tablo", "ic-tablo", { "ic-tablo--hep": hepTablo }]} aria-label={ad}>
+    <thead>
+      <tr>
+        <td></td>
+        {sutunlar.map((s) => (<th scope="col">{s}</th>))}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        satirlar.map(([baslik, ...hucreler]) => (
+          <tr>
+            <th scope="row">{baslik}</th>
+            {hucreler.map((h) => (<td>{h}</td>))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
 {
   !hepTablo && (
     <ul class="ic-kartlar" aria-label={ad}>

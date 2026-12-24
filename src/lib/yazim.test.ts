@@ -11,10 +11,16 @@ describe("htmlYazimi", () => {
     );
   });
 
-  it("nitelik, head, betik, kod, bağlantı ve düğme aynen kalır", () => {
+  it("nitelik, head, betik ve kod aynen kalır", () => {
     const html =
-      '<head><title>7 gün</title></head><p title="5 gün > 3 gün"><code>7 gün</code></p><script>"7 gün"</script><a href="#">E-posta 7 gün</a><button>e-posta</button>';
+      '<head><title>7 gün</title></head><p title="5 gün > 3 gün"><code>7 gün</code></p><script>"7 gün"</script>';
     expect(htmlYazimi(html)).toBe(html);
+  });
+
+  it("bağlantı ve düğmede bağlayıcı konmaz, sayı yine birimine bağlanır", () => {
+    expect(htmlYazimi('<a href="#">E-posta, 7 gün</a><button>e-posta</button>')).toBe(
+      `<a href="#">E-posta, 7${NBSP}gün</a><button>e-posta</button>`,
+    );
   });
 
   it("dokunulmaz ögeden sonra yazı yine düzelir; kendini kapatan etiket sayılmaz", () => {

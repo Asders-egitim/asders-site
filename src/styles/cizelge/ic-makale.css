@@ -106,12 +106,7 @@
   }
 
   body.genis .ic-makale .ic-obur > li {
-    max-width: none;
     margin: 0;
-  }
-
-  body.genis .ic-makale .ic-obur p {
-    max-width: 40rem;
   }
 
   body.genis .ic-makale .ic-yazi__giris > * {

@@ -65,7 +65,7 @@
     break-after: avoid;
   }
 
-  body.genis .ic-ozellikler :is(li, tr, .ekran, details),
+  body.genis .ic-ozellikler :is(p, li, tr, .ekran, details),
   body.genis .ic-ozellikler table,
   body.genis .ic-indir :is(#hangisi, #windows, #yedek) > :is(p, ul, ol) {
     break-inside: avoid;

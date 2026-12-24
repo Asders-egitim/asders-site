@@ -32,6 +32,11 @@ main .as-bolum.ustsuz {
   font-weight: 600;
 }
 
+/* Kart başlığı h2 olsa da altı kart başlığınınkidir (8 px). */
+.as-yigin > h2.kart-basligi:not(:last-child) {
+  margin-bottom: calc(var(--as-bosluk-2) - var(--as-yigin-boslugu));
+}
+
 /* Tek bağlantılı kart bütünüyle basılır (titreyen el için büyük hedef); üstünde kenar vurgu rengini alır. */
 .kart-tam {
   position: relative;
