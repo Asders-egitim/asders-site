@@ -13,6 +13,7 @@ const t = ceviri(dil).kunye;
 ---
 
 <Taban dil={dil} yol="kunye/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
+  <div class="kisa-sayfa">
   <SayfaBasi baslik={t.baslik} giris={t.not}>
     <div class="blok as-yigin" slot="yan">
       <h2 class="kart-basligi">{t.ulasBaslik}</h2>
@@ -56,6 +57,7 @@ const t = ceviri(dil).kunye;
       </div>
     </div>
   </section>
+  </div>
 </Taban>
 
 <style>
@@ -63,6 +65,13 @@ const t = ceviri(dil).kunye;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     gap: var(--as-bosluk-5);
+  }
+
+  /* Yan yana düzende bilgiler alt alta durur: yanında ilgili sayfalar. */
+  @media (min-width: 96rem) {
+    .kunye {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   dt {

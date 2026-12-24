@@ -1,5 +1,6 @@
 ---
-// "Biz kimiz": başlık ve tek blok kısa mektup (kâğıt üstünde; sonunda markanın adının kökeni ve iki imza).
+// "Biz kimiz": başlık ve tek blok kısa mektup (metindir: kutu değil, üstünde ince çizgi; sonunda markanın adının
+// kökeni ve iki imza).
 import { ceviri } from "../../i18n";
 import { cizelgeAcik, type Dil } from "../../lib/site";
 
@@ -12,7 +13,7 @@ const t = ceviri(dil).ana.biz;
 ---
 <div class="as-yigin" id="biz">
   <h2>{t.baslik}</h2>
-  <div class="mektup as-kagit as-kagit--genis-ic as-yigin">
+  <div class="blok as-yigin">
     {t.not.map((paragraf) => <p>{paragraf}</p>)}
     <p>{t.ad}</p>
     <ul class="imzalar">
@@ -28,7 +29,7 @@ const t = ceviri(dil).ana.biz;
 </div>
 
 <style>
-  /* Mektubun sonundaki iki imza: kâğıdın içinde, ayrı kart değil. */
+  /* Mektubun sonundaki iki imza: metnin devamı, ayrı kart değil. */
   .imzalar {
     display: flex;
     flex-wrap: wrap;

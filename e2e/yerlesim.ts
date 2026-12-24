@@ -20,18 +20,13 @@ async function hepsi(page: Page, hal: string): Promise<string[]> {
   return bulunan;
 }
 
-/** `isaretli`: başka kolun düzelteceği sayfalar; kusurları giderilince listeden çıkar. */
-export function yerlesimTestleri(
-  yollar: readonly string[],
-  isaretli: readonly string[] = [],
-): void {
+export function yerlesimTestleri(yollar: readonly string[]): void {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 
   for (const yol of yollar) {
     test(`yerleşim ${yol}: başlık binmez ve bölünmez, üstü altından geniş, kutular çakışmaz, satır en çok 80 harf`, async ({
       page,
     }) => {
-      test.fixme(isaretli.includes(yol), "başka kol düzeltiyor (tur 6)");
       await page.route("https://challenges.cloudflare.com/**", (y) => y.abort());
       await page.addInitScript({ content: SAYFA_BETIGI });
       await page.goto(yol);

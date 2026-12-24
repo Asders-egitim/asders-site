@@ -27,7 +27,8 @@ const s = ceviri(dil).ana.urunler;
     {cizelgeAcik ? (
       <Fragment>
         <div class="as-dugmeler">
-          <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={urun.adres}>{urun.dugme}</a>
+          {/* Ekranda tek dolu düğme: ilk ekranınki. Karttaki ikincildir. */}
+          <a class="as-dugme as-dugme--buyuk" href={urun.adres}>{urun.dugme}</a>
           <a class="as-baglanti--tek" href={`${urun.adres}ozellikler/`}>{s.ozellikBag}</a>
         </div>
         <p class="as-soluk">{urun.guven}</p>

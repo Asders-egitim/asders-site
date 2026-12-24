@@ -18,6 +18,7 @@ const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
 ---
 
 <Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={aciklama}>
+  <div class="kisa-sayfa">
   <SayfaBasi baslik={t.baslik} giris={t.ozet}>
     <p>{sayfa.soru}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></p>
     <p class="as-soluk">{t.tarih}</p>
@@ -37,11 +38,19 @@ const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
       </div>
     </div>
   </section>
+  </div>
 </Taban>
 
 <style>
   p,
   li {
     overflow-wrap: break-word;
+  }
+
+  /* Başlık sütununun yanında üç sütun. */
+  @media (min-width: 96rem) {
+    .bloklar {
+      columns: 21rem;
+    }
   }
 </style>

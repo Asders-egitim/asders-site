@@ -33,6 +33,13 @@ const t = ceviri(dil).yok;
 </Taban>
 
 <style>
+  /* Çok geniş ekranda kartlar sayfanın yarısından geniş alır. */
+  @media (min-width: 96rem) {
+    :global(.as-sayfa-basi .yedi-bes) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+
   /* Dört sayfa kartı iki sıra, iki sütun. */
   @media (min-width: 44rem) {
     .kartlar > li {

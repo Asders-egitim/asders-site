@@ -96,12 +96,13 @@ test("ilk ekran: başlık en çok 52 px ve üç satır; iki düğme ve kimin yap
   await expect(page.getByText("okullar da kullanabilir")).toHaveCount(1);
 });
 
-test("ürüne giden birincil düğmeler ürün vurgusunda", async ({ page }) => {
+test("ürüne giden birincil düğme ürün vurgusunda; karttaki ikincildir", async ({ page }) => {
   await page.goto("/tr/");
-  for (const ad of ["Örnek haftayı deneyin", "ASDers Çizelge’yi tanıyın"]) {
-    const dugme = page.getByRole("link", { name: ad, exact: true });
-    await expect(dugme).toHaveCSS("background-color", "rgb(55, 59, 219)");
-  }
+  const ilk = page.getByRole("link", { name: "Örnek haftayı deneyin", exact: true });
+  await expect(ilk).toHaveCSS("background-color", "rgb(55, 59, 219)");
+  const kart = page.getByRole("link", { name: "ASDers Çizelge’yi tanıyın", exact: true });
+  await expect(kart).not.toHaveClass(/as-dugme--birincil/);
+  await expect(kart).toHaveAttribute("href", "/tr/cizelge/");
 });
 
 test("gizlilik: lisans formu ve uygulama da anlatılır", async ({ page }) => {

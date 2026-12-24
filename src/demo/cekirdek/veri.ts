@@ -1,4 +1,4 @@
-// Örnek kurum: üç sınıf, on öğretmen, Salı'dan Pazar'a 6 gün, günde 7 saat, 90 ders saati. Adlar uydurmadır.
+// Örnek kurum: üç sınıf, on öğretmen, Salı'dan Pazar'a 6 gün, günde 7 saat, 90 ders saati. Adlar örnektir.
 // Bütün dersler iki saatliktir. Dizme 1., 3. ve 5. saatten başlatır; elle taşınan ders öğle arasını (4. saatten
 // sonra) bölmeyen her saate konur.
 import type { Ders, Durum, Ogretmen, Sinif } from "./tipler";

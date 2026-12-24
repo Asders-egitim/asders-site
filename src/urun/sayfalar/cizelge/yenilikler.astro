@@ -19,6 +19,7 @@ const capa = (ad: string) => ad.replace(".", "-");
 const ek = (ad: string) => (bekleyenSurum(ad) ? `(${y.bekliyor})` : gunAdi(surumTarihi(ad)));
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/yenilikler/" baslik={y.seoBaslik} aciklama={y.seoAciklama}>
+  <div class="kisa-sayfa">
   <SayfaBasi baslik={y.baslik} giris={y.giris}>
     {!yayinda() && <Not class="ic-bekliyor" slot="yan">{doldur(y.bekleyenNot, { surum: siradakiSurum })}</Not>}
   </SayfaBasi>
@@ -37,6 +38,7 @@ const ek = (ad: string) => (bekleyenSurum(ad) ? `(${y.bekliyor})` : gunAdi(surum
       }
       <p class="surum-sonu"><a class="as-baglanti--tek" href={`/${dil}/cizelge/indir/#guncelleme`}>{y.guncellemeBaglanti}</a></p>
     </div>
+  </div>
   </div>
   <Kapanis dil={dil} soz={t.kapanis.dene} />
 </CizelgeTaban>
