@@ -1,6 +1,8 @@
 // Ana sayfa (ADR 0016): marka kendini tanıtır, ürünler yana kayar, Biz kimiz, iletişim satırı. Sözcük bütçesi
 // çerçevelerin dışında 170, ilk ekranda 25'tir (e2e/ortak/sozcuk.spec.ts). Gelecek ürünlerin yalnız adı yazılır.
 // Ürünün adı "ASDers Çizelge"dir; başka yerde "Çizelge".
+import { cizelge } from "../../lib/site";
+
 export const ana = {
   seoBaslik: "Okullar, kurslar ve dershaneler için yazılım",
   seoAciklama:
@@ -9,6 +11,8 @@ export const ana = {
   tanitim: "ASDers okullara, kurslara ve dershanelere yazılım yapar.",
   urunler: {
     baslik: "Ürünler",
+    /** Ürünün ne olduğu; kartın başında adıyla. */
+    tanim: cizelge.tanim,
     /** Ürün yayımlanana kadar, eylemin yanında; sayfada bir kez. */
     kapali: "Henüz yayında değil.",
     dugmeTani: "Çizelge’yi tanıyın",

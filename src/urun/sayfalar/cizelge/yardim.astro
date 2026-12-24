@@ -9,16 +9,16 @@ import { sssSemasi } from "../../../components/cizelge/ic/yapisal";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import SoruListesi from "../../../components/cizelge/SoruListesi.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
-import { ceviri } from "../../../i18n";
+import { urunSozleri } from "../../../i18n";
 import { yardimSorulari } from "../../../i18n/tr/cizelge/yardim";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { doldur } from "../../../lib/metin";
-import { type Dil, dilYollari } from "../../../lib/site";
+import { type Dil, urunYollari } from "../../../lib/site";
 import "../../../styles/cizelge/ic.css";
 
-export const getStaticPaths = dilYollari;
+export const getStaticPaths = urunYollari;
 const dil = Astro.params.dil as Dil;
-const t = ceviri(dil).cizelge;
+const t = urunSozleri(dil);
 const y = t.yardim;
 const yaz = `/${dil}/iletisim/?konu=takildim`;
 ---

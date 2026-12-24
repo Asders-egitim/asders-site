@@ -1,4 +1,4 @@
-// Örnek kurum: üç sınıf, on öğretmen, Salı'dan Pazar'a 6 gün, günde 7 saat, 90 ders saati. Adlar örnektir.
+// Türkçe örnek kurum: üç sınıf, on öğretmen, Salı'dan Pazar'a 6 gün, günde 7 saat, 90 ders saati. Adlar örnektir.
 // Bütün dersler iki saatliktir. Dizme 1., 3. ve 5. saatten başlatır; elle taşınan ders öğle arasını (4. saatten
 // sonra) bölmeyen her saate konur.
 import type { Ders, Durum, Ogretmen, Sinif } from "./tipler";
@@ -54,7 +54,8 @@ const SINIFLAR: readonly (readonly [Sinif, Yuk])[] = [
 
 const ogretmenBul = new Map<string, Ogretmen>(OGRETMENLER.map((o) => [o.kod, o]));
 
-const sinifinDersleri = ([sinif, yuk]: readonly [Sinif, Yuk]): Ders[] =>
+/** Sınıfın dizilmemiş dersleri; `yuk` öğretmen kodları, dizme sırasıyla. */
+export const sinifinDersleri = ([sinif, yuk]: readonly [Sinif, readonly string[]]): Ders[] =>
   yuk.flatMap((kod, i) => {
     const ogretmen = ogretmenBul.get(kod);
     const kacinci = yuk.slice(0, i + 1).filter((k) => k === kod).length;

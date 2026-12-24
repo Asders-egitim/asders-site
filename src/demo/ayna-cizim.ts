@@ -9,8 +9,10 @@ export const YARIM_HAFTA = 3;
 /** Çekirdeğin yayını: bütün cihazlar bunu gösterir. */
 export interface Yayin {
   readonly hafta: Durum;
-  /** Son dokunulan ya da görünen gün: telefon bu günü, ekran ve tablet bunu içeren yarım haftayı açar. */
+  /** Son dokunulan ya da görünen gün: telefon bunu açar. */
   readonly gun: number;
+  /** Ekranda ve tablette açılan ilk gün. */
+  readonly ilkGun: number;
   /** Son dokunulan dersin öğretmeni. */
   readonly ogretmen: string;
   /** Elde tutulan ders. */
@@ -27,7 +29,9 @@ export interface AynaGozu {
   readonly ortulu: boolean;
 }
 
-export const yarimBasi = (gun: number): number => Math.floor(gun / YARIM_HAFTA) * YARIM_HAFTA;
+/** Günü gösteren sayfanın ilk günü. Beş günlük haftanın ikinci sayfası çarşambadan başlar: sayfa hep doludur. */
+export const sayfaBasi = (gun: number, gunAdedi: number, gunSayisi: number): number =>
+  Math.min(Math.floor(gun / gunAdedi) * gunAdedi, gunSayisi - gunAdedi);
 
 /** Satır satır (sınıf), gün gün, saat saat bütün gözler. */
 export function aynaGozleri(hafta: Durum, ilkGun: number, gunAdedi: number): AynaGozu[] {

@@ -1,6 +1,7 @@
 // Kenar testleri (workerd, ağ yok): güvenlik başlıkları ve CSP, statik varlıklar dahil.
 import { env } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
+import type { Dil } from "./core/iletisim";
 import type { Env } from "./env";
 import { CSP, guvenlikBasliklari } from "./guvenlik";
 import worker from "./index";
@@ -69,10 +70,10 @@ describe("Worker yanıtları", () => {
     expect(y.headers.has("set-cookie")).toBe(false);
   });
 
-  it("kök adres ana dile 301 ile yönlenir ve başlıklıdır", async () => {
+  it("kök adres dil başlığı yokken ana dile 302 ile yönlenir ve başlıklıdır", async () => {
     const ortam = { ANA_DIL: "tr" } as unknown as Env;
     const y = await worker.fetch(new Request("https://ornek.example.com/"), ortam);
-    expect(y.status).toBe(301);
+    expect(y.status).toBe(302);
     expect(y.headers.get("location")).toBe("/tr/");
     expect(y.headers.get("content-security-policy")).toBeTruthy();
   });
@@ -119,32 +120,60 @@ describe("asıl adres", () => {
     expect(www.status).toBe(301);
     expect(www.headers.get("location")).toBe("https://asders.net/");
   });
-  it("asıl adresteki kök istek yine ana dile gider", async () => {
-    const y = await worker.fetch(new Request("https://asders.net/"), ortam);
-    expect(y.status).toBe(301);
-    expect(y.headers.get("location")).toBe("/tr/");
+  it("asıl adresteki kök istek tarayıcının diline geçici gider; önbellek dile bakar, çerez yok", async () => {
+    for (const [baslik, hedef] of [
+      [undefined, "/tr/"],
+      ["en-US,en;q=0.9,tr;q=0.4", "/tr/"],
+      ["de-AT,de;q=0.9,en;q=0.8", "/de/"],
+      ["fr-FR,fr;q=0.9", "/en/"],
+    ] as const) {
+      const y = await worker.fetch(
+        new Request(
+          "https://asders.net/",
+          baslik ? { headers: { "accept-language": baslik } } : {},
+        ),
+        ortam,
+      );
+      expect(y.status).toBe(302);
+      expect(y.headers.get("location"), baslik).toBe(hedef);
+      expect(y.headers.get("vary")).toBe("Accept-Language");
+      expect(y.headers.get("cache-control")).toBe("no-store");
+      expect(y.headers.has("set-cookie")).toBe(false);
+    }
   });
 });
 
 describe("ürün kapalıyken ürün adresleri", () => {
   const ortam = () => sahteVarlik(new Response("yok", { status: 404 }));
-  const iste = (yol: string, urunAcik: boolean) =>
+  const iste = (yol: string, urunDilleri: readonly Dil[]) =>
     yonlendirici(
       new Request(`https://ornek.example.com${yol}`),
       { ...ortam(), ANA_DIL: "tr" },
-      urunAcik,
+      urunDilleri,
     );
 
   it("404 yerine geçici olarak ana sayfadaki Ürünler bölümüne gider", async () => {
     for (const yol of ["/tr/cizelge/", "/tr/cizelge/lisans/", "/tr/rehber/bir-yazi/"]) {
-      const y = await iste(yol, false);
+      const y = await iste(yol, []);
       expect(y.status, yol).toBe(302);
       expect(y.headers.get("location")).toBe("/tr/#urunler");
     }
   });
 
+  it("ürünün o dilde sayfası yokken o dilin Ürünler bölümüne gider; bilinmeyen dil ana dile", async () => {
+    for (const [yol, hedef] of [
+      ["/en/cizelge/features/", "/en/#urunler"],
+      ["/de/rehber/", "/de/#urunler"],
+      ["/fr/cizelge/", "/tr/#urunler"],
+    ] as const) {
+      const y = await iste(yol, yol.startsWith("/fr") ? [] : ["tr"]);
+      expect(y.status, yol).toBe(302);
+      expect(y.headers.get("location")).toBe(hedef);
+    }
+  });
+
   it("açıkken adres statik varlıklara gider; başka adresler iki hâlde de öyle", async () => {
-    expect((await iste("/tr/cizelge/", true)).status).toBe(404);
-    expect((await iste("/tr/yok/", false)).status).toBe(404);
+    expect((await iste("/tr/cizelge/", ["tr"])).status).toBe(404);
+    expect((await iste("/tr/yok/", [])).status).toBe(404);
   });
 });

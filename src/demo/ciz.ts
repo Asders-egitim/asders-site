@@ -1,6 +1,7 @@
 // Haftanın ekrana çizilmesi. Kartlar taşınmaz: her gözün kartı yerinde durur, içi haftaya göre yazılır; bu
 // yüzden taşırken odak düşmez ve düzen oynamaz.
-import { demoTr } from "../i18n/tr/cizelge/demo";
+
+import { sayfaBasi, YARIM_HAFTA } from "./ayna-cizim";
 import { gozdeki, saatleri } from "./cekirdek/kurallar";
 import type { Durum } from "./cekirdek/tipler";
 import { BLOK } from "./cekirdek/veri";
@@ -8,6 +9,7 @@ import { cubuguTazele } from "./cubuk";
 import { duragiTasi } from "./gunler";
 import { basliklari } from "./kimlik";
 import { type Goz, parca, type Sahne, yaz } from "./sahne";
+import { soz } from "./soz";
 
 /** Ders ilk saatinin gözünde iki sütun kaplar; ikinci saatinin gözü örtülür. */
 function gozuCiz(durum: Durum, { oge, sinif, yer }: Goz): void {
@@ -24,11 +26,11 @@ function gozuCiz(durum: Durum, { oge, sinif, yer }: Goz): void {
     kart.dataset.ders = ders?.id ?? "";
     // Ögeler yerinde kalır: basılan yazı silinseydi tıklama ızgaranın dışından gelmiş sayılırdı.
     yaz(soyad, ders?.ogretmen.soyad ?? "");
-    yaz(brans, ders ? demoTr.kisaltma(ders.ogretmen.brans) : "");
+    yaz(brans, ders ? soz.kisaltma(ders.ogretmen.brans) : "");
   }
   const ad = oge.querySelector(".as-gorunmez");
   if (ad) {
-    yaz(ad, demoTr.okuyucu.gozAdi(yer, ders, oge.dataset.sonuc));
+    yaz(ad, soz.okuyucu.gozAdi(yer, ders, oge.dataset.sonuc));
   }
 }
 
@@ -41,9 +43,14 @@ export function gozleriCiz(sahne: Sahne): void {
 
 /** Öbür cihazlar aynı durumu gösterir. */
 export function yayinla(sahne: Sahne): void {
+  const { simdi } = sahne.gecmis;
   sahne.yayinla({
-    hafta: sahne.gecmis.simdi,
+    hafta: simdi,
     gun: sahne.gun,
+    ilkGun:
+      sahne.gunAdedi === YARIM_HAFTA
+        ? sahne.ilkGun
+        : sayfaBasi(sahne.gun, YARIM_HAFTA, simdi.gunSayisi),
     ogretmen: sahne.ogretmen,
     elde: sahne.tutulan,
     diziliyor: sahne.diziliyor,

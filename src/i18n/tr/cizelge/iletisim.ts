@@ -5,15 +5,29 @@ import { iletisim as ortak } from "../iletisim";
 export const iletisim = {
   once: "Çizelge’yi kullanırken takıldıysanız aradığınız yanıt Yardım sayfasında olabilir.",
   onceBaglanti: "Yardım’a bakın",
+  // Üründen gelen ziyaretçinin dönüş bağlantısı.
+  donus: "ASDers Çizelge’ye dönün",
   konu: "Ne hakkında yazıyorsunuz?",
   // Anahtarlar Worker'ın tanıdığı değerlerdir (worker/core/mesaj.ts).
   konular: {
     "": "Seçin",
     lisans: "Lisans ve fiyat",
+    uyar: "Kurumuma uyar mı?",
     takildim: "ASDers Çizelge’yi kullanırken takıldım",
+    cizelge: "ASDers Çizelge hakkında",
     tahta: "Akıllı tahta ya da soru üretim atölyesi",
     baska: "Başka bir konu",
   },
+  // Seçilen konuda mesaja ne yazılacağı; anahtarlar konu değerleridir.
+  ipuclari: {
+    lisans: "Öğretmen, şube ve bilgisayar sayısını yazın.",
+    uyar: "Günlerinizi, sınıf ve öğretmen sayınızı yazın.",
+    takildim: "Nerede açtığınızı ve ekranda ne yazdığını yazın.",
+    tahta: "Kademeyi yazın; tahta için kaç tahtanız olduğunu da ekleyin.",
+  },
+  // Lisans formunun betiksiz uyarısına eklenen cümle (i18n/form-kabugu.ts).
+  betiksizLisans:
+    "E-postaya kurumunuzun adını, adınızı, kaç öğretmeniniz olduğunu ve kaç bilgisayarda kullanacağınızı yazın.",
   konuHatasi: "Ne hakkında yazdığınızı seçin.",
   // "Lisans ve fiyat" seçilince: ayrıntılı form Lisans sayfasındadır.
   lisansNotu:

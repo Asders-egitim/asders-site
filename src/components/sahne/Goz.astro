@@ -5,15 +5,18 @@ import { gozdeki, saatleri } from "../../demo/cekirdek/kurallar";
 import type { Durum, Yer } from "../../demo/cekirdek/tipler";
 import { BLOK } from "../../demo/cekirdek/veri";
 import { basliklari } from "../../demo/kimlik";
-import { demoTr as t } from "../../i18n/tr/cizelge/demo";
+import { demo } from "../../i18n/demo";
+import type { Dil } from "../../lib/adres";
 
 interface Props {
+  dil: Dil;
   hafta: Durum;
   sinif: string;
   yer: Yer;
 }
 
-const { hafta, sinif, yer } = Astro.props;
+const { dil, hafta, sinif, yer } = Astro.props;
+const t = demo(dil);
 const kaplayan = gozdeki(hafta, sinif, yer);
 const ders = kaplayan?.yer?.saat === yer.saat ? kaplayan : undefined;
 ---

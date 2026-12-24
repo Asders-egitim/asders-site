@@ -1,4 +1,5 @@
 // Saf SEO yardımcıları: kanonik URL, hreflang karşılıkları, JSON-LD. Astro'ya bağımlı değildir.
+import { adres, type Dil } from "./adres";
 
 /** Bir sayfanın `<head>`'i için yerleşimlerin Seo'ya verdiği özellikler. */
 export interface SayfaOzellikleri {
@@ -7,8 +8,8 @@ export interface SayfaOzellikleri {
   baslik: string;
   aciklama: string;
   noindex?: boolean;
-  /** Sayfanın var olduğu diller (öntanım: hepsi). */
-  diller?: "tr"[];
+  /** Sayfanın var olduğu diller (öntanım: yol tablosu, lib/adres.ts). */
+  diller?: Dil[];
   /** Hazır JSON-LD (öntanım: ana sayfa WebSite, diğerleri WebPage). */
   jsonLdVeri?: Record<string, unknown>;
   /** Başlığın sonuna eklenen ad (öntanım: marka). Ürün sayfaları ürün adını verir. */
@@ -22,16 +23,15 @@ export interface Alternatif {
 
 export interface SayfaKonumu {
   kok: string;
-  dil: string;
-  /** Dil önekinden sonraki yol: "" (ana sayfa) ya da "iletisim/" gibi, sonda eğik çizgi. */
+  dil: Dil;
+  /** Dil önekinden sonraki yol, Türkçe kimliğiyle: "" (ana sayfa) ya da "iletisim/". */
   yol: string;
 }
 
 export interface AlternatifGirdisi {
   kok: string;
   /** Sayfanın var olduğu diller. */
-  diller: readonly string[];
-  anaDil: string;
+  diller: readonly Dil[];
   yol: string;
 }
 
@@ -41,28 +41,28 @@ export function tamBaslik(baslik: string, marka: string): string {
 }
 
 /** Sayfanın mutlak ve kanonik adresi (`https://alan/dil/yol/`). */
-export function sayfaUrl({ kok, dil, yol }: SayfaKonumu): string {
-  const duzgun = yol === "" || yol.endsWith("/") ? yol : `${yol}/`;
-  return `${kok}/${dil}/${duzgun}`;
+export const sayfaUrl = ({ kok, dil, yol }: SayfaKonumu): string => `${kok}${adres(dil, yol)}`;
+
+/** Her dil için hreflang + x-default: ana sayfada dili seçen kök adres, öbür sayfalarda İngilizcesi (yoksa ilk dil). */
+export function alternatifler({ kok, diller, yol }: AlternatifGirdisi): Alternatif[] {
+  const liste = diller.map((dil) => ({
+    hreflang: dil as string,
+    href: sayfaUrl({ kok, dil, yol }),
+  }));
+  const obur = liste.find((a) => a.hreflang === "en") ?? liste[0];
+  if (!obur) return [];
+  const varsayilan = yol === "" ? `${kok}/` : obur.href;
+  return [...liste, { hreflang: "x-default", href: varsayilan }];
 }
 
-/** Her dil için hreflang + x-default (ana dilin adresi). Ana dil sayfada yoksa x-default eklenmez. */
-export function alternatifler({ kok, diller, anaDil, yol }: AlternatifGirdisi): Alternatif[] {
-  const liste = diller.map((dil) => ({ hreflang: dil, href: sayfaUrl({ kok, dil, yol }) }));
-  if (!diller.includes(anaDil)) return liste;
-  return [...liste, { hreflang: "x-default", href: sayfaUrl({ kok, dil: anaDil, yol }) }];
-}
+const OG_YEREL: Record<Dil, string> = { tr: "tr_TR", en: "en_GB", de: "de_DE" };
 
-const OG_YEREL: Record<string, string> = { tr: "tr_TR", en: "en_US", de: "de_DE" };
-
-/** Open Graph yerel kodu (tr -> tr_TR); bilinmeyen dil olduğu gibi döner. */
-export function ogYerel(dil: string): string {
-  return OG_YEREL[dil] ?? dil;
-}
+/** Open Graph yerel kodu (tr -> tr_TR). */
+export const ogYerel = (dil: Dil): string => OG_YEREL[dil];
 
 export interface JsonLdGirdisi {
   kok: string;
-  dil: string;
+  dil: Dil;
   yol: string;
   ad: string;
   baslik: string;
@@ -134,6 +134,7 @@ const KACIS: Record<string, string> = {
 
 export interface KurumGirdisi {
   kok: string;
+  dil: Dil;
   ad: string;
   aciklama: string;
   eposta: string;
@@ -146,7 +147,7 @@ export function kurumDugumu(g: KurumGirdisi): Record<string, unknown> {
     "@type": "Organization",
     "@id": `${g.kok}/#kurum`,
     name: g.ad,
-    url: `${g.kok}/tr/`,
+    url: `${g.kok}/${g.dil}/`,
     logo: `${g.kok}/simge-512.png`,
     description: g.aciklama,
     email: g.eposta,

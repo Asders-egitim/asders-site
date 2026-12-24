@@ -4,16 +4,19 @@
 import { aynaGozleri, YARIM_HAFTA } from "../../demo/ayna-cizim";
 import type { Durum } from "../../demo/cekirdek/tipler";
 import { GUNDEKI_SAAT } from "../../demo/cekirdek/veri";
-import { demoTr as t } from "../../i18n/tr/cizelge/demo";
+import { demo } from "../../i18n/demo";
 import Hafta from "./Hafta.astro";
 import "../../demo/cz-ayna.css";
+import type { Dil } from "../../lib/adres";
 
 interface Props {
+  dil: Dil;
   tur: "ekran" | "tablet" | "telefon";
   hafta: Durum;
 }
 
-const { tur, hafta } = Astro.props;
+const { dil, tur, hafta } = Astro.props;
+const t = demo(dil);
 const gunAdedi = tur === "telefon" ? 1 : YARIM_HAFTA;
 const en = gunAdedi * GUNDEKI_SAAT;
 const gozler = aynaGozleri(hafta, 0, gunAdedi);
@@ -47,7 +50,7 @@ const gozler = aynaGozleri(hafta, 0, gunAdedi);
           ))
         }
       </span>
-      {tur === "telefon" && <Hafta hafta={hafta} />}
+      {tur === "telefon" && <Hafta dil={dil} hafta={hafta} />}
     </span>
   </span>
   {tur === "ekran" && <span class="kucuk-ayak" aria-hidden="true"></span>}

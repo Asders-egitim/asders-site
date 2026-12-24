@@ -1,30 +1,19 @@
 // Canlı önizlemenin çerçevesinin içindeki sözler: ASDers Çizelge'nin Program ekranında yazdığı gibidir (ADR 0009).
 // Beklenen kalıplar e2e/cizelge/gercek.json'dadır, demo.test.ts karşılaştırır.
-import type { Birakma } from "../../../demo/cekirdek/birak";
 import type { Ders, Engel, Yer } from "../../../demo/cekirdek/tipler";
 import type { BosNeden } from "../../../demo/cekirdek/uygun";
-
-/** Okurun derse dokunma yolu: yönergeler buna göre yazılır. */
-export type Kip = "fare" | "dokunma" | "klavye";
-
-export type Ret = Extract<Birakma, { tur: "engel" }>;
+import {
+  gunAraligi,
+  type Kip,
+  type Ret,
+  saatListesi,
+  saatliAdlar,
+  zil,
+  zilBasi,
+} from "../../demo-ortak";
 
 export const gunler = ["Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
 export const gunlerKisa = ["Sal", "Çar", "Per", "Cum", "Cmt", "Pzr"];
-
-/** Ders 45, teneffüs 10 dakika; 4. dersten sonra 50 dakika ara. */
-const ziller: readonly (readonly [bas: string, son: string])[] = [
-  ["10:00", "10:45"],
-  ["10:55", "11:40"],
-  ["11:50", "12:35"],
-  ["12:45", "13:30"],
-  ["14:20", "15:05"],
-  ["15:15", "16:00"],
-  ["16:10", "16:55"],
-];
-/** İlk saatin başından son saatin sonuna: "10:00–11:40". */
-const zil = (ilk: number, son: number): string =>
-  `${ziller[ilk]?.[0] ?? ""}–${ziller[son]?.[1] ?? ""}`;
 
 export const gunAdi = (gun: number): string => gunler[gun] ?? "";
 export const yerAdi = ({ gun, saat }: Yer): string => `${gunAdi(gun)} ${saat + 1}. saat`;
@@ -35,9 +24,7 @@ export const dersYeri = ({ gun, saat }: Yer): string =>
 /** Tek ders anılırken öğretmenin kısa adı yazar: "Mezun Sayısal A · HK Türkçe". */
 const kodluAd = ({ sinif, ogretmen }: Ders): string =>
   `${sinif.ad} · ${ogretmen.kod} ${ogretmen.brans}`;
-/** İki ders birden anılırken öğretmenin adı ve saati: "Mezun Sayısal A · Hasan Kaya (Salı 3. saat)". */
-const saatliAd = ({ sinif, ogretmen, yer }: Ders): string =>
-  `${sinif.ad} · ${ogretmen.ad}${yer ? ` (${yerAdi(yer)})` : ""}`;
+const saatliAd = saatliAdlar(yerAdi);
 
 function engelSozu(neden: Engel): string {
   switch (neden.tur) {
@@ -70,13 +57,6 @@ function bosSozu({ ogretmen }: Ders, neden: BosNeden | null): string {
   }
 }
 
-/** En çok üç saat adıyla: "Çar 3, Per 5, Per 6…". */
-const saatListesi = (yerler: readonly Yer[]): string =>
-  `${yerler
-    .slice(0, 3)
-    .map(({ gun, saat }) => `${gunlerKisa[gun] ?? ""} ${saat + 1}`)
-    .join(", ")}${yerler.length > 3 ? "…" : ""}`;
-
 const takasOlacak = (ders: Ders, obur: Ders): string =>
   `${saatliAd(ders)} ile ${saatliAd(obur)} yer değiştirecek`;
 
@@ -98,7 +78,7 @@ export const uygulama = {
   /** Uygulama saatleri sayar ve sarı işaretleri baş harfle açıklar; sahne yalnız ne yapılacağını söyler ve saati renginden
    * başka noktasıyla da tarif eder (ADR 0009; WCAG 1.3.3). */
   yesil: (kip: Kip): string => `Yeşil, noktalı saate ${kip === "dokunma" ? "dokunun" : "basın"}`,
-  otekiGunler: (yerler: readonly Yer[]): string => `Uygun: ${saatListesi(yerler)}`,
+  otekiGunler: (yerler: readonly Yer[]): string => `Uygun: ${saatListesi(gunlerKisa, yerler)}`,
   yerYok: bosSozu,
   /** Görünen günlerde yer değiştirecek ders varsa. */
   takasEki: "⇄ işaretli dersle yer değişir.",
@@ -122,12 +102,11 @@ export const uygulama = {
   gunSecici: "Haftada görünen günler",
   onceki: { gun: "Önceki gün", yarim: "Önceki günler" },
   sonraki: { gun: "Sonraki gün", yarim: "Sonraki günler" },
-  aralik: (ilk: number, son: number): string =>
-    ilk === son ? (gunlerKisa[ilk] ?? "") : `${gunlerKisa[ilk]}–${gunlerKisa[son]}`,
+  aralik: (ilk: number, son: number): string => gunAraligi(gunlerKisa, ilk, son),
   /** Satır başına sığmayan ad ortasından kısalır, ayırt eden son harf kalır: "Mezun Say A" (son ikisi bölünmez). */
   kisaSinif: (ad: string): string => ad.replace("Sayısal ", "Say\u00a0"),
   derslik: (ad: string): string => `${ad} dersliği`,
   /** Sütun genişse ders sırasının altında dersin başladığı saat: "10:00". */
-  zilBasi: (saat: number): string => ziller[saat]?.[0] ?? "",
-  zil: (saat: number): string => zil(saat, saat),
+  zilBasi,
+  zil,
 };

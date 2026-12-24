@@ -1,7 +1,7 @@
 ---
 // Aynı haftadan çıkan üç kâğıt: pano çarşafı, sınıf ve öğretmen kâğıdı. Geniş ekranda kâğıdın bütünü küçük, telefonda
 // hücre ortasından kesilmeyen okunur bir parçası. Okumak için "Büyüt".
-import { ceviri } from "../../../i18n";
+import { urunSozleri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
 import EkranGoruntusu from "../EkranGoruntusu.astro";
 
@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { dil } = Astro.props;
-const k = ceviri(dil).cizelge.ana.kagit;
+const k = urunSozleri(dil).ana.kagit;
 ---
 <section class="as-bolum ana-bolum">
   <div class="as-sayfa">

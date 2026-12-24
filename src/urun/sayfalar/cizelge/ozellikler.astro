@@ -6,16 +6,16 @@ import OzellikBolumu from "../../../components/cizelge/ic/OzellikBolumu.astro";
 import OzellikIcerigi from "../../../components/cizelge/ic/OzellikIcerigi.astro";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
-import { ceviri } from "../../../i18n";
+import { urunSozleri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { urunUstu } from "../../../layouts/gezinti";
-import { type Dil, dilYollari } from "../../../lib/site";
+import { type Dil, urunYollari } from "../../../lib/site";
 import "../../../styles/cizelge/ic.css";
 import "../../../styles/cizelge/ozellik-kart.css";
 
-export const getStaticPaths = dilYollari;
+export const getStaticPaths = urunYollari;
 const dil = Astro.params.dil as Dil;
-const t = ceviri(dil).cizelge;
+const t = urunSozleri(dil);
 const s = t.ozellikler;
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/ozellikler/" baslik={s.seoBaslik} aciklama={s.seoAciklama}>

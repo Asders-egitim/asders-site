@@ -38,13 +38,14 @@ export function diz(durum: Durum): Durum | null {
   return hafta;
 }
 
-function dizili(): Durum {
-  const hafta = diz(ornekHafta);
+/** Örnek haftanın dizilmiş hâli; örnek sabittir, dizilemiyorsa sayfa hiç derlenmez. */
+export function dizili(ornek: Durum): Durum {
+  const hafta = diz(ornek);
   if (!hafta) {
     throw new Error("örnek hafta dizilemiyor");
   }
   return hafta;
 }
 
-/** Sayfanın açıldığı hafta. Sunucu da betik de bundan başlar: dizme belirlenimcidir, ikisi birebir aynıdır. */
-export const baslangicHaftasi: Durum = dizili();
+/** Türkçe sayfanın açıldığı hafta. Sunucu da betik de bundan başlar: dizme belirlenimcidir, ikisi birebir aynıdır. */
+export const baslangicHaftasi: Durum = dizili(ornekHafta);

@@ -1,10 +1,15 @@
 ---
 // Çerçevenin içinde açılan onay sorusu: iki ders yer değiştirmeden önce sorulur (uygulamadaki gibi). Açıkken
 // çerçevenin gerisi `inert` olur; sayfanın kalanı çalışır (src/demo/soru.ts).
-import { demoTr } from "../../i18n/tr/cizelge/demo";
+import { demo } from "../../i18n/demo";
+import type { Dil } from "../../lib/adres";
 import Simge from "./Simge.astro";
 
-const u = demoTr.uygulama;
+interface Props {
+  dil: Dil;
+}
+
+const u = demo(Astro.props.dil).uygulama;
 ---
 <div class="cz-soru" data-soru hidden>
   <div class="cz-soru-kutu" role="alertdialog" aria-labelledby="cz-soru-baslik" aria-describedby="cz-soru-metni">

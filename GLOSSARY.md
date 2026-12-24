@@ -5,9 +5,12 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Terim                    | Anlam                                                                                         |
 | ------------------------ | --------------------------------------------------------------------------------------------- |
 | Site yapılandırması      | `site.config.json`: alan adı, ana dil, diller, yasal bilgiler, iletişim alanları ve ürün listesi tek yerde.    |
-| Ana dil (`anaDil`)       | Kök yolun yayınlandığı dil; sayfalar `/tr/` altındadır.                    |
+| Ana dil (`anaDil`)       | Sözlerin yazıldığı ilk dil; dili belli olmayan istek (`Accept-Language` yok, bilinmeyen adres) buna düşer. |
+| Yol tablosu              | `src/lib/adres.ts`: sayfanın kimliği (Türkçe yolu) → her dildeki adresi (ADR 0017). |
+| Ürün dilleri (`cizelgeDilleri`) | Ürün sayfalarının yayımlandığı diller; ürün açıkken geçer. |
+| Örnek hafta              | Sahnenin haftası: Türkçede salı–pazar (`cekirdek/veri.ts`), İngilizce ve Almancada pazartesi–cuma (`cekirdek/okul.ts`). |
 | Yer tutucu               | `‹...›` ile işaretli, doldurulması gereken değer; doluncaya kadar `mimari_denetim` kırmızıdır.  |
-| Künye                    | Sağlayıcı ve sorumlu sayfası (`/tr/kunye/`); `noindex`, sitemap dışı.                          |
+| Künye                    | Sağlayıcı ve sorumlu sayfası (`/tr/kunye/`; `/en/legal-notice/`, `/de/impressum/`); `noindex`, sitemap dışı.                          |
 | Gizlilik                 | Gizlilik bildirimi sayfası (`/tr/gizlilik/`); `noindex`, sitemap dışı.                         |
 | Ürün                     | `urunler` listesindeki bir satır; ana sayfada kendi vurgu rengiyle bir kart.                   |
 | ASDers Çizelge           | Ders programı ürününün adı; cümle içinde, karışmayacağı yerde "Çizelge" (`urunler[].ad`, `kisaAd`). "ders programı" sözünün olduğu cümlede tam ad yazılır. |

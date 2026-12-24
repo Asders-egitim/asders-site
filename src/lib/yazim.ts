@@ -1,4 +1,4 @@
-// Satır sonunda bölünmemesi gereken sözler (saf): derlenmiş HTML'in okunan düz yazısında "e-posta" tireden
+// Satır sonunda bölünmemesi gereken sözler (saf): derlenmiş HTML'in okunan düz yazısında "e-posta" ("E-Mail") tireden
 // (görünmez bağlayıcı U+2060; paketin metin/yazim yolu), sayı biriminden ve ürün adı "ASDers Çizelge"
 // (bölünmez boşluk) kopmaz. Nitelikler,
 // <head>, betik, stil ve kod aynen kalır. Bağlayıcı bağlantı, düğme, etiket, seçenek ve soru satırına konmaz:
@@ -17,9 +17,9 @@ const sayiyiBagla = (metin: string): string => metin.replace(/(?<=\d\.?) (?=\p{L
  * parçalanmaz (paketin `.as-bolunmez`i ile aynı sonuç). */
 const adiBagla = (metin: string): string =>
   metin.replaceAll("ASDers Çizelge", "ASDers\u00a0Çizelge");
-/** "e-posta" tireden bölünmez. */
+/** "e-posta" ve Almanca "E-Mail" tireden bölünmez. */
 const epostayiBagla = (metin: string): string =>
-  metin.replace(/(?<!\p{L})([Ee])-(?=posta)/gu, "$1-\u2060");
+  metin.replace(/(?<!\p{L})([Ee])-(?=posta|Mail)/gu, "$1-\u2060");
 
 /** Açık dokunulmaz ve ad taşıyan öge sayıları. */
 interface Derinlik {

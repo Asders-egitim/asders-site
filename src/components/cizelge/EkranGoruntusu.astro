@@ -6,7 +6,7 @@
 
 import Aygit from "@asders/tarz/astro/Aygit.astro";
 import Buyut from "@asders/tarz/astro/Buyut.astro";
-import { ceviri } from "../../i18n";
+import { urunSozleri } from "../../i18n";
 import type { GorselAdi } from "../../i18n/tr/cizelge/gorseller";
 import { buyukGoruntu } from "../../lib/ekran-dosyasi";
 import type { Dil } from "../../lib/site";
@@ -36,7 +36,7 @@ interface Props {
 
 const { dil, ad, oncelikli = false, not = false, altyazisiz = false, kucuk = false } = Astro.props;
 const { dolu = false, adim = false, tam: butun = false, kisaAd } = Astro.props;
-const { sahneler, ortakNot, yanCevir } = ceviri(dil).cizelge.gorseller;
+const { sahneler, ortakNot, yanCevir } = urunSozleri(dil).gorseller;
 const sahne = sahneler[ad];
 
 const { temalar, ...tam } = await buyukGoruntu(ad);

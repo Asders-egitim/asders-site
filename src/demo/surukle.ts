@@ -1,11 +1,12 @@
 // Sürükleme (Pointer Events): fare ve kalem, imleç 12 px'ten çok kayıp dersin gözünden çıkınca (titreyen
 // elin tıklaması sürükleme sayılmaz); parmak basılı tutuştan sonra (yoksa ızgarada sayfayı kaydırmak
 // olanaksız olurdu). Kart yerinde kalır, imleci bir hayalet izler; konumu yalnız --x/--y ile verilir (CSP).
-import { demoTr } from "../i18n/tr/cizelge/demo";
+
 import { gozdeki } from "./cekirdek/kurallar";
 import { cubuguTazele } from "./cubuk";
 import { sayfaCevir } from "./gunler";
 import { type Goz, ogeninGozu, parca, type Sahne } from "./sahne";
+import { soz } from "./soz";
 import { birak, gunDegisti, hedefle, tut, tutulanDers, vazgec } from "./tasima";
 
 /** Bundan küçük kayma tıklamadır. */
@@ -112,7 +113,7 @@ function basla(sahne: Sahne, s: Surukleme): void {
   hayalet.replaceChildren(
     Object.assign(document.createElement("b"), { textContent: ders?.ogretmen.soyad ?? "" }),
     Object.assign(document.createElement("span"), {
-      textContent: demoTr.kisaltma(ders?.ogretmen.brans ?? ""),
+      textContent: soz.kisaltma(ders?.ogretmen.brans ?? ""),
     }),
   );
   dongu(sahne, s);

@@ -1,7 +1,7 @@
 # 0008: Yalnız Türkçe, Türkçe yol adları ve ürün listesi
 
 Tarih: 2026-12-23
-Durum: Kabul edildi (ürün sayfaları ve rehber yolları: ADR 0011)
+Durum: Kabul edildi (ürün sayfaları ve rehber yolları: ADR 0011; "yalnız Türkçe" ve kökte 301 ADR 0017 ile değişti)
 Kapı: 1Y
 
 ## Bağlam

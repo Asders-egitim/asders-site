@@ -1,7 +1,7 @@
 # 0003: SEO, i18n (TR/EN/DE) ve yasal sayfalar
 
 Tarih: 2026-11-19
-Durum: Kabul edildi
+Durum: Kabul edildi (`x-default` ve sayfa adresleri ADR 0017 ile değişti)
 Kapı: 1Y
 
 ## Bağlam

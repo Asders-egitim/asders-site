@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "astro/config";
-import { urunSayfalari } from "./src/urun/butunlesme.ts";
+import { siteSayfalari } from "./src/urun/butunlesme.ts";
 
 const site = JSON.parse(readFileSync(new URL("./site.config.json", import.meta.url), "utf8"));
 // `CIZELGE_ACIK` yalnız açık hâlin derlemesi ve testler içindir (scripts/derle.ts); yayında yapılandırma geçer.
@@ -22,7 +22,7 @@ const provaEklentisi = {
 };
 
 export default defineConfig({
-  integrations: [urunSayfalari(cizelgeAcik)],
+  integrations: [siteSayfalari(cizelgeAcik)],
   site: `https://${site.alanAdi}`,
   output: "static",
   trailingSlash: "always",

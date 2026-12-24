@@ -7,8 +7,9 @@ import "../styles/asders.css";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
 import SimgeTema from "../components/SimgeTema.astro";
 import { ceviri } from "../i18n";
+import { adres } from "../lib/adres";
 import type { SayfaOzellikleri } from "../lib/seo";
-import { cizelgeAcik, type Dil, site } from "../lib/site";
+import { type Dil, urunAcik } from "../lib/site";
 import { dilBaglari, genelSatir } from "./gezinti";
 import Kabuk from "./Kabuk.astro";
 
@@ -19,14 +20,14 @@ interface Props extends SayfaOzellikleri {
 }
 
 const { dil, ...seo } = Astro.props;
-const suAn = seo.yol === undefined ? "" : `/${dil}/${seo.yol}`;
+const suAn = seo.yol === undefined ? "" : adres(dil, seo.yol);
 ---
 <Kabuk dil={dil} {...seo} genis>
   <Fragment slot="head">
     <link rel="stylesheet" href="/urunler.css" />
     <slot name="head" />
   </Fragment>
-  <UstBilgi slot="ust" genel={genelSatir(dil, cizelgeAcik)} suAn={suAn} diller={dilBaglari(site.diller, dil, seo.yol)} dillerAdi={ceviri(dil).dilSecimi.ust}>
+  <UstBilgi slot="ust" genel={genelSatir(dil, urunAcik(dil))} suAn={suAn} diller={dilBaglari(dil, seo.yol, seo.diller)} dillerAdi={ceviri(dil).dilSecimi.ust}>
     <SimgeTema dil={dil} slot="ust-sag" />
   </UstBilgi>
   <slot />

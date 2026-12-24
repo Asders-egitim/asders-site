@@ -30,10 +30,10 @@ interface Soru {
 interface Props {
   sorular: readonly Soru[];
   /** Cevap altındaki bağlantının dil öneki. */
-  dil?: Dil;
+  dil: Dil;
 }
 
-const { sorular, dil = "tr" } = Astro.props;
+const { sorular, dil } = Astro.props;
 ---
 <div class="as-sss">
   {

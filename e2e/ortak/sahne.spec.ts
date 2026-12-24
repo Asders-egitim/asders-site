@@ -38,6 +38,13 @@ const ortulen = (page: Page) =>
 const tasma = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
+/** Ölçüler üç dilde de tutar (ADR 0017). Açık hâlde İngilizce ve Almanca ana sayfa aynıdır: bir kez, kapalıda ölçülür. */
+const DILLER = ["tr", "en", "de"] as const;
+const dildeAc = async (page: Page, dil: (typeof DILLER)[number]) => {
+  test.skip(dil !== "tr" && test.info().project.name === "acik", "kapalı hâlde ölçülür");
+  await ac(page, `/${dil}/`);
+};
+
 test.use({ reducedMotion: "reduce" });
 
 for (const [width, height] of [
@@ -49,25 +56,27 @@ for (const [width, height] of [
   [820, 1180],
   [704, 900],
 ] as const) {
-  test(`${width}: üç cihaz; hangisi öne gelse öbürleri hiçbir gözü örtmez, sayfa taşmaz`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height });
-    await ac(page);
-    await expect(sahne(page).locator(".on")).toBeVisible();
-    for (const onde of [undefined, "tablet", "telefon", "ekran"] as const) {
-      if (onde) await kucuk(page, onde).click();
-      await expect(sahne(page)).toHaveAttribute("data-onde", onde ?? "ekran");
-      for (const c of CIHAZLAR) {
-        await expect(kucuk(page, c)).toBeVisible({ visible: c !== (onde ?? "ekran") });
+  for (const dil of DILLER) {
+    test(`${dil} ${width}: üç cihaz; hangisi öne gelse öbürleri hiçbir gözü örtmez, sayfa taşmaz`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await dildeAc(page, dil);
+      await expect(sahne(page).locator(".on")).toBeVisible();
+      for (const onde of [undefined, "tablet", "telefon", "ekran"] as const) {
+        if (onde) await kucuk(page, onde).click();
+        await expect(sahne(page)).toHaveAttribute("data-onde", onde ?? "ekran");
+        for (const c of CIHAZLAR) {
+          await expect(kucuk(page, c)).toBeVisible({ visible: c !== (onde ?? "ekran") });
+        }
+        expect(await ortulen(page), onde ?? "açılış").toEqual([]);
+        expect(await tasma(page)).toBeLessThanOrEqual(0);
+        await expect(sahne(page).locator("th.cz-gun:visible")).toHaveCount(
+          onde === "telefon" ? 1 : 3,
+        );
       }
-      expect(await ortulen(page), onde ?? "açılış").toEqual([]);
-      expect(await tasma(page)).toBeLessThanOrEqual(0);
-      await expect(sahne(page).locator("th.cz-gun:visible")).toHaveCount(
-        onde === "telefon" ? 1 : 3,
-      );
-    }
-  });
+    });
+  }
 }
 
 const kutu = (page: Page, secici: string) =>
@@ -255,31 +264,33 @@ for (const [width, height] of [
   [390, 844],
   [390, 664],
 ] as const) {
-  test(`${width}×${height}: tanıtım en çok iki satır, üç sınıf satırı ilk ekranda; öne alınan cihaz kesilmez`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height });
-    await ac(page);
-    const h1 = page.locator("main h1");
-    await expect(h1).toBeInViewport({ ratio: 1 });
-    const satir = await h1.evaluate(
-      (h) => h.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(h).lineHeight),
-    );
-    expect(Math.round(satir)).toBeLessThanOrEqual(2);
-    expect((await kutu(page, "[data-ilk-ekran]:has(h1)")).height).toBeLessThanOrEqual(170);
-    const satirlar = sahne(page).locator("[data-izgaralar] tbody tr");
-    await expect(satirlar).toHaveCount(3);
-    const alt = await satirlar.last().evaluate((e) => e.getBoundingClientRect().bottom);
-    expect(height - alt).toBeGreaterThanOrEqual(24);
-    expect(await page.evaluate(() => window.scrollY)).toBe(0);
-    if (width < 704) return;
-    for (const cihaz of ["ekran", "telefon", "tablet"] as const) {
-      if (cihaz !== "ekran") await kucuk(page, cihaz).click();
-      // Alçak telefonda da öğretmenin haftası kesilmez.
-      const kesik = await page.locator(".cz").evaluate((cz) => cz.scrollHeight - cz.clientHeight);
-      expect(kesik, cihaz).toBeLessThanOrEqual(0);
-    }
-  });
+  for (const dil of DILLER) {
+    test(`${dil} ${width}×${height}: tanıtım en çok iki satır, üç sınıf satırı ilk ekranda; öne alınan cihaz kesilmez`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await dildeAc(page, dil);
+      const h1 = page.locator("main h1");
+      await expect(h1).toBeInViewport({ ratio: 1 });
+      const satir = await h1.evaluate(
+        (h) => h.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(h).lineHeight),
+      );
+      expect(Math.round(satir)).toBeLessThanOrEqual(2);
+      expect((await kutu(page, "[data-ilk-ekran]:has(h1)")).height).toBeLessThanOrEqual(170);
+      const satirlar = sahne(page).locator("[data-izgaralar] tbody tr");
+      await expect(satirlar).toHaveCount(3);
+      const alt = await satirlar.last().evaluate((e) => e.getBoundingClientRect().bottom);
+      expect(height - alt).toBeGreaterThanOrEqual(24);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      if (width < 704) return;
+      for (const cihaz of ["ekran", "telefon", "tablet"] as const) {
+        if (cihaz !== "ekran") await kucuk(page, cihaz).click();
+        // Alçak telefonda da öğretmenin haftası kesilmez.
+        const kesik = await page.locator(".cz").evaluate((cz) => cz.scrollHeight - cz.clientHeight);
+        expect(kesik, cihaz).toBeLessThanOrEqual(0);
+      }
+    });
+  }
 }
 
 test("1440×900: söz ve eylem de ilk ekranda", async ({ page }) => {
@@ -337,19 +348,21 @@ for (const [width, onde] of [
   [390, "ekran"],
   [320, "ekran"],
 ] as const) {
-  test(`${width}, ${onde} önde: yazı ≥ 16 px, düğme ≥ 44 px, ders ≥ 44 px, yazı kutusundan taşmaz`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await ac(page);
-    if (onde !== "ekran") await kucuk(page, onde).click();
-    const olcu = await yaziOlcusu(page);
-    expect(olcu.yazi).toBeGreaterThanOrEqual(16);
-    expect(olcu.dugme).toBeGreaterThanOrEqual(43.5);
-    expect(olcu.ders).toBeGreaterThanOrEqual(44);
-    expect(olcu.tasan).toEqual([]);
-    expect(olcu.tasma).toBe(0);
-  });
+  for (const dil of DILLER) {
+    test(`${dil} ${width}, ${onde} önde: yazı ≥ 16 px, düğme ≥ 44 px, ders ≥ 44 px, yazı kutusundan taşmaz`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await dildeAc(page, dil);
+      if (onde !== "ekran") await kucuk(page, onde).click();
+      const olcu = await yaziOlcusu(page);
+      expect(olcu.yazi).toBeGreaterThanOrEqual(16);
+      expect(olcu.dugme).toBeGreaterThanOrEqual(43.5);
+      expect(olcu.ders).toBeGreaterThanOrEqual(44);
+      expect(olcu.tasan).toEqual([]);
+      expect(olcu.tasma).toBe(0);
+    });
+  }
 }
 
 /** Linux aynı yazıyı birkaç piksel geniş dizer: harf arası 0,025em, satırı yaklaşık %5 uzatır. */
@@ -363,47 +376,51 @@ for (const [width, height] of [
   [390, 844],
   [360, 740],
 ] as const) {
-  test(`${width}: yazı %5 geniş dizilse de taşan, sarkan ya da çakışan yok`, async ({ page }) => {
-    await page.setViewportSize({ width, height });
-    await ac(page);
-    const boy = () => page.locator(".on").evaluate((e) => e.getBoundingClientRect().height);
-    const satir = () =>
-      page.locator("main h1").evaluate((h) => {
-        const { lineHeight } = getComputedStyle(h);
-        return Math.round(h.getBoundingClientRect().height / Number.parseFloat(lineHeight));
-      });
-    const darken = [await boy(), await satir()];
-    await page.evaluate((css) => {
-      const stil = new CSSStyleSheet();
-      stil.replaceSync(css);
-      document.adoptedStyleSheets.push(stil);
-    }, LINUX_PAYI);
-    expect([await boy(), await satir()]).toEqual(darken);
-    const cihazlar = width < 704 ? [undefined] : ([undefined, "tablet", "telefon"] as const);
-    for (const cihaz of cihazlar) {
-      if (cihaz) await kucuk(page, cihaz).click();
-      for (const hal of ["duran", "ders elde", "ret"]) {
-        if (hal === "ders elde") await goz(page, "A", SALI, 0).click();
-        if (hal === "ret") await goz(page, "B", SALI, 0).click();
-        const ad = `${cihaz ?? "açılış"}, ${hal}`;
-        const olcu = await yaziOlcusu(page);
-        expect(olcu.tasan, ad).toEqual([]);
-        expect(olcu.tasma, ad).toBe(0);
-        expect(await ortulen(page), ad).toEqual([]);
-        const kesik = await page.locator(".cz").evaluate((e) => e.scrollHeight - e.clientHeight);
-        expect(kesik, ad).toBeLessThanOrEqual(0);
-        // Küçük cihazlarda da ad kutusuna sığar.
-        const kucukTasan = await sahne(page)
-          .locator(".kucuk:visible .ayna-goz:not([data-ortulu]), .kucuk:visible .ayna-gunu")
-          .evaluateAll((g) =>
-            g.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent),
-          );
-        expect(kucukTasan, ad).toEqual([]);
+  for (const dil of DILLER) {
+    test(`${dil} ${width}: yazı %5 geniş dizilse de taşan, sarkan ya da çakışan yok`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await dildeAc(page, dil);
+      const boy = () => page.locator(".on").evaluate((e) => e.getBoundingClientRect().height);
+      const satir = () =>
+        page.locator("main h1").evaluate((h) => {
+          const { lineHeight } = getComputedStyle(h);
+          return Math.round(h.getBoundingClientRect().height / Number.parseFloat(lineHeight));
+        });
+      const darken = [await boy(), await satir()];
+      await page.evaluate((css) => {
+        const stil = new CSSStyleSheet();
+        stil.replaceSync(css);
+        document.adoptedStyleSheets.push(stil);
+      }, LINUX_PAYI);
+      expect([await boy(), await satir()]).toEqual(darken);
+      const cihazlar = width < 704 ? [undefined] : ([undefined, "tablet", "telefon"] as const);
+      for (const cihaz of cihazlar) {
+        if (cihaz) await kucuk(page, cihaz).click();
+        for (const hal of ["duran", "ders elde", "ret"]) {
+          if (hal === "ders elde") await goz(page, "A", SALI, 0).click();
+          if (hal === "ret") await goz(page, "B", SALI, 0).click();
+          const ad = `${cihaz ?? "açılış"}, ${hal}`;
+          const olcu = await yaziOlcusu(page);
+          expect(olcu.tasan, ad).toEqual([]);
+          expect(olcu.tasma, ad).toBe(0);
+          expect(await ortulen(page), ad).toEqual([]);
+          const kesik = await page.locator(".cz").evaluate((e) => e.scrollHeight - e.clientHeight);
+          expect(kesik, ad).toBeLessThanOrEqual(0);
+          // Küçük cihazlarda da ad kutusuna sığar.
+          const kucukTasan = await sahne(page)
+            .locator(".kucuk:visible .ayna-goz:not([data-ortulu]), .kucuk:visible .ayna-gunu")
+            .evaluateAll((g) =>
+              g.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent),
+            );
+          expect(kucukTasan, ad).toEqual([]);
+        }
+        await page.keyboard.press("Escape");
       }
-      await page.keyboard.press("Escape");
-    }
-    expect(await tasma(page)).toBeLessThanOrEqual(0);
-  });
+      expect(await tasma(page)).toBeLessThanOrEqual(0);
+    });
+  }
 }
 
 test("yinelenen kimlik yok; küçük cihazlarda kimlik, rol, odak durağı ve canlı bölge yok", async ({

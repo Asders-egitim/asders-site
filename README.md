@@ -1,6 +1,6 @@
 # asders-site
 
-asders.net: Astro + TypeScript 6 + Cloudflare Worker, yalnız Türkçe site: statik çıktı, güvenlik başlıkları ve form ucu Worker'da.
+asders.net: Astro + TypeScript 6 + Cloudflare Worker, Türkçe, İngilizce ve Almanca site (ürün sayfaları Türkçe): statik çıktı, güvenlik başlıkları ve form ucu Worker'da.
 Seviye: **urun** (`docs/adr/0001-seviye-ve-kapilar.md`). Temiz mimari sınırları, kod kalitesi kapıları ve CI
 ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığınından üretildi; şablon düzeltmelerini
 `uvx copier update` alır (cevaplar `.copier-answers.yml`).
@@ -34,7 +34,7 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
 ## Yapı
 
 - `src/`: Astro sayfaları (statik çıktı `dist/`). `worker/index.ts`: Worker bağlama noktası; `worker/core/`: saf mantık.
-- ASDers sayfaları `src/pages/`; ürün ve rehber sayfaları `src/urun/sayfalar/` (yol tablosu `src/urun/yollar.ts`).
+- ASDers sayfaları `src/sayfalar/` (ana sayfa `src/pages/[dil]/`; adresleri `src/lib/adres.ts`); ürün ve rehber sayfaları `src/urun/sayfalar/` (yol tablosu `src/urun/yollar.ts`).
   Ürün parçaları `src/components/cizelge/`, sözleri `src/i18n/tr/cizelge/`, canlı örnek `src/demo/` (ADR 0009),
   uygulama görüntüleri `src/assets/ekran/`, rehber yazıları `src/content/blog/`, sürüm bilgisi `src/veri/surum.json`.
   Yerleşimler: `Kabuk.astro` (tek alt bilgi) üzerinde `Taban.astro` (ASDers ve rehber) ve `CizelgeTaban.astro`
@@ -59,20 +59,21 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
   Bölüm ritmi her sayfada 48 px (dar ekranda 32 px). Ürün ana sayfasının telefon sıkılaştırması `ana-dar.css`'te.
 - **Ana sayfa** (ADR 0016): tek cümlelik tanıtım, ziyaretçinin kaydırdığı ürün şeridi (`components/ana/UrunSeridi.astro`),
   Biz kimiz, tek satır iletişim. Yeni ürün hazır olunca kartı şeride eklenir.
-- **Diller:** `site.config.json`'da ikinci dil açılınca üst ve alt bilgide dil bağlantıları kendiliğinden çıkar (`dilBaglari`).
+- **Diller** (ADR 0017): üstte "TR EN DE", altta tam adlar; bağlantı aynı sayfanın karşılığına gider, karşılığı yoksa
+  çizilmez (`dilBaglari`). Yeni sayfa: yol tablosuna satır, `src/sayfalar/<ad>.astro`, her dilin sözü.
 - **Koyu görünüm** (paket 0.6.0): site açık renkle başlar, makinenin tercihini izlemez; üst bilgide yalnız güneş / ay
   düğmesi, alt bilgide yazılı "Açık renk / Koyu renk". Seçim `localStorage` (`asders-tema`) içindedir; erken betik
   `Kabuk.astro`'da stillerden önce gelir. Sitenin CSS'inde sabit renk yazılmaz: `--as-…` belirteci kullanılır
   (uçtan uca denetim `e2e/ortak/tema.spec.ts`: axe ve 7:1).
-- **Paylaşım görselleri:** `src/assets/og.png` (ASDers ve rehber), `src/assets/og-cizelge.png` (ürün sayfaları).
+- **Paylaşım görselleri:** `src/assets/og.png` (ASDers ve rehber; `og-en.png`, `og-de.png` öbür diller), `src/assets/og-cizelge.png` (ürün sayfaları).
 
 ## SEO, diller ve yasal sayfalar
 
-- Her sayfa `/tr/...` altındadır; kök `/` Worker'da 301 ile `/tr/` adresine gider (ADR 0008). Sözler `src/i18n/tr/<bolum>.ts`
-  dosyalarındadır. Başlık ≤ `seo_title`, açıklama ≤ `seo_aciklama` (`.kapi-esikler.toml`).
+- Sayfalar `/tr/`, `/en/`, `/de/` altındadır; kök `/` tarayıcının diline 302 ile gider (listede Türkçe varsa hep `/tr/`;
+  ADR 0017). Sözler `src/i18n/<dil>/<bolum>.ts` dosyalarındadır; tip kaynağı Türkçesidir. Başlık ≤ `seo_title`, açıklama ≤ `seo_aciklama` (`.kapi-esikler.toml`).
 - SEO başlığı (canonical, hreflang + x-default, Open Graph/Twitter, JSON-LD), `sitemap.xml` (lastmod git tarihinden), `robots.txt`:
   `docs/adr/0003-seo-ve-i18n.md`. `tests/seo/dist.test.ts` derlenmiş `dist/` içinde bunların hepsini denetler.
-- Künye (`/tr/kunye/`) ve gizlilik (`/tr/gizlilik/`) `noindex`'tir ve haritada yoktur; metinler genel bir başlangıçtır, hukuki danışmanlık değildir:
+- Künye (`/tr/kunye/`, `/en/legal-notice/`, `/de/impressum/`) ve gizlilik (`/tr/gizlilik/`, `/en/privacy/`, `/de/datenschutz/`) `noindex`'tir ve haritada yoktur; metinler genel bir başlangıçtır, hukuki danışmanlık değildir:
   yayına almadan önce gözden geçirtin.
 - İletişim formu, güvenlik başlıkları ve CSP: `docs/adr/0004-worker-guvenlik-ve-form.md`. JavaScript kapalıyken ya da robot
   denetimi açılamayınca "Gönder" gizlenir, formun başında e-posta adresi çıkar.
@@ -133,7 +134,8 @@ prova derlemesini Lighthouse ve lychee ile denetler.
    okur; beklentilerde elle yazılmış gün yoktur.
 4. `lychee.toml` içindeki `cizelge.asders.net` dışlaması silinir. `wa.me` paylaşım adresleri ile dört indirme
    bağlantısı bağlantı denetiminin dışındadır (aynı dosya): 7. adımda elle denenir.
-5. `site.config.json` içinde `cizelgeAcik: true`, `npm run kontrol`, `npm run e2e`, commit ve `main`. Yayın
+5. Ürün sayfaları çevrildiyse `cizelgeDilleri`ne eklenir; çevrilmediyse İngilizce ve Almanca "henüz yayında değil"
+   sözleri değiştirilir (`RISKS.md`). `site.config.json` içinde `cizelgeAcik: true`, `npm run kontrol`, `npm run e2e`, commit ve `main`. Yayın
    için repo değişkeni `CF_ENABLED` `true` olmalı (değilse deploy işi sessizce atlanır).
 6. Önizleme kapatılır (ADR 0013 "Çıkış planı"). Silinecekler ve değişecekler:
    - `wrangler.jsonc` `env.onizleme`; `package.json` `kuru` komutunun `--env onizleme` yarısı;
@@ -234,5 +236,5 @@ Yayından önce, sırayla:
 8. **Panel:** Always Use HTTPS açık; Bot Fight Mode ve otomatik Web Analytics kapalı ("çerez yok, sayım yok" sözü);
    Workers Logs süresi Gizlilik metniyle tutarlı mı; HSTS `includeSubDomains` yazar, her alt alanın sertifikası
    hazır olsun.
-9. **Canlıda dene:** `/saglik`, `/` (301), formdan bir gerçek gönderim ve kutuya düşen ileti; sonra Search
+9. **Canlıda dene:** `/saglik`, `/` (302, tarayıcı diline), formdan bir gerçek gönderim ve kutuya düşen ileti; sonra Search
    Console'a `sitemap.xml`.

@@ -1,4 +1,4 @@
-// Erişilebilirlik (axe, WCAG 2.x A/AA) 1366 ve 390 genişlikte, yana kayma, 44 px dokunma hedefi, CSP.
+// Türkçe sayfalar; İngilizce ve Almancası e2e/kapali/diller.spec.ts'te. Erişilebilirlik (axe, WCAG 2.x A/AA) 1366 ve 390 genişlikte, yana kayma, 44 px dokunma hedefi, CSP.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -22,7 +22,7 @@ test("gezintideki ve alt bilgideki her site içi sayfa listede; tarz bağlantıs
   const beklenen = test.info().project.name === "acik" ? [...SAYFALAR, ...URUN] : SAYFALAR;
   await page.goto("/tr/");
   const baglar = await page
-    .locator("header a, footer a")
+    .locator("header a:not([hreflang]), footer a:not([hreflang])")
     .evaluateAll((a) => a.map((e) => e.getAttribute("href") ?? ""));
   for (const bag of baglar.filter((h) => h.startsWith("/"))) {
     expect(beklenen).toContain(bag.split("#")[0]);

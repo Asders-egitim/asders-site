@@ -1,7 +1,7 @@
 ---
 // Ürün ana sayfasının ilk ekranı: başlık, tek satır, ana düğme, ürünün öbür sayfaları ve uygulamanın gerçek ekranı
 // (dizilmiş hafta; açık ve koyu). Denenen sahne yalnız ASDers ana sayfasındadır (ADR 0014).
-import { ceviri } from "../../../i18n";
+import { urunSozleri } from "../../../i18n";
 import { ilkEkranBaglari } from "../../../layouts/gezinti";
 import type { Dil } from "../../../lib/site";
 import EkranGoruntusu from "../EkranGoruntusu.astro";
@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { dil } = Astro.props;
-const { ilkEkran, sorular } = ceviri(dil).cizelge.ana;
+const { ilkEkran, sorular } = urunSozleri(dil).ana;
 ---
 <section class="as-bolum as-bolum--arac urun-ilk">
   <div class="as-sayfa">

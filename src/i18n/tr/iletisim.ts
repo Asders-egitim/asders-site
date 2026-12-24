@@ -9,10 +9,6 @@ export const iletisim = {
   giris: "Mesajınızı Alparslan Semiz yanıtlar.",
   // Ürünün Yardım ve Lisans sayfaları gelene kadar ürün soruları da bu sayfadan.
   cizelge: "ASDers Çizelge hakkında da buradan yazabilirsiniz.",
-  // Yalnız ürün açıkken: ürünün sözlerindeki konu seçeneklerine eklenen ikisi (sıra KonuAlanlari.astro'da) ve
-  // üründen gelen ziyaretçinin dönüş bağlantısı.
-  urunKonulari: { uyar: "Kurumuma uyar mı?", cizelge: "ASDers Çizelge hakkında" },
-  donus: "ASDers Çizelge’ye dönün",
   // Yan sütunun yalnız ekran okuyucuya görünen bölüm başlığı ve ilk kartın başlığı.
   bilgiBasligi: "Yazmadan önce",
   yanBaslik: "Başka yollar",
@@ -24,13 +20,6 @@ export const iletisim = {
       "Size hangi yoldan döneceğimizi: e-posta ya da telefon",
       "Sorunuzu bir iki cümleyle",
     ],
-    // Ürün açıkken seçilen konunun altında görünür (KonuAlanlari.astro); anahtarlar konu değerleridir.
-    urun: {
-      lisans: "Öğretmen, şube ve bilgisayar sayısını yazın.",
-      uyar: "Günlerinizi, sınıf ve öğretmen sayınızı yazın.",
-      takildim: "Nerede açtığınızı ve ekranda ne yazdığını yazın.",
-      tahta: "Kademeyi yazın; tahta için kaç tahtanız olduğunu da ekleyin.",
-    },
   },
   // Hazırlanan ürünler için söz ve tarih yok (iki hâlde de).
   hazirlanan: {
@@ -57,9 +46,6 @@ export const iletisim = {
       "Sorunuzu; lisans için öğretmen, şube ve bilgisayar sayısını",
     ],
     baglanti: "Konusu yazılı e-posta açın",
-    // Lisans formunun betiksiz uyarısına eklenen cümle (i18n/form-kabugu.ts).
-    lisans:
-      "E-postaya kurumunuzun adını, adınızı, kaç öğretmeniniz olduğunu ve kaç bilgisayarda kullanacağınızı yazın.",
   },
   eposta: "E-posta",
   telefon: "Telefon",
@@ -82,6 +68,9 @@ export const iletisim = {
     gizlilik: "Bilgileriniz nereye gider?",
     dugme: "Gönder",
     gonderiliyor: "Gönderiliyor",
+    robotYeri: "Robot denetimi burada açılır.",
+    // Hatalı gönderimde ekran okuyucuya; {sayi} hatalı alan sayısı.
+    ozet: "{sayi} alan eksik ya da yanlış.",
     // "Gönder"e robot denetimi hazır olmadan basılınca; ikincisi süresinde tamamlanmayınca.
     denetimBekleniyor: "Robot denetimi hazırlanıyor…",
     denetimTamamlanmadi:

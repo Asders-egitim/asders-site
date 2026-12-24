@@ -7,6 +7,6 @@ interface ImportMetaEnv {
 
 /** Ürün açıkken konu alanları, kapalıyken boş parça (src/urun/butunlesme.ts). */
 declare module "virtual:urun/konu-alanlari" {
-  const Parca: (props: { dil: "tr" }) => unknown;
+  const Parca: (props: { dil: import("./lib/adres").Dil }) => unknown;
   export default Parca;
 }

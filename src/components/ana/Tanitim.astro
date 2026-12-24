@@ -15,6 +15,10 @@ interface Props {
   }
 
   /* En uzun satır 15,2 em'dir: boylar %9 geniş dizilen yazıda da iki satırda kalır. rem'dir: okurun yazı ayarıyla büyür. */
+  h1:lang(de) {
+    --uzun-sozcuk: 9.4;
+  }
+
   h1 {
     max-width: none;
     font-size: 3.25rem;
@@ -44,9 +48,9 @@ interface Props {
       padding-block: var(--as-bosluk-4);
     }
 
-    /* Okur yazıyı büyütünce en uzun sözcük sığana dek büyür. */
+    /* Okur yazıyı büyütünce en uzun sözcük sığana dek büyür (em; "Nachhilfeschulen." bölünmez). */
     h1 {
-      font-size: min(1.3125rem, (100cqw - 2rem) / 6.6);
+      font-size: min(1.3125rem, (100cqw - 2rem) / var(--uzun-sozcuk, 6.6));
       font-weight: 600;
       line-height: 1.2;
     }
@@ -55,7 +59,7 @@ interface Props {
   /* 360 px'te de iki satır; eşikler px'tir: okurun yazısı büyüdükçe başlık küçülmesin. */
   @container sayfa (min-width: 352px) and (max-width: 383px) {
     h1 {
-      font-size: min(1.1875rem, (100cqw - 2rem) / 6.6);
+      font-size: min(1.1875rem, (100cqw - 2rem) / var(--uzun-sozcuk, 6.6));
     }
   }
 

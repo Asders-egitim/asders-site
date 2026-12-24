@@ -2,28 +2,26 @@
 // Gizlilik bildirimi: sağ üstte "Bu sayfada", altında kutusuz bölümler genişliğe göre bir ile dört sütuna akar
 // (okuma sırası sütun içinde yukarıdan aşağıyadır). noindex: sitemap'te yok.
 
-import Icindekiler from "../../components/Icindekiler.astro";
-import SayfaBasi from "../../components/SayfaBasi.astro";
-import { ceviri } from "../../i18n";
-import Taban from "../../layouts/Taban.astro";
-import { cizelgeAcik, type Dil, dilYollari, eposta, epostaIle } from "../../lib/site";
+import Icindekiler from "../components/Icindekiler.astro";
+import SayfaBasi from "../components/SayfaBasi.astro";
+import { ceviri, urunSozleri } from "../i18n";
+import Taban from "../layouts/Taban.astro";
+import { eposta, epostaIle, urunAcik, yolunDili } from "../lib/site";
 
-export const getStaticPaths = dilYollari;
-const dil = Astro.params.dil as Dil;
+const dil = yolunDili(Astro.url.pathname);
 const sayfa = ceviri(dil).gizlilik;
 // Ürün sayfaları açıkken lisans formu ve uygulama da anlatılır.
-const t = cizelgeAcik ? ceviri(dil).cizelge.gizlilik : sayfa;
+const t = urunAcik(dil) ? urunSozleri(dil).gizlilik : sayfa;
 const liste: readonly { baslik: string; metin: string; maddeler?: readonly string[] }[] = t.bolumler;
 const bolumler = liste.map((b, sira) => ({ ...b, kimlik: `bolum-${sira + 1}` }));
-const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
 ---
 
-<Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={aciklama}>
+<Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
   <div class="kisa-sayfa">
   <SayfaBasi baslik={t.baslik} giris={t.ozet}>
     <p>{sayfa.soru}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></p>
     <p class="as-soluk">{t.tarih}</p>
-    <Icindekiler kimlik="icindekiler" baglar={bolumler.map((b) => ({ yol: `#${b.kimlik}`, ad: b.baslik }))} slot="yan" />
+    <Icindekiler baslik={sayfa.icindekiler} kimlik="icindekiler" baglar={bolumler.map((b) => ({ yol: `#${b.kimlik}`, ad: b.baslik }))} slot="yan" />
   </SayfaBasi>
   <section class="as-bolum ustsuz">
     <div class="as-sayfa">

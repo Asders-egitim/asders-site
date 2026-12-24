@@ -3,9 +3,10 @@
 // formun sayfasına döndürür. Ürün kapalıyken lisans isteği hiçbir yere gitmez.
 import {
   ayristir,
-  DONUS_YOLU,
+  type Dil,
   type Durum,
   dilSec,
+  donusYolu,
   type IletisimPortlari,
   iletisimIsle,
   type Sonuc,
@@ -66,11 +67,9 @@ const jsonMu = (istek: Request): boolean =>
 const parca = ({ durum, alanlar }: Sonuc): string =>
   durum === "gecersiz" && alanlar?.[0] ? `${durum}-${alanlar[0]}` : durum;
 
-const sayfa = ({ dil, tur }: Yer): string => `/${dil}/${DONUS_YOLU[tur]}`;
-
 /** Yapılandırma ya da boyut hatası: form gönderen ham JSON görmez, "gönderilemedi" iletisine döner. */
 function ariza(istek: Request, yer: Yer, kod: { durum: number; hata: string }): Response {
-  if (!jsonMu(istek)) return yonlendir(`${sayfa(yer)}#hata`);
+  if (!jsonMu(istek)) return yonlendir(`${donusYolu(yer)}#hata`);
   return jsonYanit(kod.durum, { hata: kod.hata });
 }
 
@@ -81,7 +80,7 @@ function kapali(istek: Request, yer: Yer): Response {
 }
 
 function yanitla(istek: Request, yer: Yer, sonuc: Sonuc): Response {
-  if (!jsonMu(istek)) return yonlendir(`${sayfa(yer)}#${parca(sonuc)}`);
+  if (!jsonMu(istek)) return yonlendir(`${donusYolu(yer)}#${parca(sonuc)}`);
   const ek = sonuc.durum === "cok-fazla" ? { "retry-after": "60" } : {};
   return jsonYanit(DURUM_KODU[sonuc.durum], sonuc, ek);
 }
@@ -93,8 +92,8 @@ function kaynakUygun(istek: Request): boolean {
 }
 
 export interface UcAyari {
-  /** Ürün sayfaları açık mı (lisans isteği yalnız açıkken kabul edilir). */
-  urunAcik: boolean;
+  /** Ürün sayfalarının açık olduğu diller (lisans isteği yalnız onlarda kabul edilir); kapalıyken boş. */
+  urunDilleri: readonly Dil[];
   portlar?: IletisimPortlari | undefined;
 }
 
@@ -106,7 +105,8 @@ export async function iletisimUcu(istek: Request, env: Env, ayar: UcAyari): Prom
   if (ham === undefined) {
     return ariza(istek, { tur: "iletisim", dil: anaDil }, { durum: 413, hata: "govde-cok-buyuk" });
   }
-  const ayrisma = ayristir(ham, anaDil, ayar.urunAcik);
+  const urunAcik = ayar.urunDilleri.includes(dilSec(ham.dil, anaDil));
+  const ayrisma = ayristir(ham, anaDil, urunAcik);
   if (ayrisma.tur === "red" && ayrisma.sonuc === "kapali") return kapali(istek, ayrisma.yer);
   const kurulu = ayar.portlar ?? portlariKur(env);
   if (!kurulu) {

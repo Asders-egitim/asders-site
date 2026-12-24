@@ -13,9 +13,9 @@ import serifKalinYolu from "@asders/tarz/yazi/ibm-plex-serif-latin-600-normal.wo
 import serifTurkceYolu from "@asders/tarz/yazi/ibm-plex-serif-turkce-500-normal.woff2?url";
 import type { ImageMetadata } from "astro";
 import Seo from "../components/Seo.astro";
-import { ceviri } from "../i18n";
+import { ceviri, urunSozleri } from "../i18n";
 import type { SayfaOzellikleri } from "../lib/seo";
-import { cizelgeAcik, type Dil, eposta, site } from "../lib/site";
+import { type Dil, eposta, site, urunAcik } from "../lib/site";
 import { altBilgiSutunlari, dilBaglari } from "./gezinti";
 import "../styles/genel.css";
 import "../styles/izgara.css";
@@ -62,15 +62,15 @@ const fontlar = [serifYolu, serifTurkceYolu, serifKalinYolu, sansYolu, sansTurkc
     <AltBilgi
       ad={t.altBilgi.etiket}
       telif={`© ${new Date().getFullYear()} ${site.marka}`}
-      sutunlar={altBilgiSutunlari(dil, cizelgeAcik)}
+      sutunlar={altBilgiSutunlari(dil, urunAcik(dil))}
       baski={{ adres: `${site.alanAdi}${Astro.url.pathname}`, eposta }}
-      diller={dilBaglari(site.diller, dil, seo.yol)}
+      diller={dilBaglari(dil, seo.yol, seo.diller)}
       dillerAdi={t.dilSecimi.alt}
     >
       <TemaDugmesi slot="tema" {...t.tema} />
       <Fragment slot="imza">
         {!imzasiz && t.altBilgi.imza}
-        {urun && <span class="imza-satiri">{t.altBilgi.eskiAd}</span>}
+        {urun && <span class="imza-satiri">{urunSozleri(dil).eskiAd}</span>}
       </Fragment>
     </AltBilgi>
   </body>

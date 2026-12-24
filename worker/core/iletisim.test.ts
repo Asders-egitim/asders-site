@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { hizAnahtari } from "./hiz";
 import {
   ayristir,
-  DONUS_YOLU,
   dilSec,
+  donusYolu,
   type EpostaMesaji,
   epostaMesaji,
   type FormGirdisi,
@@ -83,7 +83,9 @@ describe("dilSec, turSec ve dönüş yolu", () => {
   });
 
   it("lisans formu ürün sayfasına, iletişim formu ASDers sayfasına döner", () => {
-    expect(DONUS_YOLU).toEqual({ iletisim: "iletisim/", lisans: "cizelge/lisans/" });
+    expect(donusYolu({ tur: "iletisim", dil: "tr" })).toBe("/tr/iletisim/");
+    expect(donusYolu({ tur: "lisans", dil: "tr" })).toBe("/tr/cizelge/lisans/");
+    expect(donusYolu({ tur: "iletisim", dil: "de" })).toBe("/de/kontakt/");
   });
 });
 

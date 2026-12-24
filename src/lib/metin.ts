@@ -1,4 +1,4 @@
-// Saf metin yardımcıları: yer doldurma, boş parçaları atma, Türkçe tarih ve `kod` ayırma.
+// Saf metin yardımcıları: yer doldurma, boş parçaları atma, tarih ve `kod` ayırma.
 
 /** `{ad}` yerlerini doldurur. */
 export function doldur(sablon: string, degerler: Record<string, string>): string {

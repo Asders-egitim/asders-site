@@ -6,6 +6,7 @@ import Tanitim from "../../components/ana/Tanitim.astro";
 import UrunSeridi from "../../components/ana/UrunSeridi.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
+import { adres } from "../../lib/adres";
 import { jsonLd, kurumDugumu, tamBaslik } from "../../lib/seo";
 import { type Dil, dilYollari, eposta, kok, site } from "../../lib/site";
 
@@ -15,6 +16,7 @@ const sozler = ceviri(dil);
 const t = sozler.ana;
 const kurum = kurumDugumu({
   kok,
+  dil,
   ad: site.marka,
   aciklama: sozler.semaAciklama,
   eposta,
@@ -39,7 +41,7 @@ const veri = jsonLd({
   <Biz dil={dil} />
   <section class="as-bolum yazin">
     <div class="as-sayfa">
-      <p>{t.iletisim.soru} <a class="as-baglanti--tek" href={`/${dil}/iletisim/`}>{t.iletisim.bag}</a></p>
+      <p>{t.iletisim.soru} <a class="as-baglanti--tek" href={adres(dil, "iletisim/")}>{t.iletisim.bag}</a></p>
     </div>
   </section>
 </Taban>
@@ -64,6 +66,14 @@ const veri = jsonLd({
         linear-gradient(var(--as-cizgi) 1px, transparent 1px) 0 -1px / 100% 3.5rem,
         linear-gradient(90deg, var(--as-cizgi) 1px, transparent 1px) 100% 0 / 6rem 100%;
       mask-image: linear-gradient(90deg, transparent 65%, currentcolor);
+    }
+  }
+
+  /* İngilizce ve Almanca başlık daha uzundur: çizgi yine yazının sağında başlar. */
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    :lang(en) .ilk::before,
+    :lang(de) .ilk::before {
+      mask-image: linear-gradient(90deg, transparent 84%, currentcolor);
     }
   }
 

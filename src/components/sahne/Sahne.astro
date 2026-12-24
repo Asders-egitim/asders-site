@@ -4,24 +4,29 @@
 // Altında tek satır söz; ders eldeyken yerini işaretlerin anlamı alır.
 // Ders kartlarının dar kesimi: uygulamanınki. Yalnız sahnesi olan sayfa yükler.
 import "@asders/tarz/css/yazi-condensed.css";
-import { baslangicHaftasi } from "../../demo/cekirdek/diz";
-import { demoTr } from "../../i18n/tr/cizelge/demo";
-import { cizelgeAcik } from "../../lib/site";
+import { demo } from "../../i18n/demo";
+import { urunAcik } from "../../lib/site";
 import Ekran from "./Ekran.astro";
 import Kucuk from "./Kucuk.astro";
 import "../../styles/sahne-kucuk.css";
 import "../../styles/sahne.css";
 import "../../styles/sahne-alt.css";
 import "../../styles/sahne-olcu.css";
+import type { Dil } from "../../lib/adres";
 
-const t = demoTr.site;
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const { hafta, site: t } = demo(dil);
 ---
 <section class="sahne" id="ornek" data-demo data-onde="ekran" aria-label={t.orneginAdi}>
   {/* Buradan başlayan parmak şeridi kaydırmaz (@asders/tarz Serit). */}
   <div class="sahne-cihazlar" data-serit-tutma>
     <div class="on" data-cerceve>
       <div class="on-kasa">
-        <Ekran hafta={baslangicHaftasi} />
+        <Ekran dil={dil} hafta={hafta} />
         {/* Öndekinin adı da yazar; hangisinin göründüğünü `data-onde` seçer. */}
         <span class="on-ad" aria-hidden="true">
           {Object.entries(t.cihazlar).map(([cihaz, ad]) => <span data-cihaz={cihaz}>{ad}</span>)}
@@ -29,15 +34,15 @@ const t = demoTr.site;
       </div>
       <span class="on-ayak" aria-hidden="true"></span>
     </div>
-    <Kucuk tur="tablet" hafta={baslangicHaftasi} />
-    <Kucuk tur="ekran" hafta={baslangicHaftasi} />
-    <Kucuk tur="telefon" hafta={baslangicHaftasi} />
+    <Kucuk dil={dil} tur="tablet" hafta={hafta} />
+    <Kucuk dil={dil} tur="ekran" hafta={hafta} />
+    <Kucuk dil={dil} tur="telefon" hafta={hafta} />
   </div>
   <div class="sahne-alt">
     {/* Betik yokken basılacak bir şey yoktur: söz de öyle der. */}
     <p>
       <span data-denenir>{t.ornek}</span><span data-durgun>{t.ornekDurgun}</span>
-      {cizelgeAcik && <span data-denenir>{t.ornekSonu}</span>}
+      {urunAcik(dil) && <span data-denenir>{t.ornekSonu}</span>}
     </p>
     <ul class="sahne-isaretler" aria-label={t.isaretlerBaslik}>
       {t.isaretler.map(({ im, simge, metin }) => (

@@ -8,6 +8,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 const SAYFALAR = ["/tr/", "/tr/iletisim/"];
+/** En uzun sözler: Almanca; ürün kapalıyken bir kez ölçülür. */
+const YABANCI = ["/en/", "/de/", "/de/kontakt/", "/de/impressum/"];
 const URUN = ["", "ozellikler/", "yardim/", "lisans/", "indir/"].map((y) => `/tr/cizelge/${y}`);
 
 /** Yazısı, onu kesen (ya da kutu gibi çizilen) en yakın atasından taşan ögeler. Kendi içinde kayan kap sayılmaz. */
@@ -68,7 +70,8 @@ for (const [width, height] of [
           await oturum.send("Page.enable");
           await oturum.send("Page.setFontSizes", { fontSizes: { standard: px, fixed: px } });
         }
-        const sayfalar = test.info().project.name === "acik" ? [...SAYFALAR, ...URUN] : SAYFALAR;
+        const sayfalar =
+          test.info().project.name === "acik" ? [...SAYFALAR, ...URUN] : [...SAYFALAR, ...YABANCI];
         for (const adres of sayfalar) {
           await page.goto(adres);
           if (yol === "kök yazı boyu") {

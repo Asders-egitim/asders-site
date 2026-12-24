@@ -4,7 +4,7 @@
 // `aria-hidden` taşır. Telefonda ızgaranın altında dokunulan dersin öğretmeninin haftası durur. Sunucu dizilmiş haftayı
 // çizer; betik gelene kadar düğmeler görünmez. Satır içi stil ve betik yoktur (CSP): renk `data-renk` ile gelir.
 import type { Durum } from "../../demo/cekirdek/tipler";
-import { demoTr as t } from "../../i18n/tr/cizelge/demo";
+import { demo } from "../../i18n/demo";
 import Devam from "./Devam.astro";
 import Hafta from "./Hafta.astro";
 import Izgara from "./Izgara.astro";
@@ -18,13 +18,17 @@ import "../../demo/cz-izgara.css";
 import "../../demo/cz-isaret.css";
 import "../../demo/cz-devam.css";
 import "../../demo/cz-kisi.css";
+import "../../demo/cz-dil.css";
 import "../../demo/cz-buyuk-yazi.css";
+import type { Dil } from "../../lib/adres";
 
 interface Props {
+  dil: Dil;
   hafta: Durum;
 }
 
-const { hafta } = Astro.props;
+const { dil, hafta } = Astro.props;
+const t = demo(dil);
 const u = t.uygulama;
 ---
 <div class="cz-kap">
@@ -55,12 +59,12 @@ const u = t.uygulama;
       <button type="button" class="cz-dugme cz-vazgec" data-vazgec data-canli hidden>{u.vazgec}</button>
     </div>
     <div class="cz-izgaralar" data-izgaralar>
-      <Izgara hafta={hafta} />
+      <Izgara dil={dil} hafta={hafta} />
     </div>
-    <Devam gunSayisi={hafta.gunSayisi} />
+    <Devam dil={dil} gunSayisi={hafta.gunSayisi} />
     <p id="cz-klavye" class="as-gorunmez" data-canli>{t.okuyucu.klavye}</p>
-    <section class="cz-kisi" aria-labelledby="cz-kisi-bas"><Hafta hafta={hafta} adli /></section>
-    <Soru />
+    <section class="cz-kisi" aria-labelledby="cz-kisi-bas"><Hafta dil={dil} hafta={hafta} adli /></section>
+    <Soru dil={dil} />
     <div class="cz-hayalet" data-hayalet hidden></div>
   </div>
 </div>

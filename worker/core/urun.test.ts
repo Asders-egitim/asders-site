@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { urunlerBolumu, urunYoluMu } from "./urun";
+import { urunlerBolumu, urunYolununDili } from "./urun";
 
 describe("ürün yolu", () => {
   it("cizelge ve rehber altındaki her adres ürün adresidir", () => {
     for (const yol of ["/tr/cizelge", "/tr/cizelge/", "/tr/cizelge/lisans/", "/tr/rehber/a-b/"]) {
-      expect(urunYoluMu(yol), yol).toBe(true);
+      expect(urunYolununDili(yol), yol).toBe("tr");
     }
   });
 
@@ -17,11 +17,12 @@ describe("ürün yolu", () => {
       "/tr/rehberlik/",
       "/cizelge/",
     ]) {
-      expect(urunYoluMu(yol), yol).toBe(false);
+      expect(urunYolununDili(yol), yol).toBeUndefined();
     }
   });
 
   it("hedef ana sayfadaki Ürünler bölümüdür", () => {
+    expect(urunYolununDili("/en/cizelge/features/")).toBe("en");
     expect(urunlerBolumu("tr")).toBe("/tr/#urunler");
   });
 });

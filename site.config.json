@@ -4,7 +4,8 @@
   "alanAdi": "asders.net",
   "anaDil": "tr",
   "cizelgeAcik": false,
-  "diller": ["tr"],
+  "cizelgeDilleri": ["tr"],
+  "diller": ["tr", "en", "de"],
   "iletisim": {
     "telefon": "",
     "whatsapp": "",
@@ -24,6 +25,7 @@
   ],
   "yasal": {
     "sorumlu": "ASDers (Adem Semiz, Alparslan Semiz)",
-    "adres": "Türkiye"
+    "adres": "Türkiye",
+    "adresCevirisi": { "en": "Türkiye", "de": "Türkei" }
   }
 }

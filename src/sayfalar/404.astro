@@ -1,0 +1,6 @@
+---
+// /en/ ve /de/ altındaki 404 (src/urun/butunlesme.ts `/en/404.html` olarak yazar; Cloudflare en yakınını verir).
+import Bulunamadi from "../components/Bulunamadi.astro";
+import { yolunDili } from "../lib/site";
+---
+<Bulunamadi dil={yolunDili(Astro.url.pathname)} />

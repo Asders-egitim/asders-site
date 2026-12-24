@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
+import yapilandirma from "../../site.config.json";
 import { site } from "../lib/site";
-import { ceviri, ceviriler } from "./index";
+import { ceviri, ceviriler, urunCevirileri, urunSozleri } from "./index";
 import { okulKapsami } from "./tr/cizelge/yapmaz";
+import { tarz } from "./tr/sayfalar";
 
 function degerler(nesne: object): string[] {
   return Object.values(nesne).flatMap((v) =>
@@ -9,21 +11,27 @@ function degerler(nesne: object): string[] {
   );
 }
 
+const turkce = [...degerler(ceviri("tr")), ...degerler(urunSozleri("tr")), ...degerler(tarz)];
+
 describe("i18n", () => {
   it("site.config.json'daki diller çeviri tablosuyla birebir aynı", () => {
     expect(Object.keys(ceviriler).sort()).toEqual([...site.diller].sort());
     expect(site.diller).toContain(site.anaDil);
   });
 
+  it("ürün sayfaları tam olarak sözleri yazılmış dillerde yayımlanır", () => {
+    expect(Object.keys(urunCevirileri).sort()).toEqual([...yapilandirma.cizelgeDilleri].sort());
+  });
+
   it("hiçbir söz boş değil ve yer tutucu taşımıyor", () => {
-    for (const metin of degerler(ceviri("tr"))) {
+    for (const metin of turkce) {
       expect(metin.trim()).not.toBe("");
       expect(metin).not.toContain("‹");
     }
   });
 
   it("tek kesme biçimi; kurucuya sahiplik sözü ve bırakılan ad yok", () => {
-    for (const metin of degerler(ceviri("tr"))) {
+    for (const metin of turkce) {
       expect(metin).not.toMatch(/(?<=[\p{L}\p{N}])'(?=\p{L})|‘/u);
       expect(metin).not.toMatch(/dershane sahibi|dershaneci|derzaman/i);
     }
@@ -34,13 +42,13 @@ describe("i18n", () => {
     for (const soz of [ana.seoBaslik, ana.tanitim, altBilgi.imza, semaAciklama]) {
       expect(soz).toMatch(/okul(lar|lara), kurs(lar|lara) ve dershane(ler|lere)/i);
     }
-    expect(ceviri("tr").cizelge.programTarifi).toContain(okulKapsami);
+    expect(urunSozleri("tr").programTarifi).toContain(okulKapsami);
   });
 
   it("okulun kapsamı her yerde aynı cümledir; 25 sözcüğü geçen cümle ve yasak söz yok", () => {
-    const hepsi = [...degerler(ceviri("tr")), ...site.urunler.flatMap(degerler)];
+    const hepsi = [...turkce, ...site.urunler.flatMap(degerler)];
     const kapsam = hepsi.filter((m) => /okullar(da)? da? ?(kullan|uyar)/i.test(m));
-    const urun = ceviri("tr").cizelge;
+    const urun = urunSozleri("tr");
     // Cümle iki yerdedir: Yardım'ın "Kurumuma uyar mı?" bölümü ve yapısal verideki program tarifi (ADR 0015).
     expect(kapsam).toEqual(
       expect.arrayContaining([urun.programTarifi, urun.yardim.bolumler[0]?.giris]),
@@ -55,7 +63,7 @@ describe("i18n", () => {
   });
 
   it("hiçbir söz bırakılan adı ya da ayrı bir ürün sitesini anmaz", () => {
-    for (const metin of [...degerler(ceviri("tr")), ...site.urunler.flatMap(degerler)]) {
+    for (const metin of [...turkce, ...site.urunler.flatMap(degerler)]) {
       expect(metin).not.toMatch(/sitesinden|kendi sitesi|sitesine gidin|derzaman\.com/i);
     }
   });

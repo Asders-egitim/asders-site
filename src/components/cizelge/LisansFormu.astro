@@ -2,7 +2,7 @@
 // Lisans isteği formu: üç alan görünür, isteğe bağlı beş alan kapalı kutudadır. Bayrak kapalıyken form yerine e-posta yolu görünür.
 import Alan from "@asders/tarz/astro/Alan.astro";
 import { EN_UZUN_MESAJ } from "@asders/tarz/form/denetim";
-import { ceviri } from "../../i18n";
+import { ceviri, urunSozleri } from "../../i18n";
 import { formDurumlari } from "../../i18n/durumlar";
 import { formAcik } from "../../lib/form-bayragi";
 import { type Dil, eposta } from "../../lib/site";
@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { dil } = Astro.props;
-const t = ceviri(dil).cizelge;
+const t = urunSozleri(dil);
 const l = t.lisans.istek;
 const h = t.form.hata;
 const durumlar = formDurumlari({

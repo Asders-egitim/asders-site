@@ -2,7 +2,7 @@
 // Yapılandırmadaki dolu iletişim alanları. Hiçbiri dolu değilse sayfa boş kalmasın diye yardım ve rehber
 // bağlantıları gösterilir.
 import { iletisimYollari } from "@asders/tarz/form/kanallar";
-import { ceviri } from "../../i18n";
+import { ceviri, urunSozleri } from "../../i18n";
 import { type Dil, site } from "../../lib/site";
 import Yollar from "../Yollar.astro";
 
@@ -12,7 +12,7 @@ interface Props {
 
 const { dil } = Astro.props;
 const ortak = ceviri(dil);
-const t = ortak.cizelge;
+const t = urunSozleri(dil);
 const yollar = iletisimYollari(site.iletisim, site.alanAdi, ortak.iletisim);
 ---
 <Yollar dil={dil} />

@@ -3,10 +3,11 @@
 import { siteAnahtari } from "../lib/form-bayragi";
 import { doldur } from "../lib/metin";
 import { type Dil, eposta } from "../lib/site";
-import { ceviri } from "./index";
+import { urunSozleri } from "./index";
 
 export function kabukOzellikleri(dil: Dil) {
-  const { form, lisans } = ceviri(dil).cizelge;
+  const { form, iletisim, lisans } = urunSozleri(dil);
+  const { betiksizLisans } = iletisim;
   const { dugme, gonderiliyor, balKovasi, jsGerekli, hata, epostaKonusu } = form;
   return {
     uc: "/api/iletisim",
@@ -18,9 +19,11 @@ export function kabukOzellikleri(dil: Dil) {
       dugme,
       gonderiliyor,
       balKovasi,
+      robotYeri: form.robotYeri,
+      ozet: form.ozet,
       denetimBekleniyor: form.denetimBekleniyor,
       denetimTamamlanmadi: form.denetimTamamlanmadi,
-      jsGerekli: `${doldur(jsGerekli, { eposta })} ${ceviri(dil).iletisim.betiksiz.lisans}`,
+      jsGerekli: `${doldur(jsGerekli, { eposta })} ${betiksizLisans}`,
       // Gönder'in hemen üstündeki söz: yazmak sipariş değildir.
       bilgi: lisans.istek.not,
     },

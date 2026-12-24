@@ -1,16 +1,16 @@
 // Saf sitemap üretimi: hangi sayfaların haritaya gireceğini ve XML'i belirler. G/Ç yok (git tarihi
 // dışarıdan verilir); noindex sayfalar haritaya HİÇ girmez (dist testi her iki yönü de denetler).
+import { type Dil, sayfaDilleri } from "./adres";
 import { type Alternatif, alternatifler, sayfaUrl } from "./seo";
 
-/** Haritaya girmeyen (noindex) sayfa dosyaları: sayfa adları `src/pages/[dil]/<ad>.astro`. Ürün sayfalarının
- * hepsi dizine girer. */
-export const NOINDEX_SAYFALAR: readonly string[] = ["kunye", "gizlilik", "tarz"];
+/** Haritaya girmeyen (noindex) marka sayfaları (lib/adres.ts). Ürün sayfalarının hepsi dizine girer. */
+export const NOINDEX_SAYFALAR: readonly string[] = ["kunye/", "gizlilik/", "tarz/"];
 
 export interface HaritaGirdisi {
   /** Dil önekinden sonraki yol ("" ya da "iletisim/"). */
   yol: string;
   /** Sayfanın var olduğu diller. */
-  diller: readonly string[];
+  diller: readonly Dil[];
   /** lastmod için bakılacak git yolları; `{dil}` dil koduyla değişir. */
   gitYollari: readonly string[];
 }
@@ -26,50 +26,46 @@ export interface UrunSayfasi {
 }
 
 export interface DosyaAnahtarlari {
-  /** import.meta.glob("./[dil]/*.astro") anahtarları: "./[dil]/iletisim.astro". */
-  sayfalar: readonly string[];
+  /** Marka sayfalarının kimlikleri (lib/adres.ts `MARKA_SAYFALARI`). */
+  marka: readonly string[];
   /** `src/pages` dışındaki ürün sayfaları (src/urun/yollar.ts); kapalı derlemede boş. */
   urun: readonly UrunSayfasi[];
   /** Rehber yazıları, import.meta.glob("../content/blog/<dil>/*.md") anahtarları; kapalı derlemede boş. */
   blog: readonly string[];
-  diller: readonly string[];
+  /** Ürün sayfalarının yayımlandığı diller. */
+  urunDilleri: readonly Dil[];
 }
 
-function sayfaAdi(anahtar: string): string | undefined {
-  return /\/([^/]+)\.astro$/.exec(anahtar)?.[1];
-}
-
-/** Sayfanın sözleri ve parçaları: biri değişince öbür sayfaların tarihi oynamaz. */
-const SAYFA_KAYNAKLARI: Record<string, readonly string[]> = {
-  index: ["src/i18n/tr/ana.ts", "src/components/ana"],
-  iletisim: ["src/i18n/tr/iletisim.ts"],
+/** Sayfanın dosyası, sözleri ve parçaları: biri değişince öbür sayfaların tarihi oynamaz. */
+const SAYFA_KAYNAKLARI: Readonly<Record<string, readonly string[]>> = {
+  "": ["src/pages/[dil]/index.astro", "src/i18n/{dil}/ana.ts", "src/components/ana"],
+  "iletisim/": ["src/sayfalar/iletisim.astro", "src/i18n/{dil}/iletisim.ts"],
 };
 
-function duzSayfalar(anahtarlar: DosyaAnahtarlari): HaritaGirdisi[] {
-  const adlar = anahtarlar.sayfalar
-    .map(sayfaAdi)
-    .filter((ad): ad is string => ad !== undefined && !NOINDEX_SAYFALAR.includes(ad));
-  return adlar.map((ad) => ({
-    yol: ad === "index" ? "" : `${ad}/`,
-    diller: anahtarlar.diller,
-    gitYollari: [`src/pages/[dil]/${ad}.astro`, ...(SAYFA_KAYNAKLARI[ad] ?? ["src/i18n"])],
-  }));
+function markaGirdileri({ marka, urunDilleri }: DosyaAnahtarlari): HaritaGirdisi[] {
+  return marka
+    .filter((yol) => !NOINDEX_SAYFALAR.includes(yol))
+    .map((yol) => ({
+      yol,
+      diller: sayfaDilleri(yol, urunDilleri),
+      gitYollari: SAYFA_KAYNAKLARI[yol] ?? ["src/i18n"],
+    }));
 }
 
 function urunGirdileri(anahtarlar: DosyaAnahtarlari): HaritaGirdisi[] {
   return anahtarlar.urun.map((s) => ({
     yol: s.yol,
-    diller: anahtarlar.diller,
+    diller: anahtarlar.urunDilleri,
     gitYollari: [s.dosya, "src/i18n/tr/cizelge", ...(s.kaynaklar ?? [])],
   }));
 }
 
 function yaziGirdileri(anahtarlar: DosyaAnahtarlari): HaritaGirdisi[] {
-  const yazilar = new Map<string, string[]>();
+  const yazilar = new Map<string, Dil[]>();
   for (const anahtar of anahtarlar.blog) {
     const eslesme = /\/blog\/([^/]+)\/([^/]+)\.md$/.exec(anahtar);
     if (!eslesme?.[1] || !eslesme[2]) continue;
-    yazilar.set(eslesme[2], [...(yazilar.get(eslesme[2]) ?? []), eslesme[1]]);
+    yazilar.set(eslesme[2], [...(yazilar.get(eslesme[2]) ?? []), eslesme[1] as Dil]);
   }
   return [...yazilar].sort().map(([slug, diller]) => ({
     yol: `rehber/${slug}/`,
@@ -80,7 +76,7 @@ function yaziGirdileri(anahtarlar: DosyaAnahtarlari): HaritaGirdisi[] {
 
 /** Sayfa, ürün ve rehber yazısı dosyalarından harita girdilerini çıkarır (noindex sayfalar elenir). */
 export function haritaGirdileri(anahtarlar: DosyaAnahtarlari): HaritaGirdisi[] {
-  const sabit = [...duzSayfalar(anahtarlar), ...urunGirdileri(anahtarlar)];
+  const sabit = [...markaGirdileri(anahtarlar), ...urunGirdileri(anahtarlar)];
   return [...sabit.sort((a, b) => a.yol.localeCompare(b.yol)), ...yaziGirdileri(anahtarlar)];
 }
 
@@ -92,7 +88,6 @@ export interface UrlKaydi {
 
 export interface KayitAyari {
   kok: string;
-  anaDil: string;
   /** Verilen git yolları için son değişiklik günü; tarihçe yoksa undefined döner (lastmod yazılmaz). */
   lastmod: (gitYollari: string[]) => string | undefined;
 }
@@ -107,7 +102,6 @@ export function urlKayitlari(girdiler: readonly HaritaGirdisi[], ayar: KayitAyar
         alternatifler: alternatifler({
           kok: ayar.kok,
           diller: g.diller,
-          anaDil: ayar.anaDil,
           yol: g.yol,
         }),
       };

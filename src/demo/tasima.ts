@@ -1,7 +1,7 @@
 // Bir dersi alma, göz üstünde gezdirme, bırakma: fare, dokunma, tıklama ve klavye aynı yoldan geçer. Ders kendi
 // sınıfının satırından çıkmaz. Uygulama elle konan dersi sabitler; burada sabitlenmez: ziyaretçi aynı dersi yeniden
 // taşıyabilsin (ADR 0009, sapmalar).
-import { demoTr } from "../i18n/tr/cizelge/demo";
+
 import { type Birakma, birakmaSonucu, isaret } from "./cekirdek/birak";
 import { type Gecmis, kaydet } from "./cekirdek/gecmis";
 import { dersBul, sabitle } from "./cekirdek/kurallar";
@@ -14,8 +14,9 @@ import { gunuGoster } from "./gunler";
 import { hedefiBoya, hedefiSil } from "./hedef";
 import { durakYap, type Goz, gozBul, gunGorunur, type Sahne } from "./sahne";
 import { sor } from "./soru";
+import { soz } from "./soz";
 
-const { uygulama, okuyucu } = demoTr;
+const { uygulama, okuyucu } = soz;
 
 type Engelli = Extract<Birakma, { tur: "engel" }>;
 type Konan = Exclude<Birakma, { tur: "engel" | "kendisi" }>;

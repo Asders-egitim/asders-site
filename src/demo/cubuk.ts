@@ -1,7 +1,8 @@
 // Şeritteki durum yeri uygulamadaki gibidir ve yalnız gösterir; ekran okuyucuya tek canlı bölge (`data-durum`)
 // konuşur.
-import { demoTr } from "../i18n/tr/cizelge/demo";
+
 import { parca, type Sahne, yaz } from "./sahne";
+import { soz } from "./soz";
 
 /** `eksik` ve `hazir` duran programın durumudur (yalnız nokta); öbürleri ders eldeyken zemini boyar. */
 type Ton = "eksik" | "hazir" | "olur" | "uyari" | "engel";
@@ -11,7 +12,7 @@ const UZUN = 46;
 /** Elde ders kalmadan yazan söz (satır dışına sürükleme) bu kadar durur. */
 const SOZ_MS = 8000;
 
-const { uygulama } = demoTr;
+const { uygulama } = soz;
 
 export function cubukYaz(sahne: Sahne, metin: string, ton: Ton): void {
   const cubuk = parca(sahne, "cubuk");

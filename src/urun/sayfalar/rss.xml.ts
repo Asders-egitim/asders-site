@@ -2,16 +2,16 @@
 
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
-import { ceviri } from "../../i18n";
+import { urunSozleri } from "../../i18n";
 import { rssXml } from "../../lib/rss";
-import { type Dil, dilYollari, kok, site } from "../../lib/site";
+import { type Dil, kok, site, urunYollari } from "../../lib/site";
 import { yayinTarihi } from "../../lib/yayin-tarihi";
 
-export const getStaticPaths = dilYollari;
+export const getStaticPaths = urunYollari;
 
 export const GET: APIRoute = async ({ params }) => {
   const dil = params.dil as Dil;
-  const t = ceviri(dil).cizelge.rehber;
+  const t = urunSozleri(dil).rehber;
   const yazilar = (await getCollection("blog")).filter((y) => y.id.startsWith(`${dil}/`));
   const xml = rssXml(
     {

@@ -1,0 +1,51 @@
+---
+// Bulunamayan sayfa (her dilde: src/pages/404.astro, src/sayfalar/404.astro): ne olduğu ve dönüş düğmeleri; yanında sitedeki sayfalar.
+
+import { ceviri, urunSozleri } from "../i18n";
+import Taban from "../layouts/Taban.astro";
+import { adres, type Dil } from "../lib/adres";
+import { urunAcik } from "../lib/site";
+import SayfaBasi from "./SayfaBasi.astro";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const t = ceviri(dil).yok;
+const urun = urunAcik(dil)
+  ? { soz: urunSozleri(dil).bulunamadi, yol: "cizelge/" }
+  : { soz: t.urun, yol: "#urunler" };
+---
+
+<Taban dil={dil} noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
+  <SayfaBasi baslik={t.baslik} giris={t.metin}>
+    <p>
+      <a class="as-baglanti--tek" href={adres(dil, urun.yol)}>{urun.soz}</a>
+    </p>
+    <div class="as-dugmeler">
+      <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={adres(dil, "")}>{t.anaSayfa}</a>
+      <a class="as-dugme as-dugme--buyuk" href={adres(dil, "iletisim/")}>{t.yaz}</a>
+    </div>
+    <Fragment slot="yan">
+      <h2 class="kart-basligi">{t.sayfalarBaslik}</h2>
+      <ul class="kartlar">
+        {t.sayfalar.map((s) => (
+          <li class="as-kagit kart-tam">
+            <a class="as-baglanti--tek" href={adres(dil, s.yol)}>{s.ad}</a>
+            <p>{s.soz}</p>
+          </li>
+        ))}
+      </ul>
+    </Fragment>
+  </SayfaBasi>
+</Taban>
+
+<style>
+  /* Dört sayfa kartı iki sıra, iki sütun. */
+  @media (min-width: 44rem) {
+    .kartlar > li {
+      flex-basis: 40%;
+    }
+  }
+</style>

@@ -1,7 +1,8 @@
 // Sitenin gezintisi (saf): üst bilginin tek satırı ve tek alt bilginin sütunları (ADR 0015). Ürünün açık olup
 // olmadığı parametredir; yerleşimler yapılandırmadan verir. Satırda en çok üç bağlantı vardır: gizli menü yoktur.
-import { ceviri } from "../i18n";
-import { cizelge, type Dil, eposta, site } from "../lib/site";
+import { ceviri, urunSozleri } from "../i18n";
+import { adres, type Dil, sayfaDilleri } from "../lib/adres";
+import { cizelge, eposta, site, urunDilleri } from "../lib/site";
 
 export interface Baglanti {
   ad: string;
@@ -13,14 +14,14 @@ export interface Sutun {
   baglantilar: Baglanti[];
 }
 
-/** Dil bağlantıları (@asders/tarz `diller`): sayfanın bulunduğu diller. Tek dil varsa ya da sayfanın karşılığı yoksa
- * (404) liste boştur, hiçbir şey çizilmez. */
-export function dilBaglari(diller: readonly Dil[], dil: Dil, yol?: string) {
+/** Dil bağlantıları (@asders/tarz `diller`): sayfanın bulunduğu diller, aynı sayfanın karşılığıyla. Tek dildeyse ya da
+ * sayfanın karşılığı yoksa (404) liste boştur, hiçbir şey çizilmez. */
+export function dilBaglari(dil: Dil, yol?: string, diller = sayfaDilleri(yol ?? "", urunDilleri)) {
   if (yol === undefined || diller.length < 2) return [];
   return diller.map((d) => ({
     kisa: d.toUpperCase(),
     ad: ceviri(d).dilAdi,
-    href: `/${d}/${yol}`,
+    href: adres(d, yol),
     hreflang: d,
     acik: d === dil,
   }));
@@ -28,7 +29,7 @@ export function dilBaglari(diller: readonly Dil[], dil: Dil, yol?: string) {
 
 const YARDIM = "cizelge/yardim/";
 
-const bag = (dil: Dil, ad: string, yol: string): Baglanti => ({ ad, href: `/${dil}/${yol}` });
+const bag = (dil: Dil, ad: string, yol: string): Baglanti => ({ ad, href: adres(dil, yol) });
 
 /**
  * Üst bilginin tek satırı: ad ve üç bağlantı. Ürün açıkken Çizelge, Yardım, İletişim; kapalıyken Ürünler, Biz kimiz,
@@ -42,12 +43,12 @@ export function genelSatir(dil: Dil, acik: boolean, yol = "") {
   const ilkIki = acik
     ? [
         { ...bag(dil, cizelge.kisaAd, "cizelge/"), ...(urunde && { etkin: true }) },
-        bag(dil, t.cizelge.gezinti.yardim, YARDIM),
+        bag(dil, urunSozleri(dil).gezinti.yardim, YARDIM),
       ]
     : [bag(dil, g.urunler, "#urunler"), bag(dil, g.biz, "#biz")];
   return {
     ad: site.marka,
-    adHref: `/${dil}/`,
+    adHref: adres(dil, ""),
     adEtiketi: `${site.marka}, ${t.anaSayfaBagi}`,
     menuAdi: g.etiket,
     menu: [...ilkIki, bag(dil, g.iletisim, "iletisim/")],
@@ -56,7 +57,7 @@ export function genelSatir(dil: Dil, acik: boolean, yol = "") {
 
 /** Ürünün menüde yer almayan alt sayfaları: alt bilgide durur. */
 const urunBaglari = (dil: Dil): Baglanti[] => {
-  const g = ceviri(dil).cizelge.gezinti;
+  const g = urunSozleri(dil).gezinti;
   return [
     bag(dil, g.ozellikler, "cizelge/ozellikler/"),
     bag(dil, g.indir, "cizelge/indir/"),
@@ -68,7 +69,7 @@ const urunBaglari = (dil: Dil): Baglanti[] => {
 /** Ürün ana sayfasının ilk ekranındaki satır: ne nerede, baştan görünür. Yenilikler alt bilgidedir. */
 export const ilkEkranBaglari = (dil: Dil): Baglanti[] => [
   ...urunBaglari(dil).slice(0, 3),
-  bag(dil, ceviri(dil).cizelge.gezinti.yardim, YARDIM),
+  bag(dil, urunSozleri(dil).gezinti.yardim, YARDIM),
 ];
 
 /** Alt bilgide bağlantı olmayan söz: paket `href`siz `<a>` çizer (HTML'de yer tutucu bağlantı). */
@@ -79,7 +80,7 @@ function urunSutunu(dil: Dil, acik: boolean): Sutun {
   if (!acik) return { baslik: t.urunler, baglantilar: [soz(t.urunSozu)] };
   return {
     baslik: cizelge.kisaAd,
-    baglantilar: [...urunBaglari(dil), bag(dil, ceviri(dil).cizelge.gezinti.yardim, YARDIM)],
+    baglantilar: [...urunBaglari(dil), bag(dil, urunSozleri(dil).gezinti.yardim, YARDIM)],
   };
 }
 
@@ -89,7 +90,7 @@ function urunSutunu(dil: Dil, acik: boolean): Sutun {
  */
 export function altBilgiSutunlari(dil: Dil, acik: boolean): Sutun[] {
   const t = ceviri(dil);
-  const rehber = acik ? [bag(dil, t.altBilgi.rehberBagi, "rehber/")] : [];
+  const rehber = acik ? [bag(dil, urunSozleri(dil).rehberBagi, "rehber/")] : [];
   const asders = {
     baslik: t.altBilgi.marka,
     baglantilar: [
@@ -109,5 +110,5 @@ export function altBilgiSutunlari(dil: Dil, acik: boolean): Sutun[] {
 /** Ürünün alt sayfasında başlığın üstündeki "Çizelge ›" (components/SayfaBasi.astro). */
 export const urunUstu = (dil: Dil) => ({
   ...bag(dil, cizelge.kisaAd, "cizelge/"),
-  etiket: ceviri(dil).cizelge.gezinti.neredesiniz,
+  etiket: urunSozleri(dil).gezinti.neredesiniz,
 });
