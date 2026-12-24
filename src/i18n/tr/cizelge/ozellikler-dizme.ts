@@ -83,7 +83,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Sınıflar",
-        "“Sınıflar” sekmesinde aynı tablo sınıflar içindir. Okula giden grubun gündüz saatlerini burada kapatırsınız.",
+        "“Sınıflar” sekmesinde aynı tablo sınıflar içindir. Okula giden sınıfın gündüz saatlerini burada kapatırsınız.",
       ],
       ["Derslik ve ders", "Dersliğin ve tek bir dersin de kapalı saatleri olabilir."],
       [

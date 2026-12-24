@@ -20,7 +20,7 @@ Aynı haftaya bakan herkes ayrı şey arar. Öğrenci “Şimdi hangi ders var?�
 
 ## Öğrenciye ve veliye: tek sınıfın haftası
 
-Bu kâğıtta yalnız o sınıf (grup) olsun. Üstte sınıfın adı, sütunlarda günler, satırlarda ders saatleri yer alır. Her kutuya dersin ve öğretmenin adını yazın.
+Bu kâğıtta yalnız o sınıf olsun. Üstte sınıfın adı, sütunlarda günler, satırlarda ders saatleri yer alır. Her kutuya dersin ve öğretmenin adını yazın.
 
 Veli bu kâğıtta iki şey arar: hangi gün gelinecek, kaçta çıkılacak. Bu yüzden başlangıç ve bitiş saatlerini açıkça yazın. Hafta sonu saatleriniz farklıysa her günün saatini ayrı gösterin; tek saat sütunu cumartesi günü öğrenciyi yanıltır.
 
@@ -42,13 +42,13 @@ Bütün kurumu gösteren bu büyük kâğıda çoğu kurumda “çarşaf” deni
 
 Öğretmen sayısı arttıkça A4’teki yazı küçülür. Okunmuyorsa A3 basın. Yazıcınız A3 basmıyorsa çarşafı kırtasiyede bastırabilirsiniz.
 
-## Girişe: bugün hangi grup hangi derslikte
+## Girişe: bugün hangi sınıf hangi derslikte
 
-Kursta gruplar farklı günlerde ve saatlerde gelir. Girişe asılan tek sayfalık günlük liste, “Bizim ders nerede?” sorusunu azaltır. Dört sütun yeter: saat, grup, ders, derslik.
+Kursta sınıflar farklı günlerde ve saatlerde gelir. Girişe asılan tek sayfalık günlük liste, “Bizim ders nerede?” sorusunu azaltır. Dört sütun yeter: saat, sınıf, ders, derslik.
 
 <div class="as-tablo-kap" tabindex="0" role="region" aria-label="Girişteki günlük derslik listesi örneği">
 
-| Saat | Grup | Ders | Derslik |
+| Saat | Sınıf | Ders | Derslik |
 |---|---|---|---|
 | 09.00 | Mezun Sayısal A | Matematik | 1 |
 | 09.00 | 12 Eşit Ağırlık | Edebiyat | 3 |

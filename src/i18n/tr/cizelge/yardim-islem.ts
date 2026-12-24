@@ -70,7 +70,7 @@ export const dizme: YardimBolumu = {
     },
     {
       kimlik: "grup-bitti",
-      soru: "Bir grup bitti, yenisi açıldı. Ne yapacağım?",
+      soru: "Bir sınıf bitti, yenisi açıldı. Ne yapacağım?",
       yanit: ["Öbür derslerin yeri değişmesin istiyorsanız sırayla:"],
       maddeler: [
         "Programınızı dosyaya kaydedin.",

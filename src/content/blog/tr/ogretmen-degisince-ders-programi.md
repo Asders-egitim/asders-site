@@ -33,7 +33,7 @@ Bir günlük yokluk için haftalık programı değiştirirseniz, eski hâline d�
 
 1. **Yerine biri girsin.** Önce o saatte kurumda olan ama dersi olmayan, aynı branştan bir öğretmene sorun.
 2. **Dersler o hafta yer değiştirsin.** Sınıfın sonraki dersini öne alın, gelmeyenin dersini onun geleceği bir güne koyun.
-3. **Telafi edin.** Dersi başka güne verin. Grubun, öğretmenin ve dersliğin o saatte boş olduğuna bakın.
+3. **Telafi edin.** Dersi başka güne verin. Sınıfın, öğretmenin ve dersliğin o saatte boş olduğuna bakın.
 
 Hangisini seçtiyseniz tarihiyle yazın. Ay sonunda kimin kaç derse girdiği ve hangi telafinin yapıldığı bu nottan çıkar.
 

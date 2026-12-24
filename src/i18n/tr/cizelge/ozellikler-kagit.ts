@@ -9,7 +9,7 @@ export const kagitBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Ders satırı",
-        "Her ders bir satırdır: hangi sınıf (grup), hangi öğretmen, haftada kaç saat, günlere nasıl bölünecek.",
+        "Her ders bir satırdır: hangi sınıf, hangi öğretmen, haftada kaç saat, günlere nasıl bölünecek.",
       ],
       [
         "Aktarma",
