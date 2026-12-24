@@ -105,6 +105,18 @@
   }
 }
 
+/* Telefon ve tablette betiğin yapacağı seçim (telefon satırı görünür, kurulum yolu gider) baştan uygulanır:
+   sayfa betik gelince kaymaz. Betiksizken ikisi de eski hâlinde kalır. */
+@media (hover: none) and (pointer: coarse) and (scripting: enabled) {
+  .as-sayfa-basi .ic-cihaz[data-cihaz="telefon"] {
+    display: block;
+  }
+
+  .as-sayfa-basi [data-cihaz="windows linux"] {
+    display: none;
+  }
+}
+
 .ic-cihaz,
 .ic-bekliyor {
   font-weight: 600;
