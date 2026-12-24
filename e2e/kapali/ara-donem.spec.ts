@@ -62,6 +62,42 @@ test("açılınca haber bağlantısı: konu seçili gelir ve gönderimde taşın
   await axe(page);
 });
 
+test("açılınca haber: mesaj isteğe bağlıdır ve boş gider; konusuz formda zorunludur", async ({
+  page,
+}) => {
+  await page.route("https://challenges.cloudflare.com/**", (yol) =>
+    yol.fulfill({
+      contentType: "text/javascript",
+      body: `window.turnstile = { reset() {} };
+        document.querySelector(".cf-turnstile").insertAdjacentHTML("beforeend",
+          '<input type="hidden" name="cf-turnstile-response" value="deneme">');`,
+    }),
+  );
+  const govdeler: unknown[] = [];
+  await page.route("**/api/iletisim", (yol) => {
+    govdeler.push(yol.request().postDataJSON());
+    return yol.fulfill({ status: 200, json: { durum: "gonderildi" } });
+  });
+  const doldur = async () => {
+    await page.locator("#iletisim-ad").fill("Deneme");
+    await page.locator("#iletisim-adres").fill("ad@example.com");
+    await page.locator('button[type="submit"]').click();
+  };
+  await page.goto("/tr/iletisim/");
+  await expect(page.getByLabel("Mesajınız", { exact: true })).toHaveAttribute("required", "");
+  await doldur();
+  await expect(page.locator("#iletisim-mesaj-hata")).toBeVisible();
+  expect(govdeler).toEqual([]);
+
+  await page.goto("/tr/iletisim/?konu=haber");
+  const mesaj = page.getByLabel("Mesajınız (isterseniz)", { exact: true });
+  await expect(mesaj).not.toHaveAttribute("required");
+  await doldur();
+  await expect(page.locator("#gonderildi")).toBeFocused();
+  expect(govdeler).toHaveLength(1);
+  expect(govdeler[0]).toMatchObject({ konu: "haber", ad: "Deneme", mesaj: "" });
+});
+
 test("404'teki Ürünler sözü ana sayfadaki bölüme götürür", async ({ page }) => {
   await page.goto("/tr/yok/", { waitUntil: "domcontentloaded" });
   await axe(page);

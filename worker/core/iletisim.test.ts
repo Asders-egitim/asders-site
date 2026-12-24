@@ -134,7 +134,34 @@ describe("ayristir: iletişim", () => {
   it("ürün kapalıyken 'açılınca haber' konusu taşınır ve e-posta konusuna yazılır", () => {
     const g = girdi({ ...gecerliHam, konu: "haber" }, false);
     expect(g.tur === "iletisim" && g.konu).toBe("haber");
-    expect(epostaMesaji(g).konu).toBe("İletişim formu (ASDers: ASDers Çizelge’nin açılışı)");
+    expect(epostaMesaji(g).konu).toBe("Açılış haberi isteği (ASDers Çizelge)");
+    expect(epostaMesaji(g).metin).toContain(gecerliHam.mesaj);
+  });
+
+  it("mesaj yalnız 'haber' konusunda boş olabilir; e-posta bunu yazar", () => {
+    for (const mesaj of ["", "   ", undefined]) {
+      const ham = { ...gecerliHam, konu: "haber", mesaj };
+      expect(hatalar(ham, false)).toEqual([]);
+      expect(epostaMesaji(girdi(ham, false)).metin).toContain(
+        "Mesaj yazmadı; açılınca haber istiyor.",
+      );
+      expect(hatalar({ ...gecerliHam, mesaj }, false)).toEqual(["mesaj"]);
+      for (const konu of ["lisans", "uyar", "takildim", "cizelge", "tahta", "baska"]) {
+        expect(hatalar({ ...gecerliHam, konu, mesaj }), konu).toEqual(["mesaj"]);
+        // Kapalı hâlde öbür konular tanınmaz: mesaj yine zorunludur.
+        expect(hatalar({ ...gecerliHam, konu, mesaj }, false), konu).toEqual(["mesaj"]);
+      }
+    }
+  });
+
+  it("'haber' konusunda öbür kurallar aynıdır: ad, adres, uzunluk; konu satırına yazılan girmez", () => {
+    const ham = { ...gecerliHam, konu: "haber", mesaj: "" };
+    expect(hatalar({ ...ham, ad: "" }, false)).toEqual(["ad"]);
+    expect(hatalar({ ...ham, adres: "" }, false)).toEqual(["iletisim-bos"]);
+    expect(hatalar({ ...ham, mesaj: "m".repeat(5001) }, false)).toEqual(["uzun"]);
+    const e = epostaMesaji(girdi({ ...ham, ad: "Ayşe\r\nBcc: x@example.com" }, false));
+    expect(e.konu).toBe("Açılış haberi isteği (ASDers Çizelge)");
+    expect(e.metin).toContain("Ad: Ayşe Bcc: x@example.com\n");
   });
 
   it("iki ek soru yalnız 'takıldım' konusunda taşınır; bilinmeyen yer boş sayılır", () => {

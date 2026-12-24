@@ -82,6 +82,21 @@ describe("geçerli gönderim", () => {
     expect(y.headers.get("location")).toBe("/tr/iletisim/#gonderildi");
   });
 
+  it("açılış haberi: mesajsız gider; robot denetimi ve hız sınırı yine geçerlidir", async () => {
+    const haber = { ...formAlanlari, konu: "haber", mesaj: "" };
+    const { env, posta } = ortam();
+    expect((await uc(json(haber), env, kur(env))).status).toBe(200);
+    expect(posta[0]?.subject).toBe("Açılış haberi isteği (ASDers Çizelge)");
+    expect((await uc(json(haber), env, kur(env, false))).status).toBe(403);
+    const dolu = ortam({}, { hiz: false });
+    expect((await uc(json(haber), dolu.env, kur(dolu.env))).status).toBe(429);
+    expect([posta.length, dolu.posta.length]).toEqual([1, 0]);
+    // Konusuz boş mesaj eskisi gibi geri çevrilir.
+    const y = await uc(json({ ...formAlanlari, mesaj: "" }), env, kur(env));
+    expect(y.status).toBe(422);
+    expect(await y.json()).toEqual({ durum: "gecersiz", alanlar: ["mesaj"] });
+  });
+
   it("bilinmeyen dil ana dile (ANA_DIL) düşer", async () => {
     const { env } = ortam();
     const y = await uc(form({ ...formAlanlari, dil: "fr" }), env, kur(env));

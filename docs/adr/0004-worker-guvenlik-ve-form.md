@@ -51,7 +51,8 @@ Kurallar ürün sitesinin deposundakilerle aynıdır; iki depo aynı şablondan 
 ## Lisans isteği ve konu seçimi (2026-12-23, ADR 0011)
 
 Aynı uç iki tür alır (`tur`: iletişim ya da lisans); çekirdek `core/mesaj.ts` ve `core/lisans.ts`. Ürün sayfaları
-kapalıyken lisans isteği reddedilir; açıkken iletişim formunda konu zorunludur. Konu satırı yine yalnız sabit
+kapalıyken lisans isteği reddedilir; açıkken iletişim formunda konu zorunludur. Mesaj yalnız "haber" konusunda
+("Açılınca haber verin") boş olabilir; öbür kurallar (Turnstile, hız sınırı, uzunluk, başlık koruması) orada da aynıdır. Konu satırı yine yalnız sabit
 listeden seçilenleri (konu, yer) ve doğrulanmış öğretmen sayısını taşır. JS'siz dönüş formun sayfasınadır
 (`/<dil>/iletisim/`, `/<dil>/cizelge/lisans/`).
 

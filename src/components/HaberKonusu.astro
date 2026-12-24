@@ -1,18 +1,28 @@
 ---
-// Ürün kapalıyken ana sayfadaki "Açılınca haber isterseniz yazın" bağlantısı İletişim'e `?konu=haber` ile gelir:
-// konu seçili gelir (söz verilmez; yalnız e-postanın konusuna yazılır). Alanı betik ekler: kapalı formun
-// durağan hâlinde konu alanı yoktur, betik yoksa hiçbir şey değişmez.
+// Ürün kapalıyken ana sayfadaki "Açılınca haber verin" düğmesi İletişim'e `?konu=haber` ile gelir: konu seçili gelir
+// ve mesaj isteğe bağlı olur (haber isteyenin sorusu olmayabilir; sunucu da aynı kuralı uygular, worker/core/mesaj.ts).
+// Alanı betik ekler: kapalı formun durağan hâlinde konu alanı yoktur, betik yoksa hiçbir şey değişmez.
 interface Props {
   konu: string;
   ad: string;
+  /** Mesaj alanının bu konudaki etiketi. */
+  mesaj: string;
 }
 
-const { konu, ad } = Astro.props;
+const { konu, ad, mesaj } = Astro.props;
 ---
-<p class="haber-konusu" data-haber hidden><strong>{konu}:</strong> {ad}</p>
+<p class="haber-konusu" data-haber data-mesaj={mesaj} hidden><strong>{konu}:</strong> {ad}</p>
 
 <script>
-  const yer = document.querySelector("[data-haber]");
+  /** Paketin denetimi `data-istege-bagli` taşıyan boş alanı geçirir. */
+  function istegeBagliYap(alan: HTMLTextAreaElement, etiket: string): void {
+    alan.required = false;
+    alan.dataset.istegeBagli = "";
+    const yazi = alan.labels[0];
+    if (yazi) yazi.textContent = etiket;
+  }
+
+  const yer = document.querySelector<HTMLElement>("[data-haber]");
   if (yer && new URLSearchParams(location.search).get("konu") === "haber") {
     const alan = document.createElement("input");
     alan.type = "hidden";
@@ -22,6 +32,7 @@ const { konu, ad } = Astro.props;
     alan.defaultValue = "haber";
     yer.parentNode?.insertBefore(alan, yer);
     yer.removeAttribute("hidden");
+    const mesaj = document.querySelector<HTMLTextAreaElement>("#iletisim-mesaj");
+    if (mesaj) istegeBagliYap(mesaj, yer.dataset.mesaj ?? "");
   }
 </script>
-
