@@ -4,10 +4,6 @@ import { expect, type Page, test } from "@playwright/test";
 
 const ORTAK = ["/tr/gizlilik/"];
 const ACIK = [
-  "/tr/cizelge/ozellikler/",
-  "/tr/cizelge/indir/",
-  "/tr/cizelge/lisans/",
-  "/tr/cizelge/yardim/",
   "/tr/rehber/dershane-ders-programi-hazirlama/",
   "/tr/rehber/ogretmenden-gelemedigi-saatleri-isteme/",
   "/tr/rehber/ogretmen-degisince-ders-programi/",

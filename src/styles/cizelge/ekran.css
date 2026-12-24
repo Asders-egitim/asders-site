@@ -1,4 +1,4 @@
-/* Ekran görüntüleri (EkranGoruntusu.astro): çerçeve, sözü, maddeleri, "Büyüt" ve büyütme penceresi. */
+/* Ekran görüntüleri (EkranGoruntusu.astro): çerçeve, sözü, "Büyüt" ve büyütme penceresi. */
 
 .ekran {
   display: flex;
@@ -60,25 +60,11 @@
   box-shadow: none;
 }
 
-/* Koyu görünümde koyu hâli olmayan açık zeminli görüntü (telefondaki PDF) paketin ölçüsünden (0,88) biraz daha
-   kısılır. Görüntünün en soluk yazısı zeminine 7,1:1 kalır; büyütme penceresinde kısılmaz. */
+/* Koyu görünümde koyu hâli olmayan görüntü (üç adımdaki PDF) biraz kısılır; en soluk yazısı zeminine 7,1:1 kalır. */
 @media screen {
-  :root[data-tema="koyu"] .ekran > .as-gorsel--yumusat picture img {
+  :root[data-tema="koyu"] .ekran-resmi picture:not([class]) img {
     opacity: 0.84;
   }
-}
-
-/* Telefondaki PDF 360 px'lik görüntüdür: çerçeve ona göre genişler, görüntü küçülmez. */
-.ekran .as-aygit--telefon {
-  width: fit-content;
-  margin: 0;
-}
-
-/* Telefon ekranı PDF'in başını gösterir; tamamı "Büyüt"te. */
-.ekran .as-aygit--telefon .as-aygit__ic {
-  min-height: 0;
-  max-height: 34.25rem;
-  overflow: hidden;
 }
 
 /* Küçük önizleme: görüntü çerçevenin genişliğine sığar. */
@@ -146,14 +132,6 @@
   display: block;
 }
 
-.ekran__notlar {
-  margin: 0;
-}
-
-.ekran__notlar li {
-  margin-block-end: var(--as-bosluk-1);
-}
-
 .ekran > .as-ekran {
   margin: 0;
 }
@@ -181,13 +159,13 @@
 
 /* Dokunmatikte ipucu sığdırılmış hâlde de görünür: geniş görsel telefonda küçük açılır. */
 @media (hover: none) and (pointer: coarse) {
-  .ekran:not([data-sahne="kagit-telefon"]) .as-pencere[data-sigdir] .as-pencere__ipucu {
+  .ekran .as-pencere[data-sigdir] .as-pencere__ipucu {
     display: block;
   }
 }
 
-/* "Büyüt": sığdırılmış hâlden her zaman daha iri (telefondaki PDF kendi ölçüsünde durur). */
-.ekran:not([data-sahne="kagit-telefon"]) .as-pencere:not([data-sigdir]) .as-pencere__ic img {
+/* "Büyüt": sığdırılmış hâlden her zaman daha iri. */
+.ekran .as-pencere:not([data-sigdir]) .as-pencere__ic img {
   min-width: 140%;
   height: auto;
 }

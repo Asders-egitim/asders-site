@@ -120,15 +120,18 @@ test("Yardım: adresteki soru açık gelir, sayfa içinde başka soruya geçince
 test.describe("betik kapalı", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("Yardım soruları basınca açılır; başlık bağlantıları klavyeyle çalışır", async ({
-    page,
-  }) => {
+  test("Yardım konusu ve sorusu klavyeyle açılır", async ({ page }) => {
     await page.goto("/tr/cizelge/yardim/");
-    await page.locator('.as-icindekiler a[href="#dizme"]').press("Enter");
-    await expect(page).toHaveURL("/tr/cizelge/yardim/#dizme");
-    await expect(page.locator("#dizme h2")).toBeInViewport();
+    const konu = kutu(page, "baslarken");
+    await konu.locator("> summary").press("Enter");
+    await expect(konu).toHaveAttribute("open", "");
     const soru = kutu(page, "kurulum");
-    await soru.locator("summary").press("Enter");
+    // Konunun açılma geçişi (180 ms) bitince odak alınabilir.
+    await expect(async () => {
+      await soru.locator("summary").focus();
+      await expect(soru.locator("summary")).toBeFocused({ timeout: 100 });
+    }).toPass();
+    await page.keyboard.press("Enter");
     await expect(soru).toHaveAttribute("open", "");
   });
 
@@ -139,17 +142,27 @@ test.describe("betik kapalı", () => {
   });
 });
 
-test("Yardım: kutuya yazdıkça sorular süzülür, boşalan bölüm gizlenir", async ({ page }) => {
+test("Yardım: arama başta, dokuz konu kapalı; yazdıkça sorular konuların yerini alır", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/tr/cizelge/yardim/");
-  const toplam = await page.locator("main .as-sss details:visible").count();
+  const konular = page.locator(".konular > details");
+  const sonuclar = page.locator("[data-sonuclar] details");
+  await expect(konular).toHaveCount(9);
+  await expect(page.locator(".konular > details[open]")).toHaveCount(0);
+  // Arama kutusu ve bütün konular ilk ekranda.
+  await expect(page.getByLabel("Sorularda arayın")).toBeInViewport({ ratio: 1 });
+  await expect(konular.last()).toBeInViewport({ ratio: 1 });
   await page.getByLabel("Sorularda arayın").fill("YEDEK");
   await expect(page.locator("[data-suz-durum]")).toHaveText(/\d+ soru bulundu\./);
-  expect(await page.locator("main .as-sss details:visible").count()).toBeLessThan(toplam);
-  await expect(page.locator("#baslangic")).toBeHidden();
+  expect(await sonuclar.count()).toBeGreaterThan(1);
+  await expect(konular.locator("visible=true")).toHaveCount(1);
   await page.getByLabel("Sorularda arayın").fill("zzzz");
   await expect(page.locator("[data-suz-durum]")).toContainText("bulunamadı");
   await page.getByLabel("Sorularda arayın").fill("");
-  expect(await page.locator("main .as-sss details:visible").count()).toBe(toplam);
+  await expect(sonuclar).toHaveCount(0);
+  await expect(konular.locator("visible=true")).toHaveCount(9);
 });
 
 test("Yardım: görünmeyen arama sözleri de sonuç verir; soru kalmayınca 'Bize yazın' yine durur", async ({
@@ -174,12 +187,10 @@ test("Yardım: görünmeyen arama sözleri de sonuç verir; soru kalmayınca 'Bi
   // Sonuç yokken sözün yanında yol da vardır.
   await expect(yaz).toHaveAttribute("href", "/tr/iletisim/?konu=takildim");
   await expect(yaz).toBeVisible();
-  const olmuyorsa = page.locator("#olmuyorsa");
-  await expect(olmuyorsa.getByRole("link", { name: "Bize yazın" })).toBeVisible();
-  // Gizlenen bölümün bağlantısı listeden de çıkar; kalanınki yerine götürür.
-  await expect(page.locator('.as-icindekiler a[href="#dizme"]')).toBeHidden();
-  await page.locator('.as-icindekiler a[href="#olmuyorsa"]').click();
-  await expect(olmuyorsa.getByRole("heading", { level: 2 })).toBeInViewport();
+  // "Bir şey çalışmıyorsa" aramada gizlenmez; sayfa "Bize yazın" ile biter.
+  await expect(kutu(page, "olmuyorsa")).toBeVisible();
+  await expect(kutu(page, "dizme")).toBeHidden();
+  await expect(page.locator(".kapanis").getByRole("link", { name: "Bize yazın" })).toBeVisible();
 });
 
 test("Yardım: süzme bölüm başlığını da arar: ödeme, şube ve lisans ilgili soruları getirir", async ({
@@ -237,20 +248,24 @@ test("İndir: baştaki not metin sütunundan geniş değildir", async ({ page })
   expect(await en(".as-sayfa-basi .ic-bekliyor")).toBeLessThanOrEqual(await en("main h1"));
 });
 
-test("İndir: kurmadan yolunda 'adım adım başlayın'; sonunda tek düğmeli kapanış", async ({
-  page,
-}) => {
+test("İndir: solda tek dolu düğme; sonunda Yardım'a giden tek düğme", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/tr/cizelge/indir/");
-  await expect(
-    page.locator(".ic-yollar").getByRole("link", { name: "İlk kez mi? Adım adım başlayın" }),
-  ).toHaveAttribute("href", "/tr/cizelge/yardim/#baslangic");
+  await expect(page.locator(".as-sayfa-basi .as-dugme--birincil:visible")).toHaveText([
+    "Tarayıcıda aç",
+  ]);
+  await expect(page.locator(".konular > details").last()).toBeInViewport({ ratio: 1 });
   const son = page.locator("main > section").last();
-  await expect(son.getByRole("link", { name: "Tarayıcıda aç" })).toBeVisible();
-  await expect(son.getByRole("link")).toHaveCount(1);
+  await expect(son.getByRole("link")).toHaveText(["Yardım’a bakın"]);
+  await page.locator("#hangisi").evaluate((e) => e.closest("details")?.setAttribute("open", ""));
+  await expect(page.getByRole("link", { name: "İlk kez mi? Adım adım başlayın" })).toHaveAttribute(
+    "href",
+    "/tr/cizelge/yardim/#baslangic",
+  );
 });
 
-test("bütün ürün sayfaları masa bandında kapanır: tek cümle, tek düğme", async ({ page }) => {
-  for (const yol of ["", "ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"]) {
+test("ürünün bütün alt sayfaları aynı bantla kapanır: tek cümle, tek düğme", async ({ page }) => {
+  for (const yol of ["ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"]) {
     await page.goto(`/tr/cizelge/${yol}`);
     const bant = page.locator("main > section.kapanis");
     await expect(bant, yol).toHaveCount(1);
@@ -267,8 +282,8 @@ test("iç sayfalarda sayfa başı ve metin ana sayfanın sol kenarından başlar
       .first()
       .evaluate((e) => Math.round(e.getBoundingClientRect().left));
   await page.goto("/tr/cizelge/");
-  // Ana sayfada başlık sahnenin geniş kabındadır; gövde metinleri özet şeridinden başlayarak bu kenardadır.
-  const ana = await solKenar(".ozet-kutular");
+  // Ana sayfada başlık sahnenin geniş kabındadır; bölüm başlıkları bu kenardadır.
+  const ana = await solKenar("main h2");
   for (const yol of [
     ...SAYFALAR,
     "/tr/cizelge/lisans/",
@@ -289,25 +304,43 @@ test("iç sayfalarda sayfa başı ve metin ana sayfanın sol kenarından başlar
   }
 });
 
-test("içindekiler sayfa başının sağında, akışta durur; dar ekranda bölüm sonunda geri bağlantısı var", async ({
+test("konu listesi ve içindekiler başlığın sağında, sayfanın sağ kenarına dek; Özellikler'de liste yok", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
-  for (const yol of ["/tr/cizelge/ozellikler/", "/tr/cizelge/lisans/", "/tr/gizlilik/"]) {
-    await page.goto(yol);
-    const liste = page.locator("main .as-icindekiler");
+  for (const yol of ["cizelge/indir/", "cizelge/lisans/", "cizelge/yardim/", "gizlilik/"]) {
+    await page.goto(`/tr/${yol}`);
+    const liste = page.locator("main :is(.konular, .as-icindekiler)");
     await expect(liste, yol).toHaveCount(1);
     await expect(liste, yol).toHaveCSS("position", "static");
     const [l, h] = [await liste.boundingBox(), await page.locator("h1").boundingBox()];
     expect(l?.x ?? 0, yol).toBeGreaterThan((h?.x ?? 0) + (h?.width ?? 0));
-    // Sağ sütun sayfanın sağ kenarında biter (sol kenar boşluğu kadar içeride).
     expect((l?.x ?? 0) + (l?.width ?? 0), yol).toBeCloseTo(1366 - (h?.x ?? 0), 0);
   }
-  await page.setViewportSize({ width: 820, height: 1180 });
-  await page.goto("/tr/cizelge/ozellikler/#kurallar");
-  await expect(page.locator("#icindekiler")).not.toBeInViewport();
-  await page.locator("#kurallar .ic-don").getByRole("link").click();
-  await expect(page.locator("#icindekiler")).toBeInViewport();
+  await page.goto("/tr/cizelge/ozellikler/");
+  await expect(page.locator(".as-icindekiler")).toHaveCount(0);
+});
+
+test("Özellikler: her başlıkta en çok iki cümle görünür, ayrıntısı kapalı kutuda", async ({
+  page,
+}) => {
+  await page.goto("/tr/cizelge/ozellikler/");
+  const bolumler = await page.locator("section.ozellik").evaluateAll((b) =>
+    b.map((x) => {
+      const p = [...x.querySelectorAll("p")].filter((e) => !e.closest("details, .ekran"));
+      const soz = p.map((e) => e.textContent ?? "").join(" ");
+      return {
+        p: p.length,
+        cumle: soz.split(/[.?!](?:\s|$)/).filter((c) => c.trim()).length,
+        kutu: x.querySelectorAll("details:not([open])").length,
+      };
+    }),
+  );
+  expect(bolumler).toHaveLength(17);
+  for (const b of bolumler) {
+    expect(b).toMatchObject({ p: 1, kutu: 1 });
+    expect(b.cumle).toBeLessThanOrEqual(2);
+  }
 });
 
 test("rehber yazısı: metin tek sütun ve kaynak sırasında; yan sütun 1024 px'ten itibaren sağda", async ({
@@ -435,11 +468,11 @@ test.describe("betik kapalı rehber", () => {
   });
 });
 
-test("Özellikler 1366'da en çok 9.500 px", async ({ page }) => {
+test("Özellikler 1366'da en çok 5.500 px", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/tr/cizelge/ozellikler/");
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
-    9500,
+    5500,
   );
 });
 
@@ -453,7 +486,7 @@ test.describe("dokunmatik telefon", () => {
       Object.defineProperty(navigator, "share", { get: () => undefined });
     });
     await page.goto("/tr/cizelge/lisans/");
-    const kutu = page.locator(".lisans-eylem [data-gonder]");
+    const kutu = page.locator(".kapanis [data-gonder]");
     await expect(kutu).toHaveAttribute("data-adres", "https://asders.net/tr/cizelge/");
     await expect(kutu).toContainText("ya da bilgisayarınızda asders.net/tr/cizelge yazın");
     await kutu.getByRole("button", { name: "Bağlantıyı kendinize gönderin" }).click();
@@ -468,12 +501,7 @@ test.describe("dokunmatik telefon", () => {
   });
 
   test("bu sayfalarda 'Tarayıcıda aç' yerine gönderme düğmesi görünür", async ({ page }) => {
-    for (const yol of [
-      "/tr/cizelge/indir/",
-      "/tr/cizelge/ozellikler/",
-      "/tr/cizelge/yardim/",
-      SAYFALAR[5] ?? "",
-    ]) {
+    for (const yol of ["/tr/cizelge/indir/", "/tr/cizelge/ozellikler/", SAYFALAR[5] ?? ""]) {
       await page.goto(yol);
       await expect(
         page.getByRole("link", { name: "Tarayıcıda aç" }).locator("visible=true"),
@@ -482,26 +510,27 @@ test.describe("dokunmatik telefon", () => {
     }
     await page.goto("/tr/cizelge/indir/");
     await expect(page.locator('[data-cihaz="telefon"]')).toBeVisible();
-    await expect(page.locator('[data-cihaz="windows linux"]')).toBeHidden();
   });
 });
 
 test.describe("Mac", () => {
   test.use({ userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15" });
 
-  test("İndir başında Mac satırı gelir, kurulum yolu gizlenir", async ({ page }) => {
+  test("İndir başında Mac satırı gelir", async ({ page }) => {
     await page.goto("/tr/cizelge/indir/");
     await expect(page.locator('[data-cihaz="mac"]')).toBeVisible();
-    await expect(page.locator('[data-cihaz="windows linux"]')).toBeHidden();
+    await expect(page.locator('[data-cihaz="telefon"]')).toBeHidden();
   });
 });
 
-test("İndir: 'Başka yollar' kapalı gelir, Linux çapası açar", async ({ page }) => {
+test("İndir: konular kapalı gelir; Linux çapası iki kutuyu da açar", async ({ page }) => {
   await page.goto("/tr/cizelge/indir/");
-  await expect(page.locator("#baska-yollar details[open]")).toHaveCount(0);
-  await page.locator('.as-icindekiler a[href="#linux"]').click();
+  if (surum.surum === "") await expect(page.locator("main details[open]")).toHaveCount(0);
+  await page.evaluate(() => {
+    location.hash = "linux";
+  });
+  await expect(kutu(page, "baska-yollar")).toHaveAttribute("open", "");
   await expect(kutu(page, "linux")).toHaveAttribute("open", "");
-  // İlk basışta yerine gidilir (kutular açılırken yer kayıyordu).
   await expect(kutu(page, "linux").locator("summary")).toBeInViewport();
 });
 
@@ -561,29 +590,16 @@ test("rehber yazısı: yazar satırı, sonunda kutu ve bütün yazılara dönü�
   await expect(page.locator(".ic-obur .kart-tam")).toHaveCount(3);
 });
 
-test("İndir: sürüm yazılı değilken kurulum anlatımı tek kapalı başlıkta; çapası açar", async ({
-  page,
-}) => {
-  await page.goto("/tr/cizelge/indir/");
-  const bos = surum.surum === "";
-  const baslik = page.getByRole("heading", { name: "Kurulum dosyaları geldiğinde" });
-  await expect(baslik).toHaveCount(bos ? 1 : 0);
-  if (!bos) return;
-  await expect(page.locator("#windows")).toBeHidden();
-  await expect(page.locator("#baska-yollar")).toBeHidden();
-  await page.locator('.as-icindekiler a[href="#windows"]').click();
-  await expect(page.locator("#windows")).toBeVisible();
-});
-
 test.describe("tablet", () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true });
 
-  test("İndir'in başlığı bilgisayarda açmayı söyler", async ({ page }) => {
+  test("İndir'in başı bilgisayarda açmayı söyler", async ({ page }) => {
     await page.goto("/tr/cizelge/indir/");
-    await expect(
-      page.getByRole("heading", { name: "Bilgisayarınızda, kurmadan açın" }),
-    ).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Kurmadan tarayıcıda açın" })).toHaveCount(0);
+    await expect(page.locator('[data-cihaz="telefon"]')).toContainText("bilgisayarınızda açın");
+    const dugme = page
+      .locator(".as-sayfa-basi")
+      .getByRole("button", { name: "Bağlantıyı kendinize gönderin" });
+    await expect(dugme.first()).toBeVisible();
   });
 });
 
@@ -595,7 +611,7 @@ test("Yardım: 'kimlere uyar' inince uygun olmayanlar ve okul yanıtı açık", 
   ).toBeVisible();
   await expect(bolum.locator(".ic-uymaz li")).toHaveCount(3);
   await expect(bolum.locator(".as-sss > details").first()).toHaveAttribute("open", "");
-  await expect(bolum.locator(".as-sss > details summary").first()).toHaveText(
+  await expect(bolum.locator(".as-sss > details > summary").first()).toHaveText(
     "Okulda da kullanılır mı?",
   );
 });
@@ -627,15 +643,17 @@ test("Yardım: eş anlamlı sözler soruyu bulur", async ({ page }) => {
   }
 });
 
-test("içindekiler bağlantıları en az 44 px", async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 768 });
-  for (const yol of ["ozellikler", "indir", "yardim", "lisans"]) {
-    await page.goto(`/tr/cizelge/${yol}/`);
-    const boylar = await page
-      .locator(".as-icindekiler a")
-      .evaluateAll((a) => a.map((x) => x.getBoundingClientRect().height));
-    expect(boylar.length, yol).toBeGreaterThanOrEqual(8);
-    expect(Math.min(...boylar), yol).toBeGreaterThanOrEqual(44);
+test("konu satırları ve Ayrıntılar en az 44 px", async ({ page }) => {
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 768 });
+    for (const yol of ["ozellikler", "indir", "yardim", "lisans"]) {
+      await page.goto(`/tr/cizelge/${yol}/`);
+      const boylar = await page
+        .locator("main summary:visible")
+        .evaluateAll((a) => a.map((x) => x.getBoundingClientRect().height));
+      expect(boylar.length, yol).toBeGreaterThanOrEqual(7);
+      expect(Math.min(...boylar), yol).toBeGreaterThanOrEqual(44);
+    }
   }
 });
 
@@ -643,6 +661,8 @@ test("Yenilikler: ad değişikliği 7.0'da; 6.0 ve 5.0 tarihli", async ({ page }
   await page.goto("/tr/cizelge/yenilikler/");
   await expect(page.locator('[id="7-0"]')).toContainText("Yeni ad: ASDers Çizelge.");
   await expect(page.locator('[id="6-0"]')).not.toContainText("Yeni ad");
-  await expect(page.locator('[id="6-0"] h2')).toContainText("23 Aralık 2026");
-  await expect(page.locator('[id="5-0"] h2')).toContainText("22 Aralık 2026");
+  const baslik = (kimlik: string) => page.locator(`details:has(> [id="${kimlik}"]) h2`);
+  await expect(baslik("6-0")).toContainText("23 Aralık 2026");
+  await expect(baslik("5-0")).toContainText("22 Aralık 2026");
+  await expect(page.locator("main details[open]")).toHaveCount(1);
 });

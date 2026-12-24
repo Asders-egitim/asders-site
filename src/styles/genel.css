@@ -35,7 +35,8 @@ main .as-yigin > h2:not(.kart-basligi, :last-child) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  margin: calc(-1 * var(--as-bosluk-3)) 0 var(--as-bosluk-2);
+  width: fit-content;
+  margin: calc(-1 * var(--as-bosluk-4)) 0 var(--as-bosluk-4);
   padding: 0;
   list-style: none;
 }

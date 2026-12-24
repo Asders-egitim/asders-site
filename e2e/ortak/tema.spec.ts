@@ -116,10 +116,9 @@ test("koyu görünümde kâğıt çerçevesi kâğıt kalır, ekranın koyusu g�
   // Uygulama ekranının koyu görüntüsü kısılmaz; koyusu olmayan PDF hafif karışır.
   const ekran = page.locator("main .as-aygit--ekran picture.resim-koyu img:visible").first();
   await expect(ekran).toHaveCSS("opacity", "1");
-  const pdf = page.locator("main .ekran__resim.as-gorsel--yumusat img:visible");
+  const pdf = page.locator(".ana-adimlar .ekran-resmi picture:not([class]) img");
+  await expect(pdf).toHaveCount(1);
   await expect(pdf).toHaveCSS("opacity", "0.84");
-  await expect(page.locator("main .as-gorsel--yumusat .as-aygit--kagit")).toHaveCount(0);
-  await expect(page.locator("main .as-gorsel--yumusat .as-aygit--ekran")).toHaveCount(0);
 });
 
 for (const [ekran, boyut] of [

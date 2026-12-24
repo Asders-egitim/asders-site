@@ -2,17 +2,15 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { kutulariAc } from "../olcu";
 
 // İndir sayfasında görüntü yoktur (tek görüntüsünde uygulamanın eski adı yazıyordu).
 const SAYFALAR = ["/tr/cizelge/", "/tr/cizelge/ozellikler/", "/tr/cizelge/yardim/"];
-// Tek kırpımlı sahne: iki genişlikte de aynı kaynak gelir.
-const TEK_KIRPIM = ["kagit-telefon"];
 // Sahnenin çerçevesi; yazılmayan uygulama ekranıdır (küçük pencere görüntüsü de aynı ince çerçevede).
 const TUR: Record<string, string> = {
   carsaf: "kagit",
   "kagit-sinif": "kagit",
   "kagit-ogretmen": "kagit",
-  "kagit-telefon": "telefon",
 };
 const surum = JSON.parse(readFileSync("src/veri/surum.json", "utf8")) as { surum: string };
 
@@ -35,40 +33,35 @@ function oranlar(page: Page, secici = ".ekran:not(.ekran--kucuk)") {
   );
 }
 
-/** Ana sayfada görüntüler 1:1 durur; bilgi sayfalarında geniş ekranda sütunu doldurur (KARARLAR6 067-069). */
 const ANA = "/tr/cizelge/";
 
-for (const [ekran, boyut, dar] of [
-  ["1366", { width: 1366, height: 768 }, false],
-  ["390", { width: 390, height: 844 }, true],
-] as const) {
-  test(`${ekran}: görüntüler 1:1; yüzde 10'dan çok küçülmez`, async ({ page }) => {
-    await page.setViewportSize(boyut);
-    for (const yol of dar ? SAYFALAR : [ANA]) {
-      await page.goto(yol);
-      const hepsi = await oranlar(page);
-      expect(hepsi.length, yol).toBeGreaterThan(0);
-      for (const g of hepsi) {
-        expect(g.oran, `${yol} ${g.ad}`).toBeLessThanOrEqual(1.01);
-        // 400 piksellik dar kırpım 390'lık telefonda binde birkaç eksik kalır.
-        expect(g.oran, `${yol} ${g.ad}`).toBeGreaterThanOrEqual(0.89);
-        if (!TEK_KIRPIM.includes(g.ad ?? "")) expect(g.dar, `${yol} ${g.ad}`).toBe(dar);
-      }
+test("390: görüntüler 1:1 ve dar kırpım; yüzde 10'dan çok küçülmez", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const yol of SAYFALAR) {
+    await page.goto(yol);
+    // Yardım'da görüntü konunun içindedir: iki yandaki 12 px'lik dolgu kadar daralır.
+    const enAz = yol.includes("yardim") ? 0.82 : 0.89;
+    await kutulariAc(page);
+    const hepsi = await oranlar(page);
+    expect(hepsi.length, yol).toBeGreaterThan(0);
+    for (const g of hepsi) {
+      expect(g.oran, `${yol} ${g.ad}`).toBeLessThanOrEqual(1.01);
+      expect(g.oran, `${yol} ${g.ad}`).toBeGreaterThanOrEqual(enAz);
+      expect(g.dar, `${yol} ${g.ad}`).toBe(true);
     }
-  });
-}
+  }
+});
 
 for (const [en, enAz] of [
   [1366, 580],
   [1920, 850],
 ] as const) {
-  test(`${en}: bilgi sayfalarında görüntüler tek genişlikte, okunur ve bulanık değil`, async ({
-    page,
-  }) => {
+  test(`${en}: görüntüler sayfada tek genişlikte, okunur ve bulanık değil`, async ({ page }) => {
     await page.setViewportSize({ width: en, height: 900 });
-    for (const yol of SAYFALAR.filter((y) => y !== ANA)) {
+    for (const yol of SAYFALAR) {
       await page.goto(yol);
-      const olculer = await page.locator("main .ekran .as-aygit").evaluateAll(async (a) => {
+      await kutulariAc(page);
+      const olculer = await page.locator("main .ekran--dolu .as-aygit").evaluateAll(async (a) => {
         const sonuc = [];
         for (const x of a) {
           const img = x.querySelector("img") as HTMLImageElement;
@@ -91,25 +84,20 @@ for (const [en, enAz] of [
   });
 }
 
-test("her görüntü türünün çerçevesindedir; ana sayfada tam 1:1, Büyüt çerçevenin altında", async ({
-  page,
-}) => {
+test("her görüntü türünün çerçevesindedir, Büyüt çerçevenin altında", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   for (const yol of SAYFALAR) {
     await page.goto(yol);
     await page.evaluate(() => {
       for (const d of document.querySelectorAll("details")) d.open = true;
     });
-    for (const g of yol === ANA ? await oranlar(page) : []) {
-      expect(g.oran, `${yol} ${g.ad}`).toBeGreaterThanOrEqual(0.995);
-    }
     const cerceveler = await page.locator(".ekran:visible").evaluateAll((e) =>
       e.map((x) => {
         const aygit = x.querySelector(".as-aygit") as HTMLElement;
         const soz = x.querySelector(".as-buyut__soz") as HTMLElement;
         return {
           ad: (x as HTMLElement).dataset.sahne ?? "",
-          tur: /as-aygit--(ekran|kagit|telefon)/.exec(aygit.className)?.[1],
+          tur: /as-aygit--(ekran|kagit)/.exec(aygit.className)?.[1],
           // İki temanın görüntüsünden yalnız biri görünür.
           gorselSayisi: [...aygit.querySelectorAll("img")].filter((i) => i.checkVisibility())
             .length,
@@ -124,27 +112,16 @@ test("her görüntü türünün çerçevesindedir; ana sayfada tam 1:1, Büyüt 
   }
 });
 
-test("ana sayfada en çok dört iri görüntü ve üç küçük kâğıt; notlar numarasız, Büyüt en sonda", async ({
+test("ana sayfada bir iri görüntü, üç adım görüntüsü ve üç eş kâğıt; hepsi aynı hizada", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
-  await page.goto("/tr/cizelge/");
-  const iri = page.locator("main .ekran:not(.ekran--kucuk):visible");
-  expect(await iri.count()).toBeLessThanOrEqual(4);
-  await expect(page.locator("main .ana-kagitlar .ekran--kucuk:visible")).toHaveCount(3);
-  // Gelemediği saatin girildiği pencere küçük önizlemedir.
-  await expect(page.locator("main .ana-gun .ekran--kucuk:visible")).toHaveCount(1);
+  await page.goto(ANA);
+  await expect(page.locator("main .ekran:not(.ekran--kucuk):visible")).toHaveCount(1);
   for (const g of await oranlar(page, ".ekran--kucuk")) {
     expect(g.oran, g.ad).toBeLessThanOrEqual(1.01);
   }
-  await expect(page.locator("main .as-aygit__tutturma")).toHaveCount(0);
-  await expect(page.locator("main ol.ekran__notlar")).toHaveCount(0);
-  const not = page.locator("main ul.ekran__notlar > li");
-  expect(await not.count()).toBeGreaterThanOrEqual(2);
-  expect(
-    await not.first().evaluate((e) => Number.parseFloat(getComputedStyle(e).fontSize)),
-  ).toBeGreaterThanOrEqual(18);
-  // Büyüt, kutunun en sonundadır: sözün ve notların altında.
+  // Büyüt, kutunun en sonundadır.
   const sira = await page.locator("main .ekran").evaluateAll((e) =>
     e.map((x) => {
       // Astro bileşenin betiğini ilk örneğin içine koyar; o görünmez.
@@ -153,17 +130,22 @@ test("ana sayfada en çok dört iri görüntü ve üç küçük kâğıt; notlar
     }),
   );
   expect(sira.every(Boolean)).toBe(true);
-  // Kâğıtlar tek satırda, aynı genişlikte.
-  const kutular = await page
-    .locator("main .ana-kagitlar .ekran--kucuk:visible .as-aygit")
-    .evaluateAll((a) =>
+  const kutular = (secici: string) =>
+    page.locator(secici).evaluateAll((a) =>
       a.map((x) => {
         const k = x.getBoundingClientRect();
         return { en: Math.round(k.width), sol: Math.round(k.left), ust: Math.round(k.top) };
       }),
     );
-  expect(new Set(kutular.map((k) => k.en)).size).toBe(1);
-  expect(new Set(kutular.map((k) => k.sol)).size).toBe(3);
+  const adimlar = await kutular(".ana-adimlar .ekran-resmi");
+  const kagitlar = await kutular(".ana-kagitlar .as-aygit");
+  for (const uclu of [adimlar, kagitlar]) {
+    expect(uclu).toHaveLength(3);
+    expect(new Set(uclu.map((k) => k.en)).size).toBe(1);
+    expect(new Set(uclu.map((k) => k.ust)).size).toBe(1);
+  }
+  expect(kagitlar.map((k) => k.sol)).toEqual(adimlar.map((k) => k.sol));
+  await expect(page.locator(".ekran-resmi img:visible")).toHaveCount(3);
 });
 
 test("Büyüt'ün adı kısa; görüntü bağlantının dışında, ona basmak da açar", async ({ page }) => {
@@ -230,7 +212,7 @@ test("açık derlemede sahipsiz görsel yok; eski adın okunduğu görüntüler 
 test("Özellikler: her bölümde en çok bir görüntü, toplam en çok on", async ({ page }) => {
   await page.goto("/tr/cizelge/ozellikler/");
   const sayilar = await page
-    .locator(".ic-govde section")
+    .locator("section.ozellik")
     .evaluateAll((b) => b.map((x) => x.querySelectorAll(".ekran").length));
   for (const n of sayilar) expect(n).toBeLessThanOrEqual(1);
   expect(sayilar.reduce((a, n) => a + n, 0)).toBeLessThanOrEqual(10);

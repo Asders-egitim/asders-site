@@ -1,6 +1,6 @@
 ---
 // Gerçek uygulama görüntüsü: akışta tek işi gösteren kırpım (EkranResmi), türüne göre aygıt çerçevesinde
-// (ekran, kâğıt, telefon), altında sözü, maddeleri ve en sonda "Büyüt". Görüntü bağlantının dışındadır:
+// (ekran, kâğıt), altında sözü ve en sonda "Büyüt". Görüntü bağlantının dışındadır:
 // bağlantının adı kısadır ("… görseli: büyüt") ve alt metin bir kez okunur; görüntüye basmak da açar.
 // Pencere sığdırılmış açılır, "Büyüt" ikinci adımdır; betik yoksa bağlantı görsele gider.
 
@@ -20,8 +20,6 @@ interface Props {
   oncelikli?: boolean;
   /** Altına "adlar örnektir" notu; sayfada bir kez. */
   not?: boolean;
-  /** Altına görüntüde neye bakılacağını söyleyen maddeler. */
-  notlu?: boolean;
   /** Görsel altı yazısı basılmaz: sözü çevresi söylüyor. */
   altyazisiz?: boolean;
   /** Küçük önizleme: çerçevenin genişliğine sığar (1:1 değil); okumak için "Büyüt". */
@@ -30,7 +28,7 @@ interface Props {
   dolu?: boolean;
 }
 
-const { dil, ad, oncelikli = false, not = false, notlu = false, altyazisiz = false, kucuk = false } = Astro.props;
+const { dil, ad, oncelikli = false, not = false, altyazisiz = false, kucuk = false } = Astro.props;
 const { dolu = false } = Astro.props;
 const { sahneler, ortakNot, yanCevir } = ceviri(dil).cizelge.gorseller;
 const sahne = sahneler[ad];
@@ -38,11 +36,9 @@ const sahne = sahneler[ad];
 const { temalar, ...tam } = await buyukGoruntu(ad);
 const ipucu = tam.width > tam.height ? { kaydirSozu: yanCevir } : {};
 const buyuk = { ...tam, ...ipucu, alt: sahne.buyukAlt };
-// Koyu hâli olmayan açık zeminli görüntü (telefondaki PDF) koyu görünümde kısılır; kâğıt çerçevesi kâğıt kalır (paket).
-const yumusat = sahne.cerceve !== "kagit" && !("data-buyuk-koyu" in temalar);
 ---
 <div class:list={["ekran", { "ekran--kucuk": kucuk, "ekran--dolu": dolu }]} data-sahne={ad} {...temalar}>
-  <div class:list={["ekran__resim", { "as-gorsel--yumusat": yumusat }]}>
+  <div class="ekran__resim">
     <Aygit tur={sahne.cerceve} kaydir={false} yatay>
       <EkranResmi ad={ad} alt={sahne.alt} ilkEkran={oncelikli} yatik={kucuk} dolu={dolu} />
     </Aygit>
@@ -53,15 +49,6 @@ const yumusat = sahne.cerceve !== "kagit" && !("data-buyuk-koyu" in temalar);
         {sahne.altyazi}
         {not && <span class="ekran__not">{ortakNot}</span>}
       </p>
-    )
-  }
-  {
-    notlu && "notlar" in sahne && (
-      <ul class="ekran__notlar">
-        {sahne.notlar.map((n) => (
-          <li>{n}</li>
-        ))}
-      </ul>
     )
   }
   <Buyut {...buyuk} ad={sahne.ad} gercekBoy="Büyüt" />

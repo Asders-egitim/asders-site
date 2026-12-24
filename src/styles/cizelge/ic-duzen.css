@@ -79,6 +79,7 @@ main .as-sayfa-basi:has(.konular, .rehber-listesi) {
 }
 
 .ozellik h3 {
+  margin-block-start: var(--as-bosluk-3);
   font-size: var(--as-boy-3);
 }
 
@@ -91,6 +92,11 @@ main .as-sayfa-basi:has(.konular, .rehber-listesi) {
   .ozellik.bes-yedi {
     align-items: center;
   }
+
+  /* Ayrıntılar açılınca görüntü sözün yanından uzaklaşmaz. */
+  .ozellik.bes-yedi:has(details[open]) {
+    align-items: start;
+  }
 }
 
 /* 1536 px'in altında görüntü en çok 39rem eninde ve 23rem boyundadır: sayfa kısa kalır, taşan alt kısım
@@ -100,7 +106,7 @@ main .as-sayfa-basi:has(.konular, .rehber-listesi) {
     max-width: 39rem;
   }
 
-  .ozellik .ekran--dolu .as-aygit__ic {
+  .ozellik .ekran--dolu .as-aygit--ekran .as-aygit__ic {
     max-height: 23rem;
     overflow: hidden;
   }
