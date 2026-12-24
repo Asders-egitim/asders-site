@@ -536,7 +536,7 @@ test("İndir: konular kapalı gelir; Linux çapası iki kutuyu da açar", async 
 
 test("Yenilikler: sürüm yayımlanmadıysa başlıkta yazar", async ({ page }) => {
   await page.goto("/tr/cizelge/yenilikler/");
-  await expect(page.getByRole("heading", { name: "(henüz yayımlanmadı)" })).toHaveCount(
+  await expect(page.getByRole("heading", { name: "henüz yayımlanmadı" })).toHaveCount(
     surum.surum === "" ? 1 : 0,
   );
 });

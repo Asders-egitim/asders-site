@@ -93,7 +93,7 @@ export const yardim = {
     bulundu: "{n} soru bulundu.",
     yok: "Bu sözle soru bulunamadı. Başka bir sözle deneyin ya da bize sorun:",
   },
-  kilavuz: { kimlik: "baslangic", baslik: "İlk kez mi? Adım adım başlayın", adimlar },
+  kilavuz: { kimlik: "baslangic", baslik: "Adım adım başlayın", adimlar },
   bolumler,
   olmuyorsa: {
     kimlik: "olmuyorsa",

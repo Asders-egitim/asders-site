@@ -17,7 +17,7 @@ export const cerceve = {
   /** Ürün sayfalarının kapanışındaki tek cümle. */
   kapanis: {
     dene: "Siz de deneyin",
-    lisans: "Önce tarayıcıda deneyin",
+    lisans: "Önce siz deneyin",
   },
   /** Rehber listesinin yalnız ekran okuyucuya görünen bölüm başlığı. */
   rehberListesi: "Yazılar",

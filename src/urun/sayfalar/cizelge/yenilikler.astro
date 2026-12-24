@@ -18,7 +18,7 @@ const t = ceviri(dil).cizelge;
 const y = t.yenilikler;
 const capa = (ad: string) => ad.replace(".", "-");
 /** Adın yanındaki söz: yayımlanmadıysa bu, yayımlandıysa tarihi. */
-const ek = (ad: string) => (bekleyenSurum(ad) ? `(${y.bekliyor})` : gunAdi(surumTarihi(ad)));
+const ek = (ad: string) => (bekleyenSurum(ad) ? y.bekliyor : gunAdi(surumTarihi(ad)));
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/yenilikler/" baslik={y.seoBaslik} aciklama={y.seoAciklama}>
   <SayfaBasi baslik={y.baslik} giris={y.giris} ust={urunUstu(dil)}>
