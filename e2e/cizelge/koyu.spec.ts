@@ -80,7 +80,7 @@ test("belirteçler iki temada ölçülen tabloya eşit", async ({ page }) => {
   expect(await cozulen(page)).toEqual(TABLO.map(([ad, , k]) => `${ad} ${rgb(k)}`));
 });
 
-test("koyu temada çubuk, ızgara ve satır başı koyu; ders renkleri ve PDF kendi renginde", async ({
+test("koyu temada çubuk, ızgara ve satır başı koyu; ders renkleri kendi renginde, PDF kâğıt tonunda", async ({
   page,
 }) => {
   await dizilmis(page);
@@ -92,7 +92,8 @@ test("koyu temada çubuk, ızgara ve satır başı koyu; ders renkleri ve PDF ke
   expect(await zemin(page, ".cz-satir-basi")).toBe(rgb("#16191e"));
   expect(await zemin(page, ".cz-serit")).toBe(rgb("#070a0e"));
   expect(await kart()).toBe(acikKart);
-  expect(await zemin(page, ".sahne-telefon .as-aygit__ic")).toBe("rgb(255, 255, 255)");
+  // Saf beyaz koyu sayfada göz alır: paketin kâğıt çerçevesinin tonu; yazı siyah kalır.
+  expect(await zemin(page, ".sahne-telefon .as-aygit__ic")).toBe(rgb("#e7eaf0"));
   await expect(page.locator(".telefon-ad")).toHaveCSS("color", "rgb(0, 0, 0)");
 });
 

@@ -8,8 +8,8 @@ const URUN_SAYFALARI = ["", "ozellikler/", "indir/", "lisans/", "yardim/", "yeni
   (y) => `/tr/cizelge/${y}`,
 );
 const REHBER = ["/tr/rehber/", "/tr/rehber/program-kagidi-nereye-asilir/"];
-/** Genişlik başına iki satırlı üst bilginin en büyük yüksekliği (@asders/tarz 0.4.0'ın ölçüleri). */
-const BOY = { 320: 168, 360: 124, 390: 120, 820: 112, 1366: 112 } as const;
+/** Genişlik başına iki satırlı üst bilginin en büyük yüksekliği (@asders/tarz 0.5.0'ın ölçüleri). */
+const BOY = { 320: 164, 360: 124, 390: 120, 820: 112, 1366: 112 } as const;
 
 // Ürün sayfaları çivit, ASDers sayfaları ve rehber mürekkep: stil parçalarının sırası vurguyu bozmasın.
 test("vurgu rengi ürün sayfalarında çivit, ASDers sayfalarında ve rehberde mürekkep", async ({
@@ -155,15 +155,14 @@ test.describe("betik kapalı", () => {
     await expect(page.locator("main")).toContainText("iletisim@");
   });
 
-  test("üst bilgideki düğme ürün ana sayfasında ikincil, öbür ürün sayfalarında birincil", async ({
+  test("üst bilgideki düğme her ürün sayfasında çerçevelidir: dolu olan sayfanın ana eylemi", async ({
     page,
   }) => {
     for (const yol of URUN_SAYFALARI) {
       await page.goto(yol);
       const dugme = page.locator(".as-ustbilgi__eylem");
       await expect(dugme).toHaveAttribute("href", "https://cizelge.asders.net/");
-      if (yol === "/tr/cizelge/") await expect(dugme).not.toHaveClass(/as-dugme--birincil/);
-      else await expect(dugme, yol).toHaveClass(/as-dugme--birincil/);
+      await expect(dugme, yol).not.toHaveClass(/as-dugme--birincil/);
     }
   });
 });

@@ -49,7 +49,7 @@ test("alanlar görünür; honeypot ve durum iletileri görünmez", async ({ page
   await expect(page.locator("#gonderildi")).toBeHidden();
   await expect(page.locator("[data-yedek-uyari]")).toBeHidden();
   await expect(page.locator(`main a[href^="mailto:iletisim@"]:visible`)).toHaveCount(2);
-  await expect(page.locator(".as-formkabugu form")).toContainText("e-postayla gelir");
+  await expect(page.locator(".as-formkabugu form")).toContainText("e-\u2060postayla gelir");
   await expect(page.getByRole("link", { name: "Bilgileriniz nereye gider?" })).toHaveAttribute(
     "href",
     "/tr/gizlilik/",

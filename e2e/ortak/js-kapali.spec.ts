@@ -36,7 +36,7 @@ test("künye ülkeyi yazar; gizlilik saklanan kayıtları ayrı tutar; tarz ilke
   await expect(page.locator("main")).not.toContainText(/6698|11\. madde|KVKK/);
   await page.goto("/tr/tarz/");
   await expect(page.locator("#ilkeler li h3")).toHaveCount(7);
-  await expect(page.locator("#gorunum li h3")).toHaveText([
+  await expect(page.locator("#gorunum h3")).toHaveText([
     "Açık renk, koyu renk",
     "Aygıt çerçeveleri",
   ]);

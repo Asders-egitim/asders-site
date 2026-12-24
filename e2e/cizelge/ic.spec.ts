@@ -231,14 +231,26 @@ test("İndir: baştaki not metin sütunundan geniş değildir", async ({ page })
   expect(await en(".as-sayfa-basi .ic-bekliyor")).toBeLessThanOrEqual(await en("main h1"));
 });
 
-test("İndir'in sonunda sonraki adım: tarayıcıda açmak ve adım adım başlamak", async ({ page }) => {
+test("İndir: kurmadan yolunda 'adım adım başlayın'; sonunda tek düğmeli kapanış", async ({
+  page,
+}) => {
   await page.goto("/tr/cizelge/indir/");
+  await expect(
+    page.locator(".ic-yollar").getByRole("link", { name: "İlk kez mi? Adım adım başlayın" }),
+  ).toHaveAttribute("href", "/tr/cizelge/yardim/#baslangic");
   const son = page.locator("main > section").last();
   await expect(son.getByRole("link", { name: "Tarayıcıda aç" })).toBeVisible();
-  await expect(son.getByRole("link", { name: "İlk kez mi? Adım adım başlayın" })).toHaveAttribute(
-    "href",
-    "/tr/cizelge/yardim/#baslangic",
-  );
+  await expect(son.getByRole("link")).toHaveCount(1);
+});
+
+test("bütün ürün sayfaları masa bandında kapanır: tek cümle, tek düğme", async ({ page }) => {
+  for (const yol of ["", "ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"]) {
+    await page.goto(`/tr/cizelge/${yol}`);
+    const bant = page.locator("main > section.kapanis");
+    await expect(bant, yol).toHaveCount(1);
+    await expect(bant.locator("h2"), yol).toHaveCount(1);
+    await expect(bant.locator("a.as-dugme:visible"), yol).toHaveCount(1);
+  }
 });
 
 test("iç sayfalarda sayfa başı ve metin ana sayfanın sol kenarından başlar", async ({ page }) => {
@@ -263,7 +275,10 @@ test("iç sayfalarda sayfa başı ve metin ana sayfanın sol kenarından başlar
     const metin = page.locator(".as-akis");
     if ((await metin.count()) > 0) {
       // Yalnız ekran okuyucunun gördüğü satır (1 px) ölçüye girmez.
-      expect(await solKenar(".as-akis :is(h2, p):not(.as-gorunmez):visible"), yol).toBe(ana);
+      expect(
+        await solKenar(".as-akis :is(h2, p):not(.as-gorunmez, .as-icindekiler__baslik):visible"),
+        yol,
+      ).toBe(ana);
     }
   }
 });

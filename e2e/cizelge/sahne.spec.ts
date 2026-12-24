@@ -67,7 +67,7 @@ test.describe("öğretmenin PDF’i", () => {
     const kutu = page.locator(".sahne-telefon");
     await expect(kutu.locator("a, button, [tabindex], [aria-live], [role=status]")).toHaveCount(0);
     await expect(page.locator(".sahne-telefon-soz")).toHaveText(
-      "ASDers Çizelge PDF’yi hazırlar; WhatsApp ya da e-postayla siz gönderirsiniz. Öğretmen uygulama kurmaz; gönderdiğiniz PDF’yi telefonunda okur.",
+      "ASDers Çizelge PDF’yi hazırlar; WhatsApp ya da e-\u2060postayla siz gönderirsiniz. Öğretmen uygulama kurmaz; gönderdiğiniz PDF’yi telefonunda okur.",
     );
     await expect(page.getByRole("heading", { name: "Öğretmene göndereceğiniz PDF" })).toBeVisible();
   });

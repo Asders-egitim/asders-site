@@ -250,7 +250,7 @@ test.describe("betik kapalı form", () => {
     page,
   }) => {
     await page.goto(LISANS);
-    await expect(page.getByText("Ad, kurum ve e-posta yeter.")).toBeHidden();
+    await expect(page.getByText("Ad, kurum ve e-\u2060posta yeter.")).toBeHidden();
     await expect(page.getByRole("link", { name: "Konusu yazılı e-posta açın" })).toHaveAttribute(
       "href",
       /^mailto:[^?]+\?subject=ASDers%20%C3%87izelge%20lisans%C4%B1$/,

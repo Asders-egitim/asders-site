@@ -21,6 +21,10 @@ for (const [yol, h1] of [
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto(yol);
     expect(await boylar(page, "main h1")).toEqual([h1]);
-    for (const boy of await boylar(page, "main h2:not(.as-gorunmez)")) expect(boy).toBe(36);
+    for (const boy of await boylar(page, "main h2:not(.as-gorunmez, .kart-basligi)")) {
+      expect(boy).toBe(36);
+    }
+    // Kart başlığı h2 olsa da kart başlığı boyundadır.
+    for (const boy of await boylar(page, "main h2.kart-basligi")) expect(boy).toBe(21);
   });
 }
