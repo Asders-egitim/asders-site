@@ -247,7 +247,7 @@
   }
 }
 
-@container cz (min-width: 57rem) {
+@container cz (min-width: 55rem) {
   .cz {
     --cz-kenar: 1rem;
     --cz-cubuk-boy: 3.25rem;
@@ -255,20 +255,13 @@
 }
 
 /* Sekmelerin hepsi sığmıyorsa sıra hiç durmaz: kırpık sekme yerine pencerenin adı yazar. */
-@container cz (min-width: 45rem) {
+@container cz (min-width: 46rem) {
   .cz .cz-ad {
     display: none;
   }
 
   .cz .cz-sekmeler {
     display: flex;
-  }
-}
-
-/* Sekmelere yer: bu aralıkta geri al düğmesi yalnız simgedir. */
-@container cz (min-width: 45rem) and (max-width: 47.49rem) {
-  .cz-geri > span {
-    display: none;
   }
 }
 

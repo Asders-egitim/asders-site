@@ -100,10 +100,19 @@ test("başlık bloğu sahneyle aynı sol kenarda; ilk ekranda dolu düğme yaln�
   ] as const) {
     await page.setViewportSize({ width, height });
     await ac(page);
+    // Telefonda davet satırı yoktur ("hesap gerekmez" ilk ekranda yazar); görünen ögeler ölçülür.
     const sol = await page.evaluate(() =>
-      [".ana-ilk h1", ".sahne-davet", ".sahne-ekran"].map((s) =>
-        Math.round(document.querySelector(s)?.getBoundingClientRect().left ?? -1),
-      ),
+      [
+        "body > header .as-ustbilgi--ustte a",
+        ".ana-ilk h1",
+        ".sahne-davet",
+        ".sahne-ekran",
+        ".ozet-kutular",
+        "main > section:not(.ana-masa) h2",
+      ]
+        .map((s) => document.querySelector(s))
+        .filter((e) => e !== null && e.getClientRects().length > 0)
+        .map((e) => Math.round((e as Element).getBoundingClientRect().left)),
     );
     expect(new Set(sol).size, `${width}: ${sol}`).toBe(1);
     await expect(page.locator(".ana-masa .as-dugme--birincil")).toHaveCount(0);

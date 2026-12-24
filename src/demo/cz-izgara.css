@@ -245,7 +245,7 @@
 }
 
 /* Geniş çerçevede satır başında tam ad tek satırdır ve sınıfın renk noktası durur (uygulamadaki gibi). */
-@container cz (min-width: 56rem) {
+@container cz (min-width: 55rem) {
   .cz-izgaralar {
     --cz-ad-en: 12.5rem;
   }

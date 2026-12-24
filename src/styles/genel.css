@@ -25,11 +25,18 @@ main .as-akis section + section {
   }
 }
 
-/* Geniş ekranda sayfa dolu durur: `genis` sayfalarda (ASDers, rehber, ürün bilgi sayfaları) kap 1536 px'ten
- * itibaren genişler; hepsi aynı kenardan başlar. */
+/* Geniş ekranda sayfa dolu durur: `genis` sayfalarda (ASDers, rehber, ürün sayfaları) kap 1320 px'ten itibaren
+ * 82,5rem (ürün ana sayfasında ekranın yanında telefon sığar), 1536 px'ten itibaren pencereyle büyür; üst bilgi,
+ * gövde ve alt bilgi hepsi aynı kenardan başlar. */
+@media (min-width: 82.5rem) {
+  body.genis {
+    --as-sayfa: 82.5rem;
+  }
+}
+
 @media (min-width: 96rem) {
   body.genis {
-    --as-sayfa: clamp(72rem, 96vw, 120rem);
+    --as-sayfa: clamp(82.5rem, 96vw, 120rem);
   }
 }
 
