@@ -2,7 +2,8 @@
 
 /* Renk alanları kartı kenarına kadar doldurur: şeritte sıradaki kartın kenarı renklidir. */
 .urun-seridi .as-serit__slayt:last-child {
-  flex-basis: calc(100% - var(--onceki-pay) - var(--as-serit-ara));
+  /* 1 px: Çizelge kartının içi kenarda çizgi gibi görünmesin. */
+  flex-basis: calc(100% - var(--onceki-pay) - var(--as-serit-ara) + 1px);
   padding: 0;
   border: 0;
   background: none;
