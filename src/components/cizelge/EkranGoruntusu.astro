@@ -28,10 +28,12 @@ interface Props {
   dolu?: boolean;
   /** Üç adımdaki kırpım (EkranResmi). */
   adim?: boolean;
+  /** Uygulamanın bütün ekranı, sayfanın enince (ürün ana sayfasının ilk ekranı). */
+  tam?: boolean;
 }
 
 const { dil, ad, oncelikli = false, not = false, altyazisiz = false, kucuk = false } = Astro.props;
-const { dolu = false, adim = false } = Astro.props;
+const { dolu = false, adim = false, tam: butun = false } = Astro.props;
 const { sahneler, ortakNot, yanCevir } = ceviri(dil).cizelge.gorseller;
 const sahne = sahneler[ad];
 
@@ -39,10 +41,10 @@ const { temalar, ...tam } = await buyukGoruntu(ad);
 const ipucu = tam.width > tam.height ? { kaydirSozu: yanCevir } : {};
 const buyuk = { ...tam, ...ipucu, alt: sahne.buyukAlt };
 ---
-<div class:list={["ekran", { "ekran--kucuk": kucuk, "ekran--dolu": dolu, "ekran--adim": adim }]} data-sahne={ad} {...temalar}>
+<div class:list={["ekran", { "ekran--kucuk": kucuk, "ekran--dolu": dolu, "ekran--adim": adim, "ekran--tam": butun }]} data-sahne={ad} {...temalar}>
   <div class="ekran__resim">
     <Aygit tur={sahne.cerceve} kaydir={false} yatay>
-      <EkranResmi ad={ad} alt={sahne.alt} ilkEkran={oncelikli} adim={adim} />
+      <EkranResmi ad={ad} alt={sahne.alt} ilkEkran={oncelikli} adim={adim} tam={butun} />
     </Aygit>
   </div>
   {

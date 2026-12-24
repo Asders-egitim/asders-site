@@ -1,9 +1,8 @@
 ---
 // Sorular ve sayfanın sonu: dört kapalı soru (metni Yardım'dan okunur, tek kaynak), neyi yapmadığını söyleyen tek
-// cümle, kapanış düğmesi ve ürünün menüde olmayan sayfaları.
+// cümle ve kapanış düğmesi. Ürünün öbür sayfaları ilk ekranda ve hemen alttaki alt bilgidedir.
 import { ceviri } from "../../../i18n";
 import { yardimSorulari } from "../../../i18n/tr/cizelge/yardim";
-import { urunBaglari } from "../../../layouts/gezinti";
 import type { Dil } from "../../../lib/site";
 import SoruListesi from "../SoruListesi.astro";
 import TarayicidaAc from "./TarayicidaAc.astro";
@@ -33,8 +32,5 @@ const sorular = s.sirayla.map((kimlik) => {
   </div>
   <div class="as-sayfa ana-son">
     <TarayicidaAc dil={dil} birincil />
-    <nav aria-label={s.obur}>
-      <ul>{urunBaglari(dil).map((b) => (<li><a href={b.href}>{b.ad}</a></li>))}</ul>
-    </nav>
   </div>
 </section>

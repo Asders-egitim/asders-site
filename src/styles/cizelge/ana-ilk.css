@@ -1,0 +1,96 @@
+/* Ürün ana sayfasının ilk ekranı (components/cizelge/ana/IlkEkran.astro): sola yaslı söz, düğme ile bağlantılar tek
+   sırada, altında uygulamanın bütün ekranı. 1366×768 ve 1280×720'de görüntünün en az üst yarısı ilk ekrandadır. */
+section.urun-ilk.as-bolum {
+  padding-block: var(--as-bosluk-5) var(--as-bosluk-7);
+}
+
+/* Geniş ekranda her zaman iki satır: tek satır 1366 px'te sınırda kalır, bir yazı motorunda sığar öbüründe sığmazdı. */
+.urun-ilk h1 {
+  max-width: 15em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.urun-ilk .as-giris {
+  margin: var(--as-bosluk-2) 0 0;
+}
+
+.urun-ilk__yollar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--as-bosluk-3) var(--as-bosluk-6);
+  margin-block: var(--as-bosluk-4) var(--as-bosluk-5);
+}
+
+.urun-ilk ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--as-bosluk-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.urun-ilk li {
+  margin: 0;
+}
+
+.urun-ilk li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* Uygulamanın bütün ekranı: sayfanın enince, doğal boyundan (1200 px) büyük değil. */
+.ekran.ekran--tam .as-aygit {
+  --aygit-en-cok: 100%;
+}
+
+.ekran.ekran--tam picture img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Çok geniş ekranda söz solda, uygulama sağında doğal boyundadır: sağ yan boş kalmaz. */
+@media (min-width: 110rem) {
+  .urun-ilk > .as-sayfa {
+    display: grid;
+    grid-template-columns: 31rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--as-bosluk-7);
+  }
+
+  .urun-ilk > .as-sayfa > * {
+    grid-column: 1;
+  }
+
+  .urun-ilk #ornek {
+    grid-area: 1 / 2 / 4;
+    margin-block-end: 0;
+  }
+
+  .urun-ilk h1 {
+    align-self: end;
+  }
+
+  .urun-ilk__yollar {
+    align-self: start;
+    margin-block: var(--as-bosluk-5) 0;
+  }
+}
+
+@media (max-width: 43.99rem) {
+  section.urun-ilk.as-bolum {
+    padding-block: var(--as-bosluk-4) var(--as-bosluk-6);
+  }
+
+  .urun-ilk h1 {
+    font-size: min(1.875rem, (100vw - 2rem) / 6.6);
+  }
+
+  .urun-ilk ul {
+    column-gap: var(--as-bosluk-4);
+  }
+}

@@ -1,4 +1,4 @@
-/* Ürün ana sayfasının sahneden sonraki bölümleri: her birinde tek fikir, bölüm arası ASDers ana sayfasındaki bant kadar.
+/* Ürün ana sayfasının ilk ekrandan sonraki bölümleri: her birinde tek fikir, bölüm arası ASDers ana sayfasındaki bant kadar.
    Üç eş parça `uc-es`, söz ve görüntü `bes-yedi` ızgarasındadır (styles/izgara.css). */
 section.ana-bolum.as-bolum {
   padding-block: 1.75rem;
@@ -113,7 +113,7 @@ section.ana-bolum.as-bolum {
   }
 }
 
-/* ------------------------------------------------ sayfanın sonu: tek düğme ve ürünün öbür sayfaları */
+/* ------------------------------------------------ sayfanın sonu: tek düğme */
 .ana-son {
   display: flex;
   flex-direction: column;
@@ -126,26 +126,6 @@ section.ana-bolum.as-bolum {
   flex: none;
   align-items: center;
   text-align: center;
-}
-
-.ana-son ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 clamp(var(--as-bosluk-2), 3vw, var(--as-bosluk-5));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ana-son li {
-  margin: 0;
-}
-
-.ana-son li a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
 }
 
 /* “Size uyar mı?” bağlantısı iki satıra bölünmez. */

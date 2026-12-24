@@ -1,4 +1,4 @@
-// Ürün ana sayfası: sahne ve dört kısa bölüm (ADR 0015). Sözcük bütçesi çerçevelerin dışında 260'tır
+// Ürün ana sayfası: uygulamanın gerçek ekranı ve dört kısa bölüm (ADR 0015). Sözcük bütçesi çerçevelerin dışında 260'tır
 // (e2e/ortak/sozcuk.spec.ts); uzun anlatım Özellikler, Yardım ve Lisans'tadır. Görsellerin sözleri gorseller.ts dosyasındadır.
 // Sekme başlığı ve açıklaması kısadır: SEO kapısı 60 ve 160 harfle sınırlar.
 import { yapmazKisa } from "./yapmaz";
@@ -8,8 +8,8 @@ export const ana = {
   seoAciklama:
     "ASDers Çizelge; kurs, dershane ve etüt merkezinin ders programını dizer. Bir öğretmeni aynı saatte iki sınıfa koymaz. 7 gün deneyin, hesap gerekmez.",
   ilkEkran: {
-    baslik: "Dershane ve kurs programını Çizelge dizsin.",
-    /** İlk düğmenin altında: deneme ve ücret baştan görünür. */
+    baslik: "Kurs, dershane ve okul programını Çizelge dizsin.",
+    /** Başlığın altındaki tek satır: deneme ve ücret baştan görünür. */
     deneme: "7 gün deneyin; sonrası ücretli lisans.",
   },
   adimlar: {
