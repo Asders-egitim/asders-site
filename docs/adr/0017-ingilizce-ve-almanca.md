@@ -1,7 +1,7 @@
 # 0017: İngilizce ve Almanca: marka sayfaları, yol tablosu ve kök adres
 
 Tarih: 2026-12-24
-Durum: Kabul edildi (ADR 0008'in "yalnız Türkçe" ve kökte 301, ADR 0003'ün "x-default = ana dil" kararını değiştirir)
+Durum: Kabul edildi (ADR 0008'in "yalnız Türkçe" ve kökte 301, ADR 0003'ün "x-default = ana dil" kararını değiştirir; ürün sayfalarının dilleri ADR 0018)
 Kapı: 1Y
 
 ## Bağlam

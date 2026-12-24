@@ -35,7 +35,7 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
 
 - `src/`: Astro sayfaları (statik çıktı `dist/`). `worker/index.ts`: Worker bağlama noktası; `worker/core/`: saf mantık.
 - ASDers sayfaları `src/sayfalar/` (ana sayfa `src/pages/[dil]/`; adresleri `src/lib/adres.ts`); ürün ve rehber sayfaları `src/urun/sayfalar/` (yol tablosu `src/urun/yollar.ts`).
-  Ürün parçaları `src/components/cizelge/`, sözleri `src/i18n/tr/cizelge/`, canlı örnek `src/demo/` (ADR 0009),
+  Ürün parçaları `src/components/cizelge/`, sözleri `src/i18n/<dil>/cizelge/` (ADR 0018), canlı örnek `src/demo/` (ADR 0009),
   uygulama görüntüleri `src/assets/ekran/`, rehber yazıları `src/content/blog/`, sürüm bilgisi `src/veri/surum.json`.
   Yerleşimler: `Kabuk.astro` (tek alt bilgi) üzerinde `Taban.astro` (ASDers ve rehber) ve `CizelgeTaban.astro`
   (ürün); hangi bağlantının nerede olduğu `src/layouts/gezinti.ts` (ADR 0015).
@@ -60,12 +60,13 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
 - **Ana sayfa** (ADR 0016): tek cümlelik tanıtım, ziyaretçinin kaydırdığı ürün şeridi (`components/ana/UrunSeridi.astro`),
   Biz kimiz, tek satır iletişim. Yeni ürün hazır olunca kartı şeride eklenir.
 - **Diller** (ADR 0017): üstte "TR EN DE", altta tam adlar; bağlantı aynı sayfanın karşılığına gider, karşılığı yoksa
-  çizilmez (`dilBaglari`). Yeni sayfa: yol tablosuna satır, `src/sayfalar/<ad>.astro`, her dilin sözü.
+  çizilmez (`dilBaglari`). Ürün sayfaları da üç dildedir, rehber yalnız Türkçe (ADR 0018). Tırnak içindeki arayüz
+  adları `tests/veri/arayuz-adlari.json` ile sınanır: uygulamanın sözleri değişince o dosya yenilenir. Yeni sayfa: yol tablosuna satır, `src/sayfalar/<ad>.astro`, her dilin sözü.
 - **Koyu görünüm** (paket 0.6.0): site açık renkle başlar, makinenin tercihini izlemez; üst bilgide yalnız güneş / ay
   düğmesi, alt bilgide yazılı "Açık renk / Koyu renk". Seçim `localStorage` (`asders-tema`) içindedir; erken betik
   `Kabuk.astro`'da stillerden önce gelir. Sitenin CSS'inde sabit renk yazılmaz: `--as-…` belirteci kullanılır
   (uçtan uca denetim `e2e/ortak/tema.spec.ts`: axe ve 7:1).
-- **Paylaşım görselleri:** `src/assets/og.png` (ASDers ve rehber; `og-en.png`, `og-de.png` öbür diller), `src/assets/og-cizelge.png` (ürün sayfaları).
+- **Paylaşım görselleri:** `src/assets/og.png` (ASDers ve rehber; `og-en.png`, `og-de.png` öbür diller), `src/assets/og-cizelge.png` (ürün sayfaları; `og-cizelge-en.png`, `og-cizelge-de.png`).
 
 ## SEO, diller ve yasal sayfalar
 
@@ -82,7 +83,7 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
 ## Ara dönem: `cizelgeAcik`
 
 Ders programı ürünü ASDers Çizelge, uygulamanın 7.0 sürümüyle yayımlanacak; asders.net ondan önce yayında. Ürünün
-ayrı bir sitesi yoktur: sayfaları bu depodadır (`/tr/cizelge/…`, rehber `/tr/rehber/…`; ADR 0011).
+ayrı bir sitesi yoktur: sayfaları bu depodadır (`/<dil>/cizelge/…`, rehber `/tr/rehber/…`; ADR 0011, 0018).
 
 `site.config.json` içinde `cizelgeAcik: false` iken (bugün):
 
@@ -90,7 +91,7 @@ ayrı bir sitesi yoktur: sayfaları bu depodadır (`/tr/cizelge/…`, rehber `/t
 - ASDers ana sayfasında cihaz sahnesi vardır (ADR 0014, 0016); eylemin yanında ürünün durumu yazar, tek düğme "Açılınca haber verin"dir (İletişim'e, konusu
   seçili; o konuda mesaj isteğe bağlıdır).
   Alt bilgide ürünün adı bağlantısızdır.
-- `/tr/cizelge` ve `/tr/rehber` altındaki adresler 302 ile `/tr/#urunler`'e gider; lisans isteği kabul edilmez.
+- `/<dil>/cizelge` ve `/<dil>/rehber` altındaki adresler 302 ile `/<dil>/#urunler`'e gider; lisans isteği kabul edilmez.
 - İletişim formu konu sormaz; gizlilik yalnız siteyi ve formunu anlatır.
 
 `true` iken: ürün sayfaları ve rehber açılır; ana sayfanın düğmesi ürün sayfasına
@@ -134,8 +135,7 @@ prova derlemesini Lighthouse ve lychee ile denetler.
    okur; beklentilerde elle yazılmış gün yoktur.
 4. `lychee.toml` içindeki `cizelge.asders.net` dışlaması silinir. `wa.me` paylaşım adresleri ile dört indirme
    bağlantısı bağlantı denetiminin dışındadır (aynı dosya): 7. adımda elle denenir.
-5. Ürün sayfaları çevrildiyse `cizelgeDilleri`ne eklenir; çevrilmediyse İngilizce ve Almanca "henüz yayında değil"
-   sözleri değiştirilir (`RISKS.md`). `site.config.json` içinde `cizelgeAcik: true`, `npm run kontrol`, `npm run e2e`, commit ve `main`. Yayın
+5. `site.config.json` içinde `cizelgeAcik: true`, `npm run kontrol`, `npm run e2e`, commit ve `main`. Yayın
    için repo değişkeni `CF_ENABLED` `true` olmalı (değilse deploy işi sessizce atlanır).
 6. Önizleme kapatılır (ADR 0013 "Çıkış planı"). Silinecekler ve değişecekler:
    - `wrangler.jsonc` `env.onizleme`; `package.json` `kuru` komutunun `--env onizleme` yarısı;
@@ -178,8 +178,8 @@ Asıl yayın `--env=""` ile yapılır (CI).
 
 Seçilen modüller `.copier-answers.yml` içinde `moduller` olarak durur (bu üründe: blog; adres `/tr/rehber/`); ayrıntı `docs/adr/0005-moduller.md`.
 
-- **blog:** rehber yazıları `src/content/blog/<dil>/<slug>.md` (başlık, açıklama, tarih), adres `/<dil>/rehber/` ve
-  `/<dil>/rss.xml`; yazılar SEO testi kapsamındadır. Ürün kapalıyken derlenmez.
+- **blog:** rehber yazıları `src/content/blog/tr/<slug>.md` (başlık, açıklama, tarih), adres `/tr/rehber/` ve
+  `/tr/rss.xml` (yalnız Türkçe, ADR 0018); yazılar SEO testi kapsamındadır. Ürün kapalıyken derlenmez.
 - Bekleme listesi ve alt alan modülleri bu üründe yoktur.
 
 ## Derleme değişkenleri (sır değildir)

@@ -54,7 +54,7 @@ export const ana: UrunSozleri["ana"] = {
     sirayla: ["ogretmen-degisti", "hepsi-yerlesir-mi", "deneme", "fiyat"],
     hepsi: "Alle Fragen",
     yapmaz: yapmazKisa,
-    uyar: "Passt es zu Ihnen?",
+    uyar: "Passt es?",
     obur: "Weitere Seiten zu Çizelge",
   },
 };
