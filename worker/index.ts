@@ -4,6 +4,7 @@ import yapilandirma from "../site.config.json";
 import { dizinDisi } from "./core/onizleme";
 import type { Env } from "./env";
 import { guvenlikBasliklari } from "./guvenlik";
+import { etiketiKapat } from "./onizleme";
 import { yonlendirici } from "./yonlendirici";
 
 export type { Env } from "./env";
@@ -17,6 +18,6 @@ const urunAcik =
 export default {
   async fetch(istek: Request, env: Env): Promise<Response> {
     const yanit = guvenlikBasliklari(await yonlendirici(istek, env, urunAcik));
-    return env.ONIZLEME === "evet" ? dizinDisi(yanit) : yanit;
+    return env.ONIZLEME === "evet" ? dizinDisi(etiketiKapat(yanit)) : yanit;
   },
 } satisfies ExportedHandler<Env>;

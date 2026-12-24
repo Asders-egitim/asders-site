@@ -4,10 +4,13 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PROVA_SURUM } from "../../scripts/derle";
-import { surumSemasi } from "../../src/veri/surum";
+import { gunAdi } from "../../src/lib/metin";
+import { surum as gercek, surumSemasi } from "../../src/veri/surum";
 import { ACIK_KLASOR, duzYazi, kapaliKlasor, metinDosyalari, PROVA_KLASOR } from "../obur-hal";
 
 const prova = surumSemasi.parse(JSON.parse(readFileSync(PROVA_SURUM, "utf8")));
+/** Beklentiler deneme verisinden türer: gün elle yazılmaz. */
+const provaGunu = gunAdi(prova.tarih);
 const sayfa = (yol: string): string =>
   duzYazi(readFileSync(join(PROVA_KLASOR, "tr", yol, "index.html"), "utf8"));
 const metinler = (klasor: string): string =>
@@ -29,19 +32,20 @@ describe("prova derlemesi", () => {
       expect(indir, d.ad).toContain(`/releases/download/v${prova.surum}/${d.ad}`);
       expect(indir, d.ad).toContain(d.sha256);
     }
-    expect(indir).toContain(`Sürüm ${prova.surum}, 4 Ocak 2027, 17 MB`);
+    expect(indir).toContain(`Sürüm ${prova.surum}, ${provaGunu}, 17 MB`);
   });
 
   it('sürüm çıkınca "ile gelecek" ve "henüz yayımlanmadı" sözü kalmaz', () => {
     expect(metinler(PROVA_KLASOR)).not.toMatch(/ile gelecek|henüz yayımlanmadı/);
-    expect(sayfa("rehber")).toContain("4 Ocak 2027");
+    expect(sayfa("rehber")).toContain(provaGunu);
   });
 
   it("deneme verisi yayın, açık ve kapalı derlemelerde geçmez", () => {
     const ozet = prova.dosyalar[0]?.sha256 ?? "";
     for (const klasor of [kapaliKlasor(), ACIK_KLASOR]) {
       expect(metinler(klasor), klasor).not.toContain(ozet);
-      expect(metinler(klasor), klasor).not.toContain("4 Ocak 2027");
+      // Gerçek çıkış günü deneme verisininkiyle aynı olabilir: o gün tarih sızıntı belirtisi değildir.
+      if (gercek.tarih !== prova.tarih) expect(metinler(klasor), klasor).not.toContain(provaGunu);
     }
   });
 });

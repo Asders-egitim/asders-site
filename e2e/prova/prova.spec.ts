@@ -6,6 +6,7 @@ import { expect, test } from "@playwright/test";
 
 const prova = JSON.parse(readFileSync("tests/prova/surum.json", "utf8")) as {
   surum: string;
+  tarih: string;
   dosyalar: { ad: string }[];
 };
 const SAYFALAR = [
@@ -19,6 +20,11 @@ const SAYFALAR = [
   "/tr/rehber/",
   "/tr/gizlilik/",
 ];
+
+/** "4 Ocak 2027" biçiminde; beklenti deneme verisinden türer. */
+const provaGunu = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeZone: "UTC" }).format(
+  new Date(prova.tarih),
+);
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://challenges.cloudflare.com/**", (yol) => yol.abort());
@@ -34,7 +40,7 @@ test("İndir: her dosyanın bağlantısı sabit sürüme gider ve sürüm satır
   for (const d of prova.dosyalar) {
     await expect(page.locator(`main a[href$="/v${prova.surum}/${d.ad}"]`)).toHaveCount(1);
   }
-  await expect(page.locator("main")).toContainText(`Sürüm ${prova.surum}, 4 Ocak 2027, 17 MB`);
+  await expect(page.locator("main")).toContainText(`Sürüm ${prova.surum}, ${provaGunu}, 17 MB`);
 });
 
 for (const yol of SAYFALAR) {

@@ -1,8 +1,9 @@
 // Önizleme ortamı (wrangler.jsonc `env.onizleme`, onizleme.asders.net): ürün sayfaları açık hâlin yayın
-// öncesi kopyası (saf). Arama motorlarına kapalıdır: her yanıt `noindex, nofollow` taşır, robots.txt her şeyi
-// kapatır, site haritası yoktur. Sayfaların kanonik adresi asıl siteyi göstermeye devam eder.
+// öncesi kopyası (saf). Arama motorlarına kapalıdır: her yanıt `noindex, nofollow` taşır (sayfalar ayrıca
+// etiketle, worker/onizleme.ts); robots.txt taramaya izin verir ki bunlar okunabilsin, site haritası yoktur.
+// Sayfaların kanonik adresi asıl siteyi göstermeye devam eder.
 
-const ROBOTS = "User-agent: *\nDisallow: /\n";
+const ROBOTS = "User-agent: *\nAllow: /\n";
 
 /** Derlemedeki dosyanın yerine verilen yanıt; öbür yollarda `null`. */
 export function onizlemeDosyasi(yol: string): Response | null {

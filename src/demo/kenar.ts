@@ -117,16 +117,32 @@ function yolGoster(sahne: Sahne): void {
   });
 }
 
-/** `izle`: görünen haftayı okuyan yan görünüm (telefon önizlemesi); yoksa bir şey yapılmaz. */
-export function baslat(kok: HTMLElement, izle: HaftaIzleyici = () => undefined): void {
-  const sahne = sahneKur(kok, ornekHafta, izle);
-  for (const duruk of kok.querySelectorAll("[data-duruk]")) {
-    duruk.remove();
-  }
-  kok.setAttribute("data-hazir", "");
-  ciz(sahne);
-  gorunumuIzle(sahne, () => havuzuSigdir(sahne));
+function kur(sahne: Sahne): void {
   dugmeleriBagla(sahne);
   yolGoster(sahne);
   klavyeyiBagla(sahne, surukleyiBagla(sahne));
+  sahne.kok.setAttribute("data-hazir", "");
+  ciz(sahne);
+  gorunumuIzle(sahne, () => havuzuSigdir(sahne));
+  for (const duruk of sahne.kok.querySelectorAll("[data-duruk]")) {
+    duruk.remove();
+  }
+}
+
+/** `izle`: görünen haftayı okuyan yan görünüm (telefon önizlemesi); yoksa bir şey yapılmaz. Kurulum yarıda
+ * kalırsa sunucunun çizdiği dizilmiş hafta geri konur; sahneyi betiksiz hâle demo/bekci.js döndürür. */
+export function baslat(kok: HTMLElement, izle: HaftaIzleyici = () => undefined): void {
+  const sahne = sahneKur(kok, ornekHafta, izle);
+  const degisen = [sahne.ekran, ...kok.querySelectorAll<HTMLElement>("[data-telefon]")];
+  const duruk = degisen.map((oge) => [oge, oge.innerHTML] as const);
+  try {
+    kur(sahne);
+  } catch (hata) {
+    for (const [oge, html] of duruk) {
+      oge.innerHTML = html;
+    }
+    kok.removeAttribute("data-hazir");
+    kok.removeAttribute("data-dizildi");
+    throw hata;
+  }
 }

@@ -8,8 +8,8 @@ const URUN_SAYFALARI = ["", "ozellikler/", "indir/", "lisans/", "yardim/", "yeni
   (y) => `/tr/cizelge/${y}`,
 );
 const REHBER = ["/tr/rehber/", "/tr/rehber/program-kagidi-nereye-asilir/"];
-/** Genişlik başına iki satırlı üst bilginin en büyük yüksekliği (@asders/tarz 0.5.0'ın ölçüleri). */
-const BOY = { 320: 164, 360: 124, 390: 120, 820: 112, 1366: 112 } as const;
+/** Genişlik başına iki satırlı üst bilginin en büyük yüksekliği (@asders/tarz 0.5.1'in ölçüleri). */
+const BOY = { 320: 164, 360: 128, 390: 128, 820: 116, 1366: 116 } as const;
 
 // Ürün sayfaları çivit, ASDers sayfaları ve rehber mürekkep: stil parçalarının sırası vurguyu bozmasın.
 test("vurgu rengi ürün sayfalarında çivit, ASDers sayfalarında ve rehberde mürekkep", async ({
@@ -104,6 +104,12 @@ test.describe("üst bilgi", () => {
 
 test.describe("betik kapalı", () => {
   test.use({ javaScriptEnabled: false });
+
+  // Betik kapalıyken tarayıcı tembel yüklemeyi de kapatır: her sayfa bütün görselleriyle (1 MB'ı aşar) yüklenir ve
+  // yedi sayfa gezen test yavaş koşucuda süresini aşar. Bu testler bağlantıları sınar; görseller istenmez.
+  test.beforeEach(async ({ page }) => {
+    await page.route("**/_astro/*.{avif,webp,png,jpg}", (yol) => yol.abort());
+  });
 
   test("alt bilgiden iletişim, künye ve gizlilik gezilir", async ({ page }) => {
     await page.goto("/tr/cizelge/");

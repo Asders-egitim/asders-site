@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { dizinDisi, onizlemeDosyasi } from "./onizleme";
 
 describe("önizleme ortamı", () => {
-  it("robots.txt her şeyi kapatır, site haritası yok, öbür yollar derlemeden gelir", async () => {
+  it("robots.txt taramaya izin verir, site haritası yok, öbür yollar derlemeden gelir", async () => {
     const robots = onizlemeDosyasi("/robots.txt");
-    expect(await robots?.text()).toBe("User-agent: *\nDisallow: /\n");
+    expect(await robots?.text()).toBe("User-agent: *\nAllow: /\n");
     expect(onizlemeDosyasi("/sitemap.xml")?.status).toBe(404);
     expect(onizlemeDosyasi("/tr/")).toBeNull();
   });

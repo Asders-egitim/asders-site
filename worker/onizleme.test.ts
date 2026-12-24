@@ -27,10 +27,27 @@ describe("önizleme ortamı", () => {
     }
   });
 
-  it("robots.txt her şeyi kapatır, site haritası 404", async () => {
+  it("robots.txt taramaya izin verir (noindex okunabilsin), site haritası 404", async () => {
     const robots = await iste(`https://${ALAN}/robots.txt`, true);
-    expect(await robots.text()).toContain("Disallow: /");
+    expect(await robots.text()).toBe("User-agent: *\nAllow: /\n");
     expect((await iste(`https://${ALAN}/sitemap.xml`, true)).status).toBe(404);
+  });
+
+  it("sayfanın robots etiketi tektir ve noindex, nofollow yazar; asıl yayında sayfaya dokunulmaz", async () => {
+    const sayfa =
+      '<html><head><meta name="robots" content="noindex,follow"><title>x</title></head><body></body></html>';
+    const ASSETS = {
+      fetch: async () => new Response(sayfa, { headers: { "content-type": "text/html" } }),
+    };
+    const al = async (onizleme: boolean) => {
+      const env = { ...ortam(onizleme), ASSETS } as unknown as Env;
+      const adres = `https://${onizleme ? ALAN : "asders.net"}/tr/kunye/`;
+      return (await worker.fetch(new Request(adres), env)).text();
+    };
+    expect((await al(true)).match(/<meta name="robots"[^>]*>/g)).toEqual([
+      '<meta name="robots" content="noindex, nofollow">',
+    ]);
+    expect(await al(false)).toBe(sayfa);
   });
 
   it("http isteği önizlemenin https adresine gider", async () => {

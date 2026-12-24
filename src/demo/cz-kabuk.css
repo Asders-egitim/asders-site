@@ -52,9 +52,14 @@
 
 /* Betik kapalıyken yalnız durağan sözler, açıkken yalnız canlılar: ikisi bir an bile birlikte görünmez. */
 @media (scripting: enabled) {
-  .sahne [data-duruk] {
+  .sahne:not([data-duragan]) [data-duruk] {
     display: none;
   }
+}
+
+/* Betik inmediyse ya da hata verdiyse (demo/bekci.js) sahne betiksiz hâli gibidir. */
+.sahne[data-duragan] [data-canli] {
+  display: none;
 }
 
 @media (scripting: none) {
