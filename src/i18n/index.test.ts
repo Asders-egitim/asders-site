@@ -60,13 +60,13 @@ describe("i18n", () => {
     for (const urun of site.urunler) expect(urun.ad).toContain(urun.kisaAd);
   });
 
-  it("örnek hafta kural satırıyla tutar: Ayşe Hoca'nın dersi salı sütununda yok", () => {
+  it("örnek hafta kural satırıyla tutar: Ayşe Uçar'ın dersi salı sütununda yok", () => {
     const { dersler, satirlar, gunler } = ceviri("tr").ana.ornek;
     expect(gunler[0]?.ad).toBe("Salı");
     for (const satir of satirlar) {
       expect(satir).toHaveLength(gunler.length);
       for (const kimlik of satir) expect(Object.keys(dersler)).toContain(kimlik);
-      expect(dersler[satir[0] as keyof typeof dersler].hoca).not.toBe("Ayşe Hoca");
+      expect(dersler[satir[0] as keyof typeof dersler].ogretmen).not.toBe("Ayşe Uçar");
     }
   });
 

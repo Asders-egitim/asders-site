@@ -53,12 +53,13 @@ export const ana = {
       { ad: "Perşembe", kisa: "Per" },
       { ad: "Cuma", kisa: "Cum" },
     ],
+    // Kutuda uygulamadaki gibi öğretmenin soyadı ve dersin kısaltması; açılımı altta yazar.
     dersler: {
-      mat: { ad: "Matematik", kisa: "Mat", hoca: "Ayşe Hoca", renk: 8 },
-      tur: { ad: "Türkçe", kisa: "Tür", hoca: "Hasan Hoca", renk: 6 },
-      fiz: { ad: "Fizik", kisa: "Fiz", hoca: "Murat Hoca", renk: 3 },
-      kim: { ad: "Kimya", kisa: "Kim", hoca: "Zeynep Hoca", renk: 7 },
-      biy: { ad: "Biyoloji", kisa: "Biy", hoca: "Elif Hoca", renk: 11 },
+      mat: { ad: "Matematik", kisa: "Mat", soyad: "Uçar", ogretmen: "Ayşe Uçar", renk: 1 },
+      tur: { ad: "Türkçe", kisa: "Trk", soyad: "Kaya", ogretmen: "Hasan Kaya", renk: 2 },
+      fiz: { ad: "Fizik", kisa: "Fzk", soyad: "Ünal", ogretmen: "Murat Ünal", renk: 3 },
+      kim: { ad: "Kimya", kisa: "Kim", soyad: "Koç", ogretmen: "Zeynep Koç", renk: 5 },
+      biy: { ad: "Biyoloji", kisa: "Biy", soyad: "Avcı", ogretmen: "Elif Avcı", renk: 6 },
     },
     // Satır ders saati, sütun gün. ASDers Çizelge canlı örneğinin dizilmiş haftasının ilk dört günü ve ilk beş saati
     // (ürün deposundaki src/demo; aynı öğretmenler ve renkler). Salı sütununda Matematik yoktur: kural satırı.
@@ -69,7 +70,7 @@ export const ana = {
       ["fiz", "tur", "fiz", "kim"],
       ["kim", "biy", "biy", "kim"],
     ],
-    kural: "Ayşe Hoca salı gelmiyor",
+    kural: "Ayşe Uçar salı gelmiyor",
     resimAlti: "Bir haftadan dört gün, ilk beş saat. Sınıf ve adlar örnektir.",
   },
   ilkeler: {

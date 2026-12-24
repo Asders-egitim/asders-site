@@ -25,7 +25,7 @@ export const iletisim = {
       "Sorunuzu bir iki cümleyle",
     ],
     urun: [
-      { konu: "Lisans ve fiyat", cumle: "Kaç öğretmen ve kaç bilgisayar olduğunu yazın." },
+      { konu: "Lisans ve fiyat", cumle: "Öğretmen, şube ve bilgisayar sayısını yazın." },
       { konu: "Kurumuma uyar mı?", cumle: "Günlerinizi, sınıf ve öğretmen sayınızı yazın." },
       { konu: "Kullanırken takıldım", cumle: "Nerede açtığınızı ve ekranda ne yazdığını yazın." },
       {

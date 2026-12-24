@@ -31,19 +31,27 @@ Hafta sonu saatleriniz farklıysa ayrıca yazın. “Öğleden sonra” sözü h
 
 Ayraç içindeki yerleri doldurup WhatsApp ya da e-postayla gönderin. Gruba değil, öğretmenlere tek tek yazın; herkes yalnız kendi durumunu yanıtlasın.
 
-> Merhaba Hocam, yeni ders programını hazırlıyoruz. Program (tarih) günü başlayacak. Derslerimiz (günler) günleri (saat) ile (saat) arasında.
->
-> 1. Hangi gün ve saatlerde kesin gelemezsiniz?
-> 2. Gelebilirsiniz ama ders olmasını istemediğiniz saat var mı?
-> 3. Haftada en çok kaç gün gelebilirsiniz?
->
-> Lütfen saatleri “salı 09.00–13.00” gibi yazın. Yanıtınızı (gün) akşamına kadar bekliyorum. Teşekkür ederim.
+<div class="as-kagit as-yigin">
+
+Merhaba Hocam, yeni ders programını hazırlıyoruz. Program (tarih) günü başlayacak. Derslerimiz (günler) günleri (saat) ile (saat) arasında.
+
+1. Hangi gün ve saatlerde kesin gelemezsiniz?
+2. Gelebilirsiniz ama ders olmasını istemediğiniz saat var mı?
+3. Haftada en çok kaç gün gelebilirsiniz?
+
+Lütfen saatleri “salı 09.00–13.00” gibi yazın. Yanıtınızı (gün) akşamına kadar bekliyorum. Teşekkür ederim.
+
+</div>
 
 İlk soru engeldir: o saate ders konmaz. İkincisi istektir: yer varsa uyarsınız, yoksa uyamazsınız. Bunu öğretmene baştan söyleyin ki istek, söz sanılmasın.
 
 Son gün geçince yanıt vermeyenlere ikinci kez yazın. Sessizliği “her saat gelirim” diye saymayın:
 
-> Hocam, ders programı için gelemediğiniz saatleri bekliyorum. Kapalı saatiniz yoksa “yok” yazmanız yeter. (Gün) akşamı listeyi kapatıyorum.
+<div class="as-kagit as-yigin">
+
+Hocam, ders programı için gelemediğiniz saatleri bekliyorum. Kapalı saatiniz yoksa “yok” yazmanız yeter. (Gün) akşamı listeyi kapatıyorum.
+
+</div>
 
 ## Yazdıracağınız tablo
 
@@ -53,11 +61,11 @@ Yanıtları tek tabloda toplayın. Kâğıtla çalışan öğretmene de aynı ta
 
 | Öğretmen | Gelemem (engel) | İstemem (istek) | En çok kaç gün | Onay |
 |---|---|---|---|---|
-| Örnek: Ayşe Yılmaz | Salı bütün gün; perşembe 09.00–11.00 | Cumartesi son ders | 4 | Tamam |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Örnek: Ayşe Yılmaz | Salı bütün gün; perşembe 09.00⁠–⁠11.00 | Cumartesi son ders | 4 | Tamam |
+| &nbsp;<br>&nbsp; | | | | |
+| &nbsp;<br>&nbsp; | | | | |
+| &nbsp;<br>&nbsp; | | | | |
+| &nbsp;<br>&nbsp; | | | | |
 
 </div>
 
