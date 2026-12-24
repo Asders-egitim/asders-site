@@ -12,7 +12,7 @@ interface Props {
 
 const { ad, sutunlar, satirlar, hepTablo = false } = Astro.props;
 // Dar ekranda da duran tablo yana kayabilir: sarmalı klavyeyle odaklanır.
-const kap = hepTablo ? { tabindex: "0", role: "region", "aria-label": ad } : {};
+const kap = hepTablo ? ({ tabindex: "0", role: "region", "aria-label": ad } as const) : {};
 ---
 <div class="as-tablo-kap" {...kap}>
   <table class:list={["as-tablo", "ic-tablo", { "ic-tablo--hep": hepTablo }]} aria-label={ad}>
