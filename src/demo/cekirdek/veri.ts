@@ -58,7 +58,9 @@ const sinifinDersleri = ([sinif, yuk]: readonly [Sinif, Yuk]): Ders[] =>
   yuk.flatMap((kod, i) => {
     const ogretmen = ogretmenBul.get(kod);
     const kacinci = yuk.slice(0, i + 1).filter((k) => k === kod).length;
-    return ogretmen ? [{ id: `${sinif.id}-${kod}-${kacinci}`, sinif, ogretmen, yer: null }] : [];
+    return ogretmen
+      ? [{ id: `${sinif.id}-${kod}-${kacinci}`, sinif, ogretmen, yer: null, sabit: false }]
+      : [];
   });
 
 /** Telefondaki PDF'in öğretmeni: üç sınıfa da girer, gelişi günden güne değişir. */

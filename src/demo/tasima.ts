@@ -1,27 +1,23 @@
-// Bir dersi alma, göz üstünde gezdirme, bırakma, geri alma: fare, dokunma, tıklama ve klavye aynı yoldan
-// geçer. Ders kendi sınıfının satırından çıkmaz.
+// Bir dersi alma, göz üstünde gezdirme, bırakma, sabitleme: fare, dokunma, tıklama ve klavye aynı yoldan geçer.
+// Ders kendi sınıfının satırından çıkmaz; elle konan ders yerinde sabitlenir.
 import { demoTr } from "../i18n/tr/cizelge/demo";
 import { type Birakma, birakmaSonucu, isaret } from "./cekirdek/birak";
-import { geriAl, kaydet } from "./cekirdek/gecmis";
-import { dersBul } from "./cekirdek/kurallar";
+import { kaydet } from "./cekirdek/gecmis";
+import { dersBul, sabitle } from "./cekirdek/kurallar";
 import type { Ders, Durum } from "./cekirdek/tipler";
+import { bosBaslangiclar, bosNeden } from "./cekirdek/uygun";
 import { TELEFON_OGRETMENI } from "./cekirdek/veri";
 import { ciz, gozleriCiz } from "./ciz";
-import {
-  bildir,
-  bildirimiKapat,
-  cubuguTazele,
-  cubukYaz,
-  duyur,
-  retBitince,
-  retiGoster,
-} from "./cubuk";
+import { bildir, bildirimiKapat, cubuguTazele, cubukYaz, duyur } from "./cubuk";
 import { gunuGoster } from "./gunler";
 import { hedefiBoya, hedefiSil, kuralVurgula } from "./hedef";
-import { darMi, type Goz, gozBul, type Sahne } from "./sahne";
-import { alindiSozu, uygunGunleriYaz, uygunSayisi } from "./uygun";
+import { darMi, type Goz, gozBul, gunGorunur, type Sahne } from "./sahne";
+import { sor } from "./soru";
 
 const { uygulama, okuyucu } = demoTr;
+
+type Engelli = Extract<Birakma, { tur: "engel" }>;
+type Konan = Exclude<Birakma, { tur: "engel" | "kendisi" }>;
 
 export const tutulanDers = (sahne: Sahne): Ders | null =>
   sahne.tutulan ? dersBul(sahne.gecmis.simdi, sahne.tutulan) : null;
@@ -29,14 +25,14 @@ export const tutulanDers = (sahne: Sahne): Ders | null =>
 function birakildi(sahne: Sahne): void {
   hedefiSil(sahne);
   sahne.tutulan = null;
-  sahne.soruldu = null;
+  sahne.secili = null;
   sahne.kok.removeAttribute("data-tutuyor");
   for (const { oge } of sahne.gozler) {
     oge.removeAttribute("data-isaret");
+    oge.removeAttribute("data-harf");
     oge.removeAttribute("aria-selected");
     oge.closest("tr")?.removeAttribute("data-etkin");
   }
-  uygunGunleriYaz(sahne);
 }
 
 function isaretleriKoy(sahne: Sahne, ders: Ders): void {
@@ -44,52 +40,83 @@ function isaretleriKoy(sahne: Sahne, ders: Ders): void {
     if (sinif !== ders.sinif.id) {
       continue;
     }
-    const im = isaret(sahne.gecmis.simdi, ders.id, yer);
+    const sonuc = birakmaSonucu(sahne.gecmis.simdi, ders.id, yer);
+    const im = isaret(sonuc);
     oge.dataset.isaret = im;
     oge.closest("tr")?.setAttribute("data-etkin", "");
+    if (sonuc.tur === "takas") {
+      // Boş saatte kimin oynayacağı harfiyle yazar; kendi öğretmeniyse ok yeter.
+      const ayni = sonuc.obur.ogretmen.kod === ders.ogretmen.kod;
+      oge.dataset.harf = ayni ? "⇄" : sonuc.obur.ogretmen.kod;
+    }
     if (im === "kaynak") {
       oge.setAttribute("aria-selected", "true");
     }
   }
 }
 
-function alindiYaz(sahne: Sahne, ders: Ders): void {
-  const { soz, ton } = alindiSozu(sahne, ders);
-  cubukYaz(sahne, soz, ton);
+/** Dersi alınca şeritte yazan: görünen yeşil saatler, öteki günlerdekiler ya da boş saatlerin neden almadığı. */
+function alindiSozu(sahne: Sahne, ders: Ders): string {
+  const { simdi } = sahne.gecmis;
+  const yerler = bosBaslangiclar(simdi, ders.id);
+  const gorunen = yerler.filter((yer) => gunGorunur(sahne, yer.gun));
+  if (gorunen.length > 0) {
+    return uygulama.yesil(sahne.kip, gorunen);
+  }
+  if (yerler.length > 0) {
+    return uygulama.otekiGunler(yerler);
+  }
+  const gunler = Array.from({ length: simdi.gunSayisi }, (_, gun) => gun);
+  return uygulama.yerYok(
+    bosNeden(
+      simdi,
+      ders.id,
+      gunler.filter((gun) => gunGorunur(sahne, gun)),
+    ),
+  );
 }
 
+function alindiYaz(sahne: Sahne, ders: Ders): void {
+  const varMi = sahne.gozler.some(({ oge }) =>
+    ["olur", "takas"].includes(oge.dataset.isaret ?? ""),
+  );
+  const soz = sahne.kip === "klavye" ? uygulama.alindi(ders) : alindiSozu(sahne, ders);
+  cubukYaz(sahne, soz, varMi ? "olur" : "uyari");
+}
+
+/** Dersi ele alır; sabitlenmişse oynamadığını ve nasıl çözüleceğini söyler. */
 export function tut(sahne: Sahne, id: string): void {
   birakildi(sahne);
   bildirimiKapat(sahne);
+  const ders = dersBul(sahne.gecmis.simdi, id);
+  if (ders.sabit) {
+    sahne.secili = id;
+    cubuguTazele(sahne);
+    duyur(sahne, uygulama.sabitlenmis(ders));
+    return;
+  }
   sahne.tutulan = id;
   sahne.tutulanGun = sahne.ilkGun;
   sahne.kok.setAttribute("data-tutuyor", "");
-  const ders = dersBul(sahne.gecmis.simdi, id);
   isaretleriKoy(sahne, ders);
   gozleriCiz(sahne);
   cubuguTazele(sahne);
   alindiYaz(sahne, ders);
-  uygunGunleriYaz(sahne);
-  duyur(sahne, okuyucu.alindi(ders, uygunSayisi(sahne)));
+  duyur(sahne, okuyucu.alindi(ders, alindiSozu(sahne, ders)));
 }
 
-/** Ders eldeyken gün değişti: eski hedef kalkar, çubuk yeni günlerde yer olup olmadığını söyler. */
+/** Ders eldeyken gün değişti: eski hedef kalkar, şerit yeni günlerde yer olup olmadığını söyler. */
 export function gunDegisti(sahne: Sahne): void {
   const ders = tutulanDers(sahne);
   if (ders) {
     hedefiSil(sahne);
-    sahne.soruldu = null;
     alindiYaz(sahne, ders);
   }
 }
 
-/** Tıklayarak ve klavyeyle taşırken cevabın başında saat yazar; dar çubukta ve sürüklerken yazmaz. */
-function cevap(sahne: Sahne, sonuc: Birakma, soz: string): string {
-  return sahne.surukleniyor || darMi(sahne) ? soz : uygulama.yerdeki(sonuc.yer, soz);
-}
-
-const retSozu = (sahne: Sahne, sonuc: Extract<Birakma, { tur: "engel" }>): string =>
-  darMi(sahne) ? uygulama.kisaRet(sonuc) : uygulama.ret(sonuc);
+/** Tıklayarak ve klavyeyle taşırken cevabın başında saat yazar; dar çerçevede ve sürüklerken yazmaz. */
+const cevap = (sahne: Sahne, sonuc: Birakma, soz: string): string =>
+  sahne.surukleniyor || darMi(sahne) ? soz : uygulama.yerdeki(sonuc.yer, soz);
 
 function hedefSozu(sahne: Sahne, ders: Ders, sonuc: Birakma): void {
   switch (sonuc.tur) {
@@ -102,20 +129,22 @@ function hedefSozu(sahne: Sahne, ders: Ders, sonuc: Birakma): void {
     case "takas":
       cubukYaz(sahne, cevap(sahne, sonuc, uygulama.takasOlacak(ders, sonuc.obur)), "uyari");
       break;
-    case "engel":
-      cubukYaz(sahne, cevap(sahne, sonuc, retSozu(sahne, sonuc)), "engel");
+    case "engel": {
+      const soz = darMi(sahne) ? uygulama.kisaRet(sonuc) : uygulama.ret(sonuc);
+      cubukYaz(sahne, cevap(sahne, sonuc, soz), "engel");
+    }
   }
 }
 
-/** Üstünde durulan gözü işaretler ve orada ne olacağını çubuğa yazar; satır dışında dersin satırını söyler. */
+/** Üstünde durulan gözü işaretler ve orada ne olacağını şeride yazar; satır dışında dersin satırını söyler. */
 export function hedefle(sahne: Sahne, goz: Goz | null): void {
   const ders = tutulanDers(sahne);
-  if (!ders || sahne.hedef === goz) {
+  if (!ders || (goz && sahne.hedef === goz)) {
     return;
   }
   hedefiSil(sahne);
   if (goz?.sinif !== ders.sinif.id) {
-    cubukYaz(sahne, uygulama.satirDisi(ders.sinif.ad));
+    cubukYaz(sahne, uygulama.satirDisi(ders.sinif.ad), "uyari");
     return;
   }
   sahne.hedef = goz;
@@ -131,45 +160,23 @@ export function hedefle(sahne: Sahne, goz: Goz | null): void {
 
 /** Ders yerinde kalır; `don`: alındığı günler yeniden açılır (Esc ve Vazgeç). */
 export function vazgec(sahne: Sahne, { don = false }: { readonly don?: boolean } = {}): void {
-  if (!sahne.tutulan) {
+  if (!sahne.tutulan && !sahne.secili) {
     return;
   }
+  const elde = sahne.tutulan !== null;
   birakildi(sahne);
   bildirimiKapat(sahne);
-  if (don) {
+  if (don && elde) {
     gunuGoster(sahne, sahne.tutulanGun);
   }
   gozleriCiz(sahne);
   cubuguTazele(sahne);
-  duyur(sahne, uygulama.vazgecildi);
-}
-
-/**
- * Parmak gözün üstünde durup sonucu okuyamaz: yer değiştirmede ilk dokunuş hangi iki dersin değişeceğini
- * söyler, aynı göze ikinci dokunuş değiştirir (uygulamadaki gibi).
- */
-export function onceSor(sahne: Sahne, goz: Goz): boolean {
-  const ders = tutulanDers(sahne);
-  if (!ders || sahne.kip !== "dokunma" || sahne.soruldu === goz || goz.sinif !== ders.sinif.id) {
-    return false;
-  }
-  const sonuc = birakmaSonucu(sahne.gecmis.simdi, ders.id, goz.yer);
-  if (sonuc.tur !== "takas") {
-    return false;
-  }
-  hedefle(sahne, goz);
-  sahne.soruldu = goz;
-  const { takasOlacak, takasSor } = uygulama;
-  const tam = `${takasOlacak(ders, sonuc.obur)}. ${takasSor}`;
-  cubukYaz(sahne, darMi(sahne) ? takasSor : cevap(sahne, sonuc, tam), "uyari");
-  duyur(sahne, tam);
-  return true;
+  duyur(sahne, elde ? uygulama.vazgecildi : "");
 }
 
 /** Hafta değişti: yeniden çizilir, değişen ders görünmeyen gündeyse sayfası açılır. */
-function gosterVeCiz(sahne: Sahne, ders: Ders | undefined): void {
+export function gosterVeCiz(sahne: Sahne, ders: Ders | undefined): void {
   birakildi(sahne);
-  sahne.sonucta = false;
   if (ders?.yer) {
     gunuGoster(sahne, ders.yer.gun);
   }
@@ -177,69 +184,59 @@ function gosterVeCiz(sahne: Sahne, ders: Ders | undefined): void {
 }
 
 /** Telefondaki PDF'in öğretmeninin haftası değiştiyse duyuruya eklenir. */
-function telefonEki(once: Durum, sonra: Durum): string {
+export function telefonEki(once: Durum, sonra: Durum): string {
   const degisti = sonra.dersler.some(
-    (d, i) => d.ogretmen.kod === TELEFON_OGRETMENI && d.yer !== once.dersler[i]?.yer,
+    ({ ogretmen, yer }, i) =>
+      ogretmen.kod === TELEFON_OGRETMENI &&
+      (yer?.gun !== once.dersler[i]?.yer?.gun || yer?.saat !== once.dersler[i]?.yer?.saat),
   );
   return degisti ? ` ${okuyucu.guncellendi}` : "";
 }
 
-function tasi(sahne: Sahne, ders: Ders, sonuc: Extract<Birakma, { durum: unknown }>): void {
+function tasi(sahne: Sahne, ders: Ders, sonuc: Konan): void {
   const yeni = dersBul(sonuc.durum, ders.id);
   const ek = telefonEki(sahne.gecmis.simdi, sonuc.durum);
   sahne.gecmis = kaydet(sahne.gecmis, sonuc.durum);
   gosterVeCiz(sahne, yeni);
   const takas = sonuc.tur === "takas" ? sonuc.obur : null;
-  const soz = takas ? uygulama.takasOldu(ders, takas) : uygulama.yerlesti(yeni);
-  bildir(sahne, soz, { geri: true });
-  duyur(sahne, `${takas ? okuyucu.yerDegisti(ders, takas) : okuyucu.yerlesti(yeni)}${ek}`);
-  if (sahne.kip === "klavye" && yeni.yer) {
-    gozBul(sahne, yeni.sinif.id, yeni.yer)?.oge.focus();
+  bildir(sahne, takas ? uygulama.takasOldu(ders, takas) : uygulama.dizildi(yeni), "geri");
+  duyur(sahne, `${takas ? okuyucu.yerDegisti(ders, takas) : okuyucu.dizildiDers(yeni)}${ek}`);
+  if (yeni.yer) {
+    gozBul(sahne, yeni.sinif.id, yeni.yer)?.oge.focus({ preventScroll: sahne.kip !== "klavye" });
   }
 }
 
-/** Sürüklenen ders konamayan yere bırakıldı: yerine döner, neden birkaç saniye çubukta kalır. */
-function geriKoy(sahne: Sahne, sonuc: Extract<Birakma, { tur: "engel" }>): void {
-  vazgec(sahne);
-  kuralVurgula(sahne, sonuc);
-  const soz = uygulama.tasinmadi(uygulama.ret(sonuc));
-  const kisa = darMi(sahne) ? uygulama.kisaRet(sonuc) : soz;
-  retiGoster(sahne, kisa, () => kuralVurgula(sahne, null));
-  duyur(sahne, soz);
+/** Başka bir ders oynayacaksa önce sorulur; ders bu arada elden bırakılmıştır (uygulamadaki gibi). */
+function takasSor(sahne: Sahne, ders: Ders, sonuc: Extract<Konan, { tur: "takas" }>): void {
+  birakildi(sahne);
+  gozleriCiz(sahne);
+  cubuguTazele(sahne);
+  sor(sahne, `${uygulama.takasOlacak(ders, sonuc.obur)}.`, () => tasi(sahne, ders, sonuc));
 }
 
-/** Konamadı: ders elde kalır; neden çubukta yazar, kırmızısıyla birlikte birkaç saniye sonra söner. */
-function reddet(sahne: Sahne, goz: Goz, sonuc: Extract<Birakma, { tur: "engel" }>): void {
+/** Konamadı: ders elde kalır; neden şeritte yazar. */
+function reddet(sahne: Sahne, goz: Goz, ders: Ders, sonuc: Engelli): void {
+  sahne.surukleniyor = false;
+  cubuguTazele(sahne);
   hedefle(sahne, goz);
-  const ders = dersBul(sahne.gecmis.simdi, sahne.tutulan ?? "");
   hedefSozu(sahne, ders, sonuc);
-  if (sahne.kip !== "klavye") {
-    retBitince(sahne, () => {
-      hedefiSil(sahne);
-      alindiYaz(sahne, ders);
-    });
-  }
   duyur(sahne, uygulama.retBildirimi(uygulama.ret(sonuc), sahne.kip));
 }
 
 /** Dersin satırı dışına bırakıldı; tıklayarak taşırken ders elde kalır, sürüklenen yerine döner. */
 function satirDisi(sahne: Sahne, ders: Ders, baskaSatir: boolean): void {
-  const surukleniyor = sahne.surukleniyor;
-  if (surukleniyor || !baskaSatir) {
+  if (sahne.surukleniyor || !baskaSatir) {
+    sahne.surukleniyor = false;
     vazgec(sahne);
   }
-  const soz = baskaSatir ? uygulama.satirDisi(ders.sinif.ad) : uygulama.vazgecildi;
-  if (!baskaSatir) {
-    bildir(sahne, soz, { geri: false });
-  } else if (surukleniyor) {
-    retiGoster(sahne, soz, () => undefined);
-  } else {
-    cubukYaz(sahne, soz, "uyari");
+  if (baskaSatir) {
+    const soz = uygulama.satirDisi(ders.sinif.ad);
+    bildir(sahne, soz);
+    duyur(sahne, soz);
   }
-  duyur(sahne, soz);
 }
 
-/** Uygun gözse ders oraya geçer ya da iki ders yer değiştirir. */
+/** Uygun gözse ders oraya geçer; doluysa iki dersin yer değiştirmesi sorulur. */
 export function birak(sahne: Sahne, goz: Goz | null): void {
   const ders = tutulanDers(sahne);
   if (!ders) {
@@ -252,27 +249,21 @@ export function birak(sahne: Sahne, goz: Goz | null): void {
   const sonuc = birakmaSonucu(sahne.gecmis.simdi, ders.id, goz.yer);
   if (sonuc.tur === "kendisi") {
     vazgec(sahne);
-  } else if (sonuc.tur !== "engel") {
-    tasi(sahne, ders, sonuc);
-  } else if (sahne.surukleniyor) {
-    geriKoy(sahne, sonuc);
+  } else if (sonuc.tur === "engel") {
+    reddet(sahne, goz, ders, sonuc);
+  } else if (sonuc.tur === "takas") {
+    takasSor(sahne, ders, sonuc);
   } else {
-    reddet(sahne, goz, sonuc);
+    tasi(sahne, ders, sonuc);
   }
 }
 
-/** Son adımı geri alır: taşımayı, yer değiştirmeyi ya da (uygulamadaki gibi) dizmenin kendisini. */
-export function geriAlAdim(sahne: Sahne): void {
-  const onceki = geriAl(sahne.gecmis);
-  if (!onceki) {
-    return;
-  }
-  const eski = sahne.gecmis.simdi;
-  sahne.gecmis = onceki;
-  const degisen = onceki.simdi.dersler.filter((d, i) => d.yer !== eski.dersler[i]?.yer);
-  const ders = degisen[0]?.yer ? degisen[0] : undefined;
-  gosterVeCiz(sahne, ders);
-  bildirimiKapat(sahne);
-  const ek = ders ? telefonEki(eski, onceki.simdi) : ` ${okuyucu.bosaldi}`;
-  duyur(sahne, `${okuyucu.geriAlindi(ders)}${ek}`);
+/** Dersi yerinde sabitler ya da sabitlemesini kaldırır (şeritteki düğme ve P). */
+export function sabitlemeyiCevir(sahne: Sahne, id: string): void {
+  const sabit = !dersBul(sahne.gecmis.simdi, id).sabit;
+  sahne.gecmis = kaydet(sahne.gecmis, sabitle(sahne.gecmis.simdi, [id], sabit));
+  gosterVeCiz(sahne, undefined);
+  const soz = sabit ? uygulama.dersSabitlendi : uygulama.sabitlemeKalkti;
+  bildir(sahne, soz);
+  duyur(sahne, soz);
 }

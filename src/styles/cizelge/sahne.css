@@ -87,9 +87,9 @@
   border-radius: 3px;
   background-color: var(--cz-can-ok);
   background-image: radial-gradient(circle, var(--cz-ok) 0 0.25rem, transparent 0.28125rem);
-  color: var(--cz-warn);
+  color: var(--cz-warn-ink);
   font-weight: 800;
-  line-height: 1.4;
+  line-height: 1.2;
   text-align: center;
 }
 
@@ -104,11 +104,17 @@
 }
 
 .sahne-im[data-im="engel"] {
+  border-color: var(--cz-bad);
   background: repeating-linear-gradient(
-    135deg,
-    var(--cz-paper) 0 4px,
-    color-mix(in srgb, var(--cz-text) 30%, var(--cz-paper)) 4px 6px
-  );
+      135deg,
+      transparent 0 4px,
+      color-mix(in srgb, var(--cz-bad) 40%, transparent) 4px 6px
+    )
+    var(--cz-can-no);
+}
+
+.sahne-im[data-im="sabit"] {
+  background: linear-gradient(90deg, var(--cz-text) 0 5px, transparent 5px) var(--cz-paper-sunk);
 }
 
 .sahne-notlar,

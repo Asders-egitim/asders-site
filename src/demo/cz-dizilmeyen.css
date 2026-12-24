@@ -1,0 +1,99 @@
+/* Dizilmeyen dersler: ızgaranın altında sınıf sınıf kartlar. Hafta dizilince kalkar, yeri satırlara geçer. Alan
+   uygulamadaki gibi kısadır: sığmayan sıralar aşağıda solarak kesilir. */
+.cz-havuz {
+  position: relative;
+  height: var(--cz-havuz-boy);
+  padding: 0.5rem var(--cz-kenar) 0;
+  overflow: hidden;
+  border-top: 1px solid var(--cz-line-dark);
+  background: var(--cz-chrome-2);
+  cursor: default;
+}
+
+.cz-havuz::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.75rem;
+  background: linear-gradient(transparent, var(--cz-chrome-2));
+}
+
+.cz-havuz > p {
+  min-height: 1.75rem;
+  font-weight: 700;
+}
+
+.cz-havuz > ul > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.25rem 0.3125rem;
+  margin-block-end: 0.5rem;
+}
+
+.cz-havuz-sinif {
+  display: flex;
+  flex: 0 0 12.5rem;
+  align-items: center;
+  gap: 0.3125rem;
+  color: var(--cz-muted);
+  font-size: calc(0.9231 * var(--cz-rem));
+  font-weight: 600;
+}
+
+.cz-havuz-im {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid color-mix(in srgb, var(--cz-on-color) 45%, transparent);
+  border-radius: 4px;
+  background: var(--cz-renk);
+}
+
+.cz-havuz-sinif > span:last-child {
+  padding-inline: 0.375rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--cz-text) 10%, transparent);
+}
+
+.cz-havuz li ul {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.3125rem;
+}
+
+/* Altındaki ikinci kenar: aynı dersin öbür saatleri kartın altında yığın durur. */
+.cz-havuz-kart {
+  flex: 0 1 8.75rem;
+  padding: 0.125rem 0.625rem 0.1875rem;
+  border-radius: 5px;
+  background: var(--cz-renk);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--cz-on-color) 22%, transparent),
+    0 4px 0 -1px var(--cz-renk),
+    0 4px 0 0 color-mix(in srgb, var(--cz-on-color) 30%, transparent);
+  color: var(--cz-on-color);
+  font-size: calc(0.8462 * var(--cz-rem));
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.cz-havuz-kart > * {
+  display: block;
+}
+
+.cz-havuz-kart b {
+  font-weight: 700;
+}
+
+.cz-havuz-kart > span:last-child {
+  font-size: calc(0.9231 * var(--cz-rem));
+  text-align: center;
+}
+
+@container cz (max-width: 45.99rem) {
+  .cz-havuz-sinif {
+    flex-basis: 100%;
+  }
+}
