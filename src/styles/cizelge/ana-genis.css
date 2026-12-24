@@ -10,7 +10,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
-    gap: var(--as-bosluk-5) var(--as-bosluk-6);
+    gap: var(--as-bosluk-5) var(--as-bosluk-5);
   }
 
   .ana-ikili p,
@@ -24,7 +24,7 @@
     grid-template-columns: minmax(0, 1fr) 40rem minmax(0, 1fr);
     grid-template-rows: auto auto auto 1fr;
     align-items: start;
-    gap: var(--as-bosluk-3) var(--as-bosluk-6);
+    gap: var(--as-bosluk-3) var(--as-bosluk-5);
   }
 
   .ana-ikili > .ana-gun-soz,
@@ -83,10 +83,10 @@
     margin: 0;
   }
 
-  /* ------------------------------------------------ Excel'den alma: başlık ve düğmeler | ne gelir | ne gelmez */
+  /* ------------------------------------------------ Excel'den alma: başlık | ne gelir | ne gelmez, düğmeler */
   .ana-bolum .ana-aktarma {
     grid-template-rows: auto 1fr;
-    column-gap: var(--as-bosluk-6);
+    column-gap: var(--as-bosluk-5);
   }
 
   .ana-aktarma > .as-yigin {
@@ -94,11 +94,19 @@
   }
 
   .ana-aktarma > h2 {
-    grid-area: 1 / 1;
+    grid-area: 1 / 1 / span 2;
+  }
+
+  .ana-aktarma .as-yigin > p:first-child {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  .ana-aktarma .as-yigin > p + p {
+    grid-area: 1 / 3;
   }
 
   .ana-aktarma .ana-eylem {
-    grid-area: 2 / 1;
+    grid-area: 2 / 3;
     align-self: start;
   }
 
@@ -110,20 +118,12 @@
     flex: 1 0 auto;
   }
 
-  .ana-aktarma .as-yigin > p:first-child {
-    grid-area: 1 / 2 / span 2;
-  }
-
-  .ana-aktarma .as-yigin > p + p {
-    grid-area: 1 / 3 / span 2;
-  }
-
   /* ------------------------------------------------ uzun yazılı iki bölüm: sütunlara kendiliğinden bölünür */
   .ana-bolum .ana-uc,
   .ana-bolum .ana-kosul-kap {
     display: block;
     columns: 30rem;
-    column-gap: var(--as-bosluk-6);
+    column-gap: var(--as-bosluk-5);
   }
 
   .ana-uc > .as-yigin,
@@ -147,13 +147,19 @@
     break-inside: avoid;
   }
 
+  /* `columns: 1` de sütun kutusu açardı: iç içe sütunda madde ortasından bölünür. */
   .ana-uc .ana-liste {
-    columns: 1;
+    columns: auto;
+  }
+
+  /* "Yedek nasıl alınır?" tek başına sütun başına düşmez. */
+  .ana-veri > p:last-child {
+    break-before: avoid;
   }
 
   /* Yığının "başlık yapışsın" kuralı sütunlu akışta geçmez: boşluk başlığın ardındaki ögeden gelir. */
-  .ana-uc h2 + *,
-  .ana-kosul-kap h2 + * {
+  .ana-bolum .ana-uc h2 + *,
+  .ana-bolum .ana-kosul-kap h2 + * {
     margin-block-start: var(--as-bosluk-4);
   }
 
@@ -166,7 +172,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    column-gap: var(--as-bosluk-7);
+    column-gap: var(--as-bosluk-5);
   }
 
   /* ------------------------------------------------ kapanış: kurucu iki sütun, çağrı üçüncü */
@@ -176,15 +182,16 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto 1fr;
     align-items: start;
-    column-gap: var(--as-bosluk-7);
-  }
-
-  .ana-kurucu > h2 {
-    grid-row: 1 / -1;
+    column-gap: var(--as-bosluk-5);
   }
 
   .ana-kapanis .ana-yanyana .ana-kurucu > p {
-    grid-column: 2;
+    grid-area: 1 / 2 / -1;
     margin: 0;
+  }
+
+  /* "Kim yanıtlar" başlığın altında: ilk sütun da dolu durur. */
+  .ana-kapanis .ana-yanyana .ana-kurucu > p:last-child {
+    grid-area: 2 / 1;
   }
 }

@@ -108,7 +108,7 @@
 /* En geniş ekranda üç sütun: başlık, söz, deneme ve düğme yan yana. */
 @media (min-width: 110rem) {
   .ana-ilk {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem) 19rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem) 22rem;
   }
 
   .ana-ilk-soz {
