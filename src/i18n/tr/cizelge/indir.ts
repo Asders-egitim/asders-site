@@ -12,7 +12,10 @@ export const indir = {
     ? "ASDers Çizelge’yi kurmadan tarayıcıda açın ya da Windows ve Linux bilgisayarınıza kurun. Windows uyarısı, Mac, yedek ve güncelleme de bu sayfada."
     : `ASDers Çizelge’yi kurmadan tarayıcıda açın; Windows ve Linux dosyaları ${siradakiSurum} sürümüyle gelecek. Windows uyarısı, Mac, yedek ve güncelleme de burada.`,
   baslik: "İndir",
-  giris: "Kararsızsanız indirmeyin, tarayıcıda açın; isterseniz sonra bilgisayarınıza kurarsınız.",
+  giris: surumeGore(
+    "Kararsızsanız indirmeyin, tarayıcıda açın; isterseniz sonra bilgisayarınıza kurarsınız.",
+    "Çizelge’yi tarayıcıda açın; bir şey kurmanız gerekmez.",
+  ),
   surum: "Sürüm",
   bekliyor:
     "Bilgisayara kurulan sürüm {surum} ile gelecek; bugün Çizelge’yi bilgisayarınızda, tarayıcıda açın. Bu sayfadaki kurulum bilgileri o sürüm içindir.",

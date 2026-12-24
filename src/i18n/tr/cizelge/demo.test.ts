@@ -39,11 +39,10 @@ describe("çerçevenin içindeki sözler", () => {
     ["geriAl", u.geriAl],
     ["sinif", u.sinif],
     ["diz", u.diz],
-    ["dizilmedi", u.dizilmedi(90)],
+    ["diziliyor", u.diziliyor],
+    ["bastanDizildi", u.bastanDizildi],
     ["hazir", u.hazir],
     ["vazgec", u.vazgec],
-    ["yesilBasin", u.yesil("fare", saatler)],
-    ["yesilDokunun", u.yesil("dokunma", saatler)],
     ["otekiGunler", u.otekiGunler(saatler)],
     ["yerYok", u.yerYok(ders, null)],
     ["bosDerste", u.yerYok(ders, "derste")],
@@ -83,16 +82,17 @@ describe("çerçevenin içindeki sözler", () => {
 
   it("en çok üç saat adıyla yazar", () => {
     const cok = [0, 1, 2, 3].map((gun) => ({ gun, saat: 4 }));
-    expect(u.yesil("fare", saatler)).toBe("Yeşil saate basın: Çar 3, Per 5");
+    expect(u.otekiGunler(saatler)).toBe("Uygun: Çar 3, Per 5");
     expect(u.otekiGunler(cok)).toBe("Uygun: Sal 5, Çar 5, Per 5…");
   });
 
-  it("neden öğretmenin adıyla başlar; sarı işaretlerin anlamı aynı satırdadır", () => {
+  it("neden öğretmenin adıyla başlar; ders alınınca ne yapılacağı baş harfsiz söylenir", () => {
     expect(u.yerYok(ders, "gelmiyor")).toBe("Ayşe Uçar boş görünen saatlerde gelmiyor");
-    expect(u.isaretEki(["HK", "⇄", "AU"])).toBe(
-      ` · ${(sozler.isaretEki ?? "").replace("{isaret}", "HK, ⇄")}`,
-    );
-    expect(u.isaretEki([])).toBe("");
+    expect([u.yesil("fare"), u.yesil("dokunma")]).toEqual([
+      "Yeşil saate basın",
+      "Yeşil saate dokunun",
+    ]);
+    expect(u.takasEki).toBe("⇄ işaretli dersle yer değişir.");
   });
 
   it("satır başında uzun ad ayırt eden harfi kalarak kısalır", () => {
@@ -109,9 +109,44 @@ describe("çerçevenin içindeki sözler", () => {
   });
 });
 
+describe("ekran okuyucunun sözleri", () => {
+  const { okuyucu } = demoTr;
+  const secenek = { yerYok: "Bu dersin gidebileceği boş saat yok", klavye: false };
+
+  it("ders alınınca: konabileceği saatler renksiz, kısaltmasız ve en çok üç tane", () => {
+    const dort = [0, 1, 2, 3].map((gun) => ({ gun, saat: 4 }));
+    expect(okuyucu.alindi(ders, { ...secenek, yerler: dort })).toBe(
+      "Ayşe Uçar alındı. Uygun: Salı 5. saat, Çarşamba 5. saat, Perşembe 5. saat ve 1 saat daha.",
+    );
+    expect(okuyucu.alindi(ders, { ...secenek, yerler: saatler, klavye: true })).toBe(
+      "Ayşe Uçar alındı. Uygun: Çarşamba 3. saat, Perşembe 5. saat. Ctrl ile yan oklar uygun saate götürür.",
+    );
+    expect(okuyucu.alindi(ders, { ...secenek, yerler: [] })).toBe(
+      "Ayşe Uçar alındı. Bu dersin gidebileceği boş saat yok.",
+    );
+  });
+
+  it("konamayan saatin adında nedeni yazar", () => {
+    const neden = okuyucu.konamaz({ tur: "engel", yer, neden: kapali, gecemeyen: obur });
+    expect(okuyucu.gozAdi(yer, undefined, neden)).toBe(
+      "Boş, Salı 1. saat, konamaz: Hasan Kaya eski yere geçemez, Ayşe Uçar o gün kapalı",
+    );
+    const digerleri: Engel[] = [
+      { tur: "ara", gun: 2 },
+      { tur: "sabit", ders, yer },
+      { tur: "mesgul", ogretmen: ders.ogretmen, yer, sinif: ders.sinif },
+      { tur: "gunluk", ders, gun: 1, sinir: 2, olan: 4 },
+    ];
+    for (const n of digerleri) {
+      expect(okuyucu.konamaz({ tur: "engel", yer, neden: n })).toMatch(/^konamaz: .+[^.]$/);
+    }
+  });
+});
+
 describe("çerçevenin altındaki sözler", () => {
   it("işaret açıklaması uygulamadaki işaretlerin hepsini söyler", () => {
     expect(demoTr.site.isaretler.map((i) => i.im)).toEqual(["olur", "takas", "engel"]);
+    expect(new Set(demoTr.site.isaretler.map((i) => i.simge)).size).toBe(3);
   });
 
   it("uygulamadan kalkan sözler sahnede hiç geçmez; telefonda kullanıldığı söylenmez", () => {

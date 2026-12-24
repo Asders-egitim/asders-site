@@ -26,18 +26,25 @@ function gecisle(is: () => void): void {
   }
 }
 
+/** Klavyeyle öne alınca odak halkası görünür ve göz görünen alana kayar; fareyle basınca sayfa kıpırdamaz. */
+function odagiTasi(sahne: Sahne, klavyeyle: boolean): void {
+  const oge = sahne.gozler.find((g) => g.oge.tabIndex === 0)?.oge;
+  oge?.focus({ preventScroll: true, focusVisible: klavyeyle } as FocusOptions);
+  if (klavyeyle) {
+    oge?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+}
+
 export function cihazlariBagla(sahne: Sahne): void {
   for (const dugme of sahne.kok.querySelectorAll<HTMLButtonElement>("[data-one-al]")) {
     const cihaz = CIHAZLAR.find((c) => c === dugme.dataset.oneAl);
     dugme.disabled = false;
-    dugme.addEventListener("click", () => {
+    dugme.addEventListener("click", (olay) => {
       if (cihaz) {
         gecisle(() => {
           oneAl(sahne, cihaz);
           // Basılan küçük görünüş kalkar: odak öndeki cihazın ızgarasına geçer.
-          sahne.gozler
-            .find((g) => g.oge.tabIndex === 0)
-            ?.oge.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
+          odagiTasi(sahne, olay.detail === 0);
         });
         duyur(sahne, demoTr.okuyucu.onde[cihaz]);
       }

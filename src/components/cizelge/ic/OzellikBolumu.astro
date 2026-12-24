@@ -1,6 +1,6 @@
 ---
-// Özellikler'in bir bölümü: başlık, en çok iki cümle ve kapalı "Ayrıntılar". Görüntüsü olanda söz solda, görüntü sağdadır;
-// dar ekranda alt alta.
+// Özellikler'in görüntülü bölümü: başlık, en çok iki cümle ve kapalı "Ayrıntılar" solda, görüntü sağda; dar ekranda alt
+// alta.
 import type { Bolum } from "../../../i18n/tr/cizelge/ozellik-tip";
 import type { Dil } from "../../../lib/site";
 import EkranGoruntusu from "../EkranGoruntusu.astro";
@@ -17,9 +17,9 @@ interface Props {
 
 const { dil, bolum, soz, ilk = false } = Astro.props;
 ---
-<section class:list={["ozellik", { "bes-yedi": bolum.gorsel }]} id={bolum.kimlik}>
+<section class="ozellik bes-yedi" id={bolum.kimlik}>
   <div class="as-yigin">
-    <h2 class:list={{ "kart-basligi": !bolum.gorsel }}>{bolum.baslik}</h2>
+    <h2>{bolum.baslik}</h2>
     <p>{bolum.ozet}</p>
     <OzellikAyrintisi bolum={bolum} soz={soz} />
   </div>

@@ -1,9 +1,8 @@
 ---
-// Bir özelliğin "Ayrıntılar" kutusu: maddeler, tablo ve açıklamalar. Kapalı gelir; DOM'da durduğu için sayfa içi arama
-// bulur, yazdırırken paketin betiği açar.
+// Bir özelliğin "Ayrıntılar" kutusu. Kapalı gelir; DOM'da durduğu için sayfa içi arama bulur, yazdırırken paketin
+// betiği açar.
 import type { Bolum } from "../../../i18n/tr/cizelge/ozellik-tip";
-import Madde from "./Madde.astro";
-import Tablo from "./Tablo.astro";
+import OzellikIcerigi from "./OzellikIcerigi.astro";
 
 interface Props {
   bolum: Bolum;
@@ -11,25 +10,8 @@ interface Props {
 }
 
 const { bolum, soz } = Astro.props;
-const { maddeler = [], tablo, son = [], ayrintilar = [] } = bolum;
 ---
 <details class="as-acilir">
   <summary><span>{soz}<span class="as-gorunmez">: {bolum.baslik}</span></span></summary>
-  <div class="as-yigin">
-    {maddeler.length > 0 && <ul>{maddeler.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
-    {tablo && (
-      <h3>{tablo.baslik}</h3>
-      <Tablo ad={tablo.baslik} sutunlar={tablo.sutunlar} satirlar={tablo.satirlar} hepTablo={tablo.hepTablo} />
-    )}
-    {son.map((p) => (<p>{p}</p>))}
-    {
-      ayrintilar.map((a) => (
-        <Fragment>
-          <h3>{a.baslik}</h3>
-          {a.maddeler && <ul>{a.maddeler.map((m) => (<li>{m}</li>))}</ul>}
-          {a.paragraflar?.map((p) => (<p>{p}</p>))}
-        </Fragment>
-      ))
-    }
-  </div>
+  <div class="as-yigin"><OzellikIcerigi bolum={bolum} /></div>
 </details>

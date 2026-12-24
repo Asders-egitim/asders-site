@@ -113,12 +113,12 @@ test("koyu görünümde kâğıt çerçevesi kâğıt kalır, ekranın koyusu g�
   // Kâğıdın zemini açık renk kalır (kırmızı bileşeni yüksek).
   const zemin = await renk(page, "main .as-aygit--kagit > .as-aygit__govde", "backgroundColor");
   expect(Number((zemin.match(/\d+/g) ?? ["0"])[0])).toBeGreaterThan(200);
-  // Uygulama ekranının koyu görüntüsü kısılmaz; koyusu olmayan PDF hafif karışır.
+  // Uygulama ekranının koyu görüntüsü kısılmaz; koyusu olmayan PDF kâğıdın yumuşak beyazını alır.
   const ekran = page.locator("main .as-aygit--ekran picture.resim-koyu img:visible").first();
   await expect(ekran).toHaveCSS("opacity", "1");
-  const pdf = page.locator(".ana-adimlar .ekran-resmi picture:not([class]) img");
+  const pdf = page.locator(".ana-adimlar .as-aygit--kagit picture:not([class]) img");
   await expect(pdf).toHaveCount(1);
-  await expect(pdf).toHaveCSS("opacity", "0.84");
+  await expect(pdf).toHaveCSS("mix-blend-mode", "multiply");
 });
 
 for (const [ekran, boyut] of [

@@ -30,7 +30,7 @@ function birakildi(sahne: Sahne): void {
   sahne.kok.removeAttribute("data-tutuyor");
   for (const { oge } of sahne.gozler) {
     oge.removeAttribute("data-isaret");
-    oge.removeAttribute("data-harf");
+    oge.removeAttribute("data-sonuc");
     oge.removeAttribute("aria-selected");
     oge.closest("tr")?.removeAttribute("data-etkin");
   }
@@ -45,10 +45,12 @@ function isaretleriKoy(sahne: Sahne, ders: Ders): void {
     const im = isaret(sonuc);
     oge.dataset.isaret = im;
     oge.closest("tr")?.setAttribute("data-etkin", "");
-    if (sonuc.tur === "takas") {
-      // Boş saatte kimin oynayacağı harfiyle yazar; kendi öğretmeniyse ok yeter.
-      const ayni = sonuc.obur.ogretmen.kod === ders.ogretmen.kod;
-      oge.dataset.harf = ayni ? "⇄" : sonuc.obur.ogretmen.kod;
+    const soz =
+      sonuc.tur === "engel"
+        ? okuyucu.konamaz(sonuc)
+        : (im === "olur" || im === "takas") && okuyucu.sonuc[im];
+    if (soz) {
+      oge.dataset.sonuc = soz;
     }
     if (im === "kaynak") {
       oge.setAttribute("aria-selected", "true");
@@ -56,35 +58,28 @@ function isaretleriKoy(sahne: Sahne, ders: Ders): void {
   }
 }
 
-/** Görünen günlerdeki sarı işaretler, satırdaki sırasıyla ve birer kez. */
-const sariIsaretler = (sahne: Sahne): string[] => [
-  ...new Set(
-    sahne.gozler
-      .filter((g) => gunGorunur(sahne, g.yer.gun))
-      .flatMap(({ oge }) => oge.dataset.harf ?? []),
-  ),
-];
+/** Görünen günlerde yer değiştirecek ders var mı. */
+const takasGorunur = (sahne: Sahne): boolean =>
+  sahne.gozler.some((g) => g.oge.dataset.isaret === "takas" && gunGorunur(sahne, g.yer.gun));
 
-/** Dersi alınca şeritte yazan: görünen yeşil saatler, öteki günlerdekiler ya da boş saatlerin neden almadığı;
- * sonunda sarı işaretlerin anlamı. */
-function alindiSozu(sahne: Sahne, ders: Ders): string {
+/** Görünen günlerin boş saatleri bu dersi neden almıyor. */
+function yerYokSozu(sahne: Sahne, ders: Ders): string {
   const { simdi } = sahne.gecmis;
-  const yerler = bosBaslangiclar(simdi, ders.id);
-  const gorunen = yerler.filter((yer) => gunGorunur(sahne, yer.gun));
-  const ek = uygulama.isaretEki(sariIsaretler(sahne));
-  if (gorunen.length > 0) {
-    return `${uygulama.yesil(sahne.kip, gorunen)}${ek}`;
-  }
-  if (yerler.length > 0) {
-    return `${uygulama.otekiGunler(yerler)}${ek}`;
-  }
   const gunler = Array.from({ length: simdi.gunSayisi }, (_, gun) => gun);
-  const neden = bosNeden(
-    simdi,
-    ders.id,
-    gunler.filter((gun) => gunGorunur(sahne, gun)),
-  );
-  return `${uygulama.yerYok(ders, neden)}${ek}`;
+  const gorunen = gunler.filter((gun) => gunGorunur(sahne, gun));
+  return uygulama.yerYok(ders, bosNeden(simdi, ders.id, gorunen));
+}
+
+/** Dersi alınca şeritte yazan: yeşil saate basın, öteki günlerdeki saatler ya da boş saatlerin neden almadığı;
+ * sonunda ⇄ işaretinin anlamı. */
+function alindiSozu(sahne: Sahne, ders: Ders): string {
+  const yerler = bosBaslangiclar(sahne.gecmis.simdi, ders.id);
+  const soz = yerler.some((yer) => gunGorunur(sahne, yer.gun))
+    ? uygulama.yesil(sahne.kip)
+    : yerler.length > 0
+      ? uygulama.otekiGunler(yerler)
+      : yerYokSozu(sahne, ders);
+  return takasGorunur(sahne) ? `${soz}. ${uygulama.takasEki}` : `${soz}.`;
 }
 
 function alindiYaz(sahne: Sahne, ders: Ders): void {
@@ -111,7 +106,14 @@ export function tut(sahne: Sahne, id: string): void {
   cubuguTazele(sahne);
   alindiYaz(sahne, ders);
   yayinla(sahne);
-  duyur(sahne, okuyucu.alindi(ders, alindiSozu(sahne, ders)));
+  duyur(
+    sahne,
+    okuyucu.alindi(ders, {
+      yerler: bosBaslangiclar(sahne.gecmis.simdi, ders.id),
+      yerYok: yerYokSozu(sahne, ders),
+      klavye: sahne.kip === "klavye",
+    }),
+  );
 }
 
 /** Ders eldeyken gün değişti: eski hedef kalkar, şerit yeni günlerde yer olup olmadığını söyler. */
@@ -154,9 +156,9 @@ export function hedefle(sahne: Sahne, goz: Goz | null): void {
   const sonuc = birakmaSonucu(sahne.gecmis.simdi, ders.id, goz.yer);
   hedefiBoya(sahne, goz, sonuc);
   hedefSozu(sahne, ders, sonuc);
-  // Fareyle gezerken her göz okunmaz; klavyede gözün adı okunur, yalnız reddin nedeni eklenir.
+  // Gezerken canlı bölge susar: klavyede odaklanan gözün adı orada ne olacağını, konamıyorsa nedenini söyler.
   if (sahne.kip === "klavye") {
-    duyur(sahne, sonuc.tur === "engel" ? okuyucu.konamaz(sonuc) : "");
+    duyur(sahne, "");
   }
 }
 

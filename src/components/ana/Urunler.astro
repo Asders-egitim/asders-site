@@ -1,6 +1,6 @@
 ---
-// Ana sayfanın Ürünler sütunu: üç ad ve birer satır. Çizelge'nin bağlantısı ürün kapalıyken haber isteğine, açıkken
-// özelliklere gider; hazırlanan iki yazılımın yalnız adı yazılır.
+// Ana sayfanın Ürünler sütunu: üç ad ve birer satır. Çizelge'nin bağlantısı yalnız ürün açıkken vardır (kapalıyken tek
+// eylem sahnenin düğmesidir); hazırlanan iki yazılımın yalnız adı yazılır.
 import { ceviri } from "../../i18n";
 import { cizelge, cizelgeAcik, type Dil } from "../../lib/site";
 
@@ -8,18 +8,14 @@ interface Props {
   dil: Dil;
 }
 
-const { dil } = Astro.props;
-const t = ceviri(dil).ana.urunler;
-const bag = cizelgeAcik
-  ? { ad: t.ozellikler, href: `${cizelge.adres}ozellikler/` }
-  : { ad: t.haber, href: `/${dil}/iletisim/?konu=haber` };
+const t = ceviri(Astro.props.dil).ana.urunler;
 ---
 <div class="as-yigin" id="urunler">
   <h2>{t.baslik}</h2>
   <ul>
     <li>
       <h3>{cizelge.ad}</h3>
-      <p>{cizelge.tanim}. <a href={bag.href}>{bag.ad}</a></p>
+      <p>{cizelge.tanim}.{cizelgeAcik && <>{" "}<a href={`${cizelge.adres}ozellikler/`}>{t.ozellikler}</a></>}</p>
     </li>
     {t.hazirlanan.map((ad) => (
       <li>

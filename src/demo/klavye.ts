@@ -136,14 +136,12 @@ function belgeTusu(sahne: Sahne, olay: KeyboardEvent): void {
 }
 
 /**
- * Ders eldeyken ızgaranın dışına basılır ya da odak çıkarsa vazgeçilir. Gün okları, durum yeri ve
- * öbür cihazlar taşımanın parçasıdır: oraya basınca ders elde kalır.
+ * Ders eldeyken ızgaranın dışına basılır ya da odak çıkarsa vazgeçilir. Şerit (gün okları, durum yeri, "Vazgeç") ve
+ * öbür cihazlar taşımanın parçasıdır: odak oraya geçince ya da oraya basınca ders elde kalır.
  */
 function disariyiIzle(sahne: Sahne, yutulacak: () => boolean): void {
   const icerde = (hedef: EventTarget | null): boolean =>
-    (hedef as Element | null)?.closest?.(
-      "[data-izgaralar], .cz-gunler, [data-cubuk], [data-one-al]",
-    ) != null;
+    (hedef as Element | null)?.closest?.("[data-izgaralar], .cz-serit, [data-one-al]") != null;
   sahne.ekran.addEventListener("focusout", (olay) => {
     // Fareyle basınca odak sayfanın kendisine geçebilir; o yolu aşağıdaki tıklama dinler.
     if (sahne.kip === "klavye" && olay.relatedTarget && !icerde(olay.relatedTarget)) {

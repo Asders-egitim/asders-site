@@ -1,7 +1,6 @@
-/* Bir ders eldeyken ızgaranın işaretleri, uygulamadaki biçimleriyle: boş ve uygun saat yeşil noktalı, yer
-   değiştirecek ders sarı halkalı ve ⇄ işaretli (boş saatte oynayacak öğretmenin harfleri), konamayan ders kırmızı
-   halkalı, konamayan boş saat kırmızı taralı. Renk tek başına anlam taşımaz: nokta, ⇄, harf ve tarama biçimdir;
-   neden şeritte yazar. */
+/* Bir ders eldeyken ızgaranın işaretleri: boş ve uygun saat yeşil noktalı, yer değiştirecek saat sarı ve ⇄ işaretli,
+   konamayan ders kırmızı halkalı ve ✕ işaretli, konamayan boş saat kırmızı taralı. Renk tek başına anlam taşımaz: nokta,
+   ⇄, ✕ ve tarama biçimdir; neden şeritte yazar. */
 
 .cz-izgara tbody td:focus-visible {
   outline: 3px solid var(--cz-accent);
@@ -30,11 +29,11 @@
   background-color: var(--cz-can-warn);
 }
 
-/* Boş saat: iki saat sığmadığı için yanındaki ders oynar; kimin dersi olduğu harfleriyle yazar. */
+/* Boş saat: iki saat sığmadığı için yanındaki ders oynar. */
 .cz-izgara td[data-isaret="takas"]:has(> .cz-kart[hidden])::before {
-  content: attr(data-harf);
+  content: "⇄" / "";
   color: var(--cz-warn-ink);
-  font-size: min(calc(0.9231 * var(--cz-rem)), 1.125rem);
+  font-size: 1.125rem;
   font-weight: 800;
 }
 
@@ -53,19 +52,20 @@
 }
 
 .cz-izgara td[data-isaret="takas"] > .cz-kart {
-  position: relative;
   box-shadow: inset 0 0 0 2px var(--cz-warn);
 }
 
-.cz-izgara td[data-isaret="takas"] > .cz-kart::after {
-  content: "⇄";
-  position: absolute;
-  top: 0;
-  right: 0.125rem;
+/* İşaret dersin kısaltmasının yanındadır: dar kartta da adın üstüne binmez. */
+.cz-izgara td[data-isaret="takas"] > .cz-kart > span::after {
+  content: " ⇄" / "";
   font-family: var(--cz-yazi);
-  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.1;
+}
+
+.cz-izgara td[data-isaret="engel"] > .cz-kart > span::after {
+  content: " ✕" / "";
+  font-family: var(--cz-yazi);
+  font-weight: 700;
 }
 
 /* Koyu temada halka açık renktir; açık ders renginde de seçilsin diye içine ince koyu bir çizgi gelir. */

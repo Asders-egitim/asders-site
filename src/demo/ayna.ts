@@ -58,9 +58,14 @@ function haftayaYaz(kok: HTMLElement, { hafta, ogretmen, elde }: Yayin): void {
 
 /** Sahnedeki bütün yan görünümler; dönen işlev her yayında çağrılır. */
 export function aynalariBagla(kok: HTMLElement): (yayin: Yayin) => void {
+  const durumlar = [...kok.querySelectorAll("[data-ayna-durum]")];
   const izgaralar = [...kok.querySelectorAll<HTMLElement>("[data-ayna-gun]")];
   const haftalar = [...kok.querySelectorAll<HTMLElement>("[data-hafta]")];
   return (yayin) => {
+    for (const oge of durumlar) {
+      yaz(oge, yayin.diziliyor ? demoTr.uygulama.diziliyor : demoTr.uygulama.hazir);
+      oge.toggleAttribute("data-diziliyor", yayin.diziliyor);
+    }
     for (const oge of izgaralar) {
       izgarayaYaz(oge, yayin);
     }

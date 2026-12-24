@@ -11,10 +11,12 @@ export const ozellikler = {
   seoAciklama:
     "ASDers Çizelge dersleri nasıl dizer, gelmeyen öğretmenin yerine kimi önerir, Excel’den listeyi nasıl alır, hangi kâğıtları basar: hepsi bu sayfada.",
   baslik: "Özellikler",
-  giris: `Tırnak içindekiler, düğme ve sekme adlarıdır.${surumNotu()}`,
+  /** Yalnız sürüm yayımlanana kadar dolu. */
+  giris: surumNotu().trim(),
   yapmaz: "ASDers Çizelge neyi yapmaz?",
   ayrinti: "Ayrıntılar",
-  /** Görüntüsü olanlar önce ve kendi satırında; öbürleri altta iki sütun. */
+  daha: "Daha fazlası",
+  /** Görüntüsü olanlar önce ve kendi satırında; öbürleri altta tek kapalı bölümde ("Daha fazlası"). */
   gorselliler: hepsi.filter((b) => b.gorsel),
   kisalar: hepsi.filter((b) => !b.gorsel),
 };

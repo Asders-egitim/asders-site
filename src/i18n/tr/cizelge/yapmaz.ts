@@ -3,7 +3,7 @@ import type { Madde } from "./madde";
 
 /** Okulun kapsamı: tek cümle, her yerde aynı (site.config.json `kapsam` da bu cümleyle biter; testli). */
 export const okulKapsami =
-  "Seçmeli ders, grup bölme ve nöbet listesi gerekmiyorsa okullar da kullanabilir.";
+  "Seçmeli ders, sınıfı bölme ve nöbet listesi gerekmiyorsa okullar da kullanabilir.";
 
 /** Ürün ana sayfasındaki tek cümle; yanında Yardım'ın "uyar mı" bölümüne bağlantı durur. */
 export const yapmazKisa = "Seçmeli ders, sınıfı bölme ve nöbet listesi yoktur.";

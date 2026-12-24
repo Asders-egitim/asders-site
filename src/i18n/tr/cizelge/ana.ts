@@ -9,7 +9,8 @@ export const ana = {
     "ASDers Çizelge; kurs, dershane ve etüt merkezinin ders programını dizer. Bir öğretmeni aynı saatte iki sınıfa koymaz. 7 gün deneyin, hesap gerekmez.",
   ilkEkran: {
     baslik: "Dershane ve kurs programını Çizelge dizsin.",
-    alt: "Kimse aynı saatte iki sınıfa konmaz.",
+    /** İlk düğmenin altında: deneme ve ücret baştan görünür. */
+    deneme: "7 gün deneyin; sonrası ücretli lisans.",
   },
   adimlar: {
     baslik: "Üç adımda program",
@@ -22,7 +23,8 @@ export const ana = {
       {
         ad: "hafta",
         baslik: "Dizdirin",
-        metin: "“Programı diz” düğmesine basın; hafta kurallarınıza göre dizilsin.",
+        metin:
+          "“Programı diz” düğmesine basın; hafta kurallarınıza göre dizilsin. Hiçbir öğretmen aynı saatte iki sınıfa yazılmaz.",
       },
       {
         ad: "kagit-telefon",
@@ -51,7 +53,7 @@ export const ana = {
   sorular: {
     baslik: "Sorular",
     /** Yardım'daki dört sorunun kimliği; metin oradan okunur. */
-    sirayla: ["okul", "hepsi-yerlesir-mi", "deneme", "fiyat"],
+    sirayla: ["ogretmen-degisti", "hepsi-yerlesir-mi", "deneme", "fiyat"],
     hepsi: "Bütün sorular",
     yapmaz: yapmazKisa,
     uyar: "Size uyar mı?",

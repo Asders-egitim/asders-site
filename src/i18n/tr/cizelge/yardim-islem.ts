@@ -47,9 +47,11 @@ export const dizme: YardimBolumu = {
     },
     {
       kimlik: "ogretmen-degisti",
-      soru: "Bir öğretmen ayrıldı ya da günü değişti, baştan mı dizeceğim?",
+      soru: "Öğretmenin günü değişti, baştan mı dizeceğim?",
+      ara: "öğretmen ayrıldı değişti gitti yeni öğretmen geldi günü değişti baştan",
       yanit: [
-        "Hayır. Dersi yeni öğretmene aktarın: ona uyan saatler yerinde kalır, uymayanlar dizilmeyen derslere döner. Yalnız gün değiştiyse “Müsaitlik” tablosunda yeni kapalı saatleri işaretleyip “Başka saate diz” düğmesine basın: Çizelge yalnız o saatlerde kalan dersleri açık ve boş saatlere taşır. Sabit dersler, elle koyduklarınız da, yerinde kalır.",
+        "Hayır. “Müsaitlik” tablosunda yeni kapalı saatleri işaretleyip “Başka saate diz” düğmesine basın: Çizelge yalnız o saatlerde kalan dersleri açık ve boş saatlere taşır. Sabit dersler, elle koyduklarınız da, yerinde kalır.",
+        "Öğretmen ayrıldıysa dersi yeni öğretmene aktarın: ona uyan saatler yerinde kalır, uymayanlar dizilmeyen derslere döner.",
       ],
       baglanti: {
         ad: "Öğretmen değişince ders programı nasıl düzeltilir?",
@@ -204,7 +206,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "deneme",
       soru: "Deneme nasıl işliyor?",
       yanit: [
-        "Kendi bilgilerinizi girdiğiniz ya da dosyadan aldığınız ilk günden başlayarak 7 gün boyunca her şeyi kullanabilirsiniz. Açıp gezmek ve örneği incelemek süreyi başlatmaz. Hesap açmanız, kart bilgisi vermeniz gerekmez.",
+        "Kendi bilgilerinizi girdiğiniz ya da dosyadan aldığınız ilk günden başlayarak 7 gün boyunca her şeyi kullanabilirsiniz. Açıp gezmek süreyi başlatmaz. “Örnek okula bak” süreyi başlatmaz; “Örnek okulu yükle” başlatır. Hesap açmanız, kart bilgisi vermeniz gerekmez.",
         sureBitince,
       ],
       baglanti: { ad: "Süre bitince ne olur?", yol: "cizelge/lisans/#sure-bitince" },
@@ -237,6 +239,14 @@ export const lisansVeOdeme: YardimBolumu = {
       yanit: [
         "Lisansın kaç bilgisayarı kapsadığını fiyatla birlikte söylüyoruz. Evdeki bilgisayarda da kullanacaksanız lisans isterken yazın. Dosya her bilgisayara ve her tarayıcıya ayrı yüklenir.",
       ],
+    },
+    {
+      kimlik: "kim-yapiyor",
+      soru: "ASDers Çizelge’yi kim yapıyor?",
+      yanit: [
+        "Bir öğretmen ve idareci ile yazılımcı oğlu. Adem Semiz ders programı işini bilir, Alparslan Semiz ASDers Çizelge’yi buna göre geliştirir. Yazarsanız mesajınızı Alparslan Semiz yanıtlar.",
+      ],
+      ara: "kimsiniz geliştirici firma şirket kurucu",
     },
     {
       kimlik: "asders-birakirsa",

@@ -89,7 +89,7 @@ Taşınacak dersler haftanın büyük bölümünü bulduysa ya da aynı anda bir
 
 Veliye dersin yeni saatini bildirmek için “Gönder”de sınıfın “PDF” düğmesine basar, dosyayı siz gönderirsiniz.
 
-- Yardım: [Bir öğretmen ayrıldı ya da günü değişti, baştan mı dizeceğim?](/tr/cizelge/yardim/#ogretmen-degisti)
+- Yardım: [Öğretmenin günü değişti, baştan mı dizeceğim?](/tr/cizelge/yardim/#ogretmen-degisti)
 - Özellikler: [Gelmeyenin dersine kim girecek](/tr/cizelge/ozellikler/#bugun)
 - Yazı: [Dershane ders programı nasıl hazırlanır](/tr/rehber/dershane-ders-programi-hazirlama/)
 - Yazı: [Program kâğıdı: kime ne verilir, nereye ne asılır](/tr/rehber/program-kagidi-nereye-asilir/)

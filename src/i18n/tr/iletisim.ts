@@ -32,6 +32,20 @@ export const iletisim = {
       tahta: "Kademeyi yazın; tahta için kaç tahtanız olduğunu da ekleyin.",
     },
   },
+  // Hazırlanan ürünler için söz ve tarih yok (iki hâlde de).
+  hazirlanan: {
+    baslik: "Öbür ürünler ne zaman çıkacak?",
+    metin:
+      "Akıllı tahta uygulaması ve soru üretim atölyesi için ayrıntı ve tarih henüz vermiyoruz. Böyle bir ihtiyacınız varsa yazın.",
+  },
+  // Yalnız ürün kapalıyken: ürünün sayfaları açılana kadar kısa bilgi.
+  acilinca: {
+    baslik: "ASDers Çizelge nasıl olacak?",
+    metin: [
+      "Henüz yayında değil. Bilgisayarda çalışır: Windows’a kurulur ya da Chrome, Edge gibi bir tarayıcıda açılır. Telefonun tarayıcısında da açılır, ama küçük ekran için tasarlanmadı.",
+      "Açıldığında 7 gün deneyebilirsiniz; süre kendi bilgilerinizi girdiğiniz ilk gün başlar. Hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.",
+    ],
+  },
   // Gizlilik kartı; cümlelerin tamamı Gizlilik sayfasındadır.
   nereyeBag: "Gizlilik sayfasını okuyun",
   // Betik kapalıyken form yoktur: e-postaya ne yazılacağı ve konusu yazılı bağlantı.

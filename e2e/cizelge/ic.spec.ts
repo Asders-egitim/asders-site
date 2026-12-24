@@ -292,14 +292,12 @@ test("iç sayfalarda sayfa başı ve metin ana sayfanın sol kenarından başlar
     "/tr/gizlilik/",
   ]) {
     await page.goto(yol);
+    // Rehber yazısı ortadaki okuma sütunundadır (kendi testi var).
+    if (yol.startsWith("/tr/rehber/") && yol !== "/tr/rehber/") continue;
     expect(await solKenar("main h1"), `${yol} başlık`).toBe(ana);
     const metin = page.locator(".as-akis");
     if ((await metin.count()) > 0) {
-      // Rehber yazısında "Kısaca" ve çağrı sağdaki sütundadır.
-      expect(
-        await solKenar(".as-akis :is(h2, p):not(.ic-makale > :not(.ic-yazi) *):visible"),
-        yol,
-      ).toBe(ana);
+      expect(await solKenar(".as-akis :is(h2, p):visible"), yol).toBe(ana);
     }
   }
 });
@@ -321,7 +319,7 @@ test("konu listesi ve içindekiler başlığın sağında, sayfanın sağ kenar�
   await expect(page.locator(".as-icindekiler")).toHaveCount(0);
 });
 
-test("Özellikler: her başlıkta en çok iki cümle görünür, ayrıntısı kapalı kutuda", async ({
+test("Özellikler: görüntülü yedi başlık, en çok iki cümle ve kapalı kutu; öbür on konu tek kapalı bölümde", async ({
   page,
 }) => {
   await page.goto("/tr/cizelge/ozellikler/");
@@ -331,43 +329,23 @@ test("Özellikler: her başlıkta en çok iki cümle görünür, ayrıntısı ka
       const soz = p.map((e) => e.textContent ?? "").join(" ");
       return {
         p: p.length,
+        goruntu: x.querySelectorAll(".ekran").length,
         cumle: soz.split(/[.?!](?:\s|$)/).filter((c) => c.trim()).length,
         kutu: x.querySelectorAll("details:not([open])").length,
       };
     }),
   );
-  expect(bolumler).toHaveLength(17);
+  expect(bolumler).toHaveLength(7);
   for (const b of bolumler) {
-    expect(b).toMatchObject({ p: 1, kutu: 1 });
+    expect(b).toMatchObject({ p: 1, goruntu: 1, kutu: 1 });
     expect(b.cumle).toBeLessThanOrEqual(2);
   }
-});
-
-test("rehber yazısı: metin tek sütun ve kaynak sırasında; yan sütun 1024 px'ten itibaren sağda", async ({
-  page,
-}) => {
-  await page.goto(SAYFALAR[5] ?? "");
-  for (const [en, yer] of [
-    [1920, "yan"],
-    [1366, "yan"],
-    [1024, "yan"],
-    [820, "dar"],
-  ] as const) {
-    await page.setViewportSize({ width: en, height: 900 });
-    const ustler = await page
-      .locator(".ic-yazi :is(p, li, h2)")
-      .evaluateAll((o) => o.map((x) => x.getBoundingClientRect().top));
-    // Okuma sırası: hiçbir öge kendinden öncekinin üstünde başlamaz (başlık yanındaki metinle aynı satırda olabilir).
-    for (const [i, ust] of ustler.entries()) {
-      expect(ust, `${en} ${i}`).toBeGreaterThanOrEqual((ustler[i - 1] ?? ust) - 1);
-    }
-    const [yazi, yan] = [
-      await page.locator(".ic-yazi").boundingBox(),
-      await page.locator(`.ic-makale__${yer}`).boundingBox(),
-    ];
-    if (yer === "yan") expect(yan?.x ?? 0).toBeGreaterThan((yazi?.x ?? 0) + (yazi?.width ?? 0));
-    else expect(yan?.y ?? 0).toBeGreaterThan((yazi?.y ?? 0) + (yazi?.height ?? 0));
-  }
+  const daha = page.locator(".ozellikler__daha");
+  await expect(daha.locator("> summary")).toHaveText("Daha fazlası");
+  await expect(daha).not.toHaveAttribute("open", "");
+  await expect(daha.locator(".konular > details")).toHaveCount(10);
+  await daha.locator("> summary").click();
+  await expect(daha.getByRole("heading", { name: "“Excel’den al”" })).toBeVisible();
 });
 
 const YAZILAR = [
@@ -377,52 +355,31 @@ const YAZILAR = [
   "ogretmenden-gelemedigi-saatleri-isteme",
 ];
 
-for (const [en, boy, yapisir] of [
-  [1920, 1080, true],
-  [1536, 864, true],
-  [1366, 768, true],
-  [1366, 560, false],
-  // 1366 ekranda %175 büyütme.
-  [780, 439, false],
-] as const) {
-  test(`${en}×${boy}: rehberde yan sütun ${yapisir ? "yazıyla iner, pencereye sığar, hiçbir şeyi örtmez" : "yapışmaz"}`, async ({
+for (const en of [1920, 1366, 1024, 820]) {
+  test(`${en}: rehber yazısı ortada tek sütun: başlık, yazar, içindekiler ve metin aynı kenarda, en çok 40rem`, async ({
     page,
   }) => {
-    await page.setViewportSize({ width: en, height: boy });
+    await page.setViewportSize({ width: en, height: 900 });
     for (const yazi of YAZILAR) {
       await page.goto(`/tr/rehber/${yazi}/`);
       await page.evaluate(() => document.fonts.ready);
-      const yan = page.locator(".ic-makale__yan");
-      await expect(yan, yazi).toHaveCSS("position", yapisir ? "sticky" : "static");
-      if (!yapisir) continue;
-      const olc = (kaydir: number) =>
-        page.evaluate((y) => {
-          window.scrollTo({ top: y, behavior: "instant" });
-          const kutu = (s: string) => document.querySelector(s)?.getBoundingClientRect() as DOMRect;
-          const [a, m, o] = [".ic-makale__yan", ".ic-makale__metin", ".ic-obur"].map(kutu);
-          return {
-            ust: a?.top ?? 0,
-            alt: a?.bottom ?? 0,
-            metinden: (a?.left ?? 0) - (m?.right ?? 0),
-            obur: (o?.top ?? 0) - (a?.bottom ?? 0),
-          };
-        }, kaydir);
-      const orta = await olc(1800);
-      expect(orta.ust, yazi).toBeGreaterThanOrEqual(0);
-      expect(orta.alt, yazi).toBeLessThanOrEqual(boy);
-      for (const y of [0, 1800, 99_999]) {
-        const { metinden, obur } = await olc(y);
-        expect(metinden, `${yazi} ${y}`).toBeGreaterThan(0);
-        expect(obur, `${yazi} ${y}`).toBeGreaterThan(0);
+      const kutular = await page
+        .locator(".yazi h1, .yazi time, .yazi .as-icindekiler, .ic-yazi, .ic-makale__son")
+        .evaluateAll((o) =>
+          o.map((x) => {
+            const { left, right, top } = x.getBoundingClientRect();
+            return { left, right, top };
+          }),
+        );
+      expect(kutular, yazi).toHaveLength(5);
+      for (const [i, k] of kutular.entries()) {
+        expect(k.left, yazi).toBeCloseTo(kutular[0]?.left ?? 0, 0);
+        expect(k.right - k.left, yazi).toBeLessThanOrEqual(641);
+        // Alt alta: hiçbiri öbürünün yanında değildir.
+        if (i > 0) expect(k.top, yazi).toBeGreaterThan(kutular[i - 1]?.top ?? 0);
       }
-      // Bölüm başlığı metnin üstünde, aynı sol kenarda.
-      const farklar = await page.locator(".ic-yazi__bolum").evaluateAll((b) =>
-        b.map((x) => {
-          const [h, d] = [...x.children].map((c) => c.getBoundingClientRect());
-          return [(h?.left ?? 0) - (d?.left ?? 1), (d?.top ?? 0) >= (h?.bottom ?? 1)];
-        }),
-      );
-      for (const fark of farklar) expect(fark, yazi).toEqual([0, true]);
+      const metin = kutular[3];
+      expect(((metin?.left ?? 0) + (metin?.right ?? 0)) / 2, yazi).toBeCloseTo(en / 2, -1);
     }
   });
 }
@@ -468,11 +425,11 @@ test.describe("betik kapalı rehber", () => {
   });
 });
 
-test("Özellikler 1366'da en çok 5.500 px", async ({ page }) => {
+test("Özellikler 1366'da en çok 3.900 px", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/tr/cizelge/ozellikler/");
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
-    5500,
+    3900,
   );
 });
 

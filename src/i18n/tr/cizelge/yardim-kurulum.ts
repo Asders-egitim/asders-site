@@ -50,7 +50,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "telefon",
       soru: "Telefonda çalışır mı?",
       yanit: [
-        "Çizelge telefon için yapılmadı, telefon uygulaması da yok. Programı bilgisayarda hazırlarsınız. Öğretmenler kendi programlarını telefonda PDF olarak açar.",
+        "Telefonun tarayıcısında açılır, ama küçük ekran için tasarlanmadı; ayrı bir telefon uygulaması yoktur. Programı bilgisayarda hazırlarsınız. Öğretmenler kendi programlarını telefonda PDF olarak açar.",
       ],
     },
     {
@@ -87,8 +87,11 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "windows-uyarisi",
       soru: "Windows “bilgisayarınızı korudu” diyor, ne yapayım?",
       yanit: [
-        surumeGore("", "Kurulum dosyaları henüz yayında değil. ") +
-          "Dosyayı bizim İndir sayfamızdan aldıysanız “Daha fazla bilgi” yazısına, sonra “Yine de çalıştır” düğmesine basın. Uyarı çıkar, çünkü dosyamızda Windows’un tanıdığı bir imza (dosyayı kimin yaptığını gösteren onay) henüz yok. Emin değilseniz kurmayın, Çizelge’yi tarayıcıda açın.",
+        surumeGore(
+          "Dosyayı bizim İndir sayfamızdan aldıysanız",
+          "Kurulum dosyaları henüz yayında değil. Yayımlandığında, bizim İndir sayfamızdan aldığınız dosyada",
+        ) +
+          " “Daha fazla bilgi” yazısına, sonra “Yine de çalıştır” düğmesine basın. Uyarı çıkar, çünkü dosyamızda Windows’un tanıdığı bir imza (dosyayı kimin yaptığını gösteren onay) henüz yok. Emin değilseniz kurmayın, Çizelge’yi tarayıcıda açın.",
       ],
       baglanti: { ad: "Windows’a kurma", yol: "cizelge/indir/#windows" },
       ara: "virüs zararlı güvenli mi güvenlik uyarısı",

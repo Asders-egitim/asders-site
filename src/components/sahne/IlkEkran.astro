@@ -1,11 +1,12 @@
 ---
-// İlk ekran, iki ana sayfada da aynı: tek başlık, tek cümle, cihaz sahnesi, altında tek eylem (yuva). Okuma sırası her
+// İlk ekran, iki ana sayfada da aynı: tek başlık (altında en çok bir cümle), cihaz sahnesi, altında tek eylem (yuva). Okuma sırası her
 // genişlikte budur.
 import Sahne from "./Sahne.astro";
 
 interface Props {
   baslik: string;
-  alt: string;
+  /** Başlığın altındaki tek cümle. */
+  alt?: string;
 }
 
 const { baslik, alt } = Astro.props;
@@ -13,7 +14,7 @@ const { baslik, alt } = Astro.props;
 <section class="as-bolum ilk">
   <div class="as-sayfa ilk__soz">
     <h1>{baslik}</h1>
-    <p class="as-giris">{alt}</p>
+    {alt && <p class="as-giris">{alt}</p>}
   </div>
   <Sahne />
   <div class="as-sayfa ilk__eylem"><slot /></div>
@@ -38,10 +39,27 @@ const { baslik, alt } = Astro.props;
     text-wrap: balance;
   }
 
-  /* Geniş ekranda başlık tek satırdır: 52 px'ten başlar, sığmadığı yerde küçülür (metin 23,6 em; %10 pay: Linux yazıyı geniş dizer). */
+  /* Altında cümle olmayan başlık sahneye yapışmaz. */
+  .ilk__soz:has(> h1:only-child) {
+    padding-block-end: var(--as-bosluk-3);
+  }
+
+  /* Boylar rem'dir: okurun yazı ayarıyla büyür. Geniş ekranda başlık tek satırdır (metin 23,6 em; %9 payla sığar). */
   @media (min-width: 60rem) {
     h1 {
-      font-size: min(var(--as-boy-7), (100vw - 1rem) / 25.95);
+      font-size: 2.25rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    h1 {
+      font-size: 2.875rem;
+    }
+  }
+
+  @media (min-width: 85rem) {
+    h1 {
+      font-size: 3.25rem;
     }
   }
 
@@ -52,22 +70,24 @@ const { baslik, alt } = Astro.props;
 
   .ilk__eylem {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     margin-block-start: var(--as-bosluk-4);
   }
 
-  /* Alçak bilgisayar penceresi: düğme de ilk ekranda kalsın (styles/sahne-alcak.css). */
-  @media (min-width: 64rem) and (max-height: 53rem) {
+  /* Alçak bilgisayar penceresi: düğme de ilk ekranda kalsın (styles/sahne-olcu.css). */
+  @media (min-width: 64rem) and (max-height: 51.99rem) {
     section.ilk.as-bolum {
-      padding-block-start: var(--as-bosluk-3);
+      padding-block-start: var(--as-bosluk-2);
     }
 
     .ilk__soz {
-      margin-block-end: var(--as-bosluk-4);
+      margin-block-end: var(--as-bosluk-3);
     }
 
     .as-giris {
-      margin-block-start: 0;
+      margin-block-start: var(--as-bosluk-1);
+      font-size: var(--as-boy-3);
     }
 
     .ilk__eylem {
@@ -75,22 +95,45 @@ const { baslik, alt } = Astro.props;
     }
   }
 
+  @media (min-width: 64rem) and (max-height: 47rem) {
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    .ilk__eylem {
+      margin-block-start: var(--as-bosluk-1);
+    }
+  }
+
   @media (max-width: 43.99rem) {
     section.ilk.as-bolum {
-      padding-block: var(--as-bosluk-4) var(--as-bosluk-7);
+      padding-block: var(--as-bosluk-4) var(--as-bosluk-6);
     }
 
     .ilk__soz {
       margin-block-end: var(--as-bosluk-4);
     }
 
-    /* En çok üç satır: "ASDers Çizelge dizsin." %5 payla sığar. */
+    /* En çok üç satır: "ASDers Çizelge dizsin." %5 payla sığar. Yazı büyütülünce en uzun sözcük sığana dek büyür. */
     h1 {
-      font-size: min(var(--as-boy-7), (100vw - 2rem) / 11.7);
+      font-size: min(1.875rem, (100vw - 2rem) / 6.6);
     }
 
     .as-giris {
       font-size: var(--as-boy-3);
+    }
+  }
+
+  /* Eşikler px'tir: rem olsaydı okurun yazısı büyüdükçe telefon "daha dar" sayılır, başlık küçülürdü. */
+  @media (max-width: 383px) {
+    h1 {
+      font-size: min(max(1.5rem, (100vw - 32px) / 11.7), (100vw - 2rem) / 6.6);
+    }
+  }
+
+  @media (max-width: 351px) {
+    h1 {
+      font-size: min(1.5rem, (100vw - 2rem) / 6.6);
     }
   }
 </style>

@@ -70,10 +70,6 @@ function bosSozu({ ogretmen }: Ders, neden: BosNeden | null): string {
   }
 }
 
-/** Satırdaki sarı işaretler ne demek: "HK, ⇄: yer değişir". */
-const isaretEki = (harfler: readonly string[]): string =>
-  harfler.length > 0 ? ` · ${harfler.slice(0, 2).join(", ")}: yer değişir` : "";
-
 /** En çok üç saat adıyla: "Çar 3, Per 5, Per 6…". */
 const saatListesi = (yerler: readonly Yer[]): string =>
   `${yerler
@@ -92,17 +88,19 @@ export const uygulama = {
   sekmeler: ["Program", "Bugün", "Öğretmenler", "Sınıflar", "Yazdır ve gönder", "Okul"],
   sinif: "Sınıf",
   diz: "Programı diz",
-  dizilmedi: (saat: number): string => `${saat} ders saati dizilmedi`,
+  diziliyor: "Diziliyor…",
   hazir: "Program hazır",
+  bastanDizildi: "Hafta baştan dizildi.",
   vazgec: "Vazgeç",
   /** Klavyeyle alınca. */
   alindi: (ders: Ders): string =>
     `${kodluAd(ders)}${ders.yer ? ` (${dersYeri(ders.yer)})` : ""} alındı. ${KLAVYE_YOLU}`,
-  yesil: (kip: Kip, yerler: readonly Yer[]): string =>
-    `Yeşil saate ${kip === "dokunma" ? "dokunun" : "basın"}: ${saatListesi(yerler)}`,
+  /** Uygulama saatleri sayar ve sarı işaretleri baş harfle açıklar; sahne yalnız ne yapılacağını söyler (ADR 0009). */
+  yesil: (kip: Kip): string => `Yeşil saate ${kip === "dokunma" ? "dokunun" : "basın"}`,
   otekiGunler: (yerler: readonly Yer[]): string => `Uygun: ${saatListesi(yerler)}`,
   yerYok: bosSozu,
-  isaretEki,
+  /** Görünen günlerde yer değiştirecek ders varsa. */
+  takasEki: "⇄ işaretli dersle yer değişir.",
   birakilabilir: "Buraya bırakılabilir.",
   satirDisi: (sinif: string): string => `Bu ders yalnız ${sinif} satırına bırakılır.`,
   ret: ({ neden, gecemeyen }: Ret): string =>

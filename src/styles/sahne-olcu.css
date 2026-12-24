@@ -1,0 +1,158 @@
+/* Sahnenin pencereye göre ölçüleri; yerleri sahne.css kurar. Ölçüler ilk ekranın (.ilk) üstündedir: düğmenin yeri de
+   onları okur (sahne-alt.css). Kural: başlık, sahne, söz ve düğme bilgisayarda birlikte ilk ekrana sığar. */
+.ilk {
+  /* Öndeki ekranın eni, ayağıyla boyu, ızgaranın satırı. */
+  --ekran-en: 45rem;
+  --on-en: var(--ekran-en);
+  --on-boy: 33rem;
+  --satir: 4.25rem;
+  /* Yandaki cihazlar: tablet ekranın eninin üçte birinden geniştir; içlerindeki yazı 8 pikselin altına inmez. */
+  --tablet-en: max(17.75rem, 0.35 * var(--ekran-en));
+  --telefon-en: 10.75rem;
+  /* Yan cihazların tabanı ekranınkinden bu kadar aşağıdadır. */
+  --sarkma: 5.5rem;
+  /* Söz ve düğme satırlarının boyu; öne gelen telefon onları da kaplar. */
+  --alt-boy: 7.75rem;
+  --tablet-on-en: 46rem;
+  --telefon-on-en: 20rem;
+  --telefon-satir: 3.25rem;
+}
+
+@media (min-width: 64rem) {
+  .ilk {
+    --ekran-en: 43.75rem;
+    --telefon-on-en: calc((var(--on-boy) + var(--alt-boy)) * 0.5);
+  }
+}
+
+@media (min-width: 80rem) {
+  .ilk {
+    --ekran-en: 52rem;
+  }
+}
+
+@media (min-width: 85rem) {
+  .ilk {
+    --ekran-en: 56rem;
+  }
+}
+
+@media (min-width: 90rem) and (min-height: 52rem) {
+  .ilk {
+    --ekran-en: 60rem;
+    --on-boy: 33.5rem;
+    --satir: 4.5rem;
+    --tablet-en: calc(0.36 * var(--ekran-en));
+    --telefon-en: 12rem;
+    --sarkma: 6rem;
+    --alt-boy: 8.5rem;
+  }
+}
+
+@media (min-width: 110rem) and (min-height: 60rem) {
+  .ilk {
+    --ekran-en: 74rem;
+    --on-boy: 41.5rem;
+    --satir: 6rem;
+    --tablet-on-en: 56rem;
+    --telefon-en: 14.5rem;
+    --sarkma: 6.5rem;
+    --telefon-satir: 4.25rem;
+  }
+}
+
+/* Alçak bilgisayar penceresi (1366×768, 1280×720): yazı küçülmez, satırlar ve ayak kısalır. */
+@media (min-width: 64rem) and (max-height: 51.99rem) {
+  .ilk {
+    --on-boy: 28rem;
+    --satir: 3.25rem;
+    --sarkma: 5.875rem;
+    --alt-boy: 7.5rem;
+    --telefon-satir: 2.875rem;
+  }
+
+  .sahne {
+    --ayak: 1.25rem;
+  }
+
+  .sahne .cz-ust {
+    min-height: 2.5rem;
+  }
+
+  /* Uzun sınıf adı iki satırdır; dersliği üçüncüye sığmaz. */
+  .sahne .cz-derslik {
+    display: none;
+  }
+
+  /* Başlıkta saat yazmaz, öğretmenin haftası sıkışır. */
+  .sahne[data-onde="telefon"] {
+    & .cz-ust {
+      min-height: 2rem;
+    }
+
+    & .cz-cubuk {
+      min-height: 2.75rem;
+    }
+
+    & .cz-zil {
+      display: none;
+    }
+
+    & .cz-izgara thead tr > :is(th, td) {
+      height: 1.5rem;
+    }
+
+    /* Baş tek satıra iner; branş derslerin kartında da yazar. */
+    & .cz-kisi .kisi {
+      gap: 0.0625em;
+      padding: 0.125em 0.375em;
+    }
+
+    & .cz-kisi .kisi-brans {
+      display: none;
+    }
+
+    & .cz-kisi .kisi-bas {
+      padding-block-end: 0;
+    }
+
+    & .cz-kisi .kisi-kod {
+      grid-row: auto;
+      height: 1.625em;
+    }
+
+    & .cz-kisi .kisi-dersler {
+      min-height: 1.25em;
+    }
+
+    & .cz-kisi .kisi-dersler > span {
+      padding: 0 0.25em;
+    }
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 47rem) {
+  .ilk {
+    --on-boy: 26rem;
+    --satir: 2.9375rem;
+    --sarkma: 5.5rem;
+    --alt-boy: 7.25rem;
+    --telefon-on-en: calc((var(--on-boy) + var(--alt-boy)) * 0.515);
+    --telefon-satir: 2.75rem;
+  }
+
+  .sahne {
+    --kasa: 0.625rem;
+    --cene: 0.5rem;
+  }
+
+  .sahne .cz-ust {
+    min-height: 2.25rem;
+  }
+}
+
+@media (min-width: 44rem) {
+  .sahne[data-onde="tablet"] {
+    --cz-satir: calc(var(--satir) - 0.125rem);
+  }
+}

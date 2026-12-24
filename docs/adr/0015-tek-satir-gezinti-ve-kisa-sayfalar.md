@@ -23,10 +23,14 @@ sadeleşti; ürün sayfalarında iki gezinti satırı, 723 sözcüklük ana sayf
 
 - **Ürün ana sayfası beş bölümdür:** sahne, üç adım, öğretmen gelmediyse, üç kâğıt, sorular. Çerçeve dışı en çok 260
   sözcük; bölüm başına tek fikir.
-- **Özellikler:** başlık başına bir görüntü ve en çok iki cümle; gerisi kapalı "Ayrıntılar" kutusundadır. En çok 700
-  görünen sözcük, 1366 px'te 5.500 px.
+- **Özellikler:** görüntülü yedi başlık, her birinde en çok iki cümle ve kapalı "Ayrıntılar"; görüntüsüz on konu tek
+  kapalı bölümdedir ("Daha fazlası"). En çok 250 görünen sözcük, 1366 px'te 3.900 px, 390 px'te 6.500 px.
 - **Yardım, İndir, Lisans, Yenilikler tek kalıptır:** solda başlık, söz ve tek eylem; sağda kapalı konular
   (`components/cizelge/ic/Konu.astro`). "Bu sayfada" listesi bu sayfalarda yoktur: konu listesi odur.
+- **Rehber yazısı** ortada tek sütundur (en çok 40rem): başlık, yazar, "Kısaca", "Bu sayfada", yazı, çağrı.
+- **İletişim:** form ve e-posta görünür; ne yazılacağı ve mesajın nereye gittiği kapalı kutulardadır.
+- **İki çerçeve vardır:** uygulama ekranı ve kâğıt (PDF de kâğıttır). Üç adımın görüntüleri kesiksiz, okunur bir parçadır
+  ve "Büyüt" ile açılır.
 - Kalkan metin silinmez, doğru alt sayfaya taşınır (`tests/seo/cizelge.test.ts` yeni yerlerini sınar). Kapalı metin
   DOM'dadır: sayfa içi arama bulur, çapası açar, yazdırırken açılır.
 - Üç eş parçalı bölümler 4 | 4 | 4 ızgarasındadır (`uc-es`); söz ve görüntü 5 | 7'dir.

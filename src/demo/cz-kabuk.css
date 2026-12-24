@@ -154,11 +154,11 @@
 }
 
 /* ------------------------------------------------ şerit */
-/* Telefonda durum sözü üst sırada, düğmeler altında tek sıradadır (yazı yüzü geç gelse de sarmaz); geniş ekranda hepsi
-   tek sıra. */
+/* Telefonda durum sözü ve "Geri al" üst sırada, gün okları ve "Programı diz" alt sıradadır; okur yazıyı büyütünce düğmeler sarar,
+   kesilmez. Geniş ekranda hepsi tek sıra. */
 .cz-serit {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem;
   padding: 0.25rem 0.375rem;
@@ -183,9 +183,8 @@
 
 /* "Vazgeç", "Programı diz"in yerini alır: aynı ende, yanındaki düğmeler kaymaz. */
 .cz :is(.cz-ana, .cz-vazgec) {
-  justify-self: center;
+  flex: 1 1 6.25rem;
   max-width: 100%;
-  min-width: min(8.375rem, 100%);
   white-space: normal;
 }
 
@@ -200,29 +199,28 @@
   background: var(--cz-accent-bg);
 }
 
-/* En dar telefonda düğmeler ve sekmeler sığsın. */
-@container cz (max-width: 21.24rem) {
-  .cz-sekmeler li {
-    padding-inline: 0.5rem;
+@container cz (max-width: 17rem) {
+  .cz-sekmeler li:nth-child(n + 3) {
+    display: none;
   }
+}
 
+/* En dar telefonda sekmeler ve düğme sığsın. */
+@container cz (max-width: 21.24rem) {
   .cz-ana > svg {
     display: none;
   }
 
   .cz :is(.cz-ana, .cz-vazgec) {
-    min-width: min(5.75rem, 100%);
     padding-inline: 0.25rem;
-    font-family: var(--cz-yazi-dar);
   }
 
   .cz-gunler > b {
-    min-width: 1.75rem;
+    min-width: 2.25rem;
   }
 
-  .cz-serit {
-    gap: 0.125rem;
-    padding-inline: 0.125rem;
+  .cz-sekmeler li {
+    padding-inline: 0.4375rem;
   }
 }
 
@@ -242,7 +240,7 @@
   }
 
   .cz-serit {
-    display: flex;
+    flex-wrap: nowrap;
     gap: 0.5rem;
     padding: 0.375rem var(--cz-kenar);
   }
@@ -256,6 +254,7 @@
   }
 
   .cz :is(.cz-ana, .cz-vazgec) {
+    flex: none;
     max-width: none;
     min-width: 8.75rem;
     white-space: nowrap;

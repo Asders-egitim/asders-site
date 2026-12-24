@@ -11,12 +11,13 @@ const TUR: Record<string, string> = {
   carsaf: "kagit",
   "kagit-sinif": "kagit",
   "kagit-ogretmen": "kagit",
+  "kagit-telefon": "kagit",
 };
 const surum = JSON.parse(readFileSync("src/veri/surum.json", "utf8")) as { surum: string };
 
 /** Görünen her görüntünün çizildiği ölçek: seçilen kaynağın doğal boyuna (2x çekimin yarısı) oranı. Kırpılan görüntüde
  * (`object-fit`) kutunun değil resmin ölçeğidir. */
-function oranlar(page: Page, secici = ":is(.ekran .as-aygit, .ekran-resmi)") {
+function oranlar(page: Page, secici = ".ekran .as-aygit") {
   return page.locator(`main ${secici} img`).evaluateAll((g) =>
     g
       .map((x) => x as HTMLImageElement)
@@ -113,7 +114,7 @@ test("ana sayfada bir iri görüntü, üç adım görüntüsü ve üç eş kâğ
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto(ANA);
-  await expect(page.locator("main .ekran:not(.ekran--kucuk):visible")).toHaveCount(1);
+  await expect(page.locator("main .ekran:not(.ekran--kucuk, .ekran--adim):visible")).toHaveCount(1);
   // Büyüt, kutunun en sonundadır.
   const sira = await page.locator("main .ekran").evaluateAll((e) =>
     e.map((x) => {
@@ -130,7 +131,7 @@ test("ana sayfada bir iri görüntü, üç adım görüntüsü ve üç eş kâğ
         return { en: Math.round(k.width), sol: Math.round(k.left), ust: Math.round(k.top) };
       }),
     );
-  const adimlar = await kutular(".ana-adimlar .ekran-resmi");
+  const adimlar = await kutular(".ana-adimlar .as-aygit");
   const kagitlar = await kutular(".ana-kagitlar .as-aygit");
   for (const uclu of [adimlar, kagitlar]) {
     expect(uclu).toHaveLength(3);
@@ -138,7 +139,25 @@ test("ana sayfada bir iri görüntü, üç adım görüntüsü ve üç eş kâğ
     expect(new Set(uclu.map((k) => k.ust)).size).toBe(1);
   }
   expect(kagitlar.map((k) => k.sol)).toEqual(adimlar.map((k) => k.sol));
-  await expect(page.locator(".ekran-resmi img:visible")).toHaveCount(3);
+  // Adım görüntüleri kesiksizdir: resmin bütünü kutusundadır, yazısı doğal boyuna yakındır; üçü de büyür.
+  const resimler = await page.locator(".ana-adimlar .as-aygit img:visible").evaluateAll((g) =>
+    g.map((x) => {
+      const img = x as HTMLImageElement;
+      const [en, boy] = [Number(img.getAttribute("width")), Number(img.getAttribute("height"))];
+      return {
+        sapma: Math.abs(img.clientWidth / img.clientHeight - en / boy),
+        olcek: img.clientWidth / en,
+        sigdirma: getComputedStyle(img).objectFit,
+      };
+    }),
+  );
+  expect(resimler).toHaveLength(3);
+  for (const r of resimler) {
+    expect(r.sapma).toBeLessThan(0.01);
+    expect(r.olcek).toBeGreaterThanOrEqual(0.9);
+    expect(r.sigdirma).toBe("fill");
+  }
+  await expect(page.locator(".ana-adimlar .as-buyut > a")).toHaveCount(3);
 });
 
 test("Büyüt'ün adı kısa; görüntü bağlantının dışında, ona basmak da açar", async ({ page }) => {

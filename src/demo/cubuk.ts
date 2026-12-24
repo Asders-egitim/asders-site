@@ -1,7 +1,6 @@
 // Şeritteki durum yeri uygulamadaki gibidir ve yalnız gösterir; ekran okuyucuya tek canlı bölge (`data-durum`)
 // konuşur.
 import { demoTr } from "../i18n/tr/cizelge/demo";
-import { BLOK } from "./cekirdek/veri";
 import { parca, type Sahne, yaz } from "./sahne";
 
 /** `eksik` ve `hazir` duran programın durumudur (yalnız nokta); öbürleri ders eldeyken zemini boyar. */
@@ -16,14 +15,15 @@ const { uygulama } = demoTr;
 
 export function cubukYaz(sahne: Sahne, metin: string, ton: Ton): void {
   const cubuk = parca(sahne, "cubuk");
+  sahne.ekran.removeAttribute("data-bildirim");
   cubuk.dataset.tur = ton;
   cubuk.toggleAttribute("data-uzun", metin.length > UZUN);
   yaz(parca(sahne, "cubuk-metni"), metin);
 }
 
 /** Ders elde değilken şeritte birkaç saniye duran söz; araya yeni bir iş girerse şerit zaten yenilenir. */
-export function gecerkenYaz(sahne: Sahne, metin: string): void {
-  cubukYaz(sahne, metin, "engel");
+export function gecerkenYaz(sahne: Sahne, metin: string, ton: Ton = "engel"): void {
+  cubukYaz(sahne, metin, ton);
   window.clearTimeout(sahne.sozSayaci);
   sahne.sozSayaci = window.setTimeout(() => {
     if (!sahne.tutulan) {
@@ -32,13 +32,19 @@ export function gecerkenYaz(sahne: Sahne, metin: string): void {
   }, SOZ_MS);
 }
 
+/** Dizme elle taşınan dersi geri aldı: uygulamanın bildirimi, yanında "Geri al". */
+export function dizildiBildir(sahne: Sahne): void {
+  gecerkenYaz(sahne, uygulama.bastanDizildi, "hazir");
+  sahne.ekran.setAttribute("data-bildirim", "");
+}
+
 /** Ders eldeyken "Programı diz"in yerini "Vazgeç" alır; duran programın sözü noktasıyla yazar. */
 export function cubuguTazele(sahne: Sahne): void {
   const elde = sahne.tutulan !== null;
   parca(sahne, "vazgec").hidden = !elde;
   parca(sahne, "diz").hidden = elde;
   if (sahne.diziliyor) {
-    cubukYaz(sahne, uygulama.dizilmedi(sahne.gecmis.simdi.dersler.length * BLOK), "eksik");
+    cubukYaz(sahne, uygulama.diziliyor, "eksik");
   } else if (!elde) {
     cubukYaz(sahne, uygulama.hazir, "hazir");
   }

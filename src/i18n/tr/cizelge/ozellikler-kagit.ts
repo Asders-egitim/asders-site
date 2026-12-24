@@ -211,7 +211,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Renk dışında",
-        "Ders kutularında ad ya da kısaltma yazar; kapalı saatler taramayla da ayırt edilir.",
+        "Bilgiyi yalnız renkle anlatmamaya çalışırız: ders kutularında ad ya da kısaltma yazar, kapalı saatler taramayla da ayırt edilir.",
       ],
     ],
     ayrintilar: [
@@ -240,7 +240,10 @@ export const kagitBolumleri: readonly Bolum[] = [
     baslik: "Kaç öğretmene kadar?",
     ozet: "Konmuş bir sınır yok. En büyük denememizde 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi dizildi.",
     maddeler: [
-      ["“Örnek okulu yükle” ile gelen okul", "25 öğretmen, 20 sınıf, haftada 433 ders saati."],
+      [
+        "“Örnek okulu yükle” ile gelen okul",
+        "25 öğretmen, 20 sınıf, haftada 433 ders saati. Bu düğme 7 günlük süreyi başlatır; “Örnek okula bak” başlatmaz.",
+      ],
       [
         "En büyük denememiz",
         "40 öğretmen, 24 sınıf, 24 derslik, haftada 864 ders saati. Çizelge’nin 5.0 sürümünde, örnek bir kurumun bilgileriyle, kendi bilgisayarımızda dizdik; hepsi dizildi ve bu birkaç saniye sürdü.",

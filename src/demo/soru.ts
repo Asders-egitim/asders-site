@@ -1,9 +1,9 @@
-// Yer değiştirmeden önceki soru. Çerçevenin içinde açılır; açıkken çerçevenin gerisi basılmaz (`inert`), sayfanın
-// kalanı çalışır. Odak "Vazgeç"te başlar (uygulamadaki gibi), Esc vazgeçer.
+// Yer değiştirmeden önceki soru. Çerçevenin içinde açılır; açıkken çerçevenin gerisi ve yan cihazlar basılmaz
+// (`inert`), sayfanın kalanı çalışır. Odak "Vazgeç"te başlar (uygulamadaki gibi), Esc vazgeçer.
 import { parca, type Sahne, yaz } from "./sahne";
 
 const gerisi = (sahne: Sahne): HTMLElement[] =>
-  [...sahne.ekran.children].filter(
+  [...sahne.ekran.children, ...sahne.kok.querySelectorAll("[data-one-al]")].filter(
     (e): e is HTMLElement => e instanceof HTMLElement && !e.matches("[data-soru]"),
   );
 

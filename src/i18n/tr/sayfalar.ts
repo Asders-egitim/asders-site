@@ -28,14 +28,14 @@ export const sayfalar = {
     sunanDeger: "ASDers: Adem Semiz ve Alparslan Semiz",
     ulke: "Ülke",
     eposta: "E-posta",
-    not: "ASDers, Adem Semiz ve Alparslan Semiz’in markasıdır. Mesajınızı Alparslan Semiz yanıtlar. Fatura ve ödeme sorularınızı da aşağıdaki e-posta adresine yazabilirsiniz.",
+    not: "ASDers, Adem Semiz ve Alparslan Semiz’in markasıdır; adı kurucuların baş harflerinden ve “ders” sözünden gelir. Mesajınızı Alparslan Semiz yanıtlar. Fatura ve ödeme sorularınızı da aşağıdaki e-posta adresine yazabilirsiniz.",
     // Yalnız ekran okuyucuya: kartların bölüm başlığı.
     ayrintiBasligi: "Ayrıntılar",
     ulasBaslik: "Bize ulaşın",
     ulasDugme: "Formla yazın",
     ilgiliBaslik: "İlgili sayfalar",
     ilgili: [
-      { ad: "Biz kimiz", yol: "#biz", soz: "ASDers’i kimin kurduğu ve adının nereden geldiği." },
+      { ad: "Biz kimiz", yol: "#biz", soz: "ASDers’i kimin kurduğu." },
       { ad: "Gizlilik", yol: "gizlilik/", soz: "Form ve e-postayla gelenlerin nereye gittiği." },
       { ad: "İletişim", yol: "iletisim/", soz: "Sorunuzu yazın." },
     ],

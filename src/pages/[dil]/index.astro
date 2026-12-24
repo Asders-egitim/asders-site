@@ -29,10 +29,10 @@ const veri = jsonLd({
   aciklama: t.seoAciklama,
   ekDugumler: [kurum],
 });
-// Tek eylem: ürün açıkken ürüne (onun renginde), kapalıyken yazmaya.
+// Tek eylem: ürün açıkken ürüne (onun renginde), kapalıyken açılış haberi istemeye.
 const eylem = cizelgeAcik
   ? { ad: t.ilkEkran.dugmeTani, href: cizelge.adres, sinif: "urun--cizelge" }
-  : { ad: t.ilkEkran.dugmeYaz, href: `/${dil}/iletisim/`, sinif: "" };
+  : { ad: t.ilkEkran.dugmeHaber, href: `/${dil}/iletisim/?konu=haber`, sinif: "" };
 ---
 
 <Taban dil={dil} yol="" baslik={t.seoBaslik} aciklama={t.seoAciklama} jsonLdVeri={veri}>

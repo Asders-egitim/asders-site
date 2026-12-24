@@ -22,22 +22,24 @@
 .ayna-serit {
   display: flex;
   align-items: center;
-  gap: 1.5em;
+  gap: 1.25em;
   height: 1.875em;
   padding-inline: 1em;
   background: var(--cz-chrome);
+}
+
+.ayna-ust {
+  gap: 1em;
+  white-space: nowrap;
 }
 
 .ayna-ust > b {
   margin-inline-end: auto;
 }
 
-/* Sekmeler: yalnız izleri. */
 .ayna-ust > i {
-  width: 3em;
-  height: 0.375em;
-  border-radius: 1em;
-  background: var(--cz-line);
+  color: var(--cz-muted);
+  font-style: normal;
 }
 
 .ayna-serit {
@@ -53,12 +55,26 @@
   background: var(--cz-ok);
 }
 
+.ayna-serit:has(> [data-diziliyor])::before {
+  background: var(--cz-warn);
+}
+
 .ayna-serit > i {
-  width: 5em;
-  height: 1.25em;
   margin-inline-start: auto;
+  padding: 0.125em 0.75em 0.1875em;
   border-radius: 0.25em;
   background: var(--cz-accent);
+  color: var(--cz-on-accent);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.ayna-ust > b + i {
+  color: var(--cz-text);
+  font-weight: 700;
+  box-shadow:
+    0 0.3em var(--cz-chrome),
+    0 0.45em var(--cz-accent);
 }
 
 .ayna-izgara {
@@ -120,6 +136,10 @@
 .ayna-goz[data-elde] {
   outline: 0.1875em dashed var(--cz-text);
   outline-offset: -0.1875em;
+}
+
+.kucuk--ekran .ayna > * {
+  font-size: 3.2cqw;
 }
 
 /* Telefonun küçüğü: üstte tek gün, altta öğretmenin haftası. */

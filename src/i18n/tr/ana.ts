@@ -9,13 +9,12 @@ export const ana = {
     baslik: "Haftalık ders programınızı ASDers Çizelge dizsin.",
     alt: "Kurslar, dershaneler ve okullar için.",
     dugmeTani: "Çizelge’yi tanıyın",
-    dugmeYaz: "Bize yazın",
+    // İletişim'e konusu seçili gider. Liste ya da söz yok.
+    dugmeHaber: "Açılınca haber verin",
   },
   urunler: {
     baslik: "Ürünler",
     ozellikler: "Özelliklere bakın",
-    // Kapalıyken İletişim'e konusu seçili gider. Liste ya da söz yok.
-    haber: "Açılınca haber isterseniz yazın",
     durum: "Hazırlanıyor.",
     // Adından başka bilgi yok: açıklama, tarih ve bağlantı yazılmaz.
     hazirlanan: ["Akıllı tahta uygulaması", "Soru üretim atölyesi"],

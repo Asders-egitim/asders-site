@@ -15,6 +15,8 @@ export interface Yayin {
   readonly ogretmen: string;
   /** Elde tutulan ders. */
   readonly elde: string | null;
+  /** Dersler yerine oturuyor. */
+  readonly diziliyor: boolean;
 }
 
 export interface AynaGozu {

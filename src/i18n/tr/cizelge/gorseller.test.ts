@@ -11,7 +11,7 @@ const pngler = (klasor: string) => readdirSync(klasor).filter((d) => d.endsWith(
 const dosyalar = pngler(KLASOR);
 const koyular = pngler(join(KLASOR, "koyu"));
 const sahneler = Object.keys(gorseller.sahneler);
-const sahnesi = (dosya: string) => dosya.replace(/-(dar|genis|tam)\.png$/, "");
+const sahnesi = (dosya: string) => dosya.replace(/-(adim|dar|genis|tam)\.png$/, "");
 /** PNG'nin eni ve boyu (IHDR). */
 const olcu = (yol: string) => {
   const b = readFileSync(yol);

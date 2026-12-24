@@ -7,7 +7,7 @@ export interface Bolum {
   kimlik: string;
   baslik: string;
   ozet: string;
-  /** Görüntüsü olan bölüm kendi satırındadır; olmayanlar sayfanın sonunda iki sütundur. */
+  /** Görüntüsü olan bölüm kendi satırındadır; olmayanlar sayfanın sonundaki kapalı bölümdedir. */
   gorsel?: GorselAdi;
   maddeler?: readonly Madde[];
   /** İlk sütun satır başlığıdır; `sutunlar` kalan sütunların adlarıdır. */

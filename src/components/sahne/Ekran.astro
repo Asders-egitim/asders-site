@@ -36,6 +36,9 @@ const u = t.uygulama;
       <div class="cz-cubuk" data-cubuk data-tur="hazir">
         <p data-cubuk-metni>{u.hazir}</p>
       </div>
+      <button type="button" class="cz-dugme cz-geri" data-geri data-canli aria-label={u.geriAl} aria-disabled="true">
+        <Simge ad="geri" /><span>{u.geriAl}</span>
+      </button>
       <fieldset class="cz-gunler" aria-label={u.gunSecici} data-canli>
         <button type="button" class="cz-dugme cz-simge" data-onceki aria-label={u.onceki.yarim} aria-disabled="true">
           <Simge ad="onceki" />
@@ -47,15 +50,12 @@ const u = t.uygulama;
       </fieldset>
       <button type="button" class="cz-dugme cz-ana" data-diz data-canli><Simge ad="diz" />{u.diz}</button>
       <button type="button" class="cz-dugme cz-vazgec" data-vazgec data-canli hidden>{u.vazgec}</button>
-      <button type="button" class="cz-dugme cz-geri" data-geri data-canli aria-label={u.geriAl} aria-disabled="true">
-        <Simge ad="geri" /><span>{u.geriAl}</span>
-      </button>
     </div>
     <div class="cz-izgaralar" data-izgaralar>
       <Izgara hafta={hafta} />
     </div>
     <p id="cz-klavye" class="as-gorunmez" data-canli>{t.okuyucu.klavye}</p>
-    <div class="cz-kisi"><Hafta hafta={hafta} /></div>
+    <section class="cz-kisi" aria-labelledby="cz-kisi-bas"><Hafta hafta={hafta} adli /></section>
     <Soru />
     <div class="cz-hayalet" data-hayalet hidden></div>
   </div>
