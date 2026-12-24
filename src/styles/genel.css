@@ -202,8 +202,8 @@ main .as-icindekiler a {
   column-gap: var(--as-bosluk-3);
 }
 
-/* Kart yeterince genişse alanlar ikişerlidir. Etiket, kutu, yardım ve hata satırları iki alanda ortaktır (subgrid):
-   etiketi iki satıra kıran alanın kutusu yanındakinden aşağı kaymaz. */
+/* Kart yeterince genişse alanlar ikişerlidir; kapalı kutudan önceki alan satırı doldurur. Etiket, kutu, yardım ve hata
+   satırları iki alanda ortaktır (subgrid): etiketi iki satıra kıran alanın kutusu yanındakinden aşağı kaymaz. */
 @container (min-width: 34rem) {
   .form-karti :is(form, .ikili) {
     display: grid;
@@ -217,15 +217,16 @@ main .as-icindekiler a {
     margin-block-end: var(--as-bosluk-4);
   }
 
-  .form-karti :is(form, .ikili) > .as-alan:not(:has(textarea, select, #iletisim-adres)) {
+  .form-karti
+    :is(form, .ikili)
+    > .as-alan:not(:has(textarea, select, #iletisim-adres), :has(+ details)) {
     grid-column: auto;
     grid-row: span 4;
     grid-template-rows: subgrid;
   }
 
-  /* Mesajdan ya da kapalı kutudan önce tek kalan alan satırı doldurur. */
-  .form-karti :is(form, .ikili) > .as-alan:nth-child(odd of .as-alan):has(+ .as-alan > textarea),
-  .form-karti form > .as-alan:nth-child(odd of .as-alan):has(+ details) {
+  /* Mesajdan önce tek kalan alan satırı doldurur. */
+  .form-karti :is(form, .ikili) > .as-alan:nth-child(odd of .as-alan):has(+ .as-alan > textarea) {
     grid-column: 1 / -1;
   }
 }
