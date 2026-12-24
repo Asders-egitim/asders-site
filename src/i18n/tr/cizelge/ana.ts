@@ -29,8 +29,7 @@ export const ana = {
       },
       {
         baslik: "Bilgileriniz",
-        metin:
-          "Ders programınız bilgisayarınızda kalır, bize gelmez. Tarayıcıda açılan Çizelge ziyaretleri çerezsiz sayar; programınız gönderilmez.",
+        metin: "Ders programınız bilgisayarınızda kalır, bize gelmez.",
         baglanti: "Programınız sizde kalır",
         adres: "/cizelge/#programiniz-sizde",
       },

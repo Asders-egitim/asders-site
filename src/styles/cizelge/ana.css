@@ -6,24 +6,13 @@
   display: contents;
 }
 
-.ana-dokunma,
-.ana-yalniz-dokunma {
-  display: none;
-}
-
-.ana-ilk [hidden] {
+.ana-dokunma {
   display: none;
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .ana-fare,
-  .ana-ilk .ana-fare-oge {
+  .ana-fare {
     display: none;
-  }
-
-  .ana-yalniz-dokunma {
-    display: block;
-    flex: 1 1 100%;
   }
 
   .ana-dokunma {
@@ -67,7 +56,7 @@
 /* ------------------------------------------------ ilk ekran */
 /* İki sınıflı seçici: paketin geniş ekrandaki .as-bolum boşluğunu geçer. */
 .as-bolum.ana-masa {
-  padding-block: var(--as-bosluk-3) var(--as-bosluk-6);
+  padding-block: var(--as-bosluk-3) 0;
 }
 
 .as-bolum.ana-kapanis {
@@ -84,7 +73,6 @@
 
 .ana-ilk h1 {
   max-width: none;
-  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
 }
 
 .ana-ilk .as-giris {
@@ -104,13 +92,6 @@
   max-width: 36rem;
 }
 
-.ana-ilk-dugmeler {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--as-bosluk-3) var(--as-bosluk-5);
-}
-
 /* Dar telefonda "Programı diz" ilk ekranda kalsın: söz sıkı, düğme bloğu kısa. */
 @media (max-width: 39.99rem) {
   .ana-ilk .as-giris {
@@ -125,10 +106,6 @@
     grid-template-columns: minmax(0, 1fr) 21rem;
     gap: var(--as-bosluk-7);
     align-items: end;
-  }
-
-  .ana-ilk h1 {
-    font-size: 3.25rem;
   }
 }
 

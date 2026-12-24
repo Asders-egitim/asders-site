@@ -219,7 +219,13 @@
   }
 }
 
-/* Üç günün en dar hâli: dar kesim yüklenmese de soyad kutuya sığsın. */
+/* En dar iki hâl: dar kesim yüklenmese de soyad kutuya sığsın. */
+@container cz (max-width: 20.99rem) {
+  .cz-kart > b {
+    font-size: 1.25rem;
+  }
+}
+
 @container cz (min-width: 43rem) and (max-width: 51.99rem) {
   .cz-kart > b {
     font-size: 1.25rem;

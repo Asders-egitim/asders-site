@@ -96,6 +96,7 @@ test("başlık bloğu sahneyle aynı sol kenarda; ilk ekranda dolu düğme yaln�
     [1366, 768],
     [1024, 768],
     [390, 844],
+    [360, 740],
   ] as const) {
     await page.setViewportSize({ width, height });
     await ac(page);
@@ -177,6 +178,7 @@ for (const [en, gun, boy] of [
   [720, 3, 630],
   [560, 1, 630],
   [340, 1, 690],
+  [304, 1, 690],
 ] as const) {
   test(`kap ${en}: ${gun} gün, yükseklik ≤ ${boy}, yazı ≥ 16 px, göz ≥ 56 px, taşma yok`, async ({
     page,

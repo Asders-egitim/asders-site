@@ -1,6 +1,13 @@
 /* Önizlemenin altındaki özet şeridi: üç kutu, örneğin ölçüsü ve ürüne geçiş. Sayfanın öbür bölümleriyle aynı hizadadır. */
-.as-bolum.ozet {
+.ozet {
+  margin-block-start: var(--as-bosluk-6);
   padding-block: var(--as-bosluk-6);
+  background: var(--as-kagit);
+}
+
+/* Kâğıt zeminde bağlantı ürün renginde okunur; masanın kuralı burada geçmez. */
+.ozet a:not(.as-dugme) {
+  color: var(--as-vurgu-koyu);
 }
 
 .ozet-kap {
@@ -42,11 +49,6 @@
   gap: var(--as-bosluk-3);
 }
 
-.ozet-kendi h2 {
-  margin: 0;
-  font-size: var(--as-boy-5);
-}
-
 .ozet-fare [hidden] {
   display: none;
 }
@@ -77,11 +79,13 @@
 
   .ozet-kap > .ozet-olcek {
     align-content: center;
+    font-size: var(--as-boy-4);
+    line-height: 1.5;
   }
 }
 
 /* Hafta dizilince ürüne geçiş düğmesi dolu olur: sıradaki iş budur. */
-.ana-masa:has(.sahne[data-dizildi]) + .ozet .ozet-kendi .as-dugme {
+.sahne[data-dizildi] ~ .ozet .ozet-kendi .as-dugme {
   --dugme-zemin: var(--as-vurgu);
   --dugme-yazi: var(--as-vurgu-ustu);
   --dugme-kenar: var(--as-vurgu);

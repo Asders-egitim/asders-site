@@ -76,8 +76,7 @@ test.describe("geniş ekran", () => {
   test("bütün bölüm başlıkları aynı sol kenardan başlar", async ({ page }) => {
     await page.goto("/tr/cizelge/");
     // İlk ekran sahnenin kabındadır (sahne.spec.ts); gövde bölümlerinin başlıkları tek hizada.
-    const basliklar =
-      "main h2:not(.sahne-telefon-baslik, .as-gorunmez, .ozet-kendi h2, .ana-masa h2)";
+    const basliklar = "main h2:not(.ana-masa h2)";
     const kenarlar = await page.locator(basliklar).evaluateAll((g) =>
       g.map((h) => {
         const alan = document.createRange();

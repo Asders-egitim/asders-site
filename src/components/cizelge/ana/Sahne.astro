@@ -12,13 +12,13 @@ import "../../../styles/cizelge/sahne-telefon.css";
 const t = demoTr.site;
 ---
 <section class="sahne" id="ornek" data-demo aria-label={t.orneginAdi}>
-  <p class="sahne-davet" data-canli>{t.davet} <span class="sahne-dar">{t.kisaltmaVar}</span></p>
+  <p class="sahne-davet" data-canli>{t.davet}</p>
   <Aygit tur="ekran" class="sahne-ekran">
     <Demo />
   </Aygit>
   <div class="sahne-alt">
     <p data-duruk>{t.yonerge.duruk}</p>
-    <p data-yonerge data-canli>{t.yonerge.once}</p>
+    <p data-canli><span data-yonerge>{t.yonerge.once}</span> <span class="sahne-dar">{t.kisaltmaVar}</span></p>
     <button type="button" class="as-dugme" data-bastan hidden>{t.bastan}</button>
   </div>
   <Telefon />

@@ -89,8 +89,8 @@
   font-weight: 600;
 }
 
-/* Dar telefonda bölüm boşluğu daralır: gözlere yer kalır. */
-@media (max-width: 23.99rem) {
+/* En dar telefonda (320 px) kenar boşluğu daralır: iki saatlik göz 56 px'in altına inmez. */
+@media (max-width: 21.99rem) {
   .sahne {
     padding-inline: var(--as-bosluk-2);
   }
