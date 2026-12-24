@@ -12,6 +12,7 @@ reports/
 test-results/
 playwright-report/
 .lighthouseci/
+.lighthouseci-mobil/
 *.log
 __pycache__/
 *.pyc

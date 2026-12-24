@@ -7,7 +7,9 @@
         "http://localhost/tr/cizelge/index.html",
         "http://localhost/tr/cizelge/indir/index.html",
         "http://localhost/tr/cizelge/ozellikler/index.html",
-        "http://localhost/tr/cizelge/lisans/index.html"
+        "http://localhost/tr/cizelge/lisans/index.html",
+        "http://localhost/tr/cizelge/yardim/index.html",
+        "http://localhost/tr/cizelge/yenilikler/index.html"
       ],
       "numberOfRuns": 1,
       "settings": { "preset": "desktop" }

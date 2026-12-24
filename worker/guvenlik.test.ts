@@ -25,6 +25,7 @@ describe("guvenlikBasliklari", () => {
     expect(y.headers.get("content-security-policy")).toContain("frame-ancestors 'none'");
     expect(y.headers.get("strict-transport-security")).toMatch(/max-age=\d+/);
     expect(y.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(y.headers.get("cross-origin-resource-policy")).toBe("same-origin");
   });
 
   it("CSP: yalnız Turnstile alanı izinli; ölçüm, satır içi script/stil ve eval yok", () => {

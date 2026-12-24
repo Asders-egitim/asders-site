@@ -28,6 +28,8 @@ const BASLIKLAR: Record<string, string> = {
   "Permissions-Policy":
     "accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()",
   "Cross-Origin-Opener-Policy": "same-origin",
+  // Dosyalar başka siteden gömülmez (paylaşım görselini sosyal ağlar sunucudan çeker; bundan etkilenmez).
+  "Cross-Origin-Resource-Policy": "same-origin",
 };
 
 /** Yanıtın kopyasına güvenlik başlıklarını yazar; `Set-Cookie` atılır. */

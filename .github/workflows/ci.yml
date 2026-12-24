@@ -51,6 +51,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npx --yes @lhci/cli@0.16.1 autorun --config=lighthouserc.prova.json
+      # Aynı sayfalar ve bütçe telefonda (Lighthouse'un öntanımlı cihazı: yavaş ağ, dar ekran).
+      - run: npx --yes @lhci/cli@0.16.1 autorun --config=lighthouserc.mobil.json
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
