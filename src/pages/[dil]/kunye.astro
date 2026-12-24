@@ -1,6 +1,6 @@
 ---
 // Künye: kim sorumlu (yapılandırmadaki yasal adresle; açık adres gelene kadar yalnız ülke), nasıl ulaşılır ve
-// ilgili sayfalar; üç kart yan yana. noindex: sitemap'te yok.
+// ilgili sayfalar; kutusuz öbekler. noindex: sitemap'te yok.
 import SayfaBasi from "../../components/SayfaBasi.astro";
 import Yollar from "../../components/Yollar.astro";
 import { ceviri } from "../../i18n";
@@ -14,7 +14,7 @@ const t = ceviri(dil).kunye;
 
 <Taban dil={dil} yol="kunye/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
   <SayfaBasi baslik={t.baslik} giris={t.not}>
-    <div class="as-kagit as-yigin" slot="yan">
+    <div class="blok as-yigin" slot="yan">
       <h2 class="kart-basligi">{t.ulasBaslik}</h2>
       <Yollar dil={dil} />
       <div class="as-dugmeler">
@@ -25,9 +25,9 @@ const t = ceviri(dil).kunye;
   <section class="as-bolum ustsuz">
     <div class="as-sayfa">
       <h2 class="as-gorunmez">{t.ayrintiBasligi}</h2>
-      <div class="kartlar">
-        <div class="as-kagit">
-          <dl class="as-yigin">
+      <div class="yedi-bes">
+        <div class="blok">
+          <dl class="kunye">
             <div>
               <dt>{t.sunan}</dt>
               <dd>{t.sunanDeger}</dd>
@@ -42,7 +42,7 @@ const t = ceviri(dil).kunye;
             </div>
           </dl>
         </div>
-        <div class="as-kagit as-yigin">
+        <div class="blok as-yigin">
           <h3 class="kart-basligi">{t.ilgiliBaslik}</h3>
           <ul class="bag-listesi">
             {t.ilgili.map((b) => (
@@ -59,6 +59,12 @@ const t = ceviri(dil).kunye;
 </Taban>
 
 <style>
+  .kunye {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--as-bosluk-5);
+  }
+
   dt {
     font-weight: 600;
   }

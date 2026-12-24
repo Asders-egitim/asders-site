@@ -1,6 +1,6 @@
 /* Her sayfanın ortak ölçüsü (Kabuk yükler; ürün sayfaları dahil): aynı işe tek ölçü.
- * Genişlik eşikleri (sitenin CSS'inde yenisi açılmaz): 40rem telefon, 44rem tablet, 60rem masaüstü, 75rem iki geniş
- * sütun, 80rem yan sütun, 96rem geniş ekran. İstisna yalnız sahne (82,5rem yan yana telefon, 110rem üç sütunlu baş)
+ * Genişlik eşikleri (sitenin CSS'inde yenisi açılmaz): 40rem telefon, 44rem tablet, 60rem masaüstü, 64rem metin
+ * ve görsel yan yana, 75rem üç sütun, 96rem geniş ekran. İstisna yalnız sahne (82,5rem yan yana telefon, 110rem üç sütunlu baş)
  * ve 320 px'lik görsel dolgusu (20rem).
  * Bölüm ritmi tektir: 60rem ve üstünde 48 px, dar ekranda 32 px; iç sayfa başının h1 üstü de odur. Başlık ölçeği
  * paketindir: h1 52 px (--as-boy-7), h2 36 px (--as-boy-6); 68 px (--as-boy-8) yalnız /tr/ ana başlığıdır. h3 (kart
@@ -25,8 +25,12 @@ main h3 {
   font-size: var(--as-boy-4);
 }
 
-/* Hiçbir paragraf ya da madde 40rem'den geniş olmaz (paketin ölçüsü 35rem; not ve form sözü sütununu doldurur).
-   Geniş alan satır uzatarak değil sütunla dolar. */
+/* Hiçbir satır 80 harfi geçmez (e2e/yerlesim-olcu.ts ölçer): paragraf ve madde 33,5rem, kendi dolgusu olan not ve form
+   sözü 40rem. Geniş alan satır uzatarak değil sütunla dolar. */
+main {
+  --as-olcu: 33.5rem;
+}
+
 main .as-not,
 main .as-icindekiler__baslik,
 main .as-formkabugu p,
@@ -34,30 +38,145 @@ main .as-adimlar > li {
   max-width: 40rem;
 }
 
-/* ------------------------------------------------ iç sayfa başı (components/SayfaBasi.astro) */
-/* h1, altında giriş; sağ yarı isteğe bağlı ve başlıkla üstten hizalı. */
-.sayfa-basi {
+/* ------------------------------------------------ tek ızgara: söz 7/12, yanındaki 5/12, sağ kenara dayanır */
+/* Sayfa başı, form ile "ne olur" kutusu ve rehber yazısı aynı iki sütundadır: kenarlar sayfa boyunca aynı yerde. */
+.yedi-bes {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: var(--as-bosluk-5) var(--as-bosluk-7);
+  gap: var(--as-bosluk-6) var(--as-bosluk-7);
 }
 
-.sayfa-basi__soz,
-.sayfa-basi__yan {
+.yedi-bes > * {
   min-width: 0;
-  max-width: 40rem;
 }
 
 @media (min-width: 60rem) {
-  .sayfa-basi:has(> .sayfa-basi__yan) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  .yedi-bes {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
+}
+
+/* İç sayfa başı (components/SayfaBasi.astro): h1 ve giriş solda, "Bu sayfada" ya da kısa bilgi sağda. */
+.sayfa-basi__soz > * {
+  max-width: 40rem;
 }
 
 .sayfa-basi__alt {
   grid-column: 1 / -1;
+}
+
+/* Sayfanın içindekiler listesi tektir: sayfa başının sağında, akışta (yapışmaz), sığdığı kadar sütunda. */
+main .as-icindekiler {
+  position: static;
+  max-height: none;
+  margin: 0;
+  overflow: visible;
+}
+
+main .as-icindekiler ul {
+  columns: 13rem 2;
+  column-gap: var(--as-bosluk-4);
+}
+
+main .as-icindekiler a {
+  padding-inline: var(--as-bosluk-2) 0;
+}
+
+/* Fareyle iki satırlık bağlantı sık durur; hedef yine en az 44 px. */
+@media (pointer: fine) {
+  main .as-icindekiler a {
+    padding-block: var(--as-bosluk-1);
+  }
+}
+
+/* Metin öbeği: kutu değil, üstünde ince çizgi. Kart yalnız basılan ya da ayrı duran nesnedir (form, ürün, çağrı). */
+.blok {
   min-width: 0;
+  padding-top: var(--as-bosluk-4);
+  border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
+}
+
+/* Bağımsız öbekler sütunlara akar (yukarıdan aşağı okunur); öbek bölünmez. */
+.bloklar {
+  columns: 24rem;
+  column-gap: var(--as-bosluk-7);
+}
+
+.bloklar > * {
+  margin-block-end: var(--as-bosluk-6);
+  break-inside: avoid;
+}
+
+/* Öbek başlığı (h2 ya da h3): araç yazısıyla, 21 px. */
+.kart-basligi {
+  font-family: var(--as-yazi-arac);
+  font-size: var(--as-boy-4);
+  font-weight: 600;
+}
+
+.as-yigin > h2.kart-basligi:not(:last-child) {
+  margin-bottom: calc(var(--as-bosluk-2) - var(--as-yigin-boslugu));
+}
+
+/* ------------------------------------------------ form (components/FormDuzeni.astro): iki formda aynı kart */
+.form-duzeni {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--as-bosluk-6) var(--as-bosluk-7);
+}
+
+@media (min-width: 60rem) {
+  .form-duzeni {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+@media (min-width: 96rem) {
+  .form-duzeni {
+    grid-template-columns: minmax(0, 46rem) minmax(0, 1fr);
+  }
+}
+
+.form-karti {
+  max-width: 46rem;
+  container-type: inline-size;
+}
+
+/* Bir cümle ve yanında tek bağlantısı; sığmazsa bağlantı alta iner. */
+.soz-bag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--as-bosluk-3);
+}
+
+/* Kart yeterince genişse alanlar ikişerlidir. Etiket, kutu, yardım ve hata satırları iki alanda ortaktır (subgrid):
+   etiketi iki satıra kıran alanın kutusu yanındakinden aşağı kaymaz. */
+@container (min-width: 34rem) {
+  .form-karti form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0 var(--as-bosluk-5);
+  }
+
+  .form-karti form > * {
+    grid-column: 1 / -1;
+    margin-block-end: var(--as-bosluk-4);
+  }
+
+  .form-karti form > .as-alan:not(:has(textarea, select, #iletisim-adres)) {
+    grid-column: auto;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+
+  /* Mesajdan önce tek kalan alan satırı doldurur. */
+  .form-karti form > .as-alan:nth-child(odd of .as-alan):has(+ .as-alan > textarea) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ------------------------------------------------ ürün sayfalarının kapanışı (cizelge/Kapanis.astro) */
@@ -106,30 +225,41 @@ main .as-adimlar > li {
   }
 }
 
-/* ------------------------------------------------ alt bilgi: ürün (iki sütun) | ASDers ve rehber | e-posta */
-.as-altbilgi__ic > div:first-child ul {
-  columns: 2;
-  column-gap: var(--as-bosluk-5);
-}
-
-.as-altbilgi__ic > div:first-child li {
-  break-inside: avoid;
-}
-
-/* İletişim öne çıkar: adres kalın, sağ üstte, 44 px hedefle. */
+/* ------------------------------------------------ alt bilgi: ürün | ASDers ve rehber | e-posta */
+/* İletişim öne çıkar: adres kalın ve sağ üstte. Adres bölünmez: sütunu en az adres kadardır. */
 .as-altbilgi__ic > div:last-child a {
   font-weight: 600;
   text-decoration: underline;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
 @media (min-width: 44rem) {
   .as-altbilgi .as-altbilgi__ic {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(max-content, 1fr);
   }
 }
 
-/* Telefonda: ürün ve ASDers yan yana (her biri tek sütun), e-posta altlarında boydan boya. */
+/* Geniş ekranda görünüm düğmesi e-postanın altındaki boş yerde durur, kendi satırını açmaz. */
+@media (min-width: 60rem) {
+  .as-altbilgi > .as-sayfa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .as-altbilgi__ic,
+  .as-altbilgi__tema {
+    grid-area: 1 / 1;
+  }
+
+  .as-altbilgi .as-altbilgi__tema {
+    align-self: end;
+    justify-self: end;
+    width: calc((100% - 2 * var(--as-bosluk-6)) / 3);
+    padding-block: 0 var(--as-bosluk-7);
+  }
+}
+
+/* Telefonda: ürün ve ASDers yan yana, e-posta altlarında boydan boya. */
 @media (max-width: 43.99rem) {
   .as-altbilgi .as-altbilgi__ic {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -138,11 +268,30 @@ main .as-adimlar > li {
     padding-block: var(--as-bosluk-6);
   }
 
-  .as-altbilgi__ic > div:first-child ul {
-    columns: auto;
-  }
-
   .as-altbilgi__ic > div:last-child {
     grid-column: 1 / -1;
+  }
+}
+
+/* Çok büyütülmüş dar ekranda (240 px) adres satıra sığmaz: yalnız orada kırılır. */
+@media (max-width: 15rem) {
+  .as-altbilgi__ic > div:last-child a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Kâğıtta üst ve alt bilgi yoktur: sayfanın adresi ve e-posta sonda tek satırda basılır (layouts/Kabuk.astro). */
+.kagit-adresi {
+  display: none;
+}
+
+@media print {
+  .kagit-adresi {
+    display: block;
+    max-width: none;
+    margin-top: var(--as-bosluk-5);
+    padding: var(--as-bosluk-3) var(--as-kenar-boslugu) 0;
+    border-top: 1px solid var(--as-cizgi);
   }
 }

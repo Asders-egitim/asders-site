@@ -1,37 +1,9 @@
-/* Bilgi sayfalarının düzeni: içindekiler, İndir'in başı, "Tarayıcıda aç" kümesi, süzme kutusu, adımlar. */
+/* Bilgi sayfalarının düzeni: bölümler, sürümler, İndir'in başı, "Tarayıcıda aç" kümesi, süzme kutusu, adımlar. */
 
 /* Betikle gizlenen (süzme, cihaz satırı) her şey gerçekten gizli kalır. */
 .as-akis [hidden],
 .as-sayfa-basi [hidden] {
   display: none;
-}
-
-/* Başlık listesi ve yan sütun paketten gelir (`as-icindekiler`, `as-yanli`); "atlayın" satırı İndir'indir. */
-.ic-atla ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ic-atla li {
-  max-width: none;
-  margin: 0;
-}
-
-.ic-atla a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding-block: var(--as-bosluk-2);
-  line-height: var(--as-satir-siki);
-}
-
-.ic-atla ul {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--as-bosluk-6);
 }
 
 /* Çapayla gelinen başlık pencerenin tepesine yapışmasın. */
@@ -44,44 +16,88 @@
   scroll-margin-block-start: var(--as-bosluk-9);
 }
 
-@media (max-width: 79.99rem) {
-  .as-yanli > .ic-yalniz-genis {
+/* Kısa sayfaların listesi telefonda ve dar tablette yoktur: içerikten önce bir ekran bağlantı durmasın. */
+@media (max-width: 59.99rem) {
+  .ic-yalniz-genis {
     display: none;
   }
 }
 
-/* Geniş ekranda metin sütunu bütün sayfalarla aynı sol kenardan başlar; başlık listesi sağında durur. */
-@media (min-width: 80rem) {
-  .as-sayfa.as-yanli {
-    grid-template-columns: minmax(0, calc(var(--as-sayfa-dar) - 2 * var(--as-kenar-boslugu))) 18rem;
-  }
-
-  .as-yanli > .as-icindekiler {
-    grid-area: 1 / 2;
-  }
-
-  .as-yanli > .ic-yanli__metin {
-    grid-area: 1 / 1;
-    min-width: 0;
-  }
-
-  .ic-don--dar {
-    display: none;
-  }
+/* Bölümler alt alta: üstünde ince çizgi, önceki bölümle arasında iki yanı eşit olmayan boşluk (başlık kendi
+   metnine yakın durur). Süzülen bölüm ızgarada yer tutmaz. */
+.ic-govde {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--as-bosluk-6);
 }
 
-/* Uzun liste 768 px yükseklikte sığsın diye iç boşluk küçülür; dokunma hedefi 44 px kalır. */
-@media (min-width: 80rem) and (pointer: fine) {
-  .as-yanli > .as-icindekiler a {
-    padding-block: var(--as-bosluk-1);
-  }
+.ic-govde > *,
+.ic-dizi > * {
+  min-width: 0;
 }
 
-/* Süzme sırasında ilk görünen bölümün üstünde ayraç ve boşluk kalmaz. */
-.as-akis .ic-yanli__metin > section:not(section:not([hidden]) ~ section) {
-  margin-top: 0;
+.ic-dizi {
+  display: grid;
+  gap: var(--as-bosluk-6);
+}
+
+.as-akis .ic-govde :is(.ozellik, .ic-dizi > section),
+.as-akis .ic-govde > section {
+  margin: 0;
+  padding-top: var(--as-bosluk-5);
+  border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
+}
+
+/* Kapalı kurulum kutusunun kendi çizgisi var; üstüne ikinci çizgi çekilmez. */
+.as-akis .ic-govde > #kurulum {
   padding-top: 0;
   border-top: 0;
+}
+
+.ozellik,
+.ic-iki,
+.ic-tablolu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--as-bosluk-5) var(--as-bosluk-7);
+}
+
+/* Sürüm satırı (Yenilikler): solda adı ve altında tarihi, sağda değişenler. */
+.as-akis .surum:nth-child(n) {
+  display: grid;
+  gap: var(--as-bosluk-3) var(--as-bosluk-7);
+  margin: 0 0 var(--as-bosluk-7);
+  padding-top: var(--as-bosluk-6);
+  border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
+}
+
+.as-akis .surum > h2 {
+  margin: 0;
+}
+
+.surum__ek {
+  display: block;
+  margin-top: var(--as-bosluk-2);
+  color: var(--as-soluk);
+  font-family: var(--as-yazi-arac);
+  font-size: var(--as-boy-3);
+  font-weight: 400;
+}
+
+@media (min-width: 60rem) {
+  .as-akis .surum:nth-child(n) {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+
+  .surum > ul {
+    columns: 26rem;
+    column-gap: var(--as-bosluk-7);
+  }
+
+  .surum li {
+    break-inside: avoid;
+  }
 }
 
 /* İndir'in başı: iki yol yan yana. */
@@ -92,11 +108,6 @@
 
 .ic-yollar > div {
   align-content: start;
-}
-
-/* Sütun başlığı: kart başlığı boyunda. */
-.ic-yollar h2 {
-  font-size: var(--as-boy-4);
 }
 
 @media (min-width: 44rem) {
@@ -189,10 +200,17 @@
 }
 
 .ic-adimlar > li {
-  max-width: 40rem;
+  display: grid;
+  gap: var(--as-bosluk-5);
+  max-width: none;
   margin: 0;
 }
 
 .ic-adimlar > li + li {
-  margin-block-start: var(--as-bosluk-6);
+  margin-block-start: var(--as-bosluk-7);
+}
+
+/* Akış masa zeminli kapanışla biter: zeminin değişmesi zaten ayırır. */
+main .as-akis:has(+ .kapanis) {
+  padding-bottom: var(--as-bosluk-6);
 }

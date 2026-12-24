@@ -113,7 +113,7 @@ test("koyu görünümde kâğıt çerçevesi kâğıt kalır, ekran görüntüs�
   const zemin = await renk(page, "main .as-aygit--kagit > .as-aygit__govde", "backgroundColor");
   expect(Number((zemin.match(/\d+/g) ?? ["0"])[0])).toBeGreaterThan(200);
   const gorsel = page.locator("main .ekran__resim.as-gorsel--yumusat img").first();
-  expect(await gorsel.evaluate((e) => getComputedStyle(e).opacity)).toBe("0.88");
+  expect(await gorsel.evaluate((e) => getComputedStyle(e).opacity)).toBe("0.84");
   await expect(page.locator("main .as-gorsel--yumusat .as-aygit--kagit")).toHaveCount(0);
 });
 

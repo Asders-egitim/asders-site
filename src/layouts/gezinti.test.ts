@@ -40,7 +40,7 @@ describe("alt bilgi", () => {
     expect(kalan).toEqual([]);
   });
 
-  it("açıkken ürün sayfaları; rehber ASDers sütununun sonunda", () => {
+  it("açıkken ürün sayfaları; rehber ASDers sütununda Biz kimiz bağlantısının hemen altında", () => {
     const [urun, asders, yazin] = altBilgiSutunlari("tr", true);
     expect(adresler(urun?.baglantilar ?? [])).toEqual([
       "/tr/cizelge/",
@@ -50,7 +50,7 @@ describe("alt bilgi", () => {
       "/tr/cizelge/yardim/",
       "/tr/cizelge/yenilikler/",
     ]);
-    expect(adresler(asders?.baglantilar ?? []).at(-1)).toBe("/tr/rehber/");
+    expect(adresler(asders?.baglantilar ?? [])[1]).toBe("/tr/rehber/");
     expect(yazin?.baslik).toBe("E-posta");
   });
 });

@@ -17,25 +17,12 @@ const t = ceviri(dil).cizelge.form;
 ---
 <FormKabugu {...kabukOzellikleri(dil)} durumlar={durumlar}>
   <slot />
-  <p class="gizlilik-satiri">
+  <p class="soz-bag">
     <span>{t.bilgi}</span>
     <a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.gizlilik}</a>
   </p>
 </FormKabugu>
-<p class="yedek-yol">
+<p class="soz-bag">
   <span>{t.yedekYol}</span>
   <a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
 </p>
-
-<style>
-  .gizlilik-satiri,
-  .yedek-yol {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: var(--as-bosluk-3);
-  }
-  .yedek-yol {
-    margin-block-start: var(--as-bosluk-5);
-  }
-</style>

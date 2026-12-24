@@ -1,11 +1,12 @@
 ---
-// Lisans: başta iki düğme, sonra tek kâğıt akışı. #yaz başlığın altında tek cümle ve hemen form; "Yazınca ne
-// olur" formun altında. Fiyat yazılmaz.
+// Lisans: başta iki düğme ve "Bu sayfada", sonra bölümler ızgarada. #yaz: form kartı, sağında "Yazınca ne olur"
+// (İletişim'le aynı düzen, FormDuzeni). Fiyat yazılmaz.
 
 import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
 import TarayicidaAc from "../../../components/cizelge/ana/TarayicidaAc.astro";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import LisansFormu from "../../../components/cizelge/LisansFormu.astro";
+import FormDuzeni from "../../../components/FormDuzeni.astro";
 import Not from "../../../components/Not.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
@@ -34,17 +35,17 @@ const baglar = [
       <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#yaz">{l.yazinDugme}</a>
       <TarayicidaAc dil={dil} aciklamali />
     </div>
-    <section id="deneme" class="as-kagit as-yigin" slot="yan">
-      <h2>{l.deneme.baslik}</h2>
-      <p>{l.deneme.metin}</p>
-      <p>{l.deneme.ipucu}</p>
-    </section>
+    <Icindekiler kimlik="icindekiler" baglar={baglar} class="ic-yalniz-genis" slot="yan" />
   </SayfaBasi>
 
   <div class="as-akis">
-    <div class="as-sayfa as-yanli">
-      <Icindekiler kimlik="icindekiler" baglar={baglar} class="ic-yalniz-genis" />
-      <div class="ic-yanli__metin ic-lisans">
+    <div class="as-sayfa ic-govde">
+      <section id="deneme" class="as-yigin">
+        <h2>{l.deneme.baslik}</h2>
+        <p>{l.deneme.metin}</p>
+        <p>{l.deneme.ipucu}</p>
+      </section>
+
       <section id="sure-bitince" class="as-yigin">
         <h2>{l.bitince.baslik}</h2>
         <p>{l.bitince.giris}</p>
@@ -61,6 +62,7 @@ const baglar = [
         <Not uyari>{l.bitince.uyari}</Not>
       </section>
 
+      <div class="ic-dizi">
       <section id="lisans-nedir" class="as-yigin">
         <h2>{l.nedir.baslik}</h2>
         <p>{l.nedir.metin}</p>
@@ -93,17 +95,22 @@ const baglar = [
         <p>{l.birakirsa.tarayici}</p>
       </section>
 
+      </div>
+
       <section id="yaz" class="as-yigin">
         <h2>{l.istek.baslik}</h2>
-        <LisansFormu dil={dil} />
-        <div id="yazinca" class="as-yigin">
-          <h3>{l.yazinca.baslik}</h3>
-          <ol>{l.yazinca.adimlar.map((m) => (<li>{m}</li>))}</ol>
-          <p>{l.yazinca.sure}</p>
-          <p>{l.yazinca.resmi}</p>
-        </div>
+        <FormDuzeni>
+          <LisansFormu dil={dil} />
+          <div id="yazinca" class="blok as-yigin" slot="yan">
+            <h3 class="kart-basligi">{l.yazinca.baslik}</h3>
+            <ol>{l.yazinca.adimlar.map((m) => (<li>{m}</li>))}</ol>
+          </div>
+          <div class="blok as-yigin" slot="yan">
+            <p>{l.yazinca.sure}</p>
+            <p>{l.yazinca.resmi}</p>
+          </div>
+        </FormDuzeni>
       </section>
-      </div>
     </div>
   </div>
   <Kapanis dil={dil} soz={t.kapanis.lisans} birincil={false} />

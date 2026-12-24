@@ -75,6 +75,8 @@ for (const genislik of [1920, 1366, 1024]) {
         ogeler
           // Çerçevenin pencere adı çubuğu paragraf değildir. Sütuna akan öge ilk parçasıyla ölçülür.
           .filter((o) => !o.closest(".cz, dialog, .telefon-pdf") && !o.matches(".as-aygit__baslik"))
+          // Paragraf ve liste taşıyan madde kaptır; içindekiler ayrı ayrı ölçülür.
+          .filter((o) => !o.querySelector("p, li"))
           .map((o) => ({ o, en: Math.round(o.getClientRects()[0]?.width ?? 0) }))
           .filter(({ en }) => en > 641)
           .map(({ o, en }) => `${o.tagName} ${en} ${o.textContent?.slice(0, 40)}`),

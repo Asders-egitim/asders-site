@@ -44,6 +44,14 @@
   box-shadow: none;
 }
 
+/* Koyu görünümde bu iri, açık zeminli görüntüler paketin ölçüsünden (0,88) biraz daha kısılır. Görüntünün en soluk
+   yazısı zeminine 7,1:1 kalır; büyütme penceresinde kısılmaz. */
+@media screen {
+  :root[data-tema="koyu"] .ekran > .as-gorsel--yumusat picture img {
+    opacity: 0.84;
+  }
+}
+
 /* Uygulama ekranı: ince kenar, ayaksız. */
 .ekran .as-aygit--ekran > .as-aygit__ayak {
   display: none;
@@ -89,6 +97,39 @@
 @media (min-width: 20.01rem) and (max-width: 39.99rem) {
   .ekran .as-aygit--kagit .as-aygit__ic:has(> picture) {
     padding-inline: var(--as-bosluk-2);
+  }
+}
+
+/* Bilgi sayfalarında görüntüler tek genişliktedir: sütunu kenardan kenara doldurur. */
+@media (min-width: 64rem) {
+  .ekran.ekran--dolu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--as-bosluk-3) var(--as-bosluk-5);
+  }
+
+  .ekran--dolu > .ekran__resim {
+    grid-column: 1 / -1;
+  }
+
+  .ekran.ekran--dolu .as-aygit {
+    --aygit-en-cok: 100%;
+
+    width: 100%;
+  }
+
+  .ekran.ekran--dolu .as-aygit__govde {
+    aspect-ratio: auto;
+  }
+
+  .ekran.ekran--dolu picture img {
+    width: 100%;
+    height: auto;
+  }
+
+  .ekran--dolu .as-buyut > a {
+    margin-top: calc(-1 * var(--as-bosluk-2));
   }
 }
 

@@ -15,7 +15,7 @@ import type { ImageMetadata } from "astro";
 import Seo from "../components/Seo.astro";
 import { ceviri } from "../i18n";
 import type { SayfaOzellikleri } from "../lib/seo";
-import { cizelgeAcik, type Dil, site } from "../lib/site";
+import { cizelgeAcik, type Dil, eposta, site } from "../lib/site";
 import { altBilgiSutunlari } from "./gezinti";
 import "../styles/genel.css";
 
@@ -55,6 +55,7 @@ const fontlar = [serifYolu, serifTurkceYolu, serifKalinYolu, sansYolu, sansTurkc
     <a class="as-atla" href="#icerik">{t.atla}</a>
     <slot name="ust" />
     <main id="icerik" tabindex="-1"><slot /></main>
+    <p class="kagit-adresi">{site.alanAdi}{Astro.url.pathname} · {eposta}</p>
     <AltBilgi
       ad={t.altBilgi.etiket}
       telif={`© ${new Date().getFullYear()} ${site.marka}`}
@@ -78,6 +79,10 @@ const fontlar = [serifYolu, serifTurkceYolu, serifKalinYolu, sansYolu, sansTurkc
   /* İç sayfada başlık ile akış arasında tek boşluk kalır. */
   .as-sayfa-basi + .as-akis {
     padding-top: 0;
+  }
+
+  main .as-sayfa-basi:has(+ .as-akis) {
+    padding-bottom: var(--as-bosluk-6);
   }
 
   .imza-satiri {

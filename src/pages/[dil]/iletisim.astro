@@ -1,6 +1,7 @@
 ---
-// İletişim: solda başlık ve form kâğıdı, yanda o an gereken bilgi (e-posta, ne yazılacağı, mesajın nereye
-// gittiği). Geniş ekranda form alanları ikişerlidir. Betik kapalıyken form yerine e-posta yolu durur.
+// İletişim: başlık ve giriş, altında form kartı; sağında o an gereken bilgi (e-posta, ne yazılacağı, mesajın
+// nereye gittiği). Kart ve düzen Lisans formuyla aynıdır (FormDuzeni). Betik kapalıyken form yerine e-posta yolu durur.
+import FormDuzeni from "../../components/FormDuzeni.astro";
 import IletisimFormu from "../../components/IletisimFormu.astro";
 import Yollar from "../../components/Yollar.astro";
 import { ceviri } from "../../i18n";
@@ -18,111 +19,73 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
 
 <Taban dil={dil} yol="iletisim/" baslik={t.seoBaslik} aciklama={t.seoAciklama}>
   <section class="as-bolum">
-    <div class="as-sayfa iletisim">
-      <div class="iletisim__form as-yigin as-yigin--genis">
-        <div class="as-yigin">
+    <div class="as-sayfa">
+      <FormDuzeni>
+        <div class="as-yigin" slot="bas">
           <h1>{t.baslik}</h1>
           <p class="as-giris">{t.giris}</p>
         </div>
         {formAcik && (
-          <div class="as-kagit as-kagit--genis-ic as-yigin">
+          <Fragment>
             <IletisimFormu dil={dil} />
-            <p>
-              {t.form.yedekYol}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
+            <p class="soz-bag">
+              <span>{t.form.yedekYol}</span>
+              <a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
             </p>
-          </div>
+          </Fragment>
         )}
         <noscript>
-          <div class="as-kagit as-yigin">
+          <div class="as-yigin">
             <div class="kart-basligi">{t.betiksiz.baslik}</div>
             <ul>{t.betiksiz.maddeler.map((m) => <li>{m}</li>)}</ul>
             <a class="as-baglanti--tek" href={konuluAdres}>{t.betiksiz.baglanti}</a>
           </div>
         </noscript>
-      </div>
-
-      <div class="iletisim__yan">
-        <h2 class="as-gorunmez">{t.bilgiBasligi}</h2>
-        <div class="as-kagit as-yigin">
-          <h3 class="kart-basligi">{t.yanBaslik}</h3>
-          <Yollar dil={dil} />
-          <p>{t.cizelge}</p>
-          {cizelgeAcik && (
-            <p class="yardim">
-              <span>{cizelge.once}</span>
-              <a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/`}>{cizelge.onceBaglanti}</a>
-            </p>
-          )}
-        </div>
-        <div class="as-kagit as-yigin">
-          <h3 class="kart-basligi">{t.ne.baslik}</h3>
-          <ul>{t.ne.genel.map((m) => <li>{m}</li>)}</ul>
-          {cizelgeAcik && (
-            <dl class="as-yigin">
-              {t.ne.urun.map((u) => (
-                <div>
-                  <dt>{u.konu}</dt>
-                  <dd>{u.cumle}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </div>
-        <div class="as-kagit as-yigin">
-          <h3 class="kart-basligi">{mesajNereye.baslik}</h3>
-          <p>{mesajNereye.metin}</p>
-          <p><a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.nereyeBag}</a></p>
-        </div>
-      </div>
+        <Fragment slot="yan">
+          <h2 class="as-gorunmez">{t.bilgiBasligi}</h2>
+          <div class="blok as-yigin">
+            <h3 class="kart-basligi">{t.yanBaslik}</h3>
+            <Yollar dil={dil} />
+            <p>{t.cizelge}</p>
+            {cizelgeAcik && (
+              <p class="soz-bag">
+                <span>{cizelge.once}</span>
+                <a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/`}>{cizelge.onceBaglanti}</a>
+              </p>
+            )}
+          </div>
+          <div class="blok as-yigin">
+            <h3 class="kart-basligi">{t.ne.baslik}</h3>
+            <ul>{t.ne.genel.map((m) => <li>{m}</li>)}</ul>
+            {cizelgeAcik && (
+              <dl class="as-yigin">
+                {t.ne.urun.map((u) => (
+                  <div>
+                    <dt>{u.konu}</dt>
+                    <dd>{u.cumle}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+          <div class="blok as-yigin">
+            <h3 class="kart-basligi">{mesajNereye.baslik}</h3>
+            <p>{mesajNereye.metin}</p>
+            <p><a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.nereyeBag}</a></p>
+          </div>
+        </Fragment>
+      </FormDuzeni>
     </div>
   </section>
 </Taban>
 
 <style>
-  .iletisim {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: var(--as-bosluk-7);
-  }
-
-  .iletisim__yan {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--as-bosluk-5);
-  }
-
   dt {
     font-weight: 600;
   }
 
   dd {
+    max-width: var(--as-olcu);
     margin: 0;
-  }
-
-  @media (min-width: 60rem) {
-    .iletisim {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    }
-  }
-</style>
-
-<style is:global>
-  /* Geniş ekranda form alanları ikişerli: konu, dönüş bağlantısı, mesaj ve düğme satırı boydan boya. */
-  @media (min-width: 44rem) {
-    .iletisim__form form {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: start;
-      column-gap: var(--as-bosluk-5);
-    }
-
-    .iletisim__form form > :not(.as-alan) {
-      grid-column: 1 / -1;
-    }
-
-    .iletisim__form form > .as-alan:has(textarea, select, [autocomplete="email"]) {
-      grid-column: 1 / -1;
-    }
   }
 </style>

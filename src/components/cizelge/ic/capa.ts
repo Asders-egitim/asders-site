@@ -1,6 +1,6 @@
 // Adresteki çapa kapalı bir kutunun (<details>) içini gösteriyorsa kutu açılır. Betik yoksa tarayıcı
 // kutunun içindeki çapayı kendisi açar ya da kutu basınca açılır.
-function capadakiniAc(): void {
+async function capadakiniAc(): Promise<void> {
   let kimlik: string;
   try {
     kimlik = decodeURIComponent(location.hash.slice(1));
@@ -12,6 +12,8 @@ function capadakiniAc(): void {
   for (let d: Element | null = kutu; d; d = d.parentElement?.closest("details") ?? null) {
     d.setAttribute("open", "");
   }
+  // Kutular 180 ms'de açılır: yeri belli olunca gidilir, yoksa ilk basışta sayfa yerinde kalıyordu.
+  await Promise.allSettled(document.getAnimations().map((a) => a.finished));
   kutu.scrollIntoView();
 }
 

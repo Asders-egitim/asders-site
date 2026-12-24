@@ -1,6 +1,7 @@
 ---
-// Gizlilik bildirimi: içindekiler kartı ve bölüm kartları genişliğe göre bir ile dört sütuna akar (sütun
-// boyları dengelenir; okuma sırası sütun içinde yukarıdan aşağıyadır). noindex: sitemap'te yok.
+// Gizlilik bildirimi: sağ üstte "Bu sayfada", altında kutusuz bölümler genişliğe göre bir ile dört sütuna akar
+// (okuma sırası sütun içinde yukarıdan aşağıyadır). noindex: sitemap'te yok.
+import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
 import SayfaBasi from "../../components/SayfaBasi.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
@@ -18,24 +19,16 @@ const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
 
 <Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={aciklama}>
   <SayfaBasi baslik={t.baslik} giris={t.ozet}>
-    <div class="as-kagit as-yigin" slot="yan">
-      <nav aria-label={sayfa.icindekiler}>
-        <ul class="bag-listesi icindekiler-iki">
-          {bolumler.map((b) => (
-            <li><a class="as-baglanti--tek" href={`#${b.kimlik}`}>{b.baslik}</a></li>
-          ))}
-        </ul>
-      </nav>
-      <p>{sayfa.soru}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></p>
-      <p class="as-soluk">{t.tarih}</p>
-    </div>
+    <p>{sayfa.soru}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></p>
+    <p class="as-soluk">{t.tarih}</p>
+    <Icindekiler kimlik="icindekiler" baglar={bolumler.map((b) => ({ yol: `#${b.kimlik}`, ad: b.baslik }))} slot="yan" />
   </SayfaBasi>
   <section class="as-bolum ustsuz">
     <div class="as-sayfa">
       <h2 class="as-gorunmez">{sayfa.bolumlerBasligi}</h2>
-      <div class="gizlilik">
+      <div class="bloklar">
         {bolumler.map((b) => (
-          <div class="as-kagit as-yigin" id={b.kimlik}>
+          <div class="blok as-yigin" id={b.kimlik}>
             <h3 class="kart-basligi">{b.baslik}</h3>
             <p>{epostaIle(b.metin)}</p>
             {b.maddeler && <ul>{b.maddeler.map((m) => <li>{m}</li>)}</ul>}
@@ -47,23 +40,8 @@ const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
 </Taban>
 
 <style>
-  .gizlilik {
-    columns: 28rem;
-    column-gap: var(--as-bosluk-5);
-  }
-
-  .gizlilik > div {
-    break-inside: avoid;
-    margin-block-end: var(--as-bosluk-5);
-  }
-
   p,
   li {
     overflow-wrap: break-word;
-  }
-
-  .icindekiler-iki {
-    columns: 16rem 2;
-    column-gap: var(--as-bosluk-5);
   }
 </style>

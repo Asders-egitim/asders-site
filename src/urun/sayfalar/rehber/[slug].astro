@@ -29,9 +29,9 @@ const dil = Astro.params.dil as Dil;
 const slug = Astro.params.slug as string;
 const r = ceviri(dil).cizelge.rehber;
 const { headings } = await render(yazi);
-// İçerik bizim depomuzdaki markdown'dır; derlenmiş HTML adım adım sarılır.
+// İçerik bizim depomuzdaki markdown'dır; başındaki "Kısaca" listesi yan sütuna ayrılır.
 const parca = yaziParcalari(yazi.rendered?.html ?? "");
-if (parca.giris === "") throw new Error(`rehber yazısının derlenmiş HTML'i boş: ${yazi.id}`);
+if (parca.metin === "") throw new Error(`rehber yazısının derlenmiş HTML'i boş: ${yazi.id}`);
 const bolumler = headings.filter((h) => h.depth === 2).map((h) => ({ yol: `#${h.slug}`, ad: h.text }));
 const oburYazilar = (await getCollection("blog"))
   .filter((y) => y.id.startsWith(`${dil}/`) && y.id !== yazi.id)
@@ -71,35 +71,28 @@ const ld = {
         <time datetime={tarih.toISOString().slice(0, 10)}>{gunAdi(tarih)}</time>
       </p>
       <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
-      <RehberSonu dil={dil} slot="yan" />
+      <Icindekiler kimlik="icindekiler" baglar={bolumler} slot="yan" />
     </SayfaBasi>
     <div class="as-akis">
-      <div class="as-sayfa ic-makale">
-        <Icindekiler kimlik="icindekiler" baglar={bolumler} />
-        <div class="ic-makale__metin">
-          <div class="ic-yazi">
-            <div class="ic-yazi__giris" set:html={parca.giris} />
-            <div class="ic-yazi__bolumler">
-              {parca.bolumler.map((b) => (<div class="ic-yazi__bolum" set:html={b} />))}
-            </div>
-            <Fragment set:html={parca.kutu} />
-          </div>
-        </div>
-        <div class="ic-makale__yan">
-          <section class="as-yigin">
-            <h2>{r.obur}</h2>
+      <div class="as-sayfa yedi-bes ic-makale">
+        {parca.kisaca && <div class="ic-makale__bas blok as-yigin" set:html={parca.kisaca} />}
+        <div class="ic-makale__metin ic-yazi" set:html={parca.metin} />
+        <div class="ic-makale__son">
+          <RehberSonu dil={dil} />
+          <section class="blok as-yigin">
+            <h2 class="kart-basligi">{r.obur}</h2>
             <ul class="ic-obur">
               {
                 oburYazilar.map((y) => (
-                  <li class="as-kagit kart-tam">
-                    <a href={y.adres}>{y.h1}</a>
+                  <li>
+                    <a class="as-baglanti--tek" href={y.adres}>{y.h1}</a>
                     <p>{y.aciklama}</p>
                   </li>
                 ))
               }
             </ul>
+            <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
           </section>
-          <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
         </div>
       </div>
     </div>
