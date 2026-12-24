@@ -1,7 +1,7 @@
 # 0009: Canlı önizleme: uygulamanın gerçek ekranı, saf çekirdek, ince DOM kenarı
 
 Tarih: 2026-12-24
-Durum: Kabul edildi (altıncı sürüm: uygulamanın kesinleşen Program ekranı; önizleme = gerçek ekran kararı dördüncü sürümdendir)
+Durum: Kabul edildi (yedinci sürüm: uygulamanın kesinleşen Program ekranı, son sözleriyle; önizleme = gerçek ekran kararı dördüncü sürümdendir)
 Kapı: 2Y
 
 Ürün deposundan taşındı (ADR 0011); "ana sayfa" ürün ana sayfasıdır (`/tr/cizelge/`).
@@ -20,9 +20,8 @@ izin vermez. Uygulamanın kaynağı özel, bu depo herkese açıktır.
 - Ekran çerçevesinin içi yalnız ASDers Çizelge'nin **Program ekranıdır (Sınıf görünümü)**: satır = sınıf,
   sütun = gün × ders saati, iki saatlik ders tek kart (soyad ve ders kısaltması, öğretmenin rengi). Yazı boyları
   uygulamanın "Çok büyük" (%150) ayarıdır; `transform: scale` yoktur.
-- **Ölçülen sürüm:** `surum/6.1` dalı, uç `bfdf6e96`, 24 Aralık 2026 (7.0 olarak çıkacak). Program ekranı `f4c44d00` ile yeniden
-  çekildi, değişmemişti. **7.0 günü yeniden karşılaştırılacak.** Kaynak alınmaz; görünüş ölçülerden ve ekran
-  görüntülerinden yeniden yazılır.
+- **Ölçülen sürüm:** `surum/6.1` dalı, uç `6637deda`, 24 Aralık 2026 13:09 (7.0 olarak çıkacak). **7.0 günü yeniden
+  karşılaştırılacak.** Kaynak alınmaz; görünüş ölçülerden ve ekran görüntülerinden yeniden yazılır.
 - Beklenen gerçek tek dosyadadır: `e2e/cizelge/gercek.json` (ölçülen sürüm, uygulamanın söz kalıpları, iki temanın
   renkleri). `demo.test.ts` sözleri, `koyu.spec.ts` renkleri buna karşı sınar.
 - Görünüşe ait değerler iki yerdedir: renk ve ölçek `src/demo/cz-belirtec.css` (`--cz-…`, açık ve koyu), sözler
@@ -30,26 +29,30 @@ izin vermez. Uygulamanın kaynağı özel, bu depo herkese açıktır.
 - Çerçevenin dışı sitenin sesidir: davet, yönerge, "Baştan başla", üç kural, kısaltmalar, not. Çerçevede satış
   metni, dışarıda uygulama taklidi olmaz.
 - Uygulamada olup burada çalışmayan düğme soluktur, `aria-hidden` ve imleçsizdir (`data-sus`); basana tek satır söz çıkar.
-  Bu söz, çerçevenin içinde uygulamada olmayan tek sözdür (`demo.ts`, `eklenen`). Dar çerçevede soluk düğme çizilmez.
+  Bu söz, çerçevenin içinde uygulamada olmayan tek sözdür (`demo.ts`, `eklenen`). 880 px'ten dar çerçevede bir bölümü çizilmez.
 
 **Soluk duranlar:** Dosya, Ayarlar ve yardım, öbür beş sekme, Öğretmen görünümü, Baştan diz…, Kurallar, Daha fazla,
 Haftadan çıkar, Dersi düzenle.
 **Hiç çizilmeyenler:** deneme düğmesi, "Kaydedildi" yazısı (örnek hiçbir şey kaydetmez), durumun ayrıntı penceresi (›), gün
-adının menüsü (▾), Kalanı diz, dizilmeyen dersleri elle alma, Sırala ve Branş seçimi, tek saatlik ders, dizerken yazan sözler
+adının menüsü (▾), Kalanı diz, "Kaydır ve koy" sorusu, dizilmeyen dersleri elle alma, Sırala ve Branş seçimi, tek saatlik ders, dizerken yazan sözler
 (bu küçük örnekte uygulama da saniyenin onda ikisinde bitirir).
 **Bilinçli sapmalar** (`gercek.json`, `sapmalar`):
 
 - **Haftadan çıkma yok.** Uygulama yer değiştiremeyen dersin yerini "Çıkar ve buraya koy" ile verir (sarı); önizleme o saati
-  kırmızı gösterir ve nedenini yazar: tek düğmeyle dizilen örnekte yarım hafta kalmaz.
-- **Reddin nedeni yalnız şeritte** yazar (uygulama bildirimde de yazar, bildirim başlıkları örter).
-- **Hiçbir söz kesilmez, hiçbir düğme taşmaz.** Uygulama uzun nedeni "…" ile keser ve bu yazı boyunda dar pencerede şerit
-  düğmeleri taşar; önizleme sözü küçültür. Bütün hafta görünmüyorsa durum yeri kendi satırındadır.
-- **Dar çerçevenin üst çubuğunda** (< 46rem) yalnız açık sekme, Geri al ve İleri al durur (uygulama altı satıra sarar);
+  kırmızı gösterir ve nedenini yazar: tek düğmeyle dizilen örnekte yarım hafta kalmaz. Şeritteki "HK, MÜ: yer değişir, sorar"
+  sözü de bu yüzden yalnız gerçekten yer değiştirecek dersleri sayar.
+- **Bildirim durum yerinde** çıkar. Uygulamada pencerenin sağ altındaki boş yerdedir; önizlemede orada dersler durur.
+- **Hiçbir söz kesilmez, hiçbir düğme ezilmez.** Uygulama uzun nedeni "…" ile keser, 577-742 px pencerede eldeki dersin şeridi
+  ezilir; önizleme sözü küçültür, 1280 px'ten dar kapta uzun nedende çalışmayan iki düğmeyi çeker.
+- **Dar çerçevenin üst çubuğunda** (< 46rem) yalnız açık sekme, Geri al ve İleri al durur (uygulama beş-altı satıra sarar);
   satır başı 72-120 px'tir (uygulamada 186).
 - **Öbür sınıfların satırları** ders eldeyken uygulamadakinden az solar: yazı okunur kalır.
 - Uygulama öğretmenin başka sınıftaki dersini de yer değiştirmeyi dener; önizleme öğretmenin o sınıfta olduğunu yazar.
 - Satır boş haftada 64 (alçak pencere, telefon), 76, 84 ya da 88 px'tir; dizilince dizilmeyen derslerin yeri üç satıra geçer
   (37-45'er px; uygulamada satır 125). Çerçevenin boyu değişmez.
+
+**Telefonda durum yeri** eldeki dersin iki düğmesi ve beş satırlık bildirim için 100 px ayırır. Boşta kalan üst yarısında,
+uygulamadaki sırayla, soluk "Kurallar" ve "Daha fazla" durur; boş satır kalmaz.
 
 **Sabitleme eklendi.** Uygulamada elle konan ders sabitlenir ve bildirim bunu söyler; sözü yazıp davranışı eklememek yanlış
 olurdu. Telefonda tuzak değildir: sabitlenmiş derse basınca aynı yerde nedeni ve "Sabitlemeyi kaldır" durur, çerçevenin altındaki
@@ -61,7 +64,7 @@ yönerge de anlatır.
 
 1. `node .arac/gercek-denetim.mjs` (depoda değil, sahibin çalışma klasöründe): `gercek.json`'daki her söz kalıbını ve rengi
    uygulamanın tek dosyalık derlemesinde arar, bulamadığını yazar.
-2. Uygulamanın yeni derlemesi ile önizleme aynı genişliklerde (1427, 1060, 904, 742, 577, 356; açık ve koyu; boş, dizili, ders elde,
+2. Uygulamanın yeni derlemesi ile önizleme aynı genişliklerde (1427, 1060, 968, 904, 742, 577, 356; açık ve koyu; boş, dizili, ders elde,
    ret, soru, bildirim) yan yana çekilir. Durağan ekran görüntüleri de aynı gün yenilenir.
 3. Farklar önce `gercek.json`'a, sonra `--cz-…` belirteçlerine ve `demo.ts`'e işlenir; testler kalan yeri gösterir.
 4. Dizili örnek hafta uygulamaya girilir, her dersin bütün saatlerdeki işareti ve sözü önizlemeyle karşılaştırılır.
@@ -103,7 +106,8 @@ yönerge de anlatır.
   tıkla-bırak (WCAG 2.5.7), klavye (T/Enter/Boşluk, Esc, Ctrl+Z; ← → saat, ↑ ↓ sınıf, ders eldeyken ↑ ↓ gün ve Ctrl+← → uygun saat, PageUp/PageDown gün). P sabitler.
   Yer değiştirmeden önce soru çerçevenin içinde açılır (`role="alertdialog"`, odak "Vazgeç"te, çerçevenin gerisi `inert`).
   Görünmeyen güne: ok son günü geçince ya da ders gün okunda bekleyince sayfa döner.
-- Reddedilen bırakışta ders elde kalır, sürüklenmiş olsa da; başka sınıfın satırına sürüklenen yerine döner (uygulamadaki gibi).
+- Reddedilen bırakışta ders elde kalır, sürüklenmiş olsa da; başka sınıfın satırına sürüklenen yerine döner ve söz
+  şeritte 8 sn durur (uygulamadaki gibi).
   Neden şeritte yazar, ilgili kural çerçevenin altında vurgulanır. Bildirim 10 sn'de kapanır ve durum yerinde durur: hiçbir
   şeyi örtmez.
 - Dokunarak sürüklerken hedef parmağın altındaki gözdür; kart parmağın üstünde süzülür.

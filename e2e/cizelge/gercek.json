@@ -3,17 +3,18 @@
   "olculen": {
     "dal": "surum/6.1",
     "tarih": "2026-12-24",
-    "uc": "bfdf6e96"
+    "saat": "13:09",
+    "uc": "6637deda"
   },
   "sapmalar": {
-    "atlananlar": "Çerçevede çizilmeyenler: Deneme satırı, “Kaydedildi” yazısı, durumun ayrıntı penceresi (›), gün adı menüsü (▾), Sırala ve Branş seçimi, “sürükleyip bırakın”. Soluk durup çalışmayanlar: Dosya, Ayarlar ve yardım, öbür sekmeler, Öğretmen, Baştan diz…, Kurallar, Daha fazla, Haftadan çıkar, Dersi düzenle.",
-    "haftadanCikma": "Uygulamada yer değiştiremeyen dersin yerine “Çıkar ve buraya koy” denebilir (sarı); önizleme o saati kırmızı gösterir ve nedenini yazar.",
-    "retBildirimi": "Uygulama reddin nedenini hem şeritte hem bildirimde yazar; önizleme yalnız şeritte.",
-    "darCubuk": "Dar çerçevede uygulama iki satıra sığmayan nedeni “…” ile keser, şerit düğmeleri taşabilir; önizleme sözü küçültüp bütünüyle yazar, durum yeri kendi satırındadır.",
-    "darUst": "736 px'ten dar çerçevede üst çubuğun yalnız açık sekmesi, Geri al ve İleri al durur (uygulama altı satıra sarar).",
+    "atlananlar": "Çerçevede çizilmeyenler: Deneme satırı, “Kaydedildi” yazısı, durumun ayrıntı penceresi (›), gün adı menüsü (▾), Kalanı diz, “Kaydır ve koy”, Sırala ve Branş seçimi, “sürükleyip bırakın”. Soluk durup çalışmayanlar: Dosya, Ayarlar ve yardım, öbür sekmeler, Öğretmen, Baştan diz…, Kurallar, Daha fazla, Haftadan çıkar, Dersi düzenle.",
+    "haftadanCikma": "Uygulamada yer değiştiremeyen dersin yerine “Çıkar ve buraya koy” denebilir (sarı); önizleme o saati kırmızı gösterir ve nedenini yazar. Şeritteki “…: yer değişir, sorar” da bu yüzden yalnız gerçekten yer değiştirecek dersleri sayar.",
+    "darCubuk": "Uygulama iki satıra sığmayan nedeni “…” ile keser, 577-742 px pencerede eldeki dersin şeridi ezilir; önizleme sözü küçültüp bütünüyle yazar, 1280 px'ten dar kapta uzun nedende iki soluk düğmeyi çeker.",
+    "darUst": "736 px'ten dar çerçevede üst çubuğun yalnız açık sekmesi, Geri al ve İleri al durur (uygulama beş-altı satıra sarar).",
     "baskaSinif": "Uygulama öğretmenin başka sınıftaki dersini de yer değiştirmeyi dener; önizleme öğretmenin o sınıfta olduğunu yazar.",
     "soluk": "Soluk düğmeye basınca çıkan tek söz uygulamada yoktur.",
-    "solukSatir": "Ders eldeyken öbür sınıfların satırları uygulamadakinden az solar; yazı okunur kalır."
+    "solukSatir": "Ders eldeyken öbür sınıfların satırları uygulamadakinden az solar; yazı okunur kalır.",
+    "bildirimYeri": "Uygulamanın bildirimi pencerenin sağ altındaki boş yerde çıkar; önizlemede orada dersler durduğu için durum yerinde çıkar."
   },
   "renkler": {
     "bg": ["#cfd8e4", "#010204"],
@@ -64,7 +65,7 @@
     "kapat": "Kapat",
     "alindi": "{ders} alındı.",
     "nereyeKlavye": "← → saat · Ctrl+← → uygun saat · ↑ ↓ gün · Enter bırakır · Esc vazgeçer",
-    "yerYok": "Bu dersin gidebileceği boş saat yok.",
+    "yerYok": "Bu dersin gidebileceği boş saat yok",
     "birakilabilir": "Buraya bırakılabilir.",
     "satirDisi": "Bu ders yalnız {ad} satırına bırakılır.",
     "kapali": "{kim}, {gun} {saat}. saatte kapalı",
@@ -75,8 +76,6 @@
     "takasOlmazKisa": "Takas olmaz: {sebep}",
     "takasOlacak": "{bir} ile {iki} yer değiştirecek",
     "takasOldu": "{bir} ile {iki} yer değiştirdi",
-    "retFare": "Başka saat seçin ya da Esc’ye basın.",
-    "retDokunma": "Başka saat seçin ya da Vazgeç’e dokunun.",
     "vazgecildi": "Taşımadan vazgeçildi.",
     "gunSecici": "Haftada görünen günler",
     "oncekiGun": "Önceki gün",
@@ -99,9 +98,9 @@
     "dersiDuzenle": "Dersi düzenle",
     "yesilBasin": "Yeşil saate basın: {saatler}",
     "yesilDokunun": "Yeşil saate dokunun: {saatler}",
-    "otekiGunler": "Uygun saatler öteki günlerde: {saatler}",
-    "bosDerste": "Boş görünen saatlerde öğretmenin dersi var.",
-    "bosGelmiyor": "Öğretmen boş görünen saatlerde gelmiyor.",
+    "otekiGunler": "Uygun: {saatler}",
+    "bosDerste": "{kim} boş görünen saatlerde başka sınıfta",
+    "bosGelmiyor": "{kim} boş görünen saatlerde gelmiyor",
     "sigmaz": "{boy} saatlik ders güne sığmıyor",
     "retElde": "Bırakılamadı, ders hâlâ elinizde: {sebep}.",
     "takasBaslik": "Dersler yer değiştirsin mi?",
@@ -116,9 +115,12 @@
     "dizilmeyenler": "Dizilmeyen dersler: {n} saat",
     "geriDizme": "{n} saat haftadan çıktı",
     "geriTasima": "{ders} eski yerine döndü",
-    "geriTakas": "{n} saat eski yerine döndü",
-    "geriAdim": "Geri alındı: {ne}",
+    "geriTakas": "Dersler eski yerine döndü",
     "ileriAdim": "İleri alındı: {ne}",
-    "dersYok": "Ders yok: {gunler}"
+    "dersYok": "Ders yok: {gunler}",
+    "isaretEki": "{isaret}: yer değişir, sorar",
+    "ileriTakas": "dersler yer değiştirdi",
+    "geriSabit": "{n} saatin sabitlemesi kaldırıldı",
+    "geriCozme": "{n} saat sabitlendi"
   }
 }

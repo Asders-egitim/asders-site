@@ -9,6 +9,10 @@ type Ton = "eksik" | "hazir" | "olur" | "uyari" | "engel";
 
 /** Uzun cümle daha küçük yazılır; yine de sığmazsa şerit uzar, hiçbir şeyi örtmez. */
 const UZUN = 46;
+/** Bundan uzun neden orta genişlikte çalışmayan iki düğmenin yerini de alır. */
+const COK_UZUN = 90;
+/** Elde ders kalmadan yazan söz (satır dışına sürükleme) bu kadar durur. */
+const SOZ_MS = 8000;
 /** Bildirimin ömrü; üstünde durulunca ya da odak içindeyken uzar. */
 const BILDIRIM_MS = 10_000;
 const BILDIRIM_EK_MS = 2000;
@@ -19,7 +23,19 @@ export function cubukYaz(sahne: Sahne, metin: string, ton: Ton): void {
   const cubuk = parca(sahne, "cubuk");
   cubuk.dataset.tur = ton;
   cubuk.toggleAttribute("data-uzun", metin.length > UZUN);
+  cubuk.toggleAttribute("data-cok-uzun", metin.length > COK_UZUN);
   yaz(parca(sahne, "cubuk-metni"), metin);
+}
+
+/** Ders elde değilken şeritte birkaç saniye duran söz; araya yeni bir iş girerse şerit zaten yenilenir. */
+export function gecerkenYaz(sahne: Sahne, metin: string): void {
+  cubukYaz(sahne, metin, "engel");
+  window.clearTimeout(sahne.sozSayaci);
+  sahne.sozSayaci = window.setTimeout(() => {
+    if (!sahne.tutulan) {
+      cubuguTazele(sahne);
+    }
+  }, SOZ_MS);
 }
 
 function yonerge(sahne: Sahne): string {
@@ -40,8 +56,8 @@ function yonerge(sahne: Sahne): string {
 function dugmeleriYaz(sahne: Sahne): void {
   const sabit = sahne.secili !== null;
   const elde = sahne.tutulan !== null;
-  // Klavyeyle ve sürüklerken yalnız "Vazgeç" durur (uygulamadaki gibi).
-  const basarak = elde && sahne.kip !== "klavye" && !sahne.surukleniyor;
+  // Klavyeyle ve sürükleyip bırakamayınca yalnız "Vazgeç" durur (uygulamadaki gibi).
+  const basarak = elde && sahne.kip !== "klavye" && !sahne.surukleniyor && !sahne.suruklendi;
   parca(sahne, "vazgec").hidden = !(sabit || (elde && !sahne.surukleniyor));
   parca(sahne, "sabitle").hidden = !(sabit || basarak);
   parca(sahne, "duzenle").hidden = !(sabit || basarak);

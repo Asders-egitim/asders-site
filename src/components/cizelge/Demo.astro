@@ -14,6 +14,7 @@ import "../../demo/cz-belirtec.css";
 import "../../demo/cz-kabuk.css";
 import "../../demo/cz-kutu.css";
 import "../../demo/cz-soz.css";
+import "../../demo/cz-soru.css";
 import "../../demo/cz-dizilmeyen.css";
 import "../../demo/cz-izgara.css";
 import "../../demo/cz-olcu.css";
@@ -41,15 +42,15 @@ const kumeler = ornekHafta.siniflar.map((sinif) => {
     <div class="cz-ust">
       <span class="cz-dugme cz-sus cz-orta" data-sus aria-hidden="true"><SahneSimge ad="dosya" />{u.dosya}<SahneSimge ad="asagi" /></span>
       <span class="cz-program-adi" aria-hidden="true">{u.programAdi}</span>
-      <button type="button" class="cz-dugme cz-geri" data-geri data-canli aria-label={u.geriAl} title={u.geriAl} disabled>
-        <SahneSimge ad="geri" /><span>{u.geriAl}</span>
+      <button type="button" class="cz-dugme cz-simge" data-geri data-canli aria-label={u.geriAl} title={u.geriAl} disabled>
+        <SahneSimge ad="geri" />
       </button>
-      <button type="button" class="cz-dugme cz-geri" data-ileri data-canli aria-label={u.ileriAl} title={u.ileriAl} disabled>
-        <SahneSimge ad="yeniden" /><span>{u.ileriAl}</span>
+      <button type="button" class="cz-dugme cz-simge" data-ileri data-canli aria-label={u.ileriAl} title={u.ileriAl} disabled>
+        <SahneSimge ad="yeniden" />
       </button>
-      <span class="cz-dugme cz-sus cz-orta" data-sus aria-hidden="true"><SahneSimge ad="ayar" />{u.ayarlar}</span>
+      <span class="cz-dugme cz-sus cz-simge cz-orta" data-sus aria-hidden="true" title={u.ayarlar}><SahneSimge ad="ayar" /></span>
       <ul class="cz-sekmeler" data-sekmeler aria-hidden="true">
-        {u.sekmeler.map(({ simge, ad }, i) => <li class:list={[{ "cz-acik": i === 0 }]} data-sus={i === 0 ? undefined : ""}><SahneSimge ad={simge} />{ad}</li>)}
+        {u.sekmeler.map((ad, i) => <li class:list={[{ "cz-acik": i === 0 }]} data-sus={i === 0 ? undefined : ""}>{ad}</li>)}
       </ul>
     </div>
     <div class="cz-serit">
@@ -78,6 +79,11 @@ const kumeler = ornekHafta.siniflar.map((sinif) => {
           <span class="cz-dugme cz-sus cz-genis" data-sus data-duzenle aria-hidden="true" hidden>{u.dersiDuzenle}</span>
           <button type="button" class="cz-dugme cz-vazgec" data-vazgec hidden>{u.vazgec}</button>
         </div>
+        {/* Telefonda bu iki düğme durum sözünün üstündeki sırayı doldurur (uygulamadaki sıra). */}
+        <span class="cz-dar-ek" aria-hidden="true">
+          <span class="cz-dugme cz-sus" data-sus><SahneSimge ad="kurallar" />{u.kurallar}</span>
+          <span class="cz-dugme cz-sus" data-sus><SahneSimge ad="daha" />{u.dahaFazla}<SahneSimge ad="asagi" /></span>
+        </span>
         <div class="cz-bildirim" data-bildirim data-tur="bilgi" hidden>
           <SahneSimge ad="bilgi" />
           <p data-bildirim-metni></p>
