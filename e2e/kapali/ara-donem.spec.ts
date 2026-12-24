@@ -21,7 +21,8 @@ test("ürünün durumu bir kez yazar; hiçbir sayfada ürün bağlantısı yok",
   const ana = page.locator("main");
   expect((await ana.textContent())?.match(/henüz yayında değil/gi)).toHaveLength(1);
   await expect(page.locator(".sahne-alt > p")).toHaveText(
-    "Derse basın, sonra yeşil saate. Çizelge henüz yayında değil.",
+    "Derse basın, sonra noktalı saate. Çizelge henüz yayında değil.",
+    { useInnerText: true },
   );
   await expect(ana).not.toContainText(/\d\.\d|indir/i);
   await expect(page.locator("#urunler h3")).toHaveText([

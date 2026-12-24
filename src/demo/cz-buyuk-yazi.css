@@ -1,0 +1,80 @@
+/* Okurun büyüttüğü yazı (WCAG 1.4.4, 1.4.10): telefonun içi kırılır ve uzar, hiçbir şey kesilmez. Eşikler kabın enidir ve
+   kök yazı boyuyla ölçülür: tarayıcının yazı ayarı da yalnız metin büyütme de aynı kurala düşer. 16 px'te hiçbir telefon bu
+   kadar dar değildir. */
+
+/* Izgaranın yazısı sığdığı kadar büyür; sığmayan sekme ve saatler çizilmez. */
+@container cz (max-width: 16.5rem) {
+  .cz {
+    --cz-ad-en: 24cqw;
+  }
+
+  .cz-izgara :is(th, td),
+  .cz-izgara .cz-satir-basi {
+    font-size: min(1rem, 5.5cqw);
+  }
+
+  .cz-kart > b {
+    font-size: min(1.1875rem, 8cqw);
+  }
+
+  .cz-kart > span {
+    font-size: min(1rem, 7cqw);
+  }
+
+  .cz-sekmeler li:nth-child(n + 3),
+  .cz-izgaralar .cz-izgara .cz-zil {
+    display: none;
+  }
+}
+
+/* Öğretmenin haftasında saat ve sınıf alt satıra kırılır. */
+@container cz (max-width: 16.5rem) {
+  .kisi-gun {
+    align-items: start;
+  }
+
+  .kisi-dersler > span {
+    white-space: normal;
+  }
+}
+
+@container cz (max-width: 13rem) {
+  .cz-kisi .kisi-bas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cz-kisi .kisi-kod {
+    display: none;
+  }
+}
+
+/* Okur yazıyı iki katına çıkardıysa: yalnız açık sekme, durum sözü kendi satırında; sözcük ortasından kırılmaz. */
+@container cz (max-width: 13rem) {
+  .cz {
+    --cz-kenar: 0.375rem;
+
+    overflow-wrap: break-word;
+  }
+
+  .cz-sekmeler li:nth-child(n + 2) {
+    display: none;
+  }
+
+  .cz-serit > .cz-cubuk {
+    flex-basis: 100%;
+  }
+}
+
+@container cz (max-width: 8rem) {
+  .cz-serit > .cz-cubuk {
+    padding-inline: 0.125rem;
+  }
+
+  .cz-gunler .cz-dugme {
+    min-width: 2.25rem;
+  }
+
+  .cz-gunler > b {
+    min-width: 1.75rem;
+  }
+}

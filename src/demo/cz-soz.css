@@ -21,7 +21,8 @@
   align-items: center;
   gap: 0.375rem;
   min-width: 0;
-  min-height: 3.375rem;
+  /* Dar telefonda üç satır. */
+  min-height: 3.625rem;
   padding: 0.0625rem 0.5rem;
   border: 1px solid transparent;
   border-radius: 8px;

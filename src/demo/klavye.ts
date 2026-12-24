@@ -137,12 +137,13 @@ function belgeTusu(sahne: Sahne, olay: KeyboardEvent): void {
 
 /**
  * Ders eldeyken ızgaranın dışına basılır ya da odak çıkarsa vazgeçilir. Şerit (gün okları, durum yeri, "Vazgeç") ve
- * öbür cihazlar taşımanın parçasıdır: odak oraya geçince ya da oraya basınca ders elde kalır.
+ * öbür cihazlar taşımanın parçasıdır: odak oraya geçince ya da oraya basınca ders elde kalır. Oradan sahnenin dışına
+ * çıkınca da bırakılır: her genişlikte aynı.
  */
 function disariyiIzle(sahne: Sahne, yutulacak: () => boolean): void {
   const icerde = (hedef: EventTarget | null): boolean =>
     (hedef as Element | null)?.closest?.("[data-izgaralar], .cz-serit, [data-one-al]") != null;
-  sahne.ekran.addEventListener("focusout", (olay) => {
+  sahne.kok.addEventListener("focusout", (olay) => {
     // Fareyle basınca odak sayfanın kendisine geçebilir; o yolu aşağıdaki tıklama dinler.
     if (sahne.kip === "klavye" && olay.relatedTarget && !icerde(olay.relatedTarget)) {
       vazgec(sahne);
@@ -161,8 +162,8 @@ function kipiIzle(sahne: Sahne): void {
   const degis = (kip: Sahne["kip"]): void => {
     sahne.kip = kip;
   };
-  sahne.ekran.addEventListener("keydown", () => degis("klavye"), { capture: true });
-  sahne.ekran.addEventListener(
+  sahne.kok.addEventListener("keydown", () => degis("klavye"), { capture: true });
+  sahne.kok.addEventListener(
     "pointerdown",
     (olay) => degis(olay.pointerType === "touch" ? "dokunma" : "fare"),
     { capture: true },

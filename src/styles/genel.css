@@ -25,12 +25,26 @@ main h3 {
   font-size: var(--as-boy-4);
 }
 
-/* Okur telefonda yazıyı büyüttüyse (eşik em'dir; 16 px'te hiçbir telefon bu kadar dar değildir) uzun söz ve e-posta
-   satır ortasından kırılır: sayfa yana kaymaz. */
-@media (max-width: 19.5rem) {
-  main,
-  body > footer {
+/* Sayfanın eni kök yazı boyuyla ölçülür: `@media`daki rem tarayıcının öntanımlı yazı boyudur, kap sorgusundaki ise sayfanın
+   gerçek yazı boyu. Okur yazıyı hangi yoldan büyütürse büyütsün düzen aynı eşikte sarar (WCAG 1.4.4, 1.4.10). Eşikler
+   `@media`dakinden 1rem küçüktür: kap, kaydırma çubuğunu saymaz. */
+main,
+body > footer {
+  container: sayfa / inline-size;
+}
+
+/* Okur telefonda yazıyı büyüttüyse (16 px'te hiçbir telefon bu kadar dar değildir) uzun söz ve e-posta satır ortasından
+   kırılır: sayfa yana kaymaz. */
+@container sayfa (max-width: 19.5rem) {
+  main > *,
+  main :is(.as-akis, .konular, h1, h2, h3, p, li, a, label, small),
+  body > footer > * {
     overflow-wrap: anywhere;
+  }
+
+  main :is(summary > *, .as-alan > *, .form-karti form > *, .soz-bag > *) {
+    min-width: 0;
+    max-width: 100%;
   }
 
   main .as-baglanti--tek {

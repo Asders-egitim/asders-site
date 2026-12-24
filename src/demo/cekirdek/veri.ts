@@ -63,8 +63,8 @@ const sinifinDersleri = ([sinif, yuk]: readonly [Sinif, Yuk]): Ders[] =>
       : [];
   });
 
-/** Telefonda ilk görünen öğretmen: salı kapalıdır, iki sınıfa girer. */
-export const ILK_OGRETMEN = "AU";
+/** Telefonda ilk görünen öğretmen: görünen ilk günün (salı) ilk dersini verir, ızgarada da adı okunur. */
+export const ILK_OGRETMEN = "EA";
 
 export const ornekHafta: Durum = {
   gunSayisi: 6,

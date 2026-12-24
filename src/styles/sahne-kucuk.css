@@ -34,7 +34,7 @@
 }
 
 /* Tablet boyunda ikinci sıradadırlar (sahne.css). */
-@media (min-width: 44rem) and (max-width: 63.99rem) {
+@container sayfa (min-width: 43rem) and (max-width: 62.99rem) {
   .kucuk,
   .sahne[data-onde="tablet"] .kucuk--ekran {
     grid-row: 2;
@@ -53,24 +53,33 @@
   width: 100%;
   aspect-ratio: 3 / 2;
   text-align: start;
-  padding: 0.375rem;
+  padding: 0.5625rem;
   border: 1px solid var(--as-cerceve-cizgi);
-  border-radius: 0.75rem;
+  border-radius: 1.125rem;
   background: var(--kasa-rengi);
   box-shadow: var(--as-kot-4);
   transition: translate var(--as-sure) var(--as-yay);
 }
 
 .kucuk-kasa > .ayna {
-  border-radius: 0.4375rem;
+  border-radius: 0.5625rem;
 }
 
+/* Bilgisayarın kenarı ince, çenesi ve ayağı vardır; tabletin kasası eşit kalındır, kamerası vardır. */
 .kucuk--ekran .kucuk-kasa {
   aspect-ratio: 16 / 10;
+  padding: 0.3125rem 0.3125rem 0.625rem;
+  border-radius: 0.625rem;
+}
+
+.kucuk--ekran .ayna {
+  border-radius: 0.3125rem;
 }
 
 .kucuk-ayak {
   --ayak: 1.25rem;
+
+  transition: translate var(--as-sure) var(--as-yay);
 }
 
 /* Ayağıyla birlikte tabletten uzun durmasın. */
@@ -113,6 +122,27 @@
   height: 0.5rem;
 }
 
+/* Tabletin kamerası: üst kenarın ortasında bir nokta. */
+.kucuk--tablet .kucuk-kasa::before,
+.on-kasa::after {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 50%;
+  width: 0.1875rem;
+  height: 0.1875rem;
+  border-radius: 999px;
+  background: var(--as-cizgi-koyu);
+  translate: -50%;
+}
+
+.on-kasa::after {
+  display: var(--kamera-hali, none);
+  top: 0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
 .kucuk-ad {
   position: absolute;
   inset-block-start: 100%;
@@ -130,7 +160,7 @@
 }
 
 @media (hover: hover) {
-  .kucuk:not(:disabled):hover .kucuk-kasa {
+  .kucuk:not(:disabled):hover :is(.kucuk-kasa, .kucuk-ayak) {
     translate: 0 -0.375rem;
   }
 }

@@ -1,0 +1,28 @@
+---
+// Izgaranın ve altındaki soluk satırların ortak sütunları: ad, gün gün ders saatleri, öğle arası ve sağ kenarda öbür
+// günün ucu. İki tablo bu yüzden aynı hizadadır.
+import { YARIM_HAFTA } from "../../demo/ayna-cizim";
+import { ARA, GUNDEKI_SAAT } from "../../demo/cekirdek/veri";
+
+interface Props {
+  gunSayisi: number;
+}
+
+const { gunSayisi } = Astro.props;
+const gizli = (gun: number) => gun >= YARIM_HAFTA;
+---
+<colgroup>
+  <col class="cz-k-ad" />
+  {
+    Array.from({ length: gunSayisi * GUNDEKI_SAAT }, (_, i) => {
+      const gun = Math.floor(i / GUNDEKI_SAAT);
+      return (
+        <>
+          {i % GUNDEKI_SAAT === ARA && <col class="cz-k-ara" data-gun={gun} hidden={gizli(gun)} />}
+          <col data-gun={gun} hidden={gizli(gun)} />
+        </>
+      );
+    })
+  }
+  <col class="cz-k-yan" />
+</colgroup>

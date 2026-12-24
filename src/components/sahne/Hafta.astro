@@ -18,12 +18,12 @@ const { hafta, adli = false } = Astro.props;
 const t = demoTr.telefon;
 const kisi = ogretmenBul(hafta, ILK_OGRETMEN);
 ---
-<span class="kisi" data-hafta data-renk={kisi.renk} >
+<span class="kisi" data-hafta data-renk={kisi.renk}>
   <span class="kisi-bas" id={adli ? "cz-kisi-bas" : undefined}>
+    <span class="kisi-etiket">{t.haftasi}{adli && <span class="as-gorunmez">: </span>}</span>
     <span class="kisi-kod" data-kod aria-hidden="true">{kisi.kod}</span>
     <span class="kisi-ad" data-ad>{kisi.ad}</span>
     <span class="kisi-brans" data-brans>{t.brans(kisi.brans)}</span>
-    {adli && <span class="as-gorunmez">{t.haftasi}</span>}
   </span>
   {
     ogretmenProgrami(hafta, ILK_OGRETMEN).map(({ gun, dersler, kapali }) => (

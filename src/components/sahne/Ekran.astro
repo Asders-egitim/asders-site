@@ -5,6 +5,7 @@
 // çizer; betik gelene kadar düğmeler görünmez. Satır içi stil ve betik yoktur (CSP): renk `data-renk` ile gelir.
 import type { Durum } from "../../demo/cekirdek/tipler";
 import { demoTr as t } from "../../i18n/tr/cizelge/demo";
+import Devam from "./Devam.astro";
 import Hafta from "./Hafta.astro";
 import Izgara from "./Izgara.astro";
 import Simge from "./Simge.astro";
@@ -15,7 +16,9 @@ import "../../demo/cz-soz.css";
 import "../../demo/cz-soru.css";
 import "../../demo/cz-izgara.css";
 import "../../demo/cz-isaret.css";
+import "../../demo/cz-devam.css";
 import "../../demo/cz-kisi.css";
+import "../../demo/cz-buyuk-yazi.css";
 
 interface Props {
   hafta: Durum;
@@ -54,6 +57,7 @@ const u = t.uygulama;
     <div class="cz-izgaralar" data-izgaralar>
       <Izgara hafta={hafta} />
     </div>
+    <Devam gunSayisi={hafta.gunSayisi} />
     <p id="cz-klavye" class="as-gorunmez" data-canli>{t.okuyucu.klavye}</p>
     <section class="cz-kisi" aria-labelledby="cz-kisi-bas"><Hafta hafta={hafta} adli /></section>
     <Soru />

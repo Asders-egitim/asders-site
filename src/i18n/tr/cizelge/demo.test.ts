@@ -89,8 +89,8 @@ describe("çerçevenin içindeki sözler", () => {
   it("neden öğretmenin adıyla başlar; ders alınınca ne yapılacağı baş harfsiz söylenir", () => {
     expect(u.yerYok(ders, "gelmiyor")).toBe("Ayşe Uçar boş görünen saatlerde gelmiyor");
     expect([u.yesil("fare"), u.yesil("dokunma")]).toEqual([
-      "Yeşil saate basın",
-      "Yeşil saate dokunun",
+      "Yeşil, noktalı saate basın",
+      "Yeşil, noktalı saate dokunun",
     ]);
     expect(u.takasEki).toBe("⇄ işaretli dersle yer değişir.");
   });

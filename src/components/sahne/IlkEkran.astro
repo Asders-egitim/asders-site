@@ -45,19 +45,19 @@ const { baslik, alt } = Astro.props;
   }
 
   /* Boylar rem'dir: okurun yazı ayarıyla büyür. Geniş ekranda başlık tek satırdır (metin 23,6 em; %9 payla sığar). */
-  @media (min-width: 60rem) {
+  @container sayfa (min-width: 59rem) {
     h1 {
       font-size: 2.25rem;
     }
   }
 
-  @media (min-width: 80rem) {
+  @container sayfa (min-width: 79rem) {
     h1 {
       font-size: 2.875rem;
     }
   }
 
-  @media (min-width: 85rem) {
+  @container sayfa (min-width: 84rem) {
     h1 {
       font-size: 3.25rem;
     }
@@ -76,36 +76,40 @@ const { baslik, alt } = Astro.props;
   }
 
   /* Alçak bilgisayar penceresi: düğme de ilk ekranda kalsın (styles/sahne-olcu.css). */
-  @media (min-width: 64rem) and (max-height: 51.99rem) {
-    section.ilk.as-bolum {
-      padding-block-start: var(--as-bosluk-2);
-    }
+  @media (max-height: 51.99rem) {
+    @container sayfa (min-width: 63rem) {
+      section.ilk.as-bolum {
+        padding-block-start: var(--as-bosluk-2);
+      }
 
-    .ilk__soz {
-      margin-block-end: var(--as-bosluk-3);
-    }
+      .ilk__soz {
+        margin-block-end: var(--as-bosluk-3);
+      }
 
-    .as-giris {
-      margin-block-start: var(--as-bosluk-1);
-      font-size: var(--as-boy-3);
-    }
+      .as-giris {
+        margin-block-start: var(--as-bosluk-1);
+        font-size: var(--as-boy-3);
+      }
 
-    .ilk__eylem {
-      margin-block-start: var(--as-bosluk-2);
-    }
-  }
-
-  @media (min-width: 64rem) and (max-height: 47rem) {
-    h1 {
-      font-size: 2.5rem;
-    }
-
-    .ilk__eylem {
-      margin-block-start: var(--as-bosluk-1);
+      .ilk__eylem {
+        margin-block-start: var(--as-bosluk-2);
+      }
     }
   }
 
-  @media (max-width: 43.99rem) {
+  @media (max-height: 47rem) {
+    @container sayfa (min-width: 63rem) {
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .ilk__eylem {
+        margin-block-start: var(--as-bosluk-1);
+      }
+    }
+  }
+
+  @container sayfa (max-width: 42.99rem) {
     section.ilk.as-bolum {
       padding-block: var(--as-bosluk-4) var(--as-bosluk-6);
     }
@@ -116,7 +120,7 @@ const { baslik, alt } = Astro.props;
 
     /* En çok üç satır: "ASDers Çizelge dizsin." %5 payla sığar. Yazı büyütülünce en uzun sözcük sığana dek büyür. */
     h1 {
-      font-size: min(1.875rem, (100vw - 2rem) / 6.6);
+      font-size: min(1.875rem, (100cqw - 2rem) / 6.6);
     }
 
     .as-giris {
@@ -125,15 +129,15 @@ const { baslik, alt } = Astro.props;
   }
 
   /* Eşikler px'tir: rem olsaydı okurun yazısı büyüdükçe telefon "daha dar" sayılır, başlık küçülürdü. */
-  @media (max-width: 383px) {
+  @container sayfa (max-width: 383px) {
     h1 {
-      font-size: min(max(1.5rem, (100vw - 32px) / 11.7), (100vw - 2rem) / 6.6);
+      font-size: min(max(1.5rem, (100cqw - 32px) / 11.7), (100cqw - 2rem) / 6.6);
     }
   }
 
-  @media (max-width: 351px) {
+  @container sayfa (max-width: 351px) {
     h1 {
-      font-size: min(1.5rem, (100vw - 2rem) / 6.6);
+      font-size: min(1.5rem, (100cqw - 2rem) / 6.6);
     }
   }
 </style>

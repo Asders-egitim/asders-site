@@ -56,7 +56,9 @@ test("bas, yeşil saate bas: üç cihaz birden değişir, geri alınca üçü de
   await ac(page);
   const [tablet, telefon] = [kucuk(page, "tablet"), kucuk(page, "telefon")];
   await goz(page, "A", SALI, 2).click();
-  await expect(cubuk(page)).toHaveText("Yeşil saate basın. ⇄ işaretli dersle yer değişir.");
+  await expect(cubuk(page)).toHaveText(
+    "Yeşil, noktalı saate basın. ⇄ işaretli dersle yer değişir.",
+  );
   await expect(goz(page, "A", CARSAMBA, 4)).toHaveAttribute("data-isaret", "olur");
   await expect(sahne(page).locator('td[data-sinif="B"][data-isaret]')).toHaveCount(0);
   // Telefon dokunulan dersin öğretmenine geçer, ders iki küçük cihazda da işaretlidir.
@@ -65,7 +67,7 @@ test("bas, yeşil saate bas: üç cihaz birden değişir, geri alınca üçü de
   await expect(aynadaki(tablet, "A-HK-1")).toHaveAttribute("data-elde", "");
   // Tek satır sözün yerini işaretlerin anlamı alır.
   await expect(sahne(page).getByRole("list", { name: "İşaretler" })).toBeVisible();
-  await expect(sahne(page).getByText("Derse basın, sonra yeşil saate.")).toBeHidden();
+  await expect(sahne(page).getByText("Derse basın, sonra noktalı saate.")).toBeHidden();
 
   await goz(page, "A", CARSAMBA, 4).hover();
   await expect(cubuk(page)).toHaveText("Buraya bırakılabilir.");
@@ -456,6 +458,34 @@ test.describe("klavye", () => {
     await birakti(page);
   });
 
+  for (const [width, onde] of [
+    [1366, "ekran"],
+    [1366, "telefon"],
+    [820, "ekran"],
+    [390, "ekran"],
+  ] as const) {
+    test(`${width}, ${onde} önde: ders eldeyken Tab ile sahneden çıkınca ders bırakılır`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await ac(page);
+      if (onde !== "ekran") await kucuk(page, onde).click();
+      await goz(page, "A", SALI, 0).focus();
+      await page.keyboard.press("t");
+      await tutuyor(page);
+      const sahnede = () => sahne(page).evaluate((k) => k.contains(document.activeElement));
+      // Yan cihazların düğmelerinde ders elde kalır; oradan çıkınca bırakılır.
+      for (let i = 0; i < 4 && (await sahnede()); i++) {
+        await tutuyor(page);
+        await page.keyboard.press("Tab");
+      }
+      expect(await sahnede()).toBe(false);
+      await birakti(page);
+      await expect(parca(page, "diz")).toBeVisible();
+      await expect(kart(goz(page, "A", SALI, 0))).toHaveText("Avcı Biy");
+    });
+  }
+
   test("T alır, Enter bırakır, odak dersi izler; Esc vazgeçer; Ctrl+Z yalnız odak sahnedeyken geri alır", async ({
     page,
   }) => {
@@ -540,7 +570,9 @@ for (const [width, height] of [
       await ac(page);
       await expect(parca(page, "aralik")).toHaveText("Sal");
       await goz(page, "A", SALI, 0).tap();
-      await expect(cubuk(page)).toHaveText("Yeşil saate dokunun. ⇄ işaretli dersle yer değişir.");
+      await expect(cubuk(page)).toHaveText(
+        "Yeşil, noktalı saate dokunun. ⇄ işaretli dersle yer değişir.",
+      );
       const hafta = sahne(page).locator(".cz [data-hafta]");
       await expect(hafta.locator("[data-ad]")).toHaveText("Elif Avcı");
       for (let i = 0; i < 3; i++) await parca(page, "sonraki").tap();
@@ -718,6 +750,12 @@ async function duraganHal(page: Page, gun: number): Promise<void> {
   for (const oge of await sahne(page).locator("button:visible").all()) {
     await expect(oge).toBeDisabled();
   }
+  // Basılacak bir şey yokken "basın" denmez, el imleci çıkmaz.
+  const soz = sahne(page).locator(".sahne-alt > p");
+  await expect(soz).toHaveText("Örnek bir haftalık program. Çizelge henüz yayında değil.", {
+    useInnerText: true,
+  });
+  await expect(goz(page, "A", SALI, 0)).not.toHaveCSS("cursor", "pointer");
 }
 
 test.describe("betik kapalı", () => {

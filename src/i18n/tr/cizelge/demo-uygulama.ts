@@ -95,8 +95,9 @@ export const uygulama = {
   /** Klavyeyle alınca. */
   alindi: (ders: Ders): string =>
     `${kodluAd(ders)}${ders.yer ? ` (${dersYeri(ders.yer)})` : ""} alındı. ${KLAVYE_YOLU}`,
-  /** Uygulama saatleri sayar ve sarı işaretleri baş harfle açıklar; sahne yalnız ne yapılacağını söyler (ADR 0009). */
-  yesil: (kip: Kip): string => `Yeşil saate ${kip === "dokunma" ? "dokunun" : "basın"}`,
+  /** Uygulama saatleri sayar ve sarı işaretleri baş harfle açıklar; sahne yalnız ne yapılacağını söyler ve saati renginden
+   * başka noktasıyla da tarif eder (ADR 0009; WCAG 1.3.3). */
+  yesil: (kip: Kip): string => `Yeşil, noktalı saate ${kip === "dokunma" ? "dokunun" : "basın"}`,
   otekiGunler: (yerler: readonly Yer[]): string => `Uygun: ${saatListesi(yerler)}`,
   yerYok: bosSozu,
   /** Görünen günlerde yer değiştirecek ders varsa. */
