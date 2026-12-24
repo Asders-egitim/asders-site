@@ -71,8 +71,8 @@ const veri = jsonLd({
 
   /* İngilizce ve Almanca başlık daha uzundur: çizgi yine yazının sağında başlar. */
   @media (min-width: 64rem) and (max-width: 79.99rem) {
-    :lang(en) .ilk::before,
-    :lang(de) .ilk::before {
+    .ilk:lang(en)::before,
+    .ilk:lang(de)::before {
       mask-image: linear-gradient(90deg, transparent 84%, currentcolor);
     }
   }
