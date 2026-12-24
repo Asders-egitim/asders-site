@@ -177,8 +177,8 @@ test.describe("geniş ekran", () => {
     page,
   }) => {
     await page.goto("/tr/cizelge/");
-    await expect(page.getByText("Grubu bölme ve seçmeli ders:")).toBeVisible();
-    await expect(page.getByText("her grubunuz Çizelge’de bir sınıftır")).toHaveCount(1);
+    await expect(page.getByText("Sınıfı bölme ve seçmeli ders:")).toBeVisible();
+    await expect(page.getByText("her grubunuz")).toHaveCount(0);
     await expect(
       page.getByRole("heading", { name: "Bunlar gerekiyorsa size uygun değildir" }),
     ).toBeVisible();
