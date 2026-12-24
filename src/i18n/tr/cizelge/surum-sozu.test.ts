@@ -2,6 +2,9 @@
 // hiçbiri görünmez. İkinci hâl deneme sürüm verisiyle sınanır.
 import { describe, expect, it, vi } from "vitest";
 import gercek from "../../../veri/surum.json";
+// Sözlerin ağacı dosya toplanırken bir kez derlenir: onlarca dosyanın soğuk dönüşümü süreli testin içine
+// kalırsa yük altında 5 sn'yi aşıyordu. Testler modülü yine baştan yükler (`resetModules`).
+import "./index";
 
 const BEKLIYOR = { ...gercek, surum: "", tarih: "" };
 const DENEME = { ...gercek, surum: "7.0.0", tarih: "2027-01-15" };

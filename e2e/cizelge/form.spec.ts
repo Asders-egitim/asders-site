@@ -140,6 +140,9 @@ test("yalnız konu boşken istek gitmez; hata seçimin altında yazar ve odak or
 test("lisans: 6 rakamlık telefon ve 0, eksi, kesirli sayı alanın altında yakalanır", async ({
   page,
 }) => {
+  // Her hatalı gönderimde form ilk alana kaydırır. Yumuşak kaydırma sürerken Gönder yerinden oynar ve on
+  // tıklamanın her biri onu bekler (yük altında "element is not stable" ile süre doluyordu).
+  await page.emulateMedia({ reducedMotion: "reduce" });
   let istek = 0;
   await page.route("**/api/iletisim", (yol) => {
     istek += 1;
