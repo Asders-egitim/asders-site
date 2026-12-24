@@ -29,13 +29,13 @@ export const gizlilik = {
     {
       baslik: "E-posta ya da geri bildirim gönderirseniz",
       metin:
-        "E-postayla yazarsanız e-posta adresiniz, yazdıklarınız ve eklediğiniz dosyalar bize ulaşır. Çizelge’deki geri bildirim de sizin gönderdiğiniz bir e-posta ya da dosyadır; program dosyanız ve öğretmen adları eklenmez, hata kayıtları eklenebilir.",
+        "E-postayla yazarsanız e-posta adresiniz, yazdıklarınız ve eklediğiniz dosyalar bize ulaşır. Çizelge’deki geri bildirim de sizin gönderdiğiniz bir e-posta ya da dosyadır. Ona program dosyanız ve öğretmen adları eklenmez; hata kayıtları eklenebilir.",
     },
     mesajNereye,
     {
       baslik: "Robot denetimi",
       metin:
-        "Formlara robotların yazmasını önlemek için Cloudflare Turnstile kullanırız. Bu denetim, Lisans ve İletişim sayfalarındaki formu kullanmaya başladığınızda (forma dokunduğunuzda, tıkladığınızda ya da bir kutuya geçtiğinizde) çalışmaya başlar; internet adresinize ve tarayıcı bilginize bakarak robot olup olmadığınızı anlamaya çalışır. Arka arkaya çok sayıda gönderimi durdurmak için de internet adresinize kısa süre bakılır.",
+        "Formlara robotların yazmasını önlemek için Cloudflare Turnstile kullanırız. Bu denetim, Lisans ve İletişim sayfalarında forma dokunduğunuzda, tıkladığınızda ya da bir kutuya geçtiğinizde çalışmaya başlar. İnternet adresinize ve tarayıcı bilginize bakarak robot olup olmadığınızı anlamaya çalışır. Arka arkaya çok sayıda gönderimi durdurmak için de internet adresinize kısa süre bakılır.",
     },
     silme,
     {
@@ -43,9 +43,9 @@ export const gizlilik = {
       metin:
         "Ders programınız, öğretmen ve sınıf adları, telefon numaraları kendi bilgisayarınızda durur. Bunları biz göremeyiz. Hesap açılmaz.",
       maddeler: [
-        "Yedek dosyasında öğretmenlerin adları ve telefon numaraları da bulunur; e-postayla gönderirken ya da paylaşırken buna dikkat edin.",
-        `Çizelge programınızı bize göndermez. Tarayıcıda açılan sürüm (${uygulamaAlani}) ağa yalnız kendi sayfasını açmak ve yeni sürüm var mı diye bakmak için çıkar.`,
-        `Bilgisayara kurulu Çizelge${gelecekEki} ağa yalnız siz “Güncellemeleri denetle”ye basıp sürüm denetlediğinizde ve yeni sürümü indirdiğinizde çıkar. Windows’ta Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir.`,
+        "Yedek dosyasında öğretmenlerin adları ve telefon numaraları da bulunur. E-postayla gönderirken ya da paylaşırken buna dikkat edin.",
+        `Çizelge programınızı bize göndermez. Tarayıcıda açılan sürüm (${uygulamaAlani}) ağa yalnız iki iş için çıkar. Kendi sayfasını açar ve yeni sürüm var mı diye bakar.`,
+        `Bilgisayara kurulu Çizelge${gelecekEki} ağa yalnız güncelleme için çıkar. Bu da siz “Güncellemeleri denetle”ye basınca ve yeni sürümü indirince olur. Windows’ta Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir.`,
       ],
     },
     kime,

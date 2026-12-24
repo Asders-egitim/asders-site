@@ -63,7 +63,7 @@ export const sayfalar = {
       {
         baslik: "Robot denetimi",
         metin:
-          "Forma robotların yazmasını önlemek için Cloudflare Turnstile kullanırız. Bu denetim, İletişim sayfasındaki formu kullanmaya başladığınızda (forma dokunduğunuzda, tıkladığınızda ya da bir kutuya geçtiğinizde) çalışmaya başlar; internet adresinize ve tarayıcı bilginize bakarak robot olup olmadığınızı anlamaya çalışır. Arka arkaya çok sayıda gönderimi durdurmak için de internet adresinize kısa süre bakılır.",
+          "Forma robotların yazmasını önlemek için Cloudflare Turnstile kullanırız. Bu denetim, İletişim sayfasında forma dokunduğunuzda, tıkladığınızda ya da bir kutuya geçtiğinizde çalışmaya başlar. İnternet adresinize ve tarayıcı bilginize bakarak robot olup olmadığınızı anlamaya çalışır. Arka arkaya çok sayıda gönderimi durdurmak için de internet adresinize kısa süre bakılır.",
       },
       silme,
       {
