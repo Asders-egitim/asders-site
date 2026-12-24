@@ -15,7 +15,8 @@ sayfada bunun yerine durağan bir tablo ve uzun sözler vardı. Bugünkü çekir
 
 ### Kapalı hâl
 
-- Sahne (`src/components/sahne/`) iki hâlde de ana sayfadadır; ürün açıkken ürün ana sayfasının ilk ekranı da odur.
+- Sahne (`src/components/sahne/`) iki hâlde de yalnız ana sayfadadır. Ürün ana sayfası uygulamanın gerçek ekranını
+  gösterir (üçüncü sürüm, 24 Aralık 2026: ana sayfadan sonraki ilk tık aynı sahneyi yeniden gösteriyordu).
 - Kapalı hâlde yasak kalanlar: ürün ve rehber sayfaları, onlara ve uygulamaya giden her adres, ekran görüntüleri, sürüm
   numarası, indirme sözü. `tests/seo/sizinti.test.ts` deseninden yalnız `data-demo` çıktı.
 - Kapalı hâlde "Çizelge henüz yayında değil." ana sayfada bir kez, sahnenin sözünde durur. Tek eylem "Açılınca haber
@@ -33,11 +34,16 @@ sayfada bunun yerine durağan bir tablo ve uzun sözler vardı. Bugünkü çekir
   yayınladığı `{ hafta, gun, ogretmen, elde }` durumunu yazarlar (`src/demo/ayna.ts`). Boyları `cqw` iledir: ölçekleme,
   `ResizeObserver` ve `style` özniteliği yoktur.
 - **Küçük cihazlar ekranın alt köşelerinin önüne biner, etkileşimli hiçbir gözü örtmez** (ikinci sürüm, 24 Aralık 2026:
-  sahibi "minicik" bulmasın diye büyüdüler). Izgaranın altında ve sağında boş kâğıt payı durur; uygulamada da az sınıflı
-  haftanın altı boş kâğıttır. Tablet ekranın eninin en az %34'ü, telefon ekranın boyunun en az %70'idir; küçük
+  sahibi "minicik" bulmasın diye büyüdüler). Bindikleri yer boş değildir: ızgaranın altında soluk, etkileşimsiz (`aria-hidden`)
+  sınıf satırları, sağında öbür günün ucu durur. Kural etkileşimli gözler içindir. Tablet ekranın eninin en az %34'ü, telefon ekranın boyunun en az %70'idir; küçük
   görünüşlerde en küçük yazı 8 px'tir. e2e bu ölçüleri ve dikdörtgen kesişimini ölçer.
 - **Öne gelen telefon gerçek telefon oranındadır** (en/boy en çok 0,52). Bilgisayarda söz ve düğmenin satırlarını da
   kaplar: söz solundaki, düğme sağındaki cihazın altına geçer. Düğmenin yüksekliği değişmez.
+- **Tablet biçimiyle ayrılır:** her yanı eşit kalın kasa ve kamera noktası; bilgisayar ince kenarlı ve ayaklıdır. Öndeki
+  cihazın adı da yazar (bilgisayar ve tablette kasanın alt kenarında, telefonda altında).
+- **Düzenin eşikleri kap sorgusudur** (`@container sayfa`, `main`): kap sorgusundaki rem sayfanın gerçek yazı boyudur,
+  `@media`daki değil. Okur yazıyı hangi yoldan büyütürse büyütsün sahne aynı eşikte tablet ya da telefon düzenine iner;
+  sayfa yana kaymaz, yazı kesilmez (`e2e/ortak/yazi-buyutme.spec.ts`).
 - Ölçüler tek dosyadadır (`src/styles/sahne-olcu.css`); yerleri `sahne.css` kurar.
 - **Telefondaki öğretmen haftası bir gösterimdir:** uygulama telefonun tarayıcısında açılır, ama küçük ekran için
   tasarlanmadı ve bu kart orada yoktur. Yardım bunu yazar; sahne sahibinin isteğiyle telefonda da denenir. Çerçevenin

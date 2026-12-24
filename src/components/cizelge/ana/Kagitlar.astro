@@ -1,5 +1,6 @@
 ---
-// Aynı haftadan çıkan üç kâğıt yan yana: pano çarşafı, sınıf ve öğretmen kâğıdı. Okumak için "Büyüt".
+// Aynı haftadan çıkan üç kâğıt: pano çarşafı, sınıf ve öğretmen kâğıdı. Geniş ekranda kâğıdın bütünü küçük, telefonda
+// hücre ortasından kesilmeyen okunur bir parçası. Okumak için "Büyüt".
 import { ceviri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
 import EkranGoruntusu from "../EkranGoruntusu.astro";
@@ -20,7 +21,7 @@ const k = ceviri(dil).cizelge.ana.kagit;
         k.ciktilar.map((c) => (
           <li>
             <h3>{c.baslik}</h3>
-            <EkranGoruntusu dil={dil} ad={c.ad} kucuk altyazisiz />
+            <EkranGoruntusu dil={dil} ad={c.ad} kucuk altyazisiz tam />
           </li>
         ))
       }

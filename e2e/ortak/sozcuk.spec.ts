@@ -37,9 +37,9 @@ for (const width of [1366, 390]) {
 /** Ürün sayfaları: [yol, görünen sözcük, 1366 px'te boy, 390 px'te boy]. */
 const URUN = [
   ["", 260, 4200, 6000],
-  ["ozellikler/", 250, 3900, 6500],
+  ["ozellikler/", 160, 2900, 5500],
   ["indir/", 150, 1700, 2600],
-  ["lisans/", 300, 3100, 4700],
+  ["lisans/", 130, 2400, 3200],
   ["yardim/", 150, 1700, 2300],
   ["yenilikler/", 250, 2000, 3100],
 ] as const;

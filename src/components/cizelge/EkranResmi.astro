@@ -1,5 +1,6 @@
 ---
-// Bir sahnenin akıştaki kırpımı, iki temada: 1:1 ölçüde (CSS genişliği pikselin yarısı), dar ekranda dar hâli.
+// Bir sahnenin akıştaki kırpımı, iki temada: 1:1 ölçüde (CSS genişliği pikselin yarısı), dar ekranda dar hâli (satır
+// ya da hücre sınırında biter, yazı ortasından kesilmez).
 // Sitedeki her uygulama görüntüsü bu parçadan basılır ve hiçbiri doğal
 // boyundan büyük çizilmez (e2e/cizelge/gorsel.spec.ts). Koyu hâli olan sahnede iki <picture> yan yana durur, biri
 // CSS ile gizlidir (styles/cizelge/ekran.css): seçim sayfanın "Koyu renk" düğmesidir, sistem tercihi değil.
@@ -18,7 +19,7 @@ interface Props {
   ilkEkran?: boolean;
   /** Üç adımdaki kırpım: her pencerede aynı, yazısı okunur, altı satır ortasından kesilmez ("-adim" dosyası). */
   adim?: boolean;
-  /** Geniş pencerede kırpım yerine ekranın tamamı (ürün ana sayfasının ilk ekranı). */
+  /** Geniş pencerede kırpım yerine ekranın tamamı (ürün ana sayfasında ilk ekran ve üç kâğıt). */
   tam?: boolean;
 }
 

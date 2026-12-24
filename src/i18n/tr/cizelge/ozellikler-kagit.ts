@@ -130,7 +130,7 @@ export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "yazdir",
     baslik: "“Yazdır ve gönder”",
-    ozet: "Kâğıda basın, PDF kaydedin ya da öğretmenlere sırayla gönderin. Çarşaf, bütün sınıfları tek kâğıda koyar.",
+    ozet: "Kâğıda basın, PDF kaydedin ya da öğretmenlere sırayla gönderin.",
     gorsel: "kagit-sinif",
     maddeler: [
       [

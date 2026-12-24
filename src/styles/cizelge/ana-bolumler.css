@@ -31,21 +31,19 @@ section.ana-bolum.as-bolum {
   margin-block-end: var(--as-bosluk-3);
 }
 
-/* Telefonda kâğıdın köşesi doğal boyunda görünür (yazısı okunur); tamamı "Tamamını gör"dedir. */
+/* Telefonda kâğıtlar tam genişlikte alt altadır: kâğıt parçasına oturur, altında boş yer kalmaz. */
 @media (max-width: 39.99rem) {
-  .ana-kagitlar .ekran.ekran--kucuk picture img {
-    height: 11.5rem;
-    object-fit: none;
-    object-position: left top;
+  .ana-kagitlar .ekran .as-aygit--kagit {
+    max-width: 392px;
   }
 
-  .ana-kagitlar .ekran[data-sahne="kagit-sinif"] picture img {
-    object-position: top;
+  .ana-kagitlar .ekran .as-aygit--kagit .as-aygit__govde {
+    aspect-ratio: auto;
   }
 
-  /* Öğretmen kâğıdının adı ortadadır, yarım görünmesin: tablosu görünür. */
-  .ana-kagitlar .ekran[data-sahne="kagit-ogretmen"] picture img {
-    object-position: left bottom;
+  /* Kenar payı görüntünün içindedir. */
+  .ana-kagitlar .ekran.ekran--kucuk .as-aygit--kagit .as-aygit__ic:has(> picture) {
+    padding: 0;
   }
 }
 

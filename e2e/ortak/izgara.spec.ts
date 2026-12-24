@@ -1,7 +1,7 @@
 // Tek ızgara (styles/izgara.css): bütün sayfalarda ve alt bilgide ikinci sütun aynı çizgiden, on iki sütunun 6.
 // sütunundan başlar (1 px sapma). Sayfanın enine yakın her çok sütunlu kap ölçülür; canlı önizlemenin sahnesi
-// (telefon sütunu ürünün ekranıdır) ve tarz sayfası dışarıdadır. Üç eş parçanın (`uc-es`, 4 | 4 | 4) ikinci sütunu 5.
-// sütundan başlar.
+// (telefon sütunu ürünün ekranıdır) ve tarz sayfası dışarıdadır. Üç eş parçanın (`uc-es`, 4 | 4 | 4) ikinci sütunu 5.,
+// iki eş kartınki (`ozellikler`, 6 | 6) 7. sütundan başlar.
 import { expect, type Page, test } from "@playwright/test";
 
 const ORTAK = ["/tr/", "/tr/iletisim/", "/tr/kunye/", "/tr/gizlilik/", "/yok/"];
@@ -32,7 +32,7 @@ const olc = (page: Page) =>
     /** Kabın ikinci sütununun x'i (madde imi payı düşülür); kap ölçüye girmiyorsa ya da tek sütunsa yok. */
     const ikinci = (kap: HTMLElement): number | undefined => {
       if (!/grid|flex/.test(getComputedStyle(kap).display)) return undefined;
-      if (kap.closest(".sahne, .cz, .as-aygit, form, table, dialog")) return undefined;
+      if (kap.closest(".sahne, .cz, .as-aygit, .ozellik, form, table, dialog")) return undefined;
       // Alt bilginin dış kabında görünüm düğmesi 9. sütunda üst üste durur; sütunları içindeki gezinti ölçülür.
       if (
         kap.matches(".as-icindekiler ul, .as-menu, .as-mozaik, .satirlar, .as-altbilgi > .as-sayfa")
@@ -55,7 +55,7 @@ const olc = (page: Page) =>
     const olculen = [...document.querySelectorAll<HTMLElement>("main *, body > footer *")].flatMap(
       (kap) => {
         const x = ikinci(kap);
-        const cizgi = cizgisi(kap.matches(".uc-es") ? 4 : 5);
+        const cizgi = cizgisi(kap.matches(".uc-es") ? 4 : kap.matches(".ozellikler") ? 6 : 5);
         return x === undefined
           ? []
           : [{ ad: `${kap.tagName}.${kap.className} ${kap.id}`, x, cizgi }];

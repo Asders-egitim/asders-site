@@ -89,7 +89,7 @@ test.describe("geniş ekran", () => {
     expect(await resim.evaluate((i: HTMLImageElement) => i.src)).not.toBe(acik);
   });
 
-  test("1920: söz solda, uygulama sağında doğal boyunda; sağ yan boş kalmaz", async ({ page }) => {
+  test("1920: söz solda, uygulama sağında büyük; sağ yan boş kalmaz", async ({ page }) => {
     await page.setViewportSize({ width: 1920, height: 1080 });
     await page.goto("/tr/cizelge/");
     await page.evaluate(() => document.fonts.ready);
@@ -98,7 +98,7 @@ test.describe("geniş ekran", () => {
       await page.locator(".urun-ilk .as-aygit").boundingBox(),
     ];
     expect(resim?.x ?? 0).toBeGreaterThan((h1?.x ?? 0) + (h1?.width ?? 0));
-    expect(resim?.width ?? 0).toBeGreaterThan(1100);
+    expect(resim?.width ?? 0).toBeGreaterThan(1000);
     expect((resim?.x ?? 0) + (resim?.width ?? 0)).toBeGreaterThan(1800);
   });
 

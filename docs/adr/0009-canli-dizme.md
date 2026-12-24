@@ -4,7 +4,8 @@ Tarih: 2026-12-24
 Durum: Kabul edildi (sekizinci sürüm: önizleme cihaz sahnesine sadeleşti, ADR 0014; önizleme = gerçek ekran kararı dördüncü sürümdendir)
 Kapı: 2Y
 
-Ürün deposundan taşındı (ADR 0011). Önizleme iki ana sayfadadır: `/tr/` ve `/tr/cizelge/`.
+Ürün deposundan taşındı (ADR 0011). Önizleme yalnız ASDers ana sayfasındadır (`/tr/`); ürün ana sayfası
+uygulamanın ekran görüntüsünü gösterir (ADR 0014).
 
 ## Bağlam
 
@@ -39,7 +40,7 @@ haftası. Çizilmeyen her düğmenin sözü `gercek.json`'dan düştü.
   kaybedilecek bir şey yoktur; düğme dizmenin kendisini gösterir ve haftayı başa döndürür.
 - **Dizme izlenir ve sonucu söylenir.** Dersler 1,4 saniyede tek tek oturur, şeritte "Diziliyor…" yazar. Elle taşınan ders
   eski yerine döndüyse uygulamanın sözü "Hafta baştan dizildi." durum yerinde 8 saniye durur ve "Geri al" belirginleşir.
-- **"Yeşil saate basın. ⇄ işaretli dersle yer değişir."** Uygulama saatleri sayar ve sarı işaretleri öğretmenin baş
+- **"Yeşil, noktalı saate basın. ⇄ işaretli dersle yer değişir."** (renk tek başına tarif etmez, WCAG 1.3.3) Uygulama saatleri sayar ve sarı işaretleri öğretmenin baş
   harfleriyle açıklar ("EA, KA: yer değişir"); kartlarda soyad yazdığı için ziyaretçi eşleyemedi. Boş sarı saatte de harf
   yerine ⇄ durur. Ekran okuyucu ayrıca uygun saatleri tam adlarıyla duyar.
 - **Konamayan dolu kart ✕ taşır:** uygulamada yalnız kenar rengiyle ayrılır.
@@ -51,6 +52,8 @@ haftası. Çizilmeyen her düğmenin sözü `gercek.json`'dan düştü.
 - **Hiçbir söz kesilmez.** Uygulama uzun nedeni "…" ile keser; sahne kısa nedeni bütünüyle yazar.
 - **Öbür sınıfların satırları** ders eldeyken uygulamadakinden az solar: yazı okunur kalır.
 - Uygulama öğretmenin başka sınıftaki dersini de yer değiştirmeyi dener; sahne öğretmenin o sınıfta olduğunu yazar.
+- **Izgaranın altındaki soluk satırlar ve sağındaki öbür günün ucu süstür** (`cekirdek/devam.ts`, `cz-devam.css`):
+  uygulamada sınıf listesi ve hafta böyle sürer. Öğretmenleri örnekteki on öğretmenden değildir; taşınan dersle çakışmaz.
 - **Öğretmenin haftası** uygulamanın kişi sayfasındaki tablodan sadeleştirildi: gün başına renkli dersler, kapalı gün taralı.
 - Başlıkta saat yalnız derslerin başladığı sütunlarda (1, 3, 5) ve yanındaki çizgiye değmeden sığdığı ende yazar: 16
   pikselden küçülmez.
@@ -75,7 +78,8 @@ haftası. Çizilmeyen her düğmenin sözü `gercek.json`'dan düştü.
 - Kartlar taşınmaz: her gözün kartı kalıcıdır, `ciz.ts` haftaya göre yazısını değiştirir. Odak düşmez, düzen oynamaz.
 - CSP: renk `data-renk`, işaretler `data-*`, sürüklenen hayaletin konumu yalnız CSSOM (`style.setProperty`).
 - Sunucu dizilmiş haftayı çizer; betik aynı sabitten (`baslangicHaftasi`) başlar, hiçbir şeyi silmez. **Betik inmez ya da
-  hata verirse** sayfa olduğu gibi kalır: `data-hazir` gelene kadar düğmeler görünmez, küçük cihazlar basılmaz.
+  hata verirse** sayfa olduğu gibi kalır: `data-hazir` gelene kadar düğmeler görünmez, küçük cihazlar basılmaz, sahnenin sözü "Örnek
+  bir haftalık program." olur.
 - Kaç gün görüneceğini CSS söyler (`--cz-gun`, `@container cz`), betik okur: ekranda ve tablette yarım hafta, telefonda
   tek gün.
 - Izgara altı günün tek tablosudur, her ders saati bir gözdür. İki saatlik ders ilk saatinin gözünde iki sütun kaplar,
@@ -100,6 +104,7 @@ haftası. Çizilmeyen her düğmenin sözü `gercek.json`'dan düştü.
 - Üç eşdeğer yol: sürükleme (fare 12 px ve gözden çıkınca; parmak 350 ms basılı tutuş), tıkla-seç hedefe
   tıkla-bırak (WCAG 2.5.7), klavye (T/Enter/Boşluk, Esc, Ctrl+Z; ← → saat, ↑ ↓ sınıf, ders eldeyken ↑ ↓ gün ve Ctrl+← → uygun saat, PageUp/PageDown gün).
   Yer değiştirmeden önce soru çerçevenin içinde açılır (`role="alertdialog"`, odak "Vazgeç"te, çerçevenin gerisi `inert`).
+  Ders eldeyken odak sahnenin dışına çıkarsa ders bırakılır; şerit ve yan cihazlar sahnenin içidir.
   Görünmeyen güne: ok son günü geçince ya da ders gün okunda bekleyince sayfa döner.
 - Reddedilen bırakışta ders elde kalır, sürüklenmiş olsa da; başka sınıfın satırına sürüklenen yerine döner ve söz
   şeritte 8 sn durur (uygulamadaki gibi).

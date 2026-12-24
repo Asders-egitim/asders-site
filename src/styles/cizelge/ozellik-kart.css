@@ -1,0 +1,192 @@
+/* Özellikler'in kartları (components/cizelge/ic/OzellikBolumu.astro): iki sütun, telefonda tek. Görüntü alanı her kartta
+   aynı boydadır; görüntü kırpılmaz, alana sığana dek küçülür. Okumak için "Büyüt". */
+.ozellikler {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--as-bosluk-4);
+}
+
+/* Yan yana iki kart aynı boydadır; birinin ayrıntısı açılınca öbürü uzamaz. */
+.ozellikler:has(.ozellik > details[open]) {
+  align-items: start;
+}
+
+.as-akis .ozellik:nth-child(n) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--as-bosluk-4);
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  border: 1px solid var(--as-cizgi);
+  border-radius: var(--as-kose-lg);
+  background: var(--as-kagit);
+}
+
+/* Görüntü ile "Büyüt" kartın ızgarasına girer: "Büyüt" sözün altında, geniş ekranda başlığın yanındadır. */
+.ozellik > .ekran {
+  display: contents;
+}
+
+.ozellik .ekran__resim {
+  display: grid;
+  grid-area: 1 / 1 / 2 / -1;
+  place-items: center;
+  background: var(--as-arac-2);
+}
+
+.ozellik .ekran .as-aygit {
+  --aygit-bosluk: 0rem;
+
+  width: 100%;
+  min-width: 0;
+  max-width: min(100%, 390px);
+}
+
+.ozellik .ekran .as-aygit__govde {
+  aspect-ratio: auto;
+}
+
+.ozellik .ekran .as-aygit .as-aygit__ic:has(> picture) {
+  padding: 0;
+}
+
+.ozellik .ekran picture img {
+  width: 100%;
+  height: auto;
+}
+
+/* Telefonda görüntü kartın enindedir, ayrıca çerçevelenmez: yazısı okunur kalır. */
+@media (max-width: 43.99rem) {
+  .ozellik .ekran .as-aygit > .as-aygit__govde {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .ozellik .ekran .as-aygit__ic:has(> picture) {
+    border-radius: 0;
+  }
+}
+
+.ozellik > :is(h2, p, details) {
+  grid-column: 1 / -1;
+  margin: 0 var(--as-bosluk-5);
+}
+
+/* Paketin başlık altı boşluğu kartta yoktur. */
+.as-akis .ozellik > h2 {
+  margin-block-end: 0;
+}
+
+.ozellik > h2 {
+  grid-row: 2;
+  margin-block-start: var(--as-bosluk-4);
+  font-size: 1.5rem;
+}
+
+.ozellik > p {
+  grid-row: 3;
+  margin-block: var(--as-bosluk-1) var(--as-bosluk-1);
+}
+
+.ozellik > .ekran > .as-buyut {
+  grid-area: 4 / 1 / 5 / -1;
+  margin: 0 var(--as-bosluk-5) var(--as-bosluk-1);
+}
+
+.ozellik > details {
+  grid-row: 5;
+  margin-block-end: var(--as-bosluk-3);
+}
+
+.ozellik h3 {
+  margin-block-start: var(--as-bosluk-3);
+  font-size: var(--as-boy-3);
+}
+
+@media (min-width: 44rem) {
+  .ozellikler {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--as-bosluk-5);
+  }
+
+  .ozellik .ekran__resim {
+    height: 19rem;
+    padding: var(--as-bosluk-3);
+  }
+
+  /* Tek kalan son kart iki sütunu kaplar: görüntüsü solda, sözü sağda. */
+  .as-akis .ozellik:nth-child(7) {
+    grid-column: 1 / -1;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ozellik:nth-child(7) .ekran__resim {
+    grid-area: 1 / 1 / 5 / 2;
+  }
+
+  .ozellik:nth-child(7) > h2 {
+    grid-area: 1 / 2;
+  }
+
+  .ozellik:nth-child(7) > p {
+    grid-area: 2 / 2;
+  }
+
+  .ozellik:nth-child(7) > .ekran > .as-buyut {
+    grid-area: 3 / 2;
+  }
+
+  .ozellik:nth-child(7) > details {
+    grid-area: 4 / 2;
+    align-self: start;
+  }
+
+  .ozellikler__daha {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 60rem) {
+  /* Sütun aralığı sayfanın ızgarasınınkidir (styles/izgara.css). */
+  .ozellikler {
+    gap: var(--as-bosluk-6) var(--as-bosluk-7);
+  }
+
+  .ozellik .ekran__resim {
+    height: 15.5rem;
+  }
+
+  /* Boy bellidir, eni oranından gelir: görüntü inince çerçeve kaymaz. */
+  .ozellik .ekran .as-aygit {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .ozellik .ekran picture img {
+    width: auto;
+    height: 13.25rem;
+  }
+
+  .ozellik .ekran .as-aygit--kagit .as-aygit__ic:has(> picture) {
+    padding: var(--as-bosluk-1) var(--as-bosluk-2);
+  }
+
+  .ozellik > p {
+    margin-block-end: var(--as-bosluk-3);
+  }
+
+  .ozellik:not(:nth-child(7)) > h2 {
+    grid-area: 2 / 1;
+    margin-inline-end: 0;
+  }
+
+  .ozellik:not(:nth-child(7)) > .ekran > .as-buyut {
+    grid-area: 2 / 2;
+    align-self: start;
+    margin: var(--as-bosluk-3) var(--as-bosluk-5) 0 0;
+  }
+}

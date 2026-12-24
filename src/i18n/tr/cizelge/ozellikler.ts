@@ -16,7 +16,7 @@ export const ozellikler = {
   yapmaz: "ASDers Çizelge neyi yapmaz?",
   ayrinti: "Ayrıntılar",
   daha: "Daha fazlası",
-  /** Görüntüsü olanlar önce ve kendi satırında; öbürleri altta tek kapalı bölümde ("Daha fazlası"). */
+  /** Görüntüsü olanlar önce ve kendi kartında; öbürleri altta tek kapalı bölümde ("Daha fazlası"). */
   gorselliler: hepsi.filter((b) => b.gorsel),
   kisalar: hepsi.filter((b) => !b.gorsel),
 };

@@ -3,7 +3,7 @@
 
 /* ------------------------------------------------ altta süren soluk satırlar */
 /* Kalan boyu doldurur, alt kenarda kesilir. Basılmaz: işaretçi alttaki kâğıda geçer. Soluklaşma saydamlıkla değil
-   renkledir: süs de olsa yazının karşıtlığı 4,5:1'in altına inmez. */
+   renkledir: süs de olsa yazının karşıtlığı 7:1'in altına inmez (koyuda renk bu yüzden daha az). */
 .cz-devam {
   flex: 1 1 0;
   min-height: 0;
@@ -23,15 +23,17 @@
 }
 
 .sahne .cz .cz-devam .cz-izgara tbody tr > * {
-  --soluk: color-mix(in srgb, var(--cz-muted) 92%, var(--cz-paper));
-
   border-color: color-mix(in srgb, var(--cz-line) 60%, var(--cz-paper));
-  color: var(--soluk);
+  color: var(--cz-muted);
+}
+
+:root[data-tema="koyu"] .cz-devam {
+  --cz-soluk-oran: 9%;
 }
 
 .sahne .cz .cz-devam .cz-izgara tbody tr .cz-kart {
-  background: color-mix(in srgb, var(--cz-renk) 18%, var(--cz-paper));
-  color: var(--soluk);
+  background: color-mix(in srgb, var(--cz-renk) var(--cz-soluk-oran, 18%), var(--cz-paper));
+  color: var(--cz-muted);
 }
 
 .sahne .cz .cz-devam .cz-izgara tbody tr :is(.cz-kart > b, .cz-satir-basi) {
