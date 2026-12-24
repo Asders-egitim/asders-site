@@ -4,6 +4,10 @@ export const cerceve = {
   dilAdi: "Türkçe",
   atla: "İçeriğe geç",
   anaSayfaBagi: "ana sayfa",
+  /** Görünüm düğmeleri: üst bilgide simge (adı `koyu`), alt bilgide iki yazılı düğme. */
+  tema: { ad: "Sayfanın rengi", acik: "Açık renk", koyu: "Koyu renk" },
+  /** Dil bağlantılarının ekran okuyucudaki adı: üstte ve altta. */
+  dilSecimi: { ust: "Dil", alt: "Dil seçimi" },
   gezinti: {
     etiket: "Ana gezinti",
     urunler: "Ürünler",
@@ -12,7 +16,7 @@ export const cerceve = {
   },
   altBilgi: {
     etiket: "Alt bilgi",
-    imza: "ASDers; okullar, kurslar ve dershaneler için bilgisayar programları yapar.",
+    imza: "ASDers okullara, kurslara ve dershanelere yazılım yapar.",
     urunler: "Ürünler",
     // Ürün yayımlanana kadar ürün sütununda yalnız bu söz durur, bağlantısız.
     urunSozu: "ASDers Çizelge: haftalık ders programı",
@@ -24,7 +28,7 @@ export const cerceve = {
     eskiAd: "ASDers Çizelge’nin eski adı Mozaik’ti; inen dosyalarda ve simgede bu adı görürsünüz.",
   },
   ogAlt:
-    "ASDers yazısı, altında “Okullar, kurslar ve dershaneler için eğitim yazılımları”, “Bir öğretmen ve idareci ile yazılımcı oğlu kurdu” ve “İlk ürün: ASDers Çizelge, haftalık ders programı” satırları",
+    "ASDers yazısı, altında “Okullar, kurslar ve dershaneler için yazılım yapar.” ve “İlk ürün: ASDers Çizelge, haftalık ders programı” satırları",
   ogAltUrun:
     "ASDers Çizelge yazısı, “Kurs, dershane ve etüt merkezi için ders programı” başlığı ve dizilmiş haftanın cumartesi ekranı: yedi sınıfın dersleri",
   semaAciklama:

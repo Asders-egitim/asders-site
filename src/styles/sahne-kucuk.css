@@ -34,7 +34,7 @@
 }
 
 /* Tablet boyunda ikinci sıradadırlar (sahne.css). */
-@container sayfa (min-width: 43rem) and (max-width: 62.99rem) {
+@container kart (min-width: 39.25rem) and (max-width: 57.49rem) {
   .kucuk,
   .sahne[data-onde="tablet"] .kucuk--ekran {
     grid-row: 2;
@@ -57,7 +57,7 @@
   border: 1px solid var(--as-cerceve-cizgi);
   border-radius: 1.125rem;
   background: var(--kasa-rengi);
-  box-shadow: var(--as-kot-4);
+  box-shadow: var(--as-kot-3);
   transition: translate var(--as-sure) var(--as-yay);
 }
 

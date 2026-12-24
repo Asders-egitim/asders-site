@@ -25,6 +25,7 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Konu                     | Ürün açıkken iletişim formunda seçilen başlık: lisans, uyar (kurumuma uyar mı), takıldım, cizelge, başka. `takildim` iki ek soru açar (nerede, ekran). Üründen gelen bağlantı `?konu=cizelge` taşır. |
 | Canlı örnek (uygulama önizlemesi) | ASDers ana sayfasında öndeki cihazın içi: uygulamanın Program ekranının çalışan, yeniden yazılmış bir bölümü (`src/demo`, ADR 0009). |
 | Sahne                    | ASDers ana sayfasındaki üç cihaz (öndeki denenir) ve altındaki söz (ADR 0014).                    |
+| Şerit                    | Ana sayfada ürünlerin yana kaydığı bölüm; bir ürün bir karttır (ADR 0016). Sahnenin içindeki düğme satırı da kodda `cz-serit`tir. |
 | Soluk satırlar           | Sahnede ızgaranın altında süren, basılmayan sınıf satırları; kodda `devam`.                       |
 | Göz, kart                | Izgarada bir dersin konabildiği yer ve oradaki ders; örnekte her ders iki saatlik tek karttır. |
 | Durum yeri               | Önizlemenin şeridinde programın durumunu, uygun saatleri ya da neden konamadığını yazan yer; bildirim de orada çıkar. |

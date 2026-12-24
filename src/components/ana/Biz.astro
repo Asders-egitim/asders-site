@@ -1,5 +1,5 @@
 ---
-// Ana sayfanın "Biz kimiz" sütunu: iki cümle.
+// Biz kimiz: iki kurucu, ad ve görev; bir cümle. Resim, daire ya da kutu yoktur.
 import { ceviri } from "../../i18n";
 import type { Dil } from "../../lib/site";
 
@@ -9,7 +9,45 @@ interface Props {
 
 const t = ceviri(Astro.props.dil).ana.biz;
 ---
-<div class="as-yigin" id="biz">
-  <h2>{t.baslik}</h2>
-  {t.cumleler.map((cumle) => <p class="as-giris">{cumle}</p>)}
-</div>
+<section class="as-bolum biz" id="biz">
+  <div class="as-sayfa bes-yedi">
+    <div class="as-yigin">
+      <h2>{t.baslik}</h2>
+      <p class="as-giris">{t.cumle}</p>
+    </div>
+    <ul>
+      {t.kurucular.map(({ ad, gorev }) => <li><b>{ad}</b> <span>{gorev}</span></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--as-bosluk-5) var(--as-bosluk-7);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    gap: var(--as-bosluk-1);
+    max-width: none;
+    margin: 0;
+    padding-block-start: var(--as-bosluk-3);
+    border-block-start: var(--as-hat-secili) solid var(--as-metin);
+  }
+
+  b {
+    font-family: var(--as-yazi-anlati);
+    font-size: var(--as-boy-5);
+    font-weight: 600;
+    line-height: var(--as-satir-siki);
+  }
+
+  span {
+    color: var(--as-soluk);
+  }
+</style>

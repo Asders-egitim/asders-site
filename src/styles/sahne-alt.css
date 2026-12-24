@@ -15,22 +15,52 @@
   margin: 0;
 }
 
+/* Ürünün durumu ve tek eylem: yan yana, sığmazsa alt alta. */
+.sahne-eylem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--as-bosluk-2) var(--as-bosluk-4);
+  margin-block-start: var(--as-bosluk-3);
+}
+
+.sahne-eylem > p {
+  margin: 0;
+}
+
 /* Betik gelene kadar basılacak bir şey yoktur: "basın" denmez, durağan söz yazar. */
 .sahne:not([data-hazir]) [data-denenir],
 .sahne[data-hazir] [data-durgun] {
   display: none;
 }
 
-@container sayfa (max-width: 42.99rem) {
+/* Tablet boyunda soldaki cihaz kısadır: söz ve eylem onun altına, telefonun yanına girer. */
+@container kart (min-width: 39.25rem) and (max-width: 57.49rem) {
+  .sahne:not([data-onde="telefon"]) .sahne-alt {
+    width: 50%;
+  }
+
+  .sahne-kabi:has(.sahne:not([data-onde="telefon"])) .sahne-eylem {
+    width: 50%;
+    min-height: 5.5rem;
+  }
+}
+
+@container kart (max-width: 39.24rem) {
+  .sahne-alt {
+    align-items: end;
+  }
+
   .sahne-alt > p {
     max-width: 19rem;
   }
 }
 
-/* Bilgisayarda söz iki yan cihazın arasında durur; iki satırlık yeri baştan ayrılıdır: söz değişince düğme oynamaz. */
-@container sayfa (min-width: 63rem) {
+/* Bilgisayarda söz iki yan cihazın arasında durur; yeri baştan ayrılıdır: söz değişince düğme oynamaz. */
+@container kart (min-width: 57.5rem) {
   .sahne-alt {
-    height: 3rem;
+    min-height: 1.75rem;
     margin-block-start: var(--as-bosluk-2);
   }
 
@@ -50,10 +80,19 @@
     margin-inline-start: calc(50% - var(--telefon-on-en) / 2 - var(--tablet-en));
   }
 
-  .ilk:has(.sahne[data-onde="telefon"]) .ilk__eylem {
+  .sahne-kabi:has(.sahne[data-onde="telefon"]) .sahne-eylem {
     width: var(--tablet-en);
+    margin-block-start: -3.4375rem;
     margin-inline-start: calc(50% + var(--telefon-on-en) / 2);
     padding-inline: 0;
+  }
+}
+
+/* 1280 px: yan cihazların arası dardır, durum düğmenin üstüne çıkar. */
+@container kart (min-width: 57.5rem) and (max-width: 68rem) {
+  .sahne-eylem {
+    flex-direction: column;
+    margin-block-start: var(--as-bosluk-2);
   }
 }
 

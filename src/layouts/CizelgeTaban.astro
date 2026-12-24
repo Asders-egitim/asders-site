@@ -2,13 +2,13 @@
 // ASDers Çizelge sayfalarının yerleşimi: ortak kabuk, ürün vurgusu, ürünün paylaşım görseli ve her sayfadaki tek
 // satırlı üst bilgi. Yalnız ürün sayfaları kullanır: kapalı derlemeye ne görseli ne betiği girer.
 import "../styles/cizelge/vurgu.css";
-import TemaDugmesi from "@asders/tarz/astro/TemaDugmesi.astro";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
 import ogGorsel from "../assets/og-cizelge.png";
+import SimgeTema from "../components/SimgeTema.astro";
 import { ceviri } from "../i18n";
 import type { SayfaOzellikleri } from "../lib/seo";
 import { cizelge, type Dil, site } from "../lib/site";
-import { genelSatir } from "./gezinti";
+import { dilBaglari, genelSatir } from "./gezinti";
 import Kabuk from "./Kabuk.astro";
 
 interface Props extends SayfaOzellikleri {
@@ -26,8 +26,8 @@ const yol = seo.yol ?? "";
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="alternate" type="application/rss+xml" title={`${site.marka} ${t.cizelge.rehber.baslik}`} href={`/${dil}/rss.xml`} />
   </Fragment>
-  <UstBilgi slot="ust" genel={genelSatir(dil, true, yol)} suAn={`/${dil}/${yol}`}>
-    <TemaDugmesi slot="ust-sag" />
+  <UstBilgi slot="ust" genel={genelSatir(dil, true, yol)} suAn={`/${dil}/${yol}`} diller={dilBaglari(site.diller, dil, seo.yol)} dillerAdi={t.dilSecimi.ust}>
+    <SimgeTema dil={dil} slot="ust-sag" />
   </UstBilgi>
   <slot />
   <script>

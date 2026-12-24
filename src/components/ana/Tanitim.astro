@@ -1,0 +1,70 @@
+---
+// İlk ekranın başı: marka kendini tek cümleyle tanıtır (en çok iki satır). Hemen altında ürünler başlar; düğme, süs ve
+// kurucu satırı yoktur (ADR 0016).
+interface Props {
+  soz: string;
+}
+---
+<div class="as-sayfa tanitim" data-ilk-ekran>
+  <h1>{Astro.props.soz}</h1>
+</div>
+
+<style>
+  .tanitim {
+    padding-block: var(--as-bosluk-5);
+  }
+
+  /* En uzun satır 15,2 em'dir: boylar %9 geniş dizilen yazıda da iki satırda kalır. rem'dir: okurun yazı ayarıyla büyür. */
+  h1 {
+    max-width: none;
+    font-size: 3.25rem;
+    text-wrap: balance;
+  }
+
+  @container sayfa (max-width: 62.99rem) {
+    h1 {
+      font-size: 2.25rem;
+    }
+  }
+
+  @media (max-height: 47rem) {
+    @container sayfa (min-width: 63rem) {
+      .tanitim {
+        padding-block: var(--as-bosluk-4) var(--as-bosluk-3);
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+    }
+  }
+
+  @container sayfa (max-width: 42.99rem) {
+    .tanitim {
+      padding-block: var(--as-bosluk-4);
+    }
+
+    /* Okur yazıyı büyütünce en uzun sözcük sığana dek büyür. */
+    h1 {
+      font-size: min(1.3125rem, (100cqw - 2rem) / 6.6);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+  }
+
+  /* 360 px'te de iki satır; eşikler px'tir: okurun yazısı büyüdükçe başlık küçülmesin. */
+  @container sayfa (min-width: 352px) and (max-width: 383px) {
+    h1 {
+      font-size: min(1.1875rem, (100cqw - 2rem) / 6.6);
+    }
+  }
+
+  /* Alçak telefon: üç sınıf satırı ilk ekranda kalsın (styles/sahne-olcu.css). */
+  @media (max-height: 47rem) {
+    @container sayfa (max-width: 42.99rem) {
+      .tanitim {
+        padding-block: var(--as-bosluk-2);
+      }
+    }
+  }
+</style>

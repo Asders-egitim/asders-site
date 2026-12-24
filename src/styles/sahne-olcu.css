@@ -1,8 +1,13 @@
-/* Sahnenin pencereye göre ölçüleri; yerleri sahne.css kurar. Ölçüler ilk ekranın (.ilk) üstündedir: düğmenin yeri de
-   onları okur (sahne-alt.css). Kural: başlık, sahne, söz ve düğme bilgisayarda birlikte ilk ekrana sığar. */
-.ilk {
+/* Sahnenin ölçüleri; yerleri sahne.css kurar. Sahne şeridin bir kartındadır: ölçüler pencereye değil karta bakar
+   (`@container kart`, `cqw`); pencerenin yalnız boyu sorulur. Ölçüler kartın içindeki kaptadır (.sahne-kabi): kartın
+   eylemi de onları okur (sahne-alt.css). Kural: ızgaranın üç satırı kaydırmadan görünür (ADR 0016). */
+.urun-karti {
+  container: kart / inline-size;
+}
+
+.sahne-kabi {
   /* Öndeki ekranın eni, ayağıyla boyu, ızgaranın satırı. */
-  --ekran-en: 45rem;
+  --ekran-en: min(100cqw, 46rem);
   --on-en: var(--ekran-en);
   --on-boy: 33rem;
   --satir: 4.25rem;
@@ -11,74 +16,57 @@
   --telefon-en: 10.75rem;
   /* Yan cihazların tabanı ekranınkinden bu kadar aşağıdadır. */
   --sarkma: 5.5rem;
-  /* Söz ve düğme satırlarının boyu; öne gelen telefon onları da kaplar. */
-  --alt-boy: 7.75rem;
+  /* Söz ve eylem satırlarının boyu; öne gelen telefon onları da kaplar. */
+  --alt-boy: 7.5rem;
   --tablet-on-en: 46rem;
   --telefon-on-en: 20rem;
   --telefon-satir: 3.25rem;
-  /* Öne gelen telefonun altında adı yazar; ilk ekranda kalsın diye telefon bu kadar kısalır. */
+  /* Öne gelen telefonun altında adı yazar: telefon bu kadar kısalır. */
   --ad-payi: 0rem;
 }
 
-@container sayfa (min-width: 63rem) {
-  .ilk {
-    --ekran-en: 43.75rem;
-    --telefon-on-en: calc((var(--on-boy) + var(--alt-boy)) * 0.5);
-  }
-}
+/* Yan cihazların dışarıda kalan parçası (`--dis`, sahne.css) iki yanda da karta sığar. */
+@container kart (min-width: 57.5rem) {
+  .sahne-kabi {
+    --ekran-en: min(100cqw - 2 * (var(--telefon-en) - 1.75rem), 74rem);
+    --on-boy: 27rem;
+    --satir: 3.25rem;
+    --sarkma: 5.875rem;
+    --telefon-on-en: calc((var(--on-boy) + var(--alt-boy)) * 0.515);
+    --telefon-satir: 2.875rem;
 
-@container sayfa (min-width: 79rem) {
-  .ilk {
-    --ekran-en: 52rem;
-  }
-}
-
-@container sayfa (min-width: 84rem) {
-  .ilk {
-    --ekran-en: 56rem;
-  }
-}
-
-@media (min-height: 52rem) {
-  @container sayfa (min-width: 89rem) {
-    .ilk {
-      --ekran-en: 60rem;
-      --on-boy: 33.5rem;
-      --satir: 4.5rem;
-      --tablet-en: calc(0.36 * var(--ekran-en));
-      --telefon-en: 12rem;
-      --sarkma: 6rem;
-      --alt-boy: 8.5rem;
-      --ad-payi: 0.875rem;
-    }
+    padding-block-end: 1.75rem;
   }
 }
 
 @media (min-height: 60rem) {
-  @container sayfa (min-width: 109rem) {
-    .ilk {
-      --ekran-en: 74rem;
-      --on-boy: 41.5rem;
-      --satir: 6rem;
+  @container kart (min-width: 57.5rem) {
+    .sahne-kabi {
+      --on-boy: 33.5rem;
+      --satir: 4.5rem;
+      --telefon-en: 12rem;
+      --sarkma: 6rem;
+      --telefon-satir: 3.25rem;
+      --telefon-on-en: calc((var(--on-boy) + var(--alt-boy)) * 0.5);
+      --ad-payi: 0.875rem;
+    }
+  }
+
+  @container kart (min-width: 100rem) {
+    .sahne-kabi {
+      --on-boy: 39rem;
+      --satir: 5.5rem;
       --tablet-on-en: 56rem;
       --telefon-en: 14.5rem;
       --sarkma: 6.5rem;
-      --telefon-satir: 4.25rem;
+      --telefon-satir: 4rem;
     }
   }
 }
 
-/* Alçak bilgisayar penceresi (1366×768, 1280×720): yazı küçülmez, satırlar ve ayak kısalır. */
-@media (max-height: 51.99rem) {
-  @container sayfa (min-width: 63rem) {
-    .ilk {
-      --on-boy: 28rem;
-      --satir: 3.25rem;
-      --sarkma: 5.875rem;
-      --alt-boy: 7.5rem;
-      --telefon-satir: 2.875rem;
-    }
-
+/* Bilgisayar penceresi 960 pikselden alçaksa (1366×768, 1440×900) yazı küçülmez, satırlar ve ayak kısalır. */
+@media (max-height: 59.99rem) {
+  @container kart (min-width: 57.5rem) {
     .sahne {
       --ayak: 1.25rem;
     }
@@ -150,13 +138,14 @@
 }
 
 @media (max-height: 47rem) {
-  @container sayfa (min-width: 63rem) {
-    .ilk {
+  @container kart (min-width: 57.5rem) {
+    .sahne-kabi {
       --on-boy: 26rem;
       --satir: 2.9375rem;
-      --sarkma: 5.5rem;
-      --alt-boy: 7.25rem;
-      --telefon-on-en: calc((var(--on-boy) + var(--alt-boy)) * 0.515);
+      --sarkma: 6.375rem;
+      --tablet-en: max(18.5rem, 0.35 * var(--ekran-en));
+      --alt-boy: 8.25rem;
+      --telefon-on-en: calc((var(--on-boy) + var(--alt-boy)) * 0.519);
       --telefon-satir: 2.75rem;
     }
 
@@ -171,8 +160,41 @@
   }
 }
 
-@container sayfa (min-width: 43rem) {
+/* Alçak telefon (390×664): satırlar ve başlık kısalır, yazı küçülmez. */
+@media (max-height: 47rem) {
+  @container kart (max-width: 39.24rem) {
+    .sahne-kabi > h2 {
+      margin-block-end: var(--as-bosluk-2);
+    }
+
+    .sahne {
+      --satir: 3.25rem;
+      --centik: 0.625rem;
+    }
+
+    .sahne .cz-ust {
+      min-height: 2rem;
+    }
+
+    .sahne .cz-zil {
+      display: none;
+    }
+
+    .sahne .cz-izgara thead tr > :is(th, td) {
+      height: 1.625rem;
+    }
+  }
+}
+
+@container kart (min-width: 39.25rem) {
   .sahne[data-onde="tablet"] {
     --cz-satir: calc(var(--satir) - 0.125rem);
+  }
+}
+
+/* 1280 px: üç günün adları tablete de sığsın. */
+@container kart (min-width: 57.5rem) and (max-width: 68rem) {
+  .sahne[data-onde="tablet"] {
+    --kasa: 1.125rem;
   }
 }

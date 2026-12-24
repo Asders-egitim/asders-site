@@ -13,6 +13,19 @@ export interface Sutun {
   baglantilar: Baglanti[];
 }
 
+/** Dil bağlantıları (@asders/tarz `diller`): sayfanın bulunduğu diller. Tek dil varsa ya da sayfanın karşılığı yoksa
+ * (404) liste boştur, hiçbir şey çizilmez. */
+export function dilBaglari(diller: readonly Dil[], dil: Dil, yol?: string) {
+  if (yol === undefined || diller.length < 2) return [];
+  return diller.map((d) => ({
+    kisa: d.toUpperCase(),
+    ad: ceviri(d).dilAdi,
+    href: `/${d}/${yol}`,
+    hreflang: d,
+    acik: d === dil,
+  }));
+}
+
 const YARDIM = "cizelge/yardim/";
 
 const bag = (dil: Dil, ad: string, yol: string): Baglanti => ({ ad, href: `/${dil}/${yol}` });

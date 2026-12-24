@@ -1,4 +1,4 @@
-// Ürün açıkken ASDers sayfaları: ana düğme ürün sayfasına, Ürünler satırı özelliklere gider; öbür sayfalarda içerikten
+// Ürün açıkken ASDers sayfaları: ana sayfanın tek düğmesi ürün sayfasına gider; öbür sayfalarda içerikten
 // ürüne giden bağlantılar. Denenen sahne yalnız ASDers ana sayfasındadır.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
@@ -7,11 +7,11 @@ import { ac, ihlaller, sahne } from "../sahne-yollari";
 const urunBaglari = (page: Page) =>
   page.locator('main a[href*="/tr/cizelge"], main a[href*="cizelge.asders.net"]');
 
-test("ana sayfadan ürüne iki yol; iletişimde yardım; öbür sayfalarda içerikte yok", async ({
+test("ana sayfadan ürüne tek yol; iletişimde yardım; öbür sayfalarda içerikte yok", async ({
   page,
 }) => {
   await page.goto("/tr/", { waitUntil: "domcontentloaded" });
-  await expect(urunBaglari(page)).toHaveText(["Çizelge’yi tanıyın", "Özelliklere bakın"]);
+  await expect(urunBaglari(page)).toHaveText(["Çizelge’yi tanıyın"]);
   await expect(page.locator("main")).not.toContainText("yayında değil");
   const sonuc = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
   expect(sonuc.violations.map((v) => v.id)).toEqual([]);

@@ -55,8 +55,11 @@ function yapraklar(ana: Element): Element[] {
     /^(IMG|INPUT|SELECT|TEXTAREA|BUTTON|FIGURE|TABLE)$/.test(o.tagName) ||
     o.matches(".as-dugme, .as-kagit, .as-not, .as-sss, .as-adimlar > li") ||
     [...o.childNodes].some((c) => c.nodeType === 3 && (c.textContent ?? "").trim() !== "");
+  // Sahnenin içi ölçülmez ama kendisi bir kutudur: başlığından sonra okunan odur.
+  const olculur = (o: Element): boolean =>
+    o.matches(".sahne-cihazlar") || (!o.matches(DISARIDA) && kendi(o));
   return [...ana.querySelectorAll("*")].filter(
-    (o) => !o.parentElement?.closest(DISARIDA) && !o.matches(DISARIDA) && kendi(o) && gorunur(o),
+    (o) => !o.parentElement?.closest(DISARIDA) && olculur(o) && gorunur(o),
   );
 }
 

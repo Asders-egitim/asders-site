@@ -78,10 +78,9 @@ function denetle(hepsi: Yer[], koyu: boolean, yol: string) {
   }
 }
 
-const koyuDugme = (page: Page) =>
+/** Üst bilgideki simge: tek düğme, basınca öbür görünüme geçer. */
+const temaDugmesi = (page: Page) =>
   page.locator("body > header").getByRole("button", { name: "Koyu renk" });
-const acikDugme = (page: Page) =>
-  page.locator("body > header").getByRole("button", { name: "Açık renk" });
 /** Çerçevelerin yeri ve ölçüsü: sol, üst, en, boy. */
 const cerceveler = (page: Page) =>
   page.locator("main .as-aygit").evaluateAll((a) =>
@@ -108,13 +107,13 @@ for (const [ekran, boyut] of EKRANLAR) {
         window.scrollTo({ top: 0, behavior: "instant" });
       });
       const once = await cerceveler(page);
-      await koyuDugme(page).click();
+      await temaDugmesi(page).click();
       denetle(await yerler(page), true, yol);
       expect(
         kayma(once, await cerceveler(page)),
         "tema değişince çerçeve kaydı",
       ).toBeLessThanOrEqual(1);
-      await acikDugme(page).click();
+      await temaDugmesi(page).click();
       denetle(await yerler(page), false, yol);
       expect(await page.evaluate(() => "yenilenmedi" in window)).toBe(true);
     });
@@ -207,7 +206,7 @@ test("Büyüt o an görünen temanın görüntüsünü açar; bağlantı da değ
     const bag = kutu.locator("[data-buyut] > a");
     const buyuk = kutu.locator("dialog img");
     const acik = await bag.getAttribute("href");
-    await koyuDugme(page).click();
+    await temaDugmesi(page).click();
     await expect(bag).not.toHaveAttribute("href", acik ?? "");
     const koyu = (await bag.getAttribute("href")) ?? "";
     await kutu.locator(".as-buyut__soz").click();
@@ -215,7 +214,7 @@ test("Büyüt o an görünen temanın görüntüsünü açar; bağlantı da değ
     await expect.poll(() => buyuk.evaluate((i: HTMLImageElement) => i.currentSrc)).toContain(koyu);
     await expect.poll(() => buyuk.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(2400);
     await kutu.getByRole("button", { name: "Kapat" }).click();
-    await acikDugme(page).click();
+    await temaDugmesi(page).click();
     await expect(bag).toHaveAttribute("href", acik ?? "");
     await expect(buyuk).toHaveAttribute("src", acik ?? "");
   }

@@ -67,7 +67,7 @@ test("bas, yeşil saate bas: üç cihaz birden değişir, geri alınca üçü de
   await expect(aynadaki(tablet, "A-HK-1")).toHaveAttribute("data-elde", "");
   // Tek satır sözün yerini işaretlerin anlamı alır.
   await expect(sahne(page).getByRole("list", { name: "İşaretler" })).toBeVisible();
-  await expect(sahne(page).getByText("Derse basın, sonra noktalı saate.")).toBeHidden();
+  await expect(sahne(page).getByText("Bir derse basın.")).toBeHidden();
 
   await goz(page, "A", CARSAMBA, 4).hover();
   await expect(cubuk(page)).toHaveText("Buraya bırakılabilir.");
@@ -726,7 +726,7 @@ for (const px of [24, 32]) {
               alan.selectNodeContents(e);
               const y = alan.getBoundingClientRect();
               const k = (
-                e.closest(".cz-kart, button, .cz") ?? document.body
+                e.closest(".cz-kart, button, .cz, .as-serit__slayt") ?? document.body
               ).getBoundingClientRect();
               return y.right > k.right + 1 || y.left < k.left - 1;
             })
@@ -752,7 +752,7 @@ async function duraganHal(page: Page, gun: number): Promise<void> {
   }
   // Basılacak bir şey yokken "basın" denmez, el imleci çıkmaz.
   const soz = sahne(page).locator(".sahne-alt > p");
-  await expect(soz).toHaveText("Örnek bir haftalık program. Çizelge henüz yayında değil.", {
+  await expect(soz).toHaveText("Örnek bir haftalık program.", {
     useInnerText: true,
   });
   await expect(goz(page, "A", SALI, 0)).not.toHaveCSS("cursor", "pointer");

@@ -1,6 +1,6 @@
 ---
 // Cihaz sahnesi (ADR 0014): öndeki cihaz gerçek boyda ve etkileşimli, öbür ikisi yanında küçük canlı görünüştür;
-// basınca öne gelirler. Üçü aynı haftayı gösterir. ASDers ana sayfasında ve ürün ana sayfasında aynı sahnedir.
+// basınca öne gelirler. Üçü aynı haftayı gösterir. ASDers ana sayfasında, ürün şeridinin ilk kartındadır.
 // Altında tek satır söz; ders eldeyken yerini işaretlerin anlamı alır.
 // Ders kartlarının dar kesimi: uygulamanınki. Yalnız sahnesi olan sayfa yükler.
 import "@asders/tarz/css/yazi-condensed.css";
@@ -17,7 +17,8 @@ import "../../styles/sahne-olcu.css";
 const t = demoTr.site;
 ---
 <section class="sahne" id="ornek" data-demo data-onde="ekran" aria-label={t.orneginAdi}>
-  <div class="sahne-cihazlar">
+  {/* Buradan başlayan parmak şeridi kaydırmaz (@asders/tarz Serit). */}
+  <div class="sahne-cihazlar" data-serit-tutma>
     <div class="on" data-cerceve>
       <div class="on-kasa">
         <Ekran hafta={baslangicHaftasi} />
@@ -36,7 +37,7 @@ const t = demoTr.site;
     {/* Betik yokken basılacak bir şey yoktur: söz de öyle der. */}
     <p>
       <span data-denenir>{t.ornek}</span><span data-durgun>{t.ornekDurgun}</span>
-      {cizelgeAcik ? <span data-denenir>{t.ornekSonu}</span> : t.ornekKapali}
+      {cizelgeAcik && <span data-denenir>{t.ornekSonu}</span>}
     </p>
     <ul class="sahne-isaretler" aria-label={t.isaretlerBaslik}>
       {t.isaretler.map(({ im, simge, metin }) => (

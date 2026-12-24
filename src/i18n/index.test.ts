@@ -31,10 +31,9 @@ describe("i18n", () => {
 
   it("marka okulları da kapsar; ürün sözü kendi dar kapsamını yazar", () => {
     const { ana, altBilgi, semaAciklama } = ceviri("tr");
-    for (const soz of [ana.seoBaslik, altBilgi.imza, semaAciklama]) {
-      expect(soz).toMatch(/okullar, kurslar ve dershaneler/i);
+    for (const soz of [ana.seoBaslik, ana.tanitim, altBilgi.imza, semaAciklama]) {
+      expect(soz).toMatch(/okul(lar|lara), kurs(lar|lara) ve dershane(ler|lere)/i);
     }
-    expect(ana.ilkEkran.alt).toMatch(/kurslar, dershaneler ve okullar/i);
     expect(ceviri("tr").cizelge.programTarifi).toContain(okulKapsami);
   });
 

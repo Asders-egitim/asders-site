@@ -57,8 +57,11 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
   itibaren pencereyle büyür (`styles/genel.css`); üst bilgi, gövde ve alt bilgi aynı kenardadır. Sütunlar: ürün
   ana sayfası `styles/cizelge/ana-bolumler.css`, ürün bilgi sayfaları `ic-duzen.css`, rehber yazısı `ic-makale.css`.
   Bölüm ritmi her sayfada 48 px (dar ekranda 32 px). Ürün ana sayfasının telefon sıkılaştırması `ana-dar.css`'te.
-- **Koyu görünüm** (paket 0.4.0): site açık renkle başlar, makinenin tercihini izlemez; "Açık renk / Koyu renk"
-  düğmesi her genişlikte üst bilgide ve alt bilgide (dar ekranda "Açık / Koyu"). Seçim `localStorage` (`asders-tema`) içindedir; erken betik
+- **Ana sayfa** (ADR 0016): tek cümlelik tanıtım, ziyaretçinin kaydırdığı ürün şeridi (`components/ana/UrunSeridi.astro`),
+  Biz kimiz, tek satır iletişim. Yeni ürün hazır olunca kartı şeride eklenir.
+- **Diller:** `site.config.json`'da ikinci dil açılınca üst ve alt bilgide dil bağlantıları kendiliğinden çıkar (`dilBaglari`).
+- **Koyu görünüm** (paket 0.6.0): site açık renkle başlar, makinenin tercihini izlemez; üst bilgide yalnız güneş / ay
+  düğmesi, alt bilgide yazılı "Açık renk / Koyu renk". Seçim `localStorage` (`asders-tema`) içindedir; erken betik
   `Kabuk.astro`'da stillerden önce gelir. Sitenin CSS'inde sabit renk yazılmaz: `--as-…` belirteci kullanılır
   (uçtan uca denetim `e2e/ortak/tema.spec.ts`: axe ve 7:1).
 - **Paylaşım görselleri:** `src/assets/og.png` (ASDers ve rehber), `src/assets/og-cizelge.png` (ürün sayfaları).
@@ -83,14 +86,14 @@ ayrı bir sitesi yoktur: sayfaları bu depodadır (`/tr/cizelge/…`, rehber `/t
 `site.config.json` içinde `cizelgeAcik: false` iken (bugün):
 
 - Ürün, rehber ve RSS sayfaları **derlenmez**; ekran görüntüleri `dist/`'e girmez.
-- ASDers ana sayfasında cihaz sahnesi vardır (ADR 0014); altında ürünün durumu yazar, tek düğme "Açılınca haber verin"dir (İletişim'e, konusu
+- ASDers ana sayfasında cihaz sahnesi vardır (ADR 0014, 0016); eylemin yanında ürünün durumu yazar, tek düğme "Açılınca haber verin"dir (İletişim'e, konusu
   seçili; o konuda mesaj isteğe bağlıdır).
   Alt bilgide ürünün adı bağlantısızdır.
 - `/tr/cizelge` ve `/tr/rehber` altındaki adresler 302 ile `/tr/#urunler`'e gider; lisans isteği kabul edilmez.
 - İletişim formu konu sormaz; gizlilik yalnız siteyi ve formunu anlatır.
 
-`true` iken: ürün sayfaları ve rehber açılır; ana sayfanın düğmesi ürün sayfasına, Ürünler
-satırı özelliklere gider; alt bilgiye ürün sayfaları ve rehber; iletişim formuna konu
+`true` iken: ürün sayfaları ve rehber açılır; ana sayfanın düğmesi ürün sayfasına
+gider; alt bilgiye ürün sayfaları ve rehber; iletişim formuna konu
 seçimi ve takıldım soruları; gizlilik lisans formunu ve uygulamayı da anlatır.
 
 ### Üç derleme hattı

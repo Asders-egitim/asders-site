@@ -1,0 +1,11 @@
+---
+// Üst bilgideki görünüm düğmesi: yalnız güneş / ay (@asders/tarz `bicim="simge"`). Yazılı ikilisi alt bilgidedir (Kabuk).
+import TemaDugmesi from "@asders/tarz/astro/TemaDugmesi.astro";
+import { ceviri } from "../i18n";
+import type { Dil } from "../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+---
+<TemaDugmesi bicim="simge" koyu={ceviri(Astro.props.dil).tema.koyu} />
