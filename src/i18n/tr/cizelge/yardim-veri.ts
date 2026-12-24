@@ -25,7 +25,7 @@ export const veriVeYedek: YardimBolumu = {
         "“Dosyayı hazırla” düğmesine basın.",
         "Çıkan dosyayı USB belleğe kopyalayın ya da e-postayla kendinize gönderin.",
       ],
-      son: `Yedek dosyasında öğretmenlerin adları ve telefon numaraları da bulunur; kime gönderdiğinize dikkat edin. Dosyayı yeniden açmak için süren bir deneme ya da lisans gerekir. Bilgisayara kurulu ASDers Çizelge${gelecekEki} ayrıca “Belgeler” klasöründeki “Ders Programı” klasörüne kendiliğinden yedek yazar. Chrome ve Edge’de “Programlarım…” ekranında “Yerini değiştir…”, sonra “Klasör seç…” derseniz seçtiğiniz klasöre de yazılır; son 10 günün yedeği durur. Tarayıcı izni yeniden sorarsa “İzin ver” düğmesine basın; basmazsanız klasöre yazılmaz.`,
+      son: `Yedek dosyasında öğretmenlerin adları ve telefon numaraları da bulunur; kime gönderdiğinize dikkat edin. Süre bitince bu dosya yalnız bakmak için açılır${gelecekEki}. Bilgisayara kurulu ASDers Çizelge${gelecekEki} ayrıca “Belgeler” klasöründeki “Ders Programı” klasörüne kendiliğinden yedek yazar. Chrome ve Edge’de “Programlarım…” ekranında “Yerini değiştir…”, sonra “Klasör seç…” derseniz seçtiğiniz klasöre de yazılır; son 10 günün yedeği durur. Tarayıcı izni yeniden sorarsa “İzin ver” düğmesine basın; basmazsanız klasöre yazılmaz.`,
     },
     {
       kimlik: "kayip-program",
@@ -37,7 +37,7 @@ export const veriVeYedek: YardimBolumu = {
         "Ders programı duruyor ama içi bozulduysa “Eski hâline dön…” deyip üzerinde çalıştığınız son 7 günden birini seçin.",
         "Tarayıcının geçmişiyle birlikte site verileri de silindiyse program yalnız yedekten döner. “Dosyadan aç…” deyip yedek dosyasını seçin.",
       ],
-      son: "Programınızı bulana kadar tarayıcının geçmişini temizlemeyin. Deneme ya da lisans süreniz bittiyse önce yeni lisans dosyanızı yükleyin. Lisans yokken “Silinenler”den program geri alamazsınız, yedek dosyası da açamazsınız.",
+      son: `Programınızı bulana kadar tarayıcının geçmişini temizlemeyin. Deneme ya da lisans süreniz bittiyse yedek dosyanız ve eski hâli yalnız bakmak için açılır${gelecekEki}. “Silinenler”den program geri almak ve programda değişiklik yapmak için önce yeni lisans dosyanızı yükleyin.`,
     },
     {
       kimlik: "internet",

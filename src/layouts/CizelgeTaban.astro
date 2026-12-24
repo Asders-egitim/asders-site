@@ -3,56 +3,46 @@
 // bilgi (üstte her sayfadaki ASDers satırı, altında ürün satırı). Yalnız ürün sayfaları kullanır: kapalı
 // derlemeye ne görseli ne betiği girer.
 import "../styles/cizelge/vurgu.css";
+import BaglantiGonder from "@asders/tarz/astro/BaglantiGonder.astro";
+import TemaDugmesi from "@asders/tarz/astro/TemaDugmesi.astro";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
 import ogGorsel from "../assets/og-cizelge.png";
-import BaglantiGonder from "../components/cizelge/BaglantiGonder.astro";
 import { ceviri } from "../i18n";
 import type { SayfaOzellikleri } from "../lib/seo";
-import { cizelge, type Dil, site } from "../lib/site";
+import { cizelge, cizelgeGonder, type Dil, site } from "../lib/site";
 import { genelSatir, urunSatiri } from "./gezinti";
 import Kabuk from "./Kabuk.astro";
 
 interface Props extends SayfaOzellikleri {
   dil: Dil;
+  /** Bilgi sayfaları: geniş ekranda kap genişler (ASDers ve rehber sayfalarıyla aynı kenar). */
+  genis?: boolean;
 }
 
-const { dil, baslikEki = cizelge.ad, ...seo } = Astro.props;
+const { dil, baslikEki = cizelge.ad, genis = false, ...seo } = Astro.props;
 const t = ceviri(dil);
 const yol = seo.yol ?? "";
 const urun = urunSatiri(dil, yol);
 ---
-<Kabuk dil={dil} {...seo} baslikEki={baslikEki} paylasim={{ gorsel: ogGorsel, alt: t.ogAltUrun }} urun>
+<Kabuk dil={dil} {...seo} baslikEki={baslikEki} paylasim={{ gorsel: ogGorsel, alt: t.ogAltUrun }} genis={genis} urun>
   <Fragment slot="head">
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="alternate" type="application/rss+xml" title={`${site.marka} ${t.cizelge.rehber.baslik}`} href={`/${dil}/rss.xml`} />
   </Fragment>
-  <UstBilgi slot="ust" genel={genelSatir(dil)} urun={urun} suAn={`/${dil}/${yol}`}>
+  <UstBilgi slot="ust" genel={genelSatir(dil, true)} urun={urun} suAn={`/${dil}/${yol}`}>
+    <TemaDugmesi slot="ust-sag" />
     {/* Dokunmatik tablette düğmenin yerine geçer; ana sayfada düğme zaten gizlidir ve ilk ekranda durur. */}
     {yol !== "cizelge/" && (
-      <BaglantiGonder slot="eylem-dokunmatik" dil={dil} birincil={urun.eylem.tur === "birincil"} />
+      <BaglantiGonder slot="eylem-dokunmatik" {...cizelgeGonder} birincil={urun.eylem.tur === "birincil"} />
     )}
   </UstBilgi>
   <slot />
 </Kabuk>
 
 <script>
-  // Ürün sayfalarında iki küçük iş. Genel satırdaki "Ürünler" içinde bulunulan bölümdür (paket yalnız aynı
-  // adresi işaretler). İletişim'e giden bağlantılar `?konu=cizelge` taşır: form konuyu seçer ve dönüş
-  // bağlantısını açar (src/urun/ekler/KonuAlanlari.astro). Kendi konusunu taşıyan bağlantıya dokunulmaz.
-  document
-    .querySelector('.as-ustbilgi--genel .as-menu a[href$="/#urunler"]')
-    ?.setAttribute("aria-current", "true");
+  // İletişim'e giden bağlantılar `?konu=cizelge` taşır: form konuyu seçer ve dönüş bağlantısını açar
+  // (src/urun/ekler/KonuAlanlari.astro). Kendi konusunu taşıyan bağlantıya dokunulmaz.
   for (const bag of document.querySelectorAll<HTMLAnchorElement>('a[href$="/iletisim/"]')) {
     bag.search = "?konu=cizelge";
   }
 </script>
-
-<style is:global>
-  /* Betik yoksa da "Ürünler" etkin görünür. */
-  @media (scripting: none) {
-    .as-ustbilgi--genel .as-menu a[href$="/#urunler"] {
-      text-decoration: underline 3px;
-      text-underline-offset: 0.5em;
-    }
-  }
-</style>

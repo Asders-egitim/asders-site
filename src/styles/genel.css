@@ -24,3 +24,11 @@ main .as-akis section + section {
     padding-top: var(--as-bosluk-6);
   }
 }
+
+/* Geniş ekranda sayfa dolu durur: `genis` sayfalarda (ASDers, rehber, ürün bilgi sayfaları) kap 1536 px'ten
+ * itibaren genişler; hepsi aynı kenardan başlar. */
+@media (min-width: 96rem) {
+  body.genis {
+    --as-sayfa: clamp(72rem, 96vw, 120rem);
+  }
+}

@@ -1,5 +1,6 @@
 // Yardım: "Dizme ve kurallar", "Yazdırma ve gönderme", "Lisans ve ödeme" soruları.
 import { lisans } from "./lisans";
+import { gelecekEki } from "./surum-sozu";
 import type { YardimBolumu } from "./yardim-tip";
 
 export const dizme: YardimBolumu = {
@@ -196,7 +197,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "lisans-bitti",
       soru: "Süre bitince programım silinir mi?",
       yanit: [
-        "Hayır. Ders programlarınızı açıp bakabilir, dosyaya kaydedebilirsiniz. Değiştirmek, dizdirmek, yazdırmak, PDF ya da Excel almak, göndermek ve kaydettiğiniz dosyayı yeniden açmak için lisans gerekir.",
+        `Hayır. Ders programlarınızı açıp bakabilir, dosyaya kaydedebilirsiniz. Kaydettiğiniz dosyayı ve eski hâli de yalnız bakmak için açarsınız${gelecekEki}. Değiştirmek, dizdirmek, yazdırmak, PDF ya da Excel almak ve göndermek için lisans gerekir.`,
       ],
       baglanti: {
         ad: "Açık kalanlar ve lisans gerektirenler",

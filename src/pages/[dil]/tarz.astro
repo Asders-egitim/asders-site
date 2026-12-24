@@ -1,5 +1,6 @@
 ---
-// Tarz: yedi tasarım ilkesi, paketin tarz.json verisinden. noindex; gezintide ve sitemap'te yoktur.
+// Tarz: yedi tasarım ilkesi (paketin tarz.json verisinden) ve görünüm: koyu renk ile aygıt çerçeveleri. noindex;
+// gezintide ve sitemap'te yoktur.
 import tarz from "@asders/tarz/tarz.json";
 import Satirlar from "../../components/Satirlar.astro";
 import { ceviri } from "../../i18n";
@@ -19,9 +20,15 @@ const t = ceviri(dil).tarz;
     </div>
   </div>
   <div class="as-akis">
-    <div class="as-sayfa as-yigin">
-      <h2>{t.ilkelerBasligi}</h2>
-      <Satirlar maddeler={tarz.ilkeler} />
+    <div class="as-sayfa">
+      <section class="as-yigin" id="ilkeler">
+        <h2>{t.ilkelerBasligi}</h2>
+        <Satirlar maddeler={tarz.ilkeler} />
+      </section>
+      <section class="as-yigin" id="gorunum">
+        <h2>{t.gorunumBasligi}</h2>
+        <Satirlar maddeler={t.gorunum} />
+      </section>
     </div>
   </div>
 </Taban>

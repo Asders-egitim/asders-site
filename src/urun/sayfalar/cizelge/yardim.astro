@@ -18,7 +18,7 @@ const t = ceviri(dil).cizelge;
 const y = t.yardim;
 const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.kimlik}`, ad: b.baslik }));
 ---
-<CizelgeTaban dil={dil} yol="cizelge/yardim/" baslik={y.seoBaslik} aciklama={y.seoAciklama} jsonLdVeri={sssSemasi(yardimSorulari)}>
+<CizelgeTaban genis dil={dil} yol="cizelge/yardim/" baslik={y.seoBaslik} aciklama={y.seoAciklama} jsonLdVeri={sssSemasi(yardimSorulari)}>
   <SayfaBasi baslik={y.baslik} giris={y.giris}>
     <div class="ic-suz as-alan" data-suz-kabi hidden>
       <label for="suz">{y.suz.etiket}</label>
@@ -29,7 +29,7 @@ const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.
   <div class="as-akis">
     <div class="as-sayfa as-yanli">
       <Icindekiler kimlik="konular" ad={y.icindekiler} baglar={baglar} />
-      <div class="ic-yanli__metin">
+      <div class="ic-yanli__metin ic-yardim">
         <section class="as-yigin" id={y.kilavuz.kimlik} data-bolum>
           <h2>{y.kilavuz.baslik}</h2>
           <ol class="ic-adimlar">

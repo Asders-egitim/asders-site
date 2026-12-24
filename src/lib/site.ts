@@ -73,6 +73,16 @@ export const epostaIle = (cumle: string): string => cumle.replace("{eposta}", ep
 /** Sitenin kökü (sonda eğik çizgi yok). */
 export const kok = `https://${site.alanAdi}`;
 
+/**
+ * "Bağlantıyı kendinize gönderin" (paketin BaglantiGonder'i) ürün sayfalarında neyi gönderir: ürünün adresi,
+ * elle yazılacak kısa hâli ve iletinin başı.
+ */
+export const cizelgeGonder = {
+  adres: `${kok}${cizelge.adres}`,
+  kisaAdres: `${site.alanAdi}${cizelge.adres.replace(/\/$/, "")}`,
+  baslik: `${cizelge.ad}, ${cizelge.tanim.toLocaleLowerCase("tr")}`,
+};
+
 /** `[dil]` dinamik yolu için getStaticPaths çıktısı: her dil bir sayfa kümesi üretir. */
 export function dilYollari(): { params: { dil: Dil } }[] {
   return site.diller.map((dil) => ({ params: { dil } }));

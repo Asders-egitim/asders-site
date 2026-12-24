@@ -1,6 +1,8 @@
 // Künye, gizlilik, tarz ve bulunamayan sayfa. Kaynak: metin/asders-v2.md §3-6. Tarz sayfasının ilkeleri paketin
 // tarz.json dosyasından gelir. Künye notu ile gizliliğin ortak cümleleri ürün sitesiyle aynıdır.
 // Gizliliğin ürün sayfaları açıkken de aynı kalan bölümleri (tr/cizelge/yasal.ts yeniden kullanır).
+export const gorunumSecimi =
+  "Görünüm seçiminiz (“Açık renk” ya da “Koyu renk”) yalnız tarayıcınızda saklanır; çerez değildir, bize gelmez.";
 export const mesajNereye = {
   baslik: "Mesajınız nereye gider",
   metin:
@@ -44,12 +46,12 @@ export const sayfalar = {
       "Bu site çerez bırakmaz, ziyaretinizi saymaz. Bize yalnız kendiniz gönderdikleriniz ulaşır: form ya da e-posta. Nereye gittiğini burada anlatıyoruz.",
     // Ürün sayfaları açıkken aynı sayfa lisans formunu ve uygulamayı da anlatır (tr/cizelge/yasal.ts).
     acikAciklama:
-      "Ders programınız bize gelmez; bu site çerez bırakmaz. Form ve e-postayla gelenleri ve tarayıcıdaki ASDers Çizelge’nin ziyaret sayımını anlatır.",
+      "Ders programınız bize gelmez; bu site çerez bırakmaz. Form ve e-postayla gelenleri ve ASDers Çizelge’nin ağa ne için çıktığını anlatır.",
     icindekiler: "Bu sayfada",
     bolumlerBasligi: "Bölümler",
     soru: "Sorularınız için:",
     baslik: "Gizlilik",
-    ozet: "Bu sitede ziyaretinizi saymıyoruz, bilgisayarınıza çerez (küçük bir kayıt dosyası) bırakmıyoruz. Bize yalnız kendiniz gönderdikleriniz ulaşır: form ya da e-posta.",
+    ozet: `Bu sitede ziyaretinizi saymıyoruz, bilgisayarınıza çerez (küçük bir kayıt dosyası) bırakmıyoruz. Bize yalnız kendiniz gönderdikleriniz ulaşır: form ya da e-posta. ${gorunumSecimi}`,
     bolumler: [
       {
         // \u2060: "e-posta" dar ekranda tireden bölünmesin.
@@ -81,6 +83,19 @@ export const sayfalar = {
     giris:
       "Ders programı hazırlayan kişinin önünde bir masa, masanın üstünde kâğıtlar durur. Bilgisayar programlarımızı ve sitemizi bu düzene göre tasarlıyoruz. Bir ürünümüzü kullanan, öbüründe düğmenin yerini yeniden aramasın istiyoruz.",
     ilkelerBasligi: "Yedi ilke",
+    gorunumBasligi: "Görünüm",
+    gorunum: [
+      {
+        baslik: "Açık renk, koyu renk",
+        cumle:
+          "Sayfalar açık renkle başlar; bilgisayarınızın ya da telefonunuzun renk ayarını kendiliğinden izlemez. “Koyu renk” düğmesine basarsanız koyuya geçer ve seçiminiz tarayıcınızda hatırlanır. Yazdırırken sayfa yine açık renktir.",
+      },
+      {
+        baslik: "Aygıt çerçeveleri",
+        cumle:
+          "Ürünü gösterirken çerçeve, görülen şeyin nerede görüldüğünü söyler: program bilgisayar ekranında hazırlanır, öğretmen PDF’yi telefonunda okur, kâğıt panoya asılır. Koyu görünümde de kâğıt kâğıt kalır.",
+      },
+    ],
   },
   yok: {
     seoBaslik: "Sayfa bulunamadı",

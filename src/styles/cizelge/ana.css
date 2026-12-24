@@ -24,7 +24,7 @@
   }
 
   /* Her yerde aynı genişlik: tablette sayfa boyu uzayan düğme olmasın. */
-  .ana-dokunma .gonder {
+  .ana-dokunma .as-gonder {
     max-width: 22rem;
   }
 

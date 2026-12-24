@@ -113,7 +113,7 @@
   font-weight: 600;
 }
 
-/* "Tarayıcıda aç" (dokunmatikte "Bağlantıyı gönder") sola yaslı. */
+/* "Tarayıcıda aç" (dokunmatikte "Bağlantıyı kendinize gönderin") sola yaslı. */
 .ic-dene {
   display: flex;
   flex-direction: column;
@@ -128,11 +128,16 @@
 .ic-dene .ana-dokunma {
   align-items: flex-start;
   flex: none;
+  max-width: 100%;
   text-align: start;
 }
 
-.ic-dene .ana-dokunma .gonder {
+.ic-dene .ana-dokunma .as-gonder {
   align-items: flex-start;
+}
+
+.ic-dene .as-gonder__adres {
+  text-align: start;
 }
 
 @media (hover: none) and (pointer: coarse) {

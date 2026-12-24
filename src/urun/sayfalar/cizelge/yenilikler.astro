@@ -13,33 +13,28 @@ export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const y = ceviri(dil).cizelge.yenilikler;
 const capa = (ad: string) => ad.replace(".", "-");
-const baglar = [
-  ...y.surumler.map((s) => ({ yol: `#${capa(s.surum)}`, ad: `${y.surum} ${s.surum}` })),
-  { yol: "#guncellemeden-once", ad: y.onemli.baslik },
-];
+const baglar = y.surumler.map((s) => ({ yol: `#${capa(s.surum)}`, ad: `${y.surum} ${s.surum}` }));
 const baslik = (ad: string) =>
   `${surumSatiri(y.surum, ad, gunAdi(surumTarihi(ad)))}${bekleyenSurum(ad) ? ` (${y.bekliyor})` : ""}`;
 ---
-<CizelgeTaban dil={dil} yol="cizelge/yenilikler/" baslik={y.seoBaslik} aciklama={y.seoAciklama}>
+<CizelgeTaban genis dil={dil} yol="cizelge/yenilikler/" baslik={y.seoBaslik} aciklama={y.seoAciklama}>
   <SayfaBasi baslik={y.baslik} giris={y.giris}>
     {!yayinda() && <p class="as-not ic-bekliyor">{doldur(y.bekleyenNot, { surum: siradakiSurum })}</p>}
   </SayfaBasi>
   <div class="as-akis">
     <div class="as-sayfa as-yanli">
       <Icindekiler kimlik="icindekiler" ad={y.icindekiler} baglar={baglar} yalnizGenis />
-      <div class="ic-yanli__metin">
+      <div class="ic-yanli__metin ic-yenilikler">
       {
         y.surumler.map((s) => (
-          <section class="as-yigin" id={capa(s.surum)}>
+          <section class="as-yigin" id={capa(s.surum)} data-kutu>
             <h2>{baslik(s.surum)}</h2>
             <ul>{s.maddeler.map((m) => (<li>{m}</li>))}</ul>
           </section>
         ))
       }
-      <section class="as-yigin" id="guncellemeden-once">
-        <h2>{y.onemli.baslik}</h2>
-        <p class="as-not as-not--uyari">{y.onemli.metin}</p>
-        <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/indir/#guncelleme`}>{y.onemli.baglanti}</a></p>
+      <section class="as-yigin">
+        <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/indir/#guncelleme`}>{y.guncellemeBaglanti}</a></p>
         <Dene dil={dil} />
       </section>
       </div>

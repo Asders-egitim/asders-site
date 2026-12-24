@@ -1,10 +1,5 @@
-/* ASDers sayfaları ve rehber (Taban yükler): geniş ekranda sayfa dolu durur. Kap 1536 px'ten itibaren genişler;
- * başlık, yan sütun ve kart düzeni ortaktır. */
-@media (min-width: 96rem) {
-  body.genis {
-    --as-sayfa: clamp(72rem, 96vw, 120rem);
-  }
-}
+/* ASDers sayfaları ve rehber (Taban yükler): başlık, yan sütun ve kart düzeni ortaktır. Geniş ekranda kabın
+ * genişlemesi genel.css'tedir. */
 
 /* İç sayfa başı: başlık solda, giriş cümlesi yanında, dikeyde ortalı. */
 .sayfa-ustu {

@@ -2,6 +2,7 @@
    Renk, yazı ve parçalar @asders/tarz paketinden gelir; burada yalnız bu sayfaların düzeni durur.
    Başlık listesi, sayfa başı ve adımlar ic-duzen.css'tedir. */
 @import "./ic-duzen.css";
+@import "./ic-genis.css";
 
 /* Dar ekranda bölünemeyen uzun söz (adres, dosya adı) satıra sığacak yerden kırılır. */
 .as-akis {

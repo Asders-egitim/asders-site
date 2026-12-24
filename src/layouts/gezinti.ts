@@ -16,8 +16,11 @@ export interface Sutun {
 
 const bag = (dil: Dil, ad: string, yol: string): Baglanti => ({ ad, href: `/${dil}/${yol}` });
 
-/** Marka satırı: ad ve üç bağlantı; her sayfada ve ürünün iki hâlinde aynıdır. */
-export function genelSatir(dil: Dil) {
+/**
+ * Marka satırı: ad ve üç bağlantı; her sayfada ve ürünün iki hâlinde aynıdır. `urunde`: ürün sayfasında
+ * "Ürünler" içinde bulunulan bölüm olarak işaretlenir.
+ */
+export function genelSatir(dil: Dil, urunde = false) {
   const t = ceviri(dil);
   const g = t.gezinti;
   return {
@@ -26,7 +29,7 @@ export function genelSatir(dil: Dil) {
     adEtiketi: `${site.marka}, ${t.anaSayfaBagi}`,
     menuAdi: g.etiket,
     menu: [
-      bag(dil, g.urunler, "#urunler"),
+      { ...bag(dil, g.urunler, "#urunler"), ...(urunde && { etkin: true }) },
       bag(dil, g.biz, "#biz"),
       bag(dil, g.iletisim, "iletisim/"),
     ],

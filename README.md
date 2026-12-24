@@ -53,10 +53,15 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
   "İletişim". En çok üç bağlantı: dördüncüsü 390 px'te görünmez. Ürün sayfalarında "Ürünler" etkin görünür ve
   "İletişim"e giden bağlantılar `?konu=cizelge` taşır (`CizelgeTaban.astro`).
 - **Ürün satırı** yalnız `/tr/cizelge/…` sayfalarında: "ASDers Çizelge", Özellikler, İndir, Lisans, Yardım,
-  "Tarayıcıda aç" (dokunmatik tablette "Bağlantıyı gönder"). Rehber sayfalarında yoktur.
+  "Tarayıcıda aç" (dokunmatik tablette "Bağlantıyı kendinize gönderin"). Rehber sayfalarında yoktur.
 - **Alt bilgi** tek: ürün sütunu, ASDers sütunu ve (ürün açıkken) Rehber. Yeni bağlantı `gezinti.ts`'e yazılır.
-- **Geniş ekran:** ASDers ve rehber sayfalarında kap 1536 px'ten itibaren genişler (`styles/asders.css`);
-  bölüm ritmi her sayfada 64 px (dar ekranda 40 px, `styles/genel.css`).
+- **Geniş ekran:** ASDers, rehber ve ürün bilgi sayfalarında (`genis`) kap 1536 px'ten itibaren genişler
+  (`styles/genel.css`; ürün sayfalarının sütunları `styles/cizelge/ic-genis.css`, rehber yazısı
+  `ic-makale.css`); bölüm ritmi her sayfada 64 px (dar ekranda 40 px). Ürün ana sayfası henüz geniş kapta değil.
+- **Koyu görünüm** (paket 0.4.0): site açık renkle başlar, makinenin tercihini izlemez; "Açık renk / Koyu renk"
+  düğmesi alt bilgide ve geniş ekranda üst bilgide. Seçim `localStorage` (`asders-tema`) içindedir; erken betik
+  `Kabuk.astro`'da stillerden önce gelir. Sitenin CSS'inde sabit renk yazılmaz: `--as-…` belirteci kullanılır
+  (uçtan uca denetim `e2e/ortak/tema.spec.ts`: axe ve 7:1).
 - **Paylaşım görselleri:** `src/assets/og.png` (ASDers ve rehber), `src/assets/og-cizelge.png` (ürün sayfaları).
 
 ## SEO, diller ve yasal sayfalar

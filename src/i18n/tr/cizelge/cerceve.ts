@@ -1,5 +1,4 @@
-// Ürün sayfalarının her birinde duran sözler: üst ve alt bilgi, ortak eylem adları, paylaşma.
-import { cizelge, kok } from "../../../lib/site";
+// Ürün sayfalarının her birinde duran sözler: üst ve alt bilgi, ortak eylem adları.
 import { yayinda } from "../../../veri/surum";
 
 export const cerceve = {
@@ -10,12 +9,6 @@ export const cerceve = {
     windowsIndir: "Windows için indir",
     linuxIndir: "Linux için indir",
     bizeYazin: "Bize yazın",
-    baglantiyiGonder: "Bağlantıyı gönder",
-  },
-  paylas: {
-    konu: "ASDers Çizelge",
-    ileti: `ASDers Çizelge, haftalık ders programı: ${kok}${cizelge.adres}`,
-    kopyalandi: "Bağlantı kopyalandı. Kendinize bir mesaj ya da e-posta açıp oraya yapıştırın.",
   },
   /** Rehber listesinin yalnız ekran okuyucuya görünen bölüm başlığı. */
   rehberListesi: "Yazılar",

@@ -165,10 +165,10 @@ describe("ölçüm yok", () => {
         /\.(html|js)$/.test(d),
       );
       expect(dosyalar.length).toBeGreaterThan(0);
-      // İndir sayfası bilgi işlem sorumlusuna bu adresi metin olarak söyler; aranan şey betiğin yüklenmesidir.
+      // Uygulamadaki sayaç da kalktı: ne betiği yüklenir ne de sayfalarda anlatılır.
       for (const d of dosyalar)
         expect(readFileSync(join(klasor, d), "utf8"), d).not.toMatch(
-          /src="[^"]*cloudflareinsights|beacon\.min\.js/,
+          /cloudflareinsights|beacon\.min\.js|Web Analytics|ziyaret sayım|ziyaretleri [^.<]*sayar/,
         );
     }
   });

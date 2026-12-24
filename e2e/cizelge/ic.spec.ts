@@ -86,7 +86,8 @@ test("bu sayfaların birbirine verdiği çapalı bağlantıların hedefi vardır
   expect(hedefler.size).toBeGreaterThanOrEqual(25);
   for (const hedef of hedefler) {
     const [yol = "", kimlik = ""] = hedef.split("#");
-    expect([...(kimlikler.get(yol) ?? [])], `${hedef} yok`).toContain(kimlik);
+    // Türkçe harfli çapa (rehber yazısının bölüm listesi) adreste kodlu yazılır.
+    expect([...(kimlikler.get(yol) ?? [])], `${hedef} yok`).toContain(decodeURIComponent(kimlik));
   }
 });
 
@@ -291,7 +292,28 @@ for (const [ekran, boyut, yanda] of [
 test.describe("dokunmatik telefon", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-  test("bu sayfalarda 'Tarayıcıda aç' yerine 'Bağlantıyı gönder' görünür", async ({ page }) => {
+  test("paylaşım penceresi yoksa üç yol ve elle yazılacak adres; adres yapılandırmadan", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "share", { get: () => undefined });
+    });
+    await page.goto("/tr/cizelge/lisans/");
+    const kutu = page.locator(".lisans-eylem [data-gonder]");
+    await expect(kutu).toHaveAttribute("data-adres", "https://asders.net/tr/cizelge/");
+    await expect(kutu).toContainText("ya da bilgisayarınızda asders.net/tr/cizelge yazın");
+    await kutu.getByRole("button", { name: "Bağlantıyı kendinize gönderin" }).click();
+    const yollar = kutu.getByRole("group", { name: "Gönderme yolu" });
+    await expect(yollar.getByRole("link", { name: "WhatsApp’la gönder" })).toBeVisible();
+    await expect(yollar.getByRole("link", { name: "E-postayla gönder" })).toBeVisible();
+    await expect(yollar.getByRole("button", { name: "Bağlantıyı kopyala" })).toBeVisible();
+    await expect(yollar.getByRole("link", { name: "E-postayla gönder" })).toHaveAttribute(
+      "href",
+      /^mailto:\?subject=ASDers%20%C3%87izelge%2C%20haftal%C4%B1k%20ders%20program%C4%B1&body=.*asders\.net/,
+    );
+  });
+
+  test("bu sayfalarda 'Tarayıcıda aç' yerine gönderme düğmesi görünür", async ({ page }) => {
     for (const yol of [
       "/tr/cizelge/indir/",
       "/tr/cizelge/ozellikler/",
@@ -302,7 +324,7 @@ test.describe("dokunmatik telefon", () => {
       await expect(
         page.getByRole("link", { name: "Tarayıcıda aç" }).locator("visible=true"),
       ).toHaveCount(0);
-      await expect(page.locator(".ic-dene .gonder > a").first()).toBeVisible();
+      await expect(page.locator(".ic-dene .as-gonder > .as-dugme:visible").first()).toBeVisible();
     }
     await page.goto("/tr/cizelge/indir/");
     await expect(page.locator('[data-cihaz="telefon"]')).toBeVisible();
@@ -445,7 +467,8 @@ test("içindekiler bağlantıları en az 44 px", async ({ page }) => {
     const boylar = await page
       .locator(".as-icindekiler a")
       .evaluateAll((a) => a.map((x) => x.getBoundingClientRect().height));
-    expect(boylar.length, yol).toBeGreaterThan(3);
+    // Yenilikler'de sürüm başına bir bağlantı durur (üç sürüm).
+    expect(boylar.length, yol).toBeGreaterThanOrEqual(3);
     expect(Math.min(...boylar), yol).toBeGreaterThanOrEqual(44);
   }
 });

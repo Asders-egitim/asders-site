@@ -30,11 +30,12 @@ const durumlar = formDurumlari({
     ["gecersiz-bilgisayar", l.sayiYanlis, false],
   ],
 });
+const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(l.epostaKonusu)}`;
 ---
 {
   formAcik ? (
     <Fragment>
-      <p>{l.giris}</p>
+      <p class="lisans-giris">{l.giris}</p>
       <FormCercevesi dil={dil} durumlar={durumlar}>
         <Alan ad="kurum" kimlik="lisans-kurum" etiket={l.kurum} otomatik="organization" denetim="metin" bos={t.form.kurumHatasi} enUzun={150} />
         <Alan ad="ad" kimlik="lisans-ad" etiket={l.ad} otomatik="name" denetim="metin" bos={h.ad} enUzun={100} />
@@ -44,6 +45,11 @@ const durumlar = formDurumlari({
         <Alan ad="bilgisayar" kimlik="lisans-bilgisayar" etiket={l.bilgisayar} tur="number" denetim="sayi" zorunlu={false} yanlis={l.sayiYanlis} />
         <Alan ad="mesaj" kimlik="lisans-mesaj" etiket={l.mesaj} tur="textarea" yardim={l.mesajYardim} enUzun={EN_UZUN_MESAJ} sinirSozu={t.form.sinir} />
       </FormCercevesi>
+      <noscript>
+        <p>
+          <a class="as-baglanti--tek" href={konuluAdres}>{ceviri(dil).iletisim.betiksiz.baglanti}</a>
+        </p>
+      </noscript>
     </Fragment>
   ) : (
     <Fragment>
@@ -52,3 +58,12 @@ const durumlar = formDurumlari({
     </Fragment>
   )
 }
+
+<style>
+  /* Betik kapalıyken alanlar yoktur: onları anlatan cümle de görünmez. */
+  @media (scripting: none) {
+    .lisans-giris {
+      display: none;
+    }
+  }
+</style>

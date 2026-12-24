@@ -1,5 +1,5 @@
 ---
-import BaglantiGonder from "../../../components/cizelge/BaglantiGonder.astro";
+import BaglantiGonder from "@asders/tarz/astro/BaglantiGonder.astro";
 import BaskaYollar from "../../../components/cizelge/ic/BaskaYollar.astro";
 import Dene from "../../../components/cizelge/ic/Dene.astro";
 import Icindekiler from "../../../components/cizelge/ic/Icindekiler.astro";
@@ -12,7 +12,7 @@ import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { doldur } from "../../../lib/metin";
-import { type Dil, dilYollari } from "../../../lib/site";
+import { cizelgeGonder, type Dil, dilYollari } from "../../../lib/site";
 import { siradakiSurum, surum, yayinda } from "../../../veri/surum";
 import "../../../styles/cizelge/ic.css";
 
@@ -36,7 +36,7 @@ const bolumler = [
   ["bilgi-islem", i.bt.baslik],
 ].map(([kimlik, ad]) => ({ yol: `#${kimlik}`, ad: ad as string }));
 ---
-<CizelgeTaban dil={dil} yol="cizelge/indir/" baslik={i.seoBaslik} aciklama={i.seoAciklama}>
+<CizelgeTaban genis dil={dil} yol="cizelge/indir/" baslik={i.seoBaslik} aciklama={i.seoAciklama}>
   <SayfaBasi baslik={i.baslik} giris={i.giris}>
     {!yayimda && <p class="as-not ic-bekliyor">{sirada(i.bekliyor)}</p>}
     <p class="ic-cihaz" data-cihaz="mac" hidden>{i.cihaz.mac}</p>
@@ -69,7 +69,7 @@ const bolumler = [
   <div class="as-akis">
     <div class="as-sayfa as-yanli">
       <Icindekiler kimlik="icindekiler" ad={i.icindekiler} baglar={bolumler} yalnizGenis />
-      <div class="ic-yanli__metin">
+      <div class="ic-yanli__metin ic-indir">
         <section class="as-yigin" id="hangisi">
           <h2>{i.hangisi.baslik}</h2>
           <p>{i.hangisi.giris}</p>
@@ -99,7 +99,7 @@ const bolumler = [
         <section class="as-yigin" id="telefon">
           <h2>{i.telefon.baslik}</h2>
           <p>{i.telefon.metin}</p>
-          <div class="ic-gonder"><BaglantiGonder dil={dil} /></div>
+          <div class="ic-gonder"><BaglantiGonder {...cizelgeGonder} /></div>
           <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
         </section>
 

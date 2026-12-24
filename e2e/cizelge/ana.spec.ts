@@ -13,7 +13,7 @@ const SORULAR = [
 
 const acan = (page: Page) => page.locator("main").getByRole("link", { name: "Tarayıcıda aç" });
 const gonder = (page: Page) =>
-  page.locator("main").getByRole("link", { name: "Bağlantıyı gönder" });
+  page.locator("main").getByRole("button", { name: "Bağlantıyı kendinize gönderin" });
 const windows = (page: Page) =>
   page.locator("main").getByRole("link", { name: "Windows için indir" });
 const bekliyor = (page: Page) =>
@@ -31,7 +31,7 @@ async function indirmeGorunumu(page: Page): Promise<void> {
 test.describe("geniş ekran", () => {
   test.use({ viewport: { width: 1366, height: 768 } });
 
-  test("Windows görünümü: sürüme göre düğme ya da gelecek satırı; Mac ve Bağlantıyı gönder yok", async ({
+  test("Windows görünümü: sürüme göre düğme ya da gelecek satırı; Mac ve gönderme düğmesi yok", async ({
     page,
   }) => {
     await page.goto("/tr/cizelge/");
@@ -104,15 +104,18 @@ test.describe("geniş ekran", () => {
     await expect(page.getByRole("heading", { name: "Çizelge kurumuma uyar mı?" })).toBeInViewport();
   });
 
-  test("kaydedilen dosyanın lisanssız açılmadığı ana sayfada bir kez yazar", async ({ page }) => {
+  test("süre bitince dosyanın yalnız bakmak için açıldığı ana sayfada bir kez yazar", async ({
+    page,
+  }) => {
     await page.goto("/tr/cizelge/");
     const metin = (await page.locator("main").textContent()) ?? "";
-    expect(metin.match(/yeniden açmak için/g)).toHaveLength(1);
+    expect(metin.match(/yalnız bakmak için açılır/g)).toHaveLength(1);
+    expect(metin).not.toMatch(/yeniden açmak için|açamazsınız/);
     await expect(
       page.locator("main .as-yigin").filter({
         has: page.getByRole("heading", { level: 2, name: /^7 gün deneyin/ }),
       }),
-    ).toContainText("o dosyayı yeniden açmak için lisans gerekir");
+    ).toContainText("yalnız bakmak için açılır");
   });
 
   test("örneğin altındaki çağrı hafta dizilince dolu olur", async ({ page }) => {
@@ -172,16 +175,19 @@ for (const [width, height] of [
       await expect(page.locator("[data-guven]")).toBeInViewport({ ratio: 1 });
     });
 
-    test("paylaşım da pano da yoksa adres yazıyla görünür", async ({ page }) => {
+    test("paylaşım penceresi yoksa üç yol ve elle yazılacak adres görünür", async ({ page }) => {
       await page.addInitScript(() => {
         Object.defineProperty(navigator, "share", { get: () => undefined });
-        Object.defineProperty(navigator, "clipboard", { get: () => undefined });
       });
       await page.goto("/tr/cizelge/");
+      const kutu = page.locator(".ana-ilk [data-gonder]");
+      await expect(kutu).toContainText("ya da bilgisayarınızda asders.net/tr/cizelge yazın");
       await gonder(page).first().click();
-      await expect(page.locator(".ana-ilk [data-onay]")).toContainText(
-        "https://asders.net/tr/cizelge/",
-      );
+      const yollar = kutu.getByRole("group", { name: "Gönderme yolu" });
+      await expect(yollar).toBeVisible();
+      await expect(yollar.getByRole("link", { name: "WhatsApp’la gönder" })).toBeVisible();
+      await expect(yollar.getByRole("link", { name: "E-postayla gönder" })).toBeVisible();
+      await expect(yollar.getByRole("button", { name: "Bağlantıyı kopyala" })).toBeVisible();
     });
   });
 }
@@ -193,11 +199,11 @@ for (const [ad, viewport] of [
   test.describe(`dokunmatik ${ad}`, () => {
     test.use({ viewport, isMobile: true, hasTouch: true });
 
-    test("Tarayıcıda aç yerine Bağlantıyı gönder; indirme düğmesi yok", async ({ page }) => {
+    test("Tarayıcıda aç yerine gönderme düğmesi; indirme düğmesi yok", async ({ page }) => {
       await page.goto("/tr/cizelge/");
       for (const yer of [".ana-ilk", ".ozet-kendi"]) {
         await expect(
-          page.locator(yer).getByRole("link", { name: "Bağlantıyı gönder" }),
+          page.locator(yer).getByRole("button", { name: "Bağlantıyı kendinize gönderin" }),
         ).toBeVisible();
       }
       await expect(acan(page)).toHaveCount(0);

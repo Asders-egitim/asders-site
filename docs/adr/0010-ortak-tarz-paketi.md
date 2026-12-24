@@ -14,7 +14,7 @@ ayrışıyor.
 
 - Stiller, yazı yüzleri, Astro parçaları (üst ve alt bilgi, form) ve formun istemci kuralları `@asders/tarz`
   paketinden gelir; paket bu repoda salt okunurdur. Eksik parça pakete eklenir, sitede kopyalanmaz.
-- Bağ yayımlanmış etikete sabittir (`git+https://github.com/Asders-egitim/asders-tarz.git#v0.3.0`);
+- Bağ yayımlanmış etikete sabittir (`git+https://github.com/Asders-egitim/asders-tarz.git#v0.4.0`);
   `package-lock.json` commit SHA'sını kaydeder.
 - Sürüm yükseltmek: etiketi değiştir, kilidi yeniden üret, paketin README "geçiş" notlarını uygula, görünüşe bak.
 - Sunucu kuralları paketten gelmez: Worker kendi doğrulamasını `worker/core/` içinde tutar ve istemcidekinden
@@ -26,6 +26,8 @@ ayrışıyor.
 - Site en az 0.3.0 ister: iki satırlı üst bilgi (ADR 0012), aygıt çerçeveleri (`Aygit`), `cizelge` vurgusu,
   robot denetimi kutusunun yerinin ayrılması, betik kapalıyken formun gizlenip e-posta yolunun kalması; 0.2.2'nin
   seçim ve isteğe bağlı alan denetimi, yedek yol ve Turnstile anahtarı kuralı.
+- 0.4.0 (2026-12-24): koyu görünüm (erken betik, `TemaDugmesi`, `as-gorsel--yumusat`), "Bağlantıyı kendinize
+  gönderin" (`BaglantiGonder`; sitedeki kopya silindi), üst bilgide `etkin` menü ögesi (küçük betik kalktı).
 - Ürün sayfaları paketin stilini ve `css/urun/cizelge.css` vurgusunu tek modülden alır
   (`src/styles/cizelge/vurgu.css`): ayrı içe aktarmada Vite paketin varsayılan (mürekkep) belirteçlerini ortak
   parçaya ayırıp vurgudan sonra bağlayabiliyordu.

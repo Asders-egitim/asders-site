@@ -8,8 +8,8 @@ const URUN_SAYFALARI = ["", "ozellikler/", "indir/", "lisans/", "yardim/", "yeni
   (y) => `/tr/cizelge/${y}`,
 );
 const REHBER = ["/tr/rehber/", "/tr/rehber/program-kagidi-nereye-asilir/"];
-/** Genişlik başına iki satırlı üst bilginin en büyük yüksekliği (@asders/tarz 0.3.0'ın ölçüleri). */
-const BOY = { 320: 179, 360: 179, 390: 135, 820: 127, 1366: 127 } as const;
+/** Genişlik başına iki satırlı üst bilginin en büyük yüksekliği (@asders/tarz 0.4.0'ın ölçüleri). */
+const BOY = { 320: 168, 360: 124, 390: 120, 820: 112, 1366: 112 } as const;
 
 // Ürün sayfaları çivit, ASDers sayfaları ve rehber mürekkep: stil parçalarının sırası vurguyu bozmasın.
 test("vurgu rengi ürün sayfalarında çivit, ASDers sayfalarında ve rehberde mürekkep", async ({
@@ -58,11 +58,13 @@ test.describe("üst bilgi", () => {
   test.describe("dokunmatik 820 px", () => {
     test.use({ viewport: { width: 820, height: 700 }, hasTouch: true, isMobile: true });
 
-    test("iki satır sığar; düğme Bağlantıyı gönder'e döner", async ({ page }) => {
+    test("iki satır sığar; düğme Bağlantıyı kendinize gönderin'e döner", async ({ page }) => {
       await page.goto(LISANS);
-      await satirlariSina(page, 143);
+      await satirlariSina(page, BOY[820]);
       const ust = page.locator("body > header");
-      await expect(ust.getByRole("link", { name: "Bağlantıyı gönder" })).toBeVisible();
+      await expect(
+        ust.getByRole("button", { name: "Bağlantıyı kendinize gönderin" }),
+      ).toBeVisible();
       await expect(ust.getByRole("link", { name: "Tarayıcıda aç" })).toBeHidden();
     });
   });
