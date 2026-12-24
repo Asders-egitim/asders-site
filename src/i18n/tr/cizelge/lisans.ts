@@ -78,7 +78,7 @@ export const lisans = {
       "Her şube kendi programını yapacaksa Çizelge size uyar. Merkezden yönetim arıyorsanız size uygun değildir.",
   },
   birakirsa: {
-    baslik: "ASDers bu işi bırakırsa ne olur?",
+    baslik: "ASDers işi bırakırsa ne olur?",
     metin:
       "Bilgisayara kurulu Çizelge ve “Mozaik.html” dosyası, lisans süreniz boyunca bize bağlanmadan çalışır; lisans internetsiz doğrulanır. Programlarınız kendi bilgisayarınızda durur.",
     tarayici:

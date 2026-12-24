@@ -24,7 +24,7 @@ interface Props {
   altyazisiz?: boolean;
   /** Küçük önizleme: çerçevenin genişliğine sığar (1:1 değil); okumak için "Büyüt". */
   kucuk?: boolean;
-  /** Bilgi sayfaları: 1024 px'ten geniş ekranda sütununu doldurur; sözü solda, "Büyüt" sağında. */
+  /** Sütununun ortasında, sayfadaki bütün görüntülerle aynı ende (doğal boyundan büyük değil). */
   dolu?: boolean;
 }
 
@@ -40,7 +40,7 @@ const buyuk = { ...tam, ...ipucu, alt: sahne.buyukAlt };
 <div class:list={["ekran", { "ekran--kucuk": kucuk, "ekran--dolu": dolu }]} data-sahne={ad} {...temalar}>
   <div class="ekran__resim">
     <Aygit tur={sahne.cerceve} kaydir={false} yatay>
-      <EkranResmi ad={ad} alt={sahne.alt} ilkEkran={oncelikli} yatik={kucuk} dolu={dolu} />
+      <EkranResmi ad={ad} alt={sahne.alt} ilkEkran={oncelikli} />
     </Aygit>
   </div>
   {

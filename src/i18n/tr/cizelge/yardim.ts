@@ -86,7 +86,7 @@ export const yardim = {
   baslik: "Yardım",
   giris: `Sorunuzu arayın ya da konusunu açın.${surumNotu()}`,
   soruSayisi: "{n} soru",
-  kapanis: "Yanıtı bulamadınız mı?",
+  kapanis: "Bulamadınız mı?",
   suz: {
     etiket: "Sorularda arayın",
     sonuclar: "Arama sonuçları",

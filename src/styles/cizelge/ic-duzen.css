@@ -44,6 +44,21 @@
   font-size: var(--as-boy-3);
 }
 
+/* Telefonda başlığa yer açılır; görüntü konunun iç boşluğundan çıkar, satırın tamamını kullanır. */
+@media (max-width: 39.99rem) {
+  .konular > details > summary {
+    gap: var(--as-bosluk-1);
+  }
+
+  .konu-eki {
+    margin-inline-start: var(--as-bosluk-2);
+  }
+
+  .konular .ekran__resim {
+    margin-inline: calc(-1 * var(--as-bosluk-3));
+  }
+}
+
 /* Listesi olan sayfa başı kapanışa bağlanır: arada akış yoktur. */
 main .as-sayfa-basi:has(.konular, .rehber-listesi) {
   padding-block-end: var(--as-bosluk-8);
@@ -96,19 +111,6 @@ main .as-sayfa-basi:has(.konular, .rehber-listesi) {
   /* Ayrıntılar açılınca görüntü sözün yanından uzaklaşmaz. */
   .ozellik.bes-yedi:has(details[open]) {
     align-items: start;
-  }
-}
-
-/* 1536 px'in altında görüntü en çok 39rem eninde ve 23rem boyundadır: sayfa kısa kalır, taşan alt kısım
-   "Büyüt"te görünür. */
-@media (min-width: 64rem) and (max-width: 95.99rem) {
-  .ozellik .ekran.ekran--dolu {
-    max-width: 39rem;
-  }
-
-  .ozellik .ekran--dolu .as-aygit--ekran .as-aygit__ic {
-    max-height: 23rem;
-    overflow: hidden;
   }
 }
 

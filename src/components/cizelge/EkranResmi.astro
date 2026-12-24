@@ -1,6 +1,7 @@
 ---
 // Bir sahnenin akıştaki kırpımı, iki temada: 1:1 ölçüde (CSS genişliği pikselin yarısı), dar ekranda dar hâli.
-// Sitedeki her uygulama görüntüsü bu parçadan basılır. Koyu hâli olan sahnede iki <picture> yan yana durur, biri
+// Sitedeki her uygulama görüntüsü bu parçadan basılır ve hiçbiri doğal
+// boyundan büyük çizilmez (e2e/cizelge/gorsel.spec.ts). Koyu hâli olan sahnede iki <picture> yan yana durur, biri
 // CSS ile gizlidir (styles/cizelge/ekran.css): seçim sayfanın "Koyu renk" düğmesidir, sistem tercihi değil.
 // Tembel yüklenen gizli görüntü (display: none) indirilmez. Yalnız ilk ekranda açık temanınki hemen iner: site açık
 // açılır ve tembel yükleme yavaş ağda o görüntüyü geciktirirdi. Betik yoksa ve kâğıtta açık tema görünür.
@@ -15,45 +16,33 @@ interface Props {
   alt: string;
   /** İlk ekrandaki görüntü: açık teması beklemeden iner, iki temada da önceliklidir. */
   ilkEkran?: boolean;
-  /** Dar ekranda da geniş (yatık) kırpım: küçük önizlemede dikey kırpım kartı uzatır. */
-  yatik?: boolean;
-  /** Geniş ekranda sütununu doldurur: 1:1'den büyük basılır, kopyalar genişliğe göre seçilir. */
-  dolu?: boolean;
 }
 
-const { ad, alt, ilkEkran = false, yatik = false, dolu = false } = Astro.props;
+const { ad, alt, ilkEkran = false } = Astro.props;
 
 // Bazı sahnelerin tek kırpımı vardır (telefondaki PDF yalnız dar, öğretmen kâğıdı yalnız geniş).
 const [darAdi, genisAdi] = [`${ad}-dar`, `${ad}-genis`];
 const dar = ekranDosyasi(darAdi) ? darAdi : genisAdi;
 const genis = ekranDosyasi(genisAdi) ? genisAdi : darAdi;
 
-/** Sütun 1024 px'ten itibaren sayfanın 7/12'sidir (styles/cizelge/ic-genis.css): `dolu` görüntü 1, 1,5 ve 2 kat. */
-function yerlesim(en: number) {
-  if (!dolu) return undefined;
-  return { pikseller: [en, Math.round(en * 1.5), en * 2], boylar: `(min-width: 64rem) 54vw, ${en}px` };
-}
-
-/** Bir kırpımın kopyaları: 1x ve 2x (çekimin kendisi) ya da genişliğe göre. */
+/** Bir kırpımın kopyaları: 1x ve 2x (çekimin kendisi). */
 async function kirpim(g: ImageMetadata) {
   const en = Math.round(g.width / 2);
-  const olcu = yerlesim(en);
   const kopyalar = async (format: "avif" | "webp", quality: number) => {
-    const pikseller = olcu?.pikseller ?? [en, g.width];
-    const resimler = await Promise.all(pikseller.map((width) => getImage({ src: g, format, quality, width })));
-    const srcset = resimler.map((r, i) => `${r.src} ${olcu ? `${pikseller[i]}w` : `${i + 1}x`}`).join(", ");
+    const resimler = await Promise.all([en, g.width].map((width) => getImage({ src: g, format, quality, width })));
+    const srcset = resimler.map((r, i) => `${r.src} ${i + 1}x`).join(", ");
     return { src: resimler[0]?.src, srcset };
   };
   // Arayüz görüntüsü düz renk ve yazıdır: bu niteliklerde yazı keskin kalır.
   const [avif, webp] = await Promise.all([kopyalar("avif", 52), kopyalar("webp", 82)]);
   const boy = Math.round(g.height / 2);
-  return { en, boy, boylar: olcu?.boylar, avif: avif.srcset, webp: webp.srcset, src: webp.src };
+  return { en, boy, avif: avif.srcset, webp: webp.srcset, src: webp.src };
 }
 
 async function temaKirpimlari(dosya: (ad: string) => ImageMetadata | undefined) {
   const g = dosya(genis);
   if (!g) return undefined;
-  const d = dar === genis || yatik ? undefined : dosya(dar);
+  const d = dar === genis ? undefined : dosya(dar);
   return { g: await kirpim(g), d: d ? await kirpim(d) : undefined };
 }
 
@@ -70,11 +59,11 @@ const DAR_EKRAN = "(max-width: 39.99rem)";
     <picture class={sinif}>
       {d && <source media={DAR_EKRAN} type="image/avif" srcset={d.avif} width={d.en} height={d.boy} />}
       {d && <source media={DAR_EKRAN} srcset={d.webp} width={d.en} height={d.boy} />}
-      <source type="image/avif" srcset={g.avif} sizes={g.boylar} width={g.en} height={g.boy} />
+      <source type="image/avif" srcset={g.avif} width={g.en} height={g.boy} />
       <img
         src={g.src}
         srcset={g.webp}
-        sizes={g.boylar}
+       
         width={g.en}
         height={g.boy}
         alt={alt}

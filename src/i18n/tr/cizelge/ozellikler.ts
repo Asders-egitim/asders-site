@@ -11,9 +11,7 @@ export const ozellikler = {
   seoAciklama:
     "ASDers Çizelge dersleri nasıl dizer, gelmeyen öğretmenin yerine kimi önerir, Excel’den listeyi nasıl alır, hangi kâğıtları basar: hepsi bu sayfada.",
   baslik: "Özellikler",
-  giris:
-    "Tırnak içindekiler, düğme ve sekme adlarıdır." +
-    surumNotu(" Çarşafın basım ölçüsü de o sürüm içindir."),
+  giris: `Tırnak içindekiler, düğme ve sekme adlarıdır.${surumNotu()}`,
   yapmaz: "ASDers Çizelge neyi yapmaz?",
   ayrinti: "Ayrıntılar",
   /** Görüntüsü olanlar önce ve kendi satırında; öbürleri altta iki sütun. */

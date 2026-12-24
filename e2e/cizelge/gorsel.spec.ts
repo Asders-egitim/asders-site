@@ -14,72 +14,68 @@ const TUR: Record<string, string> = {
 };
 const surum = JSON.parse(readFileSync("src/veri/surum.json", "utf8")) as { surum: string };
 
-/** Görünen her görüntünün sayfadaki genişliğinin, seçilen kaynağın `width` ölçüsüne oranı. */
-function oranlar(page: Page, secici = ".ekran:not(.ekran--kucuk)") {
-  return page.locator(`${secici} picture img:visible`).evaluateAll((g) =>
-    g.map((x) => {
-      const img = x as HTMLImageElement;
-      const kaynak = [...(img.parentElement?.querySelectorAll("source") ?? [])].find(
-        (s) => !s.media || matchMedia(s.media).matches,
-      );
-      const olcu = Number(kaynak?.getAttribute("width") ?? img.getAttribute("width"));
-      const kenar = img.offsetWidth - img.clientWidth;
-      return {
-        ad: img.closest<HTMLElement>(".ekran")?.dataset.sahne,
-        oran: (img.getBoundingClientRect().width - kenar) / olcu,
-        dar: kaynak?.media !== "",
-      };
-    }),
+/** Görünen her görüntünün çizildiği ölçek: seçilen kaynağın doğal boyuna (2x çekimin yarısı) oranı. Kırpılan görüntüde
+ * (`object-fit`) kutunun değil resmin ölçeğidir. */
+function oranlar(page: Page, secici = ":is(.ekran .as-aygit, .ekran-resmi)") {
+  return page.locator(`main ${secici} img`).evaluateAll((g) =>
+    g
+      .map((x) => x as HTMLImageElement)
+      .filter((img) => img.checkVisibility())
+      .map((img) => {
+        const kaynak =
+          [...(img.parentElement?.querySelectorAll("source") ?? [])].find(
+            (s) => !s.media || matchMedia(s.media).matches,
+          ) ?? img;
+        const [en, boy] = ["width", "height"].map((n) => Number(kaynak.getAttribute(n)));
+        const [yatay, dikey] = [img.clientWidth / (en ?? 1), img.clientHeight / (boy ?? 1)];
+        const sigdirma = getComputedStyle(img).objectFit;
+        const oran =
+          sigdirma === "none" ? 1 : sigdirma === "cover" ? Math.max(yatay, dikey) : yatay;
+        return {
+          ad: img.closest<HTMLElement>(".ekran")?.dataset.sahne ?? img.alt.slice(0, 30),
+          oran,
+        };
+      }),
   );
 }
 
 const ANA = "/tr/cizelge/";
 
-test("390: görüntüler 1:1 ve dar kırpım; yüzde 10'dan çok küçülmez", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  for (const yol of SAYFALAR) {
-    await page.goto(yol);
-    // Yardım'da görüntü konunun içindedir: iki yandaki 12 px'lik dolgu kadar daralır.
-    const enAz = yol.includes("yardim") ? 0.82 : 0.89;
-    await kutulariAc(page);
-    const hepsi = await oranlar(page);
-    expect(hepsi.length, yol).toBeGreaterThan(0);
-    for (const g of hepsi) {
-      expect(g.oran, `${yol} ${g.ad}`).toBeLessThanOrEqual(1.01);
-      expect(g.oran, `${yol} ${g.ad}`).toBeGreaterThanOrEqual(enAz);
-      expect(g.dar, `${yol} ${g.ad}`).toBe(true);
+for (const width of [1366, 1920, 390]) {
+  test(`${width}: hiçbir görüntü doğal boyundan büyük çizilmez${width === 390 ? "; yüzde 11'den çok küçülmez" : ""}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const yol of SAYFALAR) {
+      await page.goto(yol);
+      await kutulariAc(page);
+      const hepsi = await oranlar(page);
+      expect(hepsi.length, yol).toBeGreaterThan(1);
+      const oranlari = hepsi.map((g) => g.oran);
+      test.info().annotations.push({
+        type: "oran",
+        description: `${yol} ${Math.min(...oranlari).toFixed(3)}-${Math.max(...oranlari).toFixed(3)}`,
+      });
+      for (const g of hepsi) {
+        // Binde üç: tam sayıya yuvarlanan boylar.
+        expect(g.oran, `${yol} ${g.ad}`).toBeLessThanOrEqual(1.003);
+        if (width === 390) expect(g.oran, `${yol} ${g.ad}`).toBeGreaterThanOrEqual(0.89);
+      }
     }
-  }
-});
+  });
+}
 
-for (const [en, enAz] of [
-  [1366, 580],
-  [1920, 850],
-] as const) {
-  test(`${en}: görüntüler sayfada tek genişlikte, okunur ve bulanık değil`, async ({ page }) => {
+for (const en of [1366, 1920]) {
+  test(`${en}: büyük görüntüler sayfada tek genişlikte`, async ({ page }) => {
     await page.setViewportSize({ width: en, height: 900 });
     for (const yol of SAYFALAR) {
       await page.goto(yol);
       await kutulariAc(page);
-      const olculer = await page.locator("main .ekran--dolu .as-aygit").evaluateAll(async (a) => {
-        const sonuc = [];
-        for (const x of a) {
-          const img = x.querySelector("img") as HTMLImageElement;
-          img.loading = "eager";
-          await img.decode();
-          // Yoğunluklu kaynakta `naturalWidth` CSS pikselidir: dosyanın gerçek eni ayrı yüklenerek ölçülür.
-          const dosya = new Image();
-          dosya.src = img.currentSrc;
-          await dosya.decode();
-          const cerceve = x.getBoundingClientRect().width;
-          sonuc.push({ cerceve: Math.round(cerceve), oran: img.clientWidth / dosya.naturalWidth });
-        }
-        return sonuc;
-      });
-      expect(new Set(olculer.map((o) => o.cerceve)).size, yol).toBe(1);
-      expect(olculer[0]?.cerceve, yol).toBeGreaterThanOrEqual(enAz);
-      // Dosya basıldığı enden az olmasın (en çok yüzde 5 büyütülür).
-      for (const o of olculer) expect(o.oran, yol).toBeLessThanOrEqual(1.05);
+      const enler = await page
+        .locator("main .ekran--dolu .as-aygit")
+        .evaluateAll((a) => a.map((x) => Math.round(x.getBoundingClientRect().width)));
+      expect(new Set(enler).size, yol).toBe(1);
+      expect(enler[0], yol).toBeGreaterThanOrEqual(530);
     }
   });
 }
@@ -118,9 +114,6 @@ test("ana sayfada bir iri görüntü, üç adım görüntüsü ve üç eş kâğ
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto(ANA);
   await expect(page.locator("main .ekran:not(.ekran--kucuk):visible")).toHaveCount(1);
-  for (const g of await oranlar(page, ".ekran--kucuk")) {
-    expect(g.oran, g.ad).toBeLessThanOrEqual(1.01);
-  }
   // Büyüt, kutunun en sonundadır.
   const sira = await page.locator("main .ekran").evaluateAll((e) =>
     e.map((x) => {

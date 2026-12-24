@@ -50,6 +50,9 @@ test.describe("geniş ekran", () => {
       for (const secici of [".ilk h1", ".sahne .cz", ".sahne-alt > p", ".ilk .as-dugme"]) {
         await expect(page.locator(secici).first(), secici).toBeInViewport({ ratio: 1 });
       }
+      // CI yazıyı geniş dizer: düğmenin altında pay kalır.
+      const dugme = await page.locator(".ilk .ana-fare .as-dugme").boundingBox();
+      expect(boy - (dugme?.y ?? boy) - (dugme?.height ?? 0)).toBeGreaterThanOrEqual(24);
     });
   }
 

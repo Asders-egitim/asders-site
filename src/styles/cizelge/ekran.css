@@ -90,22 +90,17 @@
   }
 }
 
-/* Bilgi sayfalarında görüntüler tek genişliktedir: sütunu kenardan kenara doldurur. */
+/* Büyük görüntüler sayfada tek endedir ve sütunun ortasında durur. En, en dar kırpımın doğal eni (526 px) ve çerçevesi
+   kadardır: hiçbiri büyütülmez, yazı keskin kalır. */
 @media (min-width: 64rem) {
   .ekran.ekran--dolu {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    gap: var(--as-bosluk-3) var(--as-bosluk-5);
-  }
+    --goruntu-eni: 33.625rem;
 
-  .ekran--dolu > .ekran__resim {
-    grid-column: 1 / -1;
+    width: min(100%, var(--goruntu-eni));
+    margin-inline: auto;
   }
 
   .ekran.ekran--dolu .as-aygit {
-    --aygit-en-cok: 100%;
-
     width: 100%;
   }
 
@@ -116,10 +111,6 @@
   .ekran.ekran--dolu picture img {
     width: 100%;
     height: auto;
-  }
-
-  .ekran--dolu .as-buyut > a {
-    margin-top: calc(-1 * var(--as-bosluk-2));
   }
 }
 
