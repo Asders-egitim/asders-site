@@ -1,40 +1,33 @@
-/* Bilgi sayfaları 1200 px'ten itibaren: sağ yarı boş kalmaz. Bölümler on iki sütunda yan yana gelir, metnin yanında
+/* Bilgi sayfaları geniş ekranda: sağ yarı boş kalmaz. Bölümler on iki sütunda yan yana gelir, metnin yanında
    görüntüsü durur (yarı yarıya; 1536 px'ten itibaren metin 5/12, görüntü 7/12); satır uzatılmaz. */
-@media (min-width: 75rem) {
-  .ic-don--dar {
-    display: none;
+/* 1024 px'ten itibaren iki sütun: metin ve görüntü, adımlar, kısa bölümler. */
+@media (min-width: 64rem) {
+  .ozellik--yanli,
+  .ic-iki {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .ic-govde {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: start;
-    column-gap: var(--as-bosluk-7);
-  }
-
-  .ic-govde > * {
-    grid-column: 1 / -1;
-  }
-
-  /* Kısa bölümler üç sütunda akar (yukarıdan aşağı okunur); bölüm bölünmez. */
+  /* Kısa bölümler sütunlarda akar (yukarıdan aşağı okunur); bölüm bölünmez. */
   .ic-dizi {
     display: block;
-    columns: 3;
+    columns: 2;
     column-gap: var(--as-bosluk-7);
   }
 
   .as-akis .ic-govde > .ic-dizi > section {
-    margin-block-end: var(--as-bosluk-6);
+    margin-block-end: var(--as-bosluk-5);
     break-inside: avoid;
   }
 
-  .ic-govde > .ic-dizi {
-    margin-block-end: calc(-1 * var(--as-bosluk-6));
+  /* Yardım'ın adımları: görüntü kendi adımının altındadır, adım bölünmez. */
+  .ic-adimlar {
+    columns: 2;
+    column-gap: var(--as-bosluk-7);
   }
 
-  /* ---------------------------------------------- Özellikler: metin ve görüntüsü */
-  .ozellik--yanli,
-  .ic-iki {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .ic-adimlar > li:nth-child(n) {
+    margin-block: 0 var(--as-bosluk-6);
+    break-inside: avoid;
   }
 
   /* Görüntüsü ve uzun tablosu olan bölüm: metin ve görüntü solda, tablo sağda. */
@@ -44,6 +37,35 @@
 
   .ozellik--uc > .ozellik__tam {
     grid-area: 1 / 2 / span 2;
+  }
+
+  /* Yarım sütundaki tablo sık durur. */
+  .ozellik--yanli .as-tablo :is(th, td) {
+    padding-block: var(--as-bosluk-2);
+  }
+
+  .ozellik__tam th[scope="row"] {
+    width: 46%;
+  }
+}
+
+@media (min-width: 75rem) {
+  .ic-don--dar {
+    display: none;
+  }
+
+  .ic-govde {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--as-bosluk-5) var(--as-bosluk-7);
+  }
+
+  .ic-govde > * {
+    grid-column: 1 / -1;
+  }
+
+  .ic-dizi {
+    columns: 3;
   }
 
   /* ---------------------------------------------- İndir */
@@ -102,17 +124,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     column-gap: var(--as-bosluk-7);
-  }
-
-  /* Adımlar iki sütunda akar, görüntü kendi adımının altındadır; adım bölünmez. */
-  .ic-adimlar {
-    columns: 2;
-    column-gap: var(--as-bosluk-7);
-  }
-
-  .ic-adimlar > li:nth-child(n) {
-    margin-block: 0 var(--as-bosluk-6);
-    break-inside: avoid;
   }
 
   .ic-uymaz ul {

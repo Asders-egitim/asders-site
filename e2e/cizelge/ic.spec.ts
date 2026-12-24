@@ -274,36 +274,75 @@ test("iç sayfalarda sayfa başı ve metin ana sayfanın sol kenarından başlar
     expect(await solKenar("main h1"), `${yol} başlık`).toBe(ana);
     const metin = page.locator(".as-akis");
     if ((await metin.count()) > 0) {
-      // Yalnız ekran okuyucunun gördüğü satır (1 px) ölçüye girmez.
+      // Rehber yazısında "Kısaca" ve çağrı sağdaki sütundadır.
       expect(
-        await solKenar(".as-akis :is(h2, p):not(.as-gorunmez, .as-icindekiler__baslik):visible"),
+        await solKenar(".as-akis :is(h2, p):not(.ic-makale > :not(.ic-yazi) *):visible"),
         yol,
       ).toBe(ana);
     }
   }
 });
 
-for (const [ekran, boyut, yanda] of [
-  ["1366", { width: 1366, height: 768 }, true],
-  ["820", { width: 820, height: 1180 }, false],
-] as const) {
-  test(`${ekran}: içindekiler geniş ekranda yanda yapışır, darda bölüm sonunda geri bağlantısı var`, async ({
-    page,
-  }) => {
-    await page.setViewportSize(boyut);
-    await page.goto("/tr/cizelge/ozellikler/#kurallar");
-    const liste = page.locator("#icindekiler");
-    const don = page.locator("#kurallar .ic-don");
-    if (yanda) {
-      await expect(liste).toBeInViewport();
-      await expect(don).toBeHidden();
-    } else {
-      await expect(liste).not.toBeInViewport();
-      await don.getByRole("link").click();
-      await expect(liste).toBeInViewport();
+test("içindekiler sayfa başının sağında, akışta durur; dar ekranda bölüm sonunda geri bağlantısı var", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  for (const yol of [
+    "/tr/cizelge/ozellikler/",
+    "/tr/cizelge/lisans/",
+    "/tr/gizlilik/",
+    SAYFALAR[5] ?? "",
+  ]) {
+    await page.goto(yol);
+    const liste = page.locator("main .as-icindekiler");
+    await expect(liste, yol).toHaveCount(1);
+    await expect(liste, yol).toHaveCSS("position", "static");
+    const [l, h] = [await liste.boundingBox(), await page.locator("h1").boundingBox()];
+    expect(l?.x ?? 0, yol).toBeGreaterThan((h?.x ?? 0) + (h?.width ?? 0));
+    // Sağ sütun sayfanın sağ kenarında biter (sol kenar boşluğu kadar içeride).
+    expect((l?.x ?? 0) + (l?.width ?? 0), yol).toBeCloseTo(1366 - (h?.x ?? 0), 0);
+  }
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.goto("/tr/cizelge/ozellikler/#kurallar");
+  await expect(page.locator("#icindekiler")).not.toBeInViewport();
+  await page.locator("#kurallar .ic-don").getByRole("link").click();
+  await expect(page.locator("#icindekiler")).toBeInViewport();
+});
+
+test("rehber yazısı: metin tek sütun ve kaynak sırasında; yan sütun 1024 px'ten itibaren sağda", async ({
+  page,
+}) => {
+  await page.goto(SAYFALAR[5] ?? "");
+  for (const [en, yanda] of [
+    [1920, true],
+    [1366, true],
+    [1024, true],
+    [820, false],
+  ] as const) {
+    await page.setViewportSize({ width: en, height: 900 });
+    const ustler = await page
+      .locator(".ic-yazi :is(p, li, h2)")
+      .evaluateAll((o) => o.map((x) => x.getBoundingClientRect().top));
+    // Okuma sırası: hiçbir öge kendinden öncekinin üstünde başlamaz (başlık yanındaki metinle aynı satırda olabilir).
+    for (const [i, ust] of ustler.entries()) {
+      expect(ust, `${en} ${i}`).toBeGreaterThanOrEqual((ustler[i - 1] ?? ust) - 1);
     }
-  });
-}
+    const [yazi, yan] = [
+      await page.locator(".ic-yazi").boundingBox(),
+      await page.locator(".ic-makale__son").boundingBox(),
+    ];
+    if (yanda) expect(yan?.x ?? 0).toBeGreaterThan((yazi?.x ?? 0) + (yazi?.width ?? 0));
+    else expect(yan?.y ?? 0).toBeGreaterThan((yazi?.y ?? 0) + (yazi?.height ?? 0));
+  }
+});
+
+test("Özellikler 1366'da en çok 9.500 px", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/tr/cizelge/ozellikler/");
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+    9500,
+  );
+});
 
 test.describe("dokunmatik telefon", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
@@ -361,8 +400,10 @@ test.describe("Mac", () => {
 test("İndir: 'Başka yollar' kapalı gelir, Linux çapası açar", async ({ page }) => {
   await page.goto("/tr/cizelge/indir/");
   await expect(page.locator("#baska-yollar details[open]")).toHaveCount(0);
-  await page.locator('.ic-atla a[href="#linux"]').click();
+  await page.locator('.as-icindekiler a[href="#linux"]').click();
   await expect(kutu(page, "linux")).toHaveAttribute("open", "");
+  // İlk basışta yerine gidilir (kutular açılırken yer kayıyordu).
+  await expect(kutu(page, "linux").locator("summary")).toBeInViewport();
 });
 
 test("Yenilikler: sürüm yayımlanmadıysa başlıkta yazar", async ({ page }) => {
@@ -429,7 +470,7 @@ test("İndir: sürüm yazılı değilken kurulum anlatımı tek kapalı başlık
   if (!bos) return;
   await expect(page.locator("#windows")).toBeHidden();
   await expect(page.locator("#baska-yollar")).toBeHidden();
-  await page.locator('.ic-atla a[href="#windows"]').click();
+  await page.locator('.as-icindekiler a[href="#windows"]').click();
   await expect(page.locator("#windows")).toBeVisible();
 });
 
@@ -478,13 +519,12 @@ test("Yardım: eş anlamlı sözler soruyu bulur", async ({ page }) => {
 
 test("içindekiler bağlantıları en az 44 px", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
-  for (const yol of ["ozellikler", "indir", "yardim", "lisans", "yenilikler"]) {
+  for (const yol of ["ozellikler", "indir", "yardim", "lisans"]) {
     await page.goto(`/tr/cizelge/${yol}/`);
     const boylar = await page
       .locator(".as-icindekiler a")
       .evaluateAll((a) => a.map((x) => x.getBoundingClientRect().height));
-    // Yenilikler'de sürüm başına bir bağlantı durur (üç sürüm).
-    expect(boylar.length, yol).toBeGreaterThanOrEqual(3);
+    expect(boylar.length, yol).toBeGreaterThanOrEqual(8);
     expect(Math.min(...boylar), yol).toBeGreaterThanOrEqual(44);
   }
 });

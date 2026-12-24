@@ -5,8 +5,8 @@ import { expect, type Page, test } from "@playwright/test";
 
 // İndir sayfasında görüntü yoktur (tek görüntüsünde uygulamanın eski adı yazıyordu).
 const SAYFALAR = ["/tr/cizelge/", "/tr/cizelge/ozellikler/", "/tr/cizelge/yardim/"];
-// Tek kırpımlı sahneler: iki genişlikte de aynı kaynak gelir.
-const TEK_KIRPIM = ["ogretmen-saat", "kagit-telefon"];
+// Tek kırpımlı sahne: iki genişlikte de aynı kaynak gelir.
+const TEK_KIRPIM = ["kagit-telefon"];
 // Sahnenin çerçevesi; yazılmayan uygulama ekranıdır (küçük pencere görüntüsü de aynı ince çerçevede).
 const TUR: Record<string, string> = {
   carsaf: "kagit",
@@ -35,15 +35,16 @@ function oranlar(page: Page, secici = ".ekran:not(.ekran--kucuk)") {
   );
 }
 
+/** Ana sayfada görüntüler 1:1 durur; bilgi sayfalarında geniş ekranda sütunu doldurur (KARARLAR6 067-069). */
+const ANA = "/tr/cizelge/";
+
 for (const [ekran, boyut, dar] of [
   ["1366", { width: 1366, height: 768 }, false],
   ["390", { width: 390, height: 844 }, true],
 ] as const) {
-  test(`${ekran}: görüntüler kendi ölçüsünden büyük ya da yüzde 10'dan çok küçük değil`, async ({
-    page,
-  }) => {
+  test(`${ekran}: görüntüler 1:1; yüzde 10'dan çok küçülmez`, async ({ page }) => {
     await page.setViewportSize(boyut);
-    for (const yol of SAYFALAR) {
+    for (const yol of dar ? SAYFALAR : [ANA]) {
       await page.goto(yol);
       const hepsi = await oranlar(page);
       expect(hepsi.length, yol).toBeGreaterThan(0);
@@ -57,7 +58,40 @@ for (const [ekran, boyut, dar] of [
   });
 }
 
-test("her görüntü türünün çerçevesindedir; geniş ekranda tam 1:1, Büyüt çerçevenin altında", async ({
+for (const [en, enAz] of [
+  [1366, 580],
+  [1920, 850],
+] as const) {
+  test(`${en}: bilgi sayfalarında görüntüler tek genişlikte, okunur ve bulanık değil`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: en, height: 900 });
+    for (const yol of SAYFALAR.filter((y) => y !== ANA)) {
+      await page.goto(yol);
+      const olculer = await page.locator("main .ekran .as-aygit").evaluateAll(async (a) => {
+        const sonuc = [];
+        for (const x of a) {
+          const img = x.querySelector("img") as HTMLImageElement;
+          img.loading = "eager";
+          await img.decode();
+          // Yoğunluklu kaynakta `naturalWidth` CSS pikselidir: dosyanın gerçek eni ayrı yüklenerek ölçülür.
+          const dosya = new Image();
+          dosya.src = img.currentSrc;
+          await dosya.decode();
+          const cerceve = x.getBoundingClientRect().width;
+          sonuc.push({ cerceve: Math.round(cerceve), oran: img.clientWidth / dosya.naturalWidth });
+        }
+        return sonuc;
+      });
+      expect(new Set(olculer.map((o) => o.cerceve)).size, yol).toBe(1);
+      expect(olculer[0]?.cerceve, yol).toBeGreaterThanOrEqual(enAz);
+      // Dosya basıldığı enden az olmasın (en çok yüzde 5 büyütülür).
+      for (const o of olculer) expect(o.oran, yol).toBeLessThanOrEqual(1.05);
+    }
+  });
+}
+
+test("her görüntü türünün çerçevesindedir; ana sayfada tam 1:1, Büyüt çerçevenin altında", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
@@ -66,7 +100,7 @@ test("her görüntü türünün çerçevesindedir; geniş ekranda tam 1:1, Büy�
     await page.evaluate(() => {
       for (const d of document.querySelectorAll("details")) d.open = true;
     });
-    for (const g of await oranlar(page)) {
+    for (const g of yol === ANA ? await oranlar(page) : []) {
       expect(g.oran, `${yol} ${g.ad}`).toBeGreaterThanOrEqual(0.995);
     }
     const cerceveler = await page.locator(".ekran:visible").evaluateAll((e) =>
@@ -190,7 +224,7 @@ test("açık derlemede sahipsiz görsel yok; eski adın okunduğu görüntüler 
 test("Özellikler: her bölümde en çok bir görüntü, toplam en çok on", async ({ page }) => {
   await page.goto("/tr/cizelge/ozellikler/");
   const sayilar = await page
-    .locator(".ic-yanli__metin > section")
+    .locator(".ic-govde section")
     .evaluateAll((b) => b.map((x) => x.querySelectorAll(".ekran").length));
   for (const n of sayilar) expect(n).toBeLessThanOrEqual(1);
   expect(sayilar.reduce((a, n) => a + n, 0)).toBeLessThanOrEqual(10);

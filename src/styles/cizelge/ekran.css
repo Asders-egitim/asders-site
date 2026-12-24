@@ -93,7 +93,7 @@
 }
 
 /* Bilgi sayfalarında görüntüler tek genişliktedir: sütunu kenardan kenara doldurur. */
-@media (min-width: 75rem) {
+@media (min-width: 64rem) {
   .ekran.ekran--dolu {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -109,6 +109,10 @@
     --aygit-en-cok: 100%;
 
     width: 100%;
+  }
+
+  .ekran.ekran--dolu .as-aygit__govde {
+    aspect-ratio: auto;
   }
 
   .ekran.ekran--dolu picture img {

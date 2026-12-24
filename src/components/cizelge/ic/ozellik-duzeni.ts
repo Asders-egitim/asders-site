@@ -16,21 +16,26 @@ export function obekler(bolumler: readonly Bolum[]): Bolum[][] {
   return sonuc;
 }
 
-/** Yarım sütunda satır başına harf, satır boyu ve madde aralığı; görüntünün sözüyle birlikte boyu (px). */
-const HARF = 56;
+/** Yarım sütunda (1366 px) satır başına harf, satır boyu ve madde aralığı; görüntünün eni ve sözünün boyu (px). */
+const HARF = 60;
 const SATIR = 29;
 const ARALIK = 8;
-const GORUNTU = 440;
+const GORUNTU_ENI = 596;
+const GORUNTU_SOZU = 80;
 
 const boyu = (m: Madde): number =>
   Math.ceil((typeof m === "string" ? m : m.join(": ")).length / HARF) * SATIR + ARALIK;
 
-/** Solda kalan madde sayısı: iki sütun en yakın yerde biter. Liste görüntüden kısaysa hepsi solda kalır. */
-export function solMadde(maddeler: readonly Madde[]): number {
+/**
+ * Solda kalan madde sayısı: iki sütun en yakın yerde biter. Liste görüntüden kısaysa hepsi solda kalır.
+ * `oran`: görüntünün boyunun enine oranı.
+ */
+export function solMadde(maddeler: readonly Madde[], oran: number): number {
+  const goruntu = GORUNTU_ENI * oran + GORUNTU_SOZU;
   const boylar = maddeler.map(boyu);
   const topla = (l: number[]) => l.reduce((a, b) => a + b, 0);
   const fark = (n: number) =>
-    Math.abs(topla(boylar.slice(0, n)) - topla(boylar.slice(n)) - GORUNTU);
+    Math.abs(topla(boylar.slice(0, n)) - topla(boylar.slice(n)) - goruntu);
   let en = maddeler.length;
   for (let n = maddeler.length - 1; n > 0; n -= 1) if (fark(n) < fark(en)) en = n;
   return en;

@@ -3,6 +3,7 @@
 // (`yan`). Uzun listenin sonu görüntünün altına geçer, iki sütun birlikte biter. Görüntüsü de olan
 // bölümün tablosu üçüncü parçadır (ic-genis.css). Dar ekranda aynı sırayla alt alta.
 import type { Bolum } from "../../../i18n/tr/cizelge/ozellik-tip";
+import { ekranDosyasi } from "../../../lib/ekran-dosyasi";
 import type { Dil } from "../../../lib/site";
 import EkranGoruntusu from "../EkranGoruntusu.astro";
 import Ayrintilar from "./Ayrintilar.astro";
@@ -22,7 +23,8 @@ interface Props {
 const { dil, bolum, ilkGorsel, don } = Astro.props;
 const { maddeler = [], gorseller = [], tablo, ayrintilar } = bolum;
 const gorselVar = gorseller.length > 0;
-const bol = gorselVar ? solMadde(maddeler) : maddeler.length;
+const dosya = gorseller[0] && ekranDosyasi(`${gorseller[0]}-genis`);
+const bol = dosya ? solMadde(maddeler, dosya.height / dosya.width) : maddeler.length;
 const [ilk, kalan] = [maddeler.slice(0, bol), maddeler.slice(bol)];
 const tabloYanda = tablo !== undefined && !gorselVar;
 ---

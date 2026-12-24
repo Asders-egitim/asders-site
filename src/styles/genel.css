@@ -1,6 +1,6 @@
 /* Her sayfanın ortak ölçüsü (Kabuk yükler; ürün sayfaları dahil): aynı işe tek ölçü.
- * Genişlik eşikleri (sitenin CSS'inde yenisi açılmaz): 40rem telefon, 44rem tablet, 60rem masaüstü, 75rem metin
- * ve görsel yan yana, 96rem geniş ekran. İstisna yalnız sahne (82,5rem yan yana telefon, 110rem üç sütunlu baş)
+ * Genişlik eşikleri (sitenin CSS'inde yenisi açılmaz): 40rem telefon, 44rem tablet, 60rem masaüstü, 64rem metin
+ * ve görsel yan yana, 75rem üç sütun, 96rem geniş ekran. İstisna yalnız sahne (82,5rem yan yana telefon, 110rem üç sütunlu baş)
  * ve 320 px'lik görsel dolgusu (20rem).
  * Bölüm ritmi tektir: 60rem ve üstünde 48 px, dar ekranda 32 px; iç sayfa başının h1 üstü de odur. Başlık ölçeği
  * paketindir: h1 52 px (--as-boy-7), h2 36 px (--as-boy-6); 68 px (--as-boy-8) yalnız /tr/ ana başlığıdır. h3 (kart
@@ -25,13 +25,14 @@ main h3 {
   font-size: var(--as-boy-4);
 }
 
-/* Hiçbir satır 80 harfi geçmez (e2e/yerlesim-olcu.ts ölçer): paragraf ve madde 34rem, kendi dolgusu olan not ve form
+/* Hiçbir satır 80 harfi geçmez (e2e/yerlesim-olcu.ts ölçer): paragraf ve madde 33rem, kendi dolgusu olan not ve form
    sözü 40rem. Geniş alan satır uzatarak değil sütunla dolar. */
 main {
-  --as-olcu: 34rem;
+  --as-olcu: 33rem;
 }
 
 main .as-not,
+main .as-icindekiler__baslik,
 main .as-formkabugu p,
 main .as-adimlar > li {
   max-width: 40rem;
@@ -80,6 +81,13 @@ main .as-icindekiler ul {
 
 main .as-icindekiler a {
   padding-inline: var(--as-bosluk-2) 0;
+}
+
+/* Fareyle iki satırlık bağlantı sık durur; hedef yine en az 44 px. */
+@media (pointer: fine) {
+  main .as-icindekiler a {
+    padding-block: var(--as-bosluk-1);
+  }
 }
 
 /* Metin öbeği: kutu değil, üstünde ince çizgi. Kart yalnız basılan ya da ayrı duran nesnedir (form, ürün, çağrı). */

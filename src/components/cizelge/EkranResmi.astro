@@ -44,8 +44,8 @@ async function kirpim(g: ImageMetadata, esnek = false) {
 }
 
 const g = await kirpim(genis, dolu);
-// Sütun 1200 px'ten itibaren sayfanın yarısı, 1536 px'ten itibaren 7/12'sidir (styles/cizelge/ic.css).
-const boylar = dolu ? `(min-width: 96rem) 54vw, (min-width: 75rem) 45vw, ${g.en}px` : undefined;
+// Sütun 1024 px'ten itibaren sayfanın yarısı, 1536 px'ten itibaren 7/12'sidir (styles/cizelge/ic.css).
+const boylar = dolu ? `(min-width: 96rem) 54vw, (min-width: 64rem) 45vw, ${g.en}px` : undefined;
 const d = dar === genis || yatik ? undefined : await kirpim(dar);
 const DAR_EKRAN = "(max-width: 39.99rem)";
 ---

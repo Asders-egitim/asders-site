@@ -14,10 +14,10 @@ describe("özellik düzeni", () => {
   });
 
   it("görüntüden kısa liste solda kalır; uzun listenin sonu görüntünün altına geçer", () => {
-    expect(solMadde(["kısa", ["Girişi", "kısa söz"]])).toBe(2);
+    expect(solMadde(["kısa", ["Girişi", "kısa söz"]], 0.7)).toBe(2);
     const uzun = Array.from({ length: 10 }, () => "x".repeat(200));
-    // 10 madde × 124 px = 1240; solda 7 madde (868), sağda görüntü ve 3 madde (872).
-    expect(solMadde(uzun)).toBe(7);
-    expect(solMadde([])).toBe(0);
+    // 10 madde × 124 px = 1240; solda 7 madde (868), sağda görüntü ve 3 madde (869).
+    expect(solMadde(uzun, 0.7)).toBe(7);
+    expect(solMadde([], 1)).toBe(0);
   });
 });

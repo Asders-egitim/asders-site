@@ -49,7 +49,7 @@ function binme(a: Kutu, b: Kutu): number {
 function yapraklar(ana: Element): Element[] {
   const kendi = (o: Element): boolean =>
     /^(IMG|INPUT|SELECT|TEXTAREA|BUTTON|FIGURE|TABLE)$/.test(o.tagName) ||
-    o.matches(".as-dugme, .as-kagit, .as-not, .as-sss") ||
+    o.matches(".as-dugme, .as-kagit, .as-not, .as-sss, .as-adimlar > li") ||
     [...o.childNodes].some((c) => c.nodeType === 3 && (c.textContent ?? "").trim() !== "");
   return [...ana.querySelectorAll("*")].filter(
     (o) => !o.parentElement?.closest(DISARIDA) && !o.matches(DISARIDA) && kendi(o) && gorunur(o),
