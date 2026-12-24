@@ -5,14 +5,16 @@ import { ac, axe, goz, koyuSec, kucuk, parca, SALI, sahne } from "../sahne-yolla
 
 const CIHAZLAR = ["ekran", "tablet", "telefon"] as const;
 
-/** Küçük cihazların kasasıyla kesişen etkileşimli ögeler, gözler ve başlıklar. */
+/** Küçük cihazlarla ve adlarıyla kesişen etkileşimli ögeler, gözler, başlıklar ve sahnenin altındaki söz. */
 const ortulen = (page: Page) =>
   sahne(page).evaluate((kok) => {
     const kutu = (e: Element) => e.getBoundingClientRect();
-    const kasalar = [...kok.querySelectorAll(".kucuk")]
+    const kasalar = [...kok.querySelectorAll(".kucuk, .kucuk-ad")]
       .filter((e) => e.getClientRects().length > 0)
       .map(kutu);
-    return [...kok.querySelectorAll(".cz :is(th, td, button), .cz-cubuk, .cz .kisi")]
+    return [
+      ...kok.querySelectorAll(".cz :is(th, td, button), .cz-cubuk, .cz .kisi, .sahne-alt > *"),
+    ]
       .filter((e) => e.getClientRects().length > 0)
       .filter((e) => {
         const o = kutu(e);

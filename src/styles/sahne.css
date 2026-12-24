@@ -109,7 +109,7 @@
     --centik-hali: block;
     --cene: 0rem;
     --on-boy: 0;
-    --on-en: 22.5rem;
+    --on-en: 23.25rem;
     --cz-satir: 2.875rem;
   }
 
@@ -152,9 +152,9 @@
   }
 }
 
-/* Cihaz adları alttaki tek satırla aynı sıraya iner. */
+/* Cihaz adları alttaki tek satırla aynı sıraya iner; telefon öndeyken adlar ortaya yakındır, satır altlarında kalır. */
 @media (min-width: 64rem) {
-  .sahne-cihazlar {
+  .sahne:not([data-onde="telefon"]) .sahne-cihazlar {
     padding-block-end: 0.5rem;
   }
 }
