@@ -6,6 +6,5 @@
     "tests/**/*.{test,spec}.ts",
     "scripts/*.mjs"
   ],
-  "project": ["src/**/*.{ts,astro}", "worker/**/*.ts", "tests/**/*.ts", "scripts/*.mjs"],
-  "ignoreDependencies": ["@axe-core/playwright"]
+  "project": ["src/**/*.{ts,astro}", "worker/**/*.ts", "tests/**/*.ts", "scripts/*.mjs"]
 }

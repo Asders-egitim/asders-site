@@ -12,4 +12,12 @@ include_fragments = "full"
 index_files = ["index.html"]
 # Form alıcıları Worker'da yaşar, dist içinde dosyası yoktur.
 # Uygulama adresi (cizelge.asders.net) henüz yayında değil; açılınca bu satır silinir (RISKS.md).
-exclude = ['^https://asders\.net', '^https://cizelge\.asders\.net', '/api/[a-z]+$']
+# wa.me paylaşım adresidir (yanıtı yazılan iletiye bağlı, bot isteğine güvenilir yanıt vermez) ve indirme
+# bağlantıları GitHub'ın hız sınırına takılıp yayını durdurabilir: ikisi de açılışta elle denenir (README "7.0 günü").
+exclude = [
+  '^https://asders\.net',
+  '^https://cizelge\.asders\.net',
+  '^https://wa\.me/',
+  '^https://github\.com/AlparslanSemiz/Mozaik/releases/download/',
+  '/api/[a-z]+$',
+]

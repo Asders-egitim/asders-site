@@ -20,8 +20,50 @@ jobs:
   kontrol:
     if: github.event_name != 'schedule'
     uses: AlparslanSemiz/sablonlar/.github/workflows/node-kontrol.yml@v0.6.3 # zizmor: ignore[unpinned-uses] kendi şablon deposu, sabit etiket (SHA her sürümde değişir)
-    with:
-      e2e: true
+
+  # Uçtan uca testler ortak "kontrol" işinin içinde değil, burada üç dilimde koşar: kapılarla birlikte tek işin
+  # 20 dakikalık sınırına sığmıyordu. Dilimler birlikte `npm run e2e` ile aynı testlerdir; yayın üçünü de bekler.
+  e2e:
+    if: github.event_name != 'schedule'
+    name: e2e (${{ matrix.ad }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ad: kapali-prova
+            secim: --project=kapali --project=prova
+          - ad: acik-1
+            secim: --project=acik --shard=1/2
+          - ad: acik-2
+            secim: --project=acik --shard=2/2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: e2e
+        env:
+          SECIM: ${{ matrix.secim }}
+        run: |
+          read -ra secim <<< "$SECIM"
+          npx playwright test "${secim[@]}"
+      - name: Hata raporu
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-raporu-${{ matrix.ad }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14
 
   sir:
     if: github.event_name != 'schedule'
@@ -77,7 +119,7 @@ jobs:
   # Deploy: repo değişkeni CF_ENABLED='true' değilse iş kendini atlar (README "Deploy").
   # Yalnız main'e push'ta, kontrol, sır taraması ve site denetimi yeşilse çalışır.
   deploy:
-    needs: [kontrol, sir, site-denetim]
+    needs: [kontrol, e2e, sir, site-denetim]
     if: ${{ vars.CF_ENABLED == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
