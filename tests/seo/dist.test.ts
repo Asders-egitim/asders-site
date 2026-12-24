@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ACIK_KLASOR, kapaliKlasor, PROVA_KLASOR } from "../obur-hal";
+import { ACIK_KLASOR, duzYazi, kapaliKlasor, PROVA_KLASOR } from "../obur-hal";
 
 const KOK = join(import.meta.dirname, "..", "..");
 const site = JSON.parse(readFileSync(join(KOK, "site.config.json"), "utf8")) as {
@@ -60,7 +60,7 @@ const baslik = (html: string): string | undefined =>
   /<title>([^<]*)<\/title>/i.exec(html)?.[1] === undefined
     ? undefined
     : kacis(/<title>([^<]*)<\/title>/i.exec(html)?.[1] ?? "");
-const okuHtml = (dosya: string): string => readFileSync(dosya, "utf8");
+const okuHtml = (dosya: string): string => duzYazi(readFileSync(dosya, "utf8"));
 
 /** Bir derleme klasörünün sayfaları, dizine girenler ve site haritası. */
 function oku(DIST: string) {

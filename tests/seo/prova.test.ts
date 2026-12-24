@@ -5,11 +5,11 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PROVA_SURUM } from "../../scripts/derle";
 import { surumSemasi } from "../../src/veri/surum";
-import { ACIK_KLASOR, kapaliKlasor, metinDosyalari, PROVA_KLASOR } from "../obur-hal";
+import { ACIK_KLASOR, duzYazi, kapaliKlasor, metinDosyalari, PROVA_KLASOR } from "../obur-hal";
 
 const prova = surumSemasi.parse(JSON.parse(readFileSync(PROVA_SURUM, "utf8")));
 const sayfa = (yol: string): string =>
-  readFileSync(join(PROVA_KLASOR, "tr", yol, "index.html"), "utf8");
+  duzYazi(readFileSync(join(PROVA_KLASOR, "tr", yol, "index.html"), "utf8"));
 const metinler = (klasor: string): string =>
   metinDosyalari(klasor)
     .filter(([ad]) => /\.(html|xml|js)$/.test(ad))

@@ -2,7 +2,12 @@
 // gizler. Yazılan her söz bölümün başlığında, sorunun metninde ya da görünmeyen arama sözlerinde
 // (`data-ara`) geçmelidir: "ödeme" yazınca "Lisans ve ödeme" bölümünün soruları çıkar.
 // Betik yoksa kutu hiç görünmez (HTML'de `hidden` gelir).
-const kucult = (s: string): string => s.toLocaleLowerCase("tr-TR");
+/** Küçük harf; derlemenin koyduğu bölünmez boşluk ve görünmez bağlayıcı aramayı bozmaz. */
+const kucult = (s: string): string =>
+  s
+    .replace(/\u2060/g, "")
+    .replace(/\u00a0/g, " ")
+    .toLocaleLowerCase("tr-TR");
 
 /** Gizlenen bölüme götüren bağlantı ölü kalmasın diye listeden de çıkar. */
 function baglantiyiGizle(kimlik: string, gizli: boolean): void {

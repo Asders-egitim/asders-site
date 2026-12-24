@@ -6,11 +6,11 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { lisansAyristir } from "../../worker/core/lisans";
 import { mesajAyristir } from "../../worker/core/mesaj";
-import { ACIK_KLASOR, kapaliKlasor } from "../obur-hal";
+import { ACIK_KLASOR, duzYazi, kapaliKlasor } from "../obur-hal";
 
 const KOK = join(import.meta.dirname, "..", "..");
 const site = JSON.parse(readFileSync(join(KOK, "site.config.json"), "utf8")) as { alanAdi: string };
-const oku = (yol: string): string => readFileSync(join(ACIK_KLASOR, yol), "utf8");
+const oku = (yol: string): string => duzYazi(readFileSync(join(ACIK_KLASOR, yol), "utf8"));
 const sayfa = (yol: string): string => oku(join("tr", yol, "index.html"));
 const eposta = `iletisim@${site.alanAdi}`;
 const FORM_SAYFASI = { iletisim: "iletisim", lisans: "cizelge/lisans" } as const;
@@ -76,7 +76,9 @@ describe.runIf(formAcik)("formlar yayına hazır", () => {
   });
 
   it("kapalı derlemede iletişim formunda konu ve ek sorular yok", () => {
-    const html = readFileSync(join(kapaliKlasor(), "tr", "iletisim", "index.html"), "utf8");
+    const html = duzYazi(
+      readFileSync(join(kapaliKlasor(), "tr", "iletisim", "index.html"), "utf8"),
+    );
     expect(alanAdlari(html).sort()).toEqual(
       ["adres", "ad", "dil", "kurum", "mesaj", "website"].sort(),
     );
@@ -167,7 +169,7 @@ describe("ölçüm yok", () => {
       expect(dosyalar.length).toBeGreaterThan(0);
       // Uygulamadaki sayaç da kalktı: ne betiği yüklenir ne de sayfalarda anlatılır.
       for (const d of dosyalar)
-        expect(readFileSync(join(klasor, d), "utf8"), d).not.toMatch(
+        expect(duzYazi(readFileSync(join(klasor, d), "utf8")), d).not.toMatch(
           /cloudflareinsights|beacon\.min\.js|Web Analytics|ziyaret sayım|ziyaretleri [^.<]*sayar/,
         );
     }

@@ -35,9 +35,15 @@ export function tumDosyalar(klasor: string): string[] {
     .filter((ad) => statSync(join(klasor, ad)).isFile());
 }
 
+/**
+ * Derlemenin yazım düzeni (src/lib/yazim.ts) bölünmez boşluk ve görünmez bağlayıcı koyar; söz arayan denetim
+ * onları görmez (yoksa "geçmiyor" diyen sınamalar boşuna yeşil kalırdı).
+ */
+export const duzYazi = (s: string): string => s.replace(/\u2060/g, "").replace(/\u00a0/g, " ");
+
 /** Klasördeki metin dosyaları: [klasöre göre yol, içerik]. */
 export function metinDosyalari(klasor: string): [string, string][] {
   return tumDosyalar(klasor)
     .filter((ad) => /\.(html|xml|txt|css|js|json|webmanifest)$/.test(ad))
-    .map((ad) => [ad, readFileSync(join(klasor, ad), "utf8")]);
+    .map((ad) => [ad, duzYazi(readFileSync(join(klasor, ad), "utf8"))]);
 }
