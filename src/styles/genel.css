@@ -77,6 +77,15 @@ main .as-adimlar > li {
   line-height: 1.15;
 }
 
+/* Kâğıtta basılacak düğme yoktur: tek cümlelik kapanış, arama kutusu ve "konulara dön" bağlantıları da basılmaz. */
+@media print {
+  main .as-bolum.kapanis,
+  main .ic-suz,
+  main .ic-don {
+    display: none;
+  }
+}
+
 /* İletişim yolu: simge sözün solunda. */
 .yol {
   gap: var(--as-bosluk-2);
