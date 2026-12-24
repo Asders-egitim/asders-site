@@ -1,0 +1,210 @@
+/* Şeridin ikinci kartı (components/ana/Sirada.astro): iki renk alanı, her birinde ad, durum ve simgesel çizim. */
+
+/* Renk alanları kartı kenarına kadar doldurur: şeritte sıradaki kartın kenarı renklidir. */
+.urun-seridi .as-serit__slayt:last-child {
+  flex-basis: calc(100% - var(--onceki-pay) - var(--as-serit-ara));
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.sirada {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--as-serit-ara);
+  height: 100%;
+  container-type: inline-size;
+}
+
+.sirada__alan {
+  --alan: var(--as-kimlik-8);
+  --kasa: var(--as-renk-ustu);
+  --yuzey: var(--as-kagit);
+  --cizgi: var(--as-renk-ustu);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--as-bosluk-2);
+  min-height: 0;
+  padding: var(--as-bosluk-5) max(var(--as-bosluk-5), var(--as-serit-gorunen));
+  overflow: clip;
+  border-radius: var(--as-kose-lg);
+  background: var(--alan);
+  color: var(--as-renk-ustu);
+}
+
+.sirada__alan + .sirada__alan {
+  --alan: var(--as-kimlik-7);
+}
+
+.sirada h3 {
+  max-width: 9em;
+  margin: 0;
+  font-family: var(--as-yazi-anlati);
+  font-size: 1.75rem;
+  line-height: var(--as-satir-baslik);
+  text-wrap: balance;
+}
+
+/* Dar ekranda sağ üst köşede ok durur. */
+@media (max-width: 43.99rem) {
+  .sirada__alan:first-of-type h3 {
+    max-width: min(9em, 100% - 2.5rem);
+  }
+}
+
+.sirada p {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------ çizim */
+.cizim {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 46rem;
+  min-height: 0;
+  margin-block-start: var(--as-bosluk-4);
+}
+
+.cizim__kasa {
+  fill: var(--kasa);
+}
+
+.cizim__yuzey,
+.cizim__kalem rect {
+  fill: var(--yuzey);
+}
+
+.cizim__arka {
+  fill: color-mix(in srgb, var(--yuzey) 60%, var(--alan));
+}
+
+.cizim__cizgi path {
+  fill: none;
+  stroke: var(--cizgi);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cizim__cizgi .cizim__vurgu {
+  stroke: var(--alan);
+}
+
+.cizim__kalem :is(path, rect) {
+  stroke: var(--cizgi);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.cizim__uc {
+  fill: var(--cizgi);
+}
+
+.cizim__vurgu-dolu {
+  fill: var(--alan);
+}
+
+.cizim__satir path {
+  stroke: color-mix(in srgb, var(--cizgi) 28%, var(--yuzey));
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.cizim__siklar :is(circle, path) {
+  fill: none;
+  stroke: var(--cizgi);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cizim__siklar .secili {
+  & circle {
+    fill: var(--alan);
+  }
+}
+
+/* Koyuda büyük renk alanı göz alır: zemin kâğıdın koyusudur; ad, kenar ve çizim kartın kendi renginde kalır. */
+:root[data-tema="koyu"] .sirada__alan {
+  --kasa: var(--alan);
+  --yuzey: var(--as-kagit-gomuk);
+  --cizgi: var(--as-metin);
+
+  border: 2px solid var(--alan);
+  background: var(--as-kagit);
+  color: var(--as-metin);
+
+  & h3 {
+    color: var(--alan);
+  }
+
+  & .cizim__kagit {
+    stroke: var(--alan);
+    stroke-width: 3;
+  }
+
+  & .secili path {
+    stroke: var(--as-renk-ustu);
+  }
+}
+
+/* Tablette alanlar alt alta kalır; ad solda, çizim yanındadır. */
+@media (min-width: 44rem) and (max-width: 63.99rem) {
+  .sirada__alan {
+    display: grid;
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: var(--as-bosluk-5);
+  }
+
+  .sirada h3 {
+    grid-area: 2 / 1;
+    font-size: 2rem;
+  }
+
+  .sirada p {
+    grid-area: 3 / 1;
+  }
+
+  .cizim {
+    grid-area: 1 / 2 / 5 / 3;
+    align-self: center;
+    margin: 0;
+  }
+}
+
+/* Bilgisayarda soldaki alan, sıradaki kartın görünen payı kadar geniştir: iki alanın içi eşittir. Boyu pencereye sığar:
+   alçak ekranda da çizim kesilmez. */
+@media (min-width: 64rem) {
+  .sirada {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(50% - 2.5rem));
+    height: min(100%, max(24rem, 100svh - 20.25rem));
+  }
+
+  .sirada__alan {
+    padding: var(--as-bosluk-6);
+  }
+
+  .sirada__alan:first-of-type {
+    padding-inline-start: max(var(--as-bosluk-6), var(--as-serit-gorunen));
+  }
+
+  .sirada h3 {
+    font-size: clamp(1.75rem, 3.4cqw, 3rem);
+  }
+}
+
+/* Kâğıtta yalnız adlar kalır. */
+@media print {
+  .sirada {
+    height: auto;
+  }
+
+  .cizim {
+    display: none;
+  }
+}

@@ -1,14 +1,16 @@
 ---
 // Ürünler, ziyaretçinin yana kaydırdığı şeritte (ADR 0016): ilk kart ASDers Çizelge ve canlı sahnesi, ikincisi sıradaki
-// iki yazılım. Ürünün adını şeridin düğmesi yazar; kartın başında ne olduğu durur. Eylem tektir: ürün açıkken ürüne,
-// kapalıyken açılış haberi istemeye. Şerit, düğmeleri ve betiği @asders/tarz'dandır.
+// iki yazılım. Eylem tektir: ürün açıkken ürüne, kapalıyken açılış haberi istemeye. Şerit, adlı düğmeleri ve betiği
+// @asders/tarz'dandır; kartın kenarındaki oklar sitenindir.
 import Serit from "@asders/tarz/astro/Serit.astro";
 import { ceviri } from "../../i18n";
 import { adres } from "../../lib/adres";
 import { cizelge, type Dil, urunAcik } from "../../lib/site";
 import Sahne from "../sahne/Sahne.astro";
+import Oklar from "./Oklar.astro";
 import Sirada from "./Sirada.astro";
 import "../../styles/serit.css";
+import "../../styles/sirada.css";
 
 interface Props {
   dil: Dil;
@@ -24,7 +26,10 @@ const eylem = urunAcik(dil)
   <Serit ad={t.baslik} kimlik="urunler" slaytlar={[cizelge.ad, t.sirada]} sozler={t.serit}>
     <div class="urun-karti" slot="slayt-1" data-ilk-ekran>
       <div class="sahne-kabi">
-        <h2 class="kart-basligi"><span class="as-gorunmez urun-adi">{cizelge.ad}: </span>{t.tanim}</h2>
+        <h2 class="kart-basligi">
+          <span class="urun-adi">{cizelge.ad}<span class="as-gorunmez">:</span></span>
+          <span class="urun-tanimi">{t.tanim}</span>
+        </h2>
         <Sahne dil={dil} />
         <div class="sahne-eylem">
           {!urunAcik(dil) && <p>{t.kapali}</p>}
@@ -34,4 +39,5 @@ const eylem = urunAcik(dil)
     </div>
     <Sirada dil={dil} slot="slayt-2" />
   </Serit>
+  <Oklar sonraki={`${t.oklar.sonraki}: ${t.sirada}`} onceki={`${t.oklar.onceki}: ${cizelge.ad}`} />
 </div>

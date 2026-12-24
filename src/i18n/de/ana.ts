@@ -6,13 +6,14 @@ export const ana: Sozler["ana"] = {
   seoAciklama:
     "ASDers entwickelt Software für Schulen und Nachhilfeinstitute. Das erste Produkt, ASDers Çizelge, erstellt den Stundenplan. Probieren Sie das Beispiel aus.",
   tanitim: "ASDers entwickelt Software für Schulen und Nachhilfeinstitute.",
+  kimlik: "Von Vater und Sohn, Lehrer und Entwickler.",
   urunler: {
     baslik: "Produkte",
     tanim: "Wochenstundenplan",
     kapali: "Noch nicht veröffentlicht.",
     dugmeTani: "Çizelge kennenlernen",
     dugmeHaber: "Info zum Start",
-    sirada: "Als Nächstes",
+    sirada: "Künftige Produkte",
     durum: "In Entwicklung",
     hazirlanan: ["App für digitale Tafeln", "Aufgaben-Werkstatt"],
     serit: {
@@ -21,10 +22,10 @@ export const ana: Sozler["ana"] = {
       secici: "Produkt wählen",
       yol: "Produkte, seitlich scrollen",
     },
+    oklar: { sonraki: "Weiter", onceki: "Zurück" },
   },
   biz: {
     baslik: "Über uns",
-    cumle: "Wir sind Vater und Sohn.",
     kurucular: [
       { ad: "Adem Semiz", gorev: "Lehrer, auch in der Schulverwaltung" },
       { ad: "Alparslan Semiz", gorev: "Softwareentwickler" },

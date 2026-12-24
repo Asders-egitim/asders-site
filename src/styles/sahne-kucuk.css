@@ -180,3 +180,10 @@
 .sahne[data-onde="telefon"] .kucuk--telefon {
   display: none;
 }
+
+/* Tablet boyunda geniş gölge, öbür kart öndeyken kartın kenarında leke gibi kalırdı. */
+@container kart (max-width: 57.49rem) {
+  .kucuk-kasa {
+    box-shadow: var(--as-kot-2);
+  }
+}
