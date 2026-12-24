@@ -1,13 +1,11 @@
 ---
-// İki formun (İletişim ve Lisans) ortak düzeni: solda form kartı (en çok 46rem, geniş kartta alanlar ikişerli),
-// sağda `yan` yuvası: ne yazılacağı, yazınca ne olacağı (öbekler `.blok`). `bas`: kartın üstündeki başlık ve giriş.
+// İki formun (İletişim ve Lisans) ortak düzeni: sağda form kartı (geniş kartta alanlar ikişerli), solda `bas`
+// yuvası (başlık ve giriş) ile altında `yan` yuvası: ne yazılacağı, yazınca ne olacağı (öbekler `.blok`).
 ---
 <div class="form-duzeni">
-  <div class="as-yigin as-yigin--genis">
-    <slot name="bas" />
-    <div class="as-kagit as-kagit--genis-ic as-yigin form-karti">
-      <slot />
-    </div>
+  {Astro.slots.has("bas") && (<div><slot name="bas" /></div>)}
+  <div class="as-kagit as-kagit--genis-ic as-yigin form-karti">
+    <slot />
   </div>
   <div class="bloklar">
     <slot name="yan" />

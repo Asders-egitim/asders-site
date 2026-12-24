@@ -1,0 +1,89 @@
+/* Sitenin tek ızgarası ve onu kullanan sayfa düzenleri (layouts/Kabuk.astro yükler; ölçü genel.css'teki gibi). */
+/* ------------------------------------------------ tek ızgara: on iki sütun, aralık 48 px */
+/* İki sütunlu her düzende ikinci sütun 6. çizgiden başlar (5 | 7); üç sütunlular 5 | 3 | 4'tür, ikinci sütunları aynı
+   çizgidedir. Sayfa başı, form, kısa sayfalar, rehber, ürün sayfaları ve alt bilgi aynı çizgileri kullanır
+   (e2e/ortak/izgara.spec.ts). Izgarayı tek sütuna indiren kural çocukların `grid-column`unu da sıfırlar. */
+:root {
+  --iz: repeat(12, minmax(0, 1fr));
+}
+
+.bes-yedi,
+.bes-uc-dort {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--as-bosluk-6) var(--as-bosluk-7);
+}
+
+.bes-yedi > *,
+.bes-uc-dort > * {
+  min-width: 0;
+}
+
+@media (min-width: 60rem) {
+  .bes-yedi,
+  .bes-uc-dort {
+    grid-template-columns: var(--iz);
+  }
+
+  .bes-yedi > *,
+  .bes-uc-dort > * {
+    grid-column: span 5;
+  }
+
+  .bes-yedi > :nth-child(2n) {
+    grid-column: span 7;
+  }
+
+  .bes-uc-dort > :nth-child(3n + 2) {
+    grid-column: span 3;
+  }
+
+  .bes-uc-dort > :nth-child(3n) {
+    grid-column: span 4;
+  }
+}
+
+/* Kısa sayfalar (Künye, Gizlilik, Yenilikler): çok geniş ekranda sayfa başı soldaki sütun, içerik onun yanındadır;
+ * kısa yazı bir köşede kalmaz. */
+@media (min-width: 96rem) {
+  .kisa-sayfa {
+    display: grid;
+    grid-template-columns: var(--iz);
+    align-items: start;
+    column-gap: var(--as-bosluk-7);
+    padding-inline: max(
+      var(--as-kenar-boslugu),
+      (100% - var(--as-sayfa)) /
+      2 +
+      var(--as-kenar-boslugu)
+    );
+    background: var(--as-kagit);
+  }
+
+  .kisa-sayfa > * {
+    grid-column: 1 / 6;
+  }
+
+  .kisa-sayfa > :nth-child(2) {
+    grid-column: 6 / 13;
+  }
+
+  .kisa-sayfa .as-sayfa {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .kisa-sayfa > .as-sayfa-basi .bes-yedi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kisa-sayfa > .as-sayfa-basi .bes-yedi > * {
+    grid-column: auto;
+  }
+
+  /* İçeriğin üstü başlığın üstüyle aynı hizada. */
+  main .kisa-sayfa > :is(.as-bolum.ustsuz, .as-akis) {
+    padding-block: var(--as-bosluk-7);
+  }
+}

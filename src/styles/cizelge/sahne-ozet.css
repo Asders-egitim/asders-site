@@ -104,13 +104,27 @@
   }
 }
 
+/* Üç sütun 5 | 3 | 4 (genel.css'teki on iki sütun). */
 @media (min-width: 60rem) {
-  .ozet .ozet-kutular {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .ozet .ozet-kutular,
+  .ozet .ozet-kurum > ul {
+    grid-template-columns: var(--iz);
+    column-gap: var(--as-bosluk-7);
   }
 
-  .ozet-kurum > ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .ozet .ozet-kurum > ul {
     row-gap: var(--as-bosluk-4);
+  }
+
+  .ozet :is(.ozet-kutular, .ozet-kurum > ul) > li:nth-child(3n + 1) {
+    grid-column: span 5;
+  }
+
+  .ozet :is(.ozet-kutular, .ozet-kurum > ul) > li:nth-child(3n + 2) {
+    grid-column: span 3;
+  }
+
+  .ozet :is(.ozet-kutular, .ozet-kurum > ul) > li:nth-child(3n) {
+    grid-column: span 4;
   }
 }

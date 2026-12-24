@@ -1,7 +1,8 @@
 ---
 // Gizlilik bildirimi: sağ üstte "Bu sayfada", altında kutusuz bölümler genişliğe göre bir ile dört sütuna akar
 // (okuma sırası sütun içinde yukarıdan aşağıyadır). noindex: sitemap'te yok.
-import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
+
+import Icindekiler from "../../components/Icindekiler.astro";
 import SayfaBasi from "../../components/SayfaBasi.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
@@ -47,7 +48,25 @@ const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
     overflow-wrap: break-word;
   }
 
-  /* Başlık sütununun yanında üç sütun. */
+  /* 960-1536 px: öbekler ızgaranın 5 | 7 sütunlarında sıra sıra. */
+  @media (min-width: 60rem) and (max-width: 95.99rem) {
+    .bloklar {
+      display: grid;
+      grid-template-columns: var(--iz);
+      align-items: start;
+      column-gap: var(--as-bosluk-7);
+    }
+
+    .bloklar > * {
+      grid-column: span 5;
+    }
+
+    .bloklar > :nth-child(2n) {
+      grid-column: span 7;
+    }
+  }
+
+  /* Başlık sütununun yanında iki sütun. */
   @media (min-width: 96rem) {
     .bloklar {
       columns: 21rem;

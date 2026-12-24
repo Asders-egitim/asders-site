@@ -15,17 +15,28 @@
 }
 
 @media (max-width: 63.99rem) {
-  .yedi-bes.ic-makale {
+  .bes-yedi.ic-makale {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bes-yedi.ic-makale > * {
+    grid-column: auto;
+  }
+}
+
+/* 1024-1280 px arasında 5/12 okumak için dardır: okuma sütunu 40rem'e kadar, yan sütun kalanı alır. */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .yazi .bes-yedi {
+    grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+  }
+
+  .yazi .bes-yedi > * {
+    grid-column: auto;
   }
 }
 
 @media (min-width: 64rem) {
   /* Sayfa başı da aynı iki sütundadır: "Kısaca", "Bu sayfada" ile aynı kenardan başlar. */
-  .yazi .yedi-bes {
-    grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
-  }
-
   .ic-makale__dar {
     display: none;
   }
@@ -34,12 +45,24 @@
     display: block;
   }
 
-  .ic-makale > .ic-makale__metin {
-    grid-area: 1 / 1;
+  .bes-yedi.ic-makale > .ic-makale__metin {
+    grid-row: 1;
+    grid-column: 1 / span 1;
   }
 
-  .ic-makale > .ic-makale__yan {
-    grid-area: 1 / 2;
+  .bes-yedi.ic-makale > .ic-makale__yan {
+    grid-row: 1;
+    grid-column: 2 / span 1;
+  }
+}
+
+@media (min-width: 80rem) {
+  .bes-yedi.ic-makale > .ic-makale__metin {
+    grid-column: 1 / 6;
+  }
+
+  .bes-yedi.ic-makale > .ic-makale__yan {
+    grid-column: 6 / 13;
   }
 }
 

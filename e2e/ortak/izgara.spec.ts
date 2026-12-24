@@ -1,19 +1,80 @@
-// ASDers ana sayfasının tek ızgarası: her bölümün ikinci sütunu aynı çizgiden başlar (açık ve kapalı hâlde).
-import { expect, test } from "@playwright/test";
+// Tek ızgara (styles/izgara.css): bütün sayfalarda ve alt bilgide ikinci sütun aynı çizgiden, on iki sütunun 6.
+// sütunundan başlar (1 px sapma). Sayfanın enine yakın her çok sütunlu kap ölçülür; canlı önizlemenin sahnesi
+// (telefon sütunu ürünün ekranıdır) ve tarz sayfası dışarıdadır.
+import { expect, type Page, test } from "@playwright/test";
 
-for (const width of [1366, 1440, 1536, 1920]) {
-  test(`${width}: ana sayfada bölümlerin ikinci sütunu aynı x'te`, async ({ page }) => {
+const ORTAK = ["/tr/", "/tr/iletisim/", "/tr/kunye/", "/tr/gizlilik/", "/yok/"];
+const ACIK = [
+  "/tr/rehber/",
+  "/tr/rehber/ogretmenden-gelemedigi-saatleri-isteme/",
+  "/tr/cizelge/",
+  "/tr/cizelge/ozellikler/",
+  "/tr/cizelge/indir/",
+  "/tr/cizelge/lisans/",
+  "/tr/cizelge/yardim/",
+  "/tr/cizelge/yenilikler/",
+];
+const ARALIK = 48;
+
+/** Sayfanın 6. sütununun x'i ve sayfa enine yakın kapların ikinci sütunlarının bundan sapanları. */
+const olc = (page: Page) =>
+  page.evaluate((aralik) => {
+    const sayfa = document.querySelector("body > footer .as-sayfa") as HTMLElement;
+    const stil = getComputedStyle(sayfa);
+    const sol = sayfa.getBoundingClientRect().left + Number.parseFloat(stil.paddingLeft);
+    const en =
+      sayfa.getBoundingClientRect().width -
+      Number.parseFloat(stil.paddingLeft) -
+      Number.parseFloat(stil.paddingRight);
+    const cizgi = sol + 5 * ((en - 11 * aralik) / 12 + aralik);
+
+    /** Kabın ikinci sütununun x'i (madde imi payı düşülür); kap ölçüye girmiyorsa ya da tek sütunsa yok. */
+    const ikinci = (kap: HTMLElement): number | undefined => {
+      if (!/grid|flex/.test(getComputedStyle(kap).display)) return undefined;
+      if (kap.closest(".sahne, .cz, .as-aygit, form, table, dialog")) return undefined;
+      // Alt bilginin dış kabında görünüm düğmesi 9. sütunda üst üste durur; sütunları içindeki gezinti ölçülür.
+      if (
+        kap.matches(".as-icindekiler ul, .as-menu, .as-mozaik, .satirlar, .as-altbilgi > .as-sayfa")
+      )
+        return undefined;
+      const kutu = kap.getBoundingClientRect();
+      if (kutu.width < en * 0.85 || kutu.height < 20) return undefined;
+      const soller = [...kap.children]
+        .filter((c) => getComputedStyle(c).position !== "absolute")
+        .filter(
+          (c) => c.getBoundingClientRect().width > 40 && c.getBoundingClientRect().height > 10,
+        )
+        .map(
+          (c) => c.getBoundingClientRect().left - Number.parseFloat(getComputedStyle(c).marginLeft),
+        )
+        .sort((a, b) => a - b);
+      return soller.find((x) => x - (soller[0] ?? x) > 40);
+    };
+
+    const olculen = [...document.querySelectorAll<HTMLElement>("main *, body > footer *")].flatMap(
+      (kap) => {
+        const x = ikinci(kap);
+        return x === undefined ? [] : [{ ad: `${kap.tagName}.${kap.className} ${kap.id}`, x }];
+      },
+    );
+    const sapan = olculen
+      .filter(({ x }) => Math.abs(x - cizgi) > 1)
+      .map(({ ad, x }) => `${ad}: ${Math.round(x)} (çizgi ${Math.round(cizgi)})`);
+    return { sapan, sayi: olculen.length };
+  }, ARALIK);
+
+for (const width of [1366, 1536, 1920]) {
+  test(`${width}: bütün sayfalarda ve alt bilgide ikinci sütun aynı x'te`, async ({ page }) => {
+    test.setTimeout(90_000);
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/tr/");
-    const sollar = await page
-      .locator("main .bes-yedi")
-      .evaluateAll((kaplar) =>
-        kaplar.map((k) => [
-          Math.round((k.children[0] as Element).getBoundingClientRect().left),
-          Math.round((k.children[1] as Element).getBoundingClientRect().left),
-        ]),
-      );
-    expect(sollar).toHaveLength(4);
-    expect(new Set(sollar.map(String)).size, JSON.stringify(sollar)).toBe(1);
+    const yollar = test.info().project.name === "acik" ? [...ORTAK, ...ACIK] : ORTAK;
+    for (const yol of yollar) {
+      await page.goto(yol);
+      await page.evaluate(() => document.fonts.ready);
+      const { sapan, sayi } = await olc(page);
+      expect(sapan, yol).toEqual([]);
+      // Alt bilgi ve en az bir içerik kabı ölçülmüş olmalı.
+      expect(sayi, yol).toBeGreaterThanOrEqual(2);
+    }
   });
 }

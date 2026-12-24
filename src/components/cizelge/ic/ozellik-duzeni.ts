@@ -16,11 +16,12 @@ export function obekler(bolumler: readonly Bolum[]): Bolum[][] {
   return sonuc;
 }
 
-/** Yarım sütunda (1366 px) satır başına harf, satır boyu ve madde aralığı; görüntünün eni ve sözünün boyu (px). */
-const HARF = 60;
+/** 1366 px'te sözün sütununda (5/12) satır başına harf, satır boyu ve madde aralığı; görüntü sütununun (7/12) eni
+ * ve sözünün boyu (px). */
+const HARF = 50;
 const SATIR = 29;
 const ARALIK = 8;
-const GORUNTU_ENI = 596;
+const GORUNTU_ENI = 700;
 const GORUNTU_SOZU = 80;
 
 const boyu = (m: Madde): number =>

@@ -1,9 +1,9 @@
 ---
 import { getImage } from "astro:assets";
 import { getCollection, render } from "astro:content";
-import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
 import ogGorsel from "../../../assets/og.png";
 import { yaziSemasi } from "../../../components/cizelge/ic/yapisal";
+import Icindekiler from "../../../components/Icindekiler.astro";
 import RehberSonu from "../../../components/RehberSonu.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
@@ -74,7 +74,7 @@ const ld = {
       {parca.kisaca && <div class="blok as-yigin" slot="yan" set:html={parca.kisaca} />}
     </SayfaBasi>
     <div class="as-akis">
-      <div class="as-sayfa yedi-bes ic-makale">
+      <div class="as-sayfa bes-yedi ic-makale">
         <div class="ic-makale__yan">
           <Icindekiler kimlik="icindekiler" baglar={bolumler} />
           <div class="ic-makale__genis"><RehberSonu dil={dil} /></div>
@@ -86,7 +86,7 @@ const ld = {
     <section class="as-bolum as-bolum--arac ic-obur">
       <div class="as-sayfa as-yigin as-yigin--genis">
         <h2>{r.obur}</h2>
-        <ul class="kartlar">
+        <ul class="kartlar bes-uc-dort">
           {
             oburYazilar.map((y) => (
               <li class="as-kagit as-yigin kart-tam">
