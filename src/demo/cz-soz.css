@@ -31,10 +31,6 @@
   align-self: center;
 }
 
-.cz-durum:has(> .cz-bildirim:not([hidden])) > .cz-cubuk {
-  visibility: hidden;
-}
-
 .cz-cubuk {
   display: flex;
   align-items: center;
@@ -203,6 +199,11 @@
   .cz-bildirim .cz-simge {
     padding: 0;
   }
+}
+
+/* Bildirim durunca altındaki durum sözü görünmez. */
+.cz-durum:has(> .cz-bildirim:not([hidden])) > .cz-cubuk {
+  visibility: hidden;
 }
 
 /* ------------------------------------------------ soru */

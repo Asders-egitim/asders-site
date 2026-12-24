@@ -40,7 +40,7 @@ const kodluAd = ({ sinif, ogretmen }: Ders): string =>
 const saatliAd = ({ sinif, ogretmen, yer }: Ders): string =>
   `${sinif.ad} · ${ogretmen.ad}${yer ? ` (${yerAdi(yer)})` : ""}`;
 
-export function engelSozu(neden: Engel): string {
+function engelSozu(neden: Engel): string {
   switch (neden.tur) {
     case "ara":
       return `2 saatlik ders ${gunAdi(neden.gun)} uzun teneffüsü bölüyor (4. saatten sonra)`;

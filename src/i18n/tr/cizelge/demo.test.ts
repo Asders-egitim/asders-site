@@ -87,6 +87,7 @@ describe("çerçevenin içindeki sözler", () => {
     ["sonrakiGun", u.sonraki.gun],
     ["sonrakiGunler", u.sonraki.yarim],
     ["derslik", u.derslik("101")],
+    ["dersYok", demoTr.telefon.dersYok([0])],
     ["dizilmeyenler", u.dizilmeyenler(90)],
   ])("%s uygulamadaki gibi", (ad, soz) => {
     expect(soz).toMatch(kalip(ad));

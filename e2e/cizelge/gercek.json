@@ -1,5 +1,5 @@
 {
-  "aciklama": "ASDers Çizelge'nin ekranından ölçülen değerler (ADR 0009). Uygulama değişince önce bu dosya, sonra src/demo/cz-belirtec.css ve src/i18n/tr/cizelge/demo.ts yenilenir. Sözlerdeki {ad} yerine uygulama değer koyar.",
+  "aciklama": "ASDers Çizelge'nin ekranından ölçülen değerler (ADR 0009). Uygulama değişince önce bu dosya, sonra src/demo/cz-belirtec.css ve src/i18n/tr/cizelge/demo-uygulama.ts yenilenir. Sözlerdeki {ad} yerine uygulama değer koyar.",
   "olculen": {
     "dal": "surum/6.1",
     "tarih": "2026-12-24",
@@ -12,7 +12,8 @@
     "darCubuk": "Dar çerçevede uygulama iki satıra sığmayan nedeni “…” ile keser, şerit düğmeleri taşabilir; önizleme sözü küçültüp bütünüyle yazar, durum yeri kendi satırındadır.",
     "darUst": "736 px'ten dar çerçevede üst çubuğun yalnız açık sekmesi, Geri al ve İleri al durur (uygulama altı satıra sarar).",
     "baskaSinif": "Uygulama öğretmenin başka sınıftaki dersini de yer değiştirmeyi dener; önizleme öğretmenin o sınıfta olduğunu yazar.",
-    "soluk": "Soluk düğmeye basınca çıkan tek söz uygulamada yoktur."
+    "soluk": "Soluk düğmeye basınca çıkan tek söz uygulamada yoktur.",
+    "solukSatir": "Ders eldeyken öbür sınıfların satırları uygulamadakinden az solar; yazı okunur kalır."
   },
   "renkler": {
     "bg": ["#cfd8e4", "#010204"],
@@ -117,6 +118,7 @@
     "geriTasima": "{ders} eski yerine döndü",
     "geriTakas": "{n} saat eski yerine döndü",
     "geriAdim": "Geri alındı: {ne}",
-    "ileriAdim": "İleri alındı: {ne}"
+    "ileriAdim": "İleri alındı: {ne}",
+    "dersYok": "Ders yok: {gunler}"
   }
 }
