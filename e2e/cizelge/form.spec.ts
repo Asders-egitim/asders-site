@@ -2,7 +2,7 @@
 // hâlde de ortak davranışı e2e/ortak/iletisim.spec.ts'tedir. Turnstile ağa bağlıdır: yerine sahte bir
 // kopya verilir ya da engellenir.
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 const TURNSTILE = "https://challenges.cloudflare.com/**";
 const LISANS = "/tr/cizelge/lisans/";
@@ -14,6 +14,11 @@ const FORMLAR = [
     alanlar: ["kurum", "ad", "eposta", "telefon", "ogretmen", "sube", "bilgisayar", "mesaj"],
   },
 ];
+/** Lisans formunun isteğe bağlı alanları kapalı kutudadır. */
+const ekAlanlariAc = async (page: Page) => {
+  const kutu = page.locator("[data-ek-alanlar] > summary");
+  if ((await kutu.count()) > 0) await kutu.click();
+};
 const DEGERLER: Record<string, string> = {
   eposta: "deneme@example.com",
   adres: "deneme@example.com",
@@ -46,6 +51,7 @@ test("lisans: açılışta robot denetimi betiği istenmez; alana odaklanınca b
   expect(istek).toBe(0);
   await page.locator("#lisans-kurum").focus();
   await expect(page.locator('[name="cf-turnstile-response"]')).toHaveValue("deneme");
+  await ekAlanlariAc(page);
   await page.locator("#lisans-mesaj").fill("Bir soru.");
   expect(istek).toBe(1);
 });
@@ -71,6 +77,7 @@ test("lisans: robot denetimi betiği engellenirse forma girince söyler ve gönd
 for (const { yol, tur, alanlar } of FORMLAR) {
   test(`${tur} formu görünür; honeypot görünmez; e-posta yolu yazar`, async ({ page }) => {
     await page.goto(yol);
+    await ekAlanlariAc(page);
     for (const alan of alanlar) await expect(page.locator(`#${tur}-${alan}`)).toBeVisible();
     await expect(page.locator('button[type="submit"]')).toBeVisible();
     await expect(page.locator(`#${tur}-web`)).toBeHidden();
@@ -153,6 +160,7 @@ test("lisans: 6 rakamlık telefon ve 0, eksi, kesirli sayı alanın altında yak
   await page.locator("#lisans-kurum").fill("Örnek Kurs");
   await page.locator("#lisans-ad").fill("Deneme");
   await page.locator("#lisans-eposta").fill("ad@example.com");
+  await ekAlanlariAc(page);
   const gonder = page.locator('button[type="submit"]');
   const telefon = page.locator("#lisans-telefon");
   await telefon.fill("123456");
@@ -179,6 +187,39 @@ test("lisans: 6 rakamlık telefon ve 0, eksi, kesirli sayı alanın altında yak
   await gonder.click();
   await expect(page.locator("#gonderildi")).toBeFocused();
   expect(istek).toBe(1);
+});
+
+test("lisans: üç alan görünür, öbür beşi kapalı kutuda; içindeki hata gönderince kutuyu açar", async ({
+  page,
+}) => {
+  let govde: unknown;
+  await page.route("**/api/iletisim", (yol) => {
+    govde = yol.request().postDataJSON();
+    return yol.fulfill({ status: 200, json: { durum: "gonderildi" } });
+  });
+  await page.goto(LISANS);
+  await expect(page.locator("#yaz form .as-girdi:visible")).toHaveCount(3);
+  const kutu = page.locator("[data-ek-alanlar]");
+  await expect(kutu).not.toHaveAttribute("open");
+  await page.locator("#lisans-kurum").fill("Örnek Kurs");
+  await page.locator("#lisans-ad").fill("Deneme");
+  await page.locator("#lisans-eposta").fill("ad@example.com");
+  await ekAlanlariAc(page);
+  await page.locator("#lisans-telefon").fill("123");
+  await ekAlanlariAc(page);
+  await expect(page.locator("#lisans-telefon")).toBeHidden();
+  await page.locator('button[type="submit"]').click();
+  await expect(kutu).toHaveAttribute("open", "");
+  await expect(page.locator("#lisans-telefon-hata")).toBeVisible();
+  await expect(page.locator("#lisans-telefon")).toBeFocused();
+  expect(govde).toBeUndefined();
+  // Boş bırakılan kutu kapalı kalır, alanlar yine boş gider.
+  await page.locator("#lisans-telefon").fill("");
+  await ekAlanlariAc(page);
+  await page.locator('button[type="submit"]').click();
+  await expect(page.locator("#gonderildi")).toBeFocused();
+  await expect(kutu).not.toHaveAttribute("open");
+  expect(govde).toMatchObject({ tur: "lisans", kurum: "Örnek Kurs", telefon: "", mesaj: "" });
 });
 
 test("lisans: #yaz ile gelince ilk alan ekrandadır; 'sipariş değildir' Gönder'in üstünde", async ({

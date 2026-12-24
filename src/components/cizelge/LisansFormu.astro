@@ -1,5 +1,5 @@
 ---
-// Lisans isteği formu. Bayrak kapalıyken form yerine e-posta yolu görünür.
+// Lisans isteği formu: üç alan görünür, isteğe bağlı beş alan kapalı kutudadır. Bayrak kapalıyken form yerine e-posta yolu görünür.
 import Alan from "@asders/tarz/astro/Alan.astro";
 import { EN_UZUN_MESAJ } from "@asders/tarz/form/denetim";
 import { ceviri } from "../../i18n";
@@ -41,11 +41,16 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(l.epostaKonus
         <Alan ad="kurum" kimlik="lisans-kurum" etiket={l.kurum} otomatik="organization" denetim="metin" bos={t.form.kurumHatasi} enUzun={150} />
         <Alan ad="ad" kimlik="lisans-ad" etiket={l.ad} otomatik="name" denetim="metin" bos={h.ad} enUzun={100} />
         <Alan ad="eposta" kimlik="lisans-eposta" etiket={l.eposta} tur="email" otomatik="email" yardim={l.epostaYardim} denetim="eposta" kodlar={["iletisim-bos", "iletisim-yanlis"]} bos={l.epostaBos} yanlis={l.epostaYanlis} enUzun={200} />
-        <Alan ad="telefon" kimlik="lisans-telefon" etiket={l.telefon} tur="tel" otomatik="tel" yardim={l.telefonYardim} denetim="telefon" zorunlu={false} yanlis={l.telefonYanlis} enUzun={40} />
-        <Alan ad="ogretmen" kimlik="lisans-ogretmen" etiket={l.ogretmen} tur="number" yardim={l.ogretmenYardim} denetim="sayi" zorunlu={false} yanlis={l.sayiYanlis} />
-        <Alan ad="sube" kimlik="lisans-sube" etiket={l.sube} tur="number" denetim="sayi" zorunlu={false} yanlis={l.sayiYanlis} />
-        <Alan ad="bilgisayar" kimlik="lisans-bilgisayar" etiket={l.bilgisayar} tur="number" denetim="sayi" zorunlu={false} yanlis={l.sayiYanlis} />
-        <Alan ad="mesaj" kimlik="lisans-mesaj" etiket={l.mesaj} tur="textarea" yardim={l.mesajYardim} enUzun={EN_UZUN_MESAJ} sinirSozu={t.form.sinir} />
+        <details class="as-acilir" data-ek-alanlar>
+          <summary><span>{l.ekle}</span></summary>
+          <div class="ikili">
+            <Alan ad="telefon" kimlik="lisans-telefon" etiket={l.telefon} tur="tel" otomatik="tel" yardim={l.telefonYardim} denetim="telefon" zorunlu={false} yanlis={l.telefonYanlis} enUzun={40} />
+            <Alan ad="ogretmen" kimlik="lisans-ogretmen" etiket={l.ogretmen} tur="number" yardim={l.ogretmenYardim} denetim="sayi" zorunlu={false} yanlis={l.sayiYanlis} />
+            <Alan ad="sube" kimlik="lisans-sube" etiket={l.sube} tur="number" denetim="sayi" zorunlu={false} yanlis={l.sayiYanlis} />
+            <Alan ad="bilgisayar" kimlik="lisans-bilgisayar" etiket={l.bilgisayar} tur="number" denetim="sayi" zorunlu={false} yanlis={l.sayiYanlis} />
+            <Alan ad="mesaj" kimlik="lisans-mesaj" etiket={l.mesaj} tur="textarea" yardim={l.mesajYardim} enUzun={EN_UZUN_MESAJ} sinirSozu={t.form.sinir} />
+          </div>
+        </details>
       </FormCercevesi>
       <noscript>
         <p>
@@ -60,6 +65,19 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(l.epostaKonus
     </Fragment>
   )
 }
+
+<script>
+  // Kapalı kutudaki alana odak gidemez: içine bir şey yazılmışsa gönderirken kutu, paketin denetiminden önce açılır.
+  const kutu = document.querySelector<HTMLDetailsElement>("[data-ek-alanlar]");
+  kutu?.closest("form")?.addEventListener(
+    "submit",
+    () => {
+      const alanlar = [...kutu.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")];
+      kutu.open ||= alanlar.some((a) => a.value !== "" || a.validity.badInput);
+    },
+    { capture: true },
+  );
+</script>
 
 <style>
   /* Betik kapalıyken alanlar yoktur: onları anlatan cümle de görünmez. */

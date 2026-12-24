@@ -1,6 +1,6 @@
 ---
-// Lisans: solda tek eylem (yazın), sağda kapalı konular; altında form kartı ve "Yazınca ne olur" (İletişim'le aynı düzen,
-// FormDuzeni). Fiyat yazılmaz.
+// Lisans: solda tek eylem (yazın), sağda kapalı konular; altında form kartı ve kapalı "Yazınca ne olur?" (İletişim'le aynı
+// düzen, FormDuzeni). Fiyat yazılmaz.
 import Konu from "../../../components/cizelge/ic/Konu.astro";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import LisansFormu from "../../../components/cizelge/LisansFormu.astro";
@@ -63,13 +63,15 @@ const l = t.lisans;
         <h2>{l.istek.baslik}</h2>
         <FormDuzeni>
           <LisansFormu dil={dil} />
-          <div id="yazinca" class="blok as-yigin" slot="yan">
-            <h3 class="kart-basligi">{l.yazinca.baslik}</h3>
-            <ol>{l.yazinca.adimlar.map((m) => (<li>{m}</li>))}</ol>
-          </div>
-          <div class="blok as-yigin" slot="yan">
-            <p>{l.yazinca.sure}</p>
-            <p>{l.yazinca.resmi}</p>
+          <div class="as-sss" slot="yan">
+            <details>
+              <summary><h3>{l.yazinca.baslik}</h3></summary>
+              <div class="as-yigin" id="yazinca">
+                <ol>{l.yazinca.adimlar.map((m) => (<li>{m}</li>))}</ol>
+                <p>{l.yazinca.sure}</p>
+                <p>{l.yazinca.resmi}</p>
+              </div>
+            </details>
           </div>
         </FormDuzeni>
       </section>

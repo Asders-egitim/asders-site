@@ -1,6 +1,6 @@
 // Yardım: "ASDers Çizelge kurumuma uyar mı?" soruları.
 import { lisans } from "./lisans";
-import { okulKapsami, uygunDegil, yapmadiklari } from "./yapmaz";
+import { okulKapsami, uygunDegil, yapmaz } from "./yapmaz";
 import type { YardimBolumu } from "./yardim-tip";
 
 export const uyarMi: YardimBolumu = {
@@ -14,17 +14,18 @@ export const uyarMi: YardimBolumu = {
       soru: "Okulda da kullanılır mı?",
       acik: true,
       yanit: [
-        "Seçmeli ders, sınıfı bölme ve nöbet listesi gerekmiyorsa evet. Ders günlerini siz seçersiniz: Türkçe kullanımda yeni okul salıdan pazara hazır gelir, pazartesiden cumaya da yapabilirsiniz. Lise ve ortaokul için hazır ders saatleri vardır. Laboratuvar ve spor salonu gibi ortak yerleri dersine bağlarsınız. Ama ASDers Çizelge sınıfları birleştirmez ve gruplara bölmez. Seçmeli ders ve iki öğretmenli ders düzenlemez; nöbet listesi de hazırlamaz. Okulunuzun haftası bunlara bağlıysa size uygun değildir.",
+        "Seçmeli ders, sınıfı bölme ve nöbet listesi gerekmiyorsa evet. Ders günlerini siz seçersiniz: pazartesiden cumaya da olur. Lise ve ortaokul için hazır ders saatleri vardır. Laboratuvar ve spor salonu gibi ortak yerleri dersine bağlarsınız.",
+        "Sınıfları birleştirmez, iki öğretmenli ders düzenlemez. Okulunuzun haftası bunlara bağlıysa size uygun değildir.",
       ],
     },
     {
       kimlik: "neyi-yapmaz",
       soru: "ASDers Çizelge neyi yapmaz?",
       yanit: [
-        "Denemeden önce bilin. İlk üç maddeden biri size gerekiyorsa Çizelge size uygun değildir.",
+        "Sınıfı bölme, seçmeli ders, nöbet listesi ve ortak çalışma yoktur; biri gerekiyorsa uygun değildir. Ayrıca:",
       ],
       sirasiz: true,
-      maddeler: yapmadiklari,
+      maddeler: yapmaz,
     },
     {
       kimlik: "karma",
@@ -113,11 +114,9 @@ export const uyarMi: YardimBolumu = {
       kimlik: "halk-egitim",
       soru: "Belediye ya da halk eğitim kursuyuz, uyar mı?",
       yanit: [
-        "Haftalık sabit saatlerde yürüyen kurslarda uyar. Haftanın yedi gününden istediklerinizi seçersiniz. Ders saatlerini siz yazarsınız, akşam saatleri de olur; istediğiniz güne ayrı saat verirsiniz.",
-        "Her grup Çizelge’de bir sınıftır; aynı dersliğe aynı saatte iki ders konmaz. Atölye gibi bir yer isteyen dersi oraya bağlarsınız.",
-        "Öğretici değişirse dersi yeni öğretmene aktarırsınız: ona uyan saatler yerinde kalır, uymayanlar dizilmeyen derslere döner.",
-        "Sınıfları birleştirmeniz, bölmeniz ya da nöbet listesi hazırlamanız gerekiyorsa size uygun değildir. Çizelge binalar arası yol süresini de hesaba katmaz.",
-        "Resmî kurumsanız satın alma ve fatura sorularınızı yazın, birlikte bakalım.",
+        "Haftalık sabit saatlerde yürüyen kurslarda uyar; günleri ve saatleri siz seçersiniz, akşam da olur. Her grup Çizelge’de bir sınıftır; atölye isteyen dersi oraya bağlarsınız.",
+        "Öğretici değişirse dersi yeni öğretmene aktarırsınız. Sınıfları birleştirmeniz, bölmeniz ya da nöbet listesi hazırlamanız gerekiyorsa size uygun değildir; binalar arası yol süresi de hesaba katılmaz.",
+        "Satın alma ve fatura sorularınızı yazın.",
       ],
       baglanti: { ad: "Lisans için yazın", yol: "cizelge/lisans/#yaz" },
       ara: "halk eğitim merkezi belediye meslek sanat kursu usta öğretici akşam",

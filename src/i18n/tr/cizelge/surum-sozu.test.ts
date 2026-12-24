@@ -30,12 +30,14 @@ async function yukle(veri: typeof gercek) {
 describe("sürüm yayımlanmadan", () => {
   it("sıradaki sürüm her sayfada yalnız girişteki notta anılır, satır içinde yinelenmez", async () => {
     const t = await yukle(BEKLIYOR);
-    for (const sayfa of ["ozellikler", "lisans", "yardim", "gizlilik"] as const) {
+    // Lisans'ta not yoktur: sayfa lisansı anlatır, kurulum İndir'dedir.
+    expect(sozler(t.lisans).filter(([, s]) => s.includes("7.0"))).toEqual([]);
+    for (const sayfa of ["ozellikler", "yardim", "gizlilik"] as const) {
       const anan = sozler(t[sayfa]).filter(([, s]) => s.includes("7.0"));
       expect(anan, sayfa).toHaveLength(1);
       expect(anan[0]?.[1], sayfa).toContain("7.0 ile gelecek");
     }
-    for (const sayfa of ["ozellikler", "lisans", "yardim"] as const) {
+    for (const sayfa of ["ozellikler", "yardim"] as const) {
       expect(t[sayfa].giris, sayfa).toContain("bugün tarayıcıda kullanılır");
     }
     // İndir'de sürüm yalnız baştaki notun yer tutucusudur (arama açıklaması görünmez).

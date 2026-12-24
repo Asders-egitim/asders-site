@@ -205,26 +205,27 @@ main .as-icindekiler a {
 /* Kart yeterince genişse alanlar ikişerlidir. Etiket, kutu, yardım ve hata satırları iki alanda ortaktır (subgrid):
    etiketi iki satıra kıran alanın kutusu yanındakinden aşağı kaymaz. */
 @container (min-width: 34rem) {
-  .form-karti form {
+  .form-karti :is(form, .ikili) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: 0 var(--as-bosluk-5);
   }
 
-  .form-karti form > * {
+  .form-karti :is(form, .ikili) > * {
     grid-column: 1 / -1;
     margin-block-end: var(--as-bosluk-4);
   }
 
-  .form-karti form > .as-alan:not(:has(textarea, select, #iletisim-adres)) {
+  .form-karti :is(form, .ikili) > .as-alan:not(:has(textarea, select, #iletisim-adres)) {
     grid-column: auto;
     grid-row: span 4;
     grid-template-rows: subgrid;
   }
 
-  /* Mesajdan önce tek kalan alan satırı doldurur. */
-  .form-karti form > .as-alan:nth-child(odd of .as-alan):has(+ .as-alan > textarea) {
+  /* Mesajdan ya da kapalı kutudan önce tek kalan alan satırı doldurur. */
+  .form-karti :is(form, .ikili) > .as-alan:nth-child(odd of .as-alan):has(+ .as-alan > textarea),
+  .form-karti form > .as-alan:nth-child(odd of .as-alan):has(+ details) {
     grid-column: 1 / -1;
   }
 }
