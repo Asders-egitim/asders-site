@@ -1,0 +1,28 @@
+---
+// Bir özelliğin ayrıntısı: maddeler, tablo ve açıklamalar. Görüntülü bölümün "Ayrıntılar" kutusunda ve "Daha
+// fazlası"nın konularında basılır.
+import type { Bolum } from "../../../i18n/tr/cizelge/ozellik-tip";
+import Madde from "./Madde.astro";
+import Tablo from "./Tablo.astro";
+
+interface Props {
+  bolum: Bolum;
+}
+
+const { maddeler = [], tablo, son = [], ayrintilar = [] } = Astro.props.bolum;
+---
+{maddeler.length > 0 && <ul>{maddeler.map((m) => (<li><Madde madde={m} /></li>))}</ul>}
+{tablo && (
+  <h3>{tablo.baslik}</h3>
+  <Tablo ad={tablo.baslik} sutunlar={tablo.sutunlar} satirlar={tablo.satirlar} hepTablo={tablo.hepTablo} />
+)}
+{son.map((p) => (<p>{p}</p>))}
+{
+  ayrintilar.map((a) => (
+    <Fragment>
+      <h3>{a.baslik}</h3>
+      {a.maddeler && <ul>{a.maddeler.map((m) => (<li>{m}</li>))}</ul>}
+      {a.paragraflar?.map((p) => (<p>{p}</p>))}
+    </Fragment>
+  ))
+}

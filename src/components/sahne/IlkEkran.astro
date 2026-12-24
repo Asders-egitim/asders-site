@@ -39,6 +39,11 @@ const { baslik, alt } = Astro.props;
     text-wrap: balance;
   }
 
+  /* Altında cümle olmayan başlık sahneye yapışmaz. */
+  .ilk h1:only-child {
+    margin-block-end: var(--as-bosluk-4);
+  }
+
   /* Boylar rem'dir: okurun yazı ayarıyla büyür. Geniş ekranda başlık tek satırdır (metin 23,6 em; %9 payla sığar). */
   @media (min-width: 60rem) {
     h1 {
@@ -106,7 +111,7 @@ const { baslik, alt } = Astro.props;
 
   @media (max-width: 43.99rem) {
     section.ilk.as-bolum {
-      padding-block: var(--as-bosluk-4) var(--as-bosluk-7);
+      padding-block: var(--as-bosluk-4) var(--as-bosluk-6);
     }
 
     .ilk__soz {

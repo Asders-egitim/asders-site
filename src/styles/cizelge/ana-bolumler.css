@@ -1,7 +1,7 @@
 /* Ürün ana sayfasının sahneden sonraki bölümleri: her birinde tek fikir, bölüm arası ASDers ana sayfasındaki bant kadar.
    Üç eş parça `uc-es`, söz ve görüntü `bes-yedi` ızgarasındadır (styles/izgara.css). */
 section.ana-bolum.as-bolum {
-  padding-block: calc(var(--as-bosluk-6) + var(--as-bosluk-1));
+  padding-block: 1.75rem;
 }
 
 @media (min-width: 60rem) {
@@ -34,7 +34,7 @@ section.ana-bolum.as-bolum {
 /* Telefonda kâğıdın köşesi doğal boyunda görünür (yazısı okunur); tamamı "Tamamını gör"dedir. */
 @media (max-width: 39.99rem) {
   .ana-kagitlar .ekran.ekran--kucuk picture img {
-    height: 14.5rem;
+    height: 11.5rem;
     object-fit: none;
     object-position: left top;
   }
@@ -49,7 +49,7 @@ section.ana-bolum.as-bolum {
   }
 }
 
-/* ------------------------------------------------ üç adım: görüntü, numaralı ad, tek cümle */
+/* ------------------------------------------------ üç adım: numaralı ad, kısa söz, görüntü */
 .ana-adimlar {
   counter-reset: adim;
 }
@@ -64,46 +64,36 @@ section.ana-bolum.as-bolum {
 }
 
 .ana-bolum .ana-adimlar > li > h3 {
-  margin-block: var(--as-bosluk-4) var(--as-bosluk-1);
+  margin-block-end: var(--as-bosluk-1);
 }
 
-/* Üç görüntü aynı oranda durur, taşan alt kısım kırpılır. Çerçeve görüntünün doğal eninden geniş olmaz: büyütülmez. */
-.ekran-resmi {
-  overflow: hidden;
-  aspect-ratio: 1120 / 814;
-  max-width: 33.5rem;
-  border: 1px solid var(--as-cizgi);
-  border-radius: var(--as-kose-lg);
-  background: var(--as-arac);
-  box-shadow: var(--as-kot-1);
+.ana-adimlar .ekran {
+  margin-block-start: var(--as-bosluk-3);
 }
 
-.ekran-resmi img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: left top;
-}
-
-/* Öğretmenin PDF'i dardır (360 px): kendi boyunda, ortada. */
-.ekran-resmi picture:not([class]) img {
-  max-width: 22.5rem;
-  margin-inline: auto;
-}
-
-/* Telefonda dar kırpımlar gelir; görüntüler biraz basık: sayfa kısa kalır. */
-@media (max-width: 39.99rem) {
-  .ekran-resmi {
-    aspect-ratio: 3 / 2;
-    max-width: 22.5rem;
+/* Söz kaç satır olursa olsun üç görüntü aynı hizadan başlar. */
+@media (min-width: 44rem) {
+  .ana-adimlar > li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-content: start;
   }
 }
 
 @media (max-width: 43.99rem) {
   .ana-bolum .uc-es {
-    gap: var(--as-bosluk-5);
-    margin-block-start: var(--as-bosluk-5);
+    gap: var(--as-bosluk-4);
+    margin-block-start: var(--as-bosluk-4);
+  }
+
+  .ana-bolum .bes-yedi {
+    row-gap: var(--as-bosluk-4);
+  }
+
+  .ana-bolum .as-giris {
+    font-size: var(--as-boy-3);
   }
 }
 

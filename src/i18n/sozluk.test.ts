@@ -23,7 +23,7 @@ const ESKI_FIIL = /yerleş(?!im)/i;
 
 /** Ders alan topluluğun adı sınıftır. “grup” yalnız bölünmüş parça ve WhatsApp grubu için yazılır. */
 const IZINLI_GRUP = [
-  /grup bölme|gruplara (böl|bölmez|bölün)/gi,
+  /gruplara (böl|bölmez|bölün)/gi,
   /WhatsApp grubu|gruba tek dosya|dosyayı gruba|gruba değil, öğretmenlere/gi,
   // Dershanede “grup” diyen okur için tek köprü cümlesi (Yardım).
   /Her grup Çizelge’de bir sınıftır/g,

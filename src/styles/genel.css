@@ -32,6 +32,11 @@ main h3 {
   body > footer {
     overflow-wrap: anywhere;
   }
+
+  main .as-baglanti--tek {
+    min-width: 0;
+    white-space: normal;
+  }
 }
 
 /* Bölüm başlığının altı her sayfada 16 px'tir (öbek başlığı .kart-basligi 8 px). */

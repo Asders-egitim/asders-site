@@ -1,6 +1,9 @@
 ---
-// Özellikler: başlıca işler birer görüntüyle, öbürleri altta iki sütun kısa söz. Ayrıntı kapalı kutulardadır.
+// Özellikler: başlıca yedi iş birer görüntüyle; öbür on konu altta tek kapalı bölümdedir ("Daha fazlası"). Çapayla
+// gelinen konu ve onu saran bölüm açılır (capa.ts).
+import Konu from "../../../components/cizelge/ic/Konu.astro";
 import OzellikBolumu from "../../../components/cizelge/ic/OzellikBolumu.astro";
+import OzellikIcerigi from "../../../components/cizelge/ic/OzellikIcerigi.astro";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
@@ -15,16 +18,31 @@ const t = ceviri(dil).cizelge;
 const s = t.ozellikler;
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/ozellikler/" baslik={s.seoBaslik} aciklama={s.seoAciklama}>
-  <SayfaBasi baslik={s.baslik} giris={s.giris} ust={urunUstu(dil)}>
-    <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#neyi-yapmaz`}>{s.yapmaz}</a></p>
+  <SayfaBasi baslik={s.baslik} ust={urunUstu(dil)}>
+    <p slot="yan" class="ozellikler__yapmaz"><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#neyi-yapmaz`}>{s.yapmaz}</a></p>
   </SayfaBasi>
   <div class="as-akis">
     <div class="as-sayfa ozellikler">
       {s.gorselliler.map((b, n) => (<OzellikBolumu dil={dil} bolum={b} soz={s.ayrinti} ilk={n === 0} />))}
-      <div class="bes-yedi ozellikler__kisa">
-        {s.kisalar.map((b) => (<OzellikBolumu dil={dil} bolum={b} soz={s.ayrinti} />))}
-      </div>
+      <details class="as-acilir ozellikler__daha">
+        <summary><h2>{s.daha}</h2></summary>
+        <div class="as-sss konular">
+          {
+            s.kisalar.map((b) => (
+              <Konu kimlik={b.kimlik} baslik={b.baslik}>
+                <p>{b.ozet}</p>
+                <OzellikIcerigi bolum={b} />
+              </Konu>
+            ))
+          }
+        </div>
+      </details>
     </div>
   </div>
   <Kapanis dil={dil} soz={t.kapanis.dene} />
+  <script>
+    import { capayiIzle } from "../../../components/cizelge/ic/capa";
+
+    capayiIzle();
+  </script>
 </CizelgeTaban>

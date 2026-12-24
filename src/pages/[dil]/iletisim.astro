@@ -1,6 +1,6 @@
 ---
-// İletişim: başlık ve giriş, altında form kartı; sağında o an gereken bilgi (e-posta, ne yazılacağı, mesajın
-// nereye gittiği). Kart ve düzen Lisans formuyla aynıdır (FormDuzeni). Betik kapalıyken form yerine e-posta yolu durur.
+// İletişim: başlık ve giriş, altında form kartı; yanında e-posta; ne yazılacağı, mesajın nereye gittiği
+// ve ürünlerin durumu kapalı kutulardadır. Kart ve düzen Lisans formuyla aynıdır (FormDuzeni). Betik kapalıyken form yerine e-posta yolu durur.
 import FormDuzeni from "../../components/FormDuzeni.astro";
 import IletisimFormu from "../../components/IletisimFormu.astro";
 import Yollar from "../../components/Yollar.astro";
@@ -54,14 +54,28 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
               </p>
             )}
           </div>
-          <div class="blok as-yigin">
-            <h3 class="kart-basligi">{t.ne.baslik}</h3>
-            <ul>{t.ne.genel.map((m) => <li>{m}</li>)}</ul>
-          </div>
-          <div class="blok as-yigin">
-            <h3 class="kart-basligi">{mesajNereye.baslik}</h3>
-            <p>{mesajNereye.metin}</p>
-            <p><a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.nereyeBag}</a></p>
+          <div class="as-sss">
+            {!cizelgeAcik && (
+              <details>
+                <summary><h3>{t.acilinca.baslik}</h3></summary>
+                <div class="as-yigin">{t.acilinca.metin.map((p) => <p>{p}</p>)}</div>
+              </details>
+            )}
+            <details>
+              <summary><h3>{t.ne.baslik}</h3></summary>
+              <div class="as-yigin"><ul>{t.ne.genel.map((m) => <li>{m}</li>)}</ul></div>
+            </details>
+            <details>
+              <summary><h3>{mesajNereye.baslik}</h3></summary>
+              <div class="as-yigin">
+                <p>{mesajNereye.metin}</p>
+                <p><a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.nereyeBag}</a></p>
+              </div>
+            </details>
+            <details>
+              <summary><h3>{t.hazirlanan.baslik}</h3></summary>
+              <div class="as-yigin"><p>{t.hazirlanan.metin}</p></div>
+            </details>
           </div>
         </Fragment>
       </FormDuzeni>

@@ -75,7 +75,22 @@ main .as-sayfa-basi:has(.konular, .rehber-listesi) {
 .ozellikler {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: calc(var(--as-bosluk-6) + var(--as-bosluk-2));
+  gap: 1.25rem;
+}
+
+/* Sayfanın başı tek satırdır: solda ad, sağda neyi yapmadığı; ardından doğrudan görüntüler gelir. */
+main .as-akis:has(> .ozellikler) {
+  padding-block-start: 0;
+}
+
+main .as-sayfa-basi:has(.ozellikler__yapmaz) {
+  padding-block-end: var(--as-bosluk-5);
+}
+
+@media (min-width: 60rem) {
+  .as-sayfa-basi .bes-yedi:has(.ozellikler__yapmaz) {
+    align-items: center;
+  }
 }
 
 /* Paketin bölüm çizgisi ve boşluğu burada ızgaranın aralığıdır. */
@@ -98,9 +113,17 @@ main .as-sayfa-basi:has(.konular, .rehber-listesi) {
   font-size: var(--as-boy-3);
 }
 
-.ozellikler__kisa {
-  padding-block-start: var(--as-bosluk-6);
-  border-block-start: var(--as-hat-ayirir) solid var(--as-cizgi);
+/* Görüntüsü olmayan konular: tek satır, içinde konu listesi. */
+.ozellikler__daha {
+  border-block: var(--as-hat-ayirir) solid var(--as-cizgi);
+}
+
+.ozellikler > .ozellikler__daha > summary {
+  font-size: var(--as-boy-5);
+}
+
+.ozellikler__daha > .konular {
+  margin-block-end: var(--as-bosluk-4);
 }
 
 @media (min-width: 60rem) {

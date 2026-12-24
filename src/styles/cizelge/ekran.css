@@ -37,16 +37,16 @@
 
 /* Koyu hâli olan görüntü iki <picture> ile gelir (components/cizelge/EkranResmi.astro): sayfanın rengine uyanı
    görünür. Kâğıtta her zaman açık olanı basılır. */
-:is(.ekran, .ekran-resmi) picture.resim-koyu {
+.ekran picture.resim-koyu {
   display: none;
 }
 
 @media screen {
-  :root[data-tema="koyu"] :is(.ekran, .ekran-resmi) picture.resim-acik {
+  :root[data-tema="koyu"] .ekran picture.resim-acik {
     display: none;
   }
 
-  :root[data-tema="koyu"] :is(.ekran, .ekran-resmi) picture.resim-koyu {
+  :root[data-tema="koyu"] .ekran picture.resim-koyu {
     display: block;
   }
 }
@@ -58,13 +58,6 @@
 .ekran .as-aygit__ic img {
   border: 0;
   box-shadow: none;
-}
-
-/* Koyu görünümde koyu hâli olmayan görüntü (üç adımdaki PDF) biraz kısılır; en soluk yazısı zeminine 7,1:1 kalır. */
-@media screen {
-  :root[data-tema="koyu"] .ekran-resmi picture:not([class]) img {
-    opacity: 0.84;
-  }
 }
 
 /* Küçük önizleme: görüntü çerçevenin genişliğine sığar. */
@@ -88,6 +81,30 @@
   .ekran .as-aygit--kagit .as-aygit__ic:has(> picture) {
     padding-inline: var(--as-bosluk-2);
   }
+}
+
+/* Üç adım: üçü de aynı ende (360 px'lik kırpım ve çerçevesi), dar sütunda küçülür. */
+.ekran.ekran--adim .as-aygit {
+  width: 100%;
+  min-width: 0;
+  max-width: 23.25rem;
+}
+
+.ekran--adim .as-aygit--kagit {
+  --aygit-bosluk: 0rem;
+}
+
+.ekran.ekran--adim .as-aygit--kagit .as-aygit__ic:has(> picture) {
+  padding: 5px;
+}
+
+.ekran.ekran--adim .as-aygit__govde {
+  aspect-ratio: auto;
+}
+
+.ekran.ekran--adim picture img {
+  width: 100%;
+  height: auto;
 }
 
 /* Büyük görüntüler sayfada tek endedir ve sütunun ortasında durur (kutu sütunu doldurur, kenar
@@ -124,8 +141,9 @@
   display: block;
 }
 
+/* "Büyüt"ün 44 px'lik hedefi kendi boşluğunu taşır: üstünde ve altında ayrıca boşluk birikmez. */
 .ekran > .as-ekran {
-  margin: 0;
+  margin: calc(-1 * var(--as-bosluk-3)) 0;
 }
 
 /* ------------------------------------------------ büyütme penceresi */

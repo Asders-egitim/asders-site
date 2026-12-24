@@ -1,14 +1,14 @@
 // Ekran görüntülerinin sözleri, sahne başına bir kayıt. Bütün sayfalar buradan okur. Görüntülerdeki adlar
 // örnek bir kursundur; sözler görüntüde gerçekten yazanı söyler. `alt` akıştaki kırpımı (geniş ve dar hâlinin
 // ikisinde de doğru olanı), `buyukAlt` pencerede açılan tam ekranı anlatır. `cerceve` görüntünün aygıt
-// çerçevesidir: uygulama ekranı (küçük pencere görüntüsü de), A4 kâğıt ya da telefon. `ad` görüntünün kısa adıdır ("Büyüt" bağlantısı ve
+// çerçevesidir: uygulama ekranı (küçük pencere görüntüsü de) ya da kâğıt (PDF de kâğıttır). `ad` görüntünün kısa adıdır ("Büyüt" bağlantısı ve
 // pencere bu adı taşır). src/assets/ekran'da yalnız burada adı geçen görüntüler durur.
 interface Gorsel {
   ad: string;
   alt: string;
   altyazi: string;
   buyukAlt: string;
-  cerceve: "ekran" | "kagit" | "telefon";
+  cerceve: "ekran" | "kagit";
 }
 
 const sahneler = {
@@ -96,7 +96,7 @@ const sahneler = {
   },
   "kagit-telefon": {
     ad: "Telefondaki PDF görseli",
-    cerceve: "telefon",
+    cerceve: "kagit",
     alt: "Telefonda Ayşe Uçar’ın haftalık ders programı: çarşamba 10:00–11:40 Mezun Sayısal A, 101 dersliği; 11:50–13:30 Mezun Sayısal B, 102 dersliği; ardından soru çözümü.",
     altyazi: "Öğretmenin telefonda okuyacağı PDF.",
     buyukAlt:

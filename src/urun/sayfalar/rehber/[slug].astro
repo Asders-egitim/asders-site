@@ -64,9 +64,9 @@ const ld = {
 <Taban dil={dil} yol={`rehber/${slug}/`} diller={diller} baslik={baslik} aciklama={aciklama} jsonLdVeri={ld}>
   <link slot="head" rel="alternate" type="application/rss+xml" title={`${site.marka} ${r.baslik}`} href={`/${dil}/rss.xml`} />
   <article class="yazi">
-    {/* Uzun başlık iki sütunun üstünde boydan boyadır; altında künye ve "Kısaca" sayfanın sütunlarındadır. */}
+    {/* Tek okuma sütunu, sayfanın ortasında: başlık, yazar, "Kısaca", "Bu sayfada", yazı ve sonunda çağrı. */}
     <div class="as-sayfa-basi">
-      <div class="as-sayfa bes-yedi yazi-basi">
+      <div class="as-sayfa as-yigin as-yigin--genis okuma">
         <h1>{h1}</h1>
         <div class="as-yigin">
           <p class="as-soluk">
@@ -79,13 +79,10 @@ const ld = {
       </div>
     </div>
     <div class="as-akis">
-      <div class="as-sayfa bes-yedi ic-makale">
-        <div class="ic-makale__yan">
-          <Icindekiler kimlik="icindekiler" baglar={bolumler} />
-          <div class="ic-makale__genis"><RehberSonu dil={dil} /></div>
-        </div>
+      <div class="as-sayfa as-yigin as-yigin--genis okuma">
+        <Icindekiler kimlik="icindekiler" baglar={bolumler} />
         <div class="ic-makale__metin ic-yazi" set:html={parca.metin} />
-        <div class="ic-makale__dar"><RehberSonu dil={dil} /></div>
+        <div class="ic-makale__son"><RehberSonu dil={dil} /></div>
       </div>
     </div>
     <section class="as-bolum as-bolum--arac ic-obur">

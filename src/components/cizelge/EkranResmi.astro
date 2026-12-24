@@ -16,14 +16,16 @@ interface Props {
   alt: string;
   /** İlk ekrandaki görüntü: açık teması beklemeden iner, iki temada da önceliklidir. */
   ilkEkran?: boolean;
+  /** Üç adımdaki kırpım: her pencerede aynı, yazısı okunur, altı satır ortasından kesilmez ("-adim" dosyası). */
+  adim?: boolean;
 }
 
-const { ad, alt, ilkEkran = false } = Astro.props;
+const { ad, alt, ilkEkran = false, adim = false } = Astro.props;
 
 // Bazı sahnelerin tek kırpımı vardır (telefondaki PDF yalnız dar, öğretmen kâğıdı yalnız geniş).
 const [darAdi, genisAdi] = [`${ad}-dar`, `${ad}-genis`];
-const dar = ekranDosyasi(darAdi) ? darAdi : genisAdi;
-const genis = ekranDosyasi(genisAdi) ? genisAdi : darAdi;
+const dar = adim ? `${ad}-adim` : ekranDosyasi(darAdi) ? darAdi : genisAdi;
+const genis = adim ? `${ad}-adim` : ekranDosyasi(genisAdi) ? genisAdi : darAdi;
 
 /** Bir kırpımın kopyaları: 1x ve 2x (çekimin kendisi). */
 async function kirpim(g: ImageMetadata) {

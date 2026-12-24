@@ -53,7 +53,7 @@ export const ana = {
   sorular: {
     baslik: "Sorular",
     /** Yardım'daki dört sorunun kimliği; metin oradan okunur. */
-    sirayla: ["okul", "hepsi-yerlesir-mi", "deneme", "fiyat"],
+    sirayla: ["ogretmen-degisti", "hepsi-yerlesir-mi", "deneme", "fiyat"],
     hepsi: "Bütün sorular",
     yapmaz: yapmazKisa,
     uyar: "Size uyar mı?",

@@ -1,17 +1,16 @@
 ---
 // Üç adım (gerçek bir sıra olduğu için numaralı): her birinde uygulamanın kendi görüntüsü ve tek cümle. Görüntüler aynı
-// oranda, üstten kırpılır; anlatan sözdür.
+// ölçüde ve kesiksizdir, yazıları okunur; tamamı "Büyüt"tedir.
 import { ceviri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
-import EkranResmi from "../EkranResmi.astro";
+import EkranGoruntusu from "../EkranGoruntusu.astro";
 
 interface Props {
   dil: Dil;
 }
 
 const { dil } = Astro.props;
-const { ana, gorseller } = ceviri(dil).cizelge;
-const a = ana.adimlar;
+const a = ceviri(dil).cizelge.ana.adimlar;
 ---
 <section class="as-bolum ana-bolum">
   <div class="as-sayfa">
@@ -20,11 +19,9 @@ const a = ana.adimlar;
       {
         a.liste.map((x) => (
           <li>
-            <div class="ekran-resmi">
-              <EkranResmi ad={x.ad} alt={gorseller.sahneler[x.ad].alt} />
-            </div>
             <h3>{x.baslik}</h3>
             <p>{x.metin}</p>
+            <EkranGoruntusu dil={dil} ad={x.ad} adim altyazisiz />
           </li>
         ))
       }

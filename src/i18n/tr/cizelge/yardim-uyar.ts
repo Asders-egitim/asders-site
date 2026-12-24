@@ -14,7 +14,7 @@ export const uyarMi: YardimBolumu = {
       soru: "Okulda da kullanılır mı?",
       acik: true,
       yanit: [
-        "Seçmeli ders, grup bölme ve nöbet listesi gerekmiyorsa evet. Ders günlerini siz seçersiniz: Türkçe kullanımda yeni okul salıdan pazara hazır gelir, pazartesiden cumaya da yapabilirsiniz. Lise ve ortaokul için hazır ders saatleri vardır. Laboratuvar ve spor salonu gibi ortak yerleri dersine bağlarsınız. Ama ASDers Çizelge sınıfları birleştirmez ve gruplara bölmez. Seçmeli ders ve iki öğretmenli ders düzenlemez; nöbet listesi de hazırlamaz. Okulunuzun haftası bunlara bağlıysa size uygun değildir.",
+        "Seçmeli ders, sınıfı bölme ve nöbet listesi gerekmiyorsa evet. Ders günlerini siz seçersiniz: Türkçe kullanımda yeni okul salıdan pazara hazır gelir, pazartesiden cumaya da yapabilirsiniz. Lise ve ortaokul için hazır ders saatleri vardır. Laboratuvar ve spor salonu gibi ortak yerleri dersine bağlarsınız. Ama ASDers Çizelge sınıfları birleştirmez ve gruplara bölmez. Seçmeli ders ve iki öğretmenli ders düzenlemez; nöbet listesi de hazırlamaz. Okulunuzun haftası bunlara bağlıysa size uygun değildir.",
       ],
     },
     {
@@ -46,7 +46,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "buyuk-okul",
       soru: "Büyük bir okulum var, ASDers Çizelge yeter mi?",
       yanit: [
-        "Seçmeli ders, grup bölme ve nöbet listesi gerekiyorsa hayır, size uygun değildir. Gerekmiyorsa kendi listenizle deneyin; en büyük denememiz 40 öğretmen ve 24 sınıftı.",
+        "Seçmeli ders, sınıfı bölme ve nöbet listesi gerekiyorsa hayır, size uygun değildir. Gerekmiyorsa kendi listenizle deneyin; en büyük denememiz 40 öğretmen ve 24 sınıftı.",
       ],
     },
     {
