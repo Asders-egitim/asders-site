@@ -39,6 +39,7 @@ test("künye ülkeyi yazar; gizlilik saklanan kayıtları ayrı tutar; tarz ilke
   await expect(page.locator("#gorunum h3")).toHaveText([
     "Açık renk, koyu renk",
     "Aygıt çerçeveleri",
+    "Düğme rengi",
   ]);
   await expect(page.locator("main")).toContainText("Ders kutularının renkleri ayrı bir dizidir");
 });
