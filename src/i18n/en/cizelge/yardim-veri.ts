@@ -96,7 +96,7 @@ export const veriVeYedek: YardimBolumu = {
       yanit: [
         "An update does not change where your timetables are kept. Still, save them to a file first. A file saved with the new version does not open in the old one; update all your computers together.",
       ],
-      baglanti: { ad: "How do you get a new version?", yol: "cizelge/indir/#guncelleme" },
+      baglanti: { ad: "Getting a new version", yol: "cizelge/indir/#guncelleme" },
       ek: { ad: "What changed in the last version?", yol: "cizelge/yenilikler/" },
       ara: "update upgrade what’s new changes",
     },

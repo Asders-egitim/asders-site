@@ -33,23 +33,33 @@ export async function kutulariAc(page: Page): Promise<void> {
   });
 }
 
-/** 44 px'ten küçük dokunma hedefleri. */
-export const kucukHedefler = (page: Page) =>
-  page.locator("a:not(.as-atla), button, input:not([type=hidden]), textarea").evaluateAll((o) =>
-    o
-      .map((e) => ({ ad: e.textContent?.trim() || e.id, k: e.getBoundingClientRect() }))
-      .filter(({ k }) => k.width > 0 && (k.height < 43.5 || k.width < 43.5))
-      .map(({ ad, k }) => `${ad} ${Math.round(k.width)}x${Math.round(k.height)}`),
+/** 44 px'ten küçük dokunma hedefleri. `cumleIciHaric`: yanında yazı olan `<p>` içindeki bağlantı sayılmaz (WCAG 2.5.5 ayrığı). */
+export const kucukHedefler = (page: Page, cumleIciHaric = false) =>
+  page.locator("a:not(.as-atla), button, input:not([type=hidden]), textarea").evaluateAll(
+    (o, haric) =>
+      o
+        .filter((e) => {
+          if (!haric) return true;
+          const p = e.matches("a") && e.parentElement?.matches("p") ? e.parentElement : null;
+          return !p || ![...p.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim());
+        })
+        .map((e) => ({ ad: e.textContent?.trim() || e.id, k: e.getBoundingClientRect() }))
+        .filter(({ k }) => k.width > 0 && (k.height < 43.5 || k.width < 43.5))
+        .map(({ ad, k }) => `${ad} ${Math.round(k.width)}x${Math.round(k.height)}`),
+    cumleIciHaric,
   );
 
-/** Ortasından bölünen sözcükler; tire ve eğik çizgiden bölünmek olağandır. */
+/** Ortasından bölünen sözcükler; tire ve eğik çizgiden bölünmek olağandır, boşluksuz uzun adres ve dosya yolu da öyle. */
 export const bolunenSozcukler = (page: Page) =>
   page.evaluate(() => {
     const sonuc: string[] = [];
     const gezgin = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let d = gezgin.nextNode(); d; d = gezgin.nextNode()) {
       if (d.parentElement?.closest("script, style, .as-gorunmez, .kucuk")) continue;
-      for (const m of (d.textContent ?? "").matchAll(/[\p{L}\p{N}’]+/gu)) {
+      const yazi = (d.textContent ?? "").replace(/\S*[/\\]\S*/g, (y) =>
+        y.length > 25 ? " ".repeat(y.length) : y,
+      );
+      for (const m of yazi.matchAll(/[\p{L}\p{N}’]+/gu)) {
         const alan = document.createRange();
         alan.setStart(d, m.index);
         alan.setEnd(d, m.index + m[0].length);

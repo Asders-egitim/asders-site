@@ -20,7 +20,7 @@ export const lisans: UrunSozleri["lisans"] = {
       "Before you start entering data, collect the days and hours when your teachers are available. That leaves all 7 days for the trial itself.",
   },
   bitince: {
-    baslik: "When time is up",
+    baslik: "When your time is up",
     giris: sureBitince,
     acikBaslik: "What still works",
     acik: [
@@ -101,7 +101,7 @@ export const lisans: UrunSozleri["lisans"] = {
     kurum: "School or centre (or your own name)",
     ad: "Your name",
     eposta: "Your email address",
-    epostaYardim: "We send our reply and licence file here.",
+    epostaYardim: "We send our reply and your licence file here.",
     telefon: "Your phone number (optional)",
     telefonYardim: "Fill this in if you would like to talk on the phone.",
     ogretmen: "How many teachers do you have? (optional)",

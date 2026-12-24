@@ -21,7 +21,7 @@ export const indir: UrunSozleri["indir"] = {
   surum: "Version",
   bekliyor:
     "Die Version zum Installieren kommt mit {surum}; öffnen Sie Çizelge bis dahin am Computer im Browser. Die Hinweise zur Installation auf dieser Seite gelten für diese Version.",
-  son: { baslik: "Kommen Sie nicht weiter?", dugme: "Zur Hilfe" },
+  son: { baslik: "Stecken Sie fest?", dugme: "Zur Hilfe" },
   cihaz: {
     mac: "Sie nutzen einen Mac: Auf dieser Seite gibt es keine Installationsdatei für Mac; öffnen Sie Çizelge im Browser.",
     telefon:
@@ -142,7 +142,7 @@ export const indir: UrunSozleri["indir"] = {
     baglanti: "Mein Stundenplan ist weg: Kommt er zurück?",
   },
   guncelleme: {
-    baslik: "Wie kommt eine neue Version?",
+    baslik: "Neue Version erhalten",
     maddeler: [
       "Klicken Sie im Browser auf „Neu laden“, wenn „Eine neue Version ist bereit“ erscheint; eine offene Seite lädt sich nicht von selbst neu.",
       "Im installierten Çizelge und in der Linux-Datei öffnen Sie unter „Einstellungen und Hilfe“ den Bereich „Über“ und klicken auf „Nach Aktualisierungen suchen“. Gibt es eine neue Version, klicken Sie auf „Neue Version herunterladen“, dann auf „Jetzt installieren“ oder „Jetzt neu starten“.",

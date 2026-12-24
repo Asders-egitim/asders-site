@@ -46,5 +46,5 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
       ],
     },
   ],
-  guncellemeBaglanti: "Wie kommt eine neue Version?",
+  guncellemeBaglanti: "Neue Version erhalten",
 };

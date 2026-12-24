@@ -23,7 +23,7 @@ for (const yol of YABANCI_URUN) {
       await page.goto(yol);
       await expect(page.locator("h1")).toHaveCount(1);
       await axe(page, yol);
-      expect(await kucukHedefler(page)).toEqual([]);
+      expect(await kucukHedefler(page, true)).toEqual([]);
       await kutulariAc(page);
       await axe(page, `${yol} açık`);
       expect((await olc(page)).tasma).toBeLessThanOrEqual(0);

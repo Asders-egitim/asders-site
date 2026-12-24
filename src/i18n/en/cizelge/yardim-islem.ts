@@ -139,7 +139,7 @@ export const dizme: YardimBolumu = {
 
 export const yazdirmaVeGonderme: YardimBolumu = {
   kimlik: "yazdirma-ve-gonderme",
-  baslik: "Printing and sending",
+  baslik: "Print and send",
   sorular: [
     {
       kimlik: "ogretmene-gonderme",
@@ -195,7 +195,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
 
 export const lisansVeOdeme: YardimBolumu = {
   kimlik: "lisans-ve-odeme",
-  baslik: "Licence and payment",
+  baslik: "Licence, payment",
   sorular: [
     {
       kimlik: "fiyat",
@@ -214,7 +214,7 @@ export const lisansVeOdeme: YardimBolumu = {
         sureBitince,
       ],
       baglanti: {
-        ad: "When time is up",
+        ad: "When your time is up",
         yol: "cizelge/lisans/#sure-bitince",
       },
       ara: "test try demo seven days",

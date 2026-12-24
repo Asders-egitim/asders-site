@@ -33,7 +33,7 @@ export const ana: UrunSozleri["ana"] = {
     ],
   },
   gelmedi: {
-    baslik: "When a teacher is absent",
+    baslik: "A teacher is absent",
     cumleler: [
       "Press their name in the “Today” tab. For each uncovered lesson, Çizelge suggests teachers who have no class then.",
       "You choose; the weekly timetable stays the same.",

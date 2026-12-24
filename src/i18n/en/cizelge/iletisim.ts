@@ -51,7 +51,7 @@ export const form: UrunSozleri["form"] = {
   bilgi:
     "ASDers (Adem and Alparslan Semiz) receives this by email, to reply to you and, if you wish, prepare your licence.",
   gizlilik: "Where does it go?",
-  robotYeri: "Bot check appears here.",
+  robotYeri: "The bot check appears here.",
   yedekYol: "Or email us:",
   epostaKonusu: "ASDers Çizelge licence request",
   kurumHatasi: "Enter the name of your school or centre. If you have none, enter your own name.",

@@ -84,7 +84,7 @@ export const indir: UrunSozleri["indir"] = {
       "It opens in Safari, but some things did not work when we tested with Safari’s engine. If you do not visit for 7 days, Safari may delete your timetable; it does not let you choose a backup folder either. If you still use Safari, save to a file each time you finish working.",
   },
   telefon: {
-    baslik: "If you are on a phone or tablet",
+    baslik: "On a phone or tablet",
     metin:
       "We have no phone app. Çizelge is made for a computer screen; send yourself the link and open it on your computer. On a tablet you can move lessons by touch, but we have not tested it on a real iPad.",
   },
@@ -115,7 +115,7 @@ export const indir: UrunSozleri["indir"] = {
       "The file is an AppImage; it needs a 64-bit Intel or AMD processor and glibc 2.35 or newer. There is no .deb package. If a double-click does not open it, a FUSE package may be missing: install libfuse2t64 on Ubuntu 24.04, libfuse2 on Ubuntu 22.04 and Debian, or fuse-libs on Fedora.",
   },
   gerekenler: {
-    baslik: "Is my computer good enough?",
+    baslik: "Will my computer do?",
     maddeler: [
       "In a browser: an up-to-date Chrome or Edge. It also opens in Firefox, but you cannot choose a backup folder there.",
       "Installed: at 100% Windows scaling, the screen resolution (the number of dots on the screen) must be at least 1024 × 640.",
@@ -141,7 +141,7 @@ export const indir: UrunSozleri["indir"] = {
     baglanti: "My timetable has disappeared: can I get it back?",
   },
   guncelleme: {
-    baslik: "How do you get a new version?",
+    baslik: "Getting a new version",
     maddeler: [
       "In a browser, press “Reload” when it says “A new version is ready”; an open page does not reload by itself.",
       "In the installed Çizelge and the Linux file, open “About” in “Settings and help” and press “Check for updates”. If there is a new version, press “Download the new version”, then “Install now” or “Restart now”.",

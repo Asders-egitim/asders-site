@@ -59,7 +59,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       yanit: [
         "Çizelge is made for a computer screen; a narrow screen shows only part of the week. You can move lessons by touch, but we have not tested it on a real iPad. We suggest preparing the timetable on a computer: send yourself the link and open it there.",
       ],
-      baglanti: { ad: "If you are on a phone or tablet", yol: "cizelge/indir/#telefon" },
+      baglanti: { ad: "On a phone or tablet", yol: "cizelge/indir/#telefon" },
       ara: "tablet ipad android touchscreen",
     },
     {
@@ -103,7 +103,7 @@ export const kurulumVeTarayici: YardimBolumu = {
 
 export const listeyiGirmek: YardimBolumu = {
   kimlik: "liste",
-  baslik: "Entering your lists",
+  baslik: "Your lists",
   sorular: [
     {
       kimlik: "gecis",

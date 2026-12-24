@@ -66,7 +66,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "sigmayan",
     baslik: "Wenn eine Stunde nicht passt",
-    ozet: "Sie sehen, wie viele Stunden fehlen, warum und was hilft, soweit gefunden.",
+    ozet: "Sie sehen Zahl, Grund und Vorschläge, soweit gefunden.",
     gorsel: "sigmayinca",
     maddeler: [
       [
@@ -184,7 +184,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "bugun",
     baslik: "„Heute“: wer vertritt",
-    ozet: "Klicken Sie auf den Namen; mögliche Vertretungen stehen mit Grund da.",
+    ozet: "Name anklicken: Mögliche Vertretungen erscheinen mit Grund.",
     gorsel: "bugun-gonder",
     maddeler: [
       [

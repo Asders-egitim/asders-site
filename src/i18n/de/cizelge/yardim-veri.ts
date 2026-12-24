@@ -99,7 +99,7 @@ export const veriVeYedek: YardimBolumu = {
       yanit: [
         "Eine Aktualisierung ändert nicht, wo Ihre Stundenpläne liegen. Speichern Sie trotzdem zuerst in eine Datei. Eine mit der neuen Version gespeicherte Datei öffnet sich nicht in der alten; aktualisieren Sie alle Computer gemeinsam.",
       ],
-      baglanti: { ad: "Wie kommt eine neue Version?", yol: "cizelge/indir/#guncelleme" },
+      baglanti: { ad: "Neue Version erhalten", yol: "cizelge/indir/#guncelleme" },
       ek: { ad: "Was hat sich in der letzten Version geändert?", yol: "cizelge/yenilikler/" },
       ara: "update aktualisierung neuigkeiten änderungen",
     },

@@ -86,7 +86,7 @@ export const yardim: Yardim = {
   ],
   olmuyorsa: {
     kimlik: "olmuyorsa",
-    baslik: "Wenn etwas nicht funktioniert",
+    baslik: "Etwas funktioniert nicht",
     adimlar: [
       "Löschen Sie weder Browserverlauf noch Websitedaten; sonst kann auch Ihr Stundenplan weg sein.",
       "Speichern Sie Ihren Stundenplan in eine Datei.",
