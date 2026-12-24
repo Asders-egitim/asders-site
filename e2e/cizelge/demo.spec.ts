@@ -316,8 +316,10 @@ test("çerçevenin boyu dizmeden, dizilince, tutarken, sorarken ve taşıdıktan
   page,
 }) => {
   for (const [width, height] of [
+    [1920, 1080],
     [1366, 900],
     [820, 900],
+    [640, 900],
     [390, 844],
     [320, 640],
   ] as const) {
@@ -335,6 +337,9 @@ test("çerçevenin boyu dizmeden, dizilince, tutarken, sorarken ve taşıdıktan
     await parca(page, "dugme").click();
     expect(await olc()).toEqual(once);
     await goz(page, "A", SALI, 0).click();
+    expect(await olc()).toEqual(once);
+    // En uzun nedenlerden biri: yer değişmez, öbür ders eski yere geçemez.
+    if (width > 1000) await goz(page, "A", CARSAMBA, 0).click();
     expect(await olc()).toEqual(once);
     await goz(page, "A", SALI, 2).click();
     expect(await olc()).toEqual(once);

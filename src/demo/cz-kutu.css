@@ -8,6 +8,13 @@
   }
 }
 
+/* Üç satırlık söz de ayrılan yere sığar. */
+@container cz (min-width: 26rem) and (max-width: 45.99rem) {
+  .cz {
+    --cz-durum-boy: 3.875rem;
+  }
+}
+
 /* Sınıfın adı kartların üstüne çıkar: dizilmeyen derslerin yeri yükselir. */
 @container cz (max-width: 45.99rem) {
   .cz {

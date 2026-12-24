@@ -128,7 +128,7 @@
   .cz-durum {
     flex: 1 1 0;
     order: 0;
-    min-height: 3.625rem;
+    min-height: 3.875rem;
     margin-inline-start: 0.625rem;
   }
 }
