@@ -1,6 +1,8 @@
 // Künye, gizlilik, tarz ve bulunamayan sayfa. Kaynak: metin/asders-v2.md §3-6. Tarz sayfasının ilkeleri paketin
 // tarz.json dosyasından gelir. Künye notu ile gizliliğin ortak cümleleri ürün sitesiyle aynıdır.
 // Gizliliğin ürün sayfaları açıkken de aynı kalan bölümleri (tr/cizelge/yasal.ts yeniden kullanır).
+export const gorunumSecimi =
+  "Görünüm seçiminiz (“Açık renk” ya da “Koyu renk”) yalnız tarayıcınızda saklanır; çerez değildir, bize gelmez.";
 export const mesajNereye = {
   baslik: "Mesajınız nereye gider",
   metin:
@@ -49,7 +51,7 @@ export const sayfalar = {
     bolumlerBasligi: "Bölümler",
     soru: "Sorularınız için:",
     baslik: "Gizlilik",
-    ozet: "Bu sitede ziyaretinizi saymıyoruz, bilgisayarınıza çerez (küçük bir kayıt dosyası) bırakmıyoruz. Bize yalnız kendiniz gönderdikleriniz ulaşır: form ya da e-posta.",
+    ozet: `Bu sitede ziyaretinizi saymıyoruz, bilgisayarınıza çerez (küçük bir kayıt dosyası) bırakmıyoruz. Bize yalnız kendiniz gönderdikleriniz ulaşır: form ya da e-posta. ${gorunumSecimi}`,
     bolumler: [
       {
         // \u2060: "e-posta" dar ekranda tireden bölünmesin.

@@ -131,8 +131,12 @@
   text-align: start;
 }
 
-.ic-dene .ana-dokunma .gonder {
+.ic-dene .ana-dokunma .as-gonder {
   align-items: flex-start;
+}
+
+.ic-dene .as-gonder__adres {
+  text-align: start;
 }
 
 @media (hover: none) and (pointer: coarse) {

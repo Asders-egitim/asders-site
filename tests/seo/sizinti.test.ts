@@ -29,7 +29,7 @@ function ekranKokenliler(klasor: string): string[] {
 
 /** Yalnız ürün sayfalarında ya da ürün eklerinde bulunan izler (canlı örnek, süzme, konu alanları). */
 const URUN_IZLERI =
-  /data-demo|demo-ders|demo-kume|data-suz|data-paylas|takildim|iletisim-konu|cizelge\.asders\.net|\/tr\/(cizelge|rehber)/;
+  /data-demo|demo-ders|demo-kume|data-suz|data-gonder(?!iliyor)|takildim|iletisim-konu|cizelge\.asders\.net|\/tr\/(cizelge|rehber)/;
 
 const izTasiyanlar = (klasor: string): string[] =>
   metinDosyalari(klasor)

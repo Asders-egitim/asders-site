@@ -3,7 +3,7 @@
 // takıldım soruları, uygulamanın verisi ve ağa ne için çıktığı). Sıra: özet (toplanmayanlar), formla ve e-postayla
 // gelenler, ortak bölümler, en sonda "ASDers Çizelge" başlığı altında uygulama. `{eposta}` yapılandırmadan dolar.
 import { cizelge } from "../../../lib/site";
-import { kime, mesajNereye, sayfalar, silme } from "../sayfalar";
+import { gorunumSecimi, kime, mesajNereye, sayfalar, silme } from "../sayfalar";
 import { gelecekEki } from "./surum-sozu";
 
 const ortak = sayfalar.gizlilik;
@@ -14,7 +14,7 @@ export const gizlilik = {
   seoAciklama:
     "Ders programınız bize gelmez; bu site çerez bırakmaz. Form ve e-postayla gelenleri ve ASDers Çizelge’nin ağa ne için çıktığını anlatır.",
   baslik: ortak.baslik,
-  ozet: "Ders programınız bize hiç gelmez. Bu sitede ziyaretinizi saymıyoruz, bilgisayarınıza çerez (küçük bir kayıt dosyası) bırakmıyoruz.",
+  ozet: `Ders programınız bize hiç gelmez. Bu sitede ziyaretinizi saymıyoruz, bilgisayarınıza çerez (küçük bir kayıt dosyası) bırakmıyoruz. ${gorunumSecimi}`,
   bolumler: [
     {
       baslik: "Formu gönderirseniz",

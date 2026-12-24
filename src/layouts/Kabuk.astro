@@ -1,8 +1,11 @@
 ---
 // Ortak kabuk: <head> (yazı ön yüklemesi, simgeler, Seo), atlama bağlantısı, içerik ve tek alt bilgi.
 // ASDers sayfaları (Taban) ve ürün sayfaları (CizelgeTaban) bunu sarar; her sarmal kendi stilini ve üst
-// bilgisini verir. Satır içi script/stil yoktur (CSP).
+// bilgisini verir. Koyu görünüm: erken betik burada, düğme alt bilgide (üst bilgidekini sarmallar koyar).
+// Satır içi script/stil yoktur (CSP).
 import AltBilgi from "@asders/tarz/astro/AltBilgi.astro";
+import TemaDugmesi from "@asders/tarz/astro/TemaDugmesi.astro";
+import temaErken from "@asders/tarz/js/tema-erken.js?url";
 import sansYolu from "@asders/tarz/yazi/ibm-plex-sans-latin-wght-normal.woff2?url";
 import sansTurkceYolu from "@asders/tarz/yazi/ibm-plex-sans-turkce-wght-normal.woff2?url";
 import serifYolu from "@asders/tarz/yazi/ibm-plex-serif-latin-500-normal.woff2?url";
@@ -36,6 +39,10 @@ const fontlar = [serifYolu, serifTurkceYolu, serifKalinYolu, sansYolu, sansTurkc
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f3f6fb" />
+    {/* Kayıtlı "Koyu renk" seçimi stillerden ve boyamadan önce uygulanır (dış dosya; CSP script-src 'self'). */}
+    <script is:inline src={temaErken}></script>
     {fontlar.map((yol) => <link rel="preload" href={yol} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -53,6 +60,7 @@ const fontlar = [serifYolu, serifTurkceYolu, serifKalinYolu, sansYolu, sansTurkc
       telif={`© ${new Date().getFullYear()} ${site.marka}`}
       sutunlar={altBilgiSutunlari(dil, cizelgeAcik)}
     >
+      <TemaDugmesi slot="tema" />
       <Fragment slot="imza">
         {t.altBilgi.imza}<br /><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
         {urun && <span class="imza-satiri">{t.altBilgi.eskiAd}</span>}

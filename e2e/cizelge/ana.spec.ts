@@ -13,7 +13,7 @@ const SORULAR = [
 
 const acan = (page: Page) => page.locator("main").getByRole("link", { name: "Tarayıcıda aç" });
 const gonder = (page: Page) =>
-  page.locator("main").getByRole("link", { name: "Bağlantıyı gönder" });
+  page.locator("main").getByRole("button", { name: "Bağlantıyı kendinize gönderin" });
 const windows = (page: Page) =>
   page.locator("main").getByRole("link", { name: "Windows için indir" });
 const bekliyor = (page: Page) =>
@@ -47,7 +47,7 @@ test.describe("geniş ekran", () => {
     await expect(page.locator("[data-demo] h2")).toBeInViewport({ ratio: 1 });
   });
 
-  test("Windows görünümü: sürüme göre düğme ya da gelecek satırı; Mac ve Bağlantıyı gönder yok", async ({
+  test("Windows görünümü: sürüme göre düğme ya da gelecek satırı; Mac ve gönderme düğmesi yok", async ({
     page,
   }) => {
     await page.goto("/tr/cizelge/");
@@ -210,7 +210,7 @@ for (const [ad, viewport] of [
       await expect(page.locator("[data-demo] h2")).toBeInViewport();
     });
 
-    test("Tarayıcıda aç yerine Bağlantıyı gönder; indirme düğmesi yok", async ({ page }) => {
+    test("Tarayıcıda aç yerine gönderme düğmesi; indirme düğmesi yok", async ({ page }) => {
       await page.goto("/tr/cizelge/");
       await expect(gonder(page)).toHaveCount(4);
       await expect(acan(page)).toHaveCount(0);

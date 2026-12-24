@@ -1,5 +1,5 @@
 ---
-import BaglantiGonder from "../../../components/cizelge/BaglantiGonder.astro";
+import BaglantiGonder from "@asders/tarz/astro/BaglantiGonder.astro";
 import BaskaYollar from "../../../components/cizelge/ic/BaskaYollar.astro";
 import Dene from "../../../components/cizelge/ic/Dene.astro";
 import Icindekiler from "../../../components/cizelge/ic/Icindekiler.astro";
@@ -12,7 +12,7 @@ import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { doldur } from "../../../lib/metin";
-import { type Dil, dilYollari } from "../../../lib/site";
+import { cizelgeGonder, type Dil, dilYollari } from "../../../lib/site";
 import { siradakiSurum, surum, yayinda } from "../../../veri/surum";
 import "../../../styles/cizelge/ic.css";
 
@@ -99,7 +99,7 @@ const bolumler = [
         <section class="as-yigin" id="telefon">
           <h2>{i.telefon.baslik}</h2>
           <p>{i.telefon.metin}</p>
-          <div class="ic-gonder"><BaglantiGonder dil={dil} /></div>
+          <div class="ic-gonder"><BaglantiGonder {...cizelgeGonder} /></div>
           <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
         </section>
 
