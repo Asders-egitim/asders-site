@@ -6,7 +6,7 @@
 }
 
 /* Kâğıt zeminde bağlantı ürün renginde okunur; masanın kuralı burada geçmez. */
-.ozet a:not(.as-dugme) {
+.ana-masa .ozet a:not(.as-dugme) {
   color: var(--as-vurgu-koyu);
 }
 
