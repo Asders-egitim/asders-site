@@ -17,21 +17,22 @@
   cursor: zoom-in;
 }
 
-/* Çerçeve sütunu doldurur: bütün görüntülerin sağ ve sol kenarı aynı hizadadır. Görüntü 1:1 kalır. */
+/* Çerçeve görüntüye oturur (iki yanda beyaz bant yok) ve sola yaslıdır: bütün görüntüler aynı ince çerçevede,
+   aynı sol kenarda. Görüntü 1:1 kalır. */
 .ekran .as-aygit--ekran,
 .ekran .as-aygit--kagit {
-  width: 100%;
+  width: fit-content;
   max-width: 100%;
   margin: 0;
 }
 
-.ekran picture {
-  display: block;
+/* Üç küçük kâğıt kendi sütununu doldurur. */
+.ekran--kucuk .as-aygit--kagit {
+  width: 100%;
 }
 
-/* Küçük pencere görüntüsü: kendi kenarı var, ikinci çerçeve yok. */
-.ekran__yalin picture img {
-  box-shadow: var(--as-kot-2);
+.ekran picture {
+  display: block;
 }
 
 .ekran picture img {

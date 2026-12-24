@@ -27,23 +27,6 @@
   .ana-dokunma .as-gonder {
     max-width: 22rem;
   }
-
-  .ana-kapanis .as-dugmeler {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .ana-kapanis .as-dugmeler > .as-dugme {
-    flex: none;
-    width: 100%;
-    max-width: 22rem;
-  }
-
-  /* Sütunda gönderme düğmesi içeriği kadar daralmasın: öbür düğmeyle aynı genişlik. */
-  .ana-kapanis .ana-dokunma {
-    flex: none;
-    align-self: stretch;
-  }
 }
 
 /* Ana sayfanın üst bilgisinde dokunmatikte düğme yoktur: gönderme kutusu ilk ekranda durur. */
@@ -56,7 +39,7 @@
 /* ------------------------------------------------ ilk ekran */
 /* İki sınıflı seçici: paketin geniş ekrandaki .as-bolum boşluğunu geçer. */
 .as-bolum.ana-masa {
-  padding-block: var(--as-bosluk-3) 0;
+  padding-block: var(--as-bosluk-5) 0;
 }
 
 /* Başlık bloğu ve sahne aynı kapta, aynı sol kenardadır (sahne.css). */
@@ -72,7 +55,7 @@
 }
 
 .ana-ilk .as-giris {
-  max-width: 46rem;
+  max-width: 40rem;
   line-height: 1.4;
 }
 
@@ -82,6 +65,11 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--as-bosluk-2);
+}
+
+/* h1'in altı 16 px. */
+.ana-ilk-soz {
+  gap: var(--as-bosluk-4);
 }
 
 .ana-ilk-eylem p {

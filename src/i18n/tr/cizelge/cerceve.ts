@@ -10,6 +10,11 @@ export const cerceve = {
     linuxIndir: "Linux için indir",
     bizeYazin: "Bize yazın",
   },
+  /** Ürün sayfalarının kapanışındaki tek cümle. */
+  kapanis: {
+    dene: "Kendi sınıflarınızla deneyin",
+    lisans: "Yazmadan önce tarayıcıda deneyebilirsiniz",
+  },
   /** Rehber listesinin yalnız ekran okuyucuya görünen bölüm başlığı. */
   rehberListesi: "Yazılar",
   /** Rehber yazılarının sonundaki ortak çağrı (components/RehberSonu.astro). */

@@ -84,7 +84,6 @@ export const yardim = {
     "ASDers Çizelge kurumunuza uyar mı, ilk adımlar, yedek alma, kaybolan programı bulma, sığmayan dersler, yazdırma ve lisans: sorular ve kısa yanıtlar.",
   baslik: "Yardım",
   giris: "Aradığınız başlığa basın. Sorunuzun yanıtı burada yoksa bize yazın.",
-  icindekiler: "Yardım başlıkları",
   don: "Konulara dön",
   suz: {
     etiket: "Sorularda arayın",

@@ -10,7 +10,6 @@ export const rehber = {
   /** Yapısal veride yazar adları; `yazar` satırındaki iki kişi. */
   yazarlar: ["Adem Semiz", "Alparslan Semiz"],
   listeyeDon: "Bütün yazılar",
-  icindekiler: "Bu yazının bölümleri",
   obur: "Öbür yazılar",
   akis: "Yeni yazıları RSS ile izleyin",
 };

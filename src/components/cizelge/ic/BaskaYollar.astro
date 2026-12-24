@@ -3,6 +3,7 @@
 import { ceviri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
 import { dosya, yayinda } from "../../../veri/surum";
+import Not from "../../Not.astro";
 import IndirmeSatiri from "../IndirmeSatiri.astro";
 
 interface Props {
@@ -29,7 +30,7 @@ const yayimda = yayinda();
       <summary><h3>{i.tekDosya.baslik}</h3></summary>
       <div class="as-yigin" id="tek-dosya">
         <p>{i.tekDosya.metin}</p>
-        <p class="as-not as-not--uyari">{i.tekDosya.uyari}</p>
+        <Not uyari>{i.tekDosya.uyari}</Not>
         <IndirmeSatiri dil={dil} dosya={dosya("tek-dosya")} dugme={i.tekDosya.dugme} />
       </div>
     </details>

@@ -1,14 +1,15 @@
 ---
 import BaglantiGonder from "@asders/tarz/astro/BaglantiGonder.astro";
+import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
 import BaskaYollar from "../../../components/cizelge/ic/BaskaYollar.astro";
 import Dene from "../../../components/cizelge/ic/Dene.astro";
-import Icindekiler from "../../../components/cizelge/ic/Icindekiler.astro";
 import KapaliKurulum from "../../../components/cizelge/ic/KapaliKurulum.astro";
 import Kodlu from "../../../components/cizelge/ic/Kodlu.astro";
-import SonCagri from "../../../components/cizelge/ic/SonCagri.astro";
 import Tablo from "../../../components/cizelge/ic/Tablo.astro";
 import WindowsKurma from "../../../components/cizelge/ic/WindowsKurma.astro";
-import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
+import Kapanis from "../../../components/cizelge/Kapanis.astro";
+import Not from "../../../components/Not.astro";
+import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { doldur } from "../../../lib/metin";
@@ -38,43 +39,48 @@ const bolumler = [
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/indir/" baslik={i.seoBaslik} aciklama={i.seoAciklama}>
   <SayfaBasi baslik={i.baslik} giris={i.giris}>
-    {!yayimda && <p class="as-not ic-bekliyor">{sirada(i.bekliyor)}</p>}
-    <p class="ic-cihaz" data-cihaz="mac" hidden>{i.cihaz.mac}</p>
-    <p class="ic-cihaz" data-cihaz="telefon" hidden>{i.cihaz.telefon}</p>
-    <div class="ic-yollar">
-      <div class="as-yigin">
-        <h2>
-          <span class="ic-yalniz-fare">{i.yollar.tarayici.baslik}</span>
-          <span class="ic-yalniz-dokunma">{i.yollar.tarayici.baslikDokunma}</span>
-        </h2>
-        <p>{i.yollar.tarayici.metin}</p>
-        <Dene dil={dil} />
+    <Fragment slot="yan">
+      {!yayimda && <Not class="ic-bekliyor">{sirada(i.bekliyor)}</Not>}
+      <p class="ic-cihaz" data-cihaz="mac" hidden>{i.cihaz.mac}</p>
+      <p class="ic-cihaz" data-cihaz="telefon" hidden>{i.cihaz.telefon}</p>
+    </Fragment>
+    <Fragment slot="alt">
+      <div class="ic-yollar">
+        <div class="as-yigin as-hat">
+          <h2>
+            <span class="ic-yalniz-fare">{i.yollar.tarayici.baslik}</span>
+            <span class="ic-yalniz-dokunma">{i.yollar.tarayici.baslikDokunma}</span>
+          </h2>
+          <p>{i.yollar.tarayici.metin}</p>
+          <Dene dil={dil} />
+          <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#baslangic`}>{i.yollar.tarayici.ilkKez}</a></p>
+        </div>
+        <div class="as-yigin as-hat" data-cihaz="windows linux">
+          <h2>{i.yollar.kurulum.baslik}</h2>
+          <p>{i.yollar.kurulum.metin}</p>
+          {
+            yayimda ? (
+              <p><a class="as-dugme as-dugme--buyuk" href="#windows">{e.windowsIndir}</a></p>
+            ) : (
+              <p><a class="as-baglanti--tek" href="#windows">{sirada(i.yollar.kurulum.bekliyor)}</a></p>
+            )
+          }
+        </div>
       </div>
-      <div class="as-yigin" data-cihaz="windows linux">
-        <h2>{i.yollar.kurulum.baslik}</h2>
-        <p>{i.yollar.kurulum.metin}</p>
-        {
-          yayimda ? (
-            <p><a class="as-dugme as-dugme--buyuk" href="#windows">{e.windowsIndir}</a></p>
-          ) : (
-            <p><a class="as-baglanti--tek" href="#windows">{sirada(i.yollar.kurulum.bekliyor)}</a></p>
-          )
-        }
-      </div>
-    </div>
-    <nav class="ic-atla" id="atla" aria-label={i.atla.etiket}>
-      <ul>{i.atla.baglar.map((b) => (<li><a href={b.yol}>{b.ad}</a></li>))}</ul>
-    </nav>
+      <nav class="ic-atla" id="atla" aria-label={i.atla.etiket}>
+        <ul>{i.atla.baglar.map((b) => (<li><a href={b.yol}>{b.ad}</a></li>))}</ul>
+      </nav>
+    </Fragment>
   </SayfaBasi>
   <div class="as-akis">
     <div class="as-sayfa as-yanli">
-      <Icindekiler kimlik="icindekiler" ad={i.icindekiler} baglar={bolumler} yalnizGenis />
+      <Icindekiler kimlik="icindekiler" baglar={bolumler} class="ic-yalniz-genis" />
       <div class="ic-yanli__metin ic-indir">
         <section class="as-yigin" id="hangisi">
           <h2>{i.hangisi.baslik}</h2>
           <p>{i.hangisi.giris}</p>
           <Tablo ad={i.hangisi.baslik} sutunlar={i.hangisi.sutunlar} satirlar={i.hangisi.satirlar} />
-          <p class="as-not">{i.hangisi.not}</p>
+          <Not>{i.hangisi.not}</Not>
           <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
         </section>
 
@@ -114,7 +120,7 @@ const bolumler = [
         <section class="as-yigin" id="yedek">
           <h2>{i.yedek.baslik}</h2>
           <Tablo ad={i.yedek.baslik} sutunlar={i.yedek.sutunlar} satirlar={i.yedek.satirlar} />
-          <p class="as-not as-not--uyari">{i.yedek.uyari}</p>
+          <Not uyari>{i.yedek.uyari}</Not>
           <p>{i.yedek.telefonUyarisi}</p>
           <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#kayip-program`}>{i.yedek.baglanti}</a></p>
           <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#atla">{i.atla.don}</a></p>
@@ -149,12 +155,7 @@ const bolumler = [
       </div>
     </div>
   </div>
-  <SonCagri
-    dil={dil}
-    baslik={yayimda ? i.son.baslikYayinda : i.son.baslik}
-    baglanti={{ ad: i.son.baglanti, yol: "cizelge/yardim/#baslangic" }}
-    sureNotu={false}
-  />
+  <Kapanis dil={dil} soz={yayimda ? i.son.baslikYayinda : i.son.baslik} />
 </CizelgeTaban>
 
 <script>

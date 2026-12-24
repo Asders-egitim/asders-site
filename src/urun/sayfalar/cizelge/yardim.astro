@@ -1,11 +1,12 @@
 ---
+import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
 import EkranGoruntusu from "../../../components/cizelge/EkranGoruntusu.astro";
 import Dene from "../../../components/cizelge/ic/Dene.astro";
-import Icindekiler from "../../../components/cizelge/ic/Icindekiler.astro";
 import Madde from "../../../components/cizelge/ic/Madde.astro";
 import { sssSemasi } from "../../../components/cizelge/ic/yapisal";
-import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
+import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import SoruListesi from "../../../components/cizelge/SoruListesi.astro";
+import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import { yardimSorulari } from "../../../i18n/tr/cizelge/yardim";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
@@ -28,7 +29,7 @@ const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.
   </SayfaBasi>
   <div class="as-akis">
     <div class="as-sayfa as-yanli">
-      <Icindekiler kimlik="konular" ad={y.icindekiler} baglar={baglar} />
+      <Icindekiler kimlik="konular" baglar={baglar} />
       <div class="ic-yanli__metin ic-yardim">
         <section class="as-yigin" id={y.kilavuz.kimlik} data-bolum>
           <h2>{y.kilavuz.baslik}</h2>
@@ -78,6 +79,7 @@ const baglar = [y.kilavuz, ...y.bolumler, y.olmuyorsa].map((b) => ({ yol: `#${b.
       </div>
     </div>
   </div>
+  <Kapanis dil={dil} soz={t.kapanis.dene} />
 </CizelgeTaban>
 
 <script>

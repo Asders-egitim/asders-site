@@ -56,8 +56,8 @@ const veri = jsonLd({
   <Excel dil={dil} />
   <Sinirlar dil={dil} />
   <VeriLisans dil={dil} />
-  <Sorular dil={dil} />
-  <Kapanis dil={dil} baslik={a.kapanis.baslik}>
+  <Sorular dil={dil}>
     <Kurucu dil={dil} />
-  </Kapanis>
+  </Sorular>
+  <Kapanis dil={dil} soz={a.kapanis.baslik} />
 </CizelgeTaban>

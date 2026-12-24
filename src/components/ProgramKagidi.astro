@@ -4,6 +4,7 @@
 // kısalır, öğretmen adları tablonun altındaki listeye iner; tam adlar ekran okuyucuya gizli metin olarak kalır.
 import { ceviri } from "../i18n";
 import type { Dil } from "../lib/site";
+import Not from "./Not.astro";
 
 interface Props {
   dil: Dil;
@@ -49,7 +50,7 @@ const ders = (kimlik: string) => t.dersler[kimlik as keyof typeof t.dersler];
       </li>
     ))}
   </ul>
-  <p class="as-not">{t.kural}</p>
+  <Not>{t.kural}</Not>
 </div>
 
 <style>

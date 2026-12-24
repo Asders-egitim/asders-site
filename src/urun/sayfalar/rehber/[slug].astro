@@ -1,11 +1,11 @@
 ---
 import { getImage } from "astro:assets";
 import { getCollection, render } from "astro:content";
+import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
 import ogGorsel from "../../../assets/og.png";
-import Icindekiler from "../../../components/cizelge/ic/Icindekiler.astro";
 import { yaziSemasi } from "../../../components/cizelge/ic/yapisal";
-import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
 import RehberSonu from "../../../components/RehberSonu.astro";
+import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import Taban from "../../../layouts/Taban.astro";
 import { gunAdi } from "../../../lib/metin";
@@ -65,23 +65,21 @@ const ld = {
 <Taban dil={dil} yol={`rehber/${slug}/`} diller={diller} baslik={baslik} aciklama={aciklama} jsonLdVeri={ld}>
   <link slot="head" rel="alternate" type="application/rss+xml" title={`${site.marka} ${r.baslik}`} href={`/${dil}/rss.xml`} />
   <article>
-    <div class="ic-makale-basi">
-      <SayfaBasi baslik={h1}>
-        <p class="as-soluk">
-          {r.yazar}<br />
-          <time datetime={tarih.toISOString().slice(0, 10)}>{gunAdi(tarih)}</time>
-        </p>
-        <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
-      </SayfaBasi>
-    </div>
+    <SayfaBasi baslik={h1}>
+      <p class="as-soluk">
+        {r.yazar}<br />
+        <time datetime={tarih.toISOString().slice(0, 10)}>{gunAdi(tarih)}</time>
+      </p>
+      <p><a class="as-baglanti--tek" href={`/${dil}/rehber/`}>{r.listeyeDon}</a></p>
+    </SayfaBasi>
     <div class="as-akis">
       <div class="as-sayfa ic-makale">
-        <Icindekiler kimlik="icindekiler" ad={r.icindekiler} baglar={bolumler} />
+        <Icindekiler kimlik="icindekiler" baglar={bolumler} />
         <div class="ic-makale__metin">
           <div class="ic-yazi">
             <div class="ic-yazi__giris" set:html={parca.giris} />
             <div class="ic-yazi__bolumler">
-              {parca.bolumler.map((b) => (<div class="ic-yazi__bolum" data-kutu set:html={b} />))}
+              {parca.bolumler.map((b) => (<div class="ic-yazi__bolum" set:html={b} />))}
             </div>
             <Fragment set:html={parca.kutu} />
           </div>
@@ -93,7 +91,7 @@ const ld = {
             <ul class="ic-obur">
               {
                 oburYazilar.map((y) => (
-                  <li class="as-kagit as-kagit--duz">
+                  <li class="as-kagit kart-tam">
                     <a href={y.adres}>{y.h1}</a>
                     <p>{y.aciklama}</p>
                   </li>

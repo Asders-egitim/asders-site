@@ -1,0 +1,32 @@
+---
+// Dolu iletişim yolları (site.config.json), her biri tek başına duran ve sözünün solunda simgesi olan bağlantı.
+// Dolu alan yoksa hiçbir şey basılmaz.
+import Simge from "@asders/tarz/astro/Simge.astro";
+import { iletisimYollari } from "@asders/tarz/form/kanallar";
+import { ceviri } from "../i18n";
+import { type Dil, site } from "../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const yollar = iletisimYollari(site.iletisim, site.alanAdi, ceviri(dil).iletisim);
+const simge = { eposta: "posta", telefon: "telefon", whatsapp: "telefon" } as const;
+---
+{
+  yollar.length > 0 && (
+    <ul class="as-yigin as-yigin--dar as-kanallar">
+      {yollar.map((y) => (
+        <li>
+          <a class="as-baglanti--tek yol" href={y.href}>
+            <Simge ad={simge[y.tur]} />
+            <span>
+              {y.etiket}: {y.deger}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

@@ -34,7 +34,7 @@ const iletisim = `/${dil}/iletisim/`;
           </Fragment>
         )}
       </div>
-      <p class="ilk__kapsam">{cizelge.kapsam}</p>
+      <p class="ilk__kapsam as-hat">{cizelge.kapsam}</p>
     </div>
     {cizelgeAcik ? (
       <AnaUclu dil={dil} />
@@ -68,12 +68,7 @@ const iletisim = `/${dil}/iletisim/`;
 
   .as-giris,
   .ilk__kapsam {
-    max-width: 46rem;
-  }
-
-  .ilk__kapsam {
-    padding-top: var(--as-bosluk-4);
-    border-top: 1px solid var(--as-cizgi-koyu);
+    max-width: 40rem;
   }
 
   .ilk__ic :global(.ilk__ornek) {
@@ -98,14 +93,10 @@ const iletisim = `/${dil}/iletisim/`;
       --as-yigin-boslugu: var(--as-bosluk-6);
     }
 
-    .as-giris {
-      max-width: 52rem;
-      font-size: 1.5rem;
-    }
-
+    .as-giris,
     .ilk__kapsam {
-      max-width: 52rem;
-      font-size: var(--as-boy-4);
+      font-size: var(--as-boy-5);
+      line-height: var(--as-satir-siki);
     }
   }
 

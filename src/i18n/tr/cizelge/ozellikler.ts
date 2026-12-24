@@ -12,12 +12,7 @@ export const ozellikler = {
   baslik: "Özellikler",
   giris:
     "Tırnak içindekiler, ASDers Çizelge’de göreceğiniz düğmelerin ve sekmelerin (ekranın üstündeki bölüm başlıklarının) adlarıdır.",
-  icindekiler: "Bu sayfadaki bölümler",
   yapmaz: "ASDers Çizelge neyi yapmaz?",
   don: "İçindekilere dön",
   bolumler,
-  kapanis: {
-    baslik: "Kendi sınıflarınızla deneyin",
-    ikinci: "ASDers Çizelge neyi yapmaz?",
-  },
 };

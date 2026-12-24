@@ -1,10 +1,10 @@
 ---
 // Yapılandırmadaki dolu iletişim alanları. Hiçbiri dolu değilse sayfa boş kalmasın diye yardım ve rehber
 // bağlantıları gösterilir.
-import Kanallar from "@asders/tarz/astro/Kanallar.astro";
 import { iletisimYollari } from "@asders/tarz/form/kanallar";
 import { ceviri } from "../../i18n";
 import { type Dil, site } from "../../lib/site";
+import Yollar from "../Yollar.astro";
 
 interface Props {
   dil: Dil;
@@ -15,7 +15,7 @@ const ortak = ceviri(dil);
 const t = ortak.cizelge;
 const yollar = iletisimYollari(site.iletisim, site.alanAdi, ortak.iletisim);
 ---
-<Kanallar yollar={yollar} />
+<Yollar dil={dil} />
 {
   yollar.length === 0 && (
     <div class="as-dugmeler">

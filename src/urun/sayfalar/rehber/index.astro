@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import Taban from "../../../layouts/Taban.astro";
 import { gunAdi } from "../../../lib/metin";
@@ -16,25 +17,19 @@ const yazilar = (await getCollection("blog"))
 ---
 <Taban dil={dil} yol="rehber/" baslik={r.seoBaslik} aciklama={r.seoAciklama}>
   <link slot="head" rel="alternate" type="application/rss+xml" title={`${site.marka} ${r.baslik}`} href={`/${dil}/rss.xml`} />
-  <div class="as-sayfa-basi">
-    <div class="as-sayfa sayfa-ustu">
-      <div class="as-yigin">
-        <h1>{r.baslik}</h1>
-        <p class="as-giris">{r.giris}</p>
-      </div>
-      <div class="as-kagit">
-        <p>{r.yazar}</p>
-        <p><a class="as-baglanti--tek" href={`/${dil}/rss.xml`}>{r.akis}</a></p>
-      </div>
+  <SayfaBasi baslik={r.baslik} giris={r.giris}>
+    <div class="as-kagit" slot="yan">
+      <p>{r.yazar}</p>
+      <p><a class="as-baglanti--tek" href={`/${dil}/rss.xml`}>{r.akis}</a></p>
     </div>
-  </div>
+  </SayfaBasi>
   <section class="as-bolum ustsuz">
     <div class="as-sayfa">
       <h2 class="as-gorunmez">{ceviri(dil).cizelge.rehberListesi}</h2>
       <ul class="kartlar yazilar">
         {
           yazilar.map((y) => (
-            <li class="as-kagit as-kagit--duz as-yigin">
+            <li class="as-kagit as-yigin kart-tam">
               <h3 class="kart-basligi"><a href={y.adres}>{y.h1}</a></h3>
               <p>{y.aciklama}</p>
               <p class="as-kucuk as-soluk">
@@ -47,10 +42,3 @@ const yazilar = (await getCollection("blog"))
     </div>
   </section>
 </Taban>
-
-<style>
-  .yazilar h3 a {
-    display: block;
-    min-height: 2.75rem;
-  }
-</style>

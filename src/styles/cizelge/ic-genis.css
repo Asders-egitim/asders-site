@@ -1,47 +1,6 @@
-/* Bilgi sayfaları geniş ekranda (1536 px ve üstü, `body.genis`): sağ yarı boş kalmaz. Başlık ile giriş yan
-   yana, içindekiler üstte yatay, bölümler sütunlara. Sütun 35,5rem'den dar olmaz: ekran görüntüleri 1:1 kalır. */
+/* Bilgi sayfaları geniş ekranda (1536 px ve üstü, `body.genis`): sağ yarı boş kalmaz. İçindekiler üstte, bölümler
+   sütunlara; satır uzatılmaz, sütun sayısı artar. Sütun 35rem'den dar olmaz: ekran görüntüleri okunur kalır. */
 @media (min-width: 96rem) {
-  /* ---------------------------------------------- sayfa başı ve kapanış: başlık, söz, eylem yan yana */
-  body.genis .as-sayfa-basi > .as-sayfa,
-  body.genis main > .as-bolum--masa > .as-sayfa {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr);
-    align-items: start;
-    column-gap: var(--as-bosluk-7);
-  }
-
-  body.genis .as-sayfa-basi > .as-sayfa > *,
-  body.genis main > .as-bolum--masa > .as-sayfa > * {
-    grid-column: 3;
-    max-width: none;
-    margin: 0;
-  }
-
-  body.genis .as-sayfa-basi > .as-sayfa > h1,
-  body.genis main > .as-bolum--masa > .as-sayfa > h2 {
-    grid-area: 1 / 1 / span 3 / 2;
-  }
-
-  body.genis .as-sayfa-basi > .as-sayfa > .as-giris,
-  body.genis main > .as-bolum--masa > .as-sayfa > .ic-dene {
-    grid-column: 2;
-  }
-
-  body.genis .as-sayfa-basi > .as-sayfa > :is(.ic-yollar, .ic-atla) {
-    grid-column: 1 / -1;
-  }
-
-  body.genis .as-sayfa-basi p {
-    max-width: none;
-  }
-
-  /* Kapanış bandında düğme ile cümleleri yan yana: bant alçalır. */
-  body.genis main > .as-bolum.as-bolum--masa .ic-dene {
-    flex-flow: row wrap;
-    align-items: center;
-    column-gap: var(--as-bosluk-5);
-  }
-
   body.genis .ic-yollar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -70,10 +29,6 @@
     columns: 22rem;
   }
 
-  body.genis .ic-yanli__metin :is(p, li) {
-    max-width: none;
-  }
-
   /* Izgaradaki bölümler aynı hizadan başlar: tek sütunun "bölüm + bölüm" boşluğu yerine üst çizgi. */
   body.genis .as-akis .ic-yanli__metin > section:nth-child(n) {
     min-width: 0;
@@ -86,18 +41,10 @@
     display: none;
   }
 
-  /* Yan yana duran kısa bölümler kart olur (Lisans, Yenilikler). */
-  body.genis .as-akis .ic-yanli__metin [data-kutu]:nth-child(n) {
-    padding: var(--as-bosluk-5);
-    border: 1px solid var(--as-cizgi);
-    border-radius: var(--as-kose-lg);
-    box-shadow: var(--as-kot-1);
-  }
-
   /* ---------------------------------------------- Özellikler: her bölüm kendi içinde sütunlu */
   body.genis .as-akis .ic-ozellikler > section {
     display: block;
-    columns: 35.5rem;
+    columns: 35rem;
     column-gap: var(--as-bosluk-6);
   }
 
@@ -143,8 +90,8 @@
 
   body.genis .as-akis .ic-indir > :is(#hangisi, #windows, #yedek) {
     display: block;
-    columns: 35.5rem;
-    column-gap: var(--as-bosluk-7);
+    columns: 35rem;
+    column-gap: var(--as-bosluk-6);
   }
 
   body.genis .ic-indir > :is(#hangisi, #windows, #yedek) > * {
@@ -181,19 +128,10 @@
     break-inside: avoid;
   }
 
-  /* Son satır tek sıradır: güncelleme bağlantısı, "Tarayıcıda aç" ve iki cümlesi yan yana. */
-  body.genis .as-akis .ic-yenilikler > section:last-child,
-  body.genis .ic-yenilikler > section:last-child .ic-dene {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: var(--as-bosluk-7);
-  }
-
   /* ---------------------------------------------- Lisans: kısa bölümler üç sütunda akar, form en altta */
   body.genis .ic-lisans {
-    columns: 35.5rem;
-    column-gap: var(--as-bosluk-7);
+    columns: 35rem;
+    column-gap: var(--as-bosluk-6);
   }
 
   body.genis .as-akis .ic-lisans > section:nth-child(n) {
@@ -241,8 +179,8 @@
 
   /* ---------------------------------------------- Yardım: adımlar sütunlu, sorular üç sıra */
   body.genis .ic-yardim .ic-adimlar {
-    columns: 35.5rem;
-    column-gap: var(--as-bosluk-7);
+    columns: 35rem;
+    column-gap: var(--as-bosluk-6);
   }
 
   body.genis .ic-yardim .ic-adimlar > li {
@@ -260,8 +198,8 @@
 
   body.genis .ic-yardim > #olmuyorsa {
     display: block;
-    columns: 35.5rem;
-    column-gap: var(--as-bosluk-7);
+    columns: 35rem;
+    column-gap: var(--as-bosluk-6);
   }
 
   body.genis .as-akis .ic-yardim > #olmuyorsa > h2 {

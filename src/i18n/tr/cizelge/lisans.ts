@@ -9,7 +9,6 @@ export const lisans = {
   giris:
     "ASDers Çizelge’nin lisansı ücretlidir ve bir yıllıktır. Fiyatı şimdilik sitede belirtmiyoruz. Bize yazın, söyleyelim. Önce 7 gün deneyebilirsiniz.",
   yazinDugme: "Lisans için yazın",
-  icindekiler: "Bu sayfadaki bölümler",
   deneme: {
     baslik: "7 gün nasıl işler?",
     metin:

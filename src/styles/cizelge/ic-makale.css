@@ -37,7 +37,6 @@
 }
 
 .ic-obur > li {
-  max-width: none;
   margin: 0;
 }
 
@@ -78,56 +77,38 @@
 }
 
 @media (min-width: 96rem) {
-  body.genis .ic-makale-basi .as-sayfa-basi > .as-sayfa {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 20rem;
-    align-items: start;
-    column-gap: var(--as-bosluk-7);
-  }
-
-  body.genis .ic-makale-basi .as-sayfa-basi > .as-sayfa > * {
-    grid-column: 2;
-    max-width: none;
-    margin: 0;
-  }
-
-  body.genis .ic-makale-basi .as-sayfa-basi > .as-sayfa > h1 {
-    grid-area: 1 / 1 / span 2 / 2;
-  }
-
   body.genis .ic-makale {
     grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+
+  body.genis .ic-makale .ic-yazi__giris > * {
+    margin-block: 0 var(--as-bosluk-4);
   }
 
   body.genis .as-akis .as-sayfa.ic-makale > * {
     max-width: none;
   }
 
-  /* Adımlar yan yana kart: her adım bütün okunur, son sıradaki kartlar satırı doldurur. */
+  /* Giriş iki sütun akar. */
+  body.genis .ic-makale .ic-yazi__giris {
+    columns: 30rem 2;
+    column-gap: var(--as-bosluk-7);
+  }
+
+  /* Adımlar yan yana: her biri ince çizgiyle ayrılır (kutu yok), son sıradakiler satırı doldurur. */
   body.genis .ic-makale .ic-yazi__bolumler {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--as-bosluk-5);
+    gap: var(--as-bosluk-6) var(--as-bosluk-7);
   }
 
   body.genis .ic-makale .ic-yazi__bolum {
     flex: 1 1 27rem;
     min-width: 0;
-    padding: var(--as-bosluk-5);
-    border: 1px solid var(--as-cizgi);
-    border-radius: var(--as-kose-lg);
-    box-shadow: var(--as-kot-1);
+    padding-top: var(--as-bosluk-6);
+    border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
   }
 
-  body.genis .as-akis .ic-makale .ic-yazi__bolum > h2 {
-    margin-block: 0 var(--as-bosluk-4);
-  }
-
-  body.genis .ic-makale :is(.ic-yazi, .ic-kutu) :is(p, li) {
-    max-width: none;
-  }
-
-  body.genis .ic-makale .ic-yazi__giris > ul,
   body.genis .ic-makale .ic-kutu {
     columns: 30rem 2;
     column-gap: var(--as-bosluk-7);

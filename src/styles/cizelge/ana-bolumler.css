@@ -1,28 +1,9 @@
 /* Ürün ana sayfasında sahnenin altındaki bölümler. Başlıklar aynı sol kenardan başlar; geniş ekranda söz ve
-   görsel, başlık ve metin yan yanadır. Bölüm arası tek ritim: geniş ekranda 64, dar ekranda 40 px. */
-
-.as-bolum.ana-bolum,
-.as-bolum.ana-kapanis {
-  padding-block: var(--as-bosluk-6);
-}
-
-@media (max-width: 39.99rem) {
-  .as-bolum.ana-bolum,
-  .as-bolum.ana-kapanis {
-    padding-block: 1.25rem;
-  }
-}
+   görsel, başlık ve metin yan yanadır. Bölüm arası sitenin tek ritmidir (styles/genel.css). */
 
 /* Okuma ölçüsü: satır 80 harfi geçmez. */
-.ana-bolum :is(p, li, dd),
-.ana-kapanis p {
+.ana-bolum :is(p, li, dd) {
   max-width: 36rem;
-}
-
-/* Başlık kendi metnine yakın durur. */
-.ana-bolum .as-yigin > h2:first-child:not(:last-child),
-.ana-kapanis .as-yigin > h2:first-child:not(:last-child) {
-  margin-bottom: 0;
 }
 
 /* İki sütun: solda başlık (ya da bir konu), sağda metni (ya da öbür konu). */
@@ -89,7 +70,7 @@
 }
 
 .ana-cikti > h3 {
-  font-size: var(--as-boy-4);
+  margin: 0;
 }
 
 .ana-cikti > p {
@@ -130,17 +111,14 @@
 
 /* Dar ekranda alt alta duran düğmeler aynı genişliktedir. */
 @media (max-width: 39.99rem) {
-  .ana-eylem,
-  .ana-kapanis .as-dugmeler {
+  .ana-eylem {
     flex-direction: column;
     align-items: stretch;
     max-width: 22rem;
   }
 
   .ana-eylem > .as-dugme,
-  .ana-kapanis .as-dugmeler > .as-dugme,
-  .ana-eylem > .ana-fare > .as-dugme,
-  .ana-kapanis .as-dugmeler > .ana-fare > .as-dugme {
+  .ana-eylem > .ana-fare > .as-dugme {
     flex: none;
     width: 100%;
   }
@@ -164,13 +142,23 @@
   }
 }
 
-.ana-liste--sik li {
-  margin-bottom: var(--as-bosluk-1);
-  line-height: var(--as-satir-siki);
+/* En çok sorulanlar ve kurucu notu: tek bölüm; geniş ekranda yan yana. */
+.ana-sorular-kap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--as-bosluk-5) var(--as-bosluk-7);
 }
 
-.ana-bolum h3 {
-  font-size: var(--as-boy-4);
+@media (min-width: 60rem) {
+  .ana-sorular-kap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .ana-sorular-kap > .ana-kurucu {
+    grid-area: 1 / 2 / span 2;
+  }
 }
 
 /* Deneme ve lisans koşulları: üç kısa madde. */

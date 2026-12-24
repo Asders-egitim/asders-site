@@ -1,7 +1,8 @@
 ---
 // Ana sayfanın kapanışı (masa): çağrı, e-posta ve yazılanların nereye gittiği.
 import { ceviri } from "../../i18n";
-import { type Dil, eposta } from "../../lib/site";
+import type { Dil } from "../../lib/site";
+import Yollar from "../Yollar.astro";
 
 interface Props {
   dil: Dil;
@@ -21,7 +22,7 @@ const t = ceviri(dil).ana.yaz;
     </div>
     <div class="as-kagit as-yigin">
       <h3>{t.eposta}</h3>
-      <p><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></p>
+      <Yollar dil={dil} />
       <p>{t.formSozu}</p>
     </div>
     <div class="as-kagit as-yigin">
@@ -38,10 +39,6 @@ const t = ceviri(dil).ana.yaz;
     grid-template-columns: minmax(0, 1fr);
     align-items: stretch;
     gap: var(--as-bosluk-6) var(--as-bosluk-7);
-  }
-
-  h3 {
-    font-size: var(--as-boy-4);
   }
 
   p {

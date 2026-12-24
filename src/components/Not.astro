@@ -1,0 +1,16 @@
+---
+// Not kutusu (paketin `as-not`ı): atlanmaması gereken tek cümle, başında simgesiyle. Sitedeki bütün not
+// kutuları buradan basılır; anlamı söz taşır, simge yalnız yerini buldurur.
+import Simge from "@asders/tarz/astro/Simge.astro";
+
+interface Props {
+  uyari?: boolean;
+  class?: string;
+}
+
+const { uyari = false, class: sinif } = Astro.props;
+---
+<p class:list={["as-not", "as-simgeli", { "as-not--uyari": uyari }, sinif]}>
+  <Simge ad="bilgi" />
+  <span><slot /></span>
+</p>

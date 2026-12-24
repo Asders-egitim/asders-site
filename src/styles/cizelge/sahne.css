@@ -15,7 +15,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--as-bosluk-3) var(--as-bosluk-5);
-  margin-block-start: var(--as-bosluk-3);
+  margin-block-start: var(--as-bosluk-5);
   scroll-margin-block-start: var(--as-bosluk-3);
 }
 
@@ -30,7 +30,6 @@
 }
 
 .sahne-davet {
-  max-width: none;
   margin: 0;
   font-weight: 600;
   line-height: var(--as-satir-siki);
@@ -47,7 +46,7 @@
 
 .sahne-alt > p {
   flex: 1 1 18rem;
-  max-width: 46rem;
+  max-width: 40rem;
   margin: 0;
 }
 
@@ -58,7 +57,7 @@
 }
 
 .sahne-notlar :is(h3, p, li) {
-  max-width: 52rem;
+  max-width: 40rem;
   margin: 0;
 }
 
@@ -72,24 +71,23 @@
   font-size: var(--as-boy-3);
 }
 
+/* "Uyulan üç kural": düğmeye benzemeyen, çerçevesiz, başında ✓ olan liste. */
 .sahne-kurallar {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: var(--as-bosluk-2);
   padding: 0;
   list-style: none;
 }
 
 .sahne-kurallar li {
-  padding: var(--as-bosluk-1) var(--as-bosluk-3);
-  border: 1px solid var(--as-cizgi-koyu);
+  margin-inline: calc(-1 * var(--as-bosluk-2));
+  padding-inline: var(--as-bosluk-2);
   border-radius: var(--as-kose-md);
-  background: var(--as-kagit);
 }
 
-/* Ret anında çiğnenecek kural: kalın kenar ve zemin (yalnız renk değil). */
+/* Ret anında çiğnenecek kural: zemin, kenar ve kalın yazı (yalnız renk değil). */
 .sahne-kurallar li[data-etkin] {
-  border-color: var(--as-engel);
   outline: 2px solid var(--as-engel);
   background: var(--as-engel-zemin);
   color: var(--as-engel-murekkep);

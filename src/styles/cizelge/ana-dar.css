@@ -60,18 +60,13 @@
     gap: var(--as-bosluk-1);
   }
 
-  .sahne-kurallar li {
-    padding: 0 var(--as-bosluk-2);
-  }
-
   .sahne .sahne-telefon-baslik {
     gap: var(--as-bosluk-1);
   }
 
   /* Dar sütunda satır arası biraz sıkı: sayfa kısalır, yazı boyu aynıdır. */
   .ana-masa :is(.ozet p, .sahne-notlar li, .sahne-alt p, .sahne-telefon-soz),
-  .ana-bolum :is(p, li, dd),
-  .ana-kapanis p {
+  .ana-bolum :is(p, li, dd) {
     line-height: 1.35;
   }
 

@@ -1,9 +1,13 @@
 ---
 // Lisans: başta iki düğme, sonra tek kâğıt akışı. #yaz başlığın altında tek cümle ve hemen form; "Yazınca ne
 // olur" formun altında. Fiyat yazılmaz.
+
+import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
 import TarayicidaAc from "../../../components/cizelge/ana/TarayicidaAc.astro";
-import Icindekiler from "../../../components/cizelge/ic/Icindekiler.astro";
+import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import LisansFormu from "../../../components/cizelge/LisansFormu.astro";
+import Not from "../../../components/Not.astro";
+import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { type Dil, dilYollari } from "../../../lib/site";
@@ -25,28 +29,24 @@ const baglar = [
 ].map(([kimlik, ad]) => ({ yol: `#${kimlik}`, ad: ad as string }));
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/lisans/" baslik={l.seoBaslik} aciklama={l.seoAciklama}>
-  <div class="as-sayfa-basi">
-    <div class="as-sayfa as-sayfa--sola as-yigin">
-      <h1>{l.baslik}</h1>
-      <p class="as-giris">{l.giris}</p>
-      <div class="as-dugmeler lisans-eylem">
-        <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#yaz">{l.yazinDugme}</a>
-        <TarayicidaAc dil={dil} aciklamali />
-      </div>
+  <SayfaBasi baslik={l.baslik} giris={l.giris}>
+    <div class="as-dugmeler lisans-eylem">
+      <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#yaz">{l.yazinDugme}</a>
+      <TarayicidaAc dil={dil} aciklamali />
     </div>
-  </div>
+  </SayfaBasi>
 
   <div class="as-akis">
     <div class="as-sayfa as-yanli">
-      <Icindekiler kimlik="icindekiler" ad={l.icindekiler} baglar={baglar} yalnizGenis />
+      <Icindekiler kimlik="icindekiler" baglar={baglar} class="ic-yalniz-genis" />
       <div class="ic-yanli__metin ic-lisans">
-      <section id="deneme" class="as-yigin" data-kutu>
+      <section id="deneme" class="as-yigin">
         <h2>{l.deneme.baslik}</h2>
         <p>{l.deneme.metin}</p>
         <p>{l.deneme.ipucu}</p>
       </section>
 
-      <section id="sure-bitince" class="as-yigin" data-kutu>
+      <section id="sure-bitince" class="as-yigin">
         <h2>{l.bitince.baslik}</h2>
         <p>{l.bitince.giris}</p>
         <div class="as-izgara as-izgara--2">
@@ -59,28 +59,28 @@ const baglar = [
             <ul>{l.bitince.kapali.map((m) => (<li>{m}</li>))}</ul>
           </div>
         </div>
-        <p class="as-not as-not--uyari">{l.bitince.uyari}</p>
+        <Not uyari>{l.bitince.uyari}</Not>
       </section>
 
-      <section id="lisans-nedir" class="as-yigin" data-kutu>
+      <section id="lisans-nedir" class="as-yigin">
         <h2>{l.nedir.baslik}</h2>
         <p>{l.nedir.metin}</p>
         <p>{l.nedir.yenileme}</p>
       </section>
 
-      <section id="yukleme" class="as-yigin" data-kutu>
+      <section id="yukleme" class="as-yigin">
         <h2>{l.yukle.baslik}</h2>
         <ol>{l.yukle.adimlar.map((m) => (<li>{m}</li>))}</ol>
         <p>{l.yukle.bitmisse}</p>
         <p>{l.yukle.not}</p>
       </section>
 
-      <section id="kapsam" class="as-yigin" data-kutu>
+      <section id="kapsam" class="as-yigin">
         <h2>{l.kapsam.baslik}</h2>
         <p>{l.kapsam.metin}</p>
       </section>
 
-      <section id="subeler" class="as-yigin" data-kutu>
+      <section id="subeler" class="as-yigin">
         <h2>{l.subeler.baslik}</h2>
         <p>{l.subeler.metin}</p>
         <p>{l.subeler.ogretmen}</p>
@@ -88,7 +88,7 @@ const baglar = [
         <p>{l.subeler.sonuc}</p>
       </section>
 
-      <section id="birakirsa" class="as-yigin" data-kutu>
+      <section id="birakirsa" class="as-yigin">
         <h2>{l.birakirsa.baslik}</h2>
         <p>{l.birakirsa.metin}</p>
         <p>{l.birakirsa.tarayici}</p>
@@ -97,7 +97,7 @@ const baglar = [
       <section id="yaz" class="as-yigin">
         <h2>{l.istek.baslik}</h2>
         <LisansFormu dil={dil} />
-        <div id="yazinca" class="as-yigin" data-kutu>
+        <div id="yazinca" class="as-yigin">
           <h3>{l.yazinca.baslik}</h3>
           <ol>{l.yazinca.adimlar.map((m) => (<li>{m}</li>))}</ol>
           <p>{l.yazinca.sure}</p>
@@ -107,12 +107,10 @@ const baglar = [
       </div>
     </div>
   </div>
+  <Kapanis dil={dil} soz={t.kapanis.lisans} birincil={false} />
 </CizelgeTaban>
 
 <style>
-  h3 {
-    font-size: var(--as-boy-4);
-  }
   /* Dokunmatikte gönderme düğmesi bu sayfada sola yaslı durur, satırı ortalamaz; telefonda üstteki
      düğmeyle aynı genişliktedir. */
   .lisans-eylem :global(.ana-dokunma) {

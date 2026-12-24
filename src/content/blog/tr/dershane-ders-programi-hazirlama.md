@@ -24,7 +24,7 @@ Hangi günler açıksınız, günde kaç ders var, hafta sonu saatleri farklı m
 
 Sonra her sınıfın (grubun) gelebildiği saatleri ayrı yazın. Kursun açık olduğu her saat, her grubun saati değildir. Mezun grubu gündüz gelir. Okula giden grup hafta içi yalnız akşam, bir de hafta sonu gelebilir.
 
-<div class="ic-tablo-kap" tabindex="0" role="region" aria-label="Grupların gelebildiği saatler tablosu">
+<div class="as-tablo-kap" tabindex="0" role="region" aria-label="Grupların gelebildiği saatler tablosu">
 
 | Grup | Gelebildiği zaman | Haftada ders konabilecek saat |
 |---|---|---|
@@ -96,7 +96,7 @@ Tek yönden bakınca öbür yöndeki hata görünmez.
 
 Her kâğıda geçerli olduğu tarihi yazın. İlk değişiklikten sonra hangi kâğıdın yeni olduğunu o tarih söyler.
 
-<div class="ic-kutu">
+<div class="ic-kutu as-kagit">
 
 ## Bu adımları ASDers Çizelge’de yapın
 

@@ -10,7 +10,7 @@ const { maddeler } = Astro.props;
 <ul class="kartlar satirlar">
   {
     maddeler.map((m) => (
-      <li class="as-kagit as-kagit--duz">
+      <li class="as-kagit">
         <h3>{m.baslik}</h3>
         <p>{m.cumle}</p>
         {m.baglanti && <a class="as-baglanti--tek" href={m.baglanti.href}>{m.baglanti.ad}</a>}
@@ -27,6 +27,6 @@ const { maddeler } = Astro.props;
   }
 
   h3 {
-    font-size: var(--as-boy-4);
+    margin: 0;
   }
 </style>

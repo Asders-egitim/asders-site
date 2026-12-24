@@ -1,6 +1,7 @@
 ---
-// İç sayfaların başı: tek h1 ve giriş cümlesi, okuma sütununda. Sütun geniş sayfanın sol kenarına yaslanır
-// (paketin `as-sayfa--sola`sı): bütün sayfalar ana sayfayla aynı kenardan başlar.
+// İç sayfaların başı, her sayfada aynı kurgu: h1, altında giriş (ve varsayılan yuva); sağ yarı isteğe bağlıdır
+// (`yan` yuvası: kart ya da not) ve başlıkla üstten hizalıdır. `alt` yuvası iki sütunun altında boydan boya
+// durur. Sütun sayfanın sol kenarından başlar: bütün sayfalar aynı kenardadır (styles/genel.css).
 interface Props {
   baslik: string;
   giris?: string;
@@ -9,9 +10,25 @@ interface Props {
 const { baslik, giris } = Astro.props;
 ---
 <div class="as-sayfa-basi">
-  <div class="as-sayfa as-sayfa--sola as-yigin">
-    <h1>{baslik}</h1>
-    {giris && <p class="as-giris">{giris}</p>}
-    <slot />
+  <div class="as-sayfa sayfa-basi">
+    <div class="as-yigin sayfa-basi__soz">
+      <h1>{baslik}</h1>
+      {giris && <p class="as-giris">{giris}</p>}
+      <slot />
+    </div>
+    {
+      Astro.slots.has("yan") && (
+        <div class="as-yigin sayfa-basi__yan">
+          <slot name="yan" />
+        </div>
+      )
+    }
+    {
+      Astro.slots.has("alt") && (
+        <div class="as-yigin sayfa-basi__alt">
+          <slot name="alt" />
+        </div>
+      )
+    }
   </div>
 </div>

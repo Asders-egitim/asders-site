@@ -14,26 +14,13 @@
   border-top: 0;
 }
 
-.as-akis h3 {
-  font-size: var(--as-boy-4);
-}
-
 .as-akis code {
   font-family: var(--as-yazi-arac);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-/* Karşılaştırma tablosu: dar ekranda yerini satır satır kutular alır. */
-.ic-tablo th,
-.ic-tablo td {
-  padding-inline: var(--as-bosluk-3);
-}
-
-.ic-tablo th[scope="row"] {
-  font-weight: 600;
-}
-
+/* Karşılaştırma tablosu (paketin `as-tablo`su): dar ekranda yerini satır satır kutular alır. */
 .ic-kartlar {
   display: none;
   margin: 0;
@@ -94,13 +81,6 @@
     display: none;
   }
 
-  .ic-tablo--hep th,
-  .ic-tablo--hep td {
-    padding-inline: var(--as-bosluk-2);
-    overflow-wrap: normal;
-    vertical-align: top;
-  }
-
   .ic-kartlar {
     display: block;
   }
@@ -117,96 +97,22 @@
   max-width: 22rem;
 }
 
-/* Rehber listesi: geniş ekranda üç sütun. */
-@media (min-width: 60rem) {
-  .ic-yazilar {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--as-bosluk-7);
-    align-items: start;
-  }
-
-  .as-akis .ic-yazilar > section {
-    padding-top: var(--as-bosluk-5);
-    border-top: 2px solid var(--as-cizgi-koyu);
-  }
-
-  .as-akis .ic-yazilar > section + section {
-    margin-top: 0;
-  }
-}
-
-/* Rehber listesi: başlık ve açıklama birbirine yakın durur. */
-.as-akis .ic-yazilar h2:not(:last-child) {
-  margin-block-end: 0;
-  font-size: var(--as-boy-5);
-}
-
 /* Rehber yazısı: uzun yazının ritmi. */
 .ic-yazi > * + *,
 .ic-kutu > * + * {
   margin-block-start: var(--as-bosluk-4);
 }
 
-.as-akis .ic-yazi h2:not(:last-child) {
-  margin-block: var(--as-bosluk-7) var(--as-bosluk-4);
-  font-size: var(--as-boy-5);
-}
-
-/* Sığmayan tablo (yakınlaştırma) kendi kabında yana kayar; sözcük harf ortasından bölünmez. */
-.ic-tablo-kap {
-  overflow-x: auto;
-  border: 1px solid var(--as-cizgi);
-  border-radius: var(--as-kose-md);
-}
-
-.ic-yazi table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.ic-yazi th,
-.ic-yazi td {
-  padding: var(--as-bosluk-2);
-  border-bottom: 1px solid var(--as-cizgi);
-  text-align: start;
-  vertical-align: top;
-  overflow-wrap: normal;
-  word-break: normal;
-  hyphens: manual;
-}
-
-.ic-yazi th {
-  border-bottom: 2px solid var(--as-cizgi-koyu);
-}
-
 .ic-yazi + .ic-dene {
   margin-block: var(--as-bosluk-5);
 }
 
+/* Yazının sonundaki ürün kutusu: görünüşü paketin kartıdır (`as-kagit`). */
 .ic-kutu {
   margin-block-start: var(--as-bosluk-7);
-  padding: var(--as-bosluk-5);
-  border: 1px solid var(--as-cizgi);
-  border-radius: var(--as-kose-lg);
-  background: var(--as-arac);
-}
-
-.as-akis .ic-kutu h2:not(:last-child) {
-  margin-block-start: 0;
-}
-
-/* Kutu araç zemini: bağlantı 7:1 için bir ton koyu. */
-.ic-kutu a:not(.as-dugme) {
-  color: var(--as-vurgu-koyu);
 }
 
 /* Dosya özeti boşluksuz 64 harftir. */
 .ic-ozet {
   overflow-wrap: anywhere;
-}
-
-/* Boş sol üst hücrenin alt çizgisi de başlıklarla aynı kalınlıkta. */
-.ic-tablo thead td {
-  border-bottom: 2px solid var(--as-cizgi-koyu);
 }

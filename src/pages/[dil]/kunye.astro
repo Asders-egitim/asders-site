@@ -1,6 +1,8 @@
 ---
 // Künye: kim sorumlu (yapılandırmadaki yasal adresle; açık adres gelene kadar yalnız ülke), nasıl ulaşılır ve
 // ilgili sayfalar; üç kart yan yana. noindex: sitemap'te yok.
+import SayfaBasi from "../../components/SayfaBasi.astro";
+import Yollar from "../../components/Yollar.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { type Dil, dilYollari, eposta, site } from "../../lib/site";
@@ -11,17 +13,12 @@ const t = ceviri(dil).kunye;
 ---
 
 <Taban dil={dil} yol="kunye/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
-  <div class="as-sayfa-basi">
-    <div class="as-sayfa sayfa-ustu">
-      <h1>{t.baslik}</h1>
-      <p class="as-giris">{t.not}</p>
-    </div>
-  </div>
+  <SayfaBasi baslik={t.baslik} giris={t.not} />
   <section class="as-bolum ustsuz">
     <div class="as-sayfa">
       <h2 class="as-gorunmez">{t.ayrintiBasligi}</h2>
       <div class="kartlar">
-        <div class="as-kagit as-kagit--duz">
+        <div class="as-kagit">
           <dl class="as-yigin">
             <div>
               <dt>{t.sunan}</dt>
@@ -39,12 +36,12 @@ const t = ceviri(dil).kunye;
         </div>
         <div class="as-kagit as-yigin">
           <h3 class="kart-basligi">{t.ulasBaslik}</h3>
-          <p><a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></p>
+          <Yollar dil={dil} />
           <div class="as-dugmeler">
             <a class="as-dugme as-dugme--birincil" href={`/${dil}/iletisim/`}>{t.ulasDugme}</a>
           </div>
         </div>
-        <div class="as-kagit as-kagit--duz as-yigin">
+        <div class="as-kagit as-yigin">
           <h3 class="kart-basligi">{t.ilgiliBaslik}</h3>
           <ul class="bag-listesi">
             {t.ilgili.map((b) => (

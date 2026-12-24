@@ -1,6 +1,6 @@
 ---
 // Gerçek uygulama görüntüsü: akışta tek işi gösteren kırpım (EkranResmi), türüne göre aygıt çerçevesinde
-// (ekran, kâğıt, telefon; küçük pencere görüntüsü çerçevesiz), altında sözü, maddeleri ve en sonda "Büyüt". Görüntü bağlantının dışındadır:
+// (ekran, kâğıt, telefon), altında sözü, maddeleri ve en sonda "Büyüt". Görüntü bağlantının dışındadır:
 // bağlantının adı kısadır ("… görseli: büyüt") ve alt metin bir kez okunur; görüntüye basmak da açar.
 // Pencere sığdırılmış açılır, "Büyüt" ikinci adımdır; betik yoksa bağlantı görsele gider.
 
@@ -48,17 +48,9 @@ const buyuk = await tamEkran();
 <div class:list={["ekran", { "ekran--kucuk": kucuk }]} data-sahne={ad}>
   {/* Koyu görünümde açık zeminli ekran görüntüsü parlamasın; kâğıt çerçevesi kâğıt kalır (paket). */}
   <div class:list={["ekran__resim", { "as-gorsel--yumusat": sahne.cerceve !== "kagit" }]}>
-    {
-      sahne.cerceve === "yalin" ? (
-        <div class="ekran__yalin">
-          <EkranResmi ad={ad} alt={sahne.alt} oncelikli={oncelikli} yatik={kucuk} />
-        </div>
-      ) : (
-        <Aygit tur={sahne.cerceve} kaydir={false} yatay>
-          <EkranResmi ad={ad} alt={sahne.alt} oncelikli={oncelikli} yatik={kucuk} />
-        </Aygit>
-      )
-    }
+    <Aygit tur={sahne.cerceve} kaydir={false} yatay>
+      <EkranResmi ad={ad} alt={sahne.alt} oncelikli={oncelikli} yatik={kucuk} />
+    </Aygit>
   </div>
   {
     !altyazisiz && (

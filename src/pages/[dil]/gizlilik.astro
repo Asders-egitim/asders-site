@@ -1,6 +1,7 @@
 ---
 // Gizlilik bildirimi: içindekiler kartı ve bölüm kartları genişliğe göre bir ile dört sütuna akar (sütun
 // boyları dengelenir; okuma sırası sütun içinde yukarıdan aşağıyadır). noindex: sitemap'te yok.
+import SayfaBasi from "../../components/SayfaBasi.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { cizelgeAcik, type Dil, dilYollari, eposta, epostaIle } from "../../lib/site";
@@ -16,17 +17,12 @@ const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
 ---
 
 <Taban dil={dil} yol="gizlilik/" noindex baslik={t.seoBaslik} aciklama={aciklama}>
-  <div class="as-sayfa-basi">
-    <div class="as-sayfa sayfa-ustu">
-      <h1>{t.baslik}</h1>
-      <p class="as-giris">{t.ozet}</p>
-    </div>
-  </div>
+  <SayfaBasi baslik={t.baslik} giris={t.ozet} />
   <section class="as-bolum ustsuz">
     <div class="as-sayfa">
       <h2 class="as-gorunmez">{sayfa.bolumlerBasligi}</h2>
       <div class="gizlilik">
-        <div class="as-kagit as-kagit--duz as-yigin">
+        <div class="as-kagit as-yigin">
           <nav aria-label={sayfa.icindekiler}>
             <ul class="bag-listesi">
               {bolumler.map((b) => (
@@ -62,7 +58,6 @@ const aciklama = cizelgeAcik ? sayfa.acikAciklama : sayfa.seoAciklama;
 
   p,
   li {
-    max-width: none;
     overflow-wrap: break-word;
   }
 </style>

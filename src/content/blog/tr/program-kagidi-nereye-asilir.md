@@ -46,7 +46,7 @@ Bütün kurumu gösteren bu büyük kâğıda çoğu kurumda “çarşaf” deni
 
 Kursta gruplar farklı günlerde ve saatlerde gelir. Girişe asılan tek sayfalık günlük liste, “Bizim ders nerede?” sorusunu azaltır. Dört sütun yeter: saat, grup, ders, derslik.
 
-<div class="ic-tablo-kap" tabindex="0" role="region" aria-label="Girişteki günlük derslik listesi örneği">
+<div class="as-tablo-kap" tabindex="0" role="region" aria-label="Girişteki günlük derslik listesi örneği">
 
 | Saat | Grup | Ders | Derslik |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Yeni kâğıdı asmak işin yarısıdır, öbür yarısı eskisini indirmektir. 
 
 Aynı kâğıt birden çok yerde asılıysa yerlerini bir kez not edin. Dosyadaki eski kopya “Geçen ay bu ders hangi saatteydi?” sorusunu yanıtlar. Kopyaları imzalatmanız gerekip gerekmediğine kurumunuzun bağlı olduğu kurallara göre karar verin.
 
-<div class="ic-kutu">
+<div class="ic-kutu as-kagit">
 
 ## Bu adımları ASDers Çizelge’de yapın
 

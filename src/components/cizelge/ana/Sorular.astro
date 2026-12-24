@@ -1,6 +1,6 @@
 ---
-// En çok sorulanlar: metin Yardım'ın sorularından okunur (tek kaynak). Betiksiz açılır. Sayfanın başka
-// yerinde yanıtlananlar (kurulum, okul, Excel, süre bitince) burada yinelenmez; Yardım'da dururlar.
+// En çok sorulanlar ve yanında kurucu notu (yuva). Metin Yardım'ın sorularından okunur (tek kaynak); betiksiz
+// açılır. Sayfanın başka yerinde yanıtlananlar (kurulum, okul, Excel, süre bitince) burada yinelenmez.
 import { ceviri } from "../../../i18n";
 import { yardimSorulari } from "../../../i18n/tr/cizelge/yardim";
 import type { Dil } from "../../../lib/site";
@@ -19,7 +19,7 @@ const sorular = sirayla.map((kimlik) => {
 });
 ---
 <section class="as-bolum ana-bolum ana-sorular">
-  <div class="as-sayfa ana-yanyana">
+  <div class="as-sayfa ana-sorular-kap">
     <div class="as-yigin">
       <h2>{s.baslik}</h2>
       <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/`}>{s.hepsi}</a></p>
@@ -34,5 +34,6 @@ const sorular = sirayla.map((kimlik) => {
         ))
       }
     </div>
+    <slot />
   </div>
 </section>

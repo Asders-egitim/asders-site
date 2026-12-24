@@ -12,13 +12,13 @@ const t = ceviri(dil).ana.biz;
 ---
 <div class="as-yigin as-yigin--genis" id="biz">
   <h2>{t.baslik}</h2>
-  <div class="mektup as-kagit as-yigin">
+  <div class="mektup as-kagit as-kagit--genis-ic as-yigin">
     {t.not.map((paragraf) => <p>{paragraf}</p>)}
     <p class="as-soluk">{t.ad}</p>
   </div>
   <ul class="kartlar">
     {t.imzalar.map((imza) => (
-      <li class="imza as-kagit as-kagit--duz">
+      <li class="imza as-kagit">
         <span class="ad">{imza.ad}</span>
         <span class="as-soluk">{imza.gorev}</span>
       </li>
@@ -29,12 +29,7 @@ const t = ceviri(dil).ana.biz;
 <style>
   /* İmzalı kısa mektup; yazı öbür metinler gibi sade (tarz ilkesi "İki yazı tipi"). */
   .mektup {
-    padding: var(--as-bosluk-5);
     font-size: var(--as-boy-4);
-  }
-
-  .mektup p {
-    max-width: 46rem;
   }
 
   .imza {
@@ -45,11 +40,5 @@ const t = ceviri(dil).ana.biz;
     font-family: var(--as-yazi-anlati);
     font-size: var(--as-boy-4);
     font-weight: 500;
-  }
-
-  @media (min-width: 44rem) {
-    .mektup {
-      padding: var(--as-bosluk-6);
-    }
   }
 </style>

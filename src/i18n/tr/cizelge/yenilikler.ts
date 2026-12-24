@@ -44,6 +44,5 @@ export const yenilikler = {
       ],
     },
   ],
-  icindekiler: "Bu sayfadaki sürümler",
   guncellemeBaglanti: "Yeni sürüm nasıl gelir?",
 };

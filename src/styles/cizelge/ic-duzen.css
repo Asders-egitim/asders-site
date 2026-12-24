@@ -92,14 +92,11 @@
 
 .ic-yollar > div {
   align-content: start;
-  padding-block-start: var(--as-bosluk-4);
-  border-top: 2px solid var(--as-cizgi-koyu);
 }
 
-/* Seçiciler paketin `.as-yigin > h2:first-child` boşluğunu geçer. */
-.ic-yollar > .as-yigin > h2:first-child:not(:last-child) {
-  margin: 0;
-  font-size: var(--as-boy-5);
+/* Sütun başlığı: kart başlığı boyunda. */
+.ic-yollar h2 {
+  font-size: var(--as-boy-4);
 }
 
 @media (min-width: 44rem) {
@@ -172,7 +169,7 @@
 }
 
 .ic-adimlar > li {
-  max-width: none;
+  max-width: 40rem;
   margin: 0;
 }
 

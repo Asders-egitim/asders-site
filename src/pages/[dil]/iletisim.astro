@@ -1,20 +1,18 @@
 ---
 // İletişim: solda başlık ve form kâğıdı, yanda o an gereken bilgi (e-posta, ne yazılacağı, mesajın nereye
 // gittiği). Geniş ekranda form alanları ikişerlidir. Betik kapalıyken form yerine e-posta yolu durur.
-import Kanallar from "@asders/tarz/astro/Kanallar.astro";
-import { iletisimYollari } from "@asders/tarz/form/kanallar";
 import IletisimFormu from "../../components/IletisimFormu.astro";
+import Yollar from "../../components/Yollar.astro";
 import { ceviri } from "../../i18n";
 import { mesajNereye } from "../../i18n/tr/sayfalar";
 import Taban from "../../layouts/Taban.astro";
 import { formAcik } from "../../lib/form-bayragi";
-import { cizelgeAcik, type Dil, dilYollari, eposta, site } from "../../lib/site";
+import { cizelgeAcik, type Dil, dilYollari, eposta } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const t = ceviri(dil).iletisim;
 const cizelge = ceviri(dil).cizelge.iletisim;
-const yollar = iletisimYollari(site.iletisim, site.alanAdi, t);
 const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.epostaKonusu)}`;
 ---
 
@@ -27,7 +25,7 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
           <p class="as-giris">{t.giris}</p>
         </div>
         {formAcik && (
-          <div class="as-kagit as-yigin">
+          <div class="as-kagit as-kagit--genis-ic as-yigin">
             <IletisimFormu dil={dil} />
             <p>
               {t.form.yedekYol}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a>
@@ -35,7 +33,7 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
           </div>
         )}
         <noscript>
-          <div class="as-kagit as-kagit--duz as-yigin">
+          <div class="as-kagit as-yigin">
             <div class="kart-basligi">{t.betiksiz.baslik}</div>
             <ul>{t.betiksiz.maddeler.map((m) => <li>{m}</li>)}</ul>
             <a class="as-baglanti--tek" href={konuluAdres}>{t.betiksiz.baglanti}</a>
@@ -45,9 +43,9 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
 
       <div class="iletisim__yan">
         <h2 class="as-gorunmez">{t.bilgiBasligi}</h2>
-        <div class="as-kagit as-kagit--duz as-yigin">
+        <div class="as-kagit as-yigin">
           <h3 class="kart-basligi">{t.yanBaslik}</h3>
-          <Kanallar yollar={yollar} />
+          <Yollar dil={dil} />
           <p>{t.cizelge}</p>
           {cizelgeAcik && (
             <p class="yardim">
@@ -70,7 +68,7 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
             </dl>
           )}
         </div>
-        <div class="as-kagit as-kagit--duz as-yigin">
+        <div class="as-kagit as-yigin">
           <h3 class="kart-basligi">{mesajNereye.baslik}</h3>
           <p>{mesajNereye.metin}</p>
           <p><a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.nereyeBag}</a></p>
@@ -100,11 +98,6 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(t.form.eposta
 
   dd {
     margin: 0;
-  }
-
-  .iletisim__yan p,
-  .iletisim__yan li {
-    max-width: 46rem;
   }
 
   @media (min-width: 64rem) {

@@ -3,6 +3,7 @@
 // altında öğretmenin PDF'i. Çerçevenin içi yalnız uygulamadır; davet, yönerge, "Baştan başla", kurallar ve
 // notlar sitenin sesidir ve dışarıda durur. Ölçekleme yoktur.
 import Aygit from "@asders/tarz/astro/Aygit.astro";
+import Simge from "@asders/tarz/astro/Simge.astro";
 // Ders kartlarının dar kesimi: uygulamanınki. Yalnız önizlemesi olan bu sayfa yükler.
 import "@asders/tarz/css/yazi-condensed.css";
 import { demoTr } from "../../../i18n/tr/cizelge/demo";
@@ -28,7 +29,12 @@ const t = demoTr.site;
   <div class="sahne-notlar">
     <h3>{t.kurallarBaslik}</h3>
     <ul class="sahne-kurallar">
-      {t.kurallar.map((k) => <li data-kural={k.tur} data-kim={k.kim}>{k.metin}</li>)}
+      {t.kurallar.map((k) => (
+        <li class="as-simgeli" data-kural={k.tur} data-kim={k.kim}>
+          <Simge ad="onay" />
+          <span>{k.metin}</span>
+        </li>
+      ))}
     </ul>
     <p class="sahne-hep">{t.hepZaman}</p>
     <DarAc ad="notlar" hedef="sahne-ek" soz={t.notlariGoster} />

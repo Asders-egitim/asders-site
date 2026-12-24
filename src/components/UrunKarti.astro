@@ -5,6 +5,7 @@
 import { ceviri } from "../i18n";
 import { cizelgeAcik, type Dil, type Urun } from "../lib/site";
 import { urunSinifi } from "../lib/urun-renk";
+import Not from "./Not.astro";
 
 interface Props {
   dil: Dil;
@@ -15,7 +16,7 @@ const { dil, urun } = Astro.props;
 const s = ceviri(dil).ana.urunler;
 ---
 
-<article class:list={["urun", "as-kagit", urunSinifi(urun.kimlik)]}>
+<article class:list={["urun", "as-kagit", "as-kagit--genis-ic", urunSinifi(urun.kimlik)]}>
   <div class="as-yigin">
     <h3>{urun.ad}</h3>
     <p class="as-giris">{urun.tanim}</p>
@@ -33,7 +34,7 @@ const s = ceviri(dil).ana.urunler;
       </Fragment>
     ) : (
       <Fragment>
-        <p class="as-not">{s.kapali}</p>
+        <Not>{s.kapali}</Not>
         <p>{s.kapaliGuven}</p>
         <div>
           <p>{s.kapaliSoru}</p>
@@ -50,20 +51,12 @@ const s = ceviri(dil).ana.urunler;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: var(--as-bosluk-6);
-    border-top: 4px solid var(--as-vurgu);
   }
 
-  /* Dar telefonda düğmenin sözü daha az satıra bölünsün. */
-  @media (max-width: 24rem) {
-    .urun {
-      padding: var(--as-bosluk-4);
-    }
-  }
-
-  @media (min-width: 60rem) {
-    .urun {
-      padding: var(--as-bosluk-7);
-    }
+  /* Ürün adı vurgu renginde ve bir boy büyük (tek 26 px başlık): kartın kimliği adla belli olur. */
+  h3 {
+    color: var(--as-vurgu);
+    font-size: var(--as-boy-5);
   }
 
   @media (min-width: 52rem) {

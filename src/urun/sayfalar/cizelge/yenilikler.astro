@@ -1,7 +1,8 @@
 ---
-import Dene from "../../../components/cizelge/ic/Dene.astro";
-import Icindekiler from "../../../components/cizelge/ic/Icindekiler.astro";
-import SayfaBasi from "../../../components/cizelge/SayfaBasi.astro";
+import Icindekiler from "@asders/tarz/astro/Icindekiler.astro";
+import Kapanis from "../../../components/cizelge/Kapanis.astro";
+import Not from "../../../components/Not.astro";
+import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
 import { doldur, gunAdi, surumSatiri } from "../../../lib/metin";
@@ -11,7 +12,8 @@ import "../../../styles/cizelge/ic.css";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
-const y = ceviri(dil).cizelge.yenilikler;
+const t = ceviri(dil).cizelge;
+const y = t.yenilikler;
 const capa = (ad: string) => ad.replace(".", "-");
 const baglar = y.surumler.map((s) => ({ yol: `#${capa(s.surum)}`, ad: `${y.surum} ${s.surum}` }));
 const baslik = (ad: string) =>
@@ -19,15 +21,15 @@ const baslik = (ad: string) =>
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/yenilikler/" baslik={y.seoBaslik} aciklama={y.seoAciklama}>
   <SayfaBasi baslik={y.baslik} giris={y.giris}>
-    {!yayinda() && <p class="as-not ic-bekliyor">{doldur(y.bekleyenNot, { surum: siradakiSurum })}</p>}
+    {!yayinda() && <Not class="ic-bekliyor" slot="yan">{doldur(y.bekleyenNot, { surum: siradakiSurum })}</Not>}
   </SayfaBasi>
   <div class="as-akis">
     <div class="as-sayfa as-yanli">
-      <Icindekiler kimlik="icindekiler" ad={y.icindekiler} baglar={baglar} yalnizGenis />
+      <Icindekiler kimlik="icindekiler" baglar={baglar} class="ic-yalniz-genis" />
       <div class="ic-yanli__metin ic-yenilikler">
       {
         y.surumler.map((s) => (
-          <section class="as-yigin" id={capa(s.surum)} data-kutu>
+          <section class="as-yigin" id={capa(s.surum)}>
             <h2>{baslik(s.surum)}</h2>
             <ul>{s.maddeler.map((m) => (<li>{m}</li>))}</ul>
           </section>
@@ -35,9 +37,9 @@ const baslik = (ad: string) =>
       }
       <section class="as-yigin">
         <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/indir/#guncelleme`}>{y.guncellemeBaglanti}</a></p>
-        <Dene dil={dil} />
       </section>
       </div>
     </div>
   </div>
+  <Kapanis dil={dil} soz={t.kapanis.dene} />
 </CizelgeTaban>

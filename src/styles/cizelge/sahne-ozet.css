@@ -7,6 +7,10 @@
 
 /* Kâğıt zeminde bağlantı ürün renginde okunur; masanın kuralı burada geçmez. */
 .ana-masa .ozet a:not(.as-dugme) {
+  color: var(--as-vurgu);
+}
+
+.ana-masa .ozet a:not(.as-dugme):visited {
   color: var(--as-vurgu-koyu);
 }
 
@@ -36,9 +40,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--as-bosluk-2);
-  max-width: none;
-  padding-block-start: var(--as-bosluk-3);
-  border-block-start: 3px solid var(--as-vurgu);
 }
 
 /* Tek sütun: dokunmatikte düğme bloğu yazının yanına sıkışıp onu ezmesin. */
@@ -76,16 +77,10 @@
 
   .ozet-kap > .ozet-olcek {
     align-self: start;
-    max-width: none;
-    padding-block-start: var(--as-bosluk-3);
-    border-block-start: 3px solid var(--as-cizgi);
   }
 
   .ozet-kap > .ozet-kendi {
     grid-column: 2 / -1;
-    padding: var(--as-bosluk-5);
-    border-radius: var(--as-kose-lg);
-    background: var(--as-arac);
   }
 }
 

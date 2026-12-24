@@ -5,8 +5,7 @@
   /* İki sınıflı seçiciler paketin `.as-yigin` dizilişini geçer. */
   .ana-bolum .ana-ikili,
   .ana-bolum .ana-kagit-kap,
-  .ana-bolum .ana-aktarma,
-  .ana-kapanis .ana-yanyana {
+  .ana-bolum .ana-aktarma {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
@@ -111,9 +110,7 @@
   }
 
   /* Düğmeler sütunu doldurur: yan yana da alt alta da boşluk kalmaz. */
-  .ana-kapanis .as-dugmeler > .as-dugme,
   .ana-aktarma .ana-eylem > .as-dugme,
-  .ana-kapanis .as-dugmeler > .ana-fare > .as-dugme,
   .ana-aktarma .ana-eylem > .ana-fare > .as-dugme {
     flex: 1 0 auto;
   }
@@ -163,35 +160,14 @@
     margin-block-start: var(--as-bosluk-4);
   }
 
-  /* ------------------------------------------------ sorular: iki soru yan yana */
-  .ana-sorular .ana-yanyana {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  }
-
-  .ana-sorular .as-sss {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+  /* ------------------------------------------------ sorular: başlık | sorular | kurucu */
+  .ana-bolum .ana-sorular-kap {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
     column-gap: var(--as-bosluk-5);
   }
 
-  /* ------------------------------------------------ kapanış: kurucu iki sütun, çağrı üçüncü */
-  .ana-kapanis .ana-kurucu {
-    display: grid;
-    grid-column: span 2;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto 1fr;
-    align-items: start;
-    column-gap: var(--as-bosluk-5);
-  }
-
-  .ana-kapanis .ana-yanyana .ana-kurucu > p {
-    grid-area: 1 / 2 / -1;
-    margin: 0;
-  }
-
-  /* "Kim yanıtlar" başlığın altında: ilk sütun da dolu durur. */
-  .ana-kapanis .ana-yanyana .ana-kurucu > p:last-child {
-    grid-area: 2 / 1;
+  .ana-sorular-kap > .ana-kurucu {
+    grid-area: auto;
   }
 }

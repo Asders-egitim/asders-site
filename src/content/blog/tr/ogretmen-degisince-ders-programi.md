@@ -77,7 +77,7 @@ Kâğıda geçerli olduğu tarihi yazın ve eskisini toplayın. Panodaki çarşa
 
 Taşınacak dersler haftanın büyük bölümünü bulduysa ya da aynı anda birkaç öğretmen değiştiyse yeniden dizmek daha doğru olabilir. O zaman da herkesin memnun olduğu dersleri yerinde tutun, gerisini yeniden yerleştirin.
 
-<div class="ic-kutu">
+<div class="ic-kutu as-kagit">
 
 ## Bu adımları ASDers Çizelge’de yapın
 

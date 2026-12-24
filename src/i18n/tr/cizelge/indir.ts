@@ -20,7 +20,6 @@ export const indir = {
   son: {
     baslik: "Şimdilik tarayıcıda açın",
     baslikYayinda: "Ya da önce tarayıcıda deneyin",
-    baglanti: "İlk kez mi? Adım adım başlayın",
   },
   cihaz: {
     mac: "Mac kullanıyorsunuz: bu sayfada Mac için kurulum dosyası yok; Mac’te tarayıcıda açın.",
@@ -32,6 +31,7 @@ export const indir = {
       baslik: "Kurmadan tarayıcıda açın",
       /** Telefon ve tablette: açılacağı yer bilgisayardır. */
       baslikDokunma: "Bilgisayarınızda, kurmadan açın",
+      ilkKez: "İlk kez mi? Adım adım başlayın",
       metin: "Önerdiğimiz yol budur. Kurulum ve hesap istemez.",
     },
     kurulum: {
@@ -50,7 +50,6 @@ export const indir = {
     ],
     don: "Sayfanın başına dön",
   },
-  icindekiler: "Bu sayfadaki bölümler",
   hangisi: {
     baslik: "Tarayıcıda mı açmalı, Windows’a mı kurmalı?",
     giris: "Tarayıcı, internete girdiğiniz uygulamadır: Chrome ya da Edge gibi.",
