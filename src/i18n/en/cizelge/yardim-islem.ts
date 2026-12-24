@@ -10,7 +10,7 @@ export const dizme: YardimBolumu = {
       kimlik: "hepsi-yerlesir-mi",
       soru: "Is every lesson placed automatically?",
       yanit: [
-        "Mostly yes, if closed periods and rules leave room, but we cannot promise it. In a very tight week some lessons may not be placed. Çizelge then says how many lesson hours are left and, if it can, shows why and what you could change to make them fit.",
+        "Usually, yes, if closed periods and rules leave room, but we cannot promise it. In a very tight week some lessons may not be placed. Çizelge then says how many lesson hours are unplaced and, if it can, shows why and what you could change to make them fit.",
       ],
     },
     {
@@ -49,17 +49,20 @@ export const dizme: YardimBolumu = {
     },
     {
       kimlik: "ogretmen-degisti",
-      soru: "A teacher’s day changed: start again?",
+      soru: "A teacher’s availability changed: start again?",
       ara: "teacher left changed replaced new teacher arrived day changed from scratch",
       yanit: [
         "No. Mark the newly closed periods in the “Availability” table and press “Move to other periods”: Çizelge moves only those lessons, to open and empty periods. Pinned lessons, including those placed by hand, stay.",
         "If a teacher has left, hand the lesson over: periods that suit the new teacher stay, the others return to the lessons not placed.",
       ],
-      baglanti: { ad: "If a teacher’s day changes", yol: "cizelge/ozellikler/#gun-degisti" },
+      baglanti: {
+        ad: "If a teacher’s availability changes",
+        yol: "cizelge/ozellikler/#gun-degisti",
+      },
     },
     {
       kimlik: "deneme-saati",
-      soru: "How do I set aside mock exams and study periods?",
+      soru: "How do I reserve time for mock exams and study periods?",
       yanit: [
         "On the teacher’s page press “More”, then “Study periods…”. Choose the day and period and press “Add”; no lesson goes there. It shows on the teacher’s sheet, not on the class sheet.",
         "Çizelge does not plan mock exams or study sessions. For a weekly mock exam, close that period in the class’s “Availability” table.",
@@ -87,7 +90,7 @@ export const dizme: YardimBolumu = {
       kimlik: "ogretmen-gelmedi",
       soru: "A teacher is absent today. What do I do?",
       yanit: [
-        "Press their name in the “Today” tab. For each uncovered lesson, teachers who could take it are listed, with the reason. Once you have chosen, you send the list for the day yourself. The weekly timetable does not change.",
+        "Click the teacher’s name in the “Today” tab. For each uncovered lesson, teachers who could take it are listed, with the reason. Once you have chosen, you send the list for the day yourself. The weekly timetable does not change.",
       ],
       ara: "cover substitute supply teacher ill sick absent absence off today",
     },
@@ -95,7 +98,7 @@ export const dizme: YardimBolumu = {
       kimlik: "onceden-izin",
       soru: "A teacher will be away on a later date. Can I enter it today?",
       yanit: [
-        "Yes. In the “Today” tab, go to that date with the arrows, the weekdays or the date button at the top. Then press the teacher’s name. You choose who covers that day’s lessons in advance. The weekly timetable does not change.",
+        "Yes. In the “Today” tab, go to that date with the arrows, the weekdays or the date button at the top. Then click the teacher’s name. You choose who covers that day’s lessons in advance. The weekly timetable does not change.",
       ],
       ara: "planned leave holiday appointment cover in advance away",
     },
@@ -120,7 +123,7 @@ export const dizme: YardimBolumu = {
       kimlik: "bos-saat",
       soru: "Can I limit a teacher’s idle periods?",
       yanit: [
-        "Yes, as “If possible”. In the “Timetable” tab open “Rules” and tick “Teachers wait little between lessons”. Press its name to set the number, such as 1 idle period a day.",
+        "Yes, as “If possible”. In the “Timetable” tab open “Rules” and tick “Teachers wait little between lessons”. Click its name to set the number, such as 1 idle period a day.",
         "Çizelge tries to reduce idle periods and shows where the rule is not met. It cannot be “Required”, and we do not promise a timetable without idle periods.",
       ],
       ara: "gaps gap waiting between lessons",
@@ -145,8 +148,8 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "ogretmene-gonderme",
       soru: "How do I get the timetable to teachers?",
       yanit: [
-        "On paper or as a PDF. In “Print and send”, go to “Send”. Press “WhatsApp” or “E-mail” in the row of a teacher whose number or address you have entered. Çizelge saves the PDF and opens the message; you attach and send it. “Send one by one” brings up teachers in turn.",
-        "WhatsApp must be open on your computer.",
+        "On paper or as a PDF. In “Print and send”, go to “Send”. Press “WhatsApp” or “E-mail” in the row of a teacher whose number or address you have entered. Çizelge saves the PDF and opens the message; you attach and send it. “Send one by one” goes through them in turn.",
+        "WhatsApp or WhatsApp Web must be open.",
       ],
       ara: "email whatsapp share staff",
     },
@@ -178,7 +181,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "yazdirma",
       soru: "It does not fit on the paper, or prints without colour.",
       yanit: [
-        "For one person’s sheet, choose 1 under “On one sheet”. For “All”, set “Paper size” to “A3 landscape”. Select the same size and direction in the print window; in Safari you do this by hand. For colour, check that “Black and white” is not selected under “Colour”. If it still fails, press “PDF” in “Send” and print that.",
+        "For one person’s sheet, choose 1 under “On one sheet”. For “All”, set “Paper size” to “A3 landscape”. Select the same size and orientation in the print window; in Safari you do this by hand. For colour, check that “Black and white” is not selected under “Colour”. If it still fails, press “PDF” in “Send” and print that.",
       ],
       ara: "printer printing cannot print does not print",
     },
@@ -195,7 +198,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
 
 export const lisansVeOdeme: YardimBolumu = {
   kimlik: "lisans-ve-odeme",
-  baslik: "Licence, payment",
+  baslik: "Licence and price",
   sorular: [
     {
       kimlik: "fiyat",
@@ -210,7 +213,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "deneme",
       soru: "How does the trial work?",
       yanit: [
-        "For 7 days from when you first enter or import your own data, you can use everything. “Look at an example school” does not start it; “Load the sample school” does. No account or payment card.",
+        "Everything works for 7 days once you enter or import your own data. “Look at an example school” does not start it; “Load the sample school” does. No account or payment card.",
         sureBitince,
       ],
       baglanti: {
@@ -253,7 +256,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "kim-yapiyor",
       soru: "Who makes ASDers Çizelge?",
       yanit: [
-        "A teacher and school administrator, and his son, a software developer. Adem Semiz knows the work of making timetables; Alparslan Semiz develops ASDers Çizelge to match. If you write to us, Alparslan Semiz will reply.",
+        "A teacher and school administrator, and his son, a software developer. Adem Semiz knows what timetabling involves, and Alparslan Semiz builds ASDers Çizelge around that. If you write to us, Alparslan Semiz will reply.",
       ],
       ara: "who are you developer company founder about",
     },
@@ -261,7 +264,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "asders-birakirsa",
       soru: "What if ASDers stops doing this?",
       yanit: [
-        "The installed Çizelge and “Mozaik.html” work without us until your licence ends. We cannot promise that for the browser version, which comes from our address. New licences could not be issued; when yours ends, your timetable opens to view only.",
+        "The installed Çizelge and “Mozaik.html” work without us until your licence ends. We cannot promise that for the browser version, which comes from our web address. New licences could not be issued; when yours ends, your timetable opens to view only.",
         "Make your paper, PDF and Excel copies before the time is up.",
       ],
       baglanti: { ad: "What if ASDers stops?", yol: "cizelge/lisans/#birakirsa" },

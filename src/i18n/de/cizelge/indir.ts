@@ -15,12 +15,12 @@ export const indir: UrunSozleri["indir"] = {
     : `ASDers Çizelge ohne Installation im Browser öffnen; die Dateien für Windows und Linux kommen mit Version ${siradakiSurum}. Dazu: Mac, Sicherung, Aktualisierung.`,
   baslik: "Herunterladen",
   giris: surumeGore(
-    "Im Zweifel laden Sie nichts herunter und öffnen es im Browser; installieren können Sie später noch.",
+    "Im Zweifel laden Sie nichts herunter, sondern öffnen Çizelge im Browser; installieren können Sie später noch.",
     "Öffnen Sie Çizelge im Browser; Sie müssen nichts installieren.",
   ),
   surum: "Version",
   bekliyor:
-    "Die Version zum Installieren kommt mit {surum}; öffnen Sie Çizelge bis dahin am Computer im Browser. Die Hinweise zur Installation auf dieser Seite gelten für diese Version.",
+    "Die Version zum Installieren erscheint mit Version {surum}; öffnen Sie Çizelge bis dahin am Computer im Browser. Die Hinweise zur Installation auf dieser Seite gelten für diese Version.",
   son: { baslik: "Stecken Sie fest?", dugme: "Zur Hilfe" },
   cihaz: {
     mac: "Sie nutzen einen Mac: Auf dieser Seite gibt es keine Installationsdatei für Mac; öffnen Sie Çizelge im Browser.",
@@ -78,7 +78,7 @@ export const indir: UrunSozleri["indir"] = {
     metin:
       "Auf dieser Seite gibt es keine Installationsdatei für Mac; öffnen Sie Çizelge im Browser. Wir empfehlen Chrome oder Edge.",
     safari:
-      "In Safari öffnet es sich, aber bei Tests mit der Technik von Safari funktionierte manches nicht. Kommen Sie 7 Tage nicht vorbei, kann Safari Ihren Stundenplan löschen; auch ein Sicherungsordner lässt sich dort nicht wählen. Nutzen Sie trotzdem Safari, speichern Sie nach jeder Arbeit in eine Datei.",
+      "In Safari öffnet es sich, aber bei Tests mit der Technik von Safari funktionierte manches nicht. Öffnen Sie Çizelge 7 Tage lang nicht, kann Safari Ihren Stundenplan löschen; auch ein Sicherungsordner lässt sich dort nicht wählen. Wenn Sie trotzdem Safari nutzen, speichern Sie nach jeder Arbeit in eine Datei.",
   },
   telefon: {
     baslik: "Am Smartphone oder Tablet",
@@ -87,7 +87,7 @@ export const indir: UrunSozleri["indir"] = {
   },
   baska: {
     baslik: "Linux und Dateien ohne Installation",
-    giris: "Die meisten brauchen das nicht. Öffnen Sie es, wenn Sie einen Grund haben.",
+    giris: "Die meisten brauchen das nicht. Klappen Sie den Abschnitt nur bei Bedarf auf.",
   },
   kurmadan: {
     baslik: "Windows-Datei ohne Installation",
@@ -147,7 +147,8 @@ export const indir: UrunSozleri["indir"] = {
       "Klicken Sie im Browser auf „Neu laden“, wenn „Eine neue Version ist bereit“ erscheint; eine offene Seite lädt sich nicht von selbst neu.",
       "Im installierten Çizelge und in der Linux-Datei öffnen Sie unter „Einstellungen und Hilfe“ den Bereich „Über“ und klicken auf „Nach Aktualisierungen suchen“. Gibt es eine neue Version, klicken Sie auf „Neue Version herunterladen“, dann auf „Jetzt installieren“ oder „Jetzt neu starten“.",
     ],
-    tekDosya: "Nutzen Sie die Datei „Mozaik.html“, laden Sie die neue auf dieser Seite herunter.",
+    tekDosya:
+      "Wenn Sie die Datei „Mozaik.html“ nutzen, laden Sie die neue auf dieser Seite herunter.",
     tekDosyaBekliyor: "Auch die neue Version der Datei „Mozaik.html“ erscheint auf dieser Seite.",
     uyari:
       "Speichern Sie Ihren Stundenplan zuerst in eine Datei. Eine mit der neuen Version gespeicherte Datei öffnet sich nicht in der alten; aktualisieren Sie alle Computer gemeinsam.",

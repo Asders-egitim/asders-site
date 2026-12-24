@@ -29,7 +29,7 @@ export const cerceve: Cerceve = {
     "ASDers Çizelge used to be called Mozaik; you will see that name on downloaded files and on the icon.",
   bulunamadi: "Looking for ASDers Çizelge? Go to the product page.",
   ogAlt:
-    "The name ASDers Çizelge, the heading “Timetabling for schools and tutoring centres” and the Saturday screen of a finished week: the lessons of seven classes",
+    "The name ASDers Çizelge, the heading “Timetabling for schools and tutoring centres” and the Saturday screen of a finished timetable: the lessons of seven classes",
   sureNotu: "The 7-day trial starts on the first day you enter your own data.",
   eylem: {
     tarayicidaAc: "Open in browser",

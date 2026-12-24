@@ -3,9 +3,9 @@ import type { UrunSozleri } from "../../tr/cizelge";
 import { yapmazKisa } from "./yapmaz";
 
 export const ana: UrunSozleri["ana"] = {
-  seoBaslik: "Timetabling for schools and centres",
+  seoBaslik: "Timetables for schools and centres",
   seoAciklama:
-    "ASDers Çizelge builds the weekly timetable for tutoring centres and schools. It never puts a teacher in two classes at once. 7-day trial, no account needed.",
+    "ASDers Çizelge builds the weekly timetable for tutoring centres. It never puts a teacher in two classes at once. 7-day trial, no account needed.",
   ilkEkran: {
     baslik: "Çizelge builds your class timetable.",
     deneme: "7-day trial, then a paid licence.",
@@ -28,21 +28,21 @@ export const ana: UrunSozleri["ana"] = {
       {
         ad: "kagit-telefon",
         baslik: "Send",
-        metin: "Print it or send each teacher’s PDF.",
+        metin: "Print it, or send each teacher their PDF.",
       },
     ],
   },
   gelmedi: {
     baslik: "A teacher is absent",
     cumleler: [
-      "Press their name in the “Today” tab. For each uncovered lesson, Çizelge suggests teachers who have no class then.",
+      "Click the teacher’s name in the “Today” tab. For each uncovered lesson, Çizelge suggests teachers who have no class then.",
       "You choose; the weekly timetable stays the same.",
     ],
     hepsi: "All features",
   },
   kagit: {
-    baslik: "A sheet for everyone",
-    metin: "All three come from the same week.",
+    baslik: "Everyone gets their own sheet",
+    metin: "All three come from the same timetable.",
     ciktilar: [
       { ad: "carsaf", baslik: "Noticeboard" },
       { ad: "kagit-sinif", baslik: "Class" },
@@ -54,7 +54,7 @@ export const ana: UrunSozleri["ana"] = {
     sirayla: ["ogretmen-degisti", "hepsi-yerlesir-mi", "deneme", "fiyat"],
     hepsi: "All questions",
     yapmaz: yapmazKisa,
-    uyar: "Does it suit you?",
+    uyar: "Right for you?",
     obur: "Other Çizelge pages",
   },
 };

@@ -54,7 +54,7 @@ describe("prova derlemesi", () => {
       .map(([, icerik]) => icerik)
       .join("\n");
     expect(yabanci).not.toMatch(
-      /comes? with (version )?7\.0|not (available|released) yet|for now it runs|kommt mit 7\.0|noch nicht (verfügbar|veröffentlicht)|derzeit läuft/,
+      /from version 7\.0|not (available|released) yet|for now it runs|ab Version 7\.0|erscheint mit Version 7\.0|noch nicht (verfügbar|veröffentlicht)|derzeit läuft/,
     );
   });
 

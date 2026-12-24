@@ -43,18 +43,18 @@ export const gorseller: GorselSozleri = {
     kurallar: {
       ad: "Bild: Regeln",
       cerceve: "ekran",
-      alt: "Die Regeln: Geöffnet ist die Regel, dass eine Lehrkraft höchstens 5 Stunden hintereinander hat. Von aus, wenn möglich und Pflicht ist Pflicht gewählt.",
+      alt: "Die Regeln: Eingeschaltet ist die Regel, dass eine Lehrkraft höchstens 5 Stunden hintereinander hat. Von aus, wenn möglich und Pflicht ist Pflicht gewählt.",
       altyazi:
         "Sie stellen eine Regel auf „Aus“ (nicht verwendet), „Wenn möglich“ oder, bei den meisten, „Pflicht“; auch die Zahl wählen Sie.",
       buyukAlt:
-        "Rechts neben dem Stundenplan der Bereich mit den Regeln: Jede Regel ist ein Satz; die geöffnete ist auf Pflicht gestellt.",
+        "Rechts neben dem Stundenplan der Bereich mit den Regeln: Jede Regel ist ein Satz; die eingeschaltete ist auf Pflicht gestellt.",
     },
     sigmayinca: {
       ad: "Bild: Stunde passt nicht",
       cerceve: "ekran",
       alt: "Der Bereich für Stunden, die nicht passen: 167 von 171 Stunden sind verteilt, 4 nicht. Darunter der Grund, der Vorschlag, dass Murat Ünal am Donnerstag 4 Stunden mehr kommt, und eine Schaltfläche zum Ausprobieren.",
       altyazi:
-        "Grund und Vorschläge, die Çizelge für eine unpassende Stunde gefunden hat, stehen beieinander. MÜ: Murat Ünal.",
+        "Grund und Vorschläge, die Çizelge für eine Stunde gefunden hat, die nicht passt, stehen beieinander. MÜ: Murat Ünal.",
       buyukAlt:
         "Der Bereich für Stunden, die nicht passen: der Grund und drei geprüfte Auswege, darunter der Wochenstundenplan und die 4 nicht verteilten Stunden.",
     },

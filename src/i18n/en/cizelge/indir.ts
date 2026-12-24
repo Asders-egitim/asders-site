@@ -15,12 +15,12 @@ export const indir: UrunSozleri["indir"] = {
     : `Open ASDers Çizelge in a browser without installing it; the Windows and Linux files come with version ${siradakiSurum}. Also: Mac, backups and updates.`,
   baslik: "Download",
   giris: surumeGore(
-    "If you are not sure, do not download; open it in a browser. You can install it later if you like.",
+    "If in doubt, don’t download anything: open Çizelge in a browser. You can install it later if you like.",
     "Open Çizelge in a browser; you do not need to install anything.",
   ),
   surum: "Version",
   bekliyor:
-    "The version you install on a computer comes with {surum}; for now, open Çizelge in a browser on your computer. The installation notes on this page are for that version.",
+    "You will be able to install it from version {surum}; for now, open Çizelge in a browser on your computer. The installation notes on this page are for that version.",
   son: { baslik: "Stuck?", dugme: "See Help" },
   cihaz: {
     mac: "You are on a Mac: there is no installation file for Mac on this page; open Çizelge in a browser.",
@@ -28,7 +28,7 @@ export const indir: UrunSozleri["indir"] = {
       "You are on a phone or tablet: Çizelge is made for a computer screen. Send yourself the link and open it on your computer.",
   },
   hangisi: {
-    baslik: "Browser or Windows installation?",
+    baslik: "Open in a browser or install on Windows?",
     giris: "A browser is the app you use to visit websites, such as Chrome or Edge.",
     sutunlar: ["In a browser", "Installed"],
     satirlar: [
@@ -59,7 +59,7 @@ export const indir: UrunSozleri["indir"] = {
     baslik: "Installing on Windows",
     once: "Windows may show a warning during installation, because our file does not yet have a signature that Windows recognises. A signature confirms who made a file. If the warning appears, press “More info” and then “Run anyway”.",
     anlatim:
-      "Installation is a single file: “Mozaik-Kurulum.exe”. It does not ask for an administrator password; the installation window is in Turkish only.",
+      "The installer is a single file: “Mozaik-Kurulum.exe”. It does not ask for an administrator password; the installation window is in Turkish only.",
     adimlar: [
       "Press “Download for Windows”. The file comes from our account on GitHub, where we keep our files (github.com/AlparslanSemiz/Mozaik).",
       "Double-click the “Mozaik-Kurulum.exe” file you downloaded.",
@@ -90,7 +90,7 @@ export const indir: UrunSozleri["indir"] = {
   },
   baska: {
     baslik: "Linux and files that need no installation",
-    giris: "Most people do not need these. Open them if you have a reason to.",
+    giris: "Most people do not need these. Only open this section if you do.",
   },
   kurmadan: {
     baslik: "Windows file that runs without installing",

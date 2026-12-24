@@ -19,7 +19,7 @@ export const gorseller: GorselSozleri = {
       ad: "Weekly timetable screenshot",
       cerceve: "ekran",
       alt: "A finished weekly timetable with one class per row. On Saturday the first class has Biology with Avcı, Mathematics with Uçar and Chemistry with Koç.",
-      altyazi: "The weekend of a finished week: a lesson in each box, a class in each row.",
+      altyazi: "The weekend of a finished timetable: a lesson in each box, a class in each row.",
       buyukAlt:
         "The timetable screen: the Friday, Saturday and Sunday lessons of seven classes, with a message at the top that the timetable is done.",
     },
@@ -42,11 +42,11 @@ export const gorseller: GorselSozleri = {
     kurallar: {
       ad: "Rules screenshot",
       cerceve: "ekran",
-      alt: "The rules: the rule that a teacher takes at most 5 lessons in a row is open. Of its three settings (off, if possible, required), required is selected.",
+      alt: "The rules: the rule that a teacher takes at most 5 lessons in a row is switched on. Of its three settings (off, if possible, required), required is selected.",
       altyazi:
         "You set a rule to “Off” (not used), “If possible” or, for most rules, “Required”; you also choose the number.",
       buyukAlt:
-        "The rules section on the right of the timetable screen: each rule is one sentence; the open rule is set to required.",
+        "The rules section on the right of the timetable screen: each rule is one sentence; the active rule is set to required.",
     },
     sigmayinca: {
       ad: "Lesson that does not fit screenshot",

@@ -15,7 +15,7 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
       surum: "7.0",
       maddeler: [
         "New name: ASDers Çizelge, formerly Mozaik. You will see the old name on downloaded files, on the desktop icon and at the end of the licence file name (.mozaik-lisans).",
-        "The first time you open it, Çizelge takes you through setup: days, hours, teachers, classes, lessons. If you take your list from Excel, it asks about days and hours once, at the end. Then you press “Build the timetable”.",
+        "The first time you open it, Çizelge takes you through setup: days, hours, teachers, classes, lessons. If you import your list from Excel, it asks about days and hours once, at the end. Then you press “Build the timetable”.",
         "“Take from Excel” is new: lists of teachers, classes, lessons and unavailable days come from a file. An Excel template is there too.",
         "Printing has four looks and three colour choices. You can hide empty days and periods and add a note at the foot of the sheet.",
         "You can zoom in on the print preview. Each lesson’s time is in its own box.",
@@ -27,9 +27,9 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
     {
       surum: "6.0",
       maddeler: [
-        "The “Today” tab is new. Press the name of an absent teacher and Çizelge suggests who could take each uncovered lesson.",
+        "The “Today” tab is new. Click the name of an absent teacher and Çizelge suggests who could take each uncovered lesson.",
         "The “My timetables” screen is new. All your timetables, their earlier states and anything deleted in the last 30 days are in one place.",
-        "You can move a lesson without dragging: press the lesson, then its new period.",
+        "You can move a lesson without dragging: click the lesson, then its new period.",
         "If building again places fewer lesson hours, your old timetable is kept.",
       ],
     },

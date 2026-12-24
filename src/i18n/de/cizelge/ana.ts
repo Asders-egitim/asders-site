@@ -5,7 +5,7 @@ import { yapmazKisa } from "./yapmaz";
 export const ana: UrunSozleri["ana"] = {
   seoBaslik: "Stundenplan-Software für Schule und Kurs",
   seoAciklama:
-    "ASDers Çizelge erstellt den Stundenplan für Nachhilfeinstitute und Schulen. Keine Lehrkraft wird doppelt verplant. 7 Tage testen, ohne Konto.",
+    "ASDers Çizelge erstellt den Stundenplan für Nachhilfeinstitute. Keine Lehrkraft wird doppelt verplant. 7 Tage testen, ohne Konto.",
   ilkEkran: {
     baslik: "Çizelge erstellt Ihren Stundenplan.",
     deneme: "7 Tage testen, danach kostenpflichtige Lizenz.",
@@ -41,8 +41,8 @@ export const ana: UrunSozleri["ana"] = {
     hepsi: "Alle Funktionen",
   },
   kagit: {
-    baslik: "Ein Plan für alle",
-    metin: "Alle drei stammen aus derselben Woche.",
+    baslik: "Eigene Pläne für alle",
+    metin: "Alle drei stammen aus demselben Stundenplan.",
     ciktilar: [
       { ad: "carsaf", baslik: "Aushang" },
       { ad: "kagit-sinif", baslik: "Klasse" },
@@ -54,7 +54,7 @@ export const ana: UrunSozleri["ana"] = {
     sirayla: ["ogretmen-degisti", "hepsi-yerlesir-mi", "deneme", "fiyat"],
     hepsi: "Alle Fragen",
     yapmaz: yapmazKisa,
-    uyar: "Passt es?",
+    uyar: "Passt es zu Ihnen?",
     obur: "Weitere Seiten zu Çizelge",
   },
 };

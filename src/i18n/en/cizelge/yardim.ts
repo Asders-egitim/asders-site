@@ -60,11 +60,11 @@ const adimlar: Yardim["kilavuz"]["adimlar"] = [
 export const yardim: Yardim = {
   seoBaslik: "Help",
   seoAciklama:
-    "Does ASDers Çizelge suit you, first steps, backups, finding a lost timetable, lessons that do not fit, printing and licences: questions and short answers.",
+    "Is ASDers Çizelge right for you, first steps, backups, finding a lost timetable, lessons that do not fit, printing and licences: questions and short answers.",
   baslik: "Help",
-  giris: `Search for your question or open its topic.${surumNotu()}`,
+  giris: `Search for your question or browse the topics.${surumNotu()}`,
   soruSayisi: "{n} questions",
-  kapanis: "Not found it?",
+  kapanis: "Can’t find it?",
   suz: {
     etiket: "Search the questions",
     sonuclar: "Search results",

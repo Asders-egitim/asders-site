@@ -8,7 +8,7 @@ const TEK_SAYI = "Eine Zahl für alle";
 export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "program",
-    baslik: "Die Woche erstellen lassen",
+    baslik: "Den Stundenplan erstellen",
     ozet: "„Stundenplan erstellen“ verteilt die Stunden nach Ihren Regeln.",
     gorsel: "hafta",
     maddeler: [
@@ -66,7 +66,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "sigmayan",
     baslik: "Wenn eine Stunde nicht passt",
-    ozet: "Sie sehen Zahl, Grund und Vorschläge, soweit gefunden.",
+    ozet: "Sie sehen, was übrig bleibt, wenn möglich mit Grund und Vorschlag.",
     gorsel: "sigmayinca",
     maddeler: [
       [
@@ -110,8 +110,8 @@ export const dizmeBolumleri: readonly Bolum[] = [
   },
   {
     kimlik: "gun-degisti",
-    baslik: "Wenn sich der Tag einer Lehrkraft ändert",
-    ozet: "Sie müssen die Woche nicht neu erstellen. „Auf andere Stunden legen“ verschiebt nur die betroffenen Stunden.",
+    baslik: "Wenn sich die Verfügbarkeit einer Lehrkraft ändert",
+    ozet: "Sie müssen den Stundenplan nicht neu erstellen. „Auf andere Stunden legen“ verschiebt nur die betroffenen Stunden.",
     maddeler: [
       [
         "Markieren",
@@ -137,23 +137,23 @@ export const dizmeBolumleri: readonly Bolum[] = [
       sutunlar: ["„Pflicht“ möglich?", "Zahl"],
       hepTablo: true,
       satirlar: [
-        ["Lehrkraft: höchstens Stunden hintereinander", "Ja", OGRETMENE],
-        ["Lehrkraft: höchstens Stunden am Tag", "Ja", OGRETMENE],
-        ["Lehrkraft: mindestens Stunden am Tag", "Nein", OGRETMENE],
-        ["Lehrkraft: höchstens Tage pro Woche", "Ja", OGRETMENE],
-        ["Lehrkraft: höchstens Stunden vor Ort am Tag", "Ja", OGRETMENE],
+        ["Lehrkraft: Höchstzahl Stunden hintereinander", "Ja", OGRETMENE],
+        ["Lehrkraft: Höchstzahl Stunden am Tag", "Ja", OGRETMENE],
+        ["Lehrkraft: Mindestzahl Stunden am Tag", "Nein", OGRETMENE],
+        ["Lehrkraft: Höchstzahl Tage pro Woche", "Ja", OGRETMENE],
+        ["Lehrkraft: Höchstzahl Stunden vor Ort am Tag", "Ja", OGRETMENE],
         [
-          "Klasse: höchstens Stunden im selben Fach am Tag",
+          "Klasse: Höchstzahl Stunden im selben Fach am Tag",
           "Ja",
           "Ganze Schule; je Klasse und Unterricht anders möglich",
         ],
         [
-          "Mindestens freie Tage zwischen zwei Tagen eines Unterrichts",
+          "Mindestzahl freier Tage zwischen zwei Unterrichtstagen eines Fachs",
           "Ja",
           "Ganze Schule; je Unterricht anders möglich",
         ],
-        ["Lehrkraft: höchstens Freistunden dazwischen", "Nein", TEK_SAYI],
-        ["Klasse: höchstens Freistunden dazwischen", "Nein", TEK_SAYI],
+        ["Lehrkraft: Höchstzahl Freistunden dazwischen", "Nein", TEK_SAYI],
+        ["Klasse: Höchstzahl Freistunden dazwischen", "Nein", TEK_SAYI],
       ],
     },
     ayrintilar: [
@@ -193,7 +193,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Vorschläge",
-        "Für jede offene Stunde stehen Lehrkräfte bereit, die dann keinen Unterricht haben. Ob sie kommen können, fragen Sie selbst. Neben dem Namen steht der Grund: das Fach, zwischen welchen Stunden sie an dem Tag da sind und wie oft sie in diesem Monat vertreten haben.",
+        "Für jede offene Stunde listet Çizelge Lehrkräfte auf, die dann keinen Unterricht haben. Ob sie kommen können, fragen Sie selbst. Neben dem Namen steht der Grund: das Fach, zwischen welchen Stunden sie an dem Tag da sind und wie oft sie in diesem Monat vertreten haben.",
       ],
       [
         "Vertretung eintragen",
@@ -217,7 +217,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Monatsbericht",
-        "Der „Monatsbericht“ zählt, wer wie oft vertreten hat und wie viele Tage gefehlt hat. Gezählt werden nur Vertretungsstunden. Vergütung berechnet er nicht. Sie können ihn als Excel-Datei speichern.",
+        "Der „Monatsbericht“ zählt, wer wie oft vertreten und wer an wie vielen Tagen gefehlt hat. Gezählt werden nur Vertretungsstunden. Vergütung berechnet er nicht. Sie können ihn als Excel-Datei speichern.",
       ],
       [
         "Wochenstundenplan",
