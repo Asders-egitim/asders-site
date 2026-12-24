@@ -22,11 +22,11 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Derslik",
-        "Her sınıfa sabit bir derslik verirsiniz. Derslik kullanmıyorsanız boş bırakırsınız.",
+        "Her sınıfa kendi dersliğini verirsiniz; derslik kullanmıyorsanız boş bırakırsınız. Başka yerde yapılan dersin yeri ayrıca seçilir.",
       ],
     ],
     son: [
-      "Bir derse iki öğretmen yazılmaz, sınıf gruplara bölünmez ve derslik derse göre seçilmez. Spor salonu ve laboratuvar gibi ortak yerler ayrıca aranmaz.",
+      "Bir derse iki öğretmen yazılmaz ve sınıf gruplara bölünmez. Bir ders aynı anda iki derslik kullanmaz.",
     ],
   },
   {
@@ -46,6 +46,33 @@ export const kagitBolumleri: readonly Bolum[] = [
         "Çizelge’yi Türkçe kullanıyorsanız “Resmî tatilleri ekle” Türkiye’nin tatillerini getirir. Bir yılın dinî bayram tarihleri kayıtlı değilse Çizelge size söyler. O tarihi ve başka tatilleri elle eklersiniz.",
       ],
       ["Türkiye dışı", "Kendi tatillerinizi elle yazarsınız."],
+    ],
+  },
+  {
+    kimlik: "derslik",
+    baslik: "“Derslikler”: dersin yeri",
+    giris: "Laboratuvar ya da spor salonu gibi ortak yerleri derse bağlarsınız.",
+    maddeler: [
+      [
+        "Derslik türü",
+        "“Okul” sekmesinde “Derslikler” bölümünde dersliğe “Tür” verirsiniz: “Laboratuvar”, “Spor salonu”, “Bilgisayar sınıfı” ya da “Atölye”. Kendi türünüzü “Başka bir tür…” ile yazarsınız.",
+      ],
+      [
+        "Dersin yeri",
+        "“Nerede” için “Sınıfın dersliğinde”, belli bir derslik, bir tür, “Birkaç derslikten biri…” ya da “Derslik gerekmez” seçersiniz. Branşın yeri “Branşlar” bölümünde, tek dersin yeri “Dersi düzenle” penceresindedir.",
+      ],
+      [
+        "Dizme",
+        "Birden çok uygun derslik varsa boş olanı Çizelge seçer. Aynı dersliğe aynı saatte iki ders koymaz, elle taşırken de. Yer yetmezse söyler.",
+      ],
+      [
+        "Derslik sayısı",
+        "İsterseniz ilk kurulumda “Kaç dersliğiniz var?” sorusuna sayıyı yazarsınız. Aynı saatteki ders sayısı sıradan derslik sayınızı geçmez.",
+      ],
+      [
+        "Kâğıtta",
+        "Öğretmen kâğıdında sınıf adının altında derslik yazar. Sınıf kâğıdında, başka yerde yapılan dersin kutusunda o yer yazar.",
+      ],
     ],
   },
   {

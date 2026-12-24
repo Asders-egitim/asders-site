@@ -26,7 +26,7 @@ export const ana = {
     kutular: [
       {
         baslik: "Kime uyar",
-        metin: `Haftalık sabit grup dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami}`,
+        metin: `Haftalık sabit grup dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami} Laboratuvar gibi ortak yerler dersine bağlanır.`,
         baglar: [{ ad: "Kimlere uyar, kimlere uymaz?", yol: "yardim/#uyar-mi" }],
       },
       {

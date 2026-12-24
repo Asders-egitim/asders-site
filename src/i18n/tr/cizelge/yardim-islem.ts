@@ -23,7 +23,7 @@ export const dizme: YardimBolumu = {
         "Öğretmenin vereceği ders saati, gelebildiği saatten çok mu?",
         "Sınıfın haftalık ders saati, açık saatinden çok mu?",
         "“Şart” dediğiniz kurallardan “Mümkünse” yapabileceğiniz var mı?",
-        "Aynı dersliği çok sınıf mı kullanıyor?",
+        "Aynı dersliği ya da derslik türünü çok ders mi istiyor?",
       ],
       son: "Düzelttikten sonra “Kalanı diz”e yeniden basın.",
     },

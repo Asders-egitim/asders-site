@@ -179,5 +179,14 @@ export const listeyiGirmek: YardimBolumu = {
       ],
       ara: "blok ders ikili ders art arda saat dağılımı",
     },
+    {
+      kimlik: "ortak-yerler",
+      soru: "Laboratuvar ya da spor salonu gibi ortak yerleri nasıl tanımlarım?",
+      yanit: [
+        "“Okul” sekmesinde “Derslikler”e yeri ekleyin ve “Tür” sütunundan türünü seçin. Sonra “Branşlar”da “Nerede” sütunundan o türü ya da dersliği seçin. Tek bir ders için “Dersi düzenle” penceresindeki “Nerede” kutusunu kullanın. Çizelge aynı dersliğe aynı saatte iki ders koymaz; yer yetmezse söyler.",
+      ],
+      baglanti: { ad: "Derslikler ve dersin yeri", yol: "cizelge/ozellikler/#derslik" },
+      ara: "laboratuvar derslik salon spor salonu bilgisayar sınıfı atölye piyano odası ortak yer",
+    },
   ],
 };

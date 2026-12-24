@@ -147,7 +147,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
         maddeler: [
           "Bir öğretmen aynı saatte iki sınıfta olmaz.",
           "Bir sınıfın aynı saatte iki dersi olmaz.",
-          "Aynı dersliği kullanan iki sınıf aynı saate konmaz. Dersliği yazılmamış sınıf için bu denetim yapılmaz.",
+          "Aynı dersliğe aynı saatte iki ders konmaz. Sınıfın dersliği ve dersin yeri boşsa, sayı sınırı da yoksa bu denetim yapılmaz.",
           "Öğretmenin, sınıfın, dersliğin ve dersin kapalı saatine ders konmaz.",
           "Öğretmenin “Soru çözüm saati”ne ders konmaz.",
           "“Aynı gün olmasın” dediğiniz iki ders aynı güne gelmez.",
