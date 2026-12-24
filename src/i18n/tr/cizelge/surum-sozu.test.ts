@@ -9,7 +9,7 @@ import "./index";
 const BEKLIYOR = { ...gercek, surum: "", tarih: "" };
 const DENEME = { ...gercek, surum: "7.0.0", tarih: "2027-01-15" };
 /** Sayfanın yalnız yayımlanmamış hâlde bastığı sözler (koşulu şablonda). */
-const SABLON_KOSULLU = /\.(bekliyor|ozetBekliyor|tekDosyaBekliyor|bekleyenNot)$|^indir\.kapali\./;
+const SABLON_KOSULLU = /\.(bekliyor|ozetBekliyor|tekDosyaBekliyor|bekleyenNot)$/;
 const GELECEK =
   /ile gelecek|sürümüyle gelecek|henüz yayında değil|henüz yayımlanmadı|İndireceğiniz/;
 
@@ -44,7 +44,7 @@ describe("sürüm yayımlanmadan", () => {
     expect(indir.filter(([, s]) => s.includes("{surum}")).map(([yol]) => yol)).toEqual([
       "bekliyor",
     ]);
-    expect(t.indir.yollar.kurulum.metin).not.toContain("bunu seçin");
+    expect(t.indir.hangisi.kurulu).not.toContain("bunu seçin");
   });
 });
 
@@ -53,7 +53,7 @@ describe("sürüm yayımlanınca (deneme verisi)", () => {
     const t = await yukle(DENEME);
     const kalan = sozler(t).filter(([yol, s]) => !SABLON_KOSULLU.test(yol) && GELECEK.test(s));
     expect(kalan).toEqual([]);
-    expect(t.indir.yollar.kurulum.metin).toContain("bunu seçin");
+    expect(t.indir.hangisi.kurulu).toContain("bunu seçin");
     expect(t.indir.linux.metin).toContain("dosyayla çalışır.");
   });
 });

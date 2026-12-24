@@ -1,13 +1,10 @@
 ---
+// Ürün ana sayfası, beş bölüm: sahne, üç adım, öğretmen gelmediyse, üç kâğıt, sorular (ADR 0015).
 import Adimlar from "../../../components/cizelge/ana/Adimlar.astro";
-import GunDegisti from "../../../components/cizelge/ana/GunDegisti.astro";
+import Gelmedi from "../../../components/cizelge/ana/Gelmedi.astro";
 import Kagitlar from "../../../components/cizelge/ana/Kagitlar.astro";
-import Kurucu from "../../../components/cizelge/ana/Kurucu.astro";
-import SahneOzet from "../../../components/cizelge/ana/SahneOzet.astro";
-import Sinirlar from "../../../components/cizelge/ana/Sinirlar.astro";
 import Sorular from "../../../components/cizelge/ana/Sorular.astro";
 import TarayicidaAc from "../../../components/cizelge/ana/TarayicidaAc.astro";
-import Kapanis from "../../../components/cizelge/Kapanis.astro";
 import IlkEkran from "../../../components/sahne/IlkEkran.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
@@ -15,7 +12,6 @@ import { jsonLd, sayfaUrl, tamBaslik, urunDugumu } from "../../../lib/seo";
 import { cizelge, type Dil, dilYollari, kok, site } from "../../../lib/site";
 import "../../../styles/cizelge/ana.css";
 import "../../../styles/cizelge/ana-bolumler.css";
-import "../../../styles/cizelge/ana-dar.css";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
@@ -45,13 +41,8 @@ const veri = jsonLd({
   <IlkEkran baslik={a.ilkEkran.baslik} alt={a.ilkEkran.alt}>
     <TarayicidaAc dil={dil} birincil />
   </IlkEkran>
-  <SahneOzet dil={dil} />
   <Adimlar dil={dil} />
-  <GunDegisti dil={dil} />
+  <Gelmedi dil={dil} />
   <Kagitlar dil={dil} />
-  <Sinirlar dil={dil} />
-  <Sorular dil={dil}>
-    <Kurucu dil={dil} />
-  </Sorular>
-  <Kapanis dil={dil} soz={a.kapanis.baslik} />
+  <Sorular dil={dil} />
 </CizelgeTaban>

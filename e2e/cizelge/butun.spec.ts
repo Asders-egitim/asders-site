@@ -1,5 +1,4 @@
-// Sayfalar arası sözler: ürün adı bölünmez, telefonda kapanan bölümler açılır ve adları "gizle"ye döner,
-// yazdırmada bütün yanıtlar basılır.
+// Sayfalar arası sözler: ürün adı bölünmez; kapalı kutular çapayla ve aramayla açılır, yazdırmada hepsi basılır.
 import { expect, type Page, test } from "@playwright/test";
 
 const SAYFALAR = [
@@ -55,40 +54,36 @@ for (const width of [390, 360]) {
   });
 }
 
-test.describe("telefonda kapanan bölümler", () => {
-  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+test("kapalı kutular: Özellikler'de yalnız Ayrıntılar, hepsi kapalı gelir, yazdırırken açılır ve geri kapanır", async ({
+  page,
+}) => {
+  await page.goto("/tr/cizelge/ozellikler/");
+  const kutular = page.locator("main details");
+  const kapali = page.locator("main details:not([open])");
+  await expect(kutular).toHaveCount(17);
+  await expect(kapali).toHaveCount(17);
+  // Metin DOM'dadır: sayfa içi arama bulur.
+  await expect(page.locator("#kurallar details")).toContainText("her zaman uyduğu sekiz kural");
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  await expect(kapali).toHaveCount(0);
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await expect(kapali).toHaveCount(17);
+  await page.locator("#kurallar summary").click();
+  await expect(
+    page.locator("#kurallar").getByText("Bir öğretmen aynı saatte iki sınıfta olmaz."),
+  ).toBeVisible();
+});
 
-  test("üçü de kapalı gelir; açılınca adı 'gizle' olur", async ({ page }) => {
-    await page.goto("/tr/cizelge/");
-    for (const [kimlik, ac, kapa] of [
-      ["saat-ekrani", "Saat girme ekranını göster", "Saat girme ekranını gizle"],
-      ["gelmedi-yolu", "Gelmeyen öğretmen için ne yapılır?", "Gelmeyen öğretmen yanıtını gizle"],
-      ["yapmaz-diger", "Yapmadığı öbür işler", "Öbür işleri gizle"],
-    ] as const) {
-      const govde = page.locator(`#${kimlik}`);
-      await expect(govde, kimlik).toHaveAttribute("hidden", "until-found");
-      await page.getByRole("button", { name: ac, exact: true }).tap();
-      await expect(govde, kimlik).not.toHaveAttribute("hidden");
-      const gizle = page.getByRole("button", { name: kapa, exact: true });
-      await expect(gizle, kimlik).toHaveAttribute("aria-expanded", "true");
-      await gizle.tap();
-      await expect(govde, kimlik).toHaveAttribute("hidden", "until-found");
-    }
-  });
-
-  test("çapa bağlantısı bölümü açar", async ({ page }) => {
-    await page.goto("/tr/cizelge/#yapmaz-diger");
-    await expect(page.locator("#yapmaz-diger")).not.toHaveAttribute("hidden");
-  });
-
-  test("yazdırmada kapalı bölümler açılır, sonra eski hâline döner", async ({ page }) => {
-    await page.goto("/tr/cizelge/");
-    await expect(page.locator("main [hidden='until-found']")).toHaveCount(3);
-    await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
-    await expect(page.locator("main [hidden='until-found']")).toHaveCount(0);
-    await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
-    await expect(page.locator("main [hidden='until-found']")).toHaveCount(3);
-  });
+test("çapa kapalı konuyu açar: İndir, Lisans, Yardım ve Yenilikler", async ({ page }) => {
+  for (const adres of ["indir/#yedek", "lisans/#subeler", "yardim/#uyar-mi", "yenilikler/#5-0"]) {
+    await page.goto(`/tr/cizelge/${adres}`);
+    const konu = page.locator(`[id="${adres.split("#")[1]}"]`);
+    await expect(konu, adres).toBeVisible();
+    await expect(
+      page.locator("main details[open]:has(> :target) > summary"),
+      adres,
+    ).toBeInViewport();
+  }
 });
 
 test("Yardım yazdırılınca bütün yanıtlar açıktır; PDF betiksiz hâlin iki katından uzundur", async ({

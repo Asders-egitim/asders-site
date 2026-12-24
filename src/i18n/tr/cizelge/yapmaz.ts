@@ -1,10 +1,12 @@
-// Ürünün yapmadıkları. Ana sayfanın "Çizelge neyi yapmaz" bölümü ile Yardım'daki yanıtlar aynı sözleri
-// buradan okur. İki öbek: biri gerekiyorsa ürün kuruma uygun değildir; öbürü yalnız yapılmayan işlerdir.
+// Ürünün yapmadıkları. Tam liste Yardım'dadır ("Kurumuma uyar mı?"); ürün ana sayfası tek cümlesini yazar. İki öbek: biri gerekiyorsa ürün kuruma uygun değildir; öbürü yalnız yapılmayan işlerdir.
 import type { Madde } from "./madde";
 
 /** Okulun kapsamı: tek cümle, her yerde aynı (site.config.json `kapsam` da bu cümleyle biter; testli). */
 export const okulKapsami =
   "Seçmeli ders, grup bölme ve nöbet listesi gerekmiyorsa okullar da kullanabilir.";
+
+/** Ürün ana sayfasındaki tek cümle; yanında Yardım'ın "uyar mı" bölümüne bağlantı durur. */
+export const yapmazKisa = "Seçmeli ders, sınıfı bölme ve nöbet listesi yoktur.";
 
 export const uygunDegil: readonly Madde[] = [
   [
@@ -18,7 +20,7 @@ export const uygunDegil: readonly Madde[] = [
   ],
 ];
 
-export const yapmaz: readonly Madde[] = [
+const yapmaz: readonly Madde[] = [
   [
     "Birebir ve telafi",
     "birebir ders için ayrı bir bölümü yoktur. Haftalık programda dersi istediğiniz güne taşırsınız. Yalnız bir günlük değişiklik “Bugün” ekranında yapılır: orada ders o günün başka saatine geçer, başka güne geçmez.",

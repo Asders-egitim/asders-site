@@ -1,17 +1,19 @@
 ---
+// İndir: solda tek yol (tarayıcıda açın), sağda kapalı konular. Sürüm yayımlanınca Windows konusu açık gelir ve solda ona
+// giden düğme durur.
 import BaglantiGonder from "@asders/tarz/astro/BaglantiGonder.astro";
 import BaskaYollar from "../../../components/cizelge/ic/BaskaYollar.astro";
 import Dene from "../../../components/cizelge/ic/Dene.astro";
-import KapaliKurulum from "../../../components/cizelge/ic/KapaliKurulum.astro";
 import Kodlu from "../../../components/cizelge/ic/Kodlu.astro";
+import Konu from "../../../components/cizelge/ic/Konu.astro";
 import Tablo from "../../../components/cizelge/ic/Tablo.astro";
 import WindowsKurma from "../../../components/cizelge/ic/WindowsKurma.astro";
 import Kapanis from "../../../components/cizelge/Kapanis.astro";
-import Icindekiler from "../../../components/Icindekiler.astro";
 import Not from "../../../components/Not.astro";
 import SayfaBasi from "../../../components/SayfaBasi.astro";
 import { ceviri } from "../../../i18n";
 import CizelgeTaban from "../../../layouts/CizelgeTaban.astro";
+import { urunUstu } from "../../../layouts/gezinti";
 import { doldur } from "../../../lib/metin";
 import { cizelgeGonder, type Dil, dilYollari } from "../../../lib/site";
 import { siradakiSurum, surum, yayinda } from "../../../veri/surum";
@@ -23,139 +25,68 @@ const t = ceviri(dil).cizelge;
 const i = t.indir;
 const e = t.eylem;
 const yayimda = yayinda();
-const sirada = (s: string) => doldur(s, { surum: siradakiSurum });
 const ozetler = surum.dosyalar.filter((d) => d.sha256 !== "");
-const bolumler = [
-  ["hangisi", i.hangisi.baslik],
-  ["windows", i.windows.baslik],
-  ["linux", i.linux.baslik],
-  ["mac", i.mac.baslik],
-  ["telefon", i.telefon.baslik],
-  ["gerekenler", i.gerekenler.baslik],
-  ["yedek", i.yedek.baslik],
-  ["guncelleme", i.guncelleme.baslik],
-  ["bilgi-islem", i.bt.baslik],
-].map(([kimlik, ad]) => ({ yol: `#${kimlik}`, ad: ad as string }));
 ---
 <CizelgeTaban genis dil={dil} yol="cizelge/indir/" baslik={i.seoBaslik} aciklama={i.seoAciklama}>
-  <SayfaBasi baslik={i.baslik} giris={i.giris}>
-    {!yayimda && <Not class="ic-bekliyor">{sirada(i.bekliyor)}</Not>}
+  <SayfaBasi baslik={i.baslik} giris={i.giris} ust={urunUstu(dil)}>
     <p class="ic-cihaz" data-cihaz="mac" hidden>{i.cihaz.mac}</p>
     <p class="ic-cihaz" data-cihaz="telefon" hidden>{i.cihaz.telefon}</p>
-    <Icindekiler kimlik="icindekiler" baglar={bolumler} slot="yan" />
-    <Fragment slot="alt">
-      <div class="ic-yollar">
-        <div class="as-yigin as-hat">
-          <h2 class="kart-basligi">
-            <span class="ic-yalniz-fare">{i.yollar.tarayici.baslik}</span>
-            <span class="ic-yalniz-dokunma">{i.yollar.tarayici.baslikDokunma}</span>
-          </h2>
-          <p>{i.yollar.tarayici.metin}</p>
-          <Dene dil={dil} />
-          <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#baslangic`}>{i.yollar.tarayici.ilkKez}</a></p>
-        </div>
-        <div class="as-yigin as-hat" data-cihaz="windows linux">
-          <h2 class="kart-basligi">{i.yollar.kurulum.baslik}</h2>
-          <p>{i.yollar.kurulum.metin}</p>
-          {
-            yayimda ? (
-              <p><a class="as-dugme as-dugme--buyuk" href="#windows">{e.windowsIndir}</a></p>
-            ) : (
-              <p><a class="as-baglanti--tek" href="#windows">{sirada(i.yollar.kurulum.bekliyor)}</a></p>
-            )
-          }
-        </div>
-      </div>
-    </Fragment>
-  </SayfaBasi>
-  <div class="as-akis">
-    <div class="as-sayfa ic-govde">
-        <section class="as-yigin" id="hangisi">
-          <h2>{i.hangisi.baslik}</h2>
-          <p>{i.hangisi.giris}</p>
-          <div class="ic-tablolu">
-            <div><Tablo ad={i.hangisi.baslik} sutunlar={i.hangisi.sutunlar} satirlar={i.hangisi.satirlar} /></div>
-            <Not>{i.hangisi.not}</Not>
-          </div>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
-        </section>
-
-        {
-          yayimda ? (
-            <Fragment>
-              <WindowsKurma dil={dil} />
-              <BaskaYollar dil={dil} />
-            </Fragment>
-          ) : (
-            <KapaliKurulum dil={dil}>
-              <WindowsKurma dil={dil} />
-              <BaskaYollar dil={dil} />
-            </KapaliKurulum>
-          )
-        }
-
-        <section class="as-yigin" id="mac">
-          <h2>{i.mac.baslik}</h2>
-          <p>{i.mac.metin}</p>
-          <p>{i.mac.safari}</p>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
-        </section>
-
-        <section class="as-yigin" id="telefon">
-          <h2>{i.telefon.baslik}</h2>
-          <p>{i.telefon.metin}</p>
-          <div class="ic-gonder"><BaglantiGonder {...cizelgeGonder} /></div>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
-        </section>
-
-        <section class="as-yigin" id="gerekenler">
-          <h2>{i.gerekenler.baslik}</h2>
-          <ul>{i.gerekenler.maddeler.map((m) => (<li>{m}</li>))}</ul>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
-        </section>
-
-        <section class="as-yigin" id="yedek">
-          <h2>{i.yedek.baslik}</h2>
-          <div class="ic-tablolu">
-            <div><Tablo ad={i.yedek.baslik} sutunlar={i.yedek.sutunlar} satirlar={i.yedek.satirlar} /></div>
-            <div class="as-yigin">
-              <Not uyari>{i.yedek.uyari}</Not>
-              <p>{i.yedek.telefonUyarisi}</p>
-              <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#kayip-program`}>{i.yedek.baglanti}</a></p>
-            </div>
-          </div>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
-        </section>
-
-        <section class="as-yigin" id="guncelleme">
-          <h2>{i.guncelleme.baslik}</h2>
-          <ul>
-            {i.guncelleme.maddeler.map((m) => (<li>{m}</li>))}
-            <li>{yayimda ? i.guncelleme.tekDosya : i.guncelleme.tekDosyaBekliyor}</li>
-            <li>{i.guncelleme.uyari}</li>
-          </ul>
-          <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yenilikler/`}>{i.guncelleme.degisen}</a></p>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
-        </section>
-
-        <section class="as-yigin" id="bilgi-islem">
-          <h2>{i.bt.baslik}</h2>
-          <p>{i.bt.giris}</p>
-          <div class="as-sss">
-            <details>
-              <summary><h3>{i.bt.ac}</h3></summary>
-              <ul>
-                <li>{i.bt.imza}</li>
-                {ozetler.map((d) => (<li class="ic-ozet"><Kodlu metin={doldur(i.bt.ozet, { ad: d.ad, sha256: d.sha256 })} /></li>))}
-                {i.bt.maddeler.map((m) => (<li><Kodlu metin={m} /></li>))}
-              </ul>
-            </details>
-          </div>
-          <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
-        </section>
+    <Dene dil={dil} />
+    {
+      yayimda ? (
+        <p data-cihaz="windows linux"><a class="as-dugme as-dugme--buyuk" href="#windows">{e.windowsIndir}</a></p>
+      ) : (
+        <Not class="ic-bekliyor">{doldur(i.bekliyor, { surum: siradakiSurum })}</Not>
+      )
+    }
+    <div class="as-sss konular" slot="yan">
+      <Konu kimlik="hangisi" baslik={i.hangisi.baslik}>
+        <p>{i.hangisi.giris}</p>
+        <Tablo ad={i.hangisi.baslik} sutunlar={i.hangisi.sutunlar} satirlar={i.hangisi.satirlar} />
+        <p>{i.hangisi.kurulu}</p>
+        <Not>{i.hangisi.not}</Not>
+        <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#baslangic`}>{i.hangisi.ilkKez}</a></p>
+      </Konu>
+      <Konu kimlik="windows" baslik={i.windows.baslik} acik={yayimda}><WindowsKurma dil={dil} /></Konu>
+      <Konu kimlik="baska-yollar" baslik={i.baska.baslik}><BaskaYollar dil={dil} /></Konu>
+      <Konu kimlik="mac" baslik={i.mac.baslik}>
+        <p>{i.mac.metin}</p>
+        <p>{i.mac.safari}</p>
+      </Konu>
+      <Konu kimlik="telefon" baslik={i.telefon.baslik}>
+        <p>{i.telefon.metin}</p>
+        <div class="ic-gonder"><BaglantiGonder {...cizelgeGonder} /></div>
+      </Konu>
+      <Konu kimlik="gerekenler" baslik={i.gerekenler.baslik}>
+        <ul>{i.gerekenler.maddeler.map((m) => (<li>{m}</li>))}</ul>
+      </Konu>
+      <Konu kimlik="yedek" baslik={i.yedek.baslik}>
+        <Tablo ad={i.yedek.baslik} sutunlar={i.yedek.sutunlar} satirlar={i.yedek.satirlar} />
+        <Not uyari>{i.yedek.uyari}</Not>
+        <p>{i.yedek.telefonUyarisi}</p>
+        <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#kayip-program`}>{i.yedek.baglanti}</a></p>
+      </Konu>
+      <Konu kimlik="guncelleme" baslik={i.guncelleme.baslik}>
+        <ul>
+          {i.guncelleme.maddeler.map((m) => (<li>{m}</li>))}
+          <li>{yayimda ? i.guncelleme.tekDosya : i.guncelleme.tekDosyaBekliyor}</li>
+          <li>{i.guncelleme.uyari}</li>
+        </ul>
+        <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yenilikler/`}>{i.guncelleme.degisen}</a></p>
+      </Konu>
+      <Konu kimlik="bilgi-islem" baslik={i.bt.baslik}>
+        <p>{i.bt.giris}</p>
+        <ul>
+          <li>{i.bt.imza}</li>
+          {ozetler.map((d) => (<li class="ic-ozet"><Kodlu metin={doldur(i.bt.ozet, { ad: d.ad, sha256: d.sha256 })} /></li>))}
+          {i.bt.maddeler.map((m) => (<li><Kodlu metin={m} /></li>))}
+        </ul>
+      </Konu>
     </div>
-  </div>
-  <Kapanis dil={dil} soz={yayimda ? i.son.baslikYayinda : i.son.baslik} />
+  </SayfaBasi>
+  <Kapanis dil={dil} soz={i.son.baslik}>
+    <a class="as-dugme as-dugme--buyuk" href={`/${dil}/cizelge/yardim/`}>{i.son.dugme}</a>
+  </Kapanis>
   <script>
     import { capayiIzle } from "../../../components/cizelge/ic/capa";
 

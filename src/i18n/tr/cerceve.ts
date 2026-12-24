@@ -1,4 +1,4 @@
-// Her sayfada görünen sözler: üst bilgi, alt bilgi, paylaşım görseli ve yapısal veri. Ürün satırının
+// Her sayfada görünen sözler: üst bilgi, alt bilgi, paylaşım görseli ve yapısal veri. Ürünün
 // bağlantı adları ürün sözlerindedir (tr/cizelge/cerceve.ts).
 export const cerceve = {
   dilAdi: "Türkçe",
@@ -16,12 +16,10 @@ export const cerceve = {
     urunler: "Ürünler",
     // Ürün yayımlanana kadar ürün sütununda yalnız bu söz durur, bağlantısız.
     urunSozu: "ASDers Çizelge: haftalık ders programı",
-    yenilikler: "Yenilikler",
     marka: "ASDers",
     kunye: "Künye",
     gizlilik: "Gizlilik",
-    rehber: "Rehber",
-    rehberBagi: "Rehber yazıları",
+    rehberBagi: "Rehber",
     // Yalnız ürün sayfalarının alt bilgisinde.
     eskiAd: "ASDers Çizelge’nin eski adı Mozaik’ti; inen dosyalarda ve simgede bu adı görürsünüz.",
   },

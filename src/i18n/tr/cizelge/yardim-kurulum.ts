@@ -143,6 +143,10 @@ export const listeyiGirmek: YardimBolumu = {
         "“Öğretmenler” sekmesindeki “Müsaitlik” (kim ne zaman gelemiyor) tablosunda güne basın, sonra bütün günü ya da yalnız gelemediği saatleri kapatın. Çizelge oraya ders koymaz.",
       ],
       baglanti: { ad: "“Müsaitlik” tablosu", yol: "cizelge/ozellikler/#musaitlik" },
+      ek: {
+        ad: "Öğretmenlere gelemedikleri saatleri nasıl sorarsınız?",
+        yol: "rehber/ogretmenden-gelemedigi-saatleri-isteme/",
+      },
       ara: "boş gün boş gün vermek izin günü izinli gelemiyor gelmiyor raporlu müsait kapalı gün",
     },
     {

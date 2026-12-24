@@ -1,4 +1,4 @@
-// Yardım sayfası. `yardimSorulari` bütün soruların düz listesidir: ana sayfa altı soruyu kimliğiyle
+// Yardım sayfası. `yardimSorulari` bütün soruların düz listesidir: ürün ana sayfası dört soruyu kimliğiyle
 // buradan okur, FAQPage yapısal verisi de bundan üretilir.
 import type { GorselAdi } from "./gorseller";
 import type { Madde } from "./madde";
@@ -84,15 +84,16 @@ export const yardim = {
   seoAciklama:
     "ASDers Çizelge kurumunuza uyar mı, ilk adımlar, yedek alma, kaybolan programı bulma, sığmayan dersler, yazdırma ve lisans: sorular ve kısa yanıtlar.",
   baslik: "Yardım",
-  giris: `Aradığınız başlığa basın. Sorunuzun yanıtı burada yoksa bize yazın.${surumNotu()}`,
-  don: "Konulara dön",
+  giris: `Sorunuzu arayın ya da konusunu açın.${surumNotu()}`,
+  soruSayisi: "{n} soru",
+  kapanis: "Bulamadınız mı?",
   suz: {
     etiket: "Sorularda arayın",
     sonuclar: "Arama sonuçları",
     bulundu: "{n} soru bulundu.",
     yok: "Bu sözle soru bulunamadı. Başka bir sözle deneyin ya da bize sorun:",
   },
-  kilavuz: { kimlik: "baslangic", baslik: "İlk kez mi? Adım adım başlayın", adimlar },
+  kilavuz: { kimlik: "baslangic", baslik: "Adım adım başlayın", adimlar },
   bolumler,
   olmuyorsa: {
     kimlik: "olmuyorsa",

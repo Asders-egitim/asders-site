@@ -1,8 +1,7 @@
 // Ekran görüntülerinin sözleri, sahne başına bir kayıt. Bütün sayfalar buradan okur. Görüntülerdeki adlar
 // örnek bir kursundur; sözler görüntüde gerçekten yazanı söyler. `alt` akıştaki kırpımı (geniş ve dar hâlinin
 // ikisinde de doğru olanı), `buyukAlt` pencerede açılan tam ekranı anlatır. `cerceve` görüntünün aygıt
-// çerçevesidir: uygulama ekranı (küçük pencere görüntüsü de), A4 kâğıt ya da telefon. `notlar` ana sayfada görüntünün altındaki
-// maddelerdir; iki kırpımda da görünen şeyi söyler. `ad` görüntünün kısa adıdır ("Büyüt" bağlantısı ve
+// çerçevesidir: uygulama ekranı (küçük pencere görüntüsü de), A4 kâğıt ya da telefon. `ad` görüntünün kısa adıdır ("Büyüt" bağlantısı ve
 // pencere bu adı taşır). src/assets/ekran'da yalnız burada adı geçen görüntüler durur.
 interface Gorsel {
   ad: string;
@@ -10,7 +9,6 @@ interface Gorsel {
   altyazi: string;
   buyukAlt: string;
   cerceve: "ekran" | "kagit" | "telefon";
-  notlar?: readonly string[];
 }
 
 const sahneler = {
@@ -38,14 +36,6 @@ const sahneler = {
     buyukAlt:
       "“Geldiği günler” tablosu: 13 öğretmenin altı günü; Murat Ünal cumartesi ve pazar “KAPALI”, Filiz Esen çarşamba “yalnız sabah gelir”.",
   },
-  "ogretmen-saat": {
-    ad: "Öğretmen saatleri görseli",
-    cerceve: "ekran",
-    alt: "“Hasan Kaya · Cuma” penceresi: “Yalnız sabah gelir” seçili; 5, 6, 7 ve 8. saatler çarpıyla kapalı.",
-    altyazi: "Bütün günü ya da yalnız gelemediği saatleri kapatırsınız.",
-    buyukAlt:
-      "Müsaitlik tablosunun üstünde Hasan Kaya’nın cuma saatleri; tabloda “yalnız sabah gelir” yazıyor.",
-  },
   kurallar: {
     ad: "Kurallar görseli",
     cerceve: "ekran",
@@ -67,10 +57,6 @@ const sahneler = {
   bugun: {
     ad: "Bugün sekmesi görseli",
     cerceve: "ekran",
-    notlar: [
-      "Her satır, gelmeyen öğretmenin bir dersidir: saat, sınıf ve derslik.",
-      "“Yerine giren” kutusundan o derse girecek öğretmeni seçersiniz.",
-    ],
     alt: "Boş dersler listesi: gelmeyen Hasan Kaya’nın 3, 4 ve 5. derslerine Sevgi Işık, 6. dersine Nuray Eren giriyor. Her adın altında “Aynı branş” ya da “Başka branş” yazıyor.",
     altyazi: "“Bugün” sekmesi: gelmeyen öğretmenin her dersine kim giriyor.",
     buyukAlt:

@@ -1,269 +1,160 @@
-/* Ürün ana sayfasında önizlemenin altındaki bölümler. Tek kalıp: başlık bölümün üstünde tek parça (sütuna girmez),
-   altında on iki sütunlu tek ızgara (5 | 3 | 4 ya da 5 | 7). Kutu, çizgi ve görseller hep aynı üç kenardan başlar; özet şeridi
-   (sahne-ozet.css) ve paketin üç adımı da aynı aralıktadır. Bölüm arası sitenin tek ritmidir (styles/genel.css). */
+/* Ürün ana sayfasının sahneden sonraki bölümleri: her birinde tek fikir, bölüm arası ASDers ana sayfasındaki bant kadar.
+   Üç eş parça `uc-es`, söz ve görüntü `bes-yedi` ızgarasındadır (styles/izgara.css). */
+section.ana-bolum.as-bolum {
+  padding-block: calc(var(--as-bosluk-6) + var(--as-bosluk-1));
+}
 
 @media (min-width: 60rem) {
-  .ana-adimlar .as-adimlar {
-    grid-template-columns: var(--iz);
-    column-gap: var(--as-bosluk-7);
-  }
-
-  .ana-adimlar .as-adimlar > li:nth-child(1) {
-    grid-column: span 5;
-  }
-
-  .ana-adimlar .as-adimlar > li:nth-child(2) {
-    grid-column: span 3;
-  }
-
-  .ana-adimlar .as-adimlar > li:nth-child(3) {
-    grid-column: span 4;
+  section.ana-bolum.as-bolum {
+    padding-block: calc(var(--as-bosluk-8) + var(--as-bosluk-4));
   }
 }
 
-/* Okuma ölçüsü: satır 80 harfi geçmez. */
-.ana-bolum :is(p, li, dd) {
-  max-width: 36rem;
-}
-
-/* Bölümün dikey dizilişi: başlık, giriş, ızgara. */
-.ana-kap {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--as-bosluk-5);
-}
-
-.ana-kap h2 {
+.ana-bolum h2 {
   margin: 0;
 }
 
-.ana-izgara {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: var(--as-bosluk-5);
+.ana-bolum h2 + .as-giris {
+  margin-block: var(--as-bosluk-2) 0;
 }
 
-.ana-izgara p {
+.ana-bolum .uc-es {
+  margin-block-start: var(--as-bosluk-6);
+}
+
+.ana-bolum .uc-es > li > :is(h3, p) {
   margin: 0;
 }
 
-.ana-kap h2 + p {
-  margin-block: var(--as-bosluk-4) 0;
+/* ------------------------------------------------ üç kâğıt */
+.ana-bolum .ana-kagitlar > li > h3 {
+  margin-block-end: var(--as-bosluk-3);
 }
 
-/* Bölüm başlığının altı 16 px (ızgaranın aralığı 24'tür). */
-@media (min-width: 40rem) {
-  .ana-sorular-basi {
-    row-gap: var(--as-bosluk-4);
-  }
-
-  .ana-kap > h2 {
-    margin-block-end: calc(var(--as-bosluk-4) - var(--as-bosluk-5));
-  }
-}
-
-/* 5 | 3 | 4 (genel.css'teki on iki sütun); iki parçalı bölümler 5 | 7. */
-@media (min-width: 60rem) {
-  .ana-izgara {
-    grid-template-columns: var(--iz);
-    column-gap: var(--as-bosluk-7);
-  }
-
-  .ana-izgara > * {
-    grid-column: span 5;
-  }
-
-  .ana-once > :nth-child(2) {
-    grid-column: span 3;
-  }
-
-  /* Düğmenin sarmalı yer tutmaz (display: contents): düğmenin kendisi yerleşir. */
-  .ana-once .as-dugme {
-    grid-column: span 4;
-  }
-
-  .ana-sinirlar > :nth-child(2),
-  .ana-sorular-kap > :nth-child(2),
-  .ana-gun > .ekran {
-    grid-column: span 7;
-  }
-}
-
-.ana-once .as-dugme {
-  justify-self: start;
-}
-
-/* Telefonda adım numarası başlığın yanında durur: üç adım kısalır. */
+/* Telefonda kâğıdın köşesi doğal boyunda görünür (yazısı okunur); tamamı "Tamamını gör"dedir. */
 @media (max-width: 39.99rem) {
-  .ana-adimlar .as-adimlar > li {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: var(--as-bosluk-3);
+  .ana-kagitlar .ekran.ekran--kucuk picture img {
+    height: 14.5rem;
+    object-fit: none;
+    object-position: left top;
   }
 
-  .ana-adimlar .as-adimlar > li::before,
-  .ana-adimlar .as-adimlar h3 {
-    margin: 0;
+  .ana-kagitlar .ekran[data-sahne="kagit-sinif"] picture img {
+    object-position: top;
   }
 
-  .ana-adimlar .as-adimlar > li > p {
-    grid-column: 1 / -1;
-    margin-block: var(--as-bosluk-1) 0;
-  }
-
-  .ana-once {
-    gap: var(--as-bosluk-3);
+  /* Öğretmen kâğıdının adı ortadadır, yarım görünmesin: tablosu görünür. */
+  .ana-kagitlar .ekran[data-sahne="kagit-ogretmen"] picture img {
+    object-position: left bottom;
   }
 }
 
-/* ------------------------------------------------ günü değişti: söz | görsel (1:1, 40rem) */
-/* Çerçeve görüntüye oturur (ekran.css): sütun genişse bile iki yanda boş bant kalmaz; koyu görünümde bant
-   görüntüden ayrı bir ton olurdu. */
-
-/* 1536 px'ten itibaren görselin yanına sözü ve notları da sığar: söz | görsel | görselin sözü. */
-@media (min-width: 96rem) {
-  .ana-gun > .ekran {
-    display: grid;
-    grid-template-columns: 40rem minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
-    align-items: start;
-    column-gap: var(--as-bosluk-5);
-  }
-
-  .ana-gun .ekran > .ekran__resim {
-    grid-area: 1 / 1 / -1;
-  }
-
-  .ana-gun > .ekran > :is(.ekran__altyazi, .ekran__notlar, .as-buyut) {
-    grid-column: 2;
-  }
+/* ------------------------------------------------ üç adım: görüntü, numaralı ad, tek cümle */
+.ana-adimlar {
+  counter-reset: adim;
 }
 
-/* Küçük önizleme, altında "Büyüt": bölümü uzatmaz. */
-.ana-saat {
-  max-width: 10rem;
+.ana-adimlar > li {
+  counter-increment: adim;
 }
 
-.ana-saat .ekran {
-  gap: var(--as-bosluk-1);
+.ana-adimlar h3::before {
+  content: counter(adim) ". ";
+  color: var(--as-vurgu);
 }
 
-.ana-saat .ekran .as-aygit--ekran {
+.ana-bolum .ana-adimlar > li > h3 {
+  margin-block: var(--as-bosluk-4) var(--as-bosluk-1);
+}
+
+/* Üç görüntü aynı oranda durur, taşan alt kısım kırpılır. Çerçeve görüntünün doğal eninden geniş olmaz: büyütülmez. */
+.ekran-resmi {
+  overflow: hidden;
+  aspect-ratio: 1120 / 814;
+  max-width: 33.5rem;
+  border: 1px solid var(--as-cizgi);
+  border-radius: var(--as-kose-lg);
+  background: var(--as-arac);
+  box-shadow: var(--as-kot-1);
+}
+
+.ekran-resmi img {
+  display: block;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
 }
 
-@media (min-width: 40rem) {
-  .ana-bolum .ana-gun > .as-yigin {
-    --as-yigin-boslugu: var(--as-bosluk-3);
+/* Öğretmenin PDF'i dardır (360 px): kendi boyunda, ortada. */
+.ekran-resmi picture:not([class]) img {
+  max-width: 22.5rem;
+  margin-inline: auto;
+}
+
+/* Telefonda dar kırpımlar gelir; görüntüler biraz basık: sayfa kısa kalır. */
+@media (max-width: 39.99rem) {
+  .ekran-resmi {
+    aspect-ratio: 3 / 2;
+    max-width: 22.5rem;
   }
 }
 
-/* ------------------------------------------------ üç kâğıt tek satırda; küçük önizlemeler aynı hizada biter */
-.ana-kagitlar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--as-bosluk-5);
-}
-
-@media (min-width: 44rem) {
-  .ana-kagitlar {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (max-width: 43.99rem) {
+  .ana-bolum .uc-es {
+    gap: var(--as-bosluk-5);
+    margin-block-start: var(--as-bosluk-5);
   }
 }
 
-/* Pano çarşafı geniş, telefondaki kâğıt dardır: 5 | 3 | 4. */
+/* ------------------------------------------------ öğretmen gelmediyse: söz görüntünün ortasında */
 @media (min-width: 60rem) {
-  .ana-kagitlar {
-    grid-template-columns: var(--iz);
-    column-gap: var(--as-bosluk-7);
+  .bes-yedi.ana-gelmedi {
+    align-items: center;
   }
 
-  .ana-kagitlar > :nth-child(1) {
-    grid-column: span 5;
-  }
-
-  .ana-kagitlar > :nth-child(2) {
-    grid-column: span 3;
-  }
-
-  .ana-kagitlar > :nth-child(3) {
-    grid-column: span 4;
-  }
-
-  .ana-kagitlar {
-    container-type: inline-size;
-  }
-
-  .ana-cikti .ekran {
-    width: calc((100cqi - 11 * var(--as-bosluk-7)) / 4 + 2 * var(--as-bosluk-7));
+  /* Tek görüntü kendi doğal enindedir (624 px ve çerçevesi). */
+  .ana-gelmedi .ekran.ekran--dolu {
+    --goruntu-eni: 39.75rem;
   }
 }
 
-.ana-cikti {
+/* ------------------------------------------------ sayfanın sonu: tek düğme ve ürünün öbür sayfaları */
+.ana-son {
   display: flex;
   flex-direction: column;
-  gap: var(--as-bosluk-2);
+  align-items: center;
+  gap: var(--as-bosluk-4);
+  margin-block-start: var(--as-bosluk-7);
 }
 
-.ana-cikti > :is(h3, p) {
-  margin: 0;
+.ana-son .ana-dokunma {
+  flex: none;
+  align-items: center;
+  text-align: center;
 }
 
-@media (min-width: 44rem) {
-  .ana-cikti > p {
-    flex: 1 1 auto;
-  }
-}
-
-/* Telefonda öğretmen kâğıdı yerine telefondaki PDF; önizleme kısa kalır. */
-.ana-cikti__dar {
-  display: none;
-}
-
-@media (max-width: 39.99rem) {
-  .ana-cikti__genis {
-    display: none;
-  }
-
-  .ana-cikti__dar {
-    display: block;
-  }
-}
-
-/* ------------------------------------------------ neyi yapmaz: iki ayrı öbek; ikincisi iki sütunlu liste */
-.ana-sinirlar h3 {
-  margin: 0 0 var(--as-bosluk-3);
-}
-
-/* Boşluk maddededir: ikinci sütunun madde imi de ızgaranın kenarından aynı uzaklıkta durur. */
-.ana-liste {
-  margin: 0;
-  padding: 0;
-}
-
-.ana-liste li {
-  margin: 0 0 var(--as-bosluk-2) 1.25rem;
-  break-inside: avoid;
-}
-
-@media (min-width: 60rem) {
-  .ana-liste--iki {
-    columns: 2;
-    column-gap: var(--as-bosluk-5);
-  }
-}
-
-/* ------------------------------------------------ sorular (iki sütun eninde) ve kurucu notu */
-.ana-sorular-basi {
+.ana-son ul {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 var(--as-bosluk-5);
+  justify-content: center;
+  gap: 0 clamp(var(--as-bosluk-2), 3vw, var(--as-bosluk-5));
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.ana-kurucu {
-  align-content: start;
+.ana-son li {
+  margin: 0;
+}
+
+.ana-son li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* “Size uyar mı?” bağlantısı iki satıra bölünmez. */
+#neyi-yapmaz a {
+  white-space: nowrap;
 }

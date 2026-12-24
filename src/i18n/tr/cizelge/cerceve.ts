@@ -16,8 +16,8 @@ export const cerceve = {
   },
   /** Ürün sayfalarının kapanışındaki tek cümle. */
   kapanis: {
-    dene: "Kendi sınıflarınızla deneyin",
-    lisans: "Yazmadan önce tarayıcıda deneyebilirsiniz",
+    dene: "Siz de deneyin",
+    lisans: "Önce siz deneyin",
   },
   /** Rehber listesinin yalnız ekran okuyucuya görünen bölüm başlığı. */
   rehberListesi: "Yazılar",
@@ -27,11 +27,13 @@ export const cerceve = {
     dene: "Örnek haftayı deneyin",
   },
   gezinti: {
-    etiket: "Ana gezinti",
     ozellikler: "Özellikler",
     indir: "İndir",
     lisans: "Lisans",
     yardim: "Yardım",
+    yenilikler: "Yenilikler",
+    /** Alt sayfanın başındaki "Çizelge › Lisans" satırının ekran okuyucudaki adı. */
+    neredesiniz: "Neredesiniz",
   },
   // Yapısal veride programın tarifi.
   programTarifi: `ASDers Çizelge, özel öğretim kursu, dershane ve etüt merkezi için haftalık ders programını dizer. ${okulKapsami} ${surumeGore(

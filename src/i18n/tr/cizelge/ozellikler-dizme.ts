@@ -4,7 +4,9 @@ import type { Bolum } from "./ozellik-tip";
 export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "program",
-    baslik: "“Program” sekmesi: haftayı dizdirin",
+    baslik: "Haftayı dizdirin",
+    ozet: "“Programı diz” düğmesine basın; Çizelge dersleri kurallarınıza göre dizer. Sabitlediğiniz dersler yerinden oynamaz.",
+    gorsel: "hafta",
     maddeler: [
       [
         "Dizme",
@@ -28,11 +30,12 @@ export const dizmeBolumleri: readonly Bolum[] = [
         "Ders kutularının rengi öğretmene, sınıfa, dersliğe ya da branşa göre değişir. Öğretmenin ve sınıfın rengini hazır 36 renkten seçersiniz.",
       ],
     ],
-    gorseller: ["hafta"],
   },
   {
     kimlik: "elle",
     baslik: "Dersi elle taşıyın",
+    ozet: "Dersi sürükleyin ya da önce derse, sonra yeni saatine basın. Konamayacağı yerde nedeni yazar.",
+    gorsel: "tasi-neden",
     maddeler: [
       ["Taşıma", "Dersi sürükleyin ya da önce derse, sonra yeni saatine basın."],
       [
@@ -52,11 +55,12 @@ export const dizmeBolumleri: readonly Bolum[] = [
         "“Geri al” ve “İleri al” düğmeleri ekranın üstünde hep durur; Çizelge açık kaldığı sürece son 30 işlemi hatırlar.",
       ],
     ],
-    gorseller: ["tasi-neden"],
   },
   {
     kimlik: "sigmayan",
     baslik: "Ders sığmayınca ne olur?",
+    ozet: "Çizelge kaç saatin dizilmediğini yazar, bulabildiyse nedenini ve önerisini gösterir. “Dene” ile haftanın nasıl olacağını görürsünüz.",
+    gorsel: "sigmayinca",
     maddeler: [
       [
         "Nedeni",
@@ -71,11 +75,12 @@ export const dizmeBolumleri: readonly Bolum[] = [
         "Dizilmeyen derse sağ tıklayıp (dokunmatik ekranda basılı tutup) “Neden dizilmedi?” deyin.",
       ],
     ],
-    gorseller: ["sigmayinca"],
   },
   {
     kimlik: "musaitlik",
     baslik: "“Müsaitlik”: kim ne zaman gelemiyor",
+    ozet: "Öğretmenin gelemediği günü ya da saati kapatırsınız. O saate ders konmaz.",
+    gorsel: "musaitlik",
     maddeler: [
       [
         "Öğretmenler",
@@ -95,12 +100,11 @@ export const dizmeBolumleri: readonly Bolum[] = [
         "Dizilmiş haftada bir saati sonradan kapatırsanız ders silinmez, “!” ile işaretlenir. “Başka saate diz” düğmesiyle taşıtırsınız.",
       ],
     ],
-    gorseller: ["ogretmen-saat"],
   },
   {
     kimlik: "gun-degisti",
-    baslik: "Öğretmenin günü değişti: “Başka saate diz”",
-    giris: "Haftayı baştan dizmeniz gerekmez.",
+    baslik: "Öğretmenin günü değiştiyse",
+    ozet: "Haftayı baştan dizmeniz gerekmez. “Başka saate diz” yalnız o saatlerdeki dersleri taşır.",
     maddeler: [
       [
         "İşaretleyin",
@@ -112,19 +116,16 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       ["Kalanı", "Yeri bulunamayan ders yerinde kalır; Çizelge bunu söyler, siz elle taşırsınız."],
     ],
-    gorseller: ["musaitlik"],
   },
   {
     kimlik: "kurallar",
     baslik: "Kurallar: “Şart” mı, “Mümkünse” mi?",
-    giris:
-      "“Şart” dediğiniz kural bozulmaz. “Mümkünse” dediğiniz kural gerekirse bozulur; Çizelge bunu sayar.",
+    ozet: "“Şart” dediğiniz kural bozulmaz. “Mümkünse” dediğiniz kural gerekirse bozulur; Çizelge bunu sayar.",
+    gorsel: "kurallar",
     tablo: {
       baslik: "Sizin açıp kapattığınız kurallar",
       sutunlar: ["“Şart” olur mu?", "Sayı"],
-      /** Kısa hücreli tablo: dar ekranda da tablo kalır. */
       hepTablo: true,
-      kapali: true,
       satirlar: [
         ["Öğretmenin arka arkaya verdiği en çok ders", "Evet", "Okul geneli; öğretmene ayrıca"],
         ["Öğretmenin günde verdiği en çok ders", "Evet", "Okul geneli; öğretmene ayrıca"],
@@ -165,11 +166,12 @@ export const dizmeBolumleri: readonly Bolum[] = [
         ],
       },
     ],
-    gorseller: ["kurallar"],
   },
   {
     kimlik: "bugun",
-    baslik: "“Bugün” sekmesi: gelmeyenin dersine kim girecek",
+    baslik: "“Bugün”: gelmeyenin dersine kim girecek",
+    ozet: "Öğretmenin adına basın; boş kalan her derse girebilecekler, nedeniyle sıralanır. Günün listesini siz gönderirsiniz.",
+    gorsel: "bugun-gonder",
     maddeler: [
       [
         "Kim gelmedi",
@@ -177,7 +179,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Öneriler",
-        "Boş kalan her ders için o saatte boş olan öğretmenler sıralanır. Her adın yanında neden önerildiği yazar: branşı, o gün hangi dersler arasında kurumda olduğu ve bu ay kaç kez başkasının dersine girdiği.",
+        "Boş kalan her ders için o saatte boş olan öğretmenler sıralanır. Gelip gelemeyeceğini siz sorarsınız. Her adın yanında neden önerildiği yazar: branşı, o gün hangi dersler arasında kurumda olduğu ve bu ay kaç kez başkasının dersine girdiği.",
       ],
       [
         "Yerine koyma",
@@ -208,11 +210,11 @@ export const dizmeBolumleri: readonly Bolum[] = [
         "Bu sekmede yazdıklarınız seçtiğiniz tarihe aittir. Haftalık programınız değişmez.",
       ],
     ],
-    gorseller: ["bugun-gonder"],
   },
   {
     kimlik: "deneme-etut",
     baslik: "Deneme, soru çözüm ve etüt saatleri",
+    ozet: "Öğretmenin soru çözüm saatini ayırırsınız. Çizelge deneme saati planlamaz, öğrenciye etüt yazmaz.",
     maddeler: [
       [
         "Soru çözüm",

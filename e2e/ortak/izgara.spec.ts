@@ -1,6 +1,7 @@
 // Tek ızgara (styles/izgara.css): bütün sayfalarda ve alt bilgide ikinci sütun aynı çizgiden, on iki sütunun 6.
 // sütunundan başlar (1 px sapma). Sayfanın enine yakın her çok sütunlu kap ölçülür; canlı önizlemenin sahnesi
-// (telefon sütunu ürünün ekranıdır) ve tarz sayfası dışarıdadır.
+// (telefon sütunu ürünün ekranıdır) ve tarz sayfası dışarıdadır. Üç eş parçanın (`uc-es`, 4 | 4 | 4) ikinci sütunu 5.
+// sütundan başlar.
 import { expect, type Page, test } from "@playwright/test";
 
 const ORTAK = ["/tr/", "/tr/iletisim/", "/tr/kunye/", "/tr/gizlilik/", "/yok/"];
@@ -26,7 +27,7 @@ const olc = (page: Page) =>
       sayfa.getBoundingClientRect().width -
       Number.parseFloat(stil.paddingLeft) -
       Number.parseFloat(stil.paddingRight);
-    const cizgi = sol + 5 * ((en - 11 * aralik) / 12 + aralik);
+    const cizgisi = (sutun: number) => sol + sutun * ((en - 11 * aralik) / 12 + aralik);
 
     /** Kabın ikinci sütununun x'i (madde imi payı düşülür); kap ölçüye girmiyorsa ya da tek sütunsa yok. */
     const ikinci = (kap: HTMLElement): number | undefined => {
@@ -54,12 +55,15 @@ const olc = (page: Page) =>
     const olculen = [...document.querySelectorAll<HTMLElement>("main *, body > footer *")].flatMap(
       (kap) => {
         const x = ikinci(kap);
-        return x === undefined ? [] : [{ ad: `${kap.tagName}.${kap.className} ${kap.id}`, x }];
+        const cizgi = cizgisi(kap.matches(".uc-es") ? 4 : 5);
+        return x === undefined
+          ? []
+          : [{ ad: `${kap.tagName}.${kap.className} ${kap.id}`, x, cizgi }];
       },
     );
     const sapan = olculen
-      .filter(({ x }) => Math.abs(x - cizgi) > 1)
-      .map(({ ad, x }) => `${ad}: ${Math.round(x)} (çizgi ${Math.round(cizgi)})`);
+      .filter(({ x, cizgi }) => Math.abs(x - cizgi) > 1)
+      .map(({ ad, x, cizgi }) => `${ad}: ${Math.round(x)} (çizgi ${Math.round(cizgi)})`);
     return { sapan, sayi: olculen.length };
   }, ARALIK);
 

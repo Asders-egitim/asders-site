@@ -2,7 +2,8 @@
 /* ------------------------------------------------ tek ızgara: on iki sütun, aralık 48 px */
 /* İki sütunlu her düzende ikinci sütun 6. çizgiden başlar (5 | 7); üç sütunlular 5 | 3 | 4'tür, ikinci sütunları aynı
    çizgidedir. Sayfa başı, form, kısa sayfalar, rehber, ürün sayfaları ve alt bilgi aynı çizgileri kullanır
-   (e2e/ortak/izgara.spec.ts). Izgarayı tek sütuna indiren kural çocukların `grid-column`unu da sıfırlar. */
+   (e2e/ortak/izgara.spec.ts). Üç eş parça
+   4 | 4 | 4'tür (`uc-es`). Izgarayı tek sütuna indiren kural çocukların `grid-column`unu da sıfırlar. */
 :root {
   --iz: repeat(12, minmax(0, 1fr));
 }
@@ -20,7 +21,33 @@
   min-width: 0;
 }
 
+/* Üç eş parça (üç adım, üç kâğıt): 4 | 4 | 4; sütunlar 5. ve 9. çizgidedir. */
+.uc-es {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--as-bosluk-6) var(--as-bosluk-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uc-es > * {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+@media (min-width: 44rem) {
+  .uc-es {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 60rem) {
+  .uc-es {
+    column-gap: var(--as-bosluk-7);
+  }
+
   .bes-yedi,
   .bes-uc-dort {
     grid-template-columns: var(--iz);

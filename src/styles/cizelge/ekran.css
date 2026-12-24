@@ -1,4 +1,4 @@
-/* Ekran görüntüleri (EkranGoruntusu.astro): çerçeve, sözü, maddeleri, "Büyüt" ve büyütme penceresi. */
+/* Ekran görüntüleri (EkranGoruntusu.astro): çerçeve, sözü, "Büyüt" ve büyütme penceresi. */
 
 .ekran {
   display: flex;
@@ -37,16 +37,16 @@
 
 /* Koyu hâli olan görüntü iki <picture> ile gelir (components/cizelge/EkranResmi.astro): sayfanın rengine uyanı
    görünür. Kâğıtta her zaman açık olanı basılır. */
-.ekran picture.resim-koyu {
+:is(.ekran, .ekran-resmi) picture.resim-koyu {
   display: none;
 }
 
 @media screen {
-  :root[data-tema="koyu"] .ekran picture.resim-acik {
+  :root[data-tema="koyu"] :is(.ekran, .ekran-resmi) picture.resim-acik {
     display: none;
   }
 
-  :root[data-tema="koyu"] .ekran picture.resim-koyu {
+  :root[data-tema="koyu"] :is(.ekran, .ekran-resmi) picture.resim-koyu {
     display: block;
   }
 }
@@ -60,25 +60,11 @@
   box-shadow: none;
 }
 
-/* Koyu görünümde koyu hâli olmayan açık zeminli görüntü (telefondaki PDF) paketin ölçüsünden (0,88) biraz daha
-   kısılır. Görüntünün en soluk yazısı zeminine 7,1:1 kalır; büyütme penceresinde kısılmaz. */
+/* Koyu görünümde koyu hâli olmayan görüntü (üç adımdaki PDF) biraz kısılır; en soluk yazısı zeminine 7,1:1 kalır. */
 @media screen {
-  :root[data-tema="koyu"] .ekran > .as-gorsel--yumusat picture img {
+  :root[data-tema="koyu"] .ekran-resmi picture:not([class]) img {
     opacity: 0.84;
   }
-}
-
-/* Telefondaki PDF 360 px'lik görüntüdür: çerçeve ona göre genişler, görüntü küçülmez. */
-.ekran .as-aygit--telefon {
-  width: fit-content;
-  margin: 0;
-}
-
-/* Telefon ekranı PDF'in başını gösterir; tamamı "Büyüt"te. */
-.ekran .as-aygit--telefon .as-aygit__ic {
-  min-height: 0;
-  max-height: 34.25rem;
-  overflow: hidden;
 }
 
 /* Küçük önizleme: görüntü çerçevenin genişliğine sığar. */
@@ -104,22 +90,18 @@
   }
 }
 
-/* Bilgi sayfalarında görüntüler tek genişliktedir: sütunu kenardan kenara doldurur. */
+/* Büyük görüntüler sayfada tek endedir ve sütunun ortasında durur (kutu sütunu doldurur, kenar
+   payı içeridedir). En, en dar kırpımın doğal eni (526 px) ve çerçevesi
+   kadardır: hiçbiri büyütülmez, yazı keskin kalır. */
 @media (min-width: 64rem) {
   .ekran.ekran--dolu {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    gap: var(--as-bosluk-3) var(--as-bosluk-5);
-  }
+    --goruntu-eni: 33.625rem;
 
-  .ekran--dolu > .ekran__resim {
-    grid-column: 1 / -1;
+    align-self: stretch;
+    padding-inline: max(0px, (100% - var(--goruntu-eni)) / 2);
   }
 
   .ekran.ekran--dolu .as-aygit {
-    --aygit-en-cok: 100%;
-
     width: 100%;
   }
 
@@ -131,10 +113,6 @@
     width: 100%;
     height: auto;
   }
-
-  .ekran--dolu .as-buyut > a {
-    margin-top: calc(-1 * var(--as-bosluk-2));
-  }
 }
 
 .ekran__altyazi {
@@ -144,14 +122,6 @@
 
 .ekran__not {
   display: block;
-}
-
-.ekran__notlar {
-  margin: 0;
-}
-
-.ekran__notlar li {
-  margin-block-end: var(--as-bosluk-1);
 }
 
 .ekran > .as-ekran {
@@ -181,13 +151,13 @@
 
 /* Dokunmatikte ipucu sığdırılmış hâlde de görünür: geniş görsel telefonda küçük açılır. */
 @media (hover: none) and (pointer: coarse) {
-  .ekran:not([data-sahne="kagit-telefon"]) .as-pencere[data-sigdir] .as-pencere__ipucu {
+  .ekran .as-pencere[data-sigdir] .as-pencere__ipucu {
     display: block;
   }
 }
 
-/* "Büyüt": sığdırılmış hâlden her zaman daha iri (telefondaki PDF kendi ölçüsünde durur). */
-.ekran:not([data-sahne="kagit-telefon"]) .as-pencere:not([data-sigdir]) .as-pencere__ic img {
+/* "Büyüt": sığdırılmış hâlden her zaman daha iri. */
+.ekran .as-pencere:not([data-sigdir]) .as-pencere__ic img {
   min-width: 140%;
   height: auto;
 }

@@ -1,5 +1,6 @@
 // Sözcük bütçesi (.arac/sade planı): ASDers ana sayfasında çerçevelerin dışında en çok 170, ilk ekranda (başlık, cümle,
-// sahnenin altındaki tek satır, eylem) en çok 25 sözcük. Ürün ana sayfasının ilk ekranı da 25'i geçmez.
+// sahnenin altındaki tek satır, eylem) en çok 25 sözcük. Ürün sayfalarının bütçesi ADR 0015'tedir; kapalı kutunun içi
+// görünen sayılmaz.
 import { expect, type Page, test } from "@playwright/test";
 
 /** Görünen sözcükler; cihazların içi ve yalnız ekran okuyucuya giden sözler sayılmaz. */
@@ -33,8 +34,48 @@ for (const width of [1366, 390]) {
   });
 }
 
-test("ürün ana sayfasının ilk ekranı en çok 25 sözcük", async ({ page }) => {
-  test.skip(test.info().project.name !== "acik", "ürün sayfaları kapalı hâlde yok");
-  await page.goto("/tr/cizelge/");
-  expect(await sozcukler(page, "main .ilk")).toBeLessThanOrEqual(25);
+/** Ürün sayfaları: [yol, görünen sözcük, 1366 px'te boy, 390 px'te boy]. */
+const URUN = [
+  ["", 260, 4200, 6000],
+  ["ozellikler/", 700, 5500, 10_000],
+  ["indir/", 150, 1700, 2600],
+  ["lisans/", 300, 3100, 4700],
+  ["yardim/", 150, 1700, 2300],
+  ["yenilikler/", 250, 2000, 3100],
+] as const;
+
+test.describe("ürün sayfaları", () => {
+  test.beforeEach(() => {
+    test.skip(test.info().project.name !== "acik", "kapalı hâlde yok");
+  });
+
+  for (const [yol, sozcuk, genisBoy, darBoy] of URUN) {
+    for (const [width, enCok] of [
+      [1366, genisBoy],
+      [390, darBoy],
+    ] as const) {
+      test(`${width} /tr/cizelge/${yol}: en çok ${sozcuk} görünen sözcük, ${enCok} px`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(`/tr/cizelge/${yol}`);
+        await page.evaluate(() => document.fonts.ready);
+        const adet = await sozcukler(page, "main");
+        const boy = await page.evaluate(() => document.documentElement.scrollHeight);
+        test.info().annotations.push({ type: "sözcük, boy", description: `${adet}, ${boy}` });
+        expect(adet).toBeLessThanOrEqual(sozcuk);
+        expect(boy).toBeLessThanOrEqual(enCok);
+      });
+    }
+  }
+
+  test("ürün ana sayfası beş bölüm; bölümlerin sözcük bütçesi", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 800 });
+    await page.goto("/tr/cizelge/");
+    await expect(page.locator("main > section")).toHaveCount(5);
+    for (const [n, enCok] of [25, 40, 40, 25, 40].entries()) {
+      const adet = await sozcukler(page, `main > section:nth-of-type(${n + 1})`);
+      expect(adet, `${n + 1}. bölüm`).toBeLessThanOrEqual(enCok);
+    }
+  });
 });

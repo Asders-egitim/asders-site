@@ -1,4 +1,4 @@
-// Üst bilginin ölçüsü: yükseklik, görünen en küçük yazı ve sayfanın yana taşması.
+// Ortak ölçüler. Üst bilgininki: yükseklik, görünen en küçük yazı ve sayfanın yana taşması.
 import type { Page } from "@playwright/test";
 
 export interface Olcu {
@@ -21,5 +21,14 @@ export function olc(page: Page): Promise<Olcu> {
       enKucukYazi: Math.min(...yazilar),
       tasma: document.documentElement.scrollWidth - window.innerWidth,
     };
+  });
+}
+
+/** Sayfadaki bütün kapalı kutuları açar ve açılma geçişinin bitmesini bekler. */
+export async function kutulariAc(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    for (const d of document.querySelectorAll("main details")) d.setAttribute("open", "");
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await Promise.allSettled(document.getAnimations().map((a) => a.finished));
   });
 }

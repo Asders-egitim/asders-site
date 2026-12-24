@@ -1,46 +1,40 @@
 ---
-// En çok sorulanlar ve yanında kurucu notu (yuva). Metin Yardım'ın sorularından okunur (tek kaynak); betiksiz
-// açılır. Sayfanın başka yerinde yanıtlananlar (kurulum, okul, Excel, süre bitince) burada yinelenmez.
+// Sorular ve sayfanın sonu: dört kapalı soru (metni Yardım'dan okunur, tek kaynak), neyi yapmadığını söyleyen tek
+// cümle, kapanış düğmesi ve ürünün menüde olmayan sayfaları.
 import { ceviri } from "../../../i18n";
 import { yardimSorulari } from "../../../i18n/tr/cizelge/yardim";
+import { urunBaglari } from "../../../layouts/gezinti";
 import type { Dil } from "../../../lib/site";
+import SoruListesi from "../SoruListesi.astro";
+import TarayicidaAc from "./TarayicidaAc.astro";
 
 interface Props {
   dil: Dil;
 }
 
 const { dil } = Astro.props;
-const s = ceviri(dil).cizelge.ana.sss;
-const sirayla = ["hepsi-yerlesir-mi", "iki-sube", "fiyat", "iki-kisi"];
-const sorular = sirayla.map((kimlik) => {
+const s = ceviri(dil).cizelge.ana.sorular;
+const yardim = `/${dil}/cizelge/yardim/`;
+const sorular = s.sirayla.map((kimlik) => {
   const soru = yardimSorulari.find((x) => x.kimlik === kimlik);
   if (!soru) throw new Error(`Yardım'da soru yok: ${kimlik}`);
-  return soru;
+  // Burada hepsi kapalı gelir.
+  return { ...soru, acik: false };
 });
 ---
-<section class="as-bolum ana-bolum ana-sorular">
-  <div class="as-sayfa ana-izgara ana-sorular-kap">
-    <div class="ana-kap">
-      <div class="ana-sorular-basi">
-        <h2>{s.baslik}</h2>
-        <a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/`}>{s.hepsi}</a>
-      </div>
-      <div class="as-sss">
-        {
-          sorular.map((x) => (
-            <details>
-              <summary><h3>{x.soru}</h3></summary>
-              <div>
-                {x.yanit.map((p) => (<p>{p}</p>))}
-                {x.baglanti && (
-                  <p><a class="as-baglanti--tek" href={`/${dil}/${x.baglanti.yol}`}>{x.baglanti.ad}</a></p>
-                )}
-              </div>
-            </details>
-          ))
-        }
-      </div>
+<section class="as-bolum as-bolum--arac ana-bolum">
+  <div class="as-sayfa bes-yedi">
+    <div class="as-yigin">
+      <h2>{s.baslik}</h2>
+      <p id="neyi-yapmaz">{s.yapmaz} <a href={`${yardim}#uyar-mi`}>{s.uyar}</a></p>
+      <p><a class="as-baglanti--tek" href={yardim}>{s.hepsi}</a></p>
     </div>
-    <slot />
+    <SoruListesi sorular={sorular} dil={dil} />
+  </div>
+  <div class="as-sayfa ana-son">
+    <TarayicidaAc dil={dil} birincil />
+    <nav aria-label={s.obur}>
+      <ul>{urunBaglari(dil).map((b) => (<li><a href={b.href}>{b.ad}</a></li>))}</ul>
+    </nav>
   </div>
 </section>

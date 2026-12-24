@@ -1,7 +1,7 @@
 # 0012: İki satırlı gezinti ve tek alt bilgi
 
 Tarih: 2026-12-23
-Durum: Kabul edildi
+Durum: Yerini ADR 0015 aldı (2026-12-24)
 Kapı: 2Y
 
 ## Bağlam

@@ -1,5 +1,5 @@
 ---
-// Windows bilgisayara kurma. İndirme düğmesi, adımlar ve "bağlantıdan indirin" yalnız sürüm yayımlandıysa.
+// "Windows bilgisayara kurma" konusunun içi (İndir). İndirme düğmesi, adımlar ve "bağlantıdan indirin" yalnız sürüm yayımlandıysa.
 import { ceviri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
 import { dosya, surum, yayinda } from "../../../veri/surum";
@@ -15,16 +15,12 @@ const i = t.indir;
 const yayimda = yayinda();
 const ozetVar = surum.dosyalar.some((d) => d.sha256 !== "");
 ---
-<section class="as-yigin" id="windows">
-  <h2>{i.windows.baslik}</h2>
-  <p>{i.windows.anlatim}</p>
-  <p>{i.windows.once}</p>
-  <IndirmeSatiri dil={dil} dosya={dosya("windows")} dugme={t.eylem.windowsIndir} />
-  {yayimda && <ol>{i.windows.adimlar.map((a) => (<li>{a}</li>))}</ol>}
-  <p>{i.windows.eskiAd}</p>
-  <h3>{i.windows.zararliSoru}</h3>
-  <p>{i.windows.zararliCevap}{yayimda && ` ${i.windows.zararliDugme}`}</p>
-  <p>{ozetVar ? i.windows.ozet : i.windows.ozetBekliyor}</p>
-  <p>{i.windows.kurumPc}</p>
-  <p class="ic-don ic-don--dar"><a class="as-baglanti--tek" href="#icindekiler">{i.atla.don}</a></p>
-</section>
+<p>{i.windows.anlatim}</p>
+<p>{i.windows.once}</p>
+<IndirmeSatiri dil={dil} dosya={dosya("windows")} dugme={t.eylem.windowsIndir} />
+{yayimda && <ol>{i.windows.adimlar.map((a) => (<li>{a}</li>))}</ol>}
+<p>{i.windows.eskiAd}</p>
+<h3>{i.windows.zararliSoru}</h3>
+<p>{i.windows.zararliCevap}{yayimda && ` ${i.windows.zararliDugme}`}</p>
+<p>{ozetVar ? i.windows.ozet : i.windows.ozetBekliyor}</p>
+<p>{i.windows.kurumPc}</p>

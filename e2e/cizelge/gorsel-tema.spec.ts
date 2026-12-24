@@ -2,6 +2,7 @@
 // düğmesi sayfa yenilenmeden değiştirir, gizli olan indirilmez, "Büyüt" görünen temayı açar, yerleşim kımıldamaz.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { kutulariAc } from "../olcu";
 
 const SAYFALAR = ["/tr/cizelge/", "/tr/cizelge/ozellikler/", "/tr/cizelge/yardim/"];
 const EKRANLAR = [
@@ -100,6 +101,7 @@ for (const [ekran, boyut] of EKRANLAR) {
     }) => {
       await page.setViewportSize(boyut);
       await page.goto(yol);
+      await kutulariAc(page);
       denetle(await yerler(page), false, yol);
       await page.evaluate(() => {
         (window as unknown as { yenilenmedi: boolean }).yenilenmedi = true;

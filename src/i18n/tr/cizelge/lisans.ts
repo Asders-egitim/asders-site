@@ -11,7 +11,7 @@ export const lisans = {
     "ASDers Çizelge lisansı ücretli ve bir yıllıktır. Önce 7 gün deneyin, hesap açmanız gerekmez. Süre bitince ders programınız silinmez. Fiyat için bize yazın.",
   baslik: "Lisans",
   giris:
-    "ASDers Çizelge’nin lisansı ücretlidir ve bir yıllıktır. Fiyatı şimdilik sitede belirtmiyoruz. Bize yazın, söyleyelim. Önce 7 gün deneyebilirsiniz." +
+    "Önce 7 gün deneyin. Lisans ücretlidir ve bir yıllıktır; fiyatı şimdilik sitede belirtmiyoruz, bize yazın, söyleyelim." +
     surumNotu(),
   yazinDugme: "Lisans için yazın",
   deneme: {
@@ -78,7 +78,7 @@ export const lisans = {
       "Her şube kendi programını yapacaksa Çizelge size uyar. Merkezden yönetim arıyorsanız size uygun değildir.",
   },
   birakirsa: {
-    baslik: "ASDers bu işi bırakırsa ne olur?",
+    baslik: "ASDers işi bırakırsa ne olur?",
     metin:
       "Bilgisayara kurulu Çizelge ve “Mozaik.html” dosyası, lisans süreniz boyunca bize bağlanmadan çalışır; lisans internetsiz doğrulanır. Programlarınız kendi bilgisayarınızda durur.",
     tarayici:

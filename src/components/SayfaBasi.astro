@@ -6,11 +6,23 @@
 interface Props {
   baslik: string;
   giris?: string;
+  /** Alt sayfanın bağlı olduğu yer: başlığın üstünde "Çizelge › Lisans". */
+  ust?: { ad: string; href: string; etiket: string };
 }
 
-const { baslik, giris } = Astro.props;
+const { baslik, giris, ust } = Astro.props;
 ---
 <div class="as-sayfa-basi">
+  {
+    ust && (
+      <nav class="as-sayfa kirinti" aria-label={ust.etiket}>
+        <ol>
+          <li><a href={ust.href}>{ust.ad}</a></li>
+          <li aria-current="page">{baslik}</li>
+        </ol>
+      </nav>
+    )
+  }
   <div class="as-sayfa bes-yedi">
     <div class="as-yigin sayfa-basi__soz">
       <h1>{baslik}</h1>

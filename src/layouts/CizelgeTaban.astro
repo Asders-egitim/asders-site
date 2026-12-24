@@ -1,16 +1,14 @@
 ---
-// ASDers Çizelge sayfalarının yerleşimi: ortak kabuk, ürün vurgusu, ürünün paylaşım görseli ve iki satırlı üst
-// bilgi (üstte her sayfadaki ASDers satırı, altında ürün satırı). Yalnız ürün sayfaları kullanır: kapalı
-// derlemeye ne görseli ne betiği girer.
+// ASDers Çizelge sayfalarının yerleşimi: ortak kabuk, ürün vurgusu, ürünün paylaşım görseli ve her sayfadaki tek
+// satırlı üst bilgi. Yalnız ürün sayfaları kullanır: kapalı derlemeye ne görseli ne betiği girer.
 import "../styles/cizelge/vurgu.css";
-import BaglantiGonder from "@asders/tarz/astro/BaglantiGonder.astro";
 import TemaDugmesi from "@asders/tarz/astro/TemaDugmesi.astro";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
 import ogGorsel from "../assets/og-cizelge.png";
 import { ceviri } from "../i18n";
 import type { SayfaOzellikleri } from "../lib/seo";
-import { cizelge, cizelgeGonder, type Dil, site } from "../lib/site";
-import { genelSatir, urunSatiri } from "./gezinti";
+import { cizelge, type Dil, site } from "../lib/site";
+import { genelSatir } from "./gezinti";
 import Kabuk from "./Kabuk.astro";
 
 interface Props extends SayfaOzellikleri {
@@ -22,19 +20,14 @@ interface Props extends SayfaOzellikleri {
 const { dil, baslikEki = cizelge.ad, genis = false, ...seo } = Astro.props;
 const t = ceviri(dil);
 const yol = seo.yol ?? "";
-const urun = urunSatiri(dil);
 ---
 <Kabuk dil={dil} {...seo} baslikEki={baslikEki} paylasim={{ gorsel: ogGorsel, alt: t.ogAltUrun }} genis={genis} urun>
   <Fragment slot="head">
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="alternate" type="application/rss+xml" title={`${site.marka} ${t.cizelge.rehber.baslik}`} href={`/${dil}/rss.xml`} />
   </Fragment>
-  <UstBilgi slot="ust" genel={genelSatir(dil, true)} urun={urun} suAn={`/${dil}/${yol}`}>
+  <UstBilgi slot="ust" genel={genelSatir(dil, true, yol)} suAn={`/${dil}/${yol}`}>
     <TemaDugmesi slot="ust-sag" />
-    {/* Dokunmatik tablette düğmenin yerine geçer; ana sayfada düğme zaten gizlidir ve ilk ekranda durur. */}
-    {yol !== "cizelge/" && (
-      <BaglantiGonder slot="eylem-dokunmatik" {...cizelgeGonder} />
-    )}
   </UstBilgi>
   <slot />
   <script>
