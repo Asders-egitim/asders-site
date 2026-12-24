@@ -22,11 +22,11 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Derslik",
-        "Her sınıfa kendi dersliğini verirsiniz; derslik kullanmıyorsanız boş bırakırsınız. Başka yerde yapılan dersin yeri ayrıca seçilir.",
+        "Her sınıfa kendi dersliğini verirsiniz ya da boş bırakırsınız.",
       ],
     ],
     son: [
-      "Bir derse iki öğretmen yazılmaz ve sınıf gruplara bölünmez. Bir ders aynı anda iki derslik kullanmaz.",
+      "Bir derse iki öğretmen yazılmaz, sınıf gruplara bölünmez.",
     ],
   },
   {
@@ -51,28 +51,24 @@ export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "derslik",
     baslik: "“Derslikler”: dersin yeri",
-    giris: "Laboratuvar ya da spor salonu gibi ortak yerleri derse bağlarsınız.",
     maddeler: [
       [
         "Derslik türü",
-        "“Okul” sekmesinde “Derslikler” bölümünde dersliğe “Tür” verirsiniz: “Laboratuvar”, “Spor salonu”, “Bilgisayar sınıfı” ya da “Atölye”. Kendi türünüzü “Başka bir tür…” ile yazarsınız.",
+        "“Okul” sekmesinde “Derslikler”de “Tür” seçersiniz: “Laboratuvar”, “Spor salonu”, “Atölye” gibi. Kendi türünüzü “Başka bir tür…” ile yazarsınız.",
       ],
       [
         "Dersin yeri",
-        "“Nerede” için “Sınıfın dersliğinde”, belli bir derslik, bir tür, “Birkaç derslikten biri…” ya da “Derslik gerekmez” seçersiniz. Branşın yeri “Branşlar” bölümünde, tek dersin yeri “Dersi düzenle” penceresindedir.",
+        "“Nerede”de “Sınıfın dersliğinde”, bir derslik, bir tür ya da “Birkaç derslikten biri…” seçersiniz: “Branşlar”da ya da “Dersi düzenle”de.",
       ],
       [
         "Dizme",
-        "Birden çok uygun derslik varsa boş olanı Çizelge seçer. Aynı dersliğe aynı saatte iki ders koymaz, elle taşırken de. Yer yetmezse söyler.",
+        "Boş dersliği Çizelge seçer, aynı dersliğe aynı saatte iki ders koymaz. Yer yetmezse söyler. Bir ders aynı anda iki derslik kullanmaz.",
       ],
       [
-        "Derslik sayısı",
-        "İsterseniz ilk kurulumda “Kaç dersliğiniz var?” sorusuna sayıyı yazarsınız. Aynı saatteki ders sayısı sıradan derslik sayınızı geçmez.",
+        "Sayı sınırı",
+        "İlk kurulumda “Kaç dersliğiniz var?” sorusuna sayı yazarsanız aynı saatte bundan çok ders konmaz.",
       ],
-      [
-        "Kâğıtta",
-        "Öğretmen kâğıdında sınıf adının altında derslik yazar. Sınıf kâğıdında, başka yerde yapılan dersin kutusunda o yer yazar.",
-      ],
+      ["Kâğıtta", "Öğretmen kâğıdında derslik de yazar."],
     ],
   },
   {
