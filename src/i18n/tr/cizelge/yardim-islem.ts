@@ -1,6 +1,5 @@
 // Yardım: "Dizme ve kurallar", "Yazdırma ve gönderme", "Lisans ve ödeme" soruları.
 import { lisans } from "./lisans";
-import { gelecekEki } from "./surum-sozu";
 import type { YardimBolumu } from "./yardim-tip";
 
 export const dizme: YardimBolumu = {
@@ -30,10 +29,21 @@ export const dizme: YardimBolumu = {
     },
     {
       kimlik: "elle-degistirme",
+      ara: "taşırım taşımak nasıl taşırım yerini değiştirmek sürükleme",
       soru: "Dizilen programı elle değiştirebilir miyim?",
       yanit: [
         "Evet. Dersi sürükleyip başka saate götürürsünüz; uygun saatler işaretlenir, dersin konamayacağı yerde nedeni yazar. Dolu bir saate bırakırsanız ve kurallar izin verirse iki ders yer değiştirir ve ikisi de sabitlenir. Elle koyduğunuz ders de sabitlenir. Çizelge’yi kapatmadan “Geri al” ile son 30 işlemi geri alabilirsiniz.",
       ],
+    },
+    {
+      kimlik: "yanlis-bastim",
+      soru: "Yanlış bir yere basarsam ne olur?",
+      yanit: [
+        "“Geri al” düğmesine basın; Çizelge açık kaldığı sürece son 30 işlem geri alınır. Sildiğiniz program 30 gün “Silinenler”de durur. Üzerinde çalıştığınız son 7 günden birine de “Eski hâline dön…” ile dönersiniz.",
+        "Alışmak için önce “Örnek okula bak” ile denerseniz kendi bilgileriniz karışmaz.",
+      ],
+      baglanti: { ad: "Programım kayboldu, geri gelir mi?", yol: "cizelge/yardim/#kayip-program" },
+      ara: "yanlış yanlışlıkla sildim siliyor bozuldu bozdum bozulur geri al geri alma hata korkuyorum",
     },
     {
       kimlik: "ogretmen-degisti",
@@ -163,6 +173,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       yanit: [
         "Önizlemede (basmadan önceki görünümde) “Bir kâğıda kaç program” sayısını 1 yapın, çarşafta kâğıt boyunu A3 seçin. Yazıcı penceresinde de aynı kâğıt boyu ve yönü seçili olsun; Safari’de bunu elle seçmeniz gerekir. Renk çıkmıyorsa “Renk” altında “Siyah beyaz”ın seçili olmadığına bakın. Yine olmazsa “Gönder”deki tabloda “PDF kaydet” deyip PDF’yi yazdırın.",
       ],
+      ara: "yazdıramıyorum yazıcı basmıyor çıktı alamıyorum",
     },
     {
       kimlik: "pdf-resim",
@@ -197,7 +208,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "lisans-bitti",
       soru: "Süre bitince programım silinir mi?",
       yanit: [
-        `Hayır. Ders programlarınızı açıp bakabilir, dosyaya kaydedebilirsiniz. Kaydettiğiniz dosyayı ve eski hâli de yalnız bakmak için açarsınız${gelecekEki}. Değiştirmek, dizdirmek, yazdırmak, PDF ya da Excel almak ve göndermek için lisans gerekir.`,
+        `Hayır. Ders programlarınızı açıp bakabilir, dosyaya kaydedebilirsiniz. Kaydettiğiniz dosyayı ve eski hâli de yalnız bakmak için açarsınız. Değiştirmek, dizdirmek, yazdırmak, PDF ya da Excel almak ve göndermek için lisans gerekir.`,
       ],
       baglanti: {
         ad: "Açık kalanlar ve lisans gerektirenler",

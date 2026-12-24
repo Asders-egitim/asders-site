@@ -47,7 +47,7 @@ Aynı listede dersin nasıl bölüneceğini de belirtin. Haftada 5 saat matemati
 
 ## 4. Öğretmenlerin gelemediği saatleri toplayın
 
-Bu bilgiyi herkesten aynı gün, aynı biçimde isteyin. “Hangi saatlerde kesin gelemezsiniz?” ile “Hangi saatleri istemezsiniz?” ayrı sorulardır. Birincisi engeldir, ikincisi istektir. İkisini aynı listeye yazarsanız program boş yere sıkışır.
+Bu bilgiyi herkesten aynı gün, aynı biçimde isteyin. Hazır iletisi ve tablosu şurada: [Öğretmenlerden gelemedikleri saatleri nasıl istersiniz](/tr/rehber/ogretmenden-gelemedigi-saatleri-isteme/). “Hangi saatlerde kesin gelemezsiniz?” ile “Hangi saatleri istemezsiniz?” ayrı sorulardır. Birincisi engeldir, ikincisi istektir. İkisini aynı listeye yazarsanız program boş yere sıkışır.
 
 Başka kurumda da çalışan öğretmenlerle başlayın, onların gününü değiştirmek en zordur. Topladığınız bilgiyi tek listeye geçirin ve öğretmene onaylatın. Sözle söylenen bir gün iki hafta sonra farklı hatırlanabilir.
 

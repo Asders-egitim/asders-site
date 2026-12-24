@@ -1,5 +1,6 @@
 // Ürün sayfalarının her birinde duran sözler: üst ve alt bilgi, ortak eylem adları.
-import { yayinda } from "../../../veri/surum";
+import { surumeGore } from "./surum-sozu";
+import { okulKapsami } from "./yapmaz";
 
 export const cerceve = {
   /** İç sayfalardaki "Tarayıcıda aç"ın altında. */
@@ -19,7 +20,7 @@ export const cerceve = {
   rehberListesi: "Yazılar",
   /** Rehber yazılarının sonundaki ortak çağrı (components/RehberSonu.astro). */
   rehberSonu: {
-    cumle: "ASDers Çizelge bu programı sizin kurallarınızla dizer.",
+    cumle: "ASDers Çizelge ders programını sizin kurallarınızla dizer.",
     dene: "Örnek haftayı deneyin",
   },
   gezinti: {
@@ -30,7 +31,8 @@ export const cerceve = {
     yardim: "Yardım",
   },
   // Yapısal veride programın tarifi.
-  programTarifi: yayinda()
-    ? "ASDers Çizelge, özel öğretim kursu, dershane ve etüt merkezi için haftalık ders programını dizer; seçmeli dersi ve grup bölmesi olmayan okullarda da kullanılır. Tarayıcıda açılır ya da Windows ve Linux’a indirilir."
-    : "ASDers Çizelge, özel öğretim kursu, dershane ve etüt merkezi için haftalık ders programını dizer; seçmeli dersi ve grup bölmesi olmayan okullarda da kullanılır. Tarayıcıda açılır; Windows ve Linux kurulum dosyaları 7.0 sürümüyle gelecek.",
+  programTarifi: `ASDers Çizelge, özel öğretim kursu, dershane ve etüt merkezi için haftalık ders programını dizer. ${okulKapsami} ${surumeGore(
+    "Tarayıcıda açılır ya da Windows ve Linux’a indirilir.",
+    "Tarayıcıda açılır.",
+  )}`,
 };

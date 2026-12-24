@@ -26,8 +26,7 @@
     main [data-dar-kap]:not([data-acik-pdf]) :is(.sahne-telefon, .sahne-telefon-soz),
     main [data-dar-kap]:not([data-acik-notlar]) :is(.sahne-hep, .sahne-ek),
     main .ana-gelmedi:not([data-acik-gelmedi]) > p,
-    main [data-dar-kap]:not([data-acik-yapmaz]) .ana-uc-diger ul,
-    main .ana-olcu:not([data-acik-basim]) > .ana-basim {
+    main [data-dar-kap]:not([data-acik-yapmaz]) .ana-diger ul {
       display: none;
     }
   }
@@ -73,11 +72,11 @@
   /* ------------------------------------------------ özet şeridi */
   .ozet {
     margin-block-start: var(--as-bosluk-4);
-    padding-block: var(--as-bosluk-4);
+    padding-block: var(--as-bosluk-4) 0;
   }
 
   .ozet-kap,
-  .ozet-kutular {
+  .ozet .ozet-kutular {
     gap: var(--as-bosluk-4);
   }
 
@@ -86,14 +85,8 @@
     padding-block-start: var(--as-bosluk-2);
   }
 
-  .ozet-kendi {
-    gap: var(--as-bosluk-2);
-  }
-
-  /* Dokunmatikte nedeni ilk ekranda yazdı; Excel bölümündeki gönderme kutusu da aynı işin yinesidir. */
-  .ozet-kendi .ana-dokunma > p,
-  .ana-aktarma .ana-dokunma {
-    display: none;
+  .ozet-kurum ul {
+    gap: var(--as-bosluk-1);
   }
 
   /* ------------------------------------------------ iki küçük kâğıt yan yana, öğretmeninki altında */

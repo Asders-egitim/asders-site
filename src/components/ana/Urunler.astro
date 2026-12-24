@@ -31,7 +31,7 @@ const s = t.sirada;
         ))}
       </ul>
       <p>{s.not}</p>
-      <a class="as-baglanti--tek" href={`/${dil}/iletisim/`}>{s.yaz}</a>
+      <a class="as-baglanti--tek" href={`/${dil}/iletisim/${cizelgeAcik ? "?konu=tahta" : ""}`}>{s.yaz}</a>
     </div>
   </div>
 </section>
@@ -51,10 +51,7 @@ const s = t.sirada;
   }
 
   li {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--as-bosluk-1) var(--as-bosluk-5);
+    display: grid;
     max-width: none;
     margin: 0;
     padding-block: var(--as-bosluk-3);

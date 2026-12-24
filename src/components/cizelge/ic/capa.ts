@@ -12,7 +12,11 @@ function capadakiniAc(): void {
   for (let d: Element | null = kutu; d; d = d.parentElement?.closest("details") ?? null) {
     d.setAttribute("open", "");
   }
-  kutu.scrollIntoView();
+  // Tıklamanın kendi kaydırması kutu kapalıyken ölçülmüş yere gider: kutu yerleşince yeniden, beklemeden kaydırılır.
+  requestAnimationFrame(async () => {
+    await Promise.allSettled(document.getAnimations().map((a) => a.finished));
+    kutu.scrollIntoView({ behavior: "instant" });
+  });
 }
 
 export function capayiIzle(): void {

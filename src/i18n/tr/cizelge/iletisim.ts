@@ -11,12 +11,13 @@ export const iletisim = {
     "": "Seçin",
     lisans: "Lisans ve fiyat",
     takildim: "ASDers Çizelge’yi kullanırken takıldım",
+    tahta: "Akıllı tahta ya da soru üretim atölyesi",
     baska: "Başka bir konu",
   },
   konuHatasi: "Ne hakkında yazdığınızı seçin.",
   // "Lisans ve fiyat" seçilince: ayrıntılı form Lisans sayfasındadır.
   lisansNotu:
-    "Lisans sayfasındaki formda kurumunuzu ve kaç bilgisayarda kullanacağınızı da yazabilirsiniz. Fiyatı ve ödeme yolunu size yazarız. Lisans istiyorsanız e-postanızı yazın, dosya oraya gelir.",
+    "Buradan da yazabilirsiniz; fiyatı ve ödeme yolunu size yazarız. Lisans sayfasındaki formda öğretmen, şube ve bilgisayar sayısı da sorulur.",
   lisansBaglantisi: "Lisans formunu açın",
   takildim: {
     nerede: "Çizelge’yi nerede açıyorsunuz? (isterseniz)",
@@ -41,5 +42,5 @@ export const form = {
   bilgi:
     "Yazdıklarınız ASDers’e (Adem ve Alparslan Semiz) e-postayla gelir. Size yanıt vermek, isterseniz lisansınızı hazırlamak için kullanırız.",
   epostaKonusu: "ASDers Çizelge lisans isteği",
-  kurumHatasi: "Kurum adını yazmadınız. Kurumunuz yoksa kendi adınızı yazın.",
+  kurumHatasi: "Kurum adını yazın; kurumunuz yoksa kendi adınızı yazın.",
 };

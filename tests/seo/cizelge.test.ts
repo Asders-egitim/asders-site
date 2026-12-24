@@ -93,10 +93,12 @@ describe("ürün kapalı", () => {
     expect(ana).toContain('href="/tr/iletisim/"');
   });
 
-  it('genel sayfalarda sürüm numarası yerine "yakında" yazar', () => {
-    for (const [ad, icerik] of sayfalar(false)) expect(icerik, ad).not.toMatch(/\d\.\d sürüm/);
+  it("genel sayfalarda sürüm numarası ve örtülü tarih yazmaz", () => {
+    for (const [ad, icerik] of sayfalar(false)) {
+      expect(icerik, ad).not.toMatch(/\d\.\d sürüm|7\.0|yakında/);
+    }
     expect(Object.fromEntries(sayfalar(false))["tr/index.html"]).toContain(
-      "Üç yazılım hazırlıyoruz; ilki ASDers Çizelge, yakında bu sitede açılacak.",
+      "Üç yazılım hazırlıyoruz; ilki ASDers Çizelge.",
     );
   });
 });
@@ -108,9 +110,9 @@ describe("ürün açık", () => {
       "tr/index.html": [
         "/tr/cizelge/#ornek",
         "/tr/cizelge/",
-        "/tr/cizelge/",
         "/tr/cizelge/ozellikler/",
         "/tr/cizelge/#neyi-yapmaz",
+        "/tr/rehber/",
       ],
       // Dönüş bağlantısı (gizli, betik açar), Lisans formu (konu seçilince) ve Yardım.
       "tr/iletisim/index.html": ["/tr/cizelge/", "/tr/cizelge/lisans/#yaz", "/tr/cizelge/yardim/"],
@@ -135,7 +137,7 @@ describe("ürün açık", () => {
 
   it("kartta ara dönem sözleri basılmaz", () => {
     const ana = kart(Object.fromEntries(dosyalar(true))["tr/index.html"] ?? "");
-    expect(ana).not.toMatch(/yakında bu sitede|henüz yayında|hakkında sorunuz|Açıldığında/);
+    expect(ana).not.toMatch(/yakında|henüz yayında|hakkında sorunuz|Açıldığında/);
     expect(ana).toContain("7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar");
   });
 

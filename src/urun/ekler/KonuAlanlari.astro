@@ -21,6 +21,7 @@ const konular: [string, string][] = [
   ["uyar", ek.urunKonulari.uyar],
   ["takildim", k.takildim],
   ["cizelge", ek.urunKonulari.cizelge],
+  ["tahta", k.tahta],
   ["baska", k.baska],
 ];
 const yerler = Object.entries(i.takildim.yerler);
@@ -55,8 +56,8 @@ const yerler = Object.entries(i.takildim.yerler);
   const istenen = new URLSearchParams(location.search).get("konu");
   if (konu && istenen && [...konu.options].some((o) => o.value === istenen)) {
     konu.value = istenen;
-    // "Başka bir konu" dışındaki konular ürün sayfalarından gelir.
-    if (istenen !== "baska") document.querySelector("[data-donus]")?.removeAttribute("hidden");
+    // Bu ikisi dışındaki konular ürün sayfalarından gelir.
+    if (!["baska", "tahta"].includes(istenen)) document.querySelector("[data-donus]")?.removeAttribute("hidden");
   }
   konu?.addEventListener("change", yardimiBagla);
   konu?.form?.addEventListener("reset", () => setTimeout(yardimiBagla));

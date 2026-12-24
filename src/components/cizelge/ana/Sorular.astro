@@ -11,7 +11,7 @@ interface Props {
 
 const { dil } = Astro.props;
 const s = ceviri(dil).cizelge.ana.sss;
-const sirayla = ["hepsi-yerlesir-mi", "iki-kisi"];
+const sirayla = ["hepsi-yerlesir-mi", "iki-sube", "fiyat", "iki-kisi"];
 const sorular = sirayla.map((kimlik) => {
   const soru = yardimSorulari.find((x) => x.kimlik === kimlik);
   if (!soru) throw new Error(`Yardım'da soru yok: ${kimlik}`);
@@ -19,20 +19,27 @@ const sorular = sirayla.map((kimlik) => {
 });
 ---
 <section class="as-bolum ana-bolum ana-sorular">
-  <div class="as-sayfa ana-sorular-kap">
-    <div class="as-yigin">
-      <h2>{s.baslik}</h2>
-      <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/`}>{s.hepsi}</a></p>
-    </div>
-    <div class="as-sss">
-      {
-        sorular.map((x) => (
-          <details>
-            <summary><h3>{x.soru}</h3></summary>
-            <div>{x.yanit.map((p) => (<p>{p}</p>))}</div>
-          </details>
-        ))
-      }
+  <div class="as-sayfa ana-izgara ana-sorular-kap">
+    <div class="ana-kap">
+      <div class="ana-sorular-basi">
+        <h2>{s.baslik}</h2>
+        <a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/`}>{s.hepsi}</a>
+      </div>
+      <div class="as-sss">
+        {
+          sorular.map((x) => (
+            <details>
+              <summary><h3>{x.soru}</h3></summary>
+              <div>
+                {x.yanit.map((p) => (<p>{p}</p>))}
+                {x.baglanti && (
+                  <p><a class="as-baglanti--tek" href={`/${dil}/${x.baglanti.yol}`}>{x.baglanti.ad}</a></p>
+                )}
+              </div>
+            </details>
+          ))
+        }
+      </div>
     </div>
     <slot />
   </div>

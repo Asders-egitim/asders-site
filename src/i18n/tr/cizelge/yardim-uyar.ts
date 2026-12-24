@@ -1,13 +1,12 @@
 // Yardım: "ASDers Çizelge kurumuma uyar mı?" soruları.
 import { lisans } from "./lisans";
-import { uygunDegil, yapmadiklari } from "./yapmaz";
+import { okulKapsami, uygunDegil, yapmadiklari } from "./yapmaz";
 import type { YardimBolumu } from "./yardim-tip";
 
 export const uyarMi: YardimBolumu = {
   kimlik: "uyar-mi",
   baslik: "ASDers Çizelge kurumuma uyar mı?",
-  giris:
-    "Haftalık sabit grup dersi veren kurs, dershane ve etüt merkezine uyar; seçmeli dersi ve grup bölmesi olmayan okula da. Hafta sonu dersleri ve başka kurumda da çalışan öğretmenler sorun değil.",
+  giris: `Haftalık sabit grup dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami} Hafta sonu dersleri ve başka kurumda da çalışan öğretmenler sorun değil.`,
   uymaz: { baslik: "Bunlar gerekiyorsa size uygun değildir", maddeler: uygunDegil },
   sorular: [
     {
@@ -15,7 +14,7 @@ export const uyarMi: YardimBolumu = {
       soru: "Okulda da kullanılır mı?",
       acik: true,
       yanit: [
-        "Ders günlerini siz seçersiniz: Türkçe kullanımda yeni okul salıdan pazara hazır gelir, pazartesiden cumaya da yapabilirsiniz. Lise ve ortaokul için hazır ders saatleri vardır. Ama ASDers Çizelge sınıfları birleştirmez ve gruplara bölmez. Seçmeli ders, iki öğretmenli ders ve ortak laboratuvar düzenlemez; nöbet listesi de hazırlamaz. Okulunuzun haftası bunlara bağlıysa size uygun değildir.",
+        "Seçmeli ders, grup bölme, derse göre salon ve nöbet listesi gerekmiyorsa evet. Ders günlerini siz seçersiniz: Türkçe kullanımda yeni okul salıdan pazara hazır gelir, pazartesiden cumaya da yapabilirsiniz. Lise ve ortaokul için hazır ders saatleri vardır. Ama ASDers Çizelge sınıfları birleştirmez ve gruplara bölmez. Seçmeli ders, iki öğretmenli ders ve ortak laboratuvar düzenlemez; nöbet listesi de hazırlamaz. Okulunuzun haftası bunlara bağlıysa size uygun değildir.",
       ],
     },
     {
@@ -47,7 +46,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "buyuk-okul",
       soru: "Büyük bir okulum var, ASDers Çizelge yeter mi?",
       yanit: [
-        "En büyük denememiz 40 öğretmen ve 24 sınıftı. Seçmeli ders, grup bölme ve nöbet yoktur; okulunuzun haftası bunlara bağlıysa size uygun değildir.",
+        "Seçmeli ders, grup bölme ve nöbet listesi gerekiyorsa hayır, size uygun değildir. Gerekmiyorsa kendi listenizle deneyin; en büyük denememiz 40 öğretmen ve 24 sınıftı.",
       ],
     },
     {
@@ -61,7 +60,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "etut",
       soru: "Etüt merkeziyiz, uyar mı?",
       yanit: [
-        "Çizelge haftalık sabit sınıf derslerini dizer ve öğretmenin soru çözüm saatini ayırır. Öğrenciye etüt yazmaz.",
+        "Sınıf dersleriniz için evet; öğrenciye birebir etüt saati yazacaksanız hayır. Çizelge haftalık sabit sınıf derslerini dizer ve öğretmenin soru çözüm saatini ayırır.",
       ],
     },
     {
@@ -98,6 +97,7 @@ export const uyarMi: YardimBolumu = {
       yanit: [
         "Çizelge akşam ve hafta sonu gruplarınızı ve başka yerde de çalışan öğretmenlerinizi dizer. Her gruba ayrı ders süresi veremezsiniz; süreyi yalnız gün gün değiştirirsiniz.",
       ],
+      ara: "yarı zamanlı part time akşam grubu ingilizce dil okulu hafta sonu",
     },
     {
       kimlik: "halk-egitim",

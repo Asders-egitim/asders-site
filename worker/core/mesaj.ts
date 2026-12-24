@@ -8,6 +8,7 @@ const KONULAR = {
   uyar: "Kurumuma uyar mı?",
   takildim: "Kullanırken takıldım",
   cizelge: "ASDers Çizelge hakkında",
+  tahta: "Akıllı tahta ya da soru üretim atölyesi",
   baska: "Başka bir konu",
 } as const;
 

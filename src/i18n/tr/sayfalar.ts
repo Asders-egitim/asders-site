@@ -4,7 +4,7 @@
 export const gorunumSecimi =
   "Görünüm seçiminiz (“Açık renk” ya da “Koyu renk”) yalnız tarayıcınızda saklanır; çerez değildir, bize gelmez.";
 export const mesajNereye = {
-  baslik: "Mesajınız nereye gider",
+  baslik: "Mesajınız nereye gider?",
   metin:
     "Mesajınız e-posta kutumuza gelir. Sitede ayrıca bir kopyası tutulmaz. Siteyi, robot denetimini ve e-postanın bize ulaşmasını Cloudflare adlı şirketin hizmetleriyle yürütürüz. Cloudflare ABD’li bir şirkettir: yazdıklarınız, internet adresiniz (IP) ve tarayıcı bilginiz yurt dışındaki bilgisayarlardan geçebilir. E-posta kutumuzu tutan hizmetin bilgisayarları da yurt dışında olabilir. Cloudflare, gelen isteklerin kaydını (hangi sayfa, hangi tarayıcı gibi) bir süre saklar.",
 };
@@ -28,7 +28,7 @@ export const sayfalar = {
     sunanDeger: "ASDers: Adem Semiz ve Alparslan Semiz",
     ulke: "Ülke",
     eposta: "E-posta",
-    not: "ASDers, Adem Semiz ve Alparslan Semiz’in markasıdır. Mesajınızı Alparslan Semiz yanıtlar. Fatura ve ödeme sorularınızı da bu adrese yazabilirsiniz.",
+    not: "ASDers, Adem Semiz ve Alparslan Semiz’in markasıdır. Mesajınızı Alparslan Semiz yanıtlar. Fatura ve ödeme sorularınızı da aşağıdaki e-posta adresine yazabilirsiniz.",
     // Yalnız ekran okuyucuya: kartların bölüm başlığı.
     ayrintiBasligi: "Ayrıntılar",
     ulasBaslik: "Bize ulaşın",

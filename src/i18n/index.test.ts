@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { site } from "../lib/site";
 import { ceviri, ceviriler } from "./index";
+import { okulKapsami } from "./tr/cizelge/yapmaz";
 
 function degerler(nesne: object): string[] {
   return Object.values(nesne).flatMap((v) =>
@@ -33,9 +34,20 @@ describe("i18n", () => {
     for (const soz of [ana.ilkEkran.baslik, ana.seoBaslik, altBilgi.imza, semaAciklama]) {
       expect(soz).toMatch(/okullar, kurslar ve dershaneler/i);
     }
-    expect(site.urunler[0]?.kapsam).toContain(
-      "Okullarda, seçmeli ders, grup bölme, derse özel salon ya da nöbet gerekmiyorsa kullanılır",
-    );
+    expect(site.urunler[0]?.kapsam).toContain(okulKapsami);
+  });
+
+  it("okulun kapsamı her yerde aynı cümledir; 25 sözcüğü geçen cümle ve yasak söz yok", () => {
+    const hepsi = [...degerler(ceviri("tr")), ...site.urunler.flatMap(degerler)];
+    const kapsam = hepsi.filter((m) => /okullar(da)? da? ?(kullan|uyar)/i.test(m));
+    expect(kapsam.length).toBeGreaterThanOrEqual(4);
+    for (const m of kapsam) expect(m).toContain(okulKapsami);
+    for (const m of hepsi) {
+      for (const cumle of m.split(/(?<=[.?!:])\s+/)) {
+        expect(cumle.split(/\s+/).length, cumle).toBeLessThanOrEqual(25);
+      }
+      expect(m).not.toMatch(/—|ücretsiz|KVKK|WCAG|Fiyat için yazın|uydurmadır/);
+    }
   });
 
   it("hiçbir söz bırakılan adı ya da ayrı bir ürün sitesini anmaz", () => {

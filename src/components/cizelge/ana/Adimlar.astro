@@ -1,20 +1,31 @@
 ---
-// Üç adım: gerçek bir sıra olduğu için numaralı.
+// Üç adım (gerçek bir sıra olduğu için numaralı): Excel'den alma ilk adımın içindedir. Altında başlamadan önce
+// yapılacak iş ve ürüne geçiş. "Tarayıcıda aç" yalnız fareli ekranda durur.
 import { ceviri } from "../../../i18n";
-import type { Dil } from "../../../lib/site";
+import { cizelge, type Dil } from "../../../lib/site";
 
 interface Props {
   dil: Dil;
 }
 
 const { dil } = Astro.props;
-const a = ceviri(dil).cizelge.ana.adimlar;
+const t = ceviri(dil).cizelge;
+const a = t.ana.adimlar;
 ---
 <section class="as-bolum ana-bolum ana-adimlar">
-  <div class="as-sayfa as-yigin as-yigin--genis">
+  <div class="as-sayfa ana-kap">
     <h2>{a.baslik}</h2>
     <ol class="as-adimlar">
       {a.liste.map((x) => (<li><h3>{x.baslik}</h3><p>{x.metin}</p></li>))}
     </ol>
+    <div class="ana-izgara ana-once">
+      <p>
+        {a.once} <a href={`/${dil}/rehber/ogretmenden-gelemedigi-saatleri-isteme/`}>{a.onceBaglanti}</a>
+      </p>
+      <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#baslangic`}>{a.ilkKez}</a></p>
+      <div class="ana-fare">
+        <a class="as-dugme as-dugme--buyuk" href={cizelge.uygulama}>{t.eylem.tarayicidaAc}</a>
+      </div>
+    </div>
   </div>
 </section>

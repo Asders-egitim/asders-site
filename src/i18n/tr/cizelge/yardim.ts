@@ -2,6 +2,7 @@
 // buradan okur, FAQPage yapısal verisi de bundan üretilir.
 import type { GorselAdi } from "./gorseller";
 import type { Madde } from "./madde";
+import { surumNotu } from "./surum-sozu";
 import { dizme, lisansVeOdeme, yazdirmaVeGonderme } from "./yardim-islem";
 import { kurulumVeTarayici, listeyiGirmek } from "./yardim-kurulum";
 import type { YardimBolumu, YardimSorusu } from "./yardim-tip";
@@ -83,7 +84,7 @@ export const yardim = {
   seoAciklama:
     "ASDers Çizelge kurumunuza uyar mı, ilk adımlar, yedek alma, kaybolan programı bulma, sığmayan dersler, yazdırma ve lisans: sorular ve kısa yanıtlar.",
   baslik: "Yardım",
-  giris: "Aradığınız başlığa basın. Sorunuzun yanıtı burada yoksa bize yazın.",
+  giris: `Aradığınız başlığa basın. Sorunuzun yanıtı burada yoksa bize yazın.${surumNotu()}`,
   don: "Konulara dön",
   suz: {
     etiket: "Sorularda arayın",

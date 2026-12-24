@@ -22,7 +22,7 @@ test("kartta düğme yerine durum ve iletişim; hiçbir sayfada ürün bağlant�
   await page.goto("/tr/", { waitUntil: "domcontentloaded" });
   const kart = page.locator("article.urun");
   await expect(kart).toContainText("ASDers Çizelge henüz yayında değil.");
-  await expect(page.locator("#urunler")).toContainText("yakında bu sitede açılacak");
+  await expect(page.locator("#urunler")).toContainText("Üç yazılım hazırlıyoruz");
   await expect(page.locator("main")).not.toContainText(/\d\.\d sürüm/);
   await expect(kart).toContainText("Açıldığında 7 gün deneyebilirsiniz");
   await expect(kart.locator("a")).toHaveCount(1);
@@ -90,8 +90,8 @@ test("ana sayfa: asıl düğme Bize yazın; ilk ekranda ekran çerçevesinde oku
     await page.goto("/tr/");
     const ilk = page.locator("main section").first();
     await expect(ilk.locator(".as-aygit--ekran table caption")).toHaveText("Mezun Sayısal A");
-    await expect(ilk.locator(".as-aygit__ad")).toContainText("uydurmadır");
-    await expect(ilk).toContainText("henüz yayında değil, açıldığında bu sayfadan");
+    await expect(ilk.locator(".as-aygit__ad")).toContainText("örnektir");
+    await expect(ilk).toContainText("dizer; henüz yayında değil.");
     await expect(page.locator("main img")).toHaveCount(0);
     const tasma = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(tasma, String(genislik)).toBeLessThanOrEqual(0);

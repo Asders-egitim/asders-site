@@ -16,9 +16,9 @@ export const iletisim = {
   // Yan sütunun yalnız ekran okuyucuya görünen bölüm başlığı ve ilk kartın başlığı.
   bilgiBasligi: "Yazmadan önce",
   yanBaslik: "Başka yollar",
-  // "Mesajınıza ne yazın": yanıtı kolaylaştıracak bilgiler; hiçbiri zorunlu değildir.
+  // "Mesajınızda neler olsun?": yanıtı kolaylaştıracak bilgiler; hiçbiri zorunlu değildir.
   ne: {
-    baslik: "Mesajınıza ne yazın",
+    baslik: "Mesajınızda neler olsun?",
     genel: [
       "Kurumunuzun türünü ve adını",
       "Size hangi yoldan döneceğimizi: e-posta ya da telefon",
@@ -28,6 +28,10 @@ export const iletisim = {
       { konu: "Lisans ve fiyat", cumle: "Kaç öğretmen ve kaç bilgisayar olduğunu yazın." },
       { konu: "Kurumuma uyar mı?", cumle: "Günlerinizi, sınıf ve öğretmen sayınızı yazın." },
       { konu: "Kullanırken takıldım", cumle: "Nerede açtığınızı ve ekranda ne yazdığını yazın." },
+      {
+        konu: "Akıllı tahta ya da soru üretim atölyesi",
+        cumle: "Kademeyi yazın; tahta için kaç tahtanız olduğunu da ekleyin.",
+      },
     ],
   },
   // Gizlilik kartı; cümlelerin tamamı Gizlilik sayfasındadır.
@@ -74,11 +78,11 @@ export const iletisim = {
     jsGerekli:
       "Tarayıcınızda JavaScript (sayfaların çalışması için gereken bir ayar) kapalı olduğu için form gönderilemiyor. {eposta} adresine yazın.",
     hata: {
-      ad: "Adınızı yazmadınız. Adınızı ve soyadınızı yazın.",
-      iletisimBos: "E-posta ya da telefon yazmadınız. Size ulaşabilmemiz için birini yazın.",
+      ad: "Adınızı ve soyadınızı yazın.",
+      iletisimBos: "Size ulaşabilmemiz için e-posta ya da telefon yazın.",
       iletisimYanlis:
         "Bu e-posta ya da telefon eksik görünüyor. E-postayı ad@example.com biçiminde, telefonu alan koduyla yazın.",
-      mesaj: "Mesajınızı yazmadınız. Sorunuzu bir iki cümleyle yazın.",
+      mesaj: "Sorunuzu bir iki cümleyle yazın.",
       uzun: "Mesajınız çok uzun. {sinir} harfi geçmeyecek biçimde kısaltın.",
       dogrulama: "Robot olmadığınız anlaşılamadı. Mesajınız gitmedi. Yeniden “Gönder”e basın.",
       dogrulamaAcilmadi:

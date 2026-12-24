@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
+import { ana as cizelgeAna } from "./ana";
 import { yardim, yardimSorulari } from "./yardim";
 
 describe("yardim sorulari", () => {
   const kimlikler = yardimSorulari.map((s) => s.kimlik);
 
-  it("ana sayfanın okuduğu iki kimlik ile oradan çıkanlar Yardım’dadır", () => {
-    for (const kimlik of ["hepsi-yerlesir-mi", "iki-kisi", "kurulum", "okul", "gecis", "tablet"]) {
+  it("ana sayfanın okuduğu ve bağlandığı kimlikler ile oradan çıkanlar Yardım’dadır", () => {
+    const ana = ["hepsi-yerlesir-mi", "iki-sube", "fiyat", "iki-kisi"];
+    const kurum = cizelgeAna.ornekOzet.kurum.liste.map((k) => k.kimlik);
+    for (const kimlik of [...ana, ...kurum, "kurulum", "okul", "gecis", "tablet"]) {
       expect(kimlikler).toContain(kimlik);
     }
   });

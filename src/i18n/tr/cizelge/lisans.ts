@@ -1,5 +1,5 @@
 // Lisans sayfası: deneme, süre bitince, lisans dosyası, kapsam, şubeler ve istek formunun sözleri.
-import { gelecekEki } from "./surum-sozu";
+import { surumNotu } from "./surum-sozu";
 
 export const lisans = {
   seoBaslik: "Lisans",
@@ -7,7 +7,8 @@ export const lisans = {
     "ASDers Çizelge lisansı ücretli ve bir yıllıktır. Önce 7 gün deneyin, hesap açmanız gerekmez. Süre bitince ders programınız silinmez. Fiyat için bize yazın.",
   baslik: "Lisans",
   giris:
-    "ASDers Çizelge’nin lisansı ücretlidir ve bir yıllıktır. Fiyatı şimdilik sitede belirtmiyoruz. Bize yazın, söyleyelim. Önce 7 gün deneyebilirsiniz.",
+    "ASDers Çizelge’nin lisansı ücretlidir ve bir yıllıktır. Fiyatı şimdilik sitede belirtmiyoruz. Bize yazın, söyleyelim. Önce 7 gün deneyebilirsiniz." +
+    surumNotu(" Süre bitince dosyanızı bakmak için açmak da o sürümle gelir."),
   yazinDugme: "Lisans için yazın",
   deneme: {
     baslik: "7 gün nasıl işler?",
@@ -24,7 +25,7 @@ export const lisans = {
     acik: [
       "Programlarınıza bakmak, birinden öbürüne geçmek",
       "Bütün programlarınızı dosyaya kaydetmek",
-      `Kaydettiğiniz dosyayı ve eski hâli yalnız bakmak için açmak${gelecekEki}`,
+      "Kaydettiğiniz dosyayı ve eski hâli yalnız bakmak için açmak",
       "Lisans dosyanızı yüklemek",
     ],
     kapaliBaslik: "Lisans gerektirenler",
@@ -36,7 +37,8 @@ export const lisans = {
       "PDF ya da Excel almak",
       "WhatsApp ya da e-postayla göndermek",
     ],
-    uyari: `Süre bitince kaydettiğiniz dosya ve eski hâli yalnız bakmak için açılır${gelecekEki}; değiştiremez, yazdıramaz, gönderemez, PDF ya da Excel alamazsınız. Kaydettiğiniz dosya Excel dosyası değildir, Excel’de açılmaz. Kâğıt, PDF ve Excel çıktınızı süre bitmeden alın.`,
+    uyari:
+      "Kaydettiğiniz dosya Excel dosyası değildir, Excel’de açılmaz. Kâğıt, PDF ve Excel çıktınızı süre bitmeden alın.",
   },
   nedir: {
     baslik: "Lisans nedir?",
@@ -74,8 +76,10 @@ export const lisans = {
   },
   birakirsa: {
     baslik: "ASDers bu işi bırakırsa ne olur?",
-    metin: `Bilgisayara kurulu Çizelge ve “Mozaik.html” dosyası${gelecekEki}, lisans süreniz boyunca bize bağlanmadan çalışır; lisans internetsiz doğrulanır. Programlarınız kendi bilgisayarınızda durur.`,
-    tarayici: `Tarayıcıda açılan sürüm bizim adresimizden gelir; adres kapanırsa çalışacağına söz veremeyiz. Yeni lisans da verilemez: süreniz dolunca programınız ve kaydettiğiniz dosya yalnız bakmak için açılır${gelecekEki}; değiştiremez, yazdıramaz, PDF ya da Excel alamazsınız.`,
+    metin:
+      "Bilgisayara kurulu Çizelge ve “Mozaik.html” dosyası, lisans süreniz boyunca bize bağlanmadan çalışır; lisans internetsiz doğrulanır. Programlarınız kendi bilgisayarınızda durur.",
+    tarayici:
+      "Tarayıcıda açılan sürüm bizim adresimizden gelir; adres kapanırsa çalışacağına söz veremeyiz. Yeni lisans da verilemez: süreniz dolunca programınız ve kaydettiğiniz dosya yalnız bakmak için açılır. Değiştiremez, yazdıramaz, gönderemez, PDF ya da Excel alamazsınız.",
   },
   yazinca: {
     baslik: "Yazınca ne olur?",
@@ -102,12 +106,13 @@ export const lisans = {
     telefonYardim: "Telefonla konuşmak istiyorsanız yazın.",
     ogretmen: "Kaç öğretmeniniz var? (isterseniz)",
     ogretmenYardim: "Kurumunuzun büyüklüğünü bilmemiz için sorarız.",
+    sube: "Kaç şube? (isterseniz)",
     bilgisayar: "Kaç bilgisayarda kullanacaksınız? (isterseniz)",
     mesaj: "Mesajınız (isterseniz)",
-    mesajYardim: "Kaç şubede kullanacağınızı ve sormak istediklerinizi yazın.",
+    mesajYardim: "Sormak istediklerinizi yazın.",
     tesekkur:
       "Teşekkürler, mesajınız bize ulaştı. Yanıtımızı bildirdiğiniz e-posta adresine göndereceğiz.",
-    epostaBos: "E-posta adresinizi yazmadınız. Lisans dosyasını gönderebilmemiz için yazın.",
+    epostaBos: "Lisans dosyasını gönderebilmemiz için e-posta adresinizi yazın.",
     epostaYanlis: "Bu e-posta adresi eksik görünüyor. ad@example.com biçiminde yazın.",
     telefonYanlis:
       "Bu telefon numarası eksik görünüyor. Alan koduyla birlikte yazın ya da boş bırakın.",

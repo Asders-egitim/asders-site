@@ -14,6 +14,7 @@ const SAYFALAR = [
   "/tr/rehber/dershane-ders-programi-hazirlama/",
   "/tr/rehber/ogretmen-degisince-ders-programi/",
   "/tr/rehber/program-kagidi-nereye-asilir/",
+  "/tr/rehber/ogretmenden-gelemedigi-saatleri-isteme/",
   "/tr/iletisim/",
   "/tr/kunye/",
   "/tr/gizlilik/",

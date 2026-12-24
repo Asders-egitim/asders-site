@@ -1,4 +1,4 @@
-// Başlık ölçeği (iki hâlde de ASDers sayfalarında): h1 52 px, yalnız /tr/ 68 px; bölüm başlığı (h2) 36 px.
+// Başlık ölçeği (iki hâlde de ASDers sayfalarında): h1 52 px; bölüm başlığı (h2) 36 px.
 // Kart başlıkları h3'tür.
 import { expect, type Page, test } from "@playwright/test";
 
@@ -10,7 +10,7 @@ const boylar = (page: Page, secici: string) =>
     ]);
 
 for (const [yol, h1] of [
-  ["/tr/", 68],
+  ["/tr/", 52],
   ["/tr/iletisim/", 52],
   ["/tr/kunye/", 52],
   ["/tr/gizlilik/", 52],
