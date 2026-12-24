@@ -11,6 +11,14 @@ describe("htmlYazimi", () => {
     );
   });
 
+  it("ürün adı yazıda, bağlantıda ve düğmede bölünmez; nitelikte aynen kalır", () => {
+    expect(
+      htmlYazimi('<h1>ASDers Çizelge</h1><a title="ASDers Çizelge">ASDers Çizelge’yi açın</a>'),
+    ).toBe(
+      `<h1>ASDers${NBSP}Çizelge</h1><a title="ASDers Çizelge">ASDers${NBSP}Çizelge’yi açın</a>`,
+    );
+  });
+
   it("nitelik, head, betik ve kod aynen kalır", () => {
     const html =
       '<head><title>7 gün</title></head><p title="5 gün > 3 gün"><code>7 gün</code></p><script>"7 gün"</script>';
