@@ -41,9 +41,12 @@ const iletisim = `/${dil}/iletisim/`;
     {cizelgeAcik ? (
       <AnaUclu dil={dil} />
     ) : (
-      <Aygit tur="kagit" ad={sozler.ornek.resimAlti} adGorunur class="ilk__ornek urun--cizelge">
-        <ProgramKagidi dil={dil} />
-      </Aygit>
+      // Ürün rengi sarmaldan gelir: koyu görünümde de kâğıdın içi açık ürün vurgusunu kullanır (urunler.css).
+      <div class="urun--cizelge">
+        <Aygit tur="kagit" ad={sozler.ornek.resimAlti} adGorunur class="ilk__ornek">
+          <ProgramKagidi dil={dil} />
+        </Aygit>
+      </div>
     )}
   </div>
 </section>

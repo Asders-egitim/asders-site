@@ -62,7 +62,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Şablon",
-        "Aynı pencereden hazır sütunları olan bir Excel dosyası (şablon) indirebilirsiniz. Henüz bilgi girmediyseniz düğmede “Boş Excel şablonunu indir”, bilgi girdiyseniz “Dolu Excel şablonunu indir” yazar; dolu şablon bilgilerinizle gelir.",
+        "Aynı pencereden hazır sütunları olan bir Excel dosyası (şablon) indirebilirsiniz. Henüz bilgi girmediyseniz düğmede “Boş Excel şablonunu indir”, bilgi girdiyseniz “Dolu Excel şablonunu indir” yazar; dolu şablon bilgilerinizle gelir. Cinsiyet, telefon ve e-posta boş bırakılabilir.",
       ],
       [
         "Özet",
