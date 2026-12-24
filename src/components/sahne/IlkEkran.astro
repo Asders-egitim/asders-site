@@ -1,0 +1,74 @@
+---
+// İlk ekran, iki ana sayfada da aynı: tek başlık, tek cümle, cihaz sahnesi, altında tek eylem (yuva). Okuma sırası her
+// genişlikte budur.
+import Sahne from "./Sahne.astro";
+
+interface Props {
+  baslik: string;
+  alt: string;
+}
+
+const { baslik, alt } = Astro.props;
+---
+<section class="as-bolum ilk">
+  <div class="as-sayfa ilk__soz">
+    <h1>{baslik}</h1>
+    <p class="as-giris">{alt}</p>
+  </div>
+  <Sahne />
+  <div class="as-sayfa ilk__eylem"><slot /></div>
+</section>
+
+<style>
+  section.ilk.as-bolum {
+    padding-block: var(--as-bosluk-5) var(--as-bosluk-8);
+    background: var(--as-arac);
+  }
+
+  .ilk__soz {
+    margin-block-end: var(--as-bosluk-5);
+    text-align: center;
+  }
+
+  h1 {
+    max-width: none;
+    text-wrap: balance;
+  }
+
+  /* Geniş ekranda başlık tek satırdır: 52 px'ten başlar, sığmadığı yerde küçülür (metin 23,9 em; %3 pay). */
+  @media (min-width: 60rem) {
+    h1 {
+      font-size: min(var(--as-boy-7), (100vw - 5rem) / 24.6);
+    }
+  }
+
+  .as-giris {
+    max-width: none;
+    margin-block: var(--as-bosluk-2) 0;
+  }
+
+  .ilk__eylem {
+    display: flex;
+    justify-content: center;
+    margin-block-start: var(--as-bosluk-4);
+  }
+
+  @media (max-width: 43.99rem) {
+    section.ilk.as-bolum {
+      padding-block: var(--as-bosluk-4) var(--as-bosluk-7);
+    }
+
+    .ilk__soz {
+      margin-block-end: var(--as-bosluk-4);
+    }
+
+    /* En çok üç satır: "ASDers Çizelge dizsin." sığar. */
+    h1 {
+      font-size: min(var(--as-boy-7), (100vw - 2rem) / 11);
+    }
+
+    .as-giris {
+      font-size: var(--as-boy-3);
+    }
+  }
+</style>

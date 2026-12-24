@@ -1,5 +1,5 @@
 // Sayfalar arası sözler: ürün adı bölünmez, telefonda kapanan bölümler açılır ve adları "gizle"ye döner,
-// yazdırmada bütün yanıtlar basılır, canlı önizlemenin betiği inmez ya da hata verirse dizilmiş hafta kalır.
+// yazdırmada bütün yanıtlar basılır.
 import { expect, type Page, test } from "@playwright/test";
 
 const SAYFALAR = [
@@ -58,11 +58,9 @@ for (const width of [390, 360]) {
 test.describe("telefonda kapanan bölümler", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-  test("beşi de kapalı gelir; açılınca adı 'gizle' olur", async ({ page }) => {
+  test("üçü de kapalı gelir; açılınca adı 'gizle' olur", async ({ page }) => {
     await page.goto("/tr/cizelge/");
     for (const [kimlik, ac, kapa] of [
-      ["telefon-onizleme", "PDF önizlemesini göster", "PDF önizlemesini gizle"],
-      ["sahne-devam", "Bu önizleme hakkında", "Önizleme notlarını gizle"],
       ["saat-ekrani", "Saat girme ekranını göster", "Saat girme ekranını gizle"],
       ["gelmedi-yolu", "Gelmeyen öğretmen için ne yapılır?", "Gelmeyen öğretmen yanıtını gizle"],
       ["yapmaz-diger", "Yapmadığı öbür işler", "Öbür işleri gizle"],
@@ -85,11 +83,11 @@ test.describe("telefonda kapanan bölümler", () => {
 
   test("yazdırmada kapalı bölümler açılır, sonra eski hâline döner", async ({ page }) => {
     await page.goto("/tr/cizelge/");
-    await expect(page.locator("main [hidden='until-found']")).toHaveCount(5);
+    await expect(page.locator("main [hidden='until-found']")).toHaveCount(3);
     await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
     await expect(page.locator("main [hidden='until-found']")).toHaveCount(0);
     await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
-    await expect(page.locator("main [hidden='until-found']")).toHaveCount(5);
+    await expect(page.locator("main [hidden='until-found']")).toHaveCount(3);
   });
 });
 
@@ -111,46 +109,4 @@ test("Yardım yazdırılınca bütün yanıtlar açıktır; PDF betiksiz hâlin 
   await page.route("**/_astro/AltBilgi*.js", (yol) => yol.abort());
   await page.reload();
   expect(hepsi).toBeGreaterThan(2 * (await sayfaSayisi()));
-});
-
-/** Betiksiz hâl gibi: dizilmiş hafta ve durağan cümle görünür, ölü düğme kalmaz. */
-async function duraganHal(page: Page): Promise<void> {
-  const sahne = page.locator("[data-demo]");
-  await expect(sahne).toHaveAttribute("data-duragan", "");
-  await expect(sahne.locator(".cz-kart").first()).toBeVisible();
-  await expect(sahne.locator(".cz-kart").filter({ hasText: "Uçar" }).first()).toBeVisible();
-  await expect(page.getByText("Dizilmiş hafta: üç sınıf, altı gün")).toBeVisible();
-  await expect(page.locator(".telefon-gunler")).toBeVisible();
-  await expect(sahne.getByRole("button", { name: "Programı diz" })).toBeHidden();
-}
-
-test.describe("canlı önizleme çalışmazsa", () => {
-  test.use({ viewport: { width: 1366, height: 768 } });
-
-  test("betik inmezse dizilmiş hafta görünür", async ({ page }) => {
-    await page.route("**/_astro/Sahne*.js", (yol) => yol.abort());
-    await page.goto("/tr/cizelge/");
-    await duraganHal(page);
-  });
-
-  test("betik yarıda hata verirse dizilmiş hafta geri gelir", async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(window, "ResizeObserver", {
-        value: class {
-          observe() {
-            throw new Error("deneme hatası");
-          }
-          disconnect() {}
-        },
-      });
-    });
-    await page.goto("/tr/cizelge/");
-    await duraganHal(page);
-  });
-
-  test("betik çalışırsa durağan hâle dönülmez", async ({ page }) => {
-    await page.goto("/tr/cizelge/");
-    await expect(page.locator("[data-demo]")).toHaveAttribute("data-hazir", "");
-    await expect(page.locator("[data-demo]")).not.toHaveAttribute("data-duragan");
-  });
 });

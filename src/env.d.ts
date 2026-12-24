@@ -10,9 +10,3 @@ declare module "virtual:urun/konu-alanlari" {
   const Parca: (props: { dil: "tr" }) => unknown;
   export default Parca;
 }
-
-/** Ana sayfanın ilk ekranındaki iki aygıt (gerçek ekran görüntüleri); ürün kapalıyken boş parça. */
-declare module "virtual:urun/ana-uclu" {
-  const Parca: (props: { dil: "tr" }) => unknown;
-  export default Parca;
-}

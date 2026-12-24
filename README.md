@@ -84,14 +84,14 @@ ayrı bir sitesi yoktur: sayfaları bu depodadır (`/tr/cizelge/…`, rehber `/t
 
 `site.config.json` içinde `cizelgeAcik: false` iken (bugün):
 
-- Ürün, rehber ve RSS sayfaları **derlenmez**; ekran görüntüleri, canlı örneğin betiği ve stili `dist/`'e girmez.
-- ASDers ana sayfasının ilk ekranında gerçek ekran görüntüleri yerine küçük HTML örnek hafta durur; ürün kartında
-  düğmelerin yerine ürünün durumu, deneme koşulu ve iletişim bağlantısı. Alt bilgide ürünün adı bağlantısızdır.
+- Ürün, rehber ve RSS sayfaları **derlenmez**; ekran görüntüleri `dist/`'e girmez.
+- ASDers ana sayfasında cihaz sahnesi vardır (ADR 0014); altında ürünün durumu yazar, tek düğme "Bize yazın"dır.
+  Alt bilgide ürünün adı bağlantısızdır.
 - `/tr/cizelge` ve `/tr/rehber` altındaki adresler 302 ile `/tr/#urunler`'e gider; lisans isteği kabul edilmez.
 - İletişim formu konu sormaz; gizlilik yalnız siteyi ve formunu anlatır.
 
-`true` iken: ürün sayfaları ve rehber açılır; ana sayfanın ilk ekranında ekran ve telefon (gerçek görüntüler) ve
-canlı örneğe düğme, karttan ürün sayfasına yol; alt bilgiye ürün sayfaları ve rehber; iletişim formuna konu
+`true` iken: ürün sayfaları ve rehber açılır; ana sayfanın düğmesi ürün sayfasına, Ürünler
+satırı özelliklere gider; alt bilgiye ürün sayfaları ve rehber; iletişim formuna konu
 seçimi ve takıldım soruları; gizlilik lisans formunu ve uygulamayı da anlatır.
 
 ### Üç derleme hattı

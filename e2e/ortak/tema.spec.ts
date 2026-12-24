@@ -60,8 +60,7 @@ test.describe("makine koyu isterken", () => {
     await expect(kok(page)).toHaveAttribute("data-tema", "koyu");
     await page.goto("/tr/iletisim/");
     await expect(kok(page)).toHaveAttribute("data-tema", "koyu");
-    const alt = page.locator("body > footer [data-tema-dugmesi]");
-    await alt.getByRole("button", { name: "Açık renk" }).click();
+    await ust.getByRole("button", { name: "Açık renk" }).click();
     await page.reload();
     await expect(kok(page)).not.toHaveAttribute("data-tema", "koyu");
     expect(ihlaller).toEqual([]);
@@ -81,19 +80,14 @@ test.describe("makine koyu isterken", () => {
 test.describe("telefon", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-  test("düğme üst bilgide ve alt bilgide, 44 px; üstteki seçimi alttaki de gösterir", async ({
-    page,
-  }) => {
+  test("düğme yalnız üst bilgide, 44 px", async ({ page }) => {
     await page.goto("/tr/");
-    const ust = page.locator("body > header").getByRole("button", { name: "Koyu renk" });
-    const alt = page.locator("body > footer").getByRole("button", { name: "Koyu renk" });
-    for (const dugme of [ust, alt]) {
-      await expect(dugme).toBeVisible();
-      expect((await dugme.boundingBox())?.height).toBeGreaterThanOrEqual(44);
-    }
-    await ust.tap();
+    const dugme = page.getByRole("button", { name: "Koyu renk" });
+    await expect(dugme).toHaveCount(1);
+    expect((await dugme.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    await dugme.tap();
     await expect(kok(page)).toHaveAttribute("data-tema", "koyu");
-    await expect(alt).toHaveAttribute("aria-pressed", "true");
+    await expect(dugme).toHaveAttribute("aria-pressed", "true");
   });
 });
 
@@ -102,7 +96,6 @@ test.describe("betik kapalı", () => {
 
   test("tema düğmesi hiç görünmez", async ({ page }) => {
     await page.goto("/tr/");
-    await expect(page.locator("body > footer [data-tema-dugmesi]")).toHaveCount(1);
     await expect(page.locator("body > header [data-tema-dugmesi]")).not.toHaveCount(0);
     for (const kutu of await page.locator("[data-tema-dugmesi]").all()) {
       await expect(kutu).toBeHidden();

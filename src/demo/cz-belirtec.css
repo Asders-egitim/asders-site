@@ -2,10 +2,9 @@
    `--as-…` belirteçlerinden ayrı durur. Koyu değerler uygulamanın koyu temasıdır. Değer değişirse
    e2e/cizelge/koyu.spec.ts'teki tablo da değişir (ADR 0009). */
 
-.cz,
-.sahne-isaretler {
-  /* Uygulamanın "Çok büyük" yazı ayarı (%150): bütün boylar bunun katıdır, okurun yazı ayarını izler. */
-  --cz-rem: 1.21875rem;
+.sahne {
+  /* Uygulamanın yazı ayarı "Büyük" ile "Çok büyük" arasıdır: bütün boylar bunun katıdır, en küçüğü 16 px'tir. */
+  --cz-rem: 1.125rem;
   --cz-yazi: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   /* Ders kartlarının dar kesimi ortak paketten gelir (0.4.0); yoksa geniş kesimle yazılır. */
   --cz-yazi-dar: var(--as-yazi-dar, "IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif);
@@ -53,7 +52,7 @@
   --cz-golge: 0 4px 12px rgb(16 24 40 / 0.1), 0 12px 32px rgb(16 24 40 / 0.12);
 }
 
-:root[data-tema="koyu"] :is(.cz, .sahne-isaretler) {
+:root[data-tema="koyu"] .sahne {
   --cz-bg: #010204;
   --cz-chrome: #0c1015;
   --cz-chrome-2: #070a0e;
@@ -93,67 +92,43 @@
   --cz-golge: 0 4px 12px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.6);
 }
 
-/* Telefondaki PDF bir çıktıdır: kendi renginde kalır. Koyu görünüm bu değerleri BİLEREK değiştirmez. */
-.sahne-telefon {
-  --cz-pdf-kagit: #ffffff;
-  --cz-pdf-yazi: #000000;
-  --cz-pdf-bant: #e6e6e6;
-  --cz-pdf-iskelet: #f4f4f4;
-  --cz-pdf-iskelet-cizgi: #c4c4c4;
-  --cz-pdf-iskelet-yazi: #4d4d4d;
-}
-
-/* Sitenin koyu görünümünde PDF saf beyaz durmaz: paketin kâğıt çerçevesinin tonu (göz almasın; yazı 7:1). */
-@media screen {
-  :root[data-tema="koyu"] .sahne-telefon {
-    --cz-pdf-kagit: #e7eaf0;
-    --cz-pdf-bant: #d5d9e1;
-    --cz-pdf-iskelet: #dde1e8;
-    --cz-pdf-iskelet-cizgi: #b3b9c3;
-    --cz-pdf-iskelet-yazi: #383c43;
-  }
-}
-
 /* Öğretmen ve sınıf renkleri: paketin kimlik renkleri uygulamanın paletidir. */
-.cz [data-renk="1"],
-.telefon-pdf [data-renk="1"] {
+.sahne [data-renk="1"] {
   --cz-renk: var(--as-kimlik-1);
 }
 
-.cz [data-renk="2"],
-.telefon-pdf [data-renk="2"] {
+.sahne [data-renk="2"] {
   --cz-renk: var(--as-kimlik-2);
 }
 
-.cz [data-renk="3"],
-.telefon-pdf [data-renk="3"] {
+.sahne [data-renk="3"] {
   --cz-renk: var(--as-kimlik-3);
 }
 
-.cz [data-renk="4"] {
+.sahne [data-renk="4"] {
   --cz-renk: var(--as-kimlik-4);
 }
 
-.cz [data-renk="5"] {
+.sahne [data-renk="5"] {
   --cz-renk: var(--as-kimlik-5);
 }
 
-.cz [data-renk="6"] {
+.sahne [data-renk="6"] {
   --cz-renk: var(--as-kimlik-6);
 }
 
-.cz [data-renk="7"] {
+.sahne [data-renk="7"] {
   --cz-renk: var(--as-kimlik-7);
 }
 
-.cz [data-renk="8"] {
+.sahne [data-renk="8"] {
   --cz-renk: var(--as-kimlik-8);
 }
 
-.cz [data-renk="10"] {
+.sahne [data-renk="10"] {
   --cz-renk: var(--as-kimlik-10);
 }
 
-.cz [data-renk="12"] {
+.sahne [data-renk="12"] {
   --cz-renk: var(--as-kimlik-12);
 }

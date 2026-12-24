@@ -1,15 +1,15 @@
 // Sürüklemeden taşıma: tıkla-seç, hedefe tıkla-bırak (WCAG 2.5.7) ve klavye. Izgara tek Tab durağıdır.
 // ← → saat (son günü geçince sayfa döner), ↑ ↓ sınıf (ders eldeyken gün), Home/End haftanın ucu,
 // PageUp/PageDown gün, ders eldeyken Ctrl+← → uygun saat; Enter ve Boşluk tıklamanın aynısıdır, T dersi alır,
-// P sabitler, Esc vazgeçer. Alt, Ctrl ya da Cmd ile basılan tuş tarayıcınındır.
+// Esc vazgeçer. Alt, Ctrl ya da Cmd ile basılan tuş tarayıcınındır.
 import { gozdeki } from "./cekirdek/kurallar";
 import { GUNDEKI_SAAT } from "./cekirdek/veri";
-import { bildirimiKapat, cubuguTazele } from "./cubuk";
-import { adimVeOdaklan, izgarayaOdaklan } from "./geri";
+import { yayinla } from "./ciz";
+import { geriDon, izgarayaOdaklan } from "./geri";
 import { gunuGoster } from "./gunler";
-import { dizildiMi, durakYap, type Goz, ogeninGozu, ortulu, parca, type Sahne } from "./sahne";
+import { durakYap, type Goz, ogeninGozu, ortulu, parca, type Sahne } from "./sahne";
 import { soruAcik } from "./soru";
-import { birak, hedefle, sabitlemeyiCevir, tut, vazgec } from "./tasima";
+import { birak, hedefle, tut, vazgec } from "./tasima";
 
 /** Haftanın bir sınıf satırında kaç göz var. */
 const SATIRDAKI_GOZ = GUNDEKI_SAAT * 6;
@@ -82,6 +82,7 @@ function sonraki(sahne: Sahne, goz: Goz, olay: KeyboardEvent): Goz | null {
 function gez(sahne: Sahne, yeni: Goz): void {
   if (yeni.oge.hidden) {
     gunuGoster(sahne, yeni.yer.gun);
+    yayinla(sahne);
   }
   yeni.oge.focus();
   hedefle(sahne, yeni);
@@ -91,18 +92,13 @@ function izgaraTusu(sahne: Sahne, olay: KeyboardEvent): void {
   const goz = ogeninGozu(sahne, olay.target);
   // Ders eldeyken Ctrl ile yan ok uygun saate atlar; öbür Ctrl'li tuşlar tarayıcınındır.
   const atla = olay.ctrlKey && sahne.tutulan !== null && /^Arrow(Left|Right)$/.test(olay.key);
-  if (!goz || !dizildiMi(sahne) || olay.altKey || olay.metaKey || (olay.ctrlKey && !atla)) {
+  if (!goz || olay.altKey || olay.metaKey || (olay.ctrlKey && !atla)) {
     return;
   }
   // Uygulamada ders T ile alınır; örnek Enter ve Boşluk'u da kabul eder.
   const alma = !sahne.tutulan && olay.key.toLowerCase() === "t";
   if (olay.key === "Enter" || olay.key === " " || alma) {
     sec(sahne, goz);
-  } else if (olay.key.toLowerCase() === "p") {
-    const ders = gozdeki(sahne.gecmis.simdi, goz.sinif, goz.yer);
-    if (ders) {
-      sabitlemeyiCevir(sahne, ders.id);
-    }
   } else if (olay.key in GEZME) {
     const yeni = sonraki(sahne, goz, olay);
     if (yeni && yeni !== goz) {
@@ -114,17 +110,10 @@ function izgaraTusu(sahne: Sahne, olay: KeyboardEvent): void {
   olay.preventDefault();
 }
 
-/** Ctrl+Z geri, Ctrl+Y ya da Ctrl+Shift+Z ileri alır. */
-function adimTusu(olay: KeyboardEvent): "geri" | "ileri" | null {
-  const tus = olay.key.toLowerCase();
-  if (!(olay.ctrlKey || olay.metaKey) || !["z", "y"].includes(tus)) {
-    return null;
-  }
-  return tus === "y" || olay.shiftKey ? "ileri" : "geri";
-}
+const geriTusu = (olay: KeyboardEvent): boolean =>
+  (olay.ctrlKey || olay.metaKey) && !olay.shiftKey && olay.key.toLowerCase() === "z";
 
 function belgeTusu(sahne: Sahne, olay: KeyboardEvent): void {
-  const yon = adimTusu(olay);
   // Başka bir alana yazan okurun Ctrl+Z'si onundur.
   const yazida = (olay.target as Element | null)?.closest?.("input, textarea") != null;
   const sahnede = sahne.kok.contains(document.activeElement);
@@ -133,15 +122,13 @@ function belgeTusu(sahne: Sahne, olay: KeyboardEvent): void {
       return;
     }
     parca(sahne, "soru-hayir").click();
-  } else if (olay.key === "Escape" && (sahne.tutulan || sahne.secili)) {
+  } else if (olay.key === "Escape" && sahne.tutulan) {
     vazgec(sahne, { don: true });
     if (sahnede && sahne.kip === "klavye") {
       izgarayaOdaklan(sahne);
     }
-  } else if (olay.key === "Escape" && !parca(sahne, "bildirim").hidden) {
-    bildirimiKapat(sahne);
-  } else if (yon && !yazida && sahnede) {
-    adimVeOdaklan(sahne, yon);
+  } else if (geriTusu(olay) && !yazida && sahnede) {
+    geriDon(sahne);
   } else {
     return;
   }
@@ -149,13 +136,13 @@ function belgeTusu(sahne: Sahne, olay: KeyboardEvent): void {
 }
 
 /**
- * Ders eldeyken ızgaranın dışına basılır ya da odak çıkarsa vazgeçilir. Gün okları, durum yeri ve bildirim
- * taşımanın parçasıdır: oraya basınca ders elde kalır.
+ * Ders eldeyken ızgaranın dışına basılır ya da odak çıkarsa vazgeçilir. Gün okları, durum yeri ve
+ * öbür cihazlar taşımanın parçasıdır: oraya basınca ders elde kalır.
  */
 function disariyiIzle(sahne: Sahne, yutulacak: () => boolean): void {
   const icerde = (hedef: EventTarget | null): boolean =>
     (hedef as Element | null)?.closest?.(
-      "[data-izgaralar], .cz-gunler, [data-cubuk], [data-bildirim], [data-sus]",
+      "[data-izgaralar], .cz-gunler, [data-cubuk], [data-one-al]",
     ) != null;
   sahne.ekran.addEventListener("focusout", (olay) => {
     // Fareyle basınca odak sayfanın kendisine geçebilir; o yolu aşağıdaki tıklama dinler.
@@ -171,15 +158,10 @@ function disariyiIzle(sahne: Sahne, yutulacak: () => boolean): void {
   });
 }
 
-/** Okurun yolu değişince çubuktaki yönerge de ona göre yazılır. */
+/** Okurun yolu: şeritteki söz ona göre yazılır ("basın", "dokunun", tuşlar). */
 function kipiIzle(sahne: Sahne): void {
-  const degis = (kip: Sahne["kip"]) => {
-    if (sahne.kip !== kip) {
-      sahne.kip = kip;
-      if (!sahne.tutulan) {
-        cubuguTazele(sahne);
-      }
-    }
+  const degis = (kip: Sahne["kip"]): void => {
+    sahne.kip = kip;
   };
   sahne.ekran.addEventListener("keydown", () => degis("klavye"), { capture: true });
   sahne.ekran.addEventListener(
@@ -200,7 +182,7 @@ export function klavyeyiBagla(sahne: Sahne, yutulacak: () => boolean): void {
   sahne.ekran.addEventListener("click", (olay) => {
     const goz = ogeninGozu(sahne, olay.target);
     // detail 0: ekran okuyucunun "tıkla" komutu; sürükleme ardından gelen tıklama değildir.
-    const gecerli = goz && dizildiMi(sahne) && (olay.detail === 0 || !yutulacak());
+    const gecerli = goz && (olay.detail === 0 || !yutulacak());
     if (gecerli) {
       sec(sahne, goz);
     }

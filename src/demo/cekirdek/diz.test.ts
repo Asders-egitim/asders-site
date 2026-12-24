@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { birakmaSonucu, isaret as isaretle } from "./birak";
-import { diz } from "./diz";
+import { baslangicHaftasi, diz } from "./diz";
 import type { Durum, Yer } from "./tipler";
 import { BASLANGICLAR, ornekHafta } from "./veri";
 
@@ -73,6 +73,7 @@ describe("diz", () => {
   it("her çalıştırmada aynı hafta; dizilmiş haftadan başlansa da aynı", () => {
     expect(dizili()).toEqual(dizili());
     expect(diz(dizili())).toEqual(dizili());
+    expect(baslangicHaftasi).toEqual(dizili());
     expect(ornekHafta.dersler.every((d) => d.yer === null)).toBe(true);
   });
 

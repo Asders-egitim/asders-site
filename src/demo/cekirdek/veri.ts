@@ -63,8 +63,8 @@ const sinifinDersleri = ([sinif, yuk]: readonly [Sinif, Yuk]): Ders[] =>
       : [];
   });
 
-/** Telefondaki PDF'in öğretmeni: üç sınıfa da girer, gelişi günden güne değişir. */
-export const TELEFON_OGRETMENI = "HK";
+/** Telefonda ilk görünen öğretmen: salı kapalıdır, iki sınıfa girer. */
+export const ILK_OGRETMEN = "AU";
 
 export const ornekHafta: Durum = {
   gunSayisi: 6,

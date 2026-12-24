@@ -1,4 +1,4 @@
-/* Uygulama önizlemesinin onay sorusu: çerçevenin üstüne perde iner; kutu görünen yerin ortasında kalır. */
+/* Uygulama önizlemesinin onay sorusu: çerçevenin üstüne perde iner; kutu ortasındadır. */
 .cz-soru {
   position: absolute;
   z-index: 6;
@@ -11,19 +11,17 @@
 }
 
 .cz-soru-kutu {
-  position: sticky;
-  inset-block: 1rem;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 1rem 0.9375rem;
-  width: min(39rem, 100%);
-  padding: calc(1.5 * var(--cz-rem));
+  gap: 0.625rem 0.75rem;
+  width: min(30rem, 100%);
+  padding: 1.25rem;
   border: 1px solid var(--cz-hairline);
   border-radius: 14px;
   background: var(--cz-raised);
   box-shadow: var(--cz-golge);
-  font-size: calc(1.1538 * var(--cz-rem));
-  line-height: 1.45;
+  font-size: 1.0625rem;
+  line-height: 1.4;
 }
 
 .cz-soru-kutu > p {
@@ -33,7 +31,7 @@
 
 .cz-soru-kutu > .cz-soru-baslik {
   color: var(--cz-text);
-  font-size: calc(1.3077 * var(--cz-rem));
+  font-size: 1.3125rem;
   font-weight: 600;
   letter-spacing: -0.011em;
   line-height: 1.25;
@@ -64,23 +62,12 @@
   font-size: inherit;
 }
 
-@container cz (max-width: 25.99rem) {
-  .cz-soru-kutu {
-    gap: 0.5rem 0.75rem;
-    padding: 1.25rem;
-    font-size: 1.125rem;
-  }
-
-  .cz-soru-kutu > .cz-soru-baslik {
-    align-self: center;
-    font-size: 1.3125rem;
-  }
-
-  .cz-soru-kutu > p {
+@container cz (max-width: 37.99rem) {
+  .cz-soru-kutu > p:not(.cz-soru-baslik) {
     grid-column: 1 / -1;
   }
 
   .cz-soru-kutu > .cz-soru-baslik {
-    grid-column: 2;
+    align-self: center;
   }
 }

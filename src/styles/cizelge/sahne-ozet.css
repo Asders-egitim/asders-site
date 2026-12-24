@@ -1,17 +1,11 @@
 /* Önizlemenin altındaki özet şeridi: üç kutu, sürüm notu ve kurum türüne göre altı kısa yanıt. Sayfanın öbür bölümleriyle aynı
    üç sütunlu ızgarada ve aynı aralıktadır (ana-bolumler.css). */
-.ozet {
-  margin-block-start: var(--as-bosluk-5);
-  padding-block: var(--as-bosluk-6) 0;
-  background: var(--as-kagit);
-}
-
 /* Kâğıt zeminde bağlantı ürün renginde okunur; masanın kuralı burada geçmez. */
-.ana-masa .ozet a:not(.as-dugme) {
+.ozet a:not(.as-dugme) {
   color: var(--as-vurgu);
 }
 
-.ana-masa .ozet a:not(.as-dugme):visited {
+.ozet a:not(.as-dugme):visited {
   color: var(--as-vurgu-koyu);
 }
 
@@ -52,7 +46,7 @@
 }
 
 /* Notun zemini renklidir: bağlantı yazı renginde okunur (7:1). */
-.ana-masa .ozet .ozet-surum a:not(.as-dugme) {
+.ozet .ozet-surum a:not(.as-dugme) {
   color: inherit;
 }
 
@@ -101,12 +95,6 @@
 @media (min-width: 44rem) {
   .ozet-kurum ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 82.5rem) {
-  .ozet {
-    margin-block-start: 1.125rem;
   }
 }
 

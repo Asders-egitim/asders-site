@@ -29,7 +29,6 @@ const ret = (neden: Engel, gecemeyen = false): string =>
   >);
 const kapali: Engel = { tur: "kapali", ogretmen: ders.ogretmen, yer };
 
-const sabitli = { ...ders, sabit: true };
 const saatler: Yer[] = [
   { gun: 1, saat: 2 },
   { gun: 2, saat: 4 },
@@ -37,24 +36,12 @@ const saatler: Yer[] = [
 
 describe("çerçevenin içindeki sözler", () => {
   it.each([
-    ["dosya", u.dosya],
     ["geriAl", u.geriAl],
-    ["ileriAl", u.ileriAl],
-    ["ayarlar", u.ayarlar],
-    ["ogretmen", u.ogretmen],
     ["sinif", u.sinif],
     ["diz", u.diz],
-    ["bastanDiz", u.bastanDiz],
-    ["kurallar", u.kurallar],
-    ["dahaFazla", u.dahaFazla],
     ["dizilmedi", u.dizilmedi(90)],
     ["hazir", u.hazir],
-    ["yerineSabitle", u.yerineSabitle],
-    ["sabitlemeyiKaldir", u.sabitlemeyiKaldir],
-    ["haftadanCikar", u.haftadanCikar],
-    ["dersiDuzenle", u.dersiDuzenle],
     ["vazgec", u.vazgec],
-    ["kapat", u.kapat],
     ["yesilBasin", u.yesil("fare", saatler)],
     ["yesilDokunun", u.yesil("dokunma", saatler)],
     ["otekiGunler", u.otekiGunler(saatler)],
@@ -63,7 +50,6 @@ describe("çerçevenin içindeki sözler", () => {
     ["bosGelmiyor", u.yerYok(ders, "gelmiyor")],
     ["sigmaz", u.yerYok(ders, "sigmaz")],
     ["kapali", u.yerYok(ders, kapali)],
-    ["sabitlenmis", u.sabitlenmis(sabitli)],
     ["birakilabilir", u.birakilabilir],
     ["satirDisi", u.satirDisi(ders.sinif.ad)],
     ["kapali", ret(kapali)],
@@ -76,10 +62,6 @@ describe("çerçevenin içindeki sözler", () => {
     ["takasOlacak", u.takasOlacak(ders, obur)],
     ["takasBaslik", u.soru.baslik],
     ["takasEvet", u.soru.evet],
-    ["takasSabit", u.takasOldu(ders, obur)],
-    ["dizildi", u.dizildi(ders)],
-    ["dersSabitlendi", u.dersSabitlendi],
-    ["sabitlemeKalkti", u.sabitlemeKalkti],
     ["vazgecildi", u.vazgecildi],
     ["gunSecici", u.gunSecici],
     ["oncekiGun", u.onceki.gun],
@@ -87,8 +69,6 @@ describe("çerçevenin içindeki sözler", () => {
     ["sonrakiGun", u.sonraki.gun],
     ["sonrakiGunler", u.sonraki.yarim],
     ["derslik", u.derslik("101")],
-    ["dersYok", demoTr.telefon.dersYok([0])],
-    ["dizilmeyenler", u.dizilmeyenler(90)],
   ])("%s uygulamadaki gibi", (ad, soz) => {
     expect(soz).toMatch(kalip(ad));
   });
@@ -99,20 +79,6 @@ describe("çerçevenin içindeki sözler", () => {
     expect(u.alindi(ders)).toBe(
       `Mezun Sayısal A · AU Matematik (Çarşamba 5–6. saat) alındı. ${sozler.nereyeKlavye}`,
     );
-  });
-
-  it("geri ve ileri alınan adımın adı uygulamadaki gibi", () => {
-    const geri = [
-      [{ tur: "dizildi", saat: 90 }, "geriDizme", "90 saat dizildi"],
-      [{ tur: "tasindi", dersler: [ders] }, "geriTasima", "Mezun Sayısal A · AU Matematik taşındı"],
-      [{ tur: "tasindi", dersler: [ders, obur] }, "geriTakas", "dersler yer değiştirdi"],
-      [{ tur: "sabitlendi", dersler: [ders] }, "geriSabit", "2 saat sabitlendi"],
-      [{ tur: "cozuldu", dersler: [ders] }, "geriCozme", "2 saatin sabitlemesi kaldırıldı"],
-    ] as const;
-    for (const [adim, ad, ileri] of geri) {
-      expect(u.geriAlindi(adim)).toMatch(kalip(ad));
-      expect(u.ileriAlindi(adim)).toBe(`İleri alındı: ${ileri}`);
-    }
   });
 
   it("en çok üç saat adıyla yazar", () => {
@@ -139,27 +105,17 @@ describe("çerçevenin içindeki sözler", () => {
 
   it("dersin başladığı saat dakikasıyla yazar", () => {
     expect(BASLANGICLAR.map(u.zilBasi)).toEqual(["10:00", "11:50", "14:20"]);
-    expect(demoTr.telefon.saatler(5)).toBe("15:15–16:55");
-  });
-});
-
-describe("öğretmenin PDF’i", () => {
-  it("dersi olmayan günler yazar; her gün geliyorsa yazmaz", () => {
-    expect(demoTr.telefon.dersYok([0, 1, 2, 4, 5])).toBe("Ders yok: Cuma");
-    expect(demoTr.telefon.dersYok([1, 2, 4, 5])).toBe("Ders yok: Salı, Cuma");
-    expect(demoTr.telefon.dersYok([0, 1, 2, 3, 4, 5])).toBe("");
+    expect(demoTr.telefon.ders(4, "Mezun Sayısal A")).toBe("14:20 Say\u00a0A");
   });
 });
 
 describe("çerçevenin altındaki sözler", () => {
-  it("işaret açıklaması şeritte yazmayanları söyler", () => {
-    const metin = (im: string) => demoTr.site.isaretler.find((i) => i.im === im)?.metin;
-    expect(metin("takas")).toContain("⇄");
-    expect(metin("engel")).toMatch(/^Kırmızı/);
+  it("işaret açıklaması uygulamadaki işaretlerin hepsini söyler", () => {
+    expect(demoTr.site.isaretler.map((i) => i.im)).toEqual(["olur", "takas", "engel"]);
   });
 
-  it("uygulamadan kalkan sözler önizlemede hiç geçmez", () => {
-    const sozluk = JSON.stringify([demoTr.site, demoTr.eklenen, demoTr.telefon, u]);
-    expect(sozluk).not.toMatch(/havuz|yerleş|bekliyor|Yeniden yap/i);
+  it("uygulamadan kalkan sözler sahnede hiç geçmez; telefonda kullanıldığı söylenmez", () => {
+    const sozluk = JSON.stringify([demoTr.site, demoTr.telefon, u]);
+    expect(sozluk).not.toMatch(/havuz|yerleş|bekliyor|Yeniden yap|telefonda kullan/i);
   });
 });

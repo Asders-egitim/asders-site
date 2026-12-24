@@ -1,0 +1,84 @@
+---
+// Örneğin ızgarası (satır = sınıf, sütun = gün × ders saati): altı günün tek tablosu; kaç gün görüneceğini
+// öndeki cihazın genişliği seçer (src/demo/gunler.ts). Her saatin gözü ve kartı kalıcıdır: betik yalnız yazısını
+// değiştirir, iki saatlik dersin ikinci gözü örtülür. Betiksiz hâl aynı haftanın ilk günleridir.
+import { YARIM_HAFTA } from "../../demo/ayna-cizim";
+import type { Durum } from "../../demo/cekirdek/tipler";
+import { ARA, BASLANGICLAR, GUNDEKI_SAAT } from "../../demo/cekirdek/veri";
+import { kimlik } from "../../demo/kimlik";
+import { demoTr as t } from "../../i18n/tr/cizelge/demo";
+import Goz from "./Goz.astro";
+
+interface Props {
+  hafta: Durum;
+}
+
+const { hafta } = Astro.props;
+const gunler = Array.from({ length: hafta.gunSayisi }, (_, gun) => gun);
+const saatler = Array.from({ length: GUNDEKI_SAAT }, (_, saat) => saat);
+const gizli = (gun: number) => gun >= YARIM_HAFTA;
+const tek = (gun: number) => (gun % 2 === 1 ? "" : undefined);
+---
+<table class="cz-izgara" aria-describedby="cz-klavye">
+  <caption class="as-gorunmez">{t.okuyucu.tablo(0, YARIM_HAFTA - 1)}</caption>
+  <colgroup>
+    <col class="cz-k-ad" />
+    {
+      gunler.flatMap((gun) =>
+        saatler.map((saat) => (
+          <>
+            {saat === ARA && <col class="cz-k-ara" data-gun={gun} hidden={gizli(gun)} />}
+            <col data-gun={gun} hidden={gizli(gun)} />
+          </>
+        )),
+      )
+    }
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col" rowspan="2" class="cz-kose">{t.uygulama.sinif}</th>
+      {
+        gunler.map((gun) => (
+          <th scope="colgroup" colspan={GUNDEKI_SAAT + 1} class="cz-gun" id={kimlik.gun(gun)} data-gun={gun} data-tek={tek(gun)} hidden={gizli(gun)}>
+            {t.gunler[gun]}
+          </th>
+        ))
+      }
+    </tr>
+    <tr>
+      {
+        gunler.flatMap((gun) =>
+          saatler.map((saat) => (
+            <>
+              {saat === ARA && <td class="cz-ara" data-gun={gun} hidden={gizli(gun)} aria-hidden="true" />}
+              <th scope="col" class="cz-saat" id={kimlik.saat({ gun, saat })} headers={kimlik.gun(gun)} data-gun={gun} data-ilk={saat === 0 ? "" : undefined} data-ders-basi={BASLANGICLAR.includes(saat) ? "" : undefined} data-tek={tek(gun)} hidden={gizli(gun)} title={t.uygulama.zil(saat)}>
+                {saat + 1}<span class="cz-zil" aria-hidden="true">{t.uygulama.zilBasi(saat)}</span>
+              </th>
+            </>
+          )),
+        )
+      }
+    </tr>
+  </thead>
+  <tbody>
+    {
+      hafta.siniflar.map((sinif) => (
+        <tr>
+          <th scope="row" class="cz-satir-basi" id={kimlik.sinif(sinif.id)} title={sinif.ad}>
+            <span aria-hidden="true"><span class="cz-nokta" data-renk={sinif.renk} /><span class="cz-on-ad">{t.telefon.sinifKolu}</span>{t.telefon.kisaSinif(sinif.ad)}</span>
+            <span class="as-gorunmez">{sinif.ad}, </span>
+            <span class="cz-derslik">{t.uygulama.derslik(sinif.derslik)}</span>
+          </th>
+          {gunler.flatMap((gun) =>
+            saatler.map((saat) => (
+              <>
+                {saat === ARA && <td class="cz-ara" data-gun={gun} hidden={gizli(gun)} aria-hidden="true" />}
+                <Goz hafta={hafta} sinif={sinif.id} yer={{ gun, saat }} />
+              </>
+            )),
+          )}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

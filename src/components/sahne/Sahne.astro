@@ -1,0 +1,46 @@
+---
+// Cihaz sahnesi (ADR 0014): öndeki cihaz gerçek boyda ve etkileşimli, öbür ikisi yanında küçük canlı görünüştür;
+// basınca öne gelirler. Üçü aynı haftayı gösterir. ASDers ana sayfasında ve ürün ana sayfasında aynı sahnedir.
+// Altında tek satır söz; ders eldeyken yerini işaretlerin anlamı alır.
+// Ders kartlarının dar kesimi: uygulamanınki. Yalnız sahnesi olan sayfa yükler.
+import "@asders/tarz/css/yazi-condensed.css";
+import { baslangicHaftasi } from "../../demo/cekirdek/diz";
+import { demoTr } from "../../i18n/tr/cizelge/demo";
+import { cizelgeAcik } from "../../lib/site";
+import Ekran from "./Ekran.astro";
+import Kucuk from "./Kucuk.astro";
+import "../../styles/sahne-kucuk.css";
+import "../../styles/sahne.css";
+import "../../styles/sahne-alt.css";
+
+const t = demoTr.site;
+---
+<section class="sahne" id="ornek" data-demo data-onde="ekran" aria-label={t.orneginAdi}>
+  <div class="sahne-cihazlar">
+    <div class="on" data-cerceve>
+      <div class="on-kasa"><Ekran hafta={baslangicHaftasi} /></div>
+      <span class="on-ayak" aria-hidden="true"></span>
+    </div>
+    <Kucuk tur="tablet" hafta={baslangicHaftasi} />
+    <Kucuk tur="ekran" hafta={baslangicHaftasi} />
+    <Kucuk tur="telefon" hafta={baslangicHaftasi} />
+  </div>
+  <div class="sahne-alt">
+    <p>{t.ornek}{!cizelgeAcik && ` ${t.kapali}`}</p>
+    <ul class="sahne-isaretler" aria-label={t.isaretlerBaslik}>
+      {t.isaretler.map(({ im, metin }) => (
+        <li><span class="sahne-im" data-im={im} aria-hidden="true">{im === "takas" ? "⇄" : ""}</span>{metin}</li>
+      ))}
+    </ul>
+  </div>
+  <p class="as-gorunmez" role="status" data-durum></p>
+</section>
+
+<script>
+  import { baslat } from "../../demo/kenar";
+
+  const kok = document.querySelector<HTMLElement>("[data-demo]");
+  if (kok) {
+    baslat(kok);
+  }
+</script>

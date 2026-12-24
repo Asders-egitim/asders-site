@@ -1,0 +1,36 @@
+---
+// Telefonun alt yarısı ve küçük görünüşü: bir öğretmenin haftası, gün gün renkli derslerle. İlk hâli sunucu çizer,
+// betik dokunulan dersin öğretmenine göre yazar (src/demo/ayna.ts). Boyu yazı boyuna bağlıdır (em). Küçük görünüş bir
+// düğmenin içinde durduğu için yalnız `span` kullanır.
+
+import { ogretmenBul, ogretmenProgrami } from "../../demo/cekirdek/program";
+import type { Durum } from "../../demo/cekirdek/tipler";
+import { ILK_OGRETMEN } from "../../demo/cekirdek/veri";
+import { demoTr } from "../../i18n/tr/cizelge/demo";
+
+interface Props {
+  hafta: Durum;
+}
+
+const { hafta } = Astro.props;
+const t = demoTr.telefon;
+const kisi = ogretmenBul(hafta, ILK_OGRETMEN);
+---
+<span class="kisi" data-hafta data-renk={kisi.renk}>
+  <span class="kisi-bas">
+    <span class="kisi-kod" data-kod aria-hidden="true">{kisi.kod}</span>
+    <span class="kisi-ad" data-ad>{kisi.ad}</span>
+    <span class="kisi-brans" data-brans>{t.brans(kisi.brans)}</span>
+  </span>
+  {
+    ogretmenProgrami(hafta, ILK_OGRETMEN).map(({ gun, dersler, kapali }) => (
+      <span class="kisi-gun">
+        <span class="kisi-gun-adi">{demoTr.gunlerKisa[gun]}</span>
+        <span class="kisi-dersler" data-hafta-gunu data-kapali={kapali ? "" : undefined}>
+          {dersler.map(({ id, saat, sinif }) => <span data-ders={id}>{t.ders(saat, sinif.ad)}</span>)}
+          {dersler.length === 0 && (kapali ? t.kapali : t.dersYok)}
+        </span>
+      </span>
+    ))
+  }
+</span>

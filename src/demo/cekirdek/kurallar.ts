@@ -80,7 +80,3 @@ export const sabitle = (durum: Durum, idler: readonly string[], sabit: boolean):
 export function bosalt(durum: Durum): Durum {
   return { ...durum, dersler: durum.dersler.map((d) => ({ ...d, yer: null, sabit: false })) };
 }
-
-/** Henüz dizilmemiş ders saati sayısı. */
-export const dizilmeyenSaat = (durum: Durum): number =>
-  durum.dersler.filter((d) => !d.yer).length * BLOK;
