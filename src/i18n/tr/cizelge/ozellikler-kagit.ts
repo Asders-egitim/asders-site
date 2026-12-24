@@ -20,14 +20,9 @@ export const kagitBolumleri: readonly Bolum[] = [
         "Öğretmen sayfası",
         "Öğretmenin sayfasında haftalık programı, geldiği günler, dersleri ve soru çözüm saatleri bir arada durur.",
       ],
-      [
-        "Derslik",
-        "Her sınıfa kendi dersliğini verirsiniz ya da boş bırakırsınız.",
-      ],
+      ["Derslik", "Her sınıfa kendi dersliğini verirsiniz ya da boş bırakırsınız."],
     ],
-    son: [
-      "Bir derse iki öğretmen yazılmaz, sınıf gruplara bölünmez.",
-    ],
+    son: ["Bir derse iki öğretmen yazılmaz, sınıf gruplara bölünmez."],
   },
   {
     kimlik: "okul",
