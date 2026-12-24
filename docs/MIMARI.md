@@ -20,7 +20,7 @@ Tür: Türkçe marka ve ürün sitesi (ADR 0008, 0011) · Seviye: urun (`docs/ad
 | Sıralı ilk 3 kalite hedefi?      | erişilebilirlik, doğru ve sade söz, hız                              | Test çıtası               |
 | Neler yapılmayacak?              | Giriş, ödeme, CMS, ölçüm ve çerez bandı yok | Kapsam                    |
 | Diller                           | TR (ADR 0008)                                                   | i18n, hreflang            |
-| Kişisel veri?                    | İletişim formu (ad, kurum, e-posta ya da telefon) ve, ürün açıkken, lisans isteği (ayrıca öğretmen ve bilgisayar sayısı); yönlendirilir, saklanmaz | Gizlilik               |
+| Kişisel veri?                    | İletişim formu (ad, kurum, e-posta ya da telefon) ve, ürün açıkken, lisans isteği (ayrıca öğretmen, şube ve bilgisayar sayısı); yönlendirilir, saklanmaz | Gizlilik               |
 | Yasal sorumlu (künye)            | `site.config.json` içinde; şablonda gerçek bilgi yoktur         | Künye, KVKK               |
 | Aylık bütçe?                     | 0 € (Cloudflare Workers ücretsiz katman)                        | Barındırma                |
 | Haftalık saat, ilk sürüm?        | Belirlenmedi                                                | —                         |

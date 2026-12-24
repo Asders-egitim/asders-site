@@ -1,11 +1,11 @@
 // Özellikler: listeler, gün ve saatler, kâğıtlar, saklama, erişilebilirlik, dil ve ölçek.
 import type { Bolum } from "./ozellik-tip";
-import { basimOlcusu, gelecekEki } from "./surum-sozu";
+import { basimOlcusu } from "./surum-sozu";
 
 export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "dersler",
-    baslik: "“Öğretmenler” ve “Sınıflar”: bilgileri bir kez yazın",
+    baslik: "“Öğretmenler” ve “Sınıflar” sekmeleri",
     maddeler: [
       [
         "Ders satırı",
@@ -113,7 +113,10 @@ export const kagitBolumleri: readonly Bolum[] = [
         "Kâğıtlar",
         "Öğretmenlerin, sınıfların ve dersliklerin programını bir A4 kâğıda 1, 2 ya da 4 tane basarsınız.",
       ],
-      ["Çarşaf", "“Çarşaf” bütün öğretmenleri ya da sınıfları tek A3 ya da A4 sayfada gösterir."],
+      [
+        "Çarşaf",
+        "“Çarşaf”, bütün sınıfların ya da öğretmenlerin haftasını yan yatık tek A3 ya da A4 sayfada gösterir. Tek saatlik dersin yazısı dar kutuya yan yazılır.",
+      ],
       ["Ne kadarı sığar", basimOlcusu],
       [
         "Görünüm",
@@ -152,7 +155,7 @@ export const kagitBolumleri: readonly Bolum[] = [
   },
   {
     kimlik: "programlarim",
-    baslik: "“Programlarım”: eski hâline dönün, yeni döneme başlayın",
+    baslik: "“Programlarım”: eski hâli ve yeni dönem",
     maddeler: [
       [
         "Birden çok program",
@@ -200,7 +203,7 @@ export const kagitBolumleri: readonly Bolum[] = [
     baslik: "Beş dilde kullanılır",
     son: [
       "Çizelge Türkçe, İngilizce, Almanca, İspanyolca ve Fransızca çalışır. Kâğıtlar da seçtiğiniz dilde çıkar; kendi yazdığınız adlar çevrilmez. Yurt dışındaki bir kurs, haftanın istediği günlerini seçip Çizelge’yi kendi dilinde kullanabilir.",
-      `Dil, ilk açılışta cihazınızın dilidir; cihazın dili bu beşinden biri değilse İngilizce açılır. “Ayarlar” menüsünde “Dil”den değiştirirsiniz. Windows kurulum penceresi${gelecekEki} yalnız Türkçedir.`,
+      `Dil, ilk açılışta cihazınızın dilidir; cihazın dili bu beşinden biri değilse İngilizce açılır. “Ayarlar” menüsünde “Dil”den değiştirirsiniz. Windows kurulum penceresi yalnız Türkçedir.`,
     ],
   },
   {

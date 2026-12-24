@@ -8,6 +8,8 @@ const yayimda = surum.surum !== "";
 
 const SORULAR = [
   "Bütün dersler kendiliğinden yerleşir mi?",
+  "İki şubemiz var, uyar mı?",
+  "Lisans kaç para, nasıl ödenir?",
   "İki kişi aynı programı nasıl kullanır?",
 ];
 
@@ -17,7 +19,7 @@ const gonder = (page: Page) =>
 const windows = (page: Page) =>
   page.locator("main").getByRole("link", { name: "Windows için indir" });
 const bekliyor = (page: Page) =>
-  page.locator("main").getByRole("link", { name: /^Bilgisayara kurulan sürüm .* ile gelecek\.$/ });
+  page.locator("main").getByRole("link", { name: /bilgisayara kurulan sürüm .* ile gelecek\.$/ });
 /** Sürüm yazılıysa düğme, değilse yerine İndir sayfasının başına giden satır. */
 async function indirmeGorunumu(page: Page): Promise<void> {
   await expect(windows(page)).toHaveCount(yayimda ? 1 : 0);
@@ -36,12 +38,12 @@ test.describe("geniş ekran", () => {
   }) => {
     await page.goto("/tr/cizelge/");
     await indirmeGorunumu(page);
-    // İlk ekran ve örneğin altı; öbürleri sayfanın gerisinde.
+    // İlk ekran ve üç adımın altı; öbürleri sayfanın gerisinde.
     await expect(
       page.locator(".ana-ilk").getByRole("link", { name: "Tarayıcıda aç" }),
     ).toBeVisible();
     await expect(
-      page.locator(".ozet-kendi").getByRole("link", { name: "Tarayıcıda aç" }),
+      page.locator(".ana-adimlar").getByRole("link", { name: "Tarayıcıda aç" }),
     ).toBeVisible();
     await expect(gonder(page)).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Mac için bilgi" })).toHaveCount(0);
@@ -61,17 +63,97 @@ test.describe("geniş ekran", () => {
     await expect(satir.getByRole("link")).toHaveAttribute("href", "/tr/cizelge/lisans/");
     const kutular = page.locator(".ozet-kutular > li");
     await expect(kutular).toHaveCount(3);
-    await expect(kutular.nth(0)).toContainText("size uygun değildir");
+    await expect(kutular.nth(0)).toContainText("okullar da kullanabilir");
     await expect(kutular.nth(1)).toContainText("bize gelmez");
     await expect(kutular.nth(2)).toContainText(
       "7 günlük deneme, kendi bilgilerinizi girdiğiniz ilk gün başlar",
     );
-    await expect(kutular.getByRole("link")).toHaveCount(3);
-    await expect(page.locator(".ozet-olcek")).toContainText(
-      "Bu örnek üç sınıf. ASDers Çizelge bütün sınıfları ve öğretmenleri birlikte dizer",
-    );
-    await expect(page.locator(".ozet-kendi")).toContainText("örneğe bakmak denemeyi başlatmaz");
+    await expect(kutular.getByRole("link")).toHaveCount(4);
   });
+
+  test("Kurumunuza göre: dört kısa yanıt, her biri Yardım'daki açık yanıtına gider", async ({
+    page,
+  }) => {
+    await page.goto("/tr/cizelge/");
+    const satirlar = page.locator(".ozet-kurum li");
+    await expect(satirlar).toHaveCount(4);
+    await expect(satirlar.nth(1)).toContainText("40 öğretmen, 24 sınıf ve 864 ders saati");
+    await expect(satirlar).not.toContainText(["5.0", "5.0", "5.0", "5.0"]);
+    const adresler = await satirlar
+      .getByRole("link")
+      .evaluateAll((a) => a.map((x) => x.getAttribute("href") ?? ""));
+    expect(adresler).toHaveLength(4);
+    for (const adres of adresler) {
+      await page.goto(adres);
+      const kutu = page.locator(`details:has(> [id="${adres.split("#")[1]}"])`);
+      await expect(kutu, adres).toHaveAttribute("open", "");
+    }
+  });
+
+  for (const en of Array.from({ length: 11 }, (_, n) => 1280 + n * 64)) {
+    test(`${en} px: bölüm başlıkları bölünmez ve hiçbir yazıya binmez`, async ({ page }) => {
+      await page.setViewportSize({ width: en, height: 900 });
+      await page.goto("/tr/cizelge/");
+      await page.evaluate(() => document.fonts.ready);
+      const kusurlar = await page.locator("main > section, .ozet").evaluateAll((bolumler) =>
+        bolumler.flatMap((b) => {
+          const yazilar = [...b.querySelectorAll("h2, h3, p, li, summary, a.as-dugme")].filter(
+            (e) =>
+              e.getClientRects().length > 0 &&
+              !e.closest(".as-gorunmez, .cz, dialog, .sahne, details:not([open]) > :not(summary)"),
+          );
+          return [...b.querySelectorAll("h2, h3")]
+            .filter((h) => yazilar.includes(h))
+            .flatMap((h) => {
+              const k = h.getBoundingClientRect();
+              const binen = yazilar.filter((y) => {
+                if (y === h || y.contains(h) || h.contains(y)) return false;
+                const o = y.getBoundingClientRect();
+                return (
+                  Math.min(k.right, o.right) - Math.max(k.left, o.left) > 1 &&
+                  Math.min(k.bottom, o.bottom) - Math.max(k.top, o.top) > 1
+                );
+              });
+              const ad = h.textContent?.trim() ?? "";
+              return [
+                ...(h.getClientRects().length > 1 ? [`bölünmüş: ${ad}`] : []),
+                ...binen.map((y) => `${ad} / ${y.textContent?.slice(0, 30)}`),
+              ];
+            });
+        }),
+      );
+      expect(kusurlar).toEqual([]);
+    });
+  }
+
+  for (const en of [1366, 1440, 1536, 1920]) {
+    test(`${en} px: kutular, çizgiler ve kâğıtlar aynı üç kenardan başlar`, async ({ page }) => {
+      await page.setViewportSize({ width: en, height: 900 });
+      await page.goto("/tr/cizelge/");
+      const sollar = (secici: string) =>
+        page
+          .locator(secici)
+          .evaluateAll((o) => [
+            ...new Set(o.map((e) => Math.round(e.getBoundingClientRect().left))),
+          ]);
+      const kenarlar = await sollar(".ozet-kutular > li");
+      expect(kenarlar).toHaveLength(3);
+      for (const secici of [
+        ".ozet-kurum li",
+        ".ana-adimlar .as-adimlar > li",
+        ".ana-once > p",
+        ".ana-gun > *",
+        ".ana-cikti",
+        ".ana-sinirlar > *",
+        ".ana-sorular-kap > *",
+      ]) {
+        for (const x of await sollar(`${secici}:visible`)) {
+          const yakin = kenarlar.some((k) => Math.abs(k - x) <= 1);
+          expect(yakin, `${secici} ${x} / ${kenarlar}`).toBe(true);
+        }
+      }
+    });
+  }
 
   test("bütün bölüm başlıkları aynı sol kenardan başlar", async ({ page }) => {
     await page.goto("/tr/cizelge/");
@@ -85,7 +167,7 @@ test.describe("geniş ekran", () => {
         return Math.round(alan.getBoundingClientRect().left);
       }),
     );
-    expect(kenarlar.length).toBeGreaterThanOrEqual(8);
+    expect(kenarlar.length).toBeGreaterThanOrEqual(6);
     expect(new Set(kenarlar).size).toBe(1);
   });
 
@@ -107,27 +189,15 @@ test.describe("geniş ekran", () => {
     await expect(page.getByRole("heading", { name: "Çizelge kurumuma uyar mı?" })).toBeInViewport();
   });
 
-  test("süre bitince dosyanın yalnız bakmak için açıldığı ana sayfada bir kez yazar", async ({
+  test("her konu bir kez: deneme ve ücret özet kutusunda, 7.0 notu tek, basım ölçüsü yok", async ({
     page,
   }) => {
     await page.goto("/tr/cizelge/");
-    const metin = (await page.locator("main").textContent()) ?? "";
-    expect(metin.match(/yalnız bakmak için açılır/g)).toHaveLength(1);
-    expect(metin).not.toMatch(/yeniden açmak için|açamazsınız/);
-    await expect(
-      page.locator("main .as-yigin").filter({
-        has: page.getByRole("heading", { level: 2, name: /^7 gün deneyin/ }),
-      }),
-    ).toContainText("yalnız bakmak için açılır");
-  });
-
-  test("örneğin altındaki çağrı hafta dizilince dolu olur", async ({ page }) => {
-    await page.goto("/tr/cizelge/");
-    const cagri = page.locator(".ozet-kendi").getByRole("link", { name: "Tarayıcıda aç" });
-    const zemin = () => cagri.evaluate((e) => getComputedStyle(e).backgroundColor);
-    const once = await zemin();
-    await page.locator("[data-dugme]").click();
-    await expect.poll(zemin).not.toBe(once);
+    const metin = ((await page.locator("main").textContent()) ?? "").replace(/\u00a0/g, " ");
+    expect(metin.match(/7 günlük deneme/g)).toHaveLength(1);
+    expect(metin.match(/programınız silinmez/g)).toHaveLength(1);
+    expect(metin.match(/7\.0/g) ?? []).toHaveLength(yayimda ? 0 : 1);
+    expect(metin).not.toMatch(/punto|yazıcıda|Fiyat için yazın/);
   });
 
   test("Mac'te indirme düğmesi yerine bilgi satırı gelir", async ({ page }) => {
@@ -143,19 +213,15 @@ test.describe("geniş ekran", () => {
     await expect(bekliyor(page)).toHaveCount(0);
   });
 
-  test("'siz gönder' en çok iki kez; sahne dışındaki bölümler 5.000 pikseli geçmez", async ({
-    page,
-  }) => {
+  test("'siz gönder' en çok iki kez; sayfa 5.800 pikseli geçmez", async ({ page }) => {
     await page.goto("/tr/cizelge/");
     const metin = (await page.locator("main").textContent()) ?? "";
     expect((metin.match(/siz gönder/gi) ?? []).length).toBeLessThanOrEqual(2);
-    const boy = await page
-      .locator("main > section")
-      .evaluateAll((b) => b.slice(1).reduce((t, s) => t + s.getBoundingClientRect().height, 0));
-    expect(boy).toBeLessThanOrEqual(5000);
+    const boy = await page.evaluate(() => document.documentElement.scrollHeight);
+    expect(boy).toBeLessThanOrEqual(5800);
   });
 
-  test("iki soru sırayla ve açılır; yanıt Yardım'dan gelir", async ({ page }) => {
+  test("dört soru sırayla ve açılır; yanıt Yardım'dan gelir", async ({ page }) => {
     await page.goto("/tr/cizelge/");
     const sorular = page.locator(".as-sss summary");
     await expect(sorular).toHaveText(SORULAR);
@@ -204,7 +270,9 @@ for (const [ad, viewport] of [
 
     test("Tarayıcıda aç yerine gönderme düğmesi; indirme düğmesi yok", async ({ page }) => {
       await page.goto("/tr/cizelge/");
-      for (const yer of [".ana-ilk", ".ozet-kendi"]) {
+      // Sayfada en çok iki kez: ilk ekran ve kapanış.
+      await expect(gonder(page)).toHaveCount(2);
+      for (const yer of [".ana-ilk", ".kapanis"]) {
         await expect(
           page.locator(yer).getByRole("button", { name: "Bağlantıyı kendinize gönderin" }),
         ).toBeVisible();
@@ -219,32 +287,21 @@ for (const [ad, viewport] of [
   });
 }
 
-for (const [width, height] of [
-  [820, 1180],
-  [1024, 1366],
-  [1366, 1024],
-] as const) {
-  test.describe(`dokunmatik ${width}`, () => {
-    test.use({ viewport: { width, height }, isMobile: true, hasTouch: true });
+test.describe("telefonda uzunluk", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
-    test("'kendi sınıflarınızla deneyin' tek sütundur, yazısı sıkışmaz", async ({ page }) => {
-      await page.goto("/tr/cizelge/");
-      const kutu = page.locator(".ozet-kendi");
-      const olcu = await kutu.evaluate((k) =>
-        [...k.children]
-          .map((o) => o.getBoundingClientRect())
-          .filter((r) => r.height > 0)
-          .map((r) => ({ en: r.width, ust: r.top, alt: r.bottom })),
-      );
-      expect(olcu.length).toBeGreaterThanOrEqual(3);
-      expect(olcu[0]?.en).toBeGreaterThan(280);
-      expect(olcu[1]?.en).toBeGreaterThan(280);
-      for (const [i, o] of olcu.entries()) {
-        if (i > 0) expect(o.ust).toBeGreaterThanOrEqual(olcu[i - 1]?.alt ?? 0);
-      }
-    });
+  test("sayfa 8.500 pikseli geçmez; giden ileti ne işe yaradığını söyler", async ({ page }) => {
+    await page.goto("/tr/cizelge/");
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+      8500,
+    );
+    await expect(page.locator(".ana-ilk [data-gonder]")).toHaveAttribute(
+      "data-metin",
+      "ASDers Çizelge haftalık ders programını dizer; öğretmenin gelemediği saate ders koymaz. 7 gün denenir. Bilgisayarda açın: https://asders.net/tr/cizelge/",
+    );
   });
-}
+});
 
 test.describe("JS kapalı", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 1366, height: 768 } });

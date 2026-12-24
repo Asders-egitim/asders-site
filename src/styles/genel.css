@@ -3,7 +3,7 @@
  * ve görsel yan yana, 75rem üç sütun, 96rem geniş ekran. İstisna yalnız sahne (82,5rem yan yana telefon, 110rem üç sütunlu baş)
  * ve 320 px'lik görsel dolgusu (20rem).
  * Bölüm ritmi tektir: 60rem ve üstünde 48 px, dar ekranda 32 px; iç sayfa başının h1 üstü de odur. Başlık ölçeği
- * paketindir: h1 52 px (--as-boy-7), h2 36 px (--as-boy-6); 68 px (--as-boy-8) yalnız /tr/ ana başlığıdır. h3 (kart
+ * paketindir: h1 52 px (--as-boy-7), h2 36 px (--as-boy-6). h3 (kart
  * ve sütun başlığı) 21 px; 26 px yalnız ürün adı (UrunKarti), 18 px yalnız soru satırıdır. */
 main .as-bolum,
 main .as-bolum--siki,

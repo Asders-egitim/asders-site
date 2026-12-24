@@ -2,6 +2,10 @@
 // buradan okur. İki öbek: biri gerekiyorsa ürün kuruma uygun değildir; öbürü yalnız yapılmayan işlerdir.
 import type { Madde } from "./madde";
 
+/** Okulun kapsamı: tek cümle, her yerde aynı (site.config.json `kapsam` da bu cümleyle biter; testli). */
+export const okulKapsami =
+  "Seçmeli ders, grup bölme, derse göre salon ve nöbet listesi gerekmiyorsa okullar da kullanabilir.";
+
 export const uygunDegil: readonly Madde[] = [
   [
     "Grubu bölme ve seçmeli ders",

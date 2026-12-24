@@ -63,7 +63,7 @@ describe.runIf(formAcik)("formlar yayına hazır", () => {
     const beklenen = ["dil", ...Object.keys(mesajAyristir({}, true).alanlar), "website"];
     expect(alanAdlari(html).sort()).toEqual(beklenen.sort());
     const konular = secenekler(html, "konu");
-    expect(konular).toEqual(["", "lisans", "uyar", "takildim", "cizelge", "baska"]);
+    expect(konular).toEqual(["", "lisans", "uyar", "takildim", "cizelge", "tahta", "baska"]);
     for (const konu of konular.filter((k) => k !== "")) {
       expect(mesajAyristir({ konu }, true).alanlar.konu, konu).toBe(konu);
     }

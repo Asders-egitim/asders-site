@@ -1,5 +1,5 @@
 // Lisans isteği (saf): alanlar, doğrulama ve e-posta metni. Kurum, ad ve e-posta zorunlu; telefon,
-// öğretmen ve bilgisayar sayısı ile mesaj isteğe bağlıdır. Yazılmış ama okunamayan telefon ya da sayı
+// öğretmen, şube ve bilgisayar sayısı ile mesaj isteğe bağlıdır. Yazılmış ama okunamayan telefon ya da sayı
 // geri çevrilir.
 import { adHatasi, adresHatasi, cokSatir, metin, SINIRLAR, tekSatir, telefonMu } from "./alanlar";
 
@@ -10,6 +10,8 @@ export interface LisansAlanlari {
   telefon: string;
   /** Boş ya da rakam. */
   ogretmen: string;
+  /** Kaç şubede kullanılacağı: boş ya da rakam. */
+  sube: string;
   /** Kaç bilgisayarda kullanılacağı: boş ya da rakam. */
   bilgisayar: string;
   mesaj: string;
@@ -30,16 +32,18 @@ export function lisansAyristir(ham: Record<string, unknown>): {
     eposta: metin(ham.eposta),
     telefon: metin(ham.telefon),
     ogretmen: metin(ham.ogretmen),
+    sube: metin(ham.sube),
     bilgisayar: metin(ham.bilgisayar),
     mesaj: metin(ham.mesaj),
   };
-  const { kurum, telefon, ogretmen, bilgisayar, mesaj } = alanlar;
+  const { kurum, telefon, ogretmen, sube, bilgisayar, mesaj } = alanlar;
   const hatalar = [
     ...(kurum === "" || kurum.length > SINIRLAR.kurum ? ["kurum"] : []),
     ...adHatasi(alanlar.ad),
     ...adresHatasi(alanlar.eposta, false),
     ...(telefon !== "" && !telefonMu(telefon) ? ["telefon"] : []),
     ...sayiHatasi("ogretmen", ogretmen),
+    ...sayiHatasi("sube", sube),
     ...sayiHatasi("bilgisayar", bilgisayar),
     ...(mesaj.length > SINIRLAR.mesaj ? ["uzun"] : []),
   ];
@@ -55,6 +59,7 @@ export function lisansMetni(a: LisansAlanlari): { konu: string; metin: string } 
     `E-posta: ${tekSatir(a.eposta)}`,
     `Telefon: ${tekSatir(a.telefon) || "yazılmadı"}`,
     `Öğretmen sayısı: ${a.ogretmen || "yazılmadı"}`,
+    `Şube sayısı: ${a.sube || "yazılmadı"}`,
     `Bilgisayar sayısı: ${a.bilgisayar || "yazılmadı"}`,
   ];
   return {

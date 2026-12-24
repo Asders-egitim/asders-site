@@ -16,18 +16,22 @@ export const iletisim = {
   // Yan sütunun yalnız ekran okuyucuya görünen bölüm başlığı ve ilk kartın başlığı.
   bilgiBasligi: "Yazmadan önce",
   yanBaslik: "Başka yollar",
-  // "Mesajınıza ne yazın": yanıtı kolaylaştıracak bilgiler; hiçbiri zorunlu değildir.
+  // "Mesajınızda neler olsun?": yanıtı kolaylaştıracak bilgiler; hiçbiri zorunlu değildir.
   ne: {
-    baslik: "Mesajınıza ne yazın",
+    baslik: "Mesajınızda neler olsun?",
     genel: [
       "Kurumunuzun türünü ve adını",
       "Size hangi yoldan döneceğimizi: e-posta ya da telefon",
       "Sorunuzu bir iki cümleyle",
     ],
     urun: [
-      { konu: "Lisans ve fiyat", cumle: "Kaç öğretmen ve kaç bilgisayar olduğunu yazın." },
+      { konu: "Lisans ve fiyat", cumle: "Öğretmen, şube ve bilgisayar sayısını yazın." },
       { konu: "Kurumuma uyar mı?", cumle: "Günlerinizi, sınıf ve öğretmen sayınızı yazın." },
       { konu: "Kullanırken takıldım", cumle: "Nerede açtığınızı ve ekranda ne yazdığını yazın." },
+      {
+        konu: "Akıllı tahta ya da soru üretim atölyesi",
+        cumle: "Kademeyi yazın; tahta için kaç tahtanız olduğunu da ekleyin.",
+      },
     ],
   },
   // Gizlilik kartı; cümlelerin tamamı Gizlilik sayfasındadır.
@@ -38,7 +42,7 @@ export const iletisim = {
     maddeler: [
       "Adınızı ve soyadınızı",
       "Kurumunuzun adını (isterseniz)",
-      "Sorunuzu; lisans için öğretmen ve bilgisayar sayısını",
+      "Sorunuzu; lisans için öğretmen, şube ve bilgisayar sayısını",
     ],
     baglanti: "Konusu yazılı e-posta açın",
     // Lisans formunun betiksiz uyarısına eklenen cümle (i18n/form-kabugu.ts).
@@ -74,11 +78,11 @@ export const iletisim = {
     jsGerekli:
       "Tarayıcınızda JavaScript (sayfaların çalışması için gereken bir ayar) kapalı olduğu için form gönderilemiyor. {eposta} adresine yazın.",
     hata: {
-      ad: "Adınızı yazmadınız. Adınızı ve soyadınızı yazın.",
-      iletisimBos: "E-posta ya da telefon yazmadınız. Size ulaşabilmemiz için birini yazın.",
+      ad: "Adınızı ve soyadınızı yazın.",
+      iletisimBos: "Size ulaşabilmemiz için e-posta ya da telefon yazın.",
       iletisimYanlis:
         "Bu e-posta ya da telefon eksik görünüyor. E-postayı ad@example.com biçiminde, telefonu alan koduyla yazın.",
-      mesaj: "Mesajınızı yazmadınız. Sorunuzu bir iki cümleyle yazın.",
+      mesaj: "Sorunuzu bir iki cümleyle yazın.",
       uzun: "Mesajınız çok uzun. {sinir} harfi geçmeyecek biçimde kısaltın.",
       dogrulama: "Robot olmadığınız anlaşılamadı. Mesajınız gitmedi. Yeniden “Gönder”e basın.",
       dogrulamaAcilmadi:

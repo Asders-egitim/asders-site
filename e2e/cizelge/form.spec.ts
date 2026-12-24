@@ -11,7 +11,7 @@ const FORMLAR = [
   {
     yol: LISANS,
     tur: "lisans",
-    alanlar: ["kurum", "ad", "eposta", "telefon", "ogretmen", "bilgisayar", "mesaj"],
+    alanlar: ["kurum", "ad", "eposta", "telefon", "ogretmen", "sube", "bilgisayar", "mesaj"],
   },
 ];
 const DEGERLER: Record<string, string> = {
@@ -19,6 +19,7 @@ const DEGERLER: Record<string, string> = {
   adres: "deneme@example.com",
   telefon: "0532 000 00 00",
   ogretmen: "12",
+  sube: "2",
   bilgisayar: "3",
 };
 
@@ -155,7 +156,7 @@ test("lisans: 6 rakamlık telefon ve 0, eksi, kesirli sayı alanın altında yak
   const gonder = page.locator('button[type="submit"]');
   const telefon = page.locator("#lisans-telefon");
   await telefon.fill("123456");
-  for (const alan of ["ogretmen", "bilgisayar"]) {
+  for (const alan of ["ogretmen", "sube", "bilgisayar"]) {
     for (const deger of ["0", "-3", "2.5", "100000"]) {
       await page.locator(`#lisans-${alan}`).fill(deger);
       await gonder.click();
@@ -214,6 +215,11 @@ test("adresteki konu seçilir; bağlı alanlar açılır, bilinmeyen değer yok 
   await page.goto("/tr/iletisim/?konu=lisans");
   await expect(konu).toHaveValue("lisans");
   await expect(page.locator(".lisans-notu a")).toHaveAttribute("href", `${LISANS}#yaz`);
+  // Ana sayfadaki "Bu konularda bir ihtiyacınız varsa yazın." bağlantısı; ürüne dönüş bağlantısı çıkmaz.
+  await page.goto("/tr/");
+  await page.getByRole("link", { name: "Bu konularda bir ihtiyacınız varsa yazın." }).click();
+  await expect(konu).toHaveValue("tahta");
+  await expect(page.locator("[data-donus]")).toBeHidden();
   await page.goto("/tr/iletisim/?konu=zzz");
   await expect(konu).toHaveValue("");
 });

@@ -3,8 +3,9 @@
 // takıldım soruları, uygulamanın verisi ve ağa ne için çıktığı). Sıra: özet (toplanmayanlar), formla ve e-postayla
 // gelenler, ortak bölümler, en sonda "ASDers Çizelge" başlığı altında uygulama. `{eposta}` yapılandırmadan dolar.
 import { cizelge } from "../../../lib/site";
+import { siradakiSurum } from "../../../veri/surum";
 import { gorunumSecimi, kime, mesajNereye, sayfalar, silme } from "../sayfalar";
-import { gelecekEki } from "./surum-sozu";
+import { surumeGore } from "./surum-sozu";
 
 const ortak = sayfalar.gizlilik;
 const uygulamaAlani = new URL(cizelge.uygulama).host;
@@ -23,7 +24,7 @@ export const gizlilik = {
       maddeler: [
         "İletişim formunda: konu, adınız, e-posta adresiniz ya da telefonunuz ve mesajınız. Yazdıysanız kurumunuz.",
         "“ASDers Çizelge’yi kullanırken takıldım” seçerseniz ayrıca: Çizelge’yi nerede açtığınız ve ekranda ne yazdığı.",
-        "Lisans formunda: kurumunuzun adı, adınız ve e-posta adresiniz. Yazdıysanız telefonunuz, öğretmen sayınız, bilgisayar sayınız ve mesajınız.",
+        "Lisans formunda: kurumunuzun adı, adınız ve e-posta adresiniz. Yazdıysanız telefonunuz, öğretmen, şube ve bilgisayar sayınız ve mesajınız.",
       ],
     },
     {
@@ -44,8 +45,8 @@ export const gizlilik = {
         "Ders programınız, öğretmen ve sınıf adları, telefon numaraları kendi bilgisayarınızda durur. Bunları biz göremeyiz. Hesap açılmaz.",
       maddeler: [
         "Yedek dosyasında öğretmenlerin adları ve telefon numaraları da bulunur. E-postayla gönderirken ya da paylaşırken buna dikkat edin.",
-        `Çizelge programınızı bize göndermez. Tarayıcıda açılan sürüm (${uygulamaAlani}) ağa yalnız iki iş için çıkar. Kendi sayfasını açar ve yeni sürüm var mı diye bakar.`,
-        `Bilgisayara kurulu Çizelge${gelecekEki} ağa yalnız güncelleme için çıkar. Bu da siz “Güncellemeleri denetle”ye basınca ve yeni sürümü indirince olur. Windows’ta Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir.`,
+        `Çizelge programınızı bize göndermez. Tarayıcıda açılan sürüm (${uygulamaAlani}) ağa yalnız iki iş için çıkar: kendi sayfasını açmak ve yeni sürüme bakmak.`,
+        `Bilgisayara kurulu Çizelge${surumeGore("", ` (${siradakiSurum} ile gelecek)`)} ağa yalnız güncelleme için çıkar. Bu da siz “Güncellemeleri denetle”ye basınca ve yeni sürümü indirince olur. Windows’ta Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir.`,
       ],
     },
     kime,

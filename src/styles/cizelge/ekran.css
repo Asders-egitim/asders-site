@@ -175,6 +175,13 @@
   }
 }
 
+/* Dokunmatikte ipucu sığdırılmış hâlde de görünür: geniş görsel telefonda küçük açılır. */
+@media (hover: none) and (pointer: coarse) {
+  .ekran:not([data-sahne="kagit-telefon"]) .as-pencere[data-sigdir] .as-pencere__ipucu {
+    display: block;
+  }
+}
+
 /* "Büyüt": sığdırılmış hâlden her zaman daha iri (telefondaki PDF kendi ölçüsünde durur). */
 .ekran:not([data-sahne="kagit-telefon"]) .as-pencere:not([data-sigdir]) .as-pencere__ic img {
   min-width: 140%;

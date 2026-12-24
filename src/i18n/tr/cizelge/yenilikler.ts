@@ -7,8 +7,8 @@ export const yenilikler = {
   giris: "ASDers Çizelge’nin her sürümünde işinize dokunan değişiklikleri buraya yazıyoruz.",
   surum: "Sürüm",
   bekliyor: "henüz yayımlanmadı",
-  /** Kurulum dosyaları yayımlanmadan başın altında; İndir sayfasının sözüyle aynıdır. */
-  bekleyenNot: "Kurulum dosyaları henüz yayında değil; {surum} sürümüyle gelecek.",
+  /** Kurulum dosyaları yayımlanmadan başın altında; sürüm numarası yalnız listenin başlığındadır. */
+  bekleyenNot: "Kurulum dosyaları henüz yayında değil; bugün Çizelge tarayıcıda kullanılır.",
   surumler: [
     {
       surum: "7.0",
@@ -20,7 +20,7 @@ export const yenilikler = {
         "Kâğıdın önizlemesini (basmadan önceki görünümünü) yakınlaştırabilirsiniz. Her dersin saati kendi kutusunda yazar.",
         "Bir ders sığmayınca Çizelge bulabildiği nedeni ve yapabileceklerinizi tek ekranda gösterir. Öneriyi önce denersiniz, haftanın nasıl olacağını görürsünüz.",
         "“Ay raporu”, öğretmenin kaç gün gelmediğini de sayar.",
-        "7.0 ile kaydettiğiniz dosya eski sürümlerde açılmaz.",
+        "Bu sürümle kaydettiğiniz dosya eski sürümlerde açılmaz.",
       ],
     },
     {

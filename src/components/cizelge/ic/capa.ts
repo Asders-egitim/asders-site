@@ -12,9 +12,11 @@ async function capadakiniAc(): Promise<void> {
   for (let d: Element | null = kutu; d; d = d.parentElement?.closest("details") ?? null) {
     d.setAttribute("open", "");
   }
-  // Kutular 180 ms'de açılır: yeri belli olunca gidilir, yoksa ilk basışta sayfa yerinde kalıyordu.
-  await Promise.allSettled(document.getAnimations().map((a) => a.finished));
-  kutu.scrollIntoView();
+  // Tıklamanın kendi kaydırması kutu kapalıyken ölçülmüş yere gider: kutu yerleşince yeniden, beklemeden kaydırılır.
+  requestAnimationFrame(async () => {
+    await Promise.allSettled(document.getAnimations().map((a) => a.finished));
+    kutu.scrollIntoView({ behavior: "instant" });
+  });
 }
 
 export function capayiIzle(): void {

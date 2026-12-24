@@ -30,6 +30,7 @@ const lisansHam = {
   kurum: "Örnek Kurs",
   eposta: "ayse@example.com",
   ogretmen: "18",
+  sube: "2",
   bilgisayar: "3",
   "cf-turnstile-response": "jeton-1",
 };
@@ -112,10 +113,11 @@ describe("ayristir: iletişim", () => {
     expect(hatalar({ ...gecerliHam, konu: "zzz" })).toEqual(["konu"]);
   });
 
-  it("ürün sayfalarından gelen iki konu tanınır ve e-posta konusuna yazılır", () => {
+  it("ürün sayfalarından gelen ve markanın öbür ürünlerini soran konular tanınır ve e-posta konusuna yazılır", () => {
     for (const [konu, ad] of [
       ["uyar", "Kurumuma uyar mı?"],
       ["cizelge", "ASDers Çizelge hakkında"],
+      ["tahta", "Akıllı tahta ya da soru üretim atölyesi"],
     ]) {
       const g = girdi({ ...gecerliHam, konu });
       expect(g.tur === "iletisim" && g.konu).toBe(konu);
@@ -228,8 +230,8 @@ describe("ayristir: lisans isteği", () => {
     }
   });
 
-  it("öğretmen ve bilgisayar sayısı isteğe bağlıdır; yazıldıysa 1-9999 arası rakam olmalı", () => {
-    for (const alan of ["ogretmen", "bilgisayar"]) {
+  it("öğretmen, şube ve bilgisayar sayısı isteğe bağlıdır; yazıldıysa 1-9999 arası rakam olmalı", () => {
+    for (const alan of ["ogretmen", "sube", "bilgisayar"]) {
       for (const deger of ["", "1", "18", "9999"]) {
         expect(hatalar({ ...lisansHam, [alan]: deger }), `${alan} ${deger}`).toEqual([]);
       }
@@ -324,13 +326,15 @@ describe("epostaMesaji", () => {
     expect(m.metin).toContain("Kurum: Örnek Kurs");
     expect(m.metin).toContain("Telefon: 0532 000 00 00");
     expect(m.metin).toContain("Öğretmen sayısı: 18");
+    expect(m.metin).toContain("Şube sayısı: 2");
     expect(m.metin).toContain("Bilgisayar sayısı: 3");
     expect(m.metin).toContain("İki şubemiz var.");
     expect(m.yanitAdresi).toBe("ayse@example.com");
-    const sade = epostaMesaji(girdi({ ...lisansHam, ogretmen: "", bilgisayar: "" }));
+    const sade = epostaMesaji(girdi({ ...lisansHam, ogretmen: "", sube: "", bilgisayar: "" }));
     expect(sade.konu).toBe("Lisans isteği (ASDers Çizelge)");
     expect(sade.metin).toContain("Telefon: yazılmadı");
     expect(sade.metin).toContain("Öğretmen sayısı: yazılmadı");
+    expect(sade.metin).toContain("Şube sayısı: yazılmadı");
     expect(sade.metin).toContain("Bilgisayar sayısı: yazılmadı");
   });
 

@@ -72,8 +72,7 @@ const sahneler = {
       "“Yerine giren” kutusundan o derse girecek öğretmeni seçersiniz.",
     ],
     alt: "Boş dersler listesi: gelmeyen Orhan Taş’ın 5, 6, 7 ve 8. derslerine Serkan Şen, Murat Ünal ve Ayşe Uçar giriyor; her adın altında nedeni yazıyor.",
-    altyazi:
-      "“Bugün” sekmesi: gelmeyen öğretmenin her dersine giren kişiler. Adın yanındaki ders aralığı o gün kurumda olacağı saatlerdir; yerine girdiği dersler de sayılır.",
+    altyazi: "“Bugün” sekmesi: gelmeyen öğretmenin her dersine kim giriyor.",
     buyukAlt:
       "“Bugün” ekranı: solda Orhan Taş “gelmedi” işaretli, sağda dört dersine giren öğretmenler.",
   },
@@ -139,6 +138,8 @@ export type GorselAdi = keyof typeof sahneler;
 
 export const gorseller = {
   /** Sayfanın ilk görüntüsünün altında bir kez yazılır. */
-  ortakNot: "Ekranlardaki adlar uydurmadır.",
+  ortakNot: "Ekranlardaki adlar örnektir.",
+  /** Dokunmatikte geniş görselin penceresinde: sığdırılmış hâli küçük kalır. */
+  yanCevir: "Telefonu yan çevirin ya da büyütüp parmağınızla kaydırın.",
   sahneler,
 };

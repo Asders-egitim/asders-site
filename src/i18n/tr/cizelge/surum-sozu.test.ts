@@ -9,8 +9,7 @@ import "./index";
 const BEKLIYOR = { ...gercek, surum: "", tarih: "" };
 const DENEME = { ...gercek, surum: "7.0.0", tarih: "2027-01-15" };
 /** Sayfanın yalnız yayımlanmamış hâlde bastığı sözler (koşulu şablonda). */
-const SABLON_KOSULLU =
-  /\.(bekliyor|ozetBekliyor|tekDosyaBekliyor|kurulanBekliyor|bekleyenNot)$|^indir\.kapali\./;
+const SABLON_KOSULLU = /\.(bekliyor|ozetBekliyor|tekDosyaBekliyor|bekleyenNot)$|^indir\.kapali\./;
 const GELECEK =
   /ile gelecek|sürümüyle gelecek|henüz yayında değil|henüz yayımlanmadı|İndireceğiniz/;
 
@@ -29,32 +28,23 @@ async function yukle(veri: typeof gercek) {
 }
 
 describe("sürüm yayımlanmadan", () => {
-  it("kurulu sürüme bağlanan her güvence sıradaki sürümü anar", async () => {
+  it("sıradaki sürüm her sayfada yalnız girişteki notta anılır, satır içinde yinelenmez", async () => {
     const t = await yukle(BEKLIYOR);
-    const soru = (kimlik: string) =>
-      JSON.stringify(t.yardim.bolumler.flatMap((b) => b.sorular).find((s) => s.kimlik === kimlik));
-    const guvenceler = [
-      t.lisans.birakirsa.metin,
-      t.indir.yollar.kurulum.metin,
-      t.indir.hangisi.sutunlar[1],
-      t.indir.linux.metin,
-      t.indir.yedek.satirlar[1]?.[0],
-      t.indir.gerekenler.maddeler[1],
-      t.indir.guncelleme.maddeler[1],
-      t.indir.bt.imza,
-      t.indir.bt.maddeler.join(" "),
-      soru("asders-birakirsa"),
-      soru("yedek"),
-      soru("gozum-zayif"),
-      soru("kaydettigim-dosya"),
-      soru("windows-uyarisi"),
-      JSON.stringify(t.ozellikler.bolumler.find((b) => b.kimlik === "sigmayan")),
-      JSON.stringify(t.ozellikler.bolumler.find((b) => b.kimlik === "dil")),
-      JSON.stringify(t.gizlilik),
-    ];
-    for (const g of guvenceler) expect(g).toContain("7.0 ile gelecek");
+    for (const sayfa of ["ozellikler", "lisans", "yardim", "gizlilik"] as const) {
+      const anan = sozler(t[sayfa]).filter(([, s]) => s.includes("7.0"));
+      expect(anan, sayfa).toHaveLength(1);
+      expect(anan[0]?.[1], sayfa).toContain("7.0 ile gelecek");
+    }
+    for (const sayfa of ["ozellikler", "lisans", "yardim"] as const) {
+      expect(t[sayfa].giris, sayfa).toContain("bugün tarayıcıda kullanılır");
+    }
+    // İndir'de sürüm yalnız baştaki notun yer tutucusudur (arama açıklaması görünmez).
+    const indir = sozler(t.indir).filter(([yol]) => yol !== "seoAciklama");
+    expect(indir.filter(([, s]) => s.includes("7.0"))).toEqual([]);
+    expect(indir.filter(([, s]) => s.includes("{surum}")).map(([yol]) => yol)).toEqual([
+      "bekliyor",
+    ]);
     expect(t.indir.yollar.kurulum.metin).not.toContain("bunu seçin");
-    expect(t.indir.linux.metin).not.toContain("dosyayla çalışır.");
   });
 });
 

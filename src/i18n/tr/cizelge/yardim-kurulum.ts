@@ -1,12 +1,12 @@
 // Yardım: "Kurulum ve tarayıcı" ve "Listeyi girmek" soruları.
-import { siradakiSurum, yayinda } from "../../../veri/surum";
-import { gelecekEki, surumeGore } from "./surum-sozu";
+import { surumeGore } from "./surum-sozu";
 import type { YardimBolumu } from "./yardim-tip";
 
 // Ana sayfa bu yanıtı da basar: indirme yayında değilken "indirebilirsiniz" denmez.
-const indirme = yayinda()
-  ? "İsterseniz Windows ya da Linux bilgisayarınıza da indirebilirsiniz."
-  : `Windows ve Linux kurulum dosyaları ${siradakiSurum} sürümüyle gelecek.`;
+const indirme = surumeGore(
+  "İsterseniz Windows ya da Linux bilgisayarınıza da indirebilirsiniz.",
+  "Windows ve Linux kurulum dosyaları henüz yayında değil.",
+);
 
 export const kurulumVeTarayici: YardimBolumu = {
   kimlik: "baslarken",
@@ -38,6 +38,15 @@ export const kurulumVeTarayici: YardimBolumu = {
       ],
     },
     {
+      kimlik: "mac",
+      soru: "Mac’te çalışır mı?",
+      yanit: [
+        "Evet, tarayıcıda. Mac için kurulum dosyası yok; Chrome ya da Edge öneriyoruz. Safari’de de açılır, ama yaptığımız denemelerde bazı şeyler çalışmadı.",
+      ],
+      baglanti: { ad: "Mac kullanıyorsanız", yol: "cizelge/indir/#mac" },
+      ara: "mac macbook imac apple bilgisayar safari",
+    },
+    {
       kimlik: "telefon",
       soru: "Telefonda çalışır mı?",
       yanit: [
@@ -59,12 +68,16 @@ export const kurulumVeTarayici: YardimBolumu = {
       yanit: [
         "Hayır. Kurumunuz programınızı kâğıt ya da PDF olarak ulaştırır, PDF’yi telefonunuzda açarsınız. Hesap ve lisans gerekmez. Gelemediğiniz saatleri, başka kurumda ders verdikleriniz de içinde, kurumunuza bildirin.",
       ],
+      baglanti: {
+        ad: "Gelemediğiniz saatleri nasıl yazarsınız?",
+        yol: "rehber/ogretmenden-gelemedigi-saatleri-isteme/#öğretmenseniz",
+      },
     },
     {
       kimlik: "gozum-zayif",
       soru: "Gözüm zayıf, kullanabilir miyim?",
       yanit: [
-        `Çizelge’nin yazısını %150’ye kadar büyütürsünüz; “Yüksek karşıtlık” (yazı ile zemini daha belirgin ayırır) ve “Koyu renk” seçenekleri de vardır. Bilgisayara kurulu Çizelge${gelecekEki}, Windows ölçeği %100 iken en az 1024 × 640 ekran ister.`,
+        `Çizelge’nin yazısını %150’ye kadar büyütürsünüz; “Yüksek karşıtlık” (yazı ile zemini daha belirgin ayırır) ve “Koyu renk” seçenekleri de vardır. Bilgisayara kurulu Çizelge, Windows ölçeği %100 iken en az 1024 × 640 ekran ister.`,
         "Windows’un kendi büyütme ayarını %150 ya da daha fazla yaptığınızda nasıl göründüğünü henüz denemedik; önce tarayıcıda açıp bakın.",
       ],
       baglanti: { ad: "Tuşlar ve görünüm ayarları", yol: "cizelge/ozellikler/#klavye" },
@@ -74,7 +87,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "windows-uyarisi",
       soru: "Windows “bilgisayarınızı korudu” diyor, ne yapayım?",
       yanit: [
-        surumeGore("", `Kurulum dosyaları henüz yayında değil${gelecekEki}. `) +
+        surumeGore("", "Kurulum dosyaları henüz yayında değil. ") +
           "Dosyayı bizim İndir sayfamızdan aldıysanız “Daha fazla bilgi” yazısına, sonra “Yine de çalıştır” düğmesine basın. Uyarı çıkar, çünkü dosyamızda Windows’un tanıdığı bir imza (dosyayı kimin yaptığını gösteren onay) henüz yok. Emin değilseniz kurmayın, Çizelge’yi tarayıcıda açın.",
       ],
       baglanti: { ad: "Windows’a kurma", yol: "cizelge/indir/#windows" },
@@ -126,7 +139,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "gelemedigi-saat",
       soru: "Öğretmenin gelemediği günü ya da saati nasıl girerim?",
       yanit: [
-        "“Öğretmenler” sekmesindeki “Müsaitlik” tablosunda güne basın, sonra bütün günü ya da yalnız gelemediği saatleri kapatın. Çizelge oraya ders koymaz.",
+        "“Öğretmenler” sekmesindeki “Müsaitlik” (kim ne zaman gelemiyor) tablosunda güne basın, sonra bütün günü ya da yalnız gelemediği saatleri kapatın. Çizelge oraya ders koymaz.",
       ],
       baglanti: { ad: "“Müsaitlik” tablosu", yol: "cizelge/ozellikler/#musaitlik" },
       ara: "izin günü izinli gelemiyor gelmiyor raporlu müsait kapalı gün",

@@ -1,5 +1,5 @@
 ---
-// Kime uyar, kime uymaz: önce olumlu cümle, sonra iki öbek (gerekiyorsa uygun olmayanlar; yalnız yapılmayanlar).
+// Kime uymaz: kısa giriş, sonra iki ayrı öbek (gerekiyorsa uygun olmayanlar; yalnız yapılmayanlar).
 // Girişin altında Yardım'ın "Çizelge kurumuma uyar mı?" bölümüne bağlantı vardır (ilk ekran da oraya gider).
 import { ceviri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
@@ -13,25 +13,26 @@ interface Props {
 const { dil } = Astro.props;
 const { yapmaz } = ceviri(dil).cizelge.ana;
 ---
-<section class="as-bolum ana-bolum">
-  <div class="as-sayfa as-yigin ana-uc" data-dar-kap>
-    <div class="ana-uc-giris as-yigin">
+<section class="as-bolum as-bolum--arac ana-bolum">
+  <div class="as-sayfa ana-kap" data-dar-kap>
+    <div>
       <h2 id="neyi-yapmaz">{yapmaz.baslik}</h2>
-      <p><strong>{yapmaz.uyar}</strong> {yapmaz.giris}</p>
-      <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#uyar-mi`}>{yapmaz.uyarBaglanti}</a></p>
+      <p>{yapmaz.giris} <a href={`/${dil}/cizelge/yardim/#uyar-mi`}>{yapmaz.uyarBaglanti}</a></p>
     </div>
-    <div class="as-yigin">
-      <h3>{yapmaz.uygunDegilBaslik}</h3>
-      <ul class="ana-liste">
-        {yapmaz.uygunDegil.map((m) => (<li><Madde madde={m} /></li>))}
-      </ul>
-    </div>
-    <div class="ana-uc-diger as-yigin">
-      <h3>{yapmaz.yapmazBaslik}</h3>
-      <DarAc ad="yapmaz" hedef="yapmaz-diger" soz={yapmaz.goster} />
-      <ul class="ana-liste ana-liste--sik" id="yapmaz-diger">
-        {yapmaz.liste.map((m) => (<li><Madde madde={m} /></li>))}
-      </ul>
+    <div class="ana-izgara ana-sinirlar">
+      <div class="as-hat">
+        <h3>{yapmaz.uygunDegilBaslik}</h3>
+        <ul class="ana-liste">
+          {yapmaz.uygunDegil.map((m) => (<li><Madde madde={m} /></li>))}
+        </ul>
+      </div>
+      <div class="ana-diger as-hat">
+        <h3>{yapmaz.yapmazBaslik}</h3>
+        <DarAc ad="yapmaz" hedef="yapmaz-diger" soz={yapmaz.goster} />
+        <ul class="ana-liste ana-liste--iki" id="yapmaz-diger">
+          {yapmaz.liste.map((m) => (<li><Madde madde={m} /></li>))}
+        </ul>
+      </div>
     </div>
   </div>
 </section>

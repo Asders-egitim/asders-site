@@ -27,6 +27,7 @@ const durumlar = formDurumlari({
     ["gecersiz-kurum", t.form.kurumHatasi, false],
     ["gecersiz-telefon", l.telefonYanlis, false],
     ["gecersiz-ogretmen", l.sayiYanlis, false],
+    ["gecersiz-sube", l.sayiYanlis, false],
     ["gecersiz-bilgisayar", l.sayiYanlis, false],
   ],
 });
@@ -42,6 +43,7 @@ const konuluAdres = `mailto:${eposta}?subject=${encodeURIComponent(l.epostaKonus
         <Alan ad="eposta" kimlik="lisans-eposta" etiket={l.eposta} tur="email" otomatik="email" yardim={l.epostaYardim} denetim="eposta" kodlar={["iletisim-bos", "iletisim-yanlis"]} bos={l.epostaBos} yanlis={l.epostaYanlis} enUzun={200} />
         <Alan ad="telefon" kimlik="lisans-telefon" etiket={l.telefon} tur="tel" otomatik="tel" yardim={l.telefonYardim} denetim="telefon" zorunlu={false} yanlis={l.telefonYanlis} enUzun={40} />
         <Alan ad="ogretmen" kimlik="lisans-ogretmen" etiket={l.ogretmen} tur="number" yardim={l.ogretmenYardim} denetim="sayi" zorunlu={false} yanlis={l.sayiYanlis} />
+        <Alan ad="sube" kimlik="lisans-sube" etiket={l.sube} tur="number" denetim="sayi" zorunlu={false} yanlis={l.sayiYanlis} />
         <Alan ad="bilgisayar" kimlik="lisans-bilgisayar" etiket={l.bilgisayar} tur="number" denetim="sayi" zorunlu={false} yanlis={l.sayiYanlis} />
         <Alan ad="mesaj" kimlik="lisans-mesaj" etiket={l.mesaj} tur="textarea" yardim={l.mesajYardim} enUzun={EN_UZUN_MESAJ} sinirSozu={t.form.sinir} />
       </FormCercevesi>

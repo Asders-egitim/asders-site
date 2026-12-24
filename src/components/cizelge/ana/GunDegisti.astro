@@ -13,18 +13,19 @@ const { dil } = Astro.props;
 const g = ceviri(dil).cizelge.ana.gun;
 ---
 <section class="as-bolum as-bolum--arac ana-bolum">
-  <div class="as-sayfa ana-ikili">
-    <div class="ana-gun-soz as-yigin">
+  <div class="as-sayfa ana-kap">
+    <h2>{g.baslik}</h2>
+    <div class="ana-izgara ana-gun">
       <div class="as-yigin">
-        <h2>{g.baslik}</h2>
         {g.degisti.map((p) => (<p>{p}</p>))}
+        <div class="ana-gelmedi as-yigin" data-dar-kap>
+          <h3>{g.gelmediBaslik}</h3>
+          <DarAc ad="gelmedi" hedef="gelmedi-yolu" soz={g.gelmediGoster} />
+          <p id="gelmedi-yolu">{g.gelmedi}</p>
+        </div>
+        <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/ozellikler/`}>{g.hepsi}</a></p>
       </div>
-      <div class="ana-gelmedi as-yigin" data-dar-kap>
-        <h3>{g.gelmediBaslik}</h3>
-        <DarAc ad="gelmedi" hedef="gelmedi-yolu" soz={g.gelmediGoster} />
-        <p id="gelmedi-yolu">{g.gelmedi}</p>
-      </div>
+      <EkranGoruntusu dil={dil} ad="bugun" not notlu />
     </div>
-    <EkranGoruntusu dil={dil} ad="bugun" not notlu />
   </div>
 </section>

@@ -1,6 +1,5 @@
 // Özellikler: haftayı dizme, elle taşıma, kurallar ve günlük işler.
 import type { Bolum } from "./ozellik-tip";
-import { gelecekEki } from "./surum-sozu";
 
 export const dizmeBolumleri: readonly Bolum[] = [
   {
@@ -65,7 +64,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Öneri",
-        `Bulabilirse dersin sığması için neyin değişebileceğini de önerir; örneğin bir öğretmenin bir saat daha gelmesini. “Dene” ile haftanın nasıl olacağını görür, beğenmezseniz geri alırsınız. Bilgisayara kurulu Çizelge${gelecekEki} öneriyi tarayıcıdakinden daha hızlı arar.`,
+        `Bulabilirse dersin sığması için neyin değişebileceğini de önerir; örneğin bir öğretmenin bir saat daha gelmesini. “Dene” ile haftanın nasıl olacağını görür, beğenmezseniz geri alırsınız. Bilgisayara kurulu Çizelge öneriyi tarayıcıdakinden daha hızlı arar.`,
       ],
       [
         "Bekleyen ders",

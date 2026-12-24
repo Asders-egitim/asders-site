@@ -1,13 +1,12 @@
 ---
-// Önizlemenin hemen altı: üç özet kutu (kime uyar, bilgileriniz, deneme ve ücret), örneğin gerçek ölçüyle
-// farkı ve ürüne geçiş. İlk bölümün içindedir: sahneyle birlikte ilk ekranın sözünü tamamlar. Varsayılan görünüm Windows'tur; Mac'te betik kurulum satırını değiştirir. İndirilecek
-// sürüm yazılı değilken (surum.json) düğme basılmaz, yerine "gelecek" satırı durur.
+// Önizlemenin hemen altı: üç özet kutu (kime uyar, programınız sizde kalır, deneme ve ücret), kurum türüne göre
+// dört kısa yanıt (her biri Yardım'daki yanıtına bağlı) ve sayfadaki tek sürüm notu. Deneme ve ücret ana sayfada
+// yalnız burada anlatılır. Varsayılan görünüm Windows'tur; Mac'te betik kurulum satırını değiştirir.
 import Simge from "@asders/tarz/astro/Simge.astro";
 import { ceviri } from "../../../i18n";
 import { doldur } from "../../../lib/metin";
 import type { Dil } from "../../../lib/site";
 import { siradakiSurum, yayinda } from "../../../veri/surum";
-import TarayicidaAc from "./TarayicidaAc.astro";
 import "../../../styles/cizelge/sahne-ozet.css";
 
 interface Props {
@@ -16,44 +15,56 @@ interface Props {
 
 const { dil } = Astro.props;
 const { cizelge } = ceviri(dil);
-const { ornekOzet, ornekSonra, ilkEkran } = cizelge.ana;
+const o = cizelge.ana.ornekOzet;
+const kok = `/${dil}/cizelge/`;
 const yayimda = yayinda();
-// Kutuların simgesi sırayla: kime uyar, bilgileriniz, deneme.
+// Kutuların simgesi sırayla: kime uyar, programınız sizde kalır, deneme.
 const SIMGELER = ["onay", "kilit", "takvim"] as const;
 ---
 <div class="ozet">
   <div class="as-sayfa ozet-kap">
-    <h2 class="as-gorunmez">{ornekOzet.baslik}</h2>
+    <h2 class="as-gorunmez">{o.baslik}</h2>
     <ul class="ozet-kutular">
       {
-        ornekOzet.kutular.map((k, n) => (
+        o.kutular.map((k, n) => (
           <li class="as-hat">
-            <h3 class="as-simgeli">
+            <h3 class="as-simgeli" id={k.kimlik}>
               <Simge ad={SIMGELER[n] ?? "bilgi"} />
               <span>{k.baslik}</span>
             </h3>
             <p>{k.metin}</p>
-            <a class="as-baglanti--tek" href={`/${dil}${k.adres}`}>{k.baglanti}</a>
+            <p class="ozet-baglar">
+              {k.baglar.map((b) => (<a class="as-baglanti--tek" href={`${kok}${b.yol}`}>{b.ad}</a>))}
+            </p>
           </li>
         ))
       }
     </ul>
-    <p class="ozet-olcek as-hat">{ornekOzet.olcek}</p>
-    <div class="ozet-kendi as-kagit">
-      <h3>{ornekSonra.baslik}</h3>
-      <p>{ornekSonra.metin}</p>
-      <TarayicidaAc dil={dil} aciklamali />
-      <p class="ozet-fare">
-        {ilkEkran.acilir}
-        {!yayimda && (
-          <a href={`/${dil}/cizelge/indir/`} data-windows>{doldur(ornekSonra.kurulanBekliyor, { surum: siradakiSurum })}</a>
-        )}
-        {yayimda && <a href={`/${dil}/cizelge/indir/#windows`} data-windows>{cizelge.eylem.windowsIndir}</a>}
-        <span data-mac hidden>
-          {ornekSonra.mac} <a href={`/${dil}/cizelge/indir/#mac`}>{ornekSonra.macBaglanti}</a>
-        </span>
-      </p>
-      <a class="ozet-ilk as-baglanti--tek" href={`/${dil}/cizelge/yardim/#baslangic`}>{ornekSonra.ilkKez}</a>
+    <div class="ozet-kurum">
+      <h3 id="kurumunuza-gore">{o.kurum.baslik}</h3>
+      <ul>
+        {
+          o.kurum.liste.map((k) => (
+            <li>
+              <a class="as-baglanti--tek" href={`${kok}yardim/#${k.kimlik}`}>{k.ad}</a>
+              <p>{k.metin}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="ozet-not">
+        <p class="ozet-surum">
+          {yayimda ? (
+            <a href={`${kok}indir/#windows`} data-windows>{cizelge.eylem.windowsIndir}</a>
+          ) : (
+            <a href={`${kok}indir/`} data-windows>{doldur(o.bekliyor, { surum: siradakiSurum })}</a>
+          )}
+          <span data-mac hidden>
+            {o.mac} <a href={`${kok}indir/#mac`}>{o.macBaglanti}</a>
+          </span>
+        </p>
+        <p class="as-soluk">{o.kurum.dipnot}</p>
+      </div>
     </div>
   </div>
 </div>

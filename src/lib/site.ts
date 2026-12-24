@@ -81,6 +81,8 @@ export const cizelgeGonder = {
   adres: `${kok}${cizelge.adres}`,
   kisaAdres: `${site.alanAdi}${cizelge.adres.replace(/\/$/, "")}`,
   baslik: `${cizelge.ad}, ${cizelge.tanim.toLocaleLowerCase("tr")}`,
+  /** Giden iletinin tamamı: ne işe yaradığı, deneme ve adres. */
+  metin: `${cizelge.ad} haftalık ders programını dizer; öğretmenin gelemediği saate ders koymaz. 7 gün denenir. Bilgisayarda açın: ${kok}${cizelge.adres}`,
 };
 
 /** `[dil]` dinamik yolu için getStaticPaths çıktısı: her dil bir sayfa kümesi üretir. */

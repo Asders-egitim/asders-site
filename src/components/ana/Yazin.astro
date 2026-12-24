@@ -20,12 +20,12 @@ const t = ceviri(dil).ana.yaz;
         <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={`/${dil}/iletisim/`}>{t.dugme}</a>
       </div>
     </div>
-    <div class="as-kagit as-yigin">
+    <div class="as-hat as-yigin">
       <h3>{t.eposta}</h3>
       <Yollar dil={dil} />
       <p>{t.formSozu}</p>
     </div>
-    <div class="as-kagit as-yigin">
+    <div class="as-hat as-yigin">
       <h3>{t.nereyeBaslik}</h3>
       <p>{t.nereye}</p>
       <p><a class="as-baglanti--tek" href={`/${dil}/gizlilik/`}>{t.nereyeBag}</a></p>
@@ -37,7 +37,7 @@ const t = ceviri(dil).ana.yaz;
   .yazin {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-items: stretch;
+    align-items: start;
     gap: var(--as-bosluk-6) var(--as-bosluk-7);
   }
 

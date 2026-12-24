@@ -1,134 +1,103 @@
 ---
-// ASDers ana sayfasının ilk ekranındaki aygıt üçlüsü: uygulamanın hafta ekranı, sınıfın kâğıdı ve öğretmenin
-// telefonundaki PDF, gerçek ekran görüntüleriyle (src/assets/ekran). Üçlü bütünüyle ürün sayfasına bağlantıdır.
+// ASDers ana sayfasının ilk ekranındaki iki aygıt: uygulamanın hafta ekranı ve öğretmenin telefonundaki PDF, gerçek
+// ekran görüntüleriyle (src/assets/ekran). Yan yana durur, üst üste binmez, tabanları aynı hizadadır; telefon PDF'i
+// iki gün arasındaki boşlukta biter, hiçbir yazı kesilmez. Altında sözü ve tam ekranı açan "Tamamını gör".
 // Yalnız ürün açıkken derlenir (butunlesme.ts): kapalı hâlde görüntüler derlemeye girmez.
 
-import { Picture } from "astro:assets";
+import { getImage, Picture } from "astro:assets";
 import Aygit from "@asders/tarz/astro/Aygit.astro";
+import Buyut from "@asders/tarz/astro/Buyut.astro";
 import hafta from "../../assets/ekran/hafta-genis.png";
-import kagit from "../../assets/ekran/kagit-sinif-genis.png";
+import tam from "../../assets/ekran/hafta-tam.png";
 import telefon from "../../assets/ekran/kagit-telefon-dar.png";
 import { ceviri } from "../../i18n";
-import { cizelge, type Dil } from "../../lib/site";
+import type { Dil } from "../../lib/site";
+import "../../styles/cizelge/ekran.css";
 
 interface Props {
   dil: Dil;
 }
 
 const { dil } = Astro.props;
-const t = ceviri(dil).ana.uclu;
+const { ana, cizelge } = ceviri(dil);
+const { sahneler, yanCevir } = cizelge.gorseller;
+const { hafta: ekran, "kagit-telefon": pdf } = sahneler;
 const bicim = ["avif", "webp"] as const;
+const { src } = await getImage({ src: tam, format: "webp", quality: 82 });
+const buyuk = { href: src, alt: ekran.buyukAlt, width: tam.width / 2, height: tam.height / 2 };
 ---
-<a class="uclu urun--cizelge" href={cizelge.adres}>
-  <div class="uclu__sahne">
-    <Aygit tur="ekran" baslik={cizelge.ad} class="uclu__ekran as-gorsel--yumusat">
-      <Picture src={hafta} alt="" formats={[...bicim]} fallbackFormat="webp" widths={[480, 720, 960, 1156]} sizes="(min-width: 64rem) 38vw, 90vw" loading="eager" fetchpriority="high" />
-    </Aygit>
-    <Aygit tur="kagit" yatay class="uclu__kagit">
-      <Picture src={kagit} alt="" formats={[...bicim]} fallbackFormat="webp" widths={[360, 560, 840, 1122]} sizes="(min-width: 64rem) 29vw, 65vw" loading="eager" />
+<div class="uclu ekran urun--cizelge">
+  <div class="uclu__sahne ekran__resim">
+    <Aygit tur="ekran" class="uclu__ekran as-gorsel--yumusat">
+      <Picture src={hafta} alt={ekran.alt} formats={[...bicim]} fallbackFormat="webp" widths={[480, 720, 960, 1156]} sizes="(min-width: 80rem) 38vw, (min-width: 60rem) 32vw, 92vw" loading="eager" fetchpriority="high" />
     </Aygit>
     <Aygit tur="telefon" kaydir={false} class="uclu__telefon as-gorsel--yumusat">
-      <Picture src={telefon} alt="" formats={[...bicim]} fallbackFormat="webp" widths={[240, 360, 540, 720]} sizes="(min-width: 96rem) 16vw, (min-width: 64rem) 13vw, 34vw" loading="eager" />
+      <Picture src={telefon} alt={pdf.alt} formats={[...bicim]} fallbackFormat="webp" widths={[240, 360, 540, 720]} sizes="(min-width: 96rem) 18vw, (min-width: 60rem) 15vw, 60vw" loading="eager" />
     </Aygit>
   </div>
-  <span class="uclu__soz">{t.altyazi} <span class="uclu__git">{t.baglanti}</span></span>
-</a>
+  <p class="uclu__soz">{ana.gorsel}</p>
+  <Buyut {...buyuk} ad={ekran.ad} buyut="Tamamını gör" gercekBoy="Büyüt" kaydirSozu={yanCevir} />
+</div>
+
+<script>
+  import { pencereyiKur } from "../../components/cizelge/ic/pencere";
+
+  pencereyiKur();
+</script>
 
 <style>
-  .uclu {
-    display: grid;
-    gap: var(--as-bosluk-4);
-    color: var(--as-metin);
-    text-decoration: none;
-  }
-
-  .uclu:visited,
-  .uclu:hover {
-    color: var(--as-metin);
-  }
-
-  .uclu__git {
-    color: var(--as-vurgu);
-    font-weight: 600;
-    text-decoration: underline;
-  }
-
-  /* Üst üste binen üç parça: ekran arkada, kâğıt sol altta, telefon sağ altta. */
   .uclu__sahne {
     display: grid;
-    grid-template-columns: repeat(20, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     align-items: end;
+    gap: var(--as-bosluk-4);
   }
 
-  .uclu__sahne :global(.as-aygit) {
+  .uclu__soz {
+    max-width: 40rem;
+    margin: 0;
+  }
+
+  .uclu :global(.as-aygit) {
     width: 100%;
     min-width: 0;
     max-width: 100%;
     margin: 0;
   }
 
-  /* Ekran sütunu doldurur; kâğıt sol altından, telefon sağ altından biner. */
-  .uclu__sahne :global(.uclu__ekran) {
-    grid-area: 1 / 1 / 2 / 21;
-    align-self: start;
-  }
-
-  .uclu__sahne :global(.uclu__kagit) {
-    z-index: 1;
-    grid-area: 2 / 1 / 3 / 15;
-    margin-top: -24%;
-  }
-
-  .uclu__sahne :global(.uclu__telefon) {
-    z-index: 2;
-    grid-area: 1 / 14 / 3 / 21;
-  }
-
-  .uclu__sahne :global(.as-aygit__ic) {
+  .uclu :global(.as-aygit__ic) {
     padding: 0;
   }
 
-  .uclu__sahne :global(.uclu__kagit .as-aygit__ic) {
-    padding: var(--as-bosluk-2);
-  }
-
-  .uclu__sahne :global(.uclu__telefon) {
-    --aygit-kalinlik: 0.375rem;
-    --aygit-kose: 1.5rem;
-  }
-
-  /* Telefon PDF'in başını gösterir. */
-  .uclu__sahne :global(.uclu__telefon .as-aygit__ic) {
-    min-height: 0;
-    max-height: none;
-    aspect-ratio: 9 / 17;
-    overflow: hidden;
-    padding: var(--as-bosluk-1);
-    border-radius: 1rem;
-  }
-
-  .uclu__sahne :global(.as-aygit__ayak) {
-    display: none;
-  }
-
-  .uclu__sahne :global(img) {
+  .uclu :global(img) {
     width: 100%;
     height: auto;
   }
 
-  /* Geniş ekranda üçlü yatayda açılır: yanındaki söz sütunundan çok uzamasın. */
-  @media (min-width: 96rem) {
-    .uclu__sahne :global(.uclu__ekran) {
-      grid-area: 1 / 1 / 2 / 16;
-    }
+  .uclu :global(.uclu__telefon) {
+    --aygit-kalinlik: 0.375rem;
+    --aygit-kose: 1.5rem;
+  }
 
-    .uclu__sahne :global(.uclu__kagit) {
-      grid-area: 2 / 5 / 3 / 16;
-      margin-top: -34%;
-    }
+  /* PDF'in ilk dört günü: görüntü cumartesiyle pazar arasındaki boşlukta biter. */
+  .uclu :global(.uclu__telefon .as-aygit__ic) {
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 720 / 1312;
+    overflow: hidden;
+    border-radius: 1rem;
+  }
 
-    .uclu__sahne :global(.uclu__telefon) {
-      grid-area: 1 / 15 / 3 / 21;
+  @media (max-width: 43.99rem) {
+    .uclu :global(.uclu__telefon) {
+      width: 15rem;
+      justify-self: center;
+    }
+  }
+
+  @media (min-width: 44rem) {
+    .uclu__sahne {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
     }
   }
 </style>

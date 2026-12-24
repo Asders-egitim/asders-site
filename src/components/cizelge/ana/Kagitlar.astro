@@ -5,7 +5,6 @@
 import { ceviri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
 import EkranGoruntusu from "../EkranGoruntusu.astro";
-import DarAc from "./DarAc.astro";
 
 interface Props {
   dil: Dil;
@@ -19,10 +18,10 @@ const tekliler = [
 ] as const;
 ---
 <section class="as-bolum ana-bolum">
-  <div class="as-sayfa as-yigin as-yigin--genis ana-kagit-kap">
-    <div class="ana-yanyana">
+  <div class="as-sayfa ana-kap">
+    <div>
       <h2>{k.baslik}</h2>
-      <p>{k.metin}</p>
+      <p>{k.metin} <a href={`/${dil}/cizelge/ozellikler/#yazdir`}>{k.baglanti}</a></p>
     </div>
     <div class="ana-kagitlar">
       {
@@ -44,11 +43,6 @@ const tekliler = [
           <EkranGoruntusu dil={dil} ad="kagit-telefon" altyazisiz />
         </div>
       </div>
-    </div>
-    <div class="ana-olcu as-yigin" data-dar-kap>
-      <p>{k.olcu} <a href={`/${dil}/cizelge/ozellikler/#yazdir`}>{k.baglanti}</a></p>
-      <DarAc ad="basim" hedef="basim-olcusu" soz={k.basimGoster} />
-      <p class="ana-basim" id="basim-olcusu">{k.basim}</p>
     </div>
   </div>
 </section>

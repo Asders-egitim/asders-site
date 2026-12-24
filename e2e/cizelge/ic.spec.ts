@@ -14,6 +14,7 @@ const SAYFALAR = [
   "/tr/rehber/dershane-ders-programi-hazirlama/",
   "/tr/rehber/ogretmen-degisince-ders-programi/",
   "/tr/rehber/program-kagidi-nereye-asilir/",
+  "/tr/rehber/ogretmenden-gelemedigi-saatleri-isteme/",
 ];
 const surum = JSON.parse(readFileSync("src/veri/surum.json", "utf8")) as { surum: string };
 
@@ -511,6 +512,15 @@ test("Yardım: eş anlamlı sözler soruyu bulur", async ({ page }) => {
     ["yakınlaştırma", "gozum-zayif"],
     ["ipad", "tablet"],
     ["belediye", "halk-egitim"],
+    ["yanlış", "yanlis-bastim"],
+    ["sildim", "kayip-program"],
+    ["bozuldu", "yanlis-bastim"],
+    ["geri al", "yanlis-bastim"],
+    ["yarı zamanlı", "dil-kursu"],
+    ["internet yoksa", "internet"],
+    ["yazdıramıyorum", "yazdirma"],
+    ["nasıl taşırım", "elle-degistirme"],
+    ["mac bilgisayar", "mac"],
   ] as const) {
     await kutuya.fill(soz);
     await expect(kutu(page, kimlik), soz).toBeVisible();

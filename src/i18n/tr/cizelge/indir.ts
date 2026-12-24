@@ -2,7 +2,7 @@
 // "adim" sözleri yalnız yayımlanmış sürüm (ve indirme düğmesi) varken basılır.
 import { cizelge } from "../../../lib/site";
 import { siradakiSurum, yayinda } from "../../../veri/surum";
-import { gelecekEki, surumeGore } from "./surum-sozu";
+import { surumeGore } from "./surum-sozu";
 
 const uygulamaAlani = new URL(cizelge.uygulama).host;
 
@@ -16,7 +16,7 @@ export const indir = {
     "ASDers Çizelge’yi iki yoldan kullanırsınız. Kararsızsanız indirmeyin, tarayıcıda açın; isterseniz sonra kurarsınız.",
   surum: "Sürüm",
   bekliyor:
-    "Kurulum dosyaları henüz yayında değil; {surum} sürümüyle gelecek. O zamana kadar Çizelge’yi bilgisayarınızda, tarayıcıda açın.",
+    "Bilgisayara kurulan sürüm {surum} ile gelecek; bugün Çizelge’yi bilgisayarınızda, tarayıcıda açın. Bu sayfadaki kurulum bilgileri o sürüm içindir.",
   son: {
     baslik: "Şimdilik tarayıcıda açın",
     baslikYayinda: "Ya da önce tarayıcıda deneyin",
@@ -32,12 +32,12 @@ export const indir = {
       /** Telefon ve tablette: açılacağı yer bilgisayardır. */
       baslikDokunma: "Bilgisayarınızda, kurmadan açın",
       ilkKez: "İlk kez mi? Adım adım başlayın",
-      metin: "Önerdiğimiz yol budur. Kurulum ve hesap istemez.",
+      metin: "Önerdiğimiz yol budur. Hesap istemez.",
     },
     kurulum: {
       baslik: "Bilgisayarınıza kurun",
-      metin: `Bilgisayara kurulu Çizelge${gelecekEki} internet olmadan açılır ve yedeği kendiliğinden bir klasöre yazar.${surumeGore(" Yedeği unutmaktan çekiniyorsanız bunu seçin.", "")}`,
-      bekliyor: "Windows kurulumu ({surum} ile gelecek)",
+      metin: `Bilgisayara kurulu Çizelge internet olmadan açılır ve yedeği kendiliğinden bir klasöre yazar.${surumeGore(" Yedeği unutmaktan çekiniyorsanız bunu seçin.", "")}`,
+      bekliyor: "Windows kurulumu nasıl olacak?",
     },
   },
   atla: {
@@ -53,7 +53,7 @@ export const indir = {
   hangisi: {
     baslik: "Tarayıcıda mı açmalı, Windows’a mı kurmalı?",
     giris: "Tarayıcı, internete girdiğiniz uygulamadır: Chrome ya da Edge gibi.",
-    sutunlar: ["Tarayıcıda", `Bilgisayara kurulu${gelecekEki}`],
+    sutunlar: ["Tarayıcıda", `Bilgisayara kurulu`],
     satirlar: [
       ["Kurulum", "Yok", "Dosya iner, kurarsınız"],
       ["İnternet", "İlk açılışta gerekir, sonra gerekmez", "Çalışırken gerekmez"],
@@ -76,7 +76,7 @@ export const indir = {
   kapali: {
     baslik: "Kurulum dosyaları geldiğinde",
     giris:
-      "Windows kurulumu, kurmadan çalışan dosyalar ve Linux dosyası {surum} sürümüyle gelecek. Nasıl olacağını şimdiden okumak isterseniz açın.",
+      "Windows kurulumunun, kurmadan çalışan dosyaların ve Linux dosyasının nasıl olacağını şimdiden okuyabilirsiniz.",
   },
   windows: {
     baslik: "Windows bilgisayara kurma",
@@ -131,10 +131,7 @@ export const indir = {
   },
   linux: {
     baslik: "Linux kullanıyorsanız",
-    metin: surumeGore(
-      "Linux’ta Çizelge kurulmadan, tek bir dosyayla çalışır.",
-      `Linux’ta Çizelge kurulmadan, tek bir dosyayla çalışacak${gelecekEki}.`,
-    ),
+    metin: "Linux’ta Çizelge kurulmadan, tek bir dosyayla çalışır.",
     adim: "Dosyayı indirin, dosyanın özelliklerinden çalışmasına izin verin, sonra çift tıklayın.",
     ayrintiBaslik: "Teknik bilgi",
     ayrinti:
@@ -144,7 +141,7 @@ export const indir = {
     baslik: "Bilgisayarım yeter mi?",
     maddeler: [
       "Tarayıcıda: güncel bir Chrome ya da Edge. Firefox’ta da açılır, ama yedek klasörü seçilemez.",
-      `Bilgisayara kurulu Çizelge’de${gelecekEki}: Windows ölçeği %100 iken ekran çözünürlüğü (ekrandaki nokta sayısı) en az 1024 × 640 olmalı.`,
+      `Bilgisayara kurulu Çizelge’de: Windows ölçeği %100 iken ekran çözünürlüğü (ekrandaki nokta sayısı) en az 1024 × 640 olmalı.`,
       "Hangi eski Windows sürümlerinde çalıştığını henüz söyleyemiyoruz. Bilgisayarınız eskiyse önce tarayıcıda açın; orada çalışıyorsa kurmanız gerekmez.",
     ],
   },
@@ -158,7 +155,7 @@ export const indir = {
         "“Başka bilgisayara götür…” ile dosyaya kaydedersiniz. Chrome ve Edge’de ayrıca “Programlarım…” ekranında “Yerini değiştir…”, sonra “Klasör seç…” deyin: bütün programlar oraya yazılır, son 10 günün yedeği durur. Tarayıcı izni yeniden sorarsa “İzin ver”e basın; basmazsanız klasöre yazılmaz",
       ],
       [
-        `Bilgisayara kurulu${gelecekEki}`,
+        `Bilgisayara kurulu`,
         "Bilgisayardaki kullanıcı hesabınızda",
         "“Belgeler” klasöründeki “Ders Programı” klasörüne kendiliğinden yazılır",
       ],
@@ -174,7 +171,7 @@ export const indir = {
     baslik: "Yeni sürüm nasıl gelir?",
     maddeler: [
       "Tarayıcıda “Yeni sürüm hazır” yazınca “Yenile”ye basın; açık duran sayfa kendiliğinden yenilenmez.",
-      `Bilgisayara kurulu Çizelge’de ve Linux dosyasında${gelecekEki} “Ayarlar” menüsünden “Hakkında”yı açıp “Güncellemeleri denetle” düğmesine basın. Yeni sürüm varsa “Yeni sürümü indir”, sonra “Şimdi kur” ya da “Şimdi yeniden başlat” düğmesine basın.`,
+      `Bilgisayara kurulu Çizelge’de ve Linux dosyasında “Ayarlar” menüsünden “Hakkında”yı açıp “Güncellemeleri denetle” düğmesine basın. Yeni sürüm varsa “Yeni sürümü indir”, sonra “Şimdi kur” ya da “Şimdi yeniden başlat” düğmesine basın.`,
     ],
     tekDosya: "“Mozaik.html” dosyasını kullanıyorsanız yenisini bu sayfadan indirirsiniz.",
     tekDosyaBekliyor: "“Mozaik.html” dosyasının yeni sürümü de bu sayfada yayımlanacak.",
@@ -187,16 +184,16 @@ export const indir = {
     giris:
       "Kurulumdan önce sorulan teknik bilgiler. Kendi bilgisayarınıza kuruyorsanız okumanız gerekmez.",
     ac: "Teknik bilgileri gösterin",
-    imza: `İmza: Windows dosyaları${gelecekEki} imzasızdır, SmartScreen uyarı verir.`,
+    imza: `İmza: Windows dosyaları imzasızdır, SmartScreen uyarı verir.`,
     ozet: "{ad}, SHA-256: {sha256}. PowerShell’de `Get-FileHash` ile karşılaştırabilirsiniz.",
     maddeler: [
-      `Kurulum${gelecekEki}: yalnız o Windows kullanıcısı için kurulur, yönetici hakkı istemez.`,
-      `Veri${gelecekEki}: çalışma kaydı \`%LOCALAPPDATA%\\com.dersprogrami.arac\` altında, yedek “Belgeler” klasöründeki “Ders Programı” klasöründedir. Yedek .json dosyasıdır ve içinde öğretmenlerin adları ve telefon numaraları bulunabilir; paylaşılan klasöre koyarken buna göre davranın.`,
-      `Kaldırma${gelecekEki}: Çizelge kaldırılınca çalışma kaydı ve yedekler yerinde kalır. Silmek isterseniz bu iki klasörü elle silersiniz.`,
-      `Ağ, bilgisayara kurulu Çizelge (Windows)${gelecekEki}: yalnız “Güncellemeleri denetle”ye basılınca github.com’a bağlanır, indirme githubusercontent.com’a yönlenir. Bilgisayarda Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir. WhatsApp ve e-posta düğmeleri ilgili programı ya da siteyi açar. Lisans internetsiz doğrulanır.`,
+      `Kurulum: yalnız o Windows kullanıcısı için kurulur, yönetici hakkı istemez.`,
+      `Veri: çalışma kaydı \`%LOCALAPPDATA%\\com.dersprogrami.arac\` altında, yedek “Belgeler” klasöründeki “Ders Programı” klasöründedir. Yedek .json dosyasıdır ve içinde öğretmenlerin adları ve telefon numaraları bulunabilir; paylaşılan klasöre koyarken buna göre davranın.`,
+      `Kaldırma: Çizelge kaldırılınca çalışma kaydı ve yedekler yerinde kalır. Silmek isterseniz bu iki klasörü elle silersiniz.`,
+      `Ağ, bilgisayara kurulu Çizelge (Windows): yalnız “Güncellemeleri denetle”ye basılınca github.com’a bağlanır, indirme githubusercontent.com’a yönlenir. Bilgisayarda Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir. WhatsApp ve e-posta düğmeleri ilgili programı ya da siteyi açar. Lisans internetsiz doğrulanır.`,
       `Ağ, tarayıcıda açılan sürüm: \`${uygulamaAlani}\` adresinden açılır ve yeni sürüm var mı diye aynı adrese bakar. Ders programınız bize gönderilmez.`,
-      `Ağ, “Mozaik.html” dosyası${gelecekEki}: kendiliğinden hiçbir adrese bağlanmaz.`,
-      `Linux dosyası (AppImage)${gelecekEki}: yedek “Belgeler” klasöründeki “Ders Programı” klasörüne yazılır. Güncelleme “Güncellemeleri denetle” ile yapılır, ağa o zaman bağlanır. Kaldırmak için indirdiğiniz dosyayı silersiniz; yedek klasörü yerinde kalır.`,
+      `Ağ, “Mozaik.html” dosyası: kendiliğinden hiçbir adrese bağlanmaz.`,
+      `Linux dosyası (AppImage): yedek “Belgeler” klasöründeki “Ders Programı” klasörüne yazılır. Güncelleme “Güncellemeleri denetle” ile yapılır, ağa o zaman bağlanır. Kaldırmak için indirdiğiniz dosyayı silersiniz; yedek klasörü yerinde kalır.`,
       "Ortak çalışma: sunucu, kullanıcı hesabı ve yetki yoktur. İki bilgisayar aynı klasöre yazarsa Çizelge çakışmayı fark eder, iki hâli de saklar ve hangisiyle devam edeceğinizi sorar.",
     ],
   },

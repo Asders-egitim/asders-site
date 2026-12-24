@@ -1,6 +1,6 @@
 ---
-// Ana sayfanın ilk ekranı: solda söz ve düğmeler, sağda ürünün kendisi. Ürün açıkken gerçek ekran
-// görüntülerinden aygıt üçlüsü (src/urun/ekler/AnaUclu.astro); kapalıyken ekran çerçevesinde örnek hafta.
+// Ana sayfanın ilk ekranı: solda başlık, giriş, iki düğme ve kimin yaptığı; sağda ürünün kendisi. Ürün açıkken
+// gerçek ekran ve telefon görüntüsü (src/urun/ekler/AnaUclu.astro); kapalıyken ekran çerçevesinde örnek hafta.
 import AnaUclu from "virtual:urun/ana-uclu";
 import Aygit from "@asders/tarz/astro/Aygit.astro";
 import { ceviri } from "../../i18n";
@@ -34,7 +34,7 @@ const iletisim = `/${dil}/iletisim/`;
           </Fragment>
         )}
       </div>
-      <p class="ilk__kapsam as-hat">{cizelge.kapsam}</p>
+      <p class="ilk__kim">{t.kim}</p>
     </div>
     {cizelgeAcik ? (
       <AnaUclu dil={dil} />
@@ -51,7 +51,7 @@ const iletisim = `/${dil}/iletisim/`;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: var(--as-bosluk-7);
+    gap: var(--as-bosluk-6);
   }
 
   .ilk__soz {
@@ -60,14 +60,12 @@ const iletisim = `/${dil}/iletisim/`;
     container-type: inline-size;
   }
 
-  /* Başlık sütununa ve kısa ekrana (yakınlaştırma) göre küçülür; en çok 68 px. */
+  /* Başlık sütununa göre küçülür; en çok 52 px ve en çok üç satır. */
   h1 {
-    max-width: 24ch;
-    font-size: clamp(2.125rem, min(1rem + 5.6vw, 9vh, 13.3cqi), 4.25rem);
+    font-size: clamp(2rem, min(1rem + 5.6vw, 9vh, 10.8cqi), var(--as-boy-7));
   }
 
-  .as-giris,
-  .ilk__kapsam {
+  .as-giris {
     max-width: 40rem;
   }
 
@@ -76,25 +74,26 @@ const iletisim = `/${dil}/iletisim/`;
     margin: 0;
   }
 
-  /* Görüntü sütunu söz sütunu kadardır: ekran 480, kâğıt 320, telefon 150 pikselin altına inmez. */
   @media (min-width: 60rem) {
     .ilk__ic {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
 
-  /* Geniş ekranda söz sütunu büyür: yazı da sütunla büyür (yanındaki görüntüyle dengeli). */
-  @media (min-width: 96rem) {
+  /* Geniş ekranda görüntü sütunu büyür: ekran kendi ölçüsüne (578 px) yaklaşır, yazısı okunur. */
+  @media (min-width: 80rem) {
     .ilk__ic {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--as-bosluk-7);
     }
+  }
 
+  @media (min-width: 96rem) {
     .ilk__soz {
       --as-yigin-boslugu: var(--as-bosluk-6);
     }
 
-    .as-giris,
-    .ilk__kapsam {
+    .as-giris {
       font-size: var(--as-boy-5);
       line-height: var(--as-satir-siki);
     }
