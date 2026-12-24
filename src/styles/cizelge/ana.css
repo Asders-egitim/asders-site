@@ -122,7 +122,7 @@ body:has(.ana-ilk) .as-ustbilgi__eylem {
   }
 
   .ana-ilk :is(.as-giris, [data-guven]) {
-    max-width: none;
+    max-width: 40rem;
     margin: 0;
     font-size: var(--as-boy-3);
     line-height: 1.3;

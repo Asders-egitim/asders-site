@@ -30,7 +30,7 @@
 }
 
 .sahne-davet {
-  max-width: none;
+  max-width: 40rem;
   margin: 0;
   font-weight: 600;
   line-height: var(--as-satir-siki);
@@ -164,7 +164,6 @@
 
   .sahne-notlar .sahne-kisalt {
     order: -1;
-    max-width: none;
   }
 
   /* Telefon ızgaranın hemen altında, sözü ve kurallar yanında. */
