@@ -125,7 +125,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "PDF",
-        "“PDF kaydet” tek kişinin, “Hepsinin PDF’ini kaydet” herkesin PDF dosyasını (telefonda da açılan belge) hazırlar. Resim dosyası (PNG, JPG) çıkmaz.",
+        "“PDF kaydet” tek kişinin, “Hepsinin PDF’sini kaydet” herkesin PDF dosyasını (telefonda da açılan belge) hazırlar. Resim dosyası (PNG, JPG) çıkmaz.",
       ],
       [
         "WhatsApp grubu",
