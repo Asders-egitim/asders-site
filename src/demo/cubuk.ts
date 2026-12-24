@@ -46,6 +46,8 @@ export function bildir(sahne: Sahne, metin: string, { geri }: { readonly geri: b
   yaz(parca(sahne, "bildirim-metni"), metin);
   parca(sahne, "bildirim-geri").hidden = !geri;
   kutu.hidden = false;
+  // Dar çerçevede kutu havuzdan aşağı taşar: "Geri al" ekranın altında kalmasın (görünüyorsa sayfa oynamaz).
+  kutu.scrollIntoView({ block: "nearest" });
 }
 
 export function bildirimiKapat(sahne: Sahne): void {

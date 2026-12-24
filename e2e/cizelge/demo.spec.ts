@@ -435,6 +435,11 @@ test.describe("dokunma", () => {
     await expect(kart(goz(page, "A", SALI, 0))).toHaveText("Kaya Trk");
     await goz(page, "A", SALI, 4).tap();
     await expect(kart(goz(page, "A", SALI, 0))).toHaveText("Koç Kim");
+    // Bildirim alçak havuzun altına taşar: "Geri al" yine ekranda, ızgarayı da örtmez.
+    await expect(parca(page, "bildirim-geri")).toBeInViewport({ ratio: 1 });
+    const ust = async (ad: string) => (await parca(page, ad).boundingBox()) ?? { y: 0, height: 0 };
+    const [izgara, kutu] = [await ust("izgaralar"), await ust("bildirim")];
+    expect(kutu.y).toBeGreaterThanOrEqual(izgara.y + izgara.height);
     await parca(page, "bildirim-geri").tap();
     await expect(kart(goz(page, "A", SALI, 0))).toHaveText("Kaya Trk");
   });
