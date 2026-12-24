@@ -84,7 +84,7 @@ export const ana = {
       {
         baslik: "Listenizi yazın ya da Excel’den alın",
         metin:
-          "İlk açılışta Çizelge günleri, saatleri, öğretmenleri, sınıfları ve dersleri sırayla sorar. Listeniz Excel’deyse dosyadan alırsınız; kurallar ve dizilmiş hafta alınmaz.",
+          "İlk açılışta Çizelge bilgilerinizi sırayla sorar. Listeniz Excel’deyse dosyadan alırsınız; kurallar ve dizilmiş hafta alınmaz.",
       },
       {
         baslik: "Programı dizdirin",
@@ -117,8 +117,7 @@ export const ana = {
   },
   kagit: {
     baslik: "Panoya, sınıfa ve öğretmene ayrı kâğıt",
-    metin:
-      "Aynı haftadan üçü de çıkar. Çizelge PDF’yi kaydedip WhatsApp’ı ya da e-postayı açar; dosyayı ekleyip siz gönderirsiniz.",
+    metin: "Aynı haftadan üçü de çıkar. PDF’yi WhatsApp ya da e-postaya ekleyip siz gönderirsiniz.",
     /** Üç çıktı; `kime`: kâğıdın kime gittiği, tek cümle. */
     ciktilar: {
       carsaf: {
@@ -138,14 +137,13 @@ export const ana = {
   },
   yapmaz: {
     baslik: "Çizelge neyi yapmaz",
-    giris:
-      "Çizelge haftalık sabit sınıf derslerini dizer; her grubunuz Çizelge’de bir sınıftır. Ders günlerini siz seçersiniz; her günün ders saatleri ayrı olabilir.",
+    giris: "Çizelge haftalık sabit sınıf derslerini dizer; her grubunuz Çizelge’de bir sınıftır.",
     uygunDegilBaslik: "Bunlar gerekiyorsa size uygun değildir",
     uygunDegil,
     yapmazBaslik: "Bunları yapmaz",
     goster: "Yapmadığı öbür işler",
     liste: yapmaz,
-    uyarBaglanti: "Kurum türünüze göre yanıtlar: Çizelge kurumuma uyar mı?",
+    uyarBaglanti: "Çizelge kurumuma uyar mı?",
   },
   sss: {
     baslik: "En çok sorulanlar",

@@ -4,7 +4,7 @@
 
 /* Okuma ölçüsü: satır 80 harfi geçmez. */
 .ana-bolum :is(p, li, dd) {
-  max-width: 40rem;
+  max-width: 36rem;
 }
 
 /* Bölümün dikey dizilişi: başlık, giriş, ızgara. */
@@ -37,6 +37,10 @@
   .ana-izgara {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+.ana-once .as-dugme {
+  justify-self: start;
 }
 
 /* Telefonda adım numarası başlığın yanında durur: üç adım kısalır. */

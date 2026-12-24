@@ -6,7 +6,7 @@
   background: var(--as-kagit);
 }
 
-.ozet-kurum a {
+.ozet-kurum li a {
   font-weight: 600;
 }
 
@@ -35,7 +35,7 @@
 }
 
 .ozet :is(p, li) {
-  max-width: 40rem;
+  max-width: 36rem;
   margin: 0;
 }
 
@@ -93,6 +93,7 @@
   /* Başlık ilk sütunda, yanıtlar öbür ikisinde: kenarlar kutularınkiyle aynıdır. */
   .ozet-kurum {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
     column-gap: var(--as-bosluk-5);
   }
 

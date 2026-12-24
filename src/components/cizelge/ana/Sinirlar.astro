@@ -17,8 +17,7 @@ const { yapmaz } = ceviri(dil).cizelge.ana;
   <div class="as-sayfa ana-kap" data-dar-kap>
     <div>
       <h2 id="neyi-yapmaz">{yapmaz.baslik}</h2>
-      <p>{yapmaz.giris}</p>
-      <p><a class="as-baglanti--tek" href={`/${dil}/cizelge/yardim/#uyar-mi`}>{yapmaz.uyarBaglanti}</a></p>
+      <p>{yapmaz.giris} <a href={`/${dil}/cizelge/yardim/#uyar-mi`}>{yapmaz.uyarBaglanti}</a></p>
     </div>
     <div class="ana-izgara ana-sinirlar">
       <div class="as-hat">

@@ -95,7 +95,9 @@ test.describe("geniş ekran", () => {
       const kusurlar = await page.locator("main > section, .ozet").evaluateAll((bolumler) =>
         bolumler.flatMap((b) => {
           const yazilar = [...b.querySelectorAll("h2, h3, p, li, summary, a.as-dugme")].filter(
-            (e) => e.getClientRects().length > 0 && !e.closest(".as-gorunmez, .cz, dialog, .sahne"),
+            (e) =>
+              e.getClientRects().length > 0 &&
+              !e.closest(".as-gorunmez, .cz, dialog, .sahne, details:not([open]) > :not(summary)"),
           );
           return [...b.querySelectorAll("h2, h3")]
             .filter((h) => yazilar.includes(h))
@@ -136,7 +138,7 @@ test.describe("geniş ekran", () => {
       for (const secici of [
         ".ozet-kurum li",
         ".ana-adimlar .as-adimlar > li",
-        ".ana-once > *",
+        ".ana-once > p",
         ".ana-gun > *",
         ".ana-cikti",
         ".ana-sinirlar > *",
