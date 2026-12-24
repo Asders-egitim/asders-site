@@ -70,9 +70,9 @@ function bosSozu({ ogretmen }: Ders, neden: BosNeden | null): string {
   }
 }
 
-/** Satırdaki sarı işaretler ne demek: "HK, ⇄: yer değişir, sorar". */
+/** Satırdaki sarı işaretler ne demek: "HK, ⇄: yer değişir". */
 const isaretEki = (harfler: readonly string[]): string =>
-  harfler.length > 0 ? ` · ${harfler.slice(0, 2).join(", ")}: yer değişir, sorar` : "";
+  harfler.length > 0 ? ` · ${harfler.slice(0, 2).join(", ")}: yer değişir` : "";
 
 /** En çok üç saat adıyla: "Çar 3, Per 5, Per 6…". */
 const saatListesi = (yerler: readonly Yer[]): string =>

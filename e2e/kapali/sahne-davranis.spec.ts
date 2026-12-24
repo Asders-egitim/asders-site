@@ -57,7 +57,7 @@ test("bas, yeşil saate bas: üç cihaz birden değişir, geri alınca üçü de
   const [tablet, telefon] = [kucuk(page, "tablet"), kucuk(page, "telefon")];
   await goz(page, "A", SALI, 2).click();
   await expect(cubuk(page)).toHaveText(
-    /^Yeşil saate basın: Sal 5, Sal 6, Çar 5… · EA, \S+: yer değişir, sorar$/,
+    /^Yeşil saate basın: Sal 5, Sal 6, Çar 5… · EA, \S+: yer değişir$/,
   );
   await expect(goz(page, "A", CARSAMBA, 4)).toHaveAttribute("data-isaret", "olur");
   await expect(sahne(page).locator('td[data-sinif="B"][data-isaret]')).toHaveCount(0);
@@ -444,9 +444,7 @@ for (const [width, height] of [
       await ac(page);
       await expect(parca(page, "aralik")).toHaveText("Sal");
       await goz(page, "A", SALI, 0).tap();
-      await expect(cubuk(page)).toHaveText(
-        "Yeşil saate dokunun: Sal 5, Sal 6 · HK: yer değişir, sorar",
-      );
+      await expect(cubuk(page)).toHaveText("Yeşil saate dokunun: Sal 5, Sal 6 · HK: yer değişir");
       const hafta = sahne(page).locator(".cz [data-hafta]");
       await expect(hafta.locator("[data-ad]")).toHaveText("Elif Avcı");
       for (let i = 0; i < 3; i++) await parca(page, "sonraki").tap();
