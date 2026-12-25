@@ -35,7 +35,7 @@ export const cerceve: Cerceve = {
     tarayicidaAc: "Open in browser",
     windowsIndir: "Download for Windows",
     linuxIndir: "Download for Linux",
-    bizeYazin: "Write to us",
+    bizeYazin: "Get in touch",
     acilir: "Nothing to install: it opens in a browser such as Chrome.",
     dokunmatik: "Çizelge is made for a computer screen.",
   },

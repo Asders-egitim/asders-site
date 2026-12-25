@@ -16,13 +16,13 @@ export const ana: Sozler["ana"] = {
     baslik: "Produkte",
     /** Şeridin düğmeleri: telefonda yan yana sığan kısa adlar. */
     kisa: ["Tafel", "Aufgaben"],
-    soz: "Den Stundenplan erstellt Çizelge.",
-    metin: "Nach Ihren Regeln, und von Hand änderbar.",
+    soz: "Çizelge erstellt den Stundenplan.",
+    metin: "Nach Ihren Regeln und jederzeit von Hand änderbar.",
     /** Ürün yayımlanana kadar, eylemin yanında; sayfada bir kez. */
     kapali: "Noch nicht veröffentlicht.",
     dugmeTani: "Çizelge kennenlernen",
     /** İletişim'e konusu seçili gider. */
-    dugmeHaber: "Info zum Start",
+    dugmeHaber: "Start-Info erhalten",
     durum: "In Entwicklung",
     /** Adından başka bilgi yok: açıklama, tarih ve bağlantı yazılmaz. */
     hazirlanan: ["App für digitale Tafeln", "Aufgaben-Werkstatt"],
@@ -42,7 +42,7 @@ export const ana: Sozler["ana"] = {
   cihazlar: {
     ad: "Live-Beispiel von Çizelge",
     secici: "Gerät wählen",
-    adlar: { ekran: "Computer", tablet: "Tablet", telefon: "Telefon" },
+    adlar: { ekran: "Computer", tablet: "Tablet", telefon: "Smartphone" },
     dene: "Live ausprobieren",
     aciliyor: "Wird geöffnet…",
     olmadi: "Gerade nicht erreichbar. Bitte noch einmal versuchen.",
@@ -53,16 +53,17 @@ export const ana: Sozler["ana"] = {
     baslik: "Worauf wir achten",
     liste: [
       {
-        baslik: "Es soll einfach sein",
-        metin: "Das Schwierige läuft im Hintergrund; Sie klicken auf einen Knopf.",
+        baslik: "Einfach zu bedienen",
+        metin: "Das Schwierige läuft im Hintergrund. Ihnen genügt ein Klick.",
       },
-      { baslik: "Es soll Gründe nennen", metin: "Geht etwas nicht, schreibt das Programm, warum." },
+      { baslik: "Es sagt Ihnen, warum", metin: "Geht etwas nicht, zeigt das Programm den Grund." },
       {
-        baslik: "Ihre Daten bleiben bei Ihnen",
-        metin: "Was Sie in Çizelge eingeben, bleibt auf Ihrem Computer und kommt nicht zu uns.",
+        baslik: "Einfach rückgängig",
+        metin: "Ein Schritt gefällt Ihnen nicht? Machen Sie ihn rückgängig.",
       },
     ],
     diz: { ilk: "Erstellen", sonra: "Noch einmal" },
+    geri: { tasi: "Stunde verschieben", geri: "Rückgängig" },
     neden: {
       soru: "Wohin passt die Stunde von Ayşe Uçar?",
       yerler: [
@@ -91,7 +92,7 @@ export const ana: Sozler["ana"] = {
     liste: [
       {
         soru: "Für wen entwickelt ASDers Software?",
-        yanit: "Für Schulen, Kurse und Nachhilfeinstitute.",
+        yanit: "Für Schulen, Kursanbieter und Nachhilfeinstitute.",
       },
       {
         soru: "Welche Produkte gibt es?",

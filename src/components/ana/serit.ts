@@ -1,5 +1,5 @@
 // Ürün şeridinin betiği (UrunSeridi.astro, ADR 0020). Süreyi CSS tutar: etkin adın altındaki çizgi dolar, dolunca sıradaki
-// ürüne geçilir. Fare ya da klavye odağı şeritteyken, şerit ekranda değilken ve "durdur"a basılınca çizgi durur.
+// ürüne geçilir. Fare ya da klavye odağı şeritteyken, ürün adları ekranda değilken ve "durdur"a basılınca çizgi durur.
 // Azaltılmış harekette çizgi hiç dolmaz (styles/serit.css), şerit kendiliğinden kaymaz.
 import EmblaCarousel, { type EmblaCarouselType } from "embla-carousel";
 
@@ -39,9 +39,12 @@ function bekletenler(serit: HTMLElement, beklet: (neden: string, var_: boolean) 
   );
   serit.addEventListener("focusout", () => beklet("odak", false));
   beklet("uzak", true);
-  new IntersectionObserver(([g]) => beklet("uzak", !g?.isIntersecting), {
-    threshold: 0.35,
-  }).observe(serit);
+  // Adlar görünmüyorsa kaymaz: aşağıda uygulamaya bakanın önünden ürün gitmez.
+  const adlar = serit.querySelector("[data-serit-dugmeler]");
+  if (!adlar) return;
+  new IntersectionObserver(([g]) => beklet("uzak", (g?.intersectionRatio ?? 0) < 0.9), {
+    threshold: [0, 0.9, 1],
+  }).observe(adlar);
 }
 
 /** Görünmeyen slaytlara klavye ve okuyucu girmez; etkin ad işaretlenir. */

@@ -81,7 +81,7 @@ describe.each(["en", "de"] as const)("%s sözleri", (dil) => {
         /Turkish, English, German, Spanish and French|Türkisch, Englisch, Deutsch, Spanisch und Französisch/g,
         "",
       );
-    expect(ceviri(dil).ana.urunler.kapali).toMatch(/not released yet|noch nicht veröffentlicht/i);
+    expect(ceviri(dil).ana.urunler.kapali).toMatch(/not available yet|noch nicht veröffentlicht/i);
     expect(metin).not.toMatch(/in (English|German|Turkish)\b|auf (Deutsch|Englisch|Türkisch)\b/i);
     expect(metin).not.toMatch(/\b(UK|British|German|Germany)\b|Deutschland|Bundesland|deutsche/);
   });

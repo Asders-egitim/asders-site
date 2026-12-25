@@ -126,7 +126,7 @@ const FORM = {
     tamam: "Vielen Dank, Ihre Nachricht ist angekommen.",
     ozet: "Leere oder falsch ausgefüllte Felder: 3.",
     uyari: "Die Bot-Prüfung konnte nicht geladen werden",
-    eylem: "Info zum Start",
+    eylem: "Start-Info erhalten",
   },
 } as const;
 

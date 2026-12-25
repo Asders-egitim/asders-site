@@ -59,7 +59,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Rückgängig machen",
-        "„Rückgängig“ und „Wiederholen“ stehen immer oben auf dem Bildschirm. Solange Çizelge offen ist, merkt es sich die letzten 30 Schritte.",
+        "„Rückgängig“ und „Wiederholen“ stehen immer oben auf dem Bildschirm. Solange Çizelge offen ist, merkt es sich die letzten 30 Schritte desselben Tages.",
       ],
     ],
   },

@@ -1,0 +1,68 @@
+---
+// İndirme yeri: Windows, Linux ve tarayıcı. Düğme, dosyası yayımlanmış satırda çıkar (veri/surum.json); çıkana kadar
+// durum başlığın altında bir kez yazar. Ürün kapalıyken uygulamanın adresi de yazılmaz, tek eylem açılış haberidir.
+// Ziyaretçinin bilgisayarına uyan kart işaretlenir (telefonda hiçbiri).
+import { ceviri, urunSozleri } from "../../../i18n";
+import { adres } from "../../../lib/adres";
+import { type Dil, urunAcik } from "../../../lib/site";
+import { dosya, yayinda } from "../../../veri/surum";
+import IndirmeSatiri from "../IndirmeSatiri.astro";
+import TarayicidaAc from "./TarayicidaAc.astro";
+import "../../../styles/cizelge/indir-yeri.css";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const { ana, eylem } = urunSozleri(dil);
+const { urunler } = ceviri(dil).ana;
+const acik = urunAcik(dil);
+const dosyali = acik && yayinda();
+const { windows, linux, tarayici } = ana.indirme;
+---
+<section id="indir" class="as-bolum indir-yeri" tabindex="-1">
+  <div class="as-sayfa">
+    <div class="bolum-basi">
+      <h2>{ana.indirme.baslik}</h2>
+      <p>{dosyali ? ana.indirme.metin : ana.indirme.bekliyor}</p>
+    </div>
+    <ul>
+      <li data-sistem="windows">
+        <svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><rect x="4" y="4" width="56" height="32" rx="5" /><path d="M24 44h16M32 36v8M32 11v13m-6-6 6 6 6-6" /></svg>
+        <h3>{windows.baslik}</h3>
+        <p>{windows.metin}</p>
+        {dosyali && <IndirmeSatiri dil={dil} dosya={dosya("windows")} dugme={eylem.windowsIndir} />}
+        <p class="indir-yeri__sizin" hidden>{ana.indirme.sizin}</p>
+      </li>
+      <li data-sistem="linux">
+        <svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M4 4h22l10 10v30H4ZM26 4v10h10M20 18v14m-6-6 6 6 6-6" /></svg>
+        <h3>{linux.baslik}</h3>
+        <p>{linux.metin}</p>
+        {dosyali && <IndirmeSatiri dil={dil} dosya={dosya("linux")} dugme={eylem.linuxIndir} />}
+        <p class="indir-yeri__sizin" hidden>{ana.indirme.sizin}</p>
+      </li>
+      <li data-sistem="mac">
+        <svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><rect x="4" y="4" width="56" height="40" rx="5" /><path d="M4 15h56M11 9.5h.1M17 9.5h.1M26 30h12m-5-5 5 5-5 5" /></svg>
+        <h3>{tarayici.baslik}</h3>
+        <p>{tarayici.metin}</p>
+        {acik && <TarayicidaAc dil={dil} />}
+        <p class="indir-yeri__sizin" hidden>{ana.indirme.sizin}</p>
+      </li>
+    </ul>
+    <p class="indir-yeri__son">
+      {acik ? <a class="as-baglanti--tek" href={adres(dil, "cizelge/indir/")}>{ana.indirme.ayrinti}</a> : <a class="as-dugme as-dugme--buyuk" href={adres(dil, "iletisim/?konu=haber")}>{urunler.dugmeHaber}</a>}
+    </p>
+  </div>
+</section>
+
+<script>
+  import { sistem } from "../../../lib/sistem";
+
+  const sizin = document.querySelector<HTMLElement>(`#indir [data-sistem="${sistem(navigator.userAgent, navigator.maxTouchPoints)}"]`);
+  const not = sizin?.querySelector<HTMLElement>(".indir-yeri__sizin");
+  if (sizin && not) {
+    sizin.dataset.sizin = "";
+    not.hidden = false;
+  }
+</script>

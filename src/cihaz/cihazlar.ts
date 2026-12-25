@@ -112,7 +112,13 @@ class Cihaz {
   }
 
   #yaz(durum: "soz" | "bekle" | "olmadi"): void {
-    if (this.#davet) this.#davet.textContent = this.#davet.dataset[durum] ?? "";
+    if (!this.#davet) return;
+    const soz = this.#davet.dataset[durum] ?? "";
+    this.#davet.textContent = soz;
+    // Bekleme ve açılamama ekran okuyucuya da söylenir; düğmenin adı görünen sözle başlar.
+    const duyuru = this.sahne.querySelector("[data-cihaz-durum]");
+    if (duyuru) duyuru.textContent = durum === "soz" ? "" : soz;
+    this.#perde?.setAttribute("aria-label", `${soz}: ${this.#perde.dataset.cihazAdi ?? ""}`);
   }
 }
 

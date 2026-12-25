@@ -38,7 +38,7 @@ export const dizme: YardimBolumu = {
       kimlik: "yanlis-bastim",
       soru: "What if I press the wrong thing?",
       yanit: [
-        "Press “Undo”; while Çizelge stays open, it takes back the last 30 actions. A deleted timetable stays under “Deleted” for 30 days. “Look at earlier states…” takes you back to one of the last 7 days you worked on it.",
+        "Press “Undo”; while Çizelge stays open, it takes back the last 30 actions of the same day. A deleted timetable stays under “Deleted” for 30 days. “Look at earlier states…” takes you back to one of the last 7 days you worked on it.",
         "To practise without touching your own data, use “Look at an example school”.",
       ],
       baglanti: {
@@ -204,7 +204,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "fiyat",
       soru: "What does a licence cost?",
       yanit: [
-        "A licence is paid and lasts one year. For now we do not give the price on this site. Write to us from the Licence page; Alparslan Semiz will tell you the price and how to pay, and answer questions about invoices and documents. Writing to us does not commit you to anything.",
+        "A licence is paid and lasts one year. For now we do not give the price on this site. Get in touch from the Licence page; Alparslan Semiz will tell you the price and how to pay, and answer questions about invoices and documents. Writing to us does not commit you to anything.",
       ],
       baglanti: { ad: "Request a licence", yol: "cizelge/lisans/#yaz" },
       ara: "how much is a licence price cost pay payment buy fee pounds euros subscription",

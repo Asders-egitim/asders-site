@@ -1,4 +1,4 @@
-/* ASDers Çizelge sayfasının son bölümleri (components/cizelge/ana/Dahasi.astro): özellik kutuları ve yapmadıkları. */
+/* ASDers Çizelge sayfasının özellik kutuları (components/cizelge/ana/Dahasi.astro). */
 /* Eşikler kaba bakar: yazı büyütülünce kutular alt alta geçer. */
 .dahasi > .as-sayfa {
   container: dahasi / inline-size;
@@ -31,7 +31,7 @@
 .kutu h3 {
   margin: 0;
   font-family: var(--as-yazi-anlati);
-  font-size: clamp(2.25rem, 1.6rem + 2vw, 3.5rem);
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -63,6 +63,25 @@
   color: var(--yuz-murekkep);
 }
 
+.kisa {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kisa li {
+  max-width: none;
+  margin: 0;
+  padding: 0.5rem 1.125rem;
+  border-radius: 1.5rem;
+  background: var(--as-arac);
+  font-weight: 600;
+}
+
 @container dahasi (min-width: 38rem) {
   .kutular {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -92,51 +111,7 @@
     grid-column: span 3;
   }
 
-  .kutu:is([data-kutu="2"], [data-kutu="5"], [data-kutu="6"]) h3 {
-    font-size: 2.5rem;
-  }
-}
-
-/* ------------------------------------------------ neyi yapmaz */
-.yapmaz {
-  display: grid;
-  gap: 1.5rem 5rem;
-  margin-block-start: clamp(3.5rem, 6vw, 6rem);
-}
-
-.yapmaz p {
-  margin: 0.75rem 0 0;
-  color: var(--as-soluk);
-}
-
-.yapmaz ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.yapmaz li {
-  display: flex;
-  gap: 0.875rem;
-  max-width: 40rem;
-  margin: 0;
-  padding-block: 0.875rem;
-  border-block-end: 1px solid var(--as-cizgi);
-  font-size: 1.1875rem;
-}
-
-.yapmaz li::before {
-  content: "";
-  flex: none;
-  width: 0.875rem;
-  height: 3px;
-  margin-block-start: 0.8em;
-  border-radius: 3px;
-  background: var(--as-soluk);
-}
-
-@media (min-width: 60rem) {
-  .yapmaz {
-    grid-template-columns: 5fr 7fr;
+  .kutu:is([data-kutu="2"], [data-kutu="6"]) h3 {
+    font-size: 2.25rem;
   }
 }

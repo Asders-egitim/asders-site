@@ -13,14 +13,16 @@ interface Dugme {
 
 interface Props {
   dil: Dil;
+  /** Soruların çapası: dışarıdan verilmiş bağlantılar buraya iner. */
+  capa?: string;
   sorular: { baslik: string; liste?: readonly { soru: string; yanit: string }[] };
   cagri: { baslik: string; dugmeler: readonly Dugme[] };
 }
 
-const { dil, sorular, cagri } = Astro.props;
+const { dil, capa, sorular, cagri } = Astro.props;
 const href = (yol: string) => (yol.startsWith("https://") ? yol : adres(dil, yol));
 ---
-<section class="as-bolum sorular">
+<section class="as-bolum sorular" id={capa}>
   <div class="as-sayfa sorular__ic">
     <div>
       <h2>{sorular.baslik}</h2>

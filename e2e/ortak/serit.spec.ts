@@ -42,6 +42,18 @@ test.describe("hareketli", () => {
     }
   });
 
+  test("ürün adları ekrandan çıkınca kaymaz: uygulamaya bakanın önünden ürün gitmez", async ({
+    page,
+  }) => {
+    await ac(page);
+    await seride(page);
+    await expect.poll(() => kayar(page)).toBe(true);
+    await page.locator(".cihazlar__alan").evaluate((a) => {
+      window.scrollTo({ top: a.getBoundingClientRect().top + scrollY - 80, behavior: "instant" });
+    });
+    await expect.poll(() => kayar(page)).toBe(false);
+  });
+
   test("fare üstündeyken durur, gidince sürer; klavye odağı da durdurur", async ({ page }) => {
     await ac(page);
     await seride(page);

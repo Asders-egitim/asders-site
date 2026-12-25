@@ -1,5 +1,7 @@
 // İngilizce ürün ana sayfası; bölümler Türkçesiyle aynı (tr/cizelge/ana.ts).
+
 import type { UrunSozleri } from "../../tr/cizelge";
+import { denemeSozu } from "../iletisim";
 
 export const ana: UrunSozleri["ana"] = {
   seoBaslik: "Timetables for schools and centres",
@@ -12,7 +14,7 @@ export const ana: UrunSozleri["ana"] = {
     baslik: "Çizelge builds your class timetable.",
     metin:
       "Enter teachers, classes and rules. Çizelge builds the week, and you have the last word.",
-    nasil: "How does it work?",
+    indir: "Download",
     deneme: "7-day trial, then a paid licence.",
     gorselAdi: "Screenshot of the timetable",
   },
@@ -36,16 +38,16 @@ export const ana: UrunSozleri["ana"] = {
       "Building the timetable is half the job. Çizelge also helps with everything that changes afterwards.",
     liste: [
       {
+        gorsel: "sigmayinca",
+        baslik: "It suggests a fix",
+        metin:
+          "Çizelge says how many hours are unplaced. Where possible, it suggests what to change; preview it, and undo it if you don’t like it.",
+      },
+      {
         gorsel: "tasi-neden",
         baslik: "It tells you why not",
         metin:
           "Drag a lesson and the periods that work are marked. Where it cannot go, you see why: the teacher may be with another class, for example.",
-      },
-      {
-        gorsel: "sigmayinca",
-        baslik: "It shows a way out",
-        metin:
-          "Çizelge says how many hours are unplaced. Where possible, it suggests what to change; preview it, and undo it if you don’t like it.",
       },
       {
         gorsel: "bugun",
@@ -54,22 +56,16 @@ export const ana: UrunSozleri["ana"] = {
           "Click the absent teacher’s name in the “Today” tab. For each uncovered lesson, Çizelge suggests teachers who have no class then; the weekly timetable stays the same.",
       },
       {
-        gorsel: "musaitlik",
-        baslik: "New availability, no rebuild",
-        metin:
-          "Mark the periods a teacher can no longer do. Only the lessons in those periods move; the ones you pinned stay put.",
-      },
-      {
         gorsel: "kurallar",
         baslik: "You set the rules",
         metin:
-          "A “Required” rule is never broken. With “If possible”, Çizelge tries to keep it and bends it when it must.",
+          "A “Required” rule is never broken. With “If possible”, Çizelge tries to keep it and relaxes it only when it has to.",
       },
     ],
     hepsi: "All features",
   },
   kagit: {
-    baslik: "Everyone gets their own sheet",
+    baslik: "A timetable for everyone",
     metin: "All three come from the same timetable.",
     ciktilar: [
       { ad: "carsaf", baslik: "Noticeboard" },
@@ -78,39 +74,67 @@ export const ana: UrunSozleri["ana"] = {
     ],
   },
   dahasi: {
-    baslik: "There is more",
+    baslik: "And there’s more",
     liste: [
       {
-        baslik: "Excel",
-        metin: "It imports your lists of teachers, classes and lessons from Excel.",
+        baslik: "433 lessons",
+        metin: "Our sample school, 25 teachers and 20 classes, took about 12 seconds.",
       },
-      { baslik: "5 languages", metin: "It works in Turkish, English, German, Spanish and French." },
+      { baslik: "Bells", metin: "Bell times for each day, holidays and half days." },
       {
-        baslik: "864 hours",
-        metin:
-          "Our largest test had 40 teachers, 24 classes and 864 lesson hours; all were placed.",
+        baslik: "Rules",
+        metin: "Limit lessons a day and days a week, for everyone or one teacher.",
       },
-      { baslik: "30 steps", metin: "While Çizelge is open, you can undo your last 30 actions." },
-      { baslik: "Offline", metin: "After the first start, it works without the internet." },
       {
-        baslik: "Keyboard",
-        metin: "You do not need a mouse to move a lesson, and text enlarges to 150%.",
+        baslik: "Availability",
+        metin: "If a teacher’s days change, you move only the affected lessons.",
       },
+      {
+        baslik: "Rooms",
+        metin: "Pick a room type, such as a laboratory, and see how full rooms are.",
+      },
+      {
+        baslik: "Month end",
+        metin: "See who covered lessons and who was absent.",
+      },
+    ],
+    kisa: [
+      "5 languages",
+      "Excel export",
+      "Works offline",
+      "Keyboard control",
+      "Dark mode",
+      "Logo and signature",
     ],
   },
-  yapmadik: {
-    baslik: "What does it not do?",
-    metin: "Better to know from the start.",
-    liste: [
-      "It does not plan option subjects or split classes into groups.",
-      "It does not make duty rotas.",
-      "Two people cannot work on it at the same time.",
-      "It keeps no enrolment, attendance or fee records.",
-      "There is no phone app.",
-    ],
+  indirme: {
+    baslik: "Download it or open it in your browser",
+    metin: "Çizelge is made for computers. Choose what suits you.",
+    bekliyor:
+      "Çizelge is made for computers. You cannot download it yet; we are preparing the files.",
+    sizin: "Your computer",
+    windows: {
+      baslik: "Windows",
+      metin: "Installs on your computer and works offline.",
+    },
+    linux: { baslik: "Linux", metin: "A single file to download; no installation." },
+    tarayici: {
+      baslik: "Browser and Mac",
+      metin: "Opens in Chrome or Edge with nothing to install.",
+    },
+    ayrinti: "Installation steps and other files",
   },
   /** Ürün kapalıyken sorular: Yardım yayımlanmadığı için yanıtları burada yazar. */
   kapaliSorular: [
+    {
+      soru: "Is it right for us?",
+      yanit:
+        "It suits course providers and tutoring centres with fixed weekly class lessons. Schools can also use it if they do not need option subjects, split classes or a duty rota.",
+    },
+    {
+      soru: "Do I have to pay for it?",
+      yanit: denemeSozu,
+    },
     {
       soru: "Are all lessons placed automatically?",
       yanit:
@@ -119,16 +143,6 @@ export const ana: UrunSozleri["ana"] = {
     {
       soru: "Can I change the finished timetable by hand?",
       yanit: "Yes. Drag a lesson to another period; the periods that work are marked.",
-    },
-    {
-      soru: "Where is my data kept?",
-      yanit:
-        "On your own computer. Your timetable, teachers’ names and phone numbers never reach us.",
-    },
-    {
-      soru: "Is it right for us?",
-      yanit:
-        "It suits courses and tutoring centres with fixed weekly class lessons. Schools can also use it if they do not need option subjects, split classes or a duty rota.",
     },
   ],
   sorular: {

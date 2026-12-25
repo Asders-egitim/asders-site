@@ -1,6 +1,10 @@
 // İngilizce İletişim sayfası ve formu (tr/iletisim.ts). Hangi dilde yanıt verileceği yazılmaz.
 import type { Sozler } from "../tr";
 
+/** Deneme ve ücret, ürün kapalıyken: İletişim ile Çizelge sayfası aynı sözü yazar. */
+export const denemeSozu =
+  "Once it is released, you can try it for 7 days, starting on the day you enter your own data. You do not need an account or a payment card. After that, you need a paid licence, valid for one year.";
+
 export const iletisim: Sozler["iletisim"] = {
   seoBaslik: "Contact",
   seoAciklama:
@@ -27,7 +31,7 @@ export const iletisim: Sozler["iletisim"] = {
     baslik: "What will ASDers Çizelge be like?",
     metin: [
       "It has not been released yet. It runs on a computer: you install it on Windows or open it in a browser such as Chrome or Edge. It also opens in a phone browser, but it is not designed for a small screen.",
-      "Once it is released, you can try it for 7 days, starting on the day you enter your own data. You do not need an account or a payment card. After that, you need a paid licence, valid for one year.",
+      denemeSozu,
     ],
   },
   nereyeBag: "Read the privacy page",

@@ -54,11 +54,12 @@ export const ana = {
       { baslik: "Kolay olsun", metin: "Zor iş arkada kalır; siz bir düğmeye basarsınız." },
       { baslik: "Nedenini söylesin", metin: "Bir şey olmuyorsa program nedenini yazar." },
       {
-        baslik: "Bilgi sizde kalsın",
-        metin: "Çizelge’ye yazdıklarınız bilgisayarınızda durur, bize gelmez.",
+        baslik: "Geri alınabilsin",
+        metin: "Beğenmediğiniz adımı geri alırsınız; çekinmeden deneyin.",
       },
     ],
     diz: { ilk: "Dizdir", sonra: "Bir daha dizdir" },
+    geri: { tasi: "Dersi taşı", geri: "Geri al" },
     neden: {
       soru: "Ayşe Uçar’ın dersi nereye?",
       yerler: [

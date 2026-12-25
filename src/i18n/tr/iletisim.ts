@@ -1,6 +1,10 @@
 // İletişim sayfası ve formu. Kaynak: metin/asders-v2.md §2; hata sözleri ürün sitesiyle aynıdır
 // (tur 2 listesi J5). `{...}` yerleri yapılandırmadan dolar.
 
+/** Deneme ve ücret, ürün kapalıyken: İletişim ile Çizelge sayfası aynı sözü yazar. */
+export const denemeSozu =
+  "Açıldığında 7 gün deneyebilirsiniz; süre kendi bilgilerinizi girdiğiniz ilk gün başlar. Hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.";
+
 export const iletisim = {
   seoBaslik: "İletişim",
   seoAciklama:
@@ -32,7 +36,7 @@ export const iletisim = {
     baslik: "ASDers Çizelge nasıl olacak?",
     metin: [
       "Henüz yayında değil. Bilgisayarda çalışır: Windows’a kurulur ya da Chrome, Edge gibi bir tarayıcıda açılır. Telefonun tarayıcısında da açılır, ama küçük ekran için tasarlanmadı.",
-      "Açıldığında 7 gün deneyebilirsiniz; süre kendi bilgilerinizi girdiğiniz ilk gün başlar. Hesap ve kart gerekmez. Sonrası için bir yıllık, ücretli lisans gerekir.",
+      denemeSozu,
     ],
   },
   // Gizlilik kartı; cümlelerin tamamı Gizlilik sayfasındadır.

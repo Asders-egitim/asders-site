@@ -67,3 +67,23 @@
 ::view-transition-group(root) {
   animation-duration: 260ms;
 }
+
+/* Yüksek karşıtlık: zemin rengi kalkınca düğme ve seçili olan yine ayrılır. */
+@media (forced-colors: active) {
+  :is(.serit__secici, .cihazlar__secici, .ilke__ornek, .adim__cizim) button {
+    border: 1px solid ButtonText;
+  }
+
+  :is(.serit__secici, .cihazlar__secici, .ilke__yerler)
+    button:is([aria-current="true"], [aria-pressed="true"]) {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .ilke__hafta i,
+  .ilke__gun b,
+  .indir-yeri li[data-sizin] {
+    outline: 2px solid Highlight;
+  }
+}

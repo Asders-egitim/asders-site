@@ -1,5 +1,7 @@
 // Almanca ürün ana sayfası; bölümler Türkçesiyle aynı (tr/cizelge/ana.ts).
+
 import type { UrunSozleri } from "../../tr/cizelge";
+import { denemeSozu } from "../iletisim";
 
 export const ana: UrunSozleri["ana"] = {
   seoBaslik: "Stundenplan-Software für Schule und Kurs",
@@ -11,8 +13,8 @@ export const ana: UrunSozleri["ana"] = {
   ilkEkran: {
     baslik: "Çizelge erstellt Ihren Stundenplan.",
     metin:
-      "Sie geben Lehrkräfte, Klassen und Regeln ein. Çizelge erstellt die Woche, das letzte Wort haben Sie.",
-    nasil: "So funktioniert es",
+      "Sie geben Lehrkräfte, Klassen und Regeln ein. Çizelge erstellt den Wochenplan, das letzte Wort haben Sie.",
+    indir: "Herunterladen",
     deneme: "7 Tage testen, danach kostenpflichtige Lizenz.",
     gorselAdi: "Bild des Stundenplans",
   },
@@ -33,8 +35,14 @@ export const ana: UrunSozleri["ana"] = {
   ayrilan: {
     baslik: "Was ist hier anders?",
     metin:
-      "Der fertige Plan ist die halbe Arbeit. Çizelge hilft auch, wenn sich danach etwas ändert.",
+      "Der fertige Plan ist nur die halbe Arbeit. Çizelge hilft auch, wenn sich danach etwas ändert.",
     liste: [
+      {
+        gorsel: "sigmayinca",
+        baslik: "Es schlägt eine Lösung vor",
+        metin:
+          "Çizelge zeigt, wie viele Stunden noch nicht verplant sind. Wenn möglich, schlägt es eine Änderung vor; Sie sehen das Ergebnis und können es rückgängig machen.",
+      },
       {
         gorsel: "tasi-neden",
         baslik: "Es sagt, warum etwas nicht geht",
@@ -42,28 +50,16 @@ export const ana: UrunSozleri["ana"] = {
           "Ziehen Sie eine Stunde; passende Plätze sind markiert. Geht es nicht, steht der Grund da: Die Lehrkraft ist zum Beispiel in einer anderen Klasse.",
       },
       {
-        gorsel: "sigmayinca",
-        baslik: "Es zeigt einen Ausweg",
-        metin:
-          "Çizelge schreibt, wie viele Stunden übrig sind. Wenn möglich, schlägt es eine Änderung vor; Sie sehen das Ergebnis und können es rückgängig machen.",
-      },
-      {
         gorsel: "bugun",
-        baslik: "Wer vertritt?",
+        baslik: "Wer übernimmt die Vertretung?",
         metin:
           "Klicken Sie unter „Heute“ auf den Namen. Für jede offene Stunde schlägt Çizelge Lehrkräfte vor, die dann frei sind; der Wochenplan bleibt gleich.",
-      },
-      {
-        gorsel: "musaitlik",
-        baslik: "Neue Zeiten, kein neuer Plan",
-        metin:
-          "Markieren Sie, wann eine Lehrkraft nicht mehr kann. Nur die Stunden dort werden verschoben; angeheftete bleiben liegen.",
       },
       {
         gorsel: "kurallar",
         baslik: "Die Regeln setzen Sie",
         metin:
-          "„Pflicht“ wird nie verletzt. Bei „Wenn möglich“ versucht Çizelge, die Regel einzuhalten, und gibt notfalls nach.",
+          "Regeln mit „Pflicht“ werden immer eingehalten. Bei „Wenn möglich“ versucht Çizelge, die Regel einzuhalten, und weicht nur ab, wenn es nicht anders geht.",
       },
     ],
     hepsi: "Alle Funktionen",
@@ -81,42 +77,68 @@ export const ana: UrunSozleri["ana"] = {
     baslik: "Und noch mehr",
     liste: [
       {
-        baslik: "Excel",
-        metin: "Listen von Lehrkräften, Klassen und Unterricht übernimmt es aus Excel.",
+        baslik: "433 Stunden",
+        metin: "Beispielschule mit 25 Lehrkräften und 20 Klassen: fertig in etwa 12 Sekunden.",
       },
       {
-        baslik: "5 Sprachen",
-        metin: "Es läuft auf Türkisch, Englisch, Deutsch, Spanisch und Französisch.",
+        baslik: "Zeiten",
+        metin: "Jeder Tag kann eigene Klingelzeiten haben, auch Feiertage und halbe Tage.",
       },
       {
-        baslik: "864 Stunden",
+        baslik: "Regeln",
+        metin: "Stunden am Tag und Tage pro Woche begrenzen, für alle oder einzelne Lehrkräfte.",
+      },
+      {
+        baslik: "Verfügbarkeit",
         metin:
-          "Unser größter Test hatte 40 Lehrkräfte, 24 Klassen und 864 Unterrichtsstunden; alle wurden verteilt.",
+          "Ändern sich die Tage einer Lehrkraft, verschieben Sie nur die Stunden in den gesperrten Zeiten.",
       },
       {
-        baslik: "30 Schritte",
-        metin: "Solange Çizelge offen ist, machen Sie die letzten 30 Schritte rückgängig.",
+        baslik: "Räume",
+        metin: "Raumtyp wählen, etwa ein Labor, und die Auslastung sehen.",
       },
-      { baslik: "Offline", metin: "Nach dem ersten Start läuft es auch ohne Internet." },
       {
-        baslik: "Tastatur",
-        metin: "Zum Verschieben brauchen Sie keine Maus; die Schrift wächst auf bis zu 150 %.",
+        baslik: "Monatsende",
+        metin: "Wer hat vertreten, wer hat gefehlt? Die Übersicht ist fertig.",
       },
+    ],
+    kisa: [
+      "5 Sprachen",
+      "Export nach Excel",
+      "Offline nutzbar",
+      "Tastaturbedienung",
+      "Dunkles Design",
+      "Logo und Unterschrift",
     ],
   },
-  yapmadik: {
-    baslik: "Was kann es nicht?",
-    metin: "Besser, Sie wissen es gleich.",
-    liste: [
-      "Es plant keine Wahlfächer und teilt Klassen nicht in Gruppen.",
-      "Es erstellt keinen Aufsichtsplan.",
-      "Zwei Personen können nicht gleichzeitig daran arbeiten.",
-      "Es verwaltet keine Anmeldung, Anwesenheit oder Gebühren.",
-      "Eine Handy-App gibt es nicht.",
-    ],
+  indirme: {
+    baslik: "Herunterladen oder im Browser öffnen",
+    metin: "Çizelge ist für Computer gemacht. Wählen Sie, was zu Ihnen passt.",
+    bekliyor:
+      "Çizelge ist für Computer gemacht. Der Download ist noch nicht verfügbar; wir bereiten die Dateien vor.",
+    sizin: "Ihr Computer",
+    windows: {
+      baslik: "Windows",
+      metin: "Wird auf dem Computer installiert und funktioniert ohne Internet.",
+    },
+    linux: { baslik: "Linux", metin: "Eine einzige Datei, keine Installation." },
+    tarayici: {
+      baslik: "Browser und Mac",
+      metin: "Öffnet sich ohne Installation in Chrome oder Edge.",
+    },
+    ayrinti: "Installation und weitere Dateien",
   },
   /** Ürün kapalıyken sorular: Yardım yayımlanmadığı için yanıtları burada yazar. */
   kapaliSorular: [
+    {
+      soru: "Passt es zu uns?",
+      yanit:
+        "Es passt zu Kursanbietern und Nachhilfeinstituten mit festen Wochenstunden. Auch Schulen können es nutzen, wenn sie keine Wahlfächer, geteilten Klassen und Aufsichtspläne brauchen.",
+    },
+    {
+      soru: "Ist es kostenpflichtig?",
+      yanit: denemeSozu,
+    },
     {
       soru: "Werden alle Stunden automatisch verplant?",
       yanit:
@@ -125,16 +147,6 @@ export const ana: UrunSozleri["ana"] = {
     {
       soru: "Kann ich den fertigen Plan von Hand ändern?",
       yanit: "Ja. Sie ziehen eine Stunde an einen anderen Platz; passende Plätze sind markiert.",
-    },
-    {
-      soru: "Wo liegen meine Daten?",
-      yanit:
-        "Auf Ihrem eigenen Computer. Stundenplan, Namen und Telefonnummern der Lehrkräfte kommen nicht zu uns.",
-    },
-    {
-      soru: "Passt es zu uns?",
-      yanit:
-        "Es passt zu Kursen und Nachhilfeinstituten mit festen Wochenstunden. Auch Schulen können es nutzen, wenn sie keine Wahlfächer, geteilten Klassen und Aufsichtspläne brauchen.",
     },
   ],
   sorular: {

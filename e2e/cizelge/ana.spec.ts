@@ -25,7 +25,7 @@ test.describe("geniş ekran", () => {
       "Nerede ayrılıyor?",
       "Herkese kendi kâğıdı",
       "Dahası da var",
-      "Neyi yapmaz?",
+      "İndirin ya da tarayıcıda açın",
       "Sorular",
       "Ders programınızı Çizelge dizer.",
     ]);
@@ -35,7 +35,7 @@ test.describe("geniş ekran", () => {
       "Lisans",
       "Yardım",
     ]);
-    await expect(acan(page)).toHaveCount(2);
+    await expect(acan(page)).toHaveCount(3);
     await expect(gonder(page)).toHaveCount(0);
     await expect(page.locator(".adimlar li h3")).toHaveText(["Yazın", "Dizdirin", "Gönderin"]);
     await expect(page.locator("main")).not.toContainText(/yayında değil|7\.0|punto|haber verin/);
@@ -63,9 +63,11 @@ test.describe("geniş ekran", () => {
     });
   }
 
-  test("neyi yapmaz: beş madde; bağlantısı Yardım'ın kurum konusunu açar", async ({ page }) => {
+  test("indirme yeri: üç yol; “Size uyar mı?” Yardım'ın kurum konusunu açar", async ({ page }) => {
     await page.goto("/tr/cizelge/");
-    await expect(page.locator("#neyi-yapmaz li")).toHaveCount(5);
+    await page.locator(".urun-ilk").getByRole("link", { name: "İndir" }).first().click();
+    await expect(page.locator("#indir h2")).toBeInViewport();
+    await expect(page.locator("#indir li h3")).toHaveText(["Windows", "Linux", "Tarayıcı ve Mac"]);
     await page.getByRole("link", { name: "Size uyar mı?" }).click();
     await expect(page).toHaveURL("/tr/cizelge/yardim/#uyar-mi");
     await expect(page.locator("#uyar-mi")).toBeVisible();
@@ -170,9 +172,9 @@ for (const [ad, viewport] of [
 
     test("Tarayıcıda aç yerine gönderme düğmesi", async ({ page }) => {
       await page.goto("/tr/cizelge/");
-      // Sayfada en çok iki kez: ilk ekran ve kapanış.
-      await expect(gonder(page)).toHaveCount(2);
-      for (const yer of [".urun-ilk", ".cagri"]) {
+      // İlk ekran, indirme yeri ve kapanış.
+      await expect(gonder(page)).toHaveCount(3);
+      for (const yer of [".urun-ilk", "#indir", ".cagri"]) {
         await expect(
           page.locator(yer).getByRole("button", { name: "Bağlantıyı kendinize gönderin" }),
         ).toBeVisible();

@@ -1,6 +1,10 @@
 // Almanca İletişim sayfası ve formu (tr/iletisim.ts). Hangi dilde yanıt verileceği yazılmaz.
 import type { Sozler } from "../tr";
 
+/** Deneme ve ücret, ürün kapalıyken: İletişim ile Çizelge sayfası aynı sözü yazar. */
+export const denemeSozu =
+  "Nach der Veröffentlichung können Sie es 7 Tage testen. Die Testzeit beginnt an dem Tag, an dem Sie zum ersten Mal eigene Daten eingeben. Sie brauchen kein Konto und keine Zahlungskarte. Danach brauchen Sie eine kostenpflichtige Jahreslizenz.";
+
 export const iletisim: Sozler["iletisim"] = {
   seoBaslik: "Kontakt",
   seoAciklama:
@@ -27,7 +31,7 @@ export const iletisim: Sozler["iletisim"] = {
     baslik: "Was erwartet Sie bei ASDers Çizelge?",
     metin: [
       "Das Programm ist noch nicht veröffentlicht. Es läuft am Computer: unter Windows installiert oder in einem Browser wie Chrome oder Edge. Es öffnet sich auch im Browser des Smartphones, ist aber nicht für kleine Bildschirme gemacht.",
-      "Nach der Veröffentlichung können Sie es 7 Tage testen. Die Testzeit beginnt an dem Tag, an dem Sie zum ersten Mal eigene Daten eingeben. Sie brauchen kein Konto und keine Zahlungskarte. Danach brauchen Sie eine kostenpflichtige Jahreslizenz.",
+      denemeSozu,
     ],
   },
   nereyeBag: "Zur Datenschutzseite",
@@ -41,7 +45,7 @@ export const iletisim: Sozler["iletisim"] = {
     baglanti: "E-Mail mit Betreff öffnen",
   },
   eposta: "E-Mail",
-  telefon: "Telefon",
+  telefon: "Smartphone",
   whatsapp: "WhatsApp",
   form: {
     konuAdi: "Betreff",

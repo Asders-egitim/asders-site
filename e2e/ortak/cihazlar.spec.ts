@@ -9,7 +9,7 @@ const YOLLAR = ["/tr/", "/tr/cizelge/"];
 const SOZ = {
   tr: { dene: "Canlı deneyin", adlar: ["Bilgisayar", "Tablet", "Telefon"] },
   en: { dene: "Try it live", adlar: ["Computer", "Tablet", "Phone"] },
-  de: { dene: "Live ausprobieren", adlar: ["Computer", "Tablet", "Telefon"] },
+  de: { dene: "Live ausprobieren", adlar: ["Computer", "Tablet", "Smartphone"] },
 } as const;
 
 for (const yol of YOLLAR) {

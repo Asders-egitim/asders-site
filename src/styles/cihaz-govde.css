@@ -16,7 +16,7 @@
 
 .cihaz--telefon .cihaz__cam {
   border-block-start-width: 30px;
-  border-radius: 52px;
+  border-radius: 46px;
 }
 
 /* Telefonun hoparlörü. */
@@ -129,4 +129,9 @@
 
 .cihaz:not([data-yer="orta"]) .cihaz__davet {
   visibility: hidden;
+}
+
+.cihaz[data-canli]:focus-within .cihaz__cam {
+  outline: 4px solid var(--as-vurgu);
+  outline-offset: 6px;
 }

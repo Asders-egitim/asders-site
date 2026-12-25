@@ -1,4 +1,4 @@
-/* Hazırlanan ürünün slaytı (components/ana/Hazirlanan.astro): kendi renginde büyük alan, solda adı, sağda çizimi. */
+/* Hazırlanan ürünün slaytı (components/ana/Hazirlanan.astro): kendi renginde büyük alan, üstte adı, altında çizimi. */
 .hazirlanan {
   --alan: var(--yuz-kayisi);
   --kasa: var(--yuz-murekkep);
@@ -6,14 +6,16 @@
   --cizgi: var(--yuz-murekkep);
 
   display: grid;
-  align-content: start;
-  gap: 2.5rem 4rem;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(2rem, 3vw, 3rem);
   height: 100%;
   min-height: 34rem;
-  padding: clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
   border-radius: inherit;
   background: var(--alan);
   color: var(--yuz-murekkep);
+  text-align: center;
 }
 
 .hazirlanan--tahta {
@@ -22,7 +24,7 @@
 
 .hazirlanan p {
   width: fit-content;
-  margin: 0 0 1.5rem;
+  margin: 0 auto 1.25rem;
   padding: 0.25rem 1rem;
   border-radius: 99px;
   background: var(--yuz-murekkep);
@@ -38,14 +40,8 @@
 }
 
 .cizim {
-  width: 100%;
+  width: min(100%, 55rem);
   height: auto;
-}
-
-@media (min-width: 60rem) {
-  .hazirlanan {
-    grid-template-columns: 5fr 7fr;
-  }
 }
 
 .cizim__kasa {
@@ -120,7 +116,7 @@
 /* ------------------------------------------------ etkileşim: tahta, şıklar */
 .hazirlanan .hazirlanan__ipucu {
   display: none;
-  margin: 1.25rem 0 0;
+  margin: 0.875rem auto 0;
   padding: 0;
   background: none;
   color: var(--yuz-murekkep);

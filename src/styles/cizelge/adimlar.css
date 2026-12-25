@@ -138,7 +138,18 @@
   border-radius: 99px;
   background: var(--yuz-acik);
   color: var(--yuz-cagri);
+  font: inherit;
   font-weight: 700;
+  border: 0;
+  cursor: pointer;
+}
+
+.adim__cizim .dugme[hidden] {
+  display: none;
+}
+
+.adimlar[data-hafta="bos"] :is(.mini i, .kagit i) {
+  opacity: 0.18;
 }
 
 /* 3: öğretmenin kâğıdı; iki görünümde de kâğıttır */
@@ -213,6 +224,42 @@
     .mini i:nth-child(4n + 2) {
       animation-range: entry 80% cover 48%;
     }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .adimlar .mini i,
+  .adimlar .kagit i {
+    transition: opacity 120ms;
+  }
+
+  .adimlar[data-hafta="dolu"] :is(.mini i, .kagit i) {
+    animation: dol 380ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-timeline: auto;
+  }
+
+  .adimlar[data-hafta="dolu"] .mini i:nth-child(3n + 1) {
+    animation-delay: 120ms;
+  }
+
+  .adimlar[data-hafta="dolu"] .mini i:nth-child(4n + 2) {
+    animation-delay: 280ms;
+  }
+
+  .adimlar[data-hafta="dolu"] .mini i:nth-child(5n + 3) {
+    animation-delay: 440ms;
+  }
+
+  .adimlar[data-hafta="dolu"] .kagit i {
+    animation-delay: 850ms;
+  }
+
+  .adimlar[data-hafta="dolu"] .kagit span:nth-of-type(n + 2) i {
+    animation-delay: 1000ms;
+  }
+
+  .adimlar[data-hafta="dolu"] .kagit span:nth-of-type(n + 4) i {
+    animation-delay: 1150ms;
   }
 }
 

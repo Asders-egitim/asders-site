@@ -1,6 +1,6 @@
 ---
 // Üç adımda program: yazın, dizdirin, gönderin. Çizimler örnek okuldandır (i18n/ornek.ts) ve ekran okuyucuya kapalıdır,
-// söz yanındadır. Kart ekrana girince hafta kutu kutu dolar.
+// söz yanındadır. "Programı diz" gerçekten dizer: hafta boşalıp kutu kutu dolar, dersler yandaki kâğıda konur.
 import { urunSozleri } from "../../../i18n";
 import { ORNEK_HAFTA, ORNEK_KAGIT, ornekOgretmenler } from "../../../i18n/ornek";
 import type { Dil } from "../../../lib/site";
@@ -25,18 +25,18 @@ const gunler = ORNEK_KAGIT.map((_, g) =>
     <ol>
       {t.liste.map(({ baslik, metin }, i) => (
         <li>
-          <div class="adim__cizim" data-adim={i + 1} aria-hidden="true">
+          <div class="adim__cizim" data-adim={i + 1}>
             {i === 0 && ogretmenler.slice(0, 4).map((o) => (
-              <span class="satir"><i data-renk={o.renk} /><b>{o.ad}</b><em>{o.brans}</em></span>
+              <span class="satir" aria-hidden="true"><i data-renk={o.renk} /><b>{o.ad}</b><em>{o.brans}</em></span>
             ))}
             {i === 1 && (
               <>
-                <span class="mini">{ORNEK_HAFTA.map((renk) => <i data-renk={renk} />)}</span>
-                <span class="dugme">{t.diz}</span>
+                <span class="mini" aria-hidden="true">{ORNEK_HAFTA.map((renk) => <i data-renk={renk} />)}</span>
+                <button type="button" class="dugme" data-programi-diz hidden>{t.diz}</button>
               </>
             )}
             {i === 2 && kisi && (
-              <span class="kagit">
+              <span class="kagit" aria-hidden="true">
                 <b>{kisi.ad}</b>
                 {ORNEK_KAGIT.map((siniflar, g) => (
                   <span><em>{gunler[g]}</em>{siniflar.map((sinif) => <i data-renk={kisi.renk}>{sinif}</i>)}</span>
@@ -52,3 +52,21 @@ const gunler = ORNEK_KAGIT.map((_, g) =>
     </ol>
   </div>
 </section>
+
+<script>
+  /** Haftanın boş göründüğü süre (ms). */
+  const BOS = 260;
+  const bolum = document.querySelector<HTMLElement>("#nasil");
+  const diz = bolum?.querySelector<HTMLButtonElement>("[data-programi-diz]");
+  if (bolum && diz) {
+    diz.hidden = false;
+    let sayac = 0;
+    diz.addEventListener("click", () => {
+      window.clearTimeout(sayac);
+      bolum.dataset.hafta = "bos";
+      sayac = window.setTimeout(() => {
+        bolum.dataset.hafta = "dolu";
+      }, BOS);
+    });
+  }
+</script>

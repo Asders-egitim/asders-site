@@ -1,10 +1,11 @@
 ---
 // ASDers Çizelge sayfası (ADR 0020), ürün yayımlanmadan da açıktır: canlı ekran, üç adım, neyle ayrıldığı, kâğıtlar, dahası
-// ve yapmadıkları, sorular. Ürün kapalıyken indirme, lisans ve yardım sayfalarına bağlantı ve deneme sözü yoktur.
+// indirme yeri, sorular. Ürün kapalıyken indirme düğmesi ve ayrıntısı, lisans ve yardım sayfalarına bağlantı ve deneme sözü yoktur.
 import Acilis from "../components/cizelge/ana/Acilis.astro";
 import Adimlar from "../components/cizelge/ana/Adimlar.astro";
 import Ayrilan from "../components/cizelge/ana/Ayrilan.astro";
 import Dahasi from "../components/cizelge/ana/Dahasi.astro";
+import Indir from "../components/cizelge/ana/Indir.astro";
 import Kagitlar from "../components/cizelge/ana/Kagitlar.astro";
 import TarayicidaAc from "../components/cizelge/ana/TarayicidaAc.astro";
 import SoruListesi from "../components/cizelge/SoruListesi.astro";
@@ -60,12 +61,15 @@ const dugmeler = acik ? [] : [{ ad: urunler.dugmeHaber, yol: "iletisim/?konu=hab
   <Ayrilan dil={dil} />
   <Kagitlar dil={dil} />
   <Dahasi dil={dil} />
+  <Indir dil={dil} />
   <Son
     dil={dil}
+    capa="neyi-yapmaz"
     sorular={{ baslik: ana.sorular.baslik, liste: acik ? [] : [sorular.neZaman, ...ana.kapaliSorular] }}
     cagri={{ baslik: acik ? ana.ilkEkran.baslik : kapanis.haber, dugmeler }}
   >
     {acik && <p slot="yan"><a class="as-baglanti--tek" href={adres(dil, "cizelge/yardim/")}>{ana.sorular.hepsi}</a></p>}
+    {acik && <p slot="yan"><a class="as-baglanti--tek" href={`${adres(dil, "cizelge/yardim/")}#uyar-mi`}>{ana.sorular.uyar}</a></p>}
     {acik && <SoruListesi sorular={secilenler} dil={dil} />}
     {acik && <TarayicidaAc dil={dil} slot="dugme" />}
   </Son>

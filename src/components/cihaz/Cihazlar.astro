@@ -72,7 +72,7 @@ const sira = ["ekran", "tablet", "telefon"] as const;
               />
             </picture>
           ))}
-          <button type="button" class="cihaz__perde" data-cihaz-ac aria-label={`${t.dene}: ${t.adlar[ad]}`} hidden>
+          <button type="button" class="cihaz__perde" data-cihaz-ac data-cihaz-adi={t.adlar[ad]} aria-label={`${t.dene}: ${t.adlar[ad]}`} hidden>
             <span class="cihaz__davet" data-soz={t.dene} data-bekle={t.aciliyor} data-olmadi={t.olmadi}>{t.dene}</span>
           </button>
         </div>
@@ -86,6 +86,7 @@ const sira = ["ekran", "tablet", "telefon"] as const;
       ))}
     </ul>
     <p>{t.not}</p>
+    <p class="as-gorunmez" role="status" data-cihaz-durum></p>
   </figcaption>
 </figure>
 
