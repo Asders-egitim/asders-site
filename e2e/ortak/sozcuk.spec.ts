@@ -106,11 +106,11 @@ test.describe("ürün sayfaları", () => {
   }
 
   for (const dil of DILLER) {
-    test(`${dil}: ürün ana sayfası yedi bölüm; bölümlerin sözcük bütçesi`, async ({ page }) => {
+    test(`${dil}: ürün ana sayfası sekiz bölüm; bölümlerin sözcük bütçesi`, async ({ page }) => {
       await page.setViewportSize({ width: 1366, height: 800 });
       await page.goto(adres(dil, "cizelge/"));
-      await expect(page.locator("main > section")).toHaveCount(7);
-      for (const [n, enCok] of [55, 45, 190, 25, 145, 35, 15].entries()) {
+      await expect(page.locator("main > section")).toHaveCount(8);
+      for (const [n, enCok] of [55, 45, 190, 25, 95, 75, 35, 15].entries()) {
         const adet = await sozcukler(page, `main > section:nth-of-type(${n + 1})`);
         expect.soft(adet, `${n + 1}. bölüm`).toBeLessThanOrEqual(enCok);
       }

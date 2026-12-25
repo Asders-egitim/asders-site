@@ -34,7 +34,7 @@ export const uyarMi: YardimBolumu = {
       yanit: [
         "It is right for your group classes. There is no separate section for one-to-one lessons. A workshop held in one room at fixed hours is entered like a class. Try it with your group classes during the 7-day trial; for one-to-one lessons, write to us and we will look at it together.",
       ],
-      baglanti: { ad: "Write to us", yol: "iletisim/?konu=baska" },
+      baglanti: { ad: "Get in touch", yol: "iletisim/?konu=baska" },
       ara: "mixed group one-to-one private lessons art workshop music",
     },
     {

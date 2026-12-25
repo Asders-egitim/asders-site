@@ -40,7 +40,7 @@ export const dizme: YardimBolumu = {
       kimlik: "yanlis-bastim",
       soru: "Was, wenn ich falsch klicke?",
       yanit: [
-        "Klicken Sie auf „Rückgängig“; das nimmt die letzten 30 Schritte zurück, solange Çizelge offen ist. Gelöschte Stundenpläne bleiben 30 Tage unter „Gelöschte“. „Frühere Stände ansehen…“ führt zu einem der letzten 7 Tage zurück, an denen Sie gearbeitet haben.",
+        "Klicken Sie auf „Rückgängig“; das nimmt die letzten 30 Schritte desselben Tages zurück, solange Çizelge offen ist. Gelöschte Stundenpläne bleiben 30 Tage unter „Gelöschte“. „Frühere Stände ansehen…“ führt zu einem der letzten 7 Tage zurück, an denen Sie gearbeitet haben.",
         "Zum Üben ohne eigene Daten nehmen Sie „Beispielschule ansehen“.",
       ],
       baglanti: {

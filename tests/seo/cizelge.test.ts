@@ -87,12 +87,15 @@ describe("ürün kapalı", () => {
     expect(tasiyan.map(([ad]) => ad)).toEqual([]);
   });
 
-  it("ana sayfada ve ürün sayfasında durum bir kez ve haber bağlantısı; indirme, deneme süresi ve lisans sözü yok", () => {
+  it("ana sayfada ve ürün sayfasında durum bir kez ve haber bağlantısı; dosya ve uygulama bağlantısı yok (ADR 0021)", () => {
     for (const ad of ["tr/index.html", "tr/cizelge/index.html"]) {
       const ana = bolum(Object.fromEntries(dosyalar(false))[ad] ?? "", "main");
       expect(ana.match(/Henüz yayında değil\./g), ad).toHaveLength(1);
       expect(ana, ad).toContain('href="/tr/iletisim/?konu=haber"');
-      expect(ana, ad).not.toMatch(/indirin|kurulum|7 gün|lisans|tarayıcıda aç/i);
+      expect(ana, ad).not.toMatch(/releases\/download|cizelge\.asders\.net|\.exe/i);
+      if (ad === "tr/index.html") {
+        expect(ana, ad).not.toMatch(/indirin|kurulum|7 gün|lisans|tarayıcıda aç/i);
+      }
     }
   });
 
@@ -154,13 +157,12 @@ describe("ürün ana sayfasından taşınan sözler yeni yerlerinde", () => {
       .replace(/<[^>]*>/g, "")
       .replace(/\s+/g, " ");
 
-  it("neyi yapmaz: bütün maddeler Yardım'da; ürün sayfasında beş madde ve oraya bağlantı", () => {
+  it("neyi yapmaz: bütün maddeler Yardım'da; ürün sayfasında yazmaz (ADR 0021)", () => {
     const yardim = yazi("yardim/");
     const hepsi = [...uygunDegil, ...yapmaz];
     expect(hepsi).toHaveLength(11);
     for (const m of hepsi) expect(yardim).toContain(maddeMetni(m));
     const ana = yazi("");
-    for (const m of urunAna.yapmadik.liste) expect(ana).toContain(m);
     expect(ana).not.toContain("Ek ders ücreti");
   });
 

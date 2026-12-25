@@ -1,10 +1,10 @@
 /* Ana sayfanın ürün şeridi (components/ana/UrunSeridi.astro): ürün adları ortada, oklar sağda, altında tam ende slayt. */
 .serit {
+  container: serit / inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   padding-block: 1.5rem 0;
-  scroll-margin-block-start: 5rem;
 }
 
 .serit__ust {
@@ -20,6 +20,7 @@
 .serit__secici {
   grid-column: 2;
   display: flex;
+  justify-content: center;
   gap: 0.25rem;
   margin: 0;
   padding: 0.375rem;
@@ -43,7 +44,16 @@
   color: var(--as-metin);
   font: inherit;
   font-weight: 600;
+  overflow-wrap: normal;
+  hyphens: manual;
   cursor: pointer;
+}
+
+/* Yazı büyütülünce adlar alt alta iner; sözcük ortasından bölünmez. */
+@container serit (max-width: 17.5rem) {
+  .serit__secici {
+    flex-wrap: wrap;
+  }
 }
 
 .serit__secici button:hover {

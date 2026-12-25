@@ -56,7 +56,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Undoing",
-        "The “Undo” and “Redo” buttons are always at the top of the screen; while Çizelge stays open, it remembers the last 30 actions.",
+        "The “Undo” and “Redo” buttons are always at the top of the screen; while Çizelge stays open, it remembers the last 30 actions of the same day.",
       ],
     ],
   },

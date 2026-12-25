@@ -178,7 +178,7 @@ test("ana sayfa: ürünün eylemleri Çizelge'yi keşfedin ve Açılınca haber 
   await expect(soru.locator("p")).toBeVisible();
 });
 
-test("Çizelge sayfası ürün yayımlanmadan açıktır: bölümler, tek eylem, indirme ve deneme süresi yok", async ({
+test("Çizelge sayfası ürün yayımlanmadan açıktır: bölümler, indirme yeri bekler", async ({
   page,
 }) => {
   await page.goto("/tr/cizelge/");
@@ -189,20 +189,24 @@ test("Çizelge sayfası ürün yayımlanmadan açıktır: bölümler, tek eylem,
     "Nerede ayrılıyor?",
     "Herkese kendi kâğıdı",
     "Dahası da var",
-    "Neyi yapmaz?",
+    "İndirin ya da tarayıcıda açın",
     "Sorular",
     "Çizelge açılınca haber verelim.",
   ]);
-  await expect(page.locator(".ayri h3")).toHaveCount(5);
+  await expect(page.locator(".ayri h3")).toHaveCount(4);
   await expect(page.locator("main a.as-dugme")).toHaveText([
     "Açılınca haber verin",
-    "Nasıl çalışır?",
+    "İndir",
+    "Açılınca haber verin",
     "Açılınca haber verin",
     "Bize yazın",
   ]);
-  await expect(page.locator("main")).not.toContainText(/7 gün|indir|lisans|\d\.\d/i);
-  await page.getByRole("link", { name: "Nasıl çalışır?" }).click();
-  await expect(page.getByRole("heading", { name: "Üç adımda program" })).toBeInViewport();
+  await expect(page.locator("main")).not.toContainText(/\d\.\d/);
+  await page.getByRole("link", { name: "İndir", exact: true }).click();
+  await expect(page.locator("#indir h2")).toBeInViewport();
+  await expect(page.locator("#indir li")).toHaveCount(3);
+  await expect(page.locator("#indir")).toContainText("Henüz inmiyor");
+  await expect(page.locator("#indir [data-sizin]")).toHaveCount(1);
   await axe(page);
 });
 
@@ -216,4 +220,33 @@ test("ana sayfadaki ilkeler dokununca yanıt verir", async ({ page }) => {
   await expect(page.locator(".ilke__sonuc")).toHaveText("Ayşe Uçar salı günü gelmiyor.");
   await page.getByRole("button", { name: "Cum 4" }).click();
   await expect(page.locator(".ilke__sonuc")).toHaveText("Olur, buraya konabilir.");
+});
+
+test("“Geri alınabilsin”: ders düğmeyle ve sürüklenerek taşınır, düğme geri alır", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 850 });
+  await page.goto("/tr/");
+  const ders = page.locator(".ilke__gun b");
+  const dugme = page.locator("[data-tasi]");
+  await dugme.click();
+  await expect(ders).toHaveAttribute("data-goz", "3");
+  await dugme.click();
+  await expect(ders).toHaveAttribute("data-goz", "0");
+  await expect(dugme).toHaveText("Dersi taşı");
+  await page.waitForTimeout(500);
+  const kutu = await ders.boundingBox();
+  if (!kutu) throw new Error("ders görünmüyor");
+  await page.mouse.move(kutu.x + 20, kutu.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(kutu.x + 20 + kutu.width + 8, kutu.y + 20, { steps: 6 });
+  await page.mouse.up();
+  await expect(ders).toHaveAttribute("data-goz", "1");
+  await expect(dugme).toHaveText("Geri al");
+});
+
+test("“Programı diz” haftayı boşaltıp yeniden doldurur", async ({ page }) => {
+  await page.goto("/tr/cizelge/");
+  await page.getByRole("button", { name: "Programı diz" }).click();
+  await expect(page.locator("#nasil")).toHaveAttribute("data-hafta", "dolu");
 });

@@ -8,7 +8,8 @@ export const ana: Sozler["ana"] = {
   acilis: {
     /** Başlık iki parçadır: ikincisi vurgu rengiyle yazılır. */
     baslik: ["We make software", "for schools."],
-    metin: "ASDers builds programs that make everyday work easier in schools and tutoring centres.",
+    metin:
+      "ASDers develops software that makes everyday work easier for schools and tutoring centres.",
     urunler: "See our products",
   },
   urunler: {
@@ -18,7 +19,7 @@ export const ana: Sozler["ana"] = {
     soz: "Let Çizelge build your timetable.",
     metin: "Built to your rules, easy to change by hand.",
     /** Ürün yayımlanana kadar, eylemin yanında; sayfada bir kez. */
-    kapali: "Not released yet.",
+    kapali: "Not available yet.",
     dugmeTani: "Explore Çizelge",
     /** İletişim'e konusu seçili gider. */
     dugmeHaber: "Notify me",
@@ -33,8 +34,8 @@ export const ana: Sozler["ana"] = {
       secici: "Choose a product",
       sonraki: "Next product",
       onceki: "Previous product",
-      durdur: "Stop sliding",
-      baslat: "Slide automatically",
+      durdur: "Pause slideshow",
+      baslat: "Play slideshow",
     },
   },
   /** Uygulamanın gerçek hâli üç cihazda (components/cihaz/Cihazlar.astro); Çizelge sayfası da bunu kullanır. */
@@ -56,12 +57,10 @@ export const ana: Sozler["ana"] = {
         metin: "The hard part stays behind the scenes; you press one button.",
       },
       { baslik: "Say why", metin: "When something is not possible, the program tells you why." },
-      {
-        baslik: "Your data stays with you",
-        metin: "What you enter in Çizelge stays on your computer. It never reaches us.",
-      },
+      { baslik: "Easy to undo", metin: "Changed your mind? Undo it and try something else." },
     ],
     diz: { ilk: "Build it", sonra: "Build it again" },
+    geri: { tasi: "Move the lesson", geri: "Undo" },
     neden: {
       soru: "Where can Ayşe Uçar’s lesson go?",
       yerler: [
@@ -69,7 +68,7 @@ export const ana: Sozler["ana"] = {
         { ad: "Wed 2", sonuc: "Ayşe Uçar is with another class then.", olur: false },
         { ad: "Fri 4", sonuc: "Yes, it fits here.", olur: true },
       ],
-      basin: "Press a period.",
+      basin: "Choose a period.",
     },
   },
   biz: {
@@ -81,7 +80,7 @@ export const ana: Sozler["ana"] = {
     ],
   },
   sorular: {
-    baslik: "Common questions",
+    baslik: "Frequently asked questions",
     /** Ürün yayımlanınca kalkar. */
     neZaman: {
       soru: "When will Çizelge be released?",
@@ -90,10 +89,10 @@ export const ana: Sozler["ana"] = {
     liste: [
       {
         soru: "Who does ASDers make software for?",
-        yanit: "For schools, courses and tutoring centres.",
+        yanit: "For schools, course providers and tutoring centres.",
       },
       {
-        soru: "Which products are there?",
+        soru: "What products do you offer?",
         yanit:
           "The first is Çizelge, which builds the weekly timetable. An interactive whiteboard app and a question-writing tool are in development.",
       },
@@ -106,6 +105,6 @@ export const ana: Sozler["ana"] = {
   kapanis: {
     haber: "We’ll tell you when Çizelge is out.",
     tani: "Take a closer look at Çizelge.",
-    yazin: "Write to us",
+    yazin: "Get in touch",
   },
 };

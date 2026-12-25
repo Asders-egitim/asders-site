@@ -39,7 +39,7 @@ export const dizme: YardimBolumu = {
       kimlik: "yanlis-bastim",
       soru: "Yanlış bir yere basarsam ne olur?",
       yanit: [
-        "“Geri al” düğmesine basın; Çizelge açık kaldığı sürece son 30 işlem geri alınır. Sildiğiniz program 30 gün “Silinenler”de durur. Üzerinde çalıştığınız son 7 günden birine de “Eski hâllerine bak…” ile dönersiniz.",
+        "“Geri al” düğmesine basın; Çizelge açıkken, aynı gün içinde son 30 işlem geri alınır. Sildiğiniz program 30 gün “Silinenler”de durur. Üzerinde çalıştığınız son 7 günden birine de “Eski hâllerine bak…” ile dönersiniz.",
         "Alışmak için önce “Örnek okula bak” ile denerseniz kendi bilgileriniz karışmaz.",
       ],
       baglanti: { ad: "Programım kayboldu, geri gelir mi?", yol: "cizelge/yardim/#kayip-program" },

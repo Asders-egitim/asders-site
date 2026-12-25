@@ -1,9 +1,9 @@
 ---
 // Nelere dikkat ediyoruz (ADR 0020): üç ilke, üçü de dokunulan küçük birer örnekle. İlki düğmeye basınca dolan hafta,
-// ikincisi basılan saatin nedenini yazan satır, üçüncüsü bilgisayarın içinde kalan dosyalar. Düğmeler betikle gelir;
+// ikincisi basılan saatin nedenini yazan satır, üçüncüsü fareyle, parmakla ya da düğmeyle taşınıp geri alınan bir ders. Düğmeler betikle gelir;
 // betik yoksa hafta dolu, söz durağandır.
 import { ceviri } from "../../i18n";
-import { ORNEK_HAFTA } from "../../i18n/ornek";
+import { ORNEK_HAFTA, ornekOgretmenler } from "../../i18n/ornek";
 import type { Dil } from "../../lib/site";
 import "../../styles/ilkeler.css";
 
@@ -12,7 +12,7 @@ interface Props {
 }
 
 const t = ceviri(Astro.props.dil).ana.ilkeler;
-const [kolay, neden, bilgi] = t.liste;
+const [kolay, neden, geri] = t.liste;
 ---
 <section class="as-bolum ilkeler">
   <div class="as-sayfa">
@@ -39,53 +39,21 @@ const [kolay, neden, bilgi] = t.liste;
         <h3>{neden?.baslik}</h3>
         <p>{neden?.metin}</p>
       </li>
-      <li class="ilke ilke--bilgi">
-        <div class="ilke__ornek" aria-hidden="true">
-          <svg viewBox="0 0 240 170" aria-hidden="true" focusable="false">
-            <rect class="ilke__govde" x="26" y="8" width="188" height="124" rx="14" />
-            <rect class="ilke__cam" x="36" y="18" width="168" height="104" rx="7" />
-            <path class="ilke__govde" d="M6 140h228l-12 18a8 8 0 0 1-7 4H25a8 8 0 0 1-7-4Z" />
-            {[58, 102, 146].map((x, i) => (
-              <g class="ilke__dosya" data-sira={i + 1}>
-                <path class="ilke__kagit" d={`M${x} 48h24l12 12v42H${x}Z`} />
-                <path class="ilke__cizgi" d={`M${x + 8} 72h20M${x + 8} 82h20M${x + 8} 92h12`} />
-              </g>
-            ))}
-          </svg>
+      <li class="ilke ilke--geri">
+        <div class="ilke__ornek" data-geri>
+          <span class="ilke__gun" aria-hidden="true"><i /><i /><i /><i /><b>{ornekOgretmenler(Astro.props.dil)[0]?.soyad}</b></span>
+          <button type="button" data-tasi={t.geri.tasi} data-al={t.geri.geri} hidden>{t.geri.tasi}</button>
         </div>
-        <h3>{bilgi?.baslik}</h3>
-        <p>{bilgi?.metin}</p>
+        <h3>{geri?.baslik}</h3>
+        <p>{geri?.metin}</p>
       </li>
     </ul>
   </div>
 </section>
 
 <script>
-  const dizilir = document.querySelector<HTMLElement>("[data-dizilir]");
-  const diz = dizilir?.querySelector<HTMLButtonElement>("[data-diz]");
-  if (dizilir && diz) {
-    diz.hidden = false;
-    dizilir.dataset.dizilir = "bos";
-    diz.addEventListener("click", () => {
-      dizilir.dataset.dizilir = "bos";
-      // Boş hâli bir kare görünsün ki kutular yeniden sırayla dolsun.
-      requestAnimationFrame(() => {
-        void dizilir.offsetWidth;
-        dizilir.dataset.dizilir = "dolu";
-        diz.textContent = diz.dataset.sonra ?? "";
-      });
-    });
-  }
+  import { ilkeleriKur } from "./ilkeler";
 
-  const neden = document.querySelector<HTMLElement>("[data-neden]");
-  const sonuc = neden?.querySelector<HTMLElement>(".ilke__sonuc");
-  const yerler = [...(neden?.querySelectorAll<HTMLButtonElement>("[data-sonuc]") ?? [])];
-  for (const yer of yerler) {
-    yer.addEventListener("click", () => {
-      for (const y of yerler) y.setAttribute("aria-pressed", String(y === yer));
-      if (!sonuc) return;
-      sonuc.textContent = yer.dataset.sonuc ?? "";
-      sonuc.dataset.olur = yer.dataset.olur;
-    });
-  }
+  const bolum = document.querySelector<HTMLElement>(".ilkeler");
+  if (bolum) ilkeleriKur(bolum);
 </script>

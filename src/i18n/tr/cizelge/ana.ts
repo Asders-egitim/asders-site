@@ -1,6 +1,7 @@
 // ASDers Çizelge sayfası (ADR 0020), ürün yayımlanmadan da açıktır: canlı ekran, üç adım, neyle ayrıldığı, kâğıtlar,
-// dahası, yapmadıkları ve sorular. Görsellerin sözleri gorseller.ts dosyasındadır; yeni iddia uydurulmaz.
+// dahası, indirme yeri ve sorular. Görsellerin sözleri gorseller.ts dosyasındadır; yeni iddia uydurulmaz.
 // Sekme başlığı ve açıklaması kısadır: SEO kapısı 60 ve 160 harfle sınırlar.
+import { denemeSozu } from "../iletisim";
 import type { GorselAdi } from "./gorseller";
 import { okulKapsami } from "./yapmaz";
 
@@ -18,7 +19,7 @@ export const ana = {
     baslik: "Ders programınızı Çizelge dizer.",
     metin:
       "Öğretmenleri, sınıfları ve kuralları yazın. Haftayı Çizelge dizer, son sözü siz söylersiniz.",
-    nasil: "Nasıl çalışır?",
+    indir: "İndir",
     /** Başlığın altındaki tek satır: deneme ve ücret baştan görünür. */
     deneme: "7 gün deneyin; sonrası ücretli lisans.",
     /** "Büyüt" bağlantısının ve penceresinin adı (ikinci adımın görüntüsü aynı haftadır). */
@@ -34,17 +35,11 @@ export const ana = {
     /** İkinci çizimdeki düğme: uygulamada yazdığı gibi. */
     diz: "Programı diz",
   },
-  /** Çizelge'yi ayıran beş iş; her biri uygulamanın kendi görüntüsüyle. Ayrıntısı Özellikler'dedir. */
+  /** Çizelge'yi ayıran dört iş; her biri uygulamanın kendi görüntüsüyle. Ayrıntısı Özellikler'dedir. */
   ayrilan: {
     baslik: "Nerede ayrılıyor?",
     metin: "Programı dizmek işin yarısı. Çizelge, sonradan değişenlerde de yanınızda.",
     liste: [
-      {
-        gorsel: "tasi-neden",
-        baslik: "Olmuyorsa nedenini yazar",
-        metin:
-          "Dersi sürükleyin; uygun saatler işaretlenir. Konamayan yerde nedeni yazar: örneğin öğretmen o saatte başka sınıftadır.",
-      },
       {
         gorsel: "sigmayinca",
         baslik: "Sığmayınca yol gösterir",
@@ -52,16 +47,16 @@ export const ana = {
           "Çizelge kaç saatin dizilmediğini yazar. Bulabilirse neyi değiştirirseniz sığacağını da önerir; “Dene” ile görür, beğenmezseniz geri alırsınız.",
       },
       {
+        gorsel: "tasi-neden",
+        baslik: "Olmuyorsa nedenini yazar",
+        metin:
+          "Dersi sürükleyin; uygun saatler işaretlenir. Konamayan yerde nedeni yazar: örneğin öğretmen o saatte başka sınıftadır.",
+      },
+      {
         gorsel: "bugun",
         baslik: "Öğretmen gelmeyince kim girer?",
         metin:
           "“Bugün” sekmesinde gelmeyenin adına basın. Çizelge her boş ders için o saatte dersi olmayan öğretmenleri önerir; haftalık program değişmez.",
-      },
-      {
-        gorsel: "musaitlik",
-        baslik: "Günü değişince baştan dizmezsiniz",
-        metin:
-          "Öğretmenin yeni kapalı saatlerini işaretleyin. Yalnız o saatlerde kalan dersler taşınır, sabitledikleriniz yerinde durur.",
       },
       {
         gorsel: "kurallar",
@@ -81,33 +76,61 @@ export const ana = {
       { ad: "kagit-ogretmen", baslik: "Öğretmen" },
     ] as Goruntulu<"baslik">[],
   },
+  /** Altı kutu ve altındaki kısa adlar: yalnız uygulamada çalıştığı görülen işler (ADR 0021). */
   dahasi: {
     baslik: "Dahası da var",
     liste: [
-      { baslik: "Excel", metin: "Öğretmen, sınıf ve ders listelerinizi Excel’den alır." },
-      { baslik: "5 dil", metin: "Türkçe, İngilizce, Almanca, İspanyolca ve Fransızca çalışır." },
       {
-        baslik: "864 saat",
-        metin: "En büyük denememizde 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi dizildi.",
+        baslik: "433 saat",
+        metin: "Örnek okulumuzda 25 öğretmen ve 20 sınıfın haftası yaklaşık 12 saniyede dizildi.",
       },
-      { baslik: "30 işlem", metin: "Çizelge açık kaldığı sürece son 30 işlemi geri alırsınız." },
-      { baslik: "İnternetsiz", metin: "İlk açılıştan sonra internet olmadan da çalışır." },
-      { baslik: "Klavye", metin: "Ders taşımak için fare gerekmez; yazı %150’ye kadar büyür." },
+      { baslik: "Zil", metin: "Her günün zili ayrı olabilir; tatil ve yarım gün de girilir." },
+      {
+        baslik: "Kurallar",
+        metin:
+          "Öğretmen günde en çok kaç ders versin, haftada kaç gün gelsin? Herkese ya da tek kişiye yazın.",
+      },
+      {
+        baslik: "Müsaitlik",
+        metin:
+          "Öğretmenin günü değişince baştan dizmezsiniz; yalnız kapanan saatlerdeki dersleri taşırsınız.",
+      },
+      {
+        baslik: "Derslik",
+        metin: "Derse laboratuvar gibi bir derslik türü seçin; dersliklerin doluluğunu görün.",
+      },
+      { baslik: "Ay sonu", metin: "Kim kaç derse girdi, kim kaç gün gelmedi? Döküm hazırdır." },
+    ],
+    kisa: [
+      "5 dil",
+      "Excel’e aktarma",
+      "İnternetsiz çalışma",
+      "Klavyeyle taşıma",
+      "Koyu görünüm",
+      "Logo ve imza yeri",
     ],
   },
-  yapmadik: {
-    baslik: "Neyi yapmaz?",
-    metin: "Baştan bilin, sonra şaşırmayın.",
-    liste: [
-      "Seçmeli ders planlamaz, sınıfı gruplara bölmez.",
-      "Nöbet çizelgesi yapmaz.",
-      "İki kişi aynı anda üstünde çalışamaz.",
-      "Öğrenci kaydı, yoklama ve ücret tutmaz.",
-      "Telefon uygulaması yoktur.",
-    ],
+  /** İndirme yeri; düğmeler dosyalar yayımlanınca çıkar. */
+  indirme: {
+    baslik: "İndirin ya da tarayıcıda açın",
+    metin: "Çizelge bilgisayar için yapıldı. Size uyanı seçin.",
+    bekliyor: "Çizelge bilgisayar için yapıldı. Henüz inmiyor; dosyaları hazırlıyoruz.",
+    sizin: "Sizin bilgisayarınız",
+    windows: { baslik: "Windows", metin: "Bilgisayarınıza kurulur, internetsiz açılır." },
+    linux: { baslik: "Linux", metin: "Tek dosya iner; kurulum istemez." },
+    tarayici: { baslik: "Tarayıcı ve Mac", metin: "Bir şey kurmadan Chrome ya da Edge’de açılır." },
+    ayrinti: "Kurulum adımları ve öbür dosyalar",
   },
   /** Ürün kapalıyken sorular: Yardım yayımlanmadığı için yanıtları burada yazar. */
   kapaliSorular: [
+    {
+      soru: "Bizim kuruma uyar mı?",
+      yanit: `Haftalık sabit sınıf dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami}`,
+    },
+    {
+      soru: "Ücretli mi?",
+      yanit: denemeSozu,
+    },
     {
       soru: "Bütün dersler kendiliğinden dizilir mi?",
       yanit:
@@ -116,15 +139,6 @@ export const ana = {
     {
       soru: "Dizilen programı elle değiştirebilir miyim?",
       yanit: "Evet. Dersi başka saate sürüklersiniz; uygun saatler işaretlenir.",
-    },
-    {
-      soru: "Bilgilerim nerede duruyor?",
-      yanit:
-        "Kendi bilgisayarınızda. Ders programınız, öğretmen adları ve telefon numaraları bize gelmez.",
-    },
-    {
-      soru: "Bizim kuruma uyar mı?",
-      yanit: `Haftalık sabit sınıf dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami}`,
     },
   ],
   sorular: {

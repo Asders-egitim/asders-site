@@ -23,7 +23,7 @@ const acik = urunAcik(dil);
     <p class="urun-ilk__giris">{ilkEkran.metin}</p>
     <div class="urun-ilk__yollar">
       {acik ? <TarayicidaAc dil={dil} birincil aciklamali /> : <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={adres(dil, "iletisim/?konu=haber")}>{urunler.dugmeHaber}</a>}
-      <a class="as-dugme as-dugme--buyuk" href="#nasil">{ilkEkran.nasil}</a>
+      <a class="as-dugme as-dugme--buyuk" href="#indir">{ilkEkran.indir}</a>
     </div>
     <p class="urun-ilk__durum">{acik ? ilkEkran.deneme : urunler.kapali}</p>
     {acik && (

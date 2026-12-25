@@ -52,7 +52,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Geri alma",
-        "“Geri al” ve “İleri al” düğmeleri ekranın üstünde hep durur; Çizelge açık kaldığı sürece son 30 işlemi hatırlar.",
+        "“Geri al” ve “İleri al” düğmeleri ekranın üstünde hep durur; Çizelge açıkken, aynı gün içinde son 30 işlemi hatırlar.",
       ],
     ],
   },

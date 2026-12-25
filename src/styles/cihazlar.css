@@ -197,7 +197,18 @@
   }
 }
 
+/* Öne gelen, büyürken de üsttedir: iki ekran iç içe geçmez. */
+@keyframes one-gelen {
+  from {
+    z-index: 4;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .cihaz[data-yer="orta"] {
+    animation: one-gelen 620ms step-end;
+  }
+
   .cihaz {
     transition:
       translate 620ms cubic-bezier(0.22, 1, 0.36, 1),

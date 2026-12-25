@@ -1,0 +1,73 @@
+/* Çizelge sayfasındaki indirme yeri (components/cizelge/ana/Indir.astro): üç kart, her birinde bir düğme ya da durum. */
+main .as-bolum.indir-yeri.indir-yeri {
+  background: var(--as-arac);
+}
+
+.indir-yeri ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.indir-yeri li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.5rem;
+  max-width: none;
+  margin: 0;
+  padding: 1.75rem;
+  border-radius: 1.75rem;
+  background: var(--as-kagit);
+  box-shadow: 0 0 0 1px var(--as-cizgi);
+}
+
+.indir-yeri svg {
+  width: 4rem;
+  margin-block-end: 0.75rem;
+  fill: none;
+  stroke: var(--as-vurgu);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.indir-yeri h3 {
+  margin: 0;
+  font-family: var(--as-yazi-anlati);
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.indir-yeri li p {
+  max-width: 26rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.indir-yeri li > :last-child {
+  margin-block-start: 1rem;
+}
+
+.indir-yeri li[data-sizin] {
+  box-shadow: 0 0 0 2px var(--as-vurgu);
+}
+
+.indir-yeri li .indir-yeri__sizin {
+  color: var(--as-vurgu);
+  font-weight: 600;
+}
+
+.indir-yeri__son {
+  width: fit-content;
+  margin: 2rem auto 0;
+}
+
+@media (min-width: 60rem) {
+  .indir-yeri ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

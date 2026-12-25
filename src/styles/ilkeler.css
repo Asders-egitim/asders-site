@@ -151,6 +151,11 @@
   color: var(--yuz-murekkep);
 }
 
+/* Sözü değişen düğme eni değiştirmez. */
+.ilke__ornek > button {
+  min-width: min(100%, 11rem);
+}
+
 .ilke__ornek .ilke__yerler [aria-pressed="true"] {
   background: var(--yuz-pdf);
   color: var(--yuz-acik);
@@ -168,44 +173,63 @@
   line-height: 1.35;
 }
 
-/* ------------------------------------------------ 3: bilgisayarda kalan dosyalar */
-.ilke--bilgi .ilke__ornek {
+/* ------------------------------------------------ 3: taşınan ve geri alınan ders */
+.ilke--geri .ilke__ornek {
   background: var(--yuz-nane);
 }
 
-.ilke--bilgi svg {
-  width: min(100%, 17rem);
-  overflow: hidden;
+.ilke__gun {
+  --goz: min(4.25rem, 28vw);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, var(--goz));
+  gap: 0.5rem;
 }
 
-.ilke__govde {
-  fill: var(--yuz-murekkep);
+.ilke__gun i,
+.ilke__gun b {
+  height: var(--goz);
+  border-radius: 1rem;
 }
 
-.ilke__cam {
-  fill: var(--yuz-acik);
+.ilke__gun i {
+  border: 2px dashed color-mix(in srgb, var(--yuz-murekkep) 45%, transparent);
 }
 
-.ilke__kagit {
-  fill: var(--yuz-gok);
-  stroke: var(--yuz-murekkep);
-  stroke-width: 3;
-  stroke-linejoin: round;
+.ilke__gun b {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  place-items: center;
+  width: var(--goz);
+  background: var(--yuz-murekkep);
+  color: var(--yuz-acik);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
 
-.ilke__dosya[data-sira="2"] .ilke__kagit {
-  fill: var(--yuz-seftali);
+.ilke__gun b[data-goz="1"] {
+  translate: calc(100% + 0.5rem) 0;
 }
 
-.ilke__dosya[data-sira="3"] .ilke__kagit {
-  fill: var(--yuz-kayisi);
+.ilke__gun b[data-goz="2"] {
+  translate: 0 calc(100% + 0.5rem);
 }
 
-.ilke__cizgi {
-  fill: none;
-  stroke: var(--yuz-murekkep);
-  stroke-width: 3;
-  stroke-linecap: round;
+.ilke__gun b[data-goz="3"] {
+  translate: calc(100% + 0.5rem) calc(100% + 0.5rem);
+}
+
+.ilke__gun i[data-ustunde] {
+  border-style: solid;
+  border-color: var(--yuz-murekkep);
+}
+
+[data-surukleniyor] .ilke__gun b {
+  box-shadow: 0 14px 28px -10px var(--yuz-golge);
+  cursor: grabbing;
+  scale: 1.06;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -233,16 +257,15 @@
     animation: soz-gelsin 260ms ease-out;
   }
 
-  .ilke--bilgi:hover .ilke__dosya {
-    animation: zipla 620ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  .ilke__gun b {
+    transition:
+      translate 420ms cubic-bezier(0.34, 1.4, 0.64, 1),
+      scale 140ms,
+      box-shadow 140ms;
   }
 
-  .ilke--bilgi:hover .ilke__dosya[data-sira="2"] {
-    animation-delay: 90ms;
-  }
-
-  .ilke--bilgi:hover .ilke__dosya[data-sira="3"] {
-    animation-delay: 180ms;
+  [data-surukleniyor] .ilke__gun b {
+    transition-duration: 0s, 140ms, 140ms;
   }
 }
 
@@ -257,11 +280,5 @@
   from {
     opacity: 0;
     translate: 0 0.375rem;
-  }
-}
-
-@keyframes zipla {
-  40% {
-    translate: 0 -16px;
   }
 }

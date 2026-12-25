@@ -163,7 +163,6 @@
     flex: 0 0 auto;
     width: 100%;
     height: auto;
-    max-height: calc(100dvh - 9rem);
   }
 }
 

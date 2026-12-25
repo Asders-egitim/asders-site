@@ -89,12 +89,12 @@ export const sayfalar: Sozler["sayfalar"] = {
       {
         ad: "Contact",
         yol: "iletisim/",
-        soz: "Write to us if you cannot find what you are looking for.",
+        soz: "Get in touch if you cannot find what you are looking for.",
       },
       { ad: "Legal notice", yol: "kunye/", soz: "Who is responsible for the site." },
       { ad: "Privacy", yol: "gizlilik/", soz: "Where your messages go." },
     ],
     anaSayfa: "Go to the home page",
-    yaz: "Write to us",
+    yaz: "Get in touch",
   },
 };
