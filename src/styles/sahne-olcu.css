@@ -25,138 +25,21 @@
   --ad-payi: 0rem;
 }
 
-/* Yan cihazların dışarıda kalan parçası (`--dis`, sahne.css) iki yanda da karta sığar. */
+/* Geniş kartta sahne büyüktür ve pencerenin boyuna bakmaz (ADR 0019): kendi bölümündedir, ilk ekrana sığması gerekmez. */
 @container kart (min-width: 57.5rem) {
   .sahne-kabi {
-    --ekran-en: min(100cqw - 2 * (var(--telefon-en) - 1.75rem), 74rem);
-    --on-boy: 26rem;
-    --satir: 3.25rem;
-    --sarkma: 6.875rem;
-    --telefon-on-en: calc((var(--on-boy) + var(--alt-boy)) * 0.515);
-    --telefon-satir: 2.875rem;
+    --telefon-en: 12.5rem;
+    --ekran-en: min(100cqw - 22.5rem, 62rem);
+    --on-boy: 36.5rem;
+    --satir: 5rem;
+    --tablet-en: max(17.75rem, 0.4 * var(--ekran-en));
+    --sarkma: 3.5rem;
+    --tablet-on-en: 52rem;
+    --telefon-satir: 3.5rem;
+    --alt-boy: 5rem;
+    --telefon-on-en: calc((var(--on-boy) + var(--alt-boy)) * 0.5);
 
-    padding-block-end: 1.75rem;
-  }
-}
-
-@media (min-height: 60rem) {
-  @container kart (min-width: 57.5rem) {
-    .sahne-kabi {
-      --on-boy: 33.5rem;
-      --satir: 4.5rem;
-      --telefon-en: 12rem;
-      --sarkma: 6rem;
-      --telefon-satir: 3.25rem;
-      --telefon-on-en: calc((var(--on-boy) + var(--alt-boy)) * 0.5);
-      --ad-payi: 0.875rem;
-    }
-  }
-
-  @container kart (min-width: 96rem) {
-    .sahne-kabi {
-      --on-boy: 39rem;
-      --satir: 5.5rem;
-      --tablet-on-en: 56rem;
-      --telefon-en: 14.5rem;
-      --sarkma: 6.5rem;
-      --telefon-satir: 4rem;
-    }
-  }
-}
-
-/* Bilgisayar penceresi 960 pikselden alçaksa (1366×768, 1440×900) yazı küçülmez, satırlar ve ayak kısalır. */
-@media (max-height: 59.99rem) {
-  @container kart (min-width: 57.5rem) {
-    .sahne {
-      --ayak: 1.25rem;
-    }
-
-    .sahne .cz-ust {
-      min-height: 2.5rem;
-    }
-
-    /* Uzun sınıf adı iki satırdır; dersliği üçüncüye sığmaz. */
-    .sahne .cz-derslik {
-      display: none;
-    }
-
-    /* Başlıkta saat yazmaz, öğretmenin haftası sıkışır. */
-    .sahne[data-onde="telefon"] {
-      & .cz-ust {
-        min-height: 2rem;
-      }
-
-      & .cz-cubuk {
-        min-height: 2.75rem;
-      }
-
-      & .cz-zil {
-        display: none;
-      }
-
-      & .cz-izgara thead tr > :is(th, td) {
-        height: 1.5rem;
-      }
-
-      /* Baş tek satıra iner: solda ad, sağda ne olduğu; branş derslerin kartında da yazar. */
-      & .cz-kisi .kisi {
-        gap: 0.0625em;
-        padding: 0.125em 0.375em;
-      }
-
-      & .cz-kisi .kisi-brans {
-        display: none;
-      }
-
-      & .cz-kisi .kisi-bas {
-        padding-block-end: 0;
-      }
-
-      & .cz-kisi .kisi-bas {
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: baseline;
-      }
-
-      & .cz-kisi .kisi-kod {
-        display: none;
-      }
-
-      & .cz-kisi .kisi-etiket {
-        grid-area: 1 / 2;
-        font-family: var(--cz-yazi-dar);
-      }
-
-      & .cz-kisi .kisi-dersler {
-        min-height: 1.25em;
-      }
-
-      & .cz-kisi .kisi-dersler > span {
-        padding: 0 0.25em;
-      }
-    }
-  }
-}
-
-@media (max-height: 47rem) {
-  @container kart (min-width: 57.5rem) {
-    .sahne-kabi {
-      --on-boy: 26rem;
-      --satir: 2.9375rem;
-      --sarkma: 6.375rem;
-      --tablet-en: max(18.5rem, 0.35 * var(--ekran-en));
-      --alt-boy: 8.25rem;
-      --telefon-on-en: calc((var(--on-boy) + var(--alt-boy)) * 0.519);
-      --telefon-satir: 2.75rem;
-    }
-
-    .sahne {
-      --kasa: 0.625rem;
-      --cene: 0.5rem;
-    }
-
-    .sahne .cz-ust {
-      min-height: 2.25rem;
-    }
+    padding-block-end: 3.5rem;
   }
 }
 

@@ -109,16 +109,6 @@ export function altBilgiSutunlari(dil: Dil, acik: boolean): Sutun[] {
   return [urunSutunu(dil, acik), asders, yazin];
 }
 
-/** Ana sayfanın tek satırlık alt bilgisi: yasal sayfalar ve e-posta (components/SadeAltBilgi.astro). */
-export function sadeBaglar(dil: Dil): Baglanti[] {
-  const t = ceviri(dil).altBilgi;
-  return [
-    bag(dil, t.kunye, "kunye/"),
-    bag(dil, t.gizlilik, "gizlilik/"),
-    { ad: eposta, href: `mailto:${eposta}` },
-  ];
-}
-
 /** Ürünün alt sayfasında başlığın üstündeki "Çizelge ›" (components/SayfaBasi.astro). */
 export const urunUstu = (dil: Dil) => ({
   ...bag(dil, cizelge.kisaAd, "cizelge/"),

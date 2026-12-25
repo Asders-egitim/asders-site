@@ -143,22 +143,6 @@
   height: 0.5rem;
 }
 
-.kucuk-ad {
-  position: absolute;
-  inset-block-start: 100%;
-  padding-block-start: 0.375rem;
-  font-size: var(--as-boy-3);
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-.sahne:not([data-hazir]) .kucuk-ad {
-  text-decoration: none;
-}
-
 @media (hover: hover) {
   .kucuk:not(:disabled):hover :is(.kucuk-kasa, .kucuk-ayak) {
     translate: 0 -0.375rem;

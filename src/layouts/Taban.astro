@@ -1,10 +1,11 @@
 ---
 // ASDers sayfalarının (ve kökteki rehberin) yerleşimi: ortak kabuk ve tek satırlı üst bilgi. Vurgu
-// mürekkeptir; ürün kartının rengi /urunler.css'ten gelir.
+// ilk ürünün çivitidir (ADR 0019).
 import "@asders/tarz/css/hepsi.css";
-import "@asders/tarz/css/urun/asders.css";
+import "@asders/tarz/css/urun/cizelge.css";
 import "../styles/asders.css";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
+import Marka from "../components/Marka.astro";
 import SimgeTema from "../components/SimgeTema.astro";
 import { ceviri } from "../i18n";
 import { adres } from "../lib/adres";
@@ -15,8 +16,6 @@ import Kabuk from "./Kabuk.astro";
 
 interface Props extends SayfaOzellikleri {
   dil: Dil;
-  /** Ana sayfa: tek satırlık alt bilgi (components/SadeAltBilgi.astro). */
-  sade?: boolean;
 }
 
 const { dil, ...seo } = Astro.props;
@@ -28,6 +27,7 @@ const suAn = seo.yol === undefined ? "" : adres(dil, seo.yol);
     <slot name="head" />
   </Fragment>
   <UstBilgi slot="ust" genel={genelSatir(dil, urunAcik(dil))} suAn={suAn} diller={dilBaglari(dil, seo.yol, seo.diller)} dillerAdi={ceviri(dil).dilSecimi.ust}>
+    <Marka slot="simge" />
     <SimgeTema dil={dil} slot="ust-sag" />
   </UstBilgi>
   <slot />

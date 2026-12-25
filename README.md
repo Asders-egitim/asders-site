@@ -57,8 +57,8 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
   itibaren pencereyle büyür (`styles/genel.css`); üst bilgi, gövde ve alt bilgi aynı kenardadır. Sütunlar: ürün
   ana sayfası `styles/cizelge/ana-bolumler.css`, ürün bilgi sayfaları `ic-duzen.css`, rehber yazısı `ic-makale.css`.
   Bölüm ritmi her sayfada 48 px (dar ekranda 32 px). Ürün ana sayfasının telefon sıkılaştırması `ana-dar.css`'te.
-- **Ana sayfa** (ADR 0016): iki satırlık tanıtım, ziyaretçinin kaydırdığı ürün şeridi (`components/ana/UrunSeridi.astro`),
-  Biz kimiz, tek satır iletişim. Yeni ürün hazır olunca kartı şeride eklenir.
+- **Ana sayfa** (ADR 0019): açılış, ziyaretçinin kaydırdığı ürün slaytları (`components/ana/UrunSeridi.astro`), üç adım, Biz kimiz,
+  sorular, çağrı. Yüzün renkleri `styles/yuz-belirtec.css`, kuralları `styles/yuz.css` içindedir.
 - **Diller** (ADR 0017): üstte "TR EN DE", altta tam adlar; bağlantı aynı sayfanın karşılığına gider, karşılığı yoksa
   çizilmez (`dilBaglari`). Ürün sayfaları da üç dildedir, rehber yalnız Türkçe (ADR 0018). Tırnak içindeki arayüz
   adları `tests/veri/arayuz-adlari.json` ile sınanır: uygulamanın sözleri değişince o dosya yenilenir. Yeni sayfa: yol tablosuna satır, `src/sayfalar/<ad>.astro`, her dilin sözü.

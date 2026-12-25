@@ -1,71 +1,33 @@
 ---
-// Biz kimiz: iki kurucu, ad ve görev. Her biri uygulamadaki ders kutusu gibi kendi renginde bir alandır; baş harfli kare
-// yoktur: ikisi de "AS"tır, "Ad / Al" ise kısaltma değil sözcük gibi okunur (ADR 0016).
+// Biz kimiz (ADR 0019): kimin kurduğu iri bir cümleyle, iki kurucu adı, görevi ve işinin simgesiyle. Baş harfli kare yoktur:
+// ikisi de "AS"tır. Simgeler Lucide'dandır (THIRD-PARTY.md).
 import { ceviri } from "../../i18n";
 import type { Dil } from "../../lib/site";
+import "../../styles/biz.css";
 
 interface Props {
   dil: Dil;
 }
 
 const t = ceviri(Astro.props.dil).ana.biz;
+const simgeler = [
+  ["M12 7v14", "M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"],
+  ["m18 16 4-4-4-4", "m6 8-4 4 4 4", "m14.5 4-5 16"],
+];
 ---
 <section class="as-bolum biz" id="biz">
-  <div class="as-sayfa bes-yedi">
-    <h2>{t.baslik}</h2>
+  <div class="as-sayfa biz__ic">
+    <div class="biz__soz">
+      <h2>{t.baslik}</h2>
+      <p>{t.soz}</p>
+    </div>
     <ul>
-      {t.kurucular.map(({ ad, gorev }) => <li><b>{ad}</b> <span>{gorev}</span></li>)}
+      {t.kurucular.map(({ ad, gorev }, i) => (
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{simgeler[i]?.map((d) => <path d={d} />)}</svg>
+          <b>{ad}</b> <span>{gorev}</span>
+        </li>
+      ))}
     </ul>
   </div>
 </section>
-
-<style>
-  h2 {
-    margin: 0;
-  }
-
-  ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: var(--as-bosluk-4) var(--as-bosluk-5);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
-    --renk: var(--as-kimlik-12);
-
-    display: grid;
-    align-content: start;
-    gap: var(--as-bosluk-1);
-    max-width: none;
-    margin: 0;
-    padding: var(--as-bosluk-5);
-    border-radius: var(--as-kose-lg);
-    background: var(--renk);
-    color: var(--as-renk-ustu);
-  }
-
-  li + li {
-    --renk: var(--as-kimlik-5);
-  }
-
-  b {
-    font-family: var(--as-yazi-anlati);
-    font-size: 2rem;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-
-  /* Koyuda zemin koyulaşır, renk adda ve kenarda kalır (Sırada kartlarındaki gibi). */
-  :root[data-tema="koyu"] li {
-    border: 2px solid var(--renk);
-    background: var(--as-kagit);
-    color: var(--as-metin);
-
-    & b {
-      color: var(--renk);
-    }
-  }
-</style>

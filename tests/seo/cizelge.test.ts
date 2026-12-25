@@ -104,7 +104,8 @@ describe("ürün açık", () => {
   it("ASDers sayfalarından ürüne: ana sayfa, iletişim ve 404 içeriği; üst satırda Çizelge ve Yardım", () => {
     const sayfa = Object.fromEntries(sayfalar(true));
     const govde: Record<string, string[]> = {
-      "tr/index.html": ["/tr/cizelge/"],
+      // Ürün slaytı ve sayfanın sonundaki çağrı.
+      "tr/index.html": ["/tr/cizelge/", "/tr/cizelge/"],
       // Dönüş bağlantısı (gizli, betik açar), Lisans formu (konu seçilince) ve Yardım.
       "tr/iletisim/index.html": ["/tr/cizelge/", "/tr/cizelge/lisans/#yaz", "/tr/cizelge/yardim/"],
       "404.html": ["/tr/cizelge/"],

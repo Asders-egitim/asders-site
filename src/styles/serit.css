@@ -1,160 +1,74 @@
-/* Ana sayfanın ürün şeridi (components/ana/UrunSeridi.astro): @asders/tarz Serit'inin yeri, ilk kartın başlığı, oklar.
-   İkinci kartın içi sirada.css'tedir. */
-
-/* İki satırlık ızgara şeridinkidir: oklar kartların satırına konur (düğmeler sarsa da). */
+/* Ana sayfanın ürün şeridi (components/ana/UrunSeridi.astro): ürün adları ortada, altında ekran genişliğinde slayt.
+   Yapısı ve betiği @asders/tarz Serit'inindir. */
 .urun-seridi {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  row-gap: var(--as-bosluk-3);
-  padding-block-start: var(--as-bosluk-4);
+  padding-block: clamp(1.5rem, 2vw, 2rem) 0;
 }
 
 .urun-seridi > .as-serit {
-  --as-kart-zemin: var(--as-kagit);
-  --as-serit-gorunen: 6rem;
-  /* Karşı kartın görünen payı: ikinci kart öndeyken Çizelge'nin yalnız boş kenarı görünür. */
-  --onceki-pay: 2rem;
+  --as-serit-gorunen: 0rem;
+  --as-serit-ara: 1.5rem;
+  --as-serit-ic: 0rem;
 
-  grid-area: 1 / 1 / 3 / 2;
-  grid-template-rows: subgrid;
-  scroll-margin-block-start: var(--as-bosluk-4);
+  gap: 1.5rem;
+  scroll-margin-block-start: 6rem;
 }
 
-.urun-seridi .as-serit__yol {
-  grid-row: 2;
+.urun-seridi .as-serit__slayt {
+  flex-basis: 100%;
+  border: 0;
+  border-radius: clamp(1.25rem, 3vw, 2.25rem);
+  background: none;
 }
 
-.urun-seridi .as-serit__slayt:first-child {
-  padding-inline: max(var(--as-serit-ic), var(--onceki-pay));
+/* ------------------------------------------------ ürün adları: ortada, tek hap */
+.urun-seridi .as-serit__secici {
+  justify-self: center;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border-radius: 1.75rem;
+  background: var(--as-arac-2);
 }
 
-/* Küçük dizüstünde (1280 px) pay ve kenar daralır: yan cihazlar ekranın iki yanında kalır. */
-@media (min-width: 64rem) and (max-width: 82.49rem) {
-  .urun-seridi > .as-serit {
-    --as-serit-gorunen: 4rem;
-    --as-serit-ic: 1rem;
-    --onceki-pay: 1rem;
-  }
-}
-
-/* Şerit sayfanın sol kenarından başlar; dar ekranda sağda pencerenin kenarına dayanır: karta en çok yer kalır. */
-@media (max-width: 63.99rem) {
-  .urun-seridi.as-sayfa {
-    padding-inline-end: 0;
-  }
-
-  /* İkinci kart pencerenin kenarına dayanmaz. */
-  .urun-seridi .sirada {
-    padding-inline-end: var(--as-kenar-boslugu);
-  }
-
-  .urun-seridi > .as-serit {
-    /* px: okur yazıyı büyütünce boşluk büyümez, yer yazıya kalır. */
-    --as-serit-gorunen: 28px;
-    --as-serit-ara: var(--as-bosluk-2);
-    --as-serit-ic: 12px;
-    --onceki-pay: 12px;
-  }
-}
-
-@media (min-width: 48rem) and (max-width: 63.99rem) {
-  .urun-seridi > .as-serit {
-    --as-serit-gorunen: 3.5rem;
-  }
-}
-
-/* En dar telefonda ızgara, küçük tablette (704 px) üç gün sığsın diye kenarlar incelir. */
-@media (max-width: 21.99rem), (min-width: 40rem) and (max-width: 47.99rem) {
-  .urun-seridi > .as-serit {
-    --as-serit-gorunen: 0.5rem;
-    --as-serit-ara: 0.375rem;
-    --as-serit-ic: 0.5rem;
-    --onceki-pay: 0.5rem;
-  }
-}
-
-/* Telefonda iki düğme yan yana kalır: önce boşlukları daralır, en darda sözleri ikişer satır olur. */
-@media (max-width: 24.99rem) {
-  .urun-seridi .as-serit__dugme {
-    padding-inline: 0.75rem;
-  }
-}
-
-@media (max-width: 22.99rem) {
-  .urun-seridi .as-serit__dugme {
-    width: min-content;
-  }
-}
-
-/* ------------------------------------------------ kartın başlığı: ad, yanında ne olduğu */
-.urun-karti .kart-basligi {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--as-bosluk-3);
-  margin-block-end: var(--as-bosluk-3);
-}
-
-.urun-tanimi {
-  color: var(--as-soluk);
-  font-size: var(--as-boy-3);
-  font-weight: 400;
-}
-
-@media (max-width: 39.99rem) {
-  .urun-seridi {
-    padding-block-start: var(--as-bosluk-3);
-  }
-
-  .urun-karti .kart-basligi {
-    flex-direction: column;
-    margin-block-end: var(--as-bosluk-2);
-    margin-inline-end: var(--as-bosluk-6);
-    font-size: var(--as-boy-3);
-    line-height: var(--as-satir-siki);
-  }
-}
-
-/* Alçak telefon: üç sınıf satırı ilk ekranda kalsın. */
-@media (max-width: 39.99rem) and (max-height: 47rem) {
-  .urun-seridi {
-    row-gap: var(--as-bosluk-2);
-    padding-block-start: var(--as-bosluk-2);
-  }
-
-  .urun-seridi > .as-serit {
-    --as-serit-ic: 0.375rem;
-  }
-
-  .urun-karti .kart-basligi {
-    line-height: 1.2;
-  }
-}
-
-/* ------------------------------------------------ oklar */
-/* Geniş ekranda sıradaki kartın boş kenarının ortasında; dar ekranda kartın üst köşesinde, başlığın yanında. Sahnenin
-   üstüne binmez (e2e/ortak/serit.spec.ts). */
-.serit-ok {
-  position: absolute;
-  z-index: 1;
-  display: grid;
-  grid-area: 2 / 1 / 3 / 2;
-  align-self: center;
-  justify-self: end;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  margin-inline: 1.5rem;
-  padding: 0;
-  border: 1px solid var(--as-kenar);
+.urun-seridi .as-serit__dugme.as-serit__dugme {
+  margin: 0;
+  padding-inline: 1.375rem;
+  border: 0;
   border-radius: var(--as-kose-tam);
+  background: transparent;
+  color: var(--as-soluk);
+}
+
+.urun-seridi .as-serit__dugme:hover {
+  color: var(--as-metin);
+}
+
+.urun-seridi .as-serit__dugme.as-serit__dugme[aria-current="true"] {
   background: var(--as-kagit);
   box-shadow: var(--as-kot-2);
   color: var(--as-metin);
+}
+
+/* ------------------------------------------------ oklar: ürün adlarının satırında, sağda */
+.serit-oklar {
+  position: absolute;
+  inset-block-start: calc(clamp(1.5rem, 2vw, 2rem) + 0.25rem);
+  inset-inline-end: var(--as-kenar-boslugu);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.serit-ok {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid var(--as-cizgi);
+  border-radius: 50%;
+  background: var(--as-kagit);
+  color: var(--as-metin);
   cursor: pointer;
-  transition: background-color var(--as-sure-hizli) var(--as-yay);
 }
 
 .serit-ok[hidden] {
@@ -162,53 +76,65 @@
 }
 
 .serit-ok:hover {
-  background: var(--as-vurgu-zemin);
+  border-color: var(--as-vurgu);
+  color: var(--as-vurgu);
 }
 
-.serit-ok--onceki {
-  justify-self: start;
-  margin-inline: 0.75rem;
-}
-
-@media (min-width: 64rem) and (max-width: 82.49rem) {
-  .serit-ok {
-    margin-inline: 0.5rem;
-  }
-
-  .serit-ok--onceki {
-    margin-inline: 0.25rem;
-  }
+.serit-ok[aria-disabled="true"] {
+  border-color: var(--as-cizgi-ince);
+  color: var(--as-cizgi-koyu);
+  cursor: default;
 }
 
 @media (max-width: 63.99rem) {
-  .serit-ok {
-    align-self: start;
-    margin-block-start: 0.375rem;
-    margin-inline: 0.25rem;
+  .urun-karti {
+    padding-block-end: 2rem;
   }
 
-  .serit-ok--onceki {
-    justify-self: end;
-    margin-inline-end: calc(var(--as-kenar-boslugu) + var(--as-bosluk-3));
-    margin-block-start: var(--as-bosluk-3);
+  .serit-oklar {
+    display: none;
   }
 }
 
-/* Başlığın tek satır, payın ince olduğu küçük tablette ok kartın üst kenarına oturur. */
-@media (min-width: 40rem) and (max-width: 47.99rem) {
-  .serit-ok--sonraki {
-    margin-block-start: -0.5rem;
+/* ------------------------------------------------ Çizelge'nin slaytı */
+.urun-karti {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(var(--yuz-alan-2), var(--yuz-alan) 45%, var(--yuz-parilti));
+}
+
+.urun-basi {
+  padding-block: clamp(2rem, 4.5cqw, 4rem) clamp(1.5rem, 3cqw, 2.75rem);
+  text-align: center;
+}
+
+.urun-basi h2 {
+  max-width: 16em;
+  margin: 0 auto;
+}
+
+.urun-basi p {
+  max-width: 34rem;
+  margin: 0.875rem auto 0;
+  color: var(--as-soluk);
+  font-size: 1.25rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+@media (max-width: 39.99rem) {
+  .urun-seridi .as-serit__dugme.as-serit__dugme {
+    padding-inline: 0.8125rem;
   }
 }
 
-@media (min-width: 48rem) and (max-width: 63.99rem) {
-  .serit-ok--sonraki {
-    align-self: center;
-  }
+:root[data-tema="koyu"] .urun-seridi .as-serit__dugme.as-serit__dugme[aria-current="true"] {
+  background: var(--as-vurgu);
+  color: var(--as-vurgu-ustu);
 }
 
 @media print {
-  .serit-ok {
+  .serit-oklar {
     display: none;
   }
 }

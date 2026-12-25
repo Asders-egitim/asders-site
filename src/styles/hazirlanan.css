@@ -1,0 +1,118 @@
+/* Hazırlanan ürünün slaytı (components/ana/Hazirlanan.astro): kendi renginde büyük alan, solda adı, sağda çizimi. */
+.hazirlanan {
+  --alan: var(--yuz-kayisi);
+  --kasa: var(--yuz-murekkep);
+  --yuzey: var(--yuz-acik);
+  --cizgi: var(--yuz-murekkep);
+
+  display: grid;
+  align-content: start;
+  gap: 2.5rem 4rem;
+  height: 100%;
+  min-height: 34rem;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  border-radius: inherit;
+  background: var(--alan);
+  color: var(--yuz-murekkep);
+}
+
+.hazirlanan--tahta {
+  --alan: var(--yuz-nane);
+}
+
+.hazirlanan p {
+  width: fit-content;
+  margin: 0 0 1.25rem;
+  padding: 0.25rem 1rem;
+  border-radius: 99px;
+  background: var(--yuz-murekkep);
+  color: var(--yuz-acik);
+  font-weight: 600;
+}
+
+.hazirlanan h2 {
+  margin: 0;
+  font-size: clamp(2.25rem, 1.2rem + 3.8vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+.cizim {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 60rem) {
+  .hazirlanan {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.cizim__kasa {
+  fill: var(--kasa);
+}
+
+.cizim__yuzey,
+.cizim__kalem rect {
+  fill: var(--yuzey);
+}
+
+.cizim__arka {
+  fill: color-mix(in srgb, var(--yuzey) 60%, var(--alan));
+}
+
+.cizim__cizgi path {
+  fill: none;
+  stroke: var(--cizgi);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cizim__cizgi .cizim__vurgu {
+  stroke: var(--alan);
+}
+
+.cizim__kalem :is(path, rect) {
+  stroke: var(--cizgi);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.cizim__uc {
+  fill: var(--cizgi);
+}
+
+.cizim__vurgu-dolu {
+  fill: var(--alan);
+}
+
+.cizim__satir path {
+  stroke: color-mix(in srgb, var(--cizgi) 28%, var(--yuzey));
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.cizim__siklar :is(circle, path) {
+  fill: none;
+  stroke: var(--cizgi);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cizim__siklar .secili {
+  & circle {
+    fill: var(--alan);
+  }
+}
+
+@media print {
+  .hazirlanan {
+    min-height: 0;
+  }
+
+  .cizim {
+    display: none;
+  }
+}

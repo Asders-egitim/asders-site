@@ -1,48 +1,39 @@
 ---
-// Şeridin ok düğmeleri: kartın kenarında, 48 px. Adı gidilecek kartı söyler. Kayma işini şeridin adlı düğmesi yapar: ok
-// ona basar, hangisinin görüneceğini onun `aria-current`ından okur. Betik yoksa görünmez. Simge Lucide'dandır (THIRD-PARTY.md).
+// Şeridin iki oku, ürün adlarının yanında. Kaydırma işini şeridin adlı düğmesi yapar (@asders/tarz Serit): ok yanındakine
+// basar, hangisinin göründüğünü `aria-current`tan okur. Betik yoksa görünmez. Simge Lucide'dandır (THIRD-PARTY.md).
 interface Props {
-  /** Erişilebilir adlar: "Sonraki: Sıradaki ürünler", "Önceki: ASDers Çizelge". */
   sonraki: string;
   onceki: string;
 }
 
 const oklar = [
-  { yon: "sonraki", ad: Astro.props.sonraki, git: 1, yollar: ["M5 12h14", "m12 5 7 7-7 7"] },
-  { yon: "onceki", ad: Astro.props.onceki, git: 0, yollar: ["m12 19-7-7 7-7", "M19 12H5"] },
+  { yon: -1, ad: Astro.props.onceki, yollar: ["m12 19-7-7 7-7", "M19 12H5"] },
+  { yon: 1, ad: Astro.props.sonraki, yollar: ["M5 12h14", "m12 5 7 7-7 7"] },
 ];
 ---
-{
-  oklar.map(({ yon, ad, git, yollar }) => (
-    <button type="button" class:list={["serit-ok", `serit-ok--${yon}`]} aria-label={ad} data-serit-ok={git} hidden>
+<div class="serit-oklar">
+  {oklar.map(({ yon, ad, yollar }) => (
+    <button type="button" class="serit-ok" aria-label={ad} data-serit-ok={yon} hidden>
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         {yollar.map((d) => <path d={d} />)}
       </svg>
     </button>
-  ))
-}
+  ))}
+</div>
 
 <script>
-  const oklar = [...document.querySelectorAll<HTMLButtonElement>("[data-serit-ok]")];
+  const adlar = [...document.querySelectorAll<HTMLButtonElement>("[data-serit-git]")];
+  const acik = () => adlar.findIndex((d) => d.getAttribute("aria-current") === "true");
 
-  for (const ok of oklar) {
-    const dugme = document.querySelector<HTMLButtonElement>(
-      `[data-serit-git="${ok.dataset.seritOk}"]`,
-    );
-    if (!dugme) continue;
-    const isaretle = () => {
-      const gizlenecek = dugme.getAttribute("aria-current") === "true";
-      const odakta = document.activeElement === ok;
-      ok.hidden = gizlenecek;
-      // Basılan ok kaybolunca klavye odağı öbür oka geçer.
-      if (gizlenecek && odakta) {
-        const obur = oklar.find((o) => o !== ok);
-        if (obur) obur.hidden = false;
-        obur?.focus({ preventScroll: true });
-      }
-    };
-    ok.addEventListener("click", () => dugme.click());
-    new MutationObserver(isaretle).observe(dugme, { attributeFilter: ["aria-current"] });
+  for (const ok of document.querySelectorAll<HTMLButtonElement>("[data-serit-ok]")) {
+    const yon = Number(ok.dataset.seritOk);
+    // `disabled` değil: basılan ok uca gelince klavye odağı kaybolmasın.
+    const isaretle = () => ok.setAttribute("aria-disabled", String(!adlar[acik() + yon]));
+    ok.addEventListener("click", () => adlar[acik() + yon]?.click());
+    for (const ad of adlar) {
+      new MutationObserver(isaretle).observe(ad, { attributeFilter: ["aria-current"] });
+    }
+    ok.hidden = false;
     isaretle();
   }
 </script>

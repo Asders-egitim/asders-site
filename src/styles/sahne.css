@@ -53,34 +53,6 @@
   border-radius: calc(var(--kose) - var(--kasa) * 0.6);
 }
 
-/* Öndeki cihazın adı: bilgisayarda ve tablette alt kenarın üstünde (marka yazısı gibi), telefonda altındadır. */
-.on-ad {
-  position: absolute;
-  inset: auto 0 0;
-  display: grid;
-  place-items: center;
-  height: calc(var(--kasa) + var(--cene));
-  color: var(--kasa-yazisi);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.sahne[data-onde="ekran"] .on-ad > :not([data-cihaz="ekran"]),
-.sahne[data-onde="tablet"] .on-ad > :not([data-cihaz="tablet"]),
-.sahne[data-onde="telefon"] .on-ad > :not([data-cihaz="telefon"]) {
-  display: none;
-}
-
-.sahne[data-onde="telefon"] .on-ad {
-  inset-block: 100% auto;
-  height: auto;
-  padding-block-start: 0.25rem;
-  color: var(--as-metin);
-  font-size: var(--as-boy-3);
-  line-height: 1.2;
-}
-
 /* Ekranın ayağı: boyun ve taban. */
 .on-ayak,
 .kucuk-ayak {
@@ -259,7 +231,6 @@
   }
 
   .on-ayak,
-  .on-ad,
   .kucuk {
     display: none;
   }

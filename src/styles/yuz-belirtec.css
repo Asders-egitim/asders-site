@@ -1,0 +1,55 @@
+/* Sitenin yüzünün renkleri (ADR 0019): sabit renk yalnız burada yazılır, öbür dosyalar adı kullanır. */
+/* Ağırlık iki kez yazılır: paketin koyu belirteçleri de iki parçalı seçicidir. */
+:root:root {
+  --as-masa: #ffffff;
+  --as-arac: #f4f6fd;
+  --as-arac-2: #eceffa;
+  --as-metin: #0d1330;
+  --as-soluk: #4a5170;
+  --as-cizgi-ince: #e4e7f3;
+  --as-cizgi: #d3d8ea;
+  /* Ürünün sahnesi ve büyük alanlar. */
+  --yuz-alan: #e6e9ff;
+  --yuz-alan-2: #f4f6fd;
+  --yuz-parilti: #c9d0ff;
+  --yuz-cagri: #2b2fc4;
+  --yuz-cagri-isik: #7c82ff;
+  --yuz-cagri-ustu: #ffffff;
+  --yuz-cagri-duz: #e1e4ff;
+  /* Renkli alanların üstündeki yazı iki görünümde de koyudur. */
+  --yuz-murekkep: #0d1330;
+  --yuz-acik: #ffffff;
+  --yuz-kagit-cizgi: #e4e7f3;
+  --yuz-kagit-soluk: #4a5170;
+  --yuz-golge: rgb(13 19 48 / 0.35);
+  --yuz-bos: rgb(255 255 255 / 0.18);
+  --yuz-civit-ust: #4a4ff0;
+  --yuz-tahta: #1c6b52;
+  --yuz-pdf: #c4261a;
+  --yuz-nane: #a5e8cd;
+  --yuz-kayisi: #ffd9a8;
+  --yuz-seftali: #ffc9b8;
+  --yuz-gok: #bfe0ff;
+}
+
+@media screen {
+  :root:root[data-tema="koyu"] {
+    --as-masa: #090c18;
+    --as-arac: #0e1222;
+    --as-arac-2: #0b0f1d;
+    --as-kagit: #141a2e;
+    --as-kagit-gomuk: #10152a;
+    --as-metin: #eef1fb;
+    --as-soluk: #b3bad4;
+    --as-cizgi-ince: #1e2540;
+    --as-cizgi: #2c3557;
+    --yuz-alan: #12183a;
+    --yuz-alan-2: #0f1427;
+    --yuz-parilti: #27308a;
+    /* Büyük alanlar bir ton kısılır: göz almaz, renk kalır. */
+    --yuz-nane: #6fc7a4;
+    --yuz-kayisi: #e8b273;
+    --yuz-seftali: #e39d86;
+    --yuz-gok: #86b8e6;
+  }
+}

@@ -1,0 +1,56 @@
+---
+// Üç adımda program (ADR 0019): yazın, dizdirin, gönderin. Her kartın çizimi sahnedeki örnek okulun verisinden yapılır;
+// ekran okuyucuya kapalıdır, söz yanındadır.
+import { aynaGozleri } from "../../demo/ayna-cizim";
+import { GUNDEKI_SAAT } from "../../demo/cekirdek/veri";
+import { ceviri } from "../../i18n";
+import { demo } from "../../i18n/demo";
+import type { Dil } from "../../lib/site";
+import "../../styles/adimlar.css";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const t = ceviri(dil).ana.adimlar;
+const { hafta, gunler, telefon, uygulama } = demo(dil);
+const ogretmenler = [...new Map(hafta.dersler.map((d) => [d.ogretmen.kod, d.ogretmen])).values()];
+const GUN = 3;
+const gozler = aynaGozleri(hafta, 0, GUN).filter((g) => g.yer.saat % 2 === 0 && g.yer.saat < GUNDEKI_SAAT - 1);
+const kisi = ogretmenler[0];
+const haftasi = hafta.dersler.filter((d) => d.ogretmen.kod === kisi?.kod && d.yer);
+---
+<section class="as-bolum adimlar">
+  <div class="as-sayfa">
+    <h2>{t.baslik}</h2>
+    <ol>
+      {t.liste.map(({ baslik, metin }, i) => (
+        <li>
+          <div class="adim__cizim" data-adim={i + 1} aria-hidden="true">
+            {i === 0 && ogretmenler.slice(0, 4).map((o) => (
+              <span class="satir"><i data-renk={o.renk} /><b>{o.ad}</b><em>{o.brans}</em></span>
+            ))}
+            {i === 1 && (
+              <>
+                <span class="mini">{gozler.map((g) => <i data-renk={g.ders?.ogretmen.renk} />)}</span>
+                <span class="dugme">{uygulama.diz}</span>
+              </>
+            )}
+            {i === 2 && kisi && (
+              <span class="kagit">
+                <b>{kisi.ad}</b>
+                {gunler.slice(0, 4).map((gun, g) => (
+                  <span><em>{gun}</em>{haftasi.filter((d) => d.yer?.gun === g).map((d) => <i data-renk={kisi.renk}>{telefon.kisaSinif(d.sinif.ad)}</i>)}</span>
+                ))}
+                <u>PDF</u>
+              </span>
+            )}
+          </div>
+          <h3>{baslik}</h3>
+          <p>{metin}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,76 @@
+/* Biz kimiz (components/ana/Biz.astro). */
+main .as-bolum.biz.biz {
+  background: var(--as-arac);
+}
+
+.biz__ic {
+  display: grid;
+  align-items: center;
+  gap: 3rem 5rem;
+}
+
+@media (min-width: 60rem) {
+  .biz__ic {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.biz h2 {
+  margin: 0 0 1rem;
+  color: var(--as-vurgu);
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
+.biz__soz > p {
+  margin: 0;
+  font-family: var(--as-yazi-anlati);
+  font-size: var(--as-boy-6);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.biz ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.biz li {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 0.25rem;
+  min-height: 17rem;
+  max-width: none;
+  margin: 0;
+  padding: 1.75rem;
+  border-radius: 1.75rem;
+  background: var(--yuz-seftali);
+  color: var(--yuz-murekkep);
+}
+
+.biz li + li {
+  background: var(--yuz-gok);
+}
+
+.biz svg {
+  width: 3.5rem;
+  height: 3.5rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.biz b {
+  font-family: var(--as-yazi-anlati);
+  font-size: 1.875rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
