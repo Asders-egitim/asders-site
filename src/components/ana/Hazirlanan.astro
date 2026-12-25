@@ -1,16 +1,13 @@
 ---
-// Şeridin ikinci kartı: hazırlanan iki yazılım, iki renk alanında. Yalnız adları ve "Hazırlanıyor" yazar. Altlarındaki
-// çizim simgedir, sitenindir ve ekran okuyucuya kapalıdır: tahtada kalem izi, kâğıtta soru ve şıkları. Ürün ekranı ya da
-// özellik göstermez. Harfler yazı değil çizgidir.
-import { ceviri } from "../../i18n";
-import type { Dil } from "../../lib/site";
-
+// Hazırlanan bir yazılımın slaytı: adı, "Hazırlanıyor" ve büyük bir çizim. Çizim simgedir, sitenindir ve ekran okuyucuya
+// kapalıdır: bir ürün ekranı ya da özellik göstermez. Harfler yazı değil çizgidir.
 interface Props {
-  dil: Dil;
+  ad: string;
+  durum: string;
+  tur: "tahta" | "soru";
 }
 
-const t = ceviri(Astro.props.dil).ana.urunler;
-const [tahta, soru] = t.hazirlanan;
+const { ad, durum, tur } = Astro.props;
 /** A-E: kendi kutusunun ortasına göre çizgiler. */
 const HARFLER = [
   "M-8 11 0-11 8 11M-5 4H5",
@@ -20,11 +17,12 @@ const HARFLER = [
   "M7-11H-6V11H7M-6 0H5",
 ];
 ---
-<div class="sirada">
-  <h2 class="as-gorunmez">{t.sirada}</h2>
-  <div class="sirada__alan">
-    <h3>{tahta}</h3>
-    <p>{t.durum}</p>
+<div class:list={["hazirlanan", `hazirlanan--${tur}`]}>
+  <div class="hazirlanan__soz">
+    <p>{durum}</p>
+    <h2>{ad}</h2>
+  </div>
+  {tur === "tahta" ? (
     <svg class="cizim" viewBox="0 0 480 284" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">
       <rect class="cizim__kasa" x="2" y="2" width="476" height="264" rx="18" />
       <rect class="cizim__yuzey" x="16" y="16" width="448" height="228" rx="8" />
@@ -39,10 +37,7 @@ const HARFLER = [
         <path class="cizim__vurgu-dolu" d="M-9-92v-9a9 9 0 0 1 18 0v9Z" />
       </g>
     </svg>
-  </div>
-  <div class="sirada__alan">
-    <h3>{soru}</h3>
-    <p>{t.durum}</p>
+  ) : (
     <svg class="cizim" viewBox="0 0 480 284" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">
       <rect class="cizim__arka" x="22" y="12" width="446" height="250" rx="10" transform="rotate(2.5 245 137)" />
       <rect class="cizim__yuzey cizim__kagit" x="10" y="8" width="446" height="262" rx="10" />
@@ -59,5 +54,5 @@ const HARFLER = [
         ))}
       </g>
     </svg>
-  </div>
+  )}
 </div>

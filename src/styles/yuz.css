@@ -1,0 +1,178 @@
+/* Sitenin yüzü (ADR 0019), bütün sayfalarda en son yüklenir: iri ve kalın başlık yazısı, beyaz zemin, çivit vurgu, geniş
+   boşluk, yuvarlak düğme, yapışan üst bilgi. Paketin (@asders/tarz) belirteçlerini değiştirir, kurallarını yeniden yazmaz.
+   Yazı yüzü sitededir, dışarıdan çekilmez (OFL, THIRD-PARTY.md). */
+@import "./yuz-belirtec.css";
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+:root {
+  --as-yazi-anlati: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --as-boy-6: clamp(1.75rem, 1.05rem + 2.8vw, 3rem);
+  --as-boy-7: clamp(2.25rem, 1.2rem + 4.4vw, 4rem);
+  --as-satir-baslik: 1.1;
+  --as-kose-md: 12px;
+  --as-kose-lg: 20px;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Ders renkleri: sahnenin dışındaki çizimler de aynı on iki renkten seçer. */
+[data-renk="1"] {
+  --renk: var(--as-kimlik-1);
+}
+
+[data-renk="2"] {
+  --renk: var(--as-kimlik-2);
+}
+
+[data-renk="3"] {
+  --renk: var(--as-kimlik-3);
+}
+
+[data-renk="4"] {
+  --renk: var(--as-kimlik-4);
+}
+
+[data-renk="5"] {
+  --renk: var(--as-kimlik-5);
+}
+
+[data-renk="6"] {
+  --renk: var(--as-kimlik-6);
+}
+
+[data-renk="7"] {
+  --renk: var(--as-kimlik-7);
+}
+
+[data-renk="8"] {
+  --renk: var(--as-kimlik-8);
+}
+
+[data-renk="9"] {
+  --renk: var(--as-kimlik-9);
+}
+
+[data-renk="10"] {
+  --renk: var(--as-kimlik-10);
+}
+
+[data-renk="11"] {
+  --renk: var(--as-kimlik-11);
+}
+
+[data-renk="12"] {
+  --renk: var(--as-kimlik-12);
+}
+
+/* ------------------------------------------------ bölümler */
+main .as-bolum:not(.kapanis),
+main .as-sayfa-basi,
+main .as-akis,
+main .kisa-sayfa {
+  background: var(--as-masa);
+}
+
+main .as-bolum {
+  padding-block: 3.5rem;
+}
+
+@media (min-width: 60rem) {
+  main .as-bolum {
+    padding-block: 5rem;
+  }
+}
+
+/* ------------------------------------------------ düğme */
+.as-dugme {
+  border-radius: var(--as-kose-tam);
+  padding-inline: 1.5rem;
+}
+
+/* ------------------------------------------------ üst bilgi */
+/* Yapışan üst bilgi, odaklanan ya da bağlantıyla gidilen yerin üstünü örtmez. */
+html {
+  scroll-padding-block: 5.5rem 1rem;
+}
+
+body > header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+}
+
+.as-ustbilgi {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--as-masa) 88%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.as-ustbilgi__ic {
+  min-height: 4.5rem;
+}
+
+.as-ad.as-ad--ust {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.as-menu a[aria-current] {
+  color: var(--as-vurgu);
+}
+
+/* Telefonda üst bilgi iki satırdır: yapışırsa ekranın çoğunu tutar. */
+@media (max-width: 47.99rem) {
+  html {
+    scroll-padding-block: 1rem;
+  }
+
+  body > header {
+    position: static;
+  }
+}
+
+/* Markanın simgesi: hafta ızgarasından dört kutu. */
+.as-ad > svg.marka {
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 0;
+}
+
+/* 320 px: ad, bağlantılar ve diller iki satıra ancak simgesiz sığar. */
+@media (max-width: 22.49rem) {
+  .as-ad > svg.marka {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------ alt bilgi */
+body > footer.as-altbilgi {
+  border: 0;
+  background: var(--as-arac);
+}
+
+body > footer .as-mozaik {
+  display: none;
+}

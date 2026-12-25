@@ -27,22 +27,13 @@ test("ürünün durumu bir kez yazar; hiçbir sayfada ürün bağlantısı yok",
   await expect(ana).not.toContainText(/\d\.\d|indir/i);
   const urunler = page.locator("#urunler");
   await expect(urunler.locator("h2")).toHaveText([
-    "ASDers Çizelge: Haftalık ders programı",
-    "Sıradaki ürünler",
-  ]);
-  await expect(urunler.locator("h3")).toHaveText([
+    "Ders programını Çizelge dizsin.",
     "Akıllı tahta uygulaması",
     "Soru üretim atölyesi",
   ]);
   await expect(urunler.getByText("Hazırlanıyor")).toHaveCount(2);
   await expect(urunler.locator("a")).toHaveCount(1);
-  // Ana sayfanın alt bilgisi sadedir; öbür sayfalardaki ürün sözü bağlantı değildir.
-  await expect(page.locator("body > footer nav").first().locator("a")).toHaveText([
-    "Künye",
-    "Gizlilik",
-    /@/,
-  ]);
-  await page.goto("/tr/iletisim/", { waitUntil: "domcontentloaded" });
+  // Alt bilgi her sayfada birdir; ürün sözü bağlantı değildir.
   const altBilgi = page.locator("body > footer");
   await expect(altBilgi).toContainText("ASDers Çizelge: haftalık ders programı");
   await expect(altBilgi.getByRole("link", { name: /Çizelge/ })).toHaveCount(0);
@@ -139,30 +130,39 @@ test("lisans isteği kabul edilmez: JSON 404, form Ürünler bölümüne döner"
   expect(form.headers().location).toBe("/tr/#urunler");
 });
 
-test("ana sayfa: tek eylem Açılınca haber verin; ürünün görüntüsü değil canlı sahnesi, dört bölümden az", async ({
+test("ana sayfa: ürünün tek eylemi Açılınca haber verin; altı bölüm, canlı sahne, görüntü yok", async ({
   page,
 }) => {
   await page.goto("/tr/");
   const dugmeler = page.locator("main .as-dugme");
-  await expect(dugmeler).toHaveText(["Açılınca haber verin"]);
-  await expect(dugmeler).toHaveAttribute("href", "/tr/iletisim/?konu=haber");
+  await expect(dugmeler).toHaveText([
+    "Ürünleri görün",
+    "Bize yazın",
+    "Açılınca haber verin",
+    "Açılınca haber verin",
+    "Bize yazın",
+  ]);
+  for (const d of await dugmeler.filter({ hasText: "haber" }).all()) {
+    await expect(d).toHaveAttribute("href", "/tr/iletisim/?konu=haber");
+  }
   await expect(page.locator("main img")).toHaveCount(0);
-  await expect(page.locator("main > section")).toHaveCount(3);
-  await expect(page.locator("main h2:not(.as-gorunmez)")).toHaveText([
-    "ASDers Çizelge: Haftalık ders programı",
+  await expect(page.locator("main h1")).toHaveText(/Okullar için\s+yazılım yapıyoruz\./);
+  await expect(page.locator("main > section > .as-sayfa > h2, #biz h2, .sorular h2")).toHaveText([
+    "Üç adımda program",
     "Biz kimiz",
+    "Sık sorulanlar",
   ]);
   for (const ad of ["Adem Semiz", "Alparslan Semiz"]) {
     await expect(page.locator("#biz")).toContainText(ad);
   }
-  // En altta tek satır iletişim; marka cümlesi sayfada bir kez (başlık) yazar.
-  await expect(page.locator("main > section").last().getByRole("link")).toHaveAttribute(
-    "href",
-    "/tr/iletisim/",
+  // Yakınlık yalnız Biz kimiz'de, bir kez yazar.
+  await expect(page.locator("#biz .biz__soz > p")).toHaveText(
+    "Bir öğretmen ile yazılımcı oğlu kurdu.",
   );
-  await expect(page.getByText(/dershanelere yazılım yapar/)).toHaveCount(1);
-  // Yakınlık yalnız tanıtımın altında yazar. Renkli şerit ve yazılı görünüm düğmesi yok.
-  await expect(page.locator(".tanitim p")).toHaveText("Bir öğretmen ile yazılımcı oğlu kurdu.");
-  await expect(page.locator("#biz")).not.toContainText(/baba|oğ[ul]/i);
-  await expect(page.locator(".as-mozaik, [data-tema-dugmesi]")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText(/oğlu.*oğlu/s);
+  // Sorular kapalı gelir; açılınca yanıt okunur.
+  const soru = page.locator(".sorular details").first();
+  await expect(soru.locator("p")).toBeHidden();
+  await soru.locator("summary").click();
+  await expect(soru.locator("p")).toBeVisible();
 });

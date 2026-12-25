@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { eposta } from "../lib/site";
-import { altBilgiSutunlari, dilBaglari, genelSatir, sadeBaglar, urunUstu } from "./gezinti";
+import { altBilgiSutunlari, dilBaglari, genelSatir, urunUstu } from "./gezinti";
 
 const adresler = (liste: { href?: string }[]) => liste.map((b) => b.href);
 
@@ -54,13 +54,6 @@ describe("alt bilgi", () => {
     ]);
     expect(adresler(asders?.baglantilar ?? [])[1]).toBe("/tr/rehber/");
     expect(yazin?.baslik).toBe("E-posta");
-  });
-});
-
-describe("ana sayfanın sade alt bilgisi", () => {
-  it("yalnız yasal sayfalar ve e-posta, sayfanın dilinde", () => {
-    expect(adresler(sadeBaglar("tr"))).toEqual(["/tr/kunye/", "/tr/gizlilik/", `mailto:${eposta}`]);
-    expect(adresler(sadeBaglar("de")).slice(0, 2)).toEqual(["/de/impressum/", "/de/datenschutz/"]);
   });
 });
 

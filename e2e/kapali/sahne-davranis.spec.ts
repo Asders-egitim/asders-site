@@ -2,7 +2,7 @@
 // alma, dizme, geri alma, ret, yer değiştirme sorusu, betiksiz hâl. Şeritteki sözler uygulamanınkidir.
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import {
-  ac,
+  sahneyiAc as ac,
   aynadaki,
   CARSAMBA,
   CUMA,

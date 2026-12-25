@@ -1,0 +1,259 @@
+/* Ana sayfanın açılışı (components/ana/Acilis.astro). */
+.acilis {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  /* Eşikler kaba bakar: yazı büyütülünce çevredeki parçalar da çekilir. */
+  container: acilis / inline-size;
+  background:
+    radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--yuz-parilti) 75%, transparent),
+      transparent
+    )
+    50% 60% / 90rem 34rem no-repeat,
+    var(--as-masa);
+}
+
+.acilis__ic {
+  display: grid;
+  justify-items: center;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 4vw, 3.5rem);
+  text-align: center;
+}
+
+.acilis h1 {
+  max-width: 17em;
+  font-size: clamp(2.2rem, 0.85rem + 5.6vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.acilis h1 > span {
+  color: var(--as-vurgu);
+}
+
+@media (min-width: 44rem) {
+  .acilis h1 > span {
+    display: block;
+  }
+}
+
+.acilis p {
+  max-width: 36rem;
+  margin: 1.5rem 0 0;
+  color: var(--as-soluk);
+  font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.4375rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.acilis__dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block-start: 2.25rem;
+}
+
+/* ------------------------------------------------ çevredeki parçalar */
+.acilis__sus {
+  position: absolute;
+  z-index: -1;
+  inset: 0 50% 0 50%;
+  width: 0;
+}
+
+.ucan {
+  position: absolute;
+  left: calc(var(--x) * var(--oran, 1));
+  top: var(--y);
+  rotate: var(--don, 0deg);
+}
+
+.ucan--ders {
+  display: grid;
+  align-content: center;
+  width: 7.75rem;
+  height: 4.75rem;
+  padding-inline: 0.875rem;
+  border-radius: 1rem;
+  background: var(--renk, var(--as-kimlik-8));
+  box-shadow: 0 1.25rem 2.5rem -1rem var(--yuz-golge);
+  color: var(--as-renk-ustu);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+.ucan--ders b {
+  font-size: 1.1875rem;
+}
+
+.ucan[data-yer="1"] {
+  --x: -40rem;
+  --y: 12%;
+  --don: -7deg;
+}
+.ucan[data-yer="2"] {
+  --x: -34rem;
+  --y: 36%;
+  --don: 5deg;
+}
+.ucan[data-yer="3"] {
+  --x: -42rem;
+  --y: 72%;
+  --don: 4deg;
+}
+.ucan[data-yer="4"] {
+  --x: 31rem;
+  --y: 9%;
+  --don: 6deg;
+}
+.ucan[data-yer="5"] {
+  --x: 24rem;
+  --y: 58%;
+  --don: -5deg;
+}
+.ucan[data-yer="6"] {
+  --x: 34rem;
+  --y: 77%;
+  --don: 5deg;
+}
+.ucan[data-yer="7"] {
+  --x: -31rem;
+  --y: 77%;
+  --don: -4deg;
+}
+.ucan[data-yer="8"] {
+  --x: 47rem;
+  --y: 30%;
+  --don: -6deg;
+}
+
+.ucan--tahta {
+  --x: -43.5rem;
+  --y: 43%;
+  --don: 3deg;
+
+  width: 9.5rem;
+  padding: 0.75rem;
+  border-radius: 1.25rem;
+  background: var(--yuz-tahta);
+  box-shadow: 0 1.25rem 2.5rem -1rem var(--yuz-golge);
+}
+
+.ucan--tahta svg {
+  display: block;
+  fill: none;
+  stroke: var(--yuz-acik);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ucan--soru {
+  --x: 32rem;
+  --y: 37%;
+  --don: 3deg;
+
+  display: flex;
+  gap: 0.375rem;
+  padding: 0.75rem;
+  border-radius: 1.25rem;
+  background: var(--as-kagit);
+  box-shadow:
+    0 0 0 1px var(--as-cizgi-ince),
+    0 1.25rem 2.5rem -1rem var(--yuz-golge);
+}
+
+.ucan--soru i {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--as-cizgi);
+  border-radius: 50%;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.ucan--soru i:nth-child(3) {
+  border-color: var(--as-vurgu);
+  background: var(--as-vurgu);
+  color: var(--as-vurgu-ustu);
+}
+
+@container acilis (max-width: 89.99rem) {
+  .ucan {
+    --oran: 0.93;
+  }
+}
+
+/* 1280 px: yazıya en yakın iki parça kalkar. */
+@container acilis (max-width: 83.99rem) {
+  .ucan {
+    --oran: 0.88;
+  }
+
+  .ucan:is([data-yer="2"], [data-yer="5"]) {
+    display: none;
+  }
+}
+
+/* Almanca ve İngilizce başlık uzundur: bir boy küçülür, yazıya değen parça kalkar. */
+.acilis h1:lang(de) {
+  font-size: clamp(2.2rem, 0.85rem + 5vw, 4.5rem);
+}
+
+@media (min-width: 64rem) {
+  .acilis h1:lang(en) {
+    font-size: 5rem;
+  }
+}
+
+@container acilis (max-width: 99.99rem) {
+  .ucan[data-yer="2"]:lang(de) {
+    display: none;
+  }
+}
+
+/* Yazının yanında yer yoksa hiçbiri çizilmez. */
+@container acilis (max-width: 79.99rem) {
+  .acilis__sus {
+    display: none;
+  }
+}
+
+/* Bir kez, aşağıdan yerine oturur. */
+@media (prefers-reduced-motion: no-preference) {
+  .ucan {
+    animation: yerine 900ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  }
+
+  .ucan:nth-child(3n + 1) {
+    animation-delay: 80ms;
+  }
+
+  .ucan:nth-child(3n + 2) {
+    animation-delay: 180ms;
+  }
+
+  .ucan:nth-child(3n) {
+    animation-delay: 280ms;
+  }
+}
+
+@keyframes yerine {
+  from {
+    rotate: 0deg;
+    scale: 0.7;
+    translate: 0 6rem;
+  }
+}
+
+@media print {
+  .acilis__sus {
+    display: none;
+  }
+}

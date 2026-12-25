@@ -5,7 +5,7 @@
   "start_url": "/tr/",
   "display": "browser",
   "background_color": "#ffffff",
-  "theme_color": "#f3f6fb",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/simge-192.png",

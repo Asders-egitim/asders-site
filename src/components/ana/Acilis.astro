@@ -1,0 +1,38 @@
+---
+// Açılış (ADR 0019): marka kendini iri bir cümleyle tanıtır, iki düğmesi vardır. Çevresindeki parçalar üç ürünü simgeler:
+// ders kutuları, tahtadaki kalem izi, sorunun şıkları. Süstürler; bir kez yerlerine otururlar, sonra durağandırlar.
+import { ceviri } from "../../i18n";
+import { demo } from "../../i18n/demo";
+import { adres } from "../../lib/adres";
+import type { Dil } from "../../lib/site";
+import "../../styles/acilis.css";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const t = ceviri(dil).ana;
+const { hafta } = demo(dil);
+const ogretmenler = [...new Map(hafta.dersler.map((d) => [d.ogretmen.kod, d.ogretmen])).values()];
+const kutular = ogretmenler.slice(0, 8);
+---
+<section class="acilis">
+  <div class="acilis__sus" aria-hidden="true">
+    {kutular.map((o, i) => (
+      <span class="ucan ucan--ders" data-yer={i + 1} data-renk={o.renk}><b>{o.soyad}</b>{o.brans}</span>
+    ))}
+    <span class="ucan ucan--tahta">
+      <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><path d="M14 66C30 20 48 18 46 44s-14 34 4 32 24-50 36-48-6 42 8 42 18-34 30-34-2 30 24 22" /></svg>
+    </span>
+    <span class="ucan ucan--soru"><i>A</i><i>B</i><i>C</i><i>D</i></span>
+  </div>
+  <div class="as-sayfa acilis__ic">
+    <h1>{t.acilis.baslik[0]} <span>{t.acilis.baslik[1]}</span></h1>
+    <p>{t.acilis.metin}</p>
+    <div class="acilis__dugmeler">
+      <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#urunler">{t.acilis.urunler}</a>
+      <a class="as-dugme as-dugme--buyuk" href={adres(dil, "iletisim/")}>{t.kapanis.yazin}</a>
+    </div>
+  </div>
+</section>

@@ -6,6 +6,7 @@ import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
 import ogTr from "../assets/og-cizelge.png";
 import ogDe from "../assets/og-cizelge-de.png";
 import ogEn from "../assets/og-cizelge-en.png";
+import Marka from "../components/Marka.astro";
 import SimgeTema from "../components/SimgeTema.astro";
 import { ceviri, urunSozleri } from "../i18n";
 import { rehber } from "../i18n/tr/cizelge/rehber";
@@ -36,6 +37,7 @@ const yol = seo.yol ?? "";
     {dil === "tr" && <link rel="alternate" type="application/rss+xml" title={`${site.marka} ${rehber.baslik}`} href="/tr/rss.xml" />}
   </Fragment>
   <UstBilgi slot="ust" genel={genelSatir(dil, true, yol)} suAn={adres(dil, yol)} diller={dilBaglari(dil, seo.yol, seo.diller)} dillerAdi={t.dilSecimi.ust}>
+    <Marka slot="simge" />
     <SimgeTema dil={dil} slot="ust-sag" />
   </UstBilgi>
   <slot />

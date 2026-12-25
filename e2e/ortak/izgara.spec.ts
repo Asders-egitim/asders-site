@@ -1,11 +1,11 @@
 // Tek ızgara (styles/izgara.css): bütün sayfalarda ve alt bilgide ikinci sütun aynı çizgiden, on iki sütunun 6.
 // sütunundan başlar (1 px sapma). Sayfanın enine yakın her çok sütunlu kap ölçülür; ürün şeridi
-// (kartların kendi düzeni vardır, ADR 0016) ve tarz sayfası dışarıdadır. Üç eş parçanın (`uc-es`, 4 | 4 | 4) ikinci sütunu 5.,
+// (kartların kendi düzeni vardır, ADR 0016), ana sayfanın gövdesi (ortalanmış bölümler, ADR 0019) ve tarz sayfası dışarıdadır. Üç eş parçanın (`uc-es`, 4 | 4 | 4) ikinci sütunu 5.,
 // iki eş kartınki (`ozellikler`, 6 | 6) 7. sütundan başlar.
 import { expect, type Page, test } from "@playwright/test";
 import { YABANCI_SAYFALAR, YABANCI_URUN } from "../diller";
 
-const ORTAK = ["/tr/", "/tr/iletisim/", "/tr/kunye/", "/tr/gizlilik/", "/yok/"];
+const ORTAK = ["/tr/iletisim/", "/tr/kunye/", "/tr/gizlilik/", "/yok/"];
 const ACIK = [
   "/tr/rehber/",
   "/tr/rehber/ogretmenden-gelemedigi-saatleri-isteme/",
@@ -33,7 +33,12 @@ const olc = (page: Page) =>
     /** Kabın ikinci sütununun x'i (madde imi payı düşülür); kap ölçüye girmiyorsa ya da tek sütunsa yok. */
     const ikinci = (kap: HTMLElement): number | undefined => {
       if (!/grid|flex/.test(getComputedStyle(kap).display)) return undefined;
-      if (kap.closest(".as-serit, .cz, .as-aygit, .ozellik, form, table, dialog")) return undefined;
+      if (
+        kap.closest(
+          "body:has(.acilis) main, .as-serit, .cz, .as-aygit, .ozellik, form, table, dialog",
+        )
+      )
+        return undefined;
       // Alt bilginin dış kabında görünüm düğmesi 9. sütunda üst üste durur; sütunları içindeki gezinti ölçülür.
       if (
         kap.matches(
@@ -83,7 +88,7 @@ for (const width of [1366, 1536, 1920]) {
       await page.evaluate(() => document.fonts.ready);
       const { sapan, sayi } = await olc(page);
       expect(sapan, yol).toEqual([]);
-      // Alt bilgi ve en az bir içerik kabı ölçülmüş olmalı; ana sayfanın sade alt bilgisi sütunsuzdur (ADR 0016).
+      // Alt bilgi ve en az bir içerik kabı ölçülmüş olmalı; ana sayfada yalnız alt bilgi ölçülür.
       const anaSayfa = /^\/(tr|en|de)\/$/.test(yol);
       expect(sayi, yol).toBeGreaterThanOrEqual(anaSayfa ? 1 : 2);
     }

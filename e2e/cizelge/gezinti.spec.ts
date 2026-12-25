@@ -12,19 +12,16 @@ const HEPSI = [...URUN_SAYFALARI, ...REHBER, "/tr/", "/tr/iletisim/", "/tr/gizli
 /** Genişlik başına üst bilginin en büyük yüksekliği; 390'da menü ikinci sıradadır, üçüncüsü olmaz. */
 const BOY = { 320: 89, 360: 89, 390: 89, 820: 61, 1366: 61 } as const;
 
-// Ürün sayfaları çivit, ASDers sayfaları ve rehber mürekkep: stil parçalarının sırası vurguyu bozmasın.
-test("vurgu rengi ürün sayfalarında çivit, ASDers sayfalarında ve rehberde mürekkep", async ({
-  page,
-}) => {
+// Vurgu tektir (ADR 0019): stil parçalarının sırası onu bozmasın.
+test("vurgu rengi bütün sayfalarda çivit", async ({ page }) => {
   const vurgu = async (yol: string) => {
     await page.goto(yol);
     return page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue("--as-vurgu").trim(),
     );
   };
-  for (const yol of URUN_SAYFALARI) expect(await vurgu(yol), yol).toBe("#373bdb");
-  for (const yol of [...REHBER, "/tr/", "/tr/iletisim/", "/tr/gizlilik/", "/tr/kunye/"]) {
-    expect(await vurgu(yol), yol).toBe("#131a25");
+  for (const yol of [...HEPSI, "/tr/kunye/"]) {
+    expect(await vurgu(yol), yol).toBe("#373bdb");
   }
 });
 

@@ -72,7 +72,7 @@ describe.each(["en", "de"] as const)("%s sözleri", (dil) => {
   });
 });
 
-it("Almancada öğretmen “Lehrkraft”tır; “Lehrer” yalnız kurucu için geçer (tanıtım satırı, görevi)", () => {
+it("Almancada öğretmen “Lehrkraft”tır; “Lehrer” yalnız kurucu için geçer (Biz kimiz)", () => {
   const gecen = sozler(ceviri("de")).filter(([, soz]) => /\bLehrer/.test(soz));
-  expect(gecen.map(([yol]) => yol)).toEqual([".ana.kimlik", ".ana.biz.kurucular.0.gorev"]);
+  expect(gecen.map(([yol]) => yol)).toEqual([".ana.biz.soz", ".ana.biz.kurucular.0.gorev"]);
 });

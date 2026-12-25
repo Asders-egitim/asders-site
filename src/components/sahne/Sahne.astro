@@ -27,10 +27,6 @@ const { hafta, site: t } = demo(dil);
     <div class="on" data-cerceve>
       <div class="on-kasa">
         <Ekran dil={dil} hafta={hafta} />
-        {/* Öndekinin adı da yazar; hangisinin göründüğünü `data-onde` seçer. */}
-        <span class="on-ad" aria-hidden="true">
-          {Object.entries(t.cihazlar).map(([cihaz, ad]) => <span data-cihaz={cihaz}>{ad}</span>)}
-        </span>
       </div>
       <span class="on-ayak" aria-hidden="true"></span>
     </div>

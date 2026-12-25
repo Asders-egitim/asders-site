@@ -50,8 +50,10 @@
     gap: var(--as-bosluk-1);
   }
 
+  /* Dar ekranda hep ikinci satırdadır: yazının eni satırı değiştirmez. */
   .konu-eki {
-    margin-inline-start: var(--as-bosluk-2);
+    display: block;
+    margin-inline-start: 0;
   }
 
   .konular .ekran__resim {

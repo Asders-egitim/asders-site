@@ -1,0 +1,230 @@
+/* Üç adımda program (components/ana/Adimlar.astro): üç kart, her birinde küçük bir çizim. Çizimler piksel ölçülüdür: yazı
+   büyütülünce sözler büyür, süs kesilmez. */
+.adimlar h2 {
+  margin-block-end: 2rem;
+  text-align: center;
+}
+
+.adimlar ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adimlar li {
+  max-width: none;
+  margin: 0;
+}
+
+.adimlar h3 {
+  margin: 1.5rem 0 0.375rem;
+  font-family: var(--as-yazi-anlati);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.adimlar li > p {
+  max-width: 24rem;
+  margin: 0;
+  color: var(--as-soluk);
+  line-height: 1.5;
+}
+
+.adim__cizim {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  height: 304px;
+  padding: 24px;
+  overflow: clip;
+  border-radius: 28px;
+  background: var(--yuz-alan);
+  font-size: 16px;
+}
+
+.adim__cizim[data-adim="2"] {
+  background: linear-gradient(160deg, var(--yuz-civit-ust), var(--yuz-cagri));
+}
+
+.adim__cizim i {
+  font-style: normal;
+}
+
+@media (min-width: 60rem) {
+  .adimlar h2 {
+    margin-block-end: 2.75rem;
+  }
+
+  .adimlar ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tablette çizim solda, sözü sağında. */
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .adimlar ol {
+    gap: 1.5rem;
+  }
+
+  .adimlar li {
+    display: grid;
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+
+  .adim__cizim {
+    grid-row: 1 / 5;
+  }
+
+  .adimlar h3 {
+    grid-area: 2 / 2;
+    margin-block-start: 0;
+  }
+
+  .adimlar li > p {
+    grid-area: 3 / 2;
+  }
+}
+
+/* 1: öğretmen satırları */
+.satir {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 320px);
+  min-height: 50px;
+  padding-inline: 16px;
+  border-radius: 14px;
+  background: var(--as-kagit);
+  box-shadow: var(--as-kot-1);
+}
+
+.satir i {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: var(--renk);
+}
+
+.satir em {
+  color: var(--as-soluk);
+  font-style: normal;
+}
+
+/* 2: dolan hafta */
+.mini {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 5px;
+  width: min(100%, 336px);
+}
+
+.mini i {
+  aspect-ratio: 1.05;
+  border-radius: 7px;
+  background: var(--renk, var(--yuz-bos));
+}
+
+.adim__cizim .dugme {
+  margin-block-start: 12px;
+  padding: 10px 24px;
+  border-radius: 99px;
+  background: var(--yuz-acik);
+  color: var(--yuz-cagri);
+  font-weight: 700;
+}
+
+/* 3: öğretmenin kâğıdı; iki görünümde de kâğıttır */
+.kagit {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  /* Köşedeki rozet kâğıttan 16 piksel taşar. */
+  width: min(100% - 32px, 272px);
+  padding: 22px 20px;
+  border-radius: 8px;
+  background: var(--yuz-acik);
+  box-shadow: 0 24px 48px -20px var(--yuz-golge);
+  color: var(--yuz-murekkep);
+  rotate: -3deg;
+}
+
+.kagit > b {
+  font-size: 19px;
+}
+
+.kagit > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  border-block-start: 1px solid var(--yuz-kagit-cizgi);
+  padding-block-start: 6px;
+  white-space: nowrap;
+}
+
+.kagit em {
+  flex: 1;
+  color: var(--yuz-kagit-soluk);
+  font-style: normal;
+}
+
+.kagit i {
+  max-width: 96px;
+  overflow: hidden;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--renk);
+  text-overflow: ellipsis;
+}
+
+.kagit u {
+  position: absolute;
+  inset: 16px -16px auto auto;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--yuz-pdf);
+  color: var(--yuz-acik);
+  font-weight: 700;
+  rotate: 8deg;
+  text-decoration: none;
+}
+
+/* Kart ekrana girerken kutular sırayla dolar; destek yoksa dolu durur. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mini i {
+      animation: dol linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 35%;
+    }
+
+    .mini i:nth-child(3n + 1) {
+      animation-range: entry 60% cover 42%;
+    }
+
+    .mini i:nth-child(4n + 2) {
+      animation-range: entry 80% cover 48%;
+    }
+  }
+}
+
+@keyframes dol {
+  from {
+    opacity: 0.15;
+    scale: 0.6;
+  }
+}
+
+@media print {
+  .adim__cizim {
+    display: none;
+  }
+}

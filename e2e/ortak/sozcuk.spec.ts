@@ -1,12 +1,12 @@
-// Sözcük bütçesi (ADR 0016), ASDers ana sayfasında, çerçevelerin dışında, üç dilde: açılışta kaydırmadan görünen en çok
-// 25 (1440×900'de kartın tamamı görünür: orada kart sınırı, 34); tanıtım, şeridin düğmeleri ve ilk ürün kartının tamamı (`[data-ilk-ekran]`) en çok 34; sayfa en çok 170 sözcük.
+// Sözcük bütçesi (ADR 0019), ASDers ana sayfasında, çerçevelerin ve çizimlerin dışında, üç dilde: açılışta kaydırmadan
+// görünen en çok 45; sayfa üst ve alt bilgiyle en çok 230 sözcük.
 // Ürün sayfalarının bütçesi ADR 0015'tedir; kapalı kutunun içi görünen sayılmaz.
 import { expect, type Page, test } from "@playwright/test";
 import { adres } from "../../src/lib/adres";
 
 const DILLER = ["tr", "en", "de"] as const;
 
-/** Görünen sözcükler; cihazların içi ve yalnız ekran okuyucuya giden sözler sayılmaz. `ekranda`: yalnız pencerenin
+/** Görünen sözcükler; cihazların ve çizimlerin içi ve yalnız ekran okuyucuya giden sözler sayılmaz. `ekranda`: yalnız pencerenin
  * içinde kalanlar (bir pikseli görünen sözcük de sayılır). */
 const sozcukler = (page: Page, secici: string, ekranda = false) =>
   page.locator(secici).evaluate((kok, yalnizEkran) => {
@@ -24,7 +24,8 @@ const sozcukler = (page: Page, secici: string, ekranda = false) =>
     let adet = 0;
     for (let d = gezgin.nextNode(); d; d = gezgin.nextNode()) {
       const [dugum, oge] = [d, d.parentElement];
-      if (!oge || oge.closest("[data-cerceve], .as-gorunmez, script, style")) continue;
+      if (!oge || oge.closest("[data-cerceve], [aria-hidden], .as-gorunmez, script, style"))
+        continue;
       if (!oge.checkVisibility({ visibilityProperty: true })) continue;
       adet += [...ayir.segment(d.textContent ?? "")]
         .filter((s) => s.isWordLike)
@@ -34,9 +35,9 @@ const sozcukler = (page: Page, secici: string, ekranda = false) =>
   }, ekranda);
 
 for (const [width, height, enCok] of [
-  [1440, 900, 34],
-  [1366, 768, 25],
-  [390, 844, 25],
+  [1440, 900, 45],
+  [1366, 768, 45],
+  [390, 844, 45],
 ] as const) {
   for (const dil of DILLER) {
     test(`${width}×${height} ${dil}: açılışta kaydırmadan en çok ${enCok} sözcük görünür`, async ({
@@ -54,21 +55,12 @@ for (const [width, height, enCok] of [
 }
 
 for (const [width, dil] of [1366, 390].flatMap((w) => DILLER.map((d) => [w, d] as const))) {
-  test(`${width} ${dil}: tanıtım ve ilk kart en çok 34, sayfa üst ve alt bilgiyle en çok 170 sözcük`, async ({
-    page,
-  }) => {
+  test(`${width} ${dil}: sayfa üst ve alt bilgiyle en çok 230 sözcük`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(`/${dil}/`);
-    await expect(page.locator("[data-ilk-ekran]")).toHaveCount(2);
-    let kart = await sozcukler(page, ".as-serit__secici");
-    for (const secici of ["[data-ilk-ekran]:has(h1)", "[data-ilk-ekran]:has(.sahne)"]) {
-      kart += await sozcukler(page, secici);
-    }
-    const [ana, butun] = [await sozcukler(page, "main"), await sozcukler(page, "body")];
-    test.info().annotations.push({ type: "sözcük", description: `${kart}, ${ana}, ${butun}` });
-    expect(kart).toBeLessThanOrEqual(34);
-    expect(ana).toBeLessThanOrEqual(170);
-    expect(butun).toBeLessThanOrEqual(170);
+    const butun = await sozcukler(page, "body");
+    test.info().annotations.push({ type: "sözcük", description: `${butun}` });
+    expect(butun).toBeLessThanOrEqual(230);
   });
 }
 

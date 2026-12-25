@@ -39,14 +39,12 @@ for (const yol of YABANCI_SAYFALAR) {
   });
 
   // CI'ın yazısı yerelden %3-4 geniştir; yerelde 0.045em (%9) ile de denenmeli.
-  test(`${yol}: yazı %5 geniş dizilse de düğme ve ana sayfanın başlığı satır artırmaz, taşma olmaz`, async ({
+  test(`${yol}: yazı %5 geniş dizilse de düğmeler ve üst bilgi satır artırmaz, taşma olmaz`, async ({
     page,
   }) => {
     const boylar = () =>
       page
-        .locator(
-          `body > header, main a.as-dugme, .as-serit__secici${yol.length === 4 ? ", main h1" : ""}`,
-        )
+        .locator("body > header, main a.as-dugme, .as-serit__secici")
         .evaluateAll((o) => o.map((e) => Math.round(e.getBoundingClientRect().height)));
     for (const [width, height] of [
       [1920, 1080],
@@ -71,7 +69,7 @@ for (const yol of YABANCI_SAYFALAR) {
 }
 
 for (const dil of ["en", "de"]) {
-  test(`${dil} 320 ve 360: tanıtım %9 geniş yazıyla da en çok iki satır; şeridin iki düğmesi yan yana`, async ({
+  test(`${dil} 320 ve 360: başlık geniş yazıyla da en çok dört satır; şeridin üç düğmesi yan yana`, async ({
     page,
   }) => {
     for (const width of [320, 360]) {
@@ -87,7 +85,7 @@ for (const dil of ["en", "de"]) {
         document.adoptedStyleSheets.push(stil);
         return h.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(h).lineHeight);
       });
-      expect(Math.round(satir), `${width}`).toBeLessThanOrEqual(2);
+      expect(Math.round(satir), `${width}`).toBeLessThanOrEqual(4);
     }
   });
 }
@@ -251,7 +249,7 @@ for (const dil of ["en", "de"] as const) {
     await expect(page.locator("[data-ozet]")).toHaveText(b.ozet);
 
     await page.goto(`/${dil}/`);
-    await page.getByRole("link", { name: b.eylem }).click();
+    await page.getByRole("link", { name: b.eylem }).first().click();
     await expect(page).toHaveURL(`${b.yol}?konu=haber`);
     await expect(page.locator("[data-haber]")).toHaveText(b.haber);
     await page.locator("#iletisim-ad").fill("Test");
