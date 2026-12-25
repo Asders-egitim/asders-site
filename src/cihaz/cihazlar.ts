@@ -1,8 +1,11 @@
 // Cihaz sahnesinin betiği (components/cihaz/Cihazlar.astro, ADR 0020, 0023): hangi cihazın önde durduğu ve öndekinin içinde
 // uygulamanın ne zaman açılacağı. Sahne ekrandayken ziyaretçi sayfada ilk kez kıpırdayınca öndeki kendiliğinden açılır,
 // düğmeye basmak gerekmez. Uygulama ayrı adrestedir (gosterim.asders.net); çizildiğinde bir ileti gönderir, o zamana dek
-// görüntüsü durur. Dokunulana dek uygulamanın içi kaymaz: kaydıran parmak ve tekerlek sayfayı kaydırır.
+// görüntüsü durur. Dokunulana dek uygulamanın içi kaymaz: kaydıran parmak ve tekerlek sayfayı kaydırır. Örnekteki kâğıdın
+// PDF'ini ve odağın uygulamada olduğunu da uygulama iletiyle bildirir (ADR 0024).
 import { cerceveAdresi, DOKUNULDU, GOSTERIM, HAZIR, UYU } from "./adres";
+import { girdiyiIzle, odakHalkasi, sitedeKlavye } from "./odak";
+import { type PdfDosyasi, pdfDosyasi } from "./pdf";
 
 /** Uygulama bu sürede çizilmezse görüntü kalır, düğme yeniden denemeyi söyler. */
 const SABIR = 12_000;
@@ -88,6 +91,7 @@ class Cihaz {
     this.#istendi = false;
     window.clearTimeout(this.#sayac);
     delete this.kutu.dataset.canli;
+    delete this.kutu.dataset.odak;
     this.uyut();
     if (this.#cerceve) this.#cerceve.tabIndex = -1;
     this.#yaz("soz");
@@ -127,6 +131,10 @@ class Cihaz {
     if (e.origin !== GOSTERIM || e.source !== this.#cerceve?.contentWindow) return;
     const tur = (e.data as { tur?: unknown } | null)?.tur;
     if (tur === DOKUNULDU) this.#kullanildi();
+    const halka = odakHalkasi(e.data, sitedeKlavye());
+    if (halka !== undefined) this.kutu.toggleAttribute("data-odak", halka);
+    const dosya = pdfDosyasi(e.data);
+    if (dosya) indir(dosya);
     if (tur !== HAZIR) return;
     this.#hazir = true;
     if (this.#istendi) this.#goster();
@@ -141,6 +149,20 @@ class Cihaz {
     if (duyuru) duyuru.textContent = durum === "soz" ? "" : soz;
     this.#perde?.setAttribute("aria-label", `${soz}: ${this.#perde.dataset.cihazAdi ?? ""}`);
   }
+}
+
+/** Örnekten gelen kâğıdı indirir: çerçevenin kendi indirmesini sitenin `frame-src` kuralı durdurur (ADR 0024). */
+function indir({ ad, veri }: PdfDosyasi): void {
+  const adres = URL.createObjectURL(new Blob([veri], { type: "application/pdf" }));
+  const bag = document.createElement("a");
+  bag.href = adres;
+  bag.download = ad;
+  bag.hidden = true;
+  document.body.appendChild(bag);
+  bag.click();
+  bag.remove();
+  // Tıklama indirmeyi yalnız başlatır; tarayıcı dosyayı sonra okur.
+  window.setTimeout(() => URL.revokeObjectURL(adres), 30_000);
 }
 
 /** Öne alınan ortaya geçer, ortadaki onun yerine. */
@@ -184,6 +206,7 @@ function kendiligindenAc(kap: HTMLElement, ac: () => void, uyut: () => void): ()
 }
 
 export function cihazlariKur(kap: HTMLElement): void {
+  girdiyiIzle();
   const cihazlar = ogeler(kap, "[data-cihaz]").map((k) => new Cihaz(k, kap));
   const dugmeler = ogeler(kap, "[data-cihaz-sec]");
 

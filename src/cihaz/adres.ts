@@ -8,6 +8,13 @@ export const HAZIR = "gosterim-hazir";
 /** Ziyaretçi uygulamaya ilk dokunduğunda gelen iletinin türü. */
 export const DOKUNULDU = "gosterim-dokunuldu";
 
+/** Odak uygulamanın penceresine gelince ve oradan çıkınca gelen iletiler; halkanın kararı odak.ts'te (ADR 0024). */
+export const ODAK = "gosterim-odak";
+export const ODAKSIZ = "gosterim-odaksiz";
+
+/** Uygulamanın, örnekteki kâğıdı siteye indirtmek için gönderdiği ileti; denetimi pdf.ts'te (ADR 0024). */
+export const PDF = "gosterim-pdf";
+
 /** Siteden gider: uygulamanın içi, yeniden dokunulana dek kaymaz; tekerlek ve parmak sayfayı kaydırır. */
 export const UYU = "gosterim-uyu";
 

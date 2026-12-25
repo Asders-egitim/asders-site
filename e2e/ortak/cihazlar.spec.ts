@@ -1,6 +1,8 @@
 // Cihaz sahnesi (ADR 0020), ana sayfada ve Çizelge sayfasında: üç cihaz, öndekinde uygulama kendiliğinden açılır (ADR 0023);
-// açılmazsa görüntü kalır, düğmeyle denenince söylenir; görünüm değişince uygulama yeniden yüklenir.
-import { expect, test } from "@playwright/test";
+// açılmazsa görüntü kalır, düğmeyle denenince söylenir; görünüm değişince uygulama yeniden yüklenir. Örnekteki kâğıdın
+// PDF'i sitede iner, odak uygulamadayken halka yanar (ADR 0024).
+import { readFileSync } from "node:fs";
+import { expect, type Page, test } from "@playwright/test";
 import { ac, axe, cihaz, cihazSec, gosterimiKoy, ihlaller, uygulamayaDokun } from "../gosterim";
 
 test.use({ reducedMotion: "reduce" });
@@ -134,4 +136,76 @@ test("telefonda gizli cihazların görüntüsü inmez", async ({ page }) => {
   expect(inen.length).toBeGreaterThan(0);
   expect(inen.filter((u) => !u.includes("/telefon-"))).toEqual([]);
   expect(hatalar).toEqual([]);
+});
+
+/** Uygulamanın yerine duran sayfadan siteye ileti gönderir (gerçek uygulamanın gönderdiği gibi). */
+const ornekten = (
+  page: Page,
+  ad: "ekran" | "tablet",
+  ileti: { tur: string; ad?: string; metin?: string; klavye?: boolean },
+) =>
+  cihaz(page, ad)
+    .locator("iframe")
+    .contentFrame()
+    .locator("body")
+    .evaluate((_govde, { tur, ad: dosyaAdi, metin, klavye }) => {
+      const veri = metin === undefined ? undefined : new TextEncoder().encode(metin).buffer;
+      parent.postMessage({ tur, ad: dosyaAdi, veri, klavye }, "*");
+    }, ileti);
+
+test("örnekteki kâğıt sitede PDF olarak iner; PDF olmayan ileti inmez (ADR 0024)", async ({
+  page,
+}) => {
+  await gosterimiKoy(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await ac(page, "/tr/cizelge/");
+  await uygulamayaDokun(page, "ekran");
+  const inenler: string[] = [];
+  page.on("download", (d) => inenler.push(d.suggestedFilename()));
+  await ornekten(page, "ekran", { tur: "gosterim-pdf", ad: "kacak.pdf", metin: "<html>değil" });
+  await ornekten(page, "ekran", { tur: "gosterim-hazir", ad: "kacak.pdf", metin: "%PDF-1.4" });
+  const bekle = page.waitForEvent("download");
+  await ornekten(page, "ekran", {
+    tur: "gosterim-pdf",
+    ad: "Örnek okul – Mehmet Çelik – 2026-12-25 20.16.pdf",
+    metin: "%PDF-1.4\n%%EOF",
+  });
+  const inen = await bekle;
+  expect(inen.suggestedFilename()).toBe("Örnek okul – Mehmet Çelik – 2026-12-25 20.16.pdf");
+  const yol = await inen.path();
+  expect(readFileSync(yol, "utf8")).toBe("%PDF-1.4\n%%EOF");
+  await page.waitForTimeout(300);
+  expect(inenler).toHaveLength(1);
+  expect(await ihlaller(page)).toEqual([]);
+});
+
+test("klavyeyle gezenin odağı uygulamadayken cihazın çevresinde halka yanar; fareyle yanmaz (ADR 0024)", async ({
+  page,
+}) => {
+  await gosterimiKoy(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await ac(page, "/tr/cizelge/");
+  await uygulamayaDokun(page, "ekran");
+  const ekran = cihaz(page, "ekran");
+  const cam = ekran.locator(".cihaz__cam");
+  await expect(cam).toHaveCSS("outline-style", "none");
+  // Fareyle gelen: sitedeki son girdi klavye değil, uygulama da tuş görmedi.
+  await page.locator("h1").click();
+  await ornekten(page, "ekran", { tur: "gosterim-odak" });
+  await page.waitForTimeout(200);
+  await expect(ekran).not.toHaveAttribute("data-odak");
+  // Tuşu uygulama gördü.
+  await ornekten(page, "ekran", { tur: "gosterim-odak", klavye: true });
+  await expect(ekran).toHaveAttribute("data-odak", "");
+  await expect(cam).toHaveCSS("outline-style", "solid");
+  await ornekten(page, "ekran", { tur: "gosterim-odaksiz" });
+  await expect(ekran).not.toHaveAttribute("data-odak");
+  await expect(cam).toHaveCSS("outline-style", "none");
+  // Sitede Tab'la gezen: odak uygulamaya geçince yanar; cihaz yana geçince söner.
+  await page.locator("header a").first().focus();
+  await page.keyboard.press("Tab");
+  await ornekten(page, "ekran", { tur: "gosterim-odak" });
+  await expect(ekran).toHaveAttribute("data-odak", "");
+  await cihazSec(page, "tablet").click();
+  await expect(ekran).not.toHaveAttribute("data-odak");
 });
