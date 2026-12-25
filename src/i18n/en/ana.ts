@@ -41,12 +41,13 @@ export const ana: Sozler["ana"] = {
   /** Uygulamanın gerçek hâli üç cihazda (components/cihaz/Cihazlar.astro); Çizelge sayfası da bunu kullanır. */
   cihazlar: {
     ad: "Live example of Çizelge",
+    adBugun: "Live example of the Today page",
     secici: "Choose a device",
     adlar: { ekran: "Computer", tablet: "Tablet", telefon: "Phone" },
     dene: "Try it live",
     aciliyor: "Opening…",
     olmadi: "It could not be opened just now. Try again.",
-    not: "This is a sample school; nothing you do is saved.",
+    not: "Three pages of the app, with a sample school. Nothing you do is saved.",
     resim: "The weekly timetable screen in Çizelge",
   },
   ilkeler: {

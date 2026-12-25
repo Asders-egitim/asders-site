@@ -22,6 +22,9 @@ const OK = { onceki: ["m12 19-7-7 7-7", "M19 12H5"], sonraki: ["M5 12h14", "m12 
 const simge = { viewBox: "0 0 24 24", width: 24, height: 24, fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" } as const;
 ---
 <section class="as-sayfa serit" id="urunler" aria-roledescription={t.serit.karusel} aria-label={t.baslik} data-serit>
+  {/* Üst satırdaki listeden gelen, ürünün slaytına iner; slaytı serit.ts seçer. */}
+  <span id="urun-tahta" data-serit-yer="1"></span>
+  <span id="urun-soru" data-serit-yer="2"></span>
   <div class="serit__ust" data-serit-dugmeler hidden>
     <ul class="serit__secici" aria-label={t.serit.secici}>
       {adlar.map((ad, i) => <li><button type="button" data-serit-git={i} aria-current={i === 0 ? "true" : "false"}>{ad}</button></li>)}

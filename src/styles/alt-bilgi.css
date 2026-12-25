@@ -1,90 +1,116 @@
-/* Alt bilginin sitedeki düzeni (layouts/Kabuk.astro yükler; parça @asders/tarz'dandır). */
-
-/* Renkli şerit çizilmez: sayfadaki tek renk ders kutularıdır (paket önerisi: şerit isteğe bağlı olsun). */
+/* Alt bilginin sitedeki düzeni (layouts/Kabuk.astro yükler; parça @asders/tarz'dandır): solda marka ve sözü, sağda üç kısa
+   sütun, altta telif. Dil seçimi yalnız üst bilgidedir (ADR 0023). */
 .as-altbilgi > .as-mozaik {
   display: none;
 }
 
-/* ------------------------------------------------ alt bilgi: ürün | ASDers ve rehber | e-posta */
-/* İletişim öne çıkar: adres kalın ve sağ üstte. Adres bölünmez: sütunu en az adres kadardır. */
-.as-altbilgi__ic > div:last-child a {
+.as-altbilgi {
+  background: var(--yuz-alan);
+  border-block-start: 0;
+}
+
+.as-altbilgi > .as-sayfa {
+  display: grid;
+  gap: var(--as-bosluk-6) var(--as-bosluk-7);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--as-bosluk-5);
+}
+
+/* İmzanın iki parçası ayrı yerlere gider: marka başa, telif en alta. */
+.as-altbilgi .as-imza {
+  display: contents;
+}
+
+.as-altbilgi .as-imza > p {
+  margin: 0;
+}
+
+.as-altbilgi .as-imza > :first-child {
+  order: -1;
+  max-width: 26rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+
+.as-altbilgi .as-imza > :last-child {
+  max-width: none;
+  padding-block-start: var(--as-bosluk-5);
+  border-block-start: 1px solid var(--as-cizgi);
+}
+
+.as-altbilgi .alt-marka {
+  gap: 0.75rem;
+  margin-block-end: 0.75rem;
+  color: var(--as-metin);
+  font-family: var(--as-yazi-anlati);
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.alt-marka svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.as-altbilgi .as-altbilgi__ic {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--as-bosluk-5);
+  padding: 0;
+}
+
+.as-altbilgi .as-altbilgi__baslik {
+  margin-block-end: var(--as-bosluk-2);
+  color: var(--as-soluk);
+  font-weight: 500;
+}
+
+.as-altbilgi li a {
   font-weight: 600;
+}
+
+/* Adres bölünmez: sütunu en az adres kadardır. */
+.as-altbilgi__ic > div:last-child a {
   text-decoration: underline;
+  text-underline-offset: 0.2em;
   white-space: nowrap;
 }
 
-@media (min-width: 44rem) {
-  .as-altbilgi .as-altbilgi__ic {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(max-content, 1fr);
-  }
-}
-
-/* Geniş ekranda sayfanın on iki sütunu (genel.css): ürünler 1-5, ASDers 6-8, e-posta 9-12; ikinci sütun sayfanın
-   ikinci sütunuyla aynı çizgidedir. */
-@media (min-width: 60rem) {
-  .as-altbilgi > .as-sayfa:not(.sade) {
-    display: grid;
-    grid-template-columns: var(--iz);
-    column-gap: var(--as-bosluk-7);
-  }
-
-  .as-altbilgi > .as-sayfa:not(.sade) > * {
-    grid-column: 1 / -1;
-  }
-
-  .as-altbilgi .as-altbilgi__ic {
-    grid-row: 1;
-    grid-template-columns: var(--iz);
-    column-gap: var(--as-bosluk-7);
-  }
-
-  .as-altbilgi__ic > :nth-child(1) {
-    grid-column: 1 / 6;
-  }
-
-  .as-altbilgi__ic > :nth-child(2) {
-    grid-column: 6 / 9;
-  }
-
-  .as-altbilgi__ic > :nth-child(3) {
-    grid-column: 9 / 13;
-  }
-
-  .as-altbilgi .as-imza {
-    display: grid;
-    grid-template-columns: var(--iz);
-    column-gap: var(--as-bosluk-7);
-  }
-
-  .as-altbilgi .as-imza > :nth-child(1) {
-    grid-column: 1 / 6;
-  }
-
-  .as-altbilgi .as-imza > :nth-child(2) {
-    grid-column: 6 / 13;
-  }
-}
-
-/* Dil adları sütunların altında tek satır; üst boşluğu sütunlarınki kadardır. */
-.as-altbilgi .as-altbilgi__ic {
-  padding-block-end: var(--as-bosluk-5);
-}
-
-/* Telefonda: ürün ve ASDers yan yana, e-posta altlarında boydan boya. */
+/* Telefonda e-posta iki sütunun altında. */
 @media (max-width: 43.99rem) {
-  .as-altbilgi .as-altbilgi__ic {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: var(--as-bosluk-4);
-    padding-block: var(--as-bosluk-6);
-  }
-
   .as-altbilgi__ic > div:last-child {
     grid-column: 1 / -1;
   }
 }
 
-/* Okur yazıyı büyüttüyse sütunlar alt alta iner; adres satıra sığmaz, yalnız orada kırılır. */
+@media (min-width: 44rem) {
+  .as-altbilgi .as-altbilgi__ic {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) max-content;
+  }
+}
+
+/* Geniş ekranda sayfanın on iki sütunu (genel.css): marka 1-5, sütunlar 6-12. */
+@media (min-width: 60rem) {
+  .as-altbilgi > .as-sayfa {
+    grid-template-columns: var(--iz);
+    column-gap: var(--as-bosluk-7);
+  }
+
+  .as-altbilgi .as-imza > :first-child {
+    grid-column: 1 / 6;
+  }
+
+  .as-altbilgi .as-altbilgi__ic {
+    grid-column: 6 / 13;
+  }
+
+  .as-altbilgi .as-imza > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Okur yazıyı büyüttüyse adres satıra sığmaz, yalnız orada kırılır. */
 @container sayfa (max-width: 15rem) {
   .as-altbilgi .as-altbilgi__ic {
     grid-template-columns: minmax(0, 1fr);

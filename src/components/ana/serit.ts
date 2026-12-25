@@ -54,6 +54,19 @@ function isaretle(embla: EmblaCarouselType, adlar: readonly HTMLButtonElement[])
   for (const [i, ad] of adlar.entries()) ad.setAttribute("aria-current", String(i === secili));
 }
 
+/** Adresteki ürün (`#urun-tahta`) öne gelir ve şerit durur; üst satırdaki liste buraya bağlanır. */
+function adrestekiUrun(serit: HTMLElement, git: (sira: number) => void): void {
+  const bak = () => {
+    const ad = location.hash.slice(1);
+    const yer = [...serit.querySelectorAll<HTMLElement>("[data-serit-yer]")].find(
+      (y) => y.id === ad,
+    );
+    if (yer) git(Number(yer.dataset.seritYer));
+  };
+  window.addEventListener("hashchange", bak);
+  bak();
+}
+
 export function seridiKur(serit: HTMLElement): void {
   const pencere = serit.querySelector<HTMLElement>("[data-serit-pencere]");
   if (!pencere) return;
@@ -83,8 +96,13 @@ export function seridiKur(serit: HTMLElement): void {
   isaretle(embla, adlar);
   bekletenler(serit, beklet);
 
-  // Ziyaretçi uygulamayı açtıysa ya da parmağıyla kaydırdıysa şerit bir daha kendiliğinden kaymaz.
-  serit.addEventListener("cihaz:acildi", durdur);
+  adrestekiUrun(serit, (sira) => {
+    embla.scrollTo(sira, azHareket);
+    durdur();
+  });
+
+  // Ziyaretçi uygulamayı kullandıysa ya da parmağıyla kaydırdıysa şerit bir daha kendiliğinden kaymaz.
+  serit.addEventListener("cihaz:kullanildi", durdur);
   pencere.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse") durdur();
   });

@@ -1,12 +1,15 @@
-// Cihaz sahnesinin betiği (components/cihaz/Cihazlar.astro, ADR 0020): hangi cihazın önde durduğu ve öndekinin içinde
-// uygulamanın ne zaman açılacağı. Uygulama ayrı adrestedir (gosterim.asders.net); çizildiğinde bir ileti gönderir, o
-// zamana dek görüntüsü durur. Sahne ekrandan çıkınca perde geri gelir: kaydıran parmak uygulamaya takılmaz.
-import { cerceveAdresi, GOSTERIM, HAZIR } from "./adres";
+// Cihaz sahnesinin betiği (components/cihaz/Cihazlar.astro, ADR 0020, 0023): hangi cihazın önde durduğu ve öndekinin içinde
+// uygulamanın ne zaman açılacağı. Sahne ekrandayken ziyaretçi sayfada ilk kez kıpırdayınca öndeki kendiliğinden açılır,
+// düğmeye basmak gerekmez. Uygulama ayrı adrestedir (gosterim.asders.net); çizildiğinde bir ileti gönderir, o zamana dek
+// görüntüsü durur. Dokunulana dek uygulamanın içi kaymaz: kaydıran parmak ve tekerlek sayfayı kaydırır.
+import { cerceveAdresi, DOKUNULDU, GOSTERIM, HAZIR, UYU } from "./adres";
 
 /** Uygulama bu sürede çizilmezse görüntü kalır, düğme yeniden denemeyi söyler. */
 const SABIR = 12_000;
 /** Ürün şeridi bu olayla kaymayı bırakır (components/ana/serit.ts). */
-const ACILDI = "cihaz:acildi";
+const KULLANILDI = "cihaz:kullanildi";
+/** Sayfadaki ilk kıpırtı: uygulama o zamana dek istenmez. */
+const KIPIRTI = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
 const YERLER = ["sol", "orta", "sag"] as const;
 
 type Yer = (typeof YERLER)[number];
@@ -24,6 +27,7 @@ class Cihaz {
   #cerceve: HTMLIFrameElement | undefined;
   #hazir = false;
   #istendi = false;
+  #elle = false;
   #sayac = 0;
 
   constructor(
@@ -53,7 +57,7 @@ class Cihaz {
   yukle(): void {
     if (this.#cerceve) return;
     const cerceve = document.createElement("iframe");
-    cerceve.src = cerceveAdresi(this.sahne.dataset.dil ?? "tr", koyuMu());
+    cerceve.src = cerceveAdresi(this.sahne.dataset.dil ?? "tr", koyuMu(), this.kutu.dataset.sayfa);
     cerceve.title = this.sahne.getAttribute("aria-label") ?? "";
     cerceve.width = this.kutu.dataset.en ?? "";
     cerceve.height = this.kutu.dataset.boy ?? "";
@@ -62,8 +66,11 @@ class Cihaz {
     this.#cam?.insertBefore(cerceve, this.#cam.firstChild);
   }
 
-  ac(): void {
+  /** `elle`: düğmeye basıldı; odak uygulamaya geçer ve açılamazsa söylenir. */
+  ac(elle = true): void {
+    if (this.kutu.dataset.canli !== undefined || (this.#istendi && !elle)) return;
     this.#istendi = true;
+    this.#elle = elle;
     if (this.#hazir) {
       this.#goster();
       return;
@@ -73,7 +80,7 @@ class Cihaz {
     window.clearTimeout(this.#sayac);
     this.#sayac = window.setTimeout(() => {
       this.birak();
-      this.#yaz("olmadi");
+      if (this.#elle) this.#yaz("olmadi");
     }, SABIR);
   }
 
@@ -81,6 +88,7 @@ class Cihaz {
     this.#istendi = false;
     window.clearTimeout(this.#sayac);
     delete this.kutu.dataset.canli;
+    this.uyut();
     if (this.#cerceve) this.#cerceve.tabIndex = -1;
     this.#yaz("soz");
   }
@@ -97,16 +105,29 @@ class Cihaz {
     window.clearTimeout(this.#sayac);
     this.kutu.dataset.canli = "";
     this.#yaz("soz");
-    if (this.#cerceve) {
-      this.#cerceve.tabIndex = 0;
-      this.#cerceve.focus({ preventScroll: true });
-    }
-    this.kutu.dispatchEvent(new CustomEvent(ACILDI, { bubbles: true }));
+    if (!this.#cerceve) return;
+    this.#cerceve.tabIndex = 0;
+    if (!this.#elle) return;
+    this.#cerceve.focus({ preventScroll: true });
+    this.#kullanildi();
+  }
+
+  /** Uygulamanın içi yeniden dokunulana dek kaymaz; yandaki cihazlar yerlerine döner. */
+  uyut(): void {
+    delete this.kutu.dataset.kullaniliyor;
+    if (this.#hazir) this.#cerceve?.contentWindow?.postMessage({ tur: UYU }, GOSTERIM);
+  }
+
+  #kullanildi(): void {
+    this.kutu.dataset.kullaniliyor = "";
+    this.kutu.dispatchEvent(new CustomEvent(KULLANILDI, { bubbles: true }));
   }
 
   #ileti(e: MessageEvent): void {
     if (e.origin !== GOSTERIM || e.source !== this.#cerceve?.contentWindow) return;
-    if ((e.data as { tur?: unknown } | null)?.tur !== HAZIR) return;
+    const tur = (e.data as { tur?: unknown } | null)?.tur;
+    if (tur === DOKUNULDU) this.#kullanildi();
+    if (tur !== HAZIR) return;
     this.#hazir = true;
     if (this.#istendi) this.#goster();
   }
@@ -138,14 +159,40 @@ function olcekle(kutu: HTMLElement): void {
   if (cam && en > 0) kutu.style.setProperty("--cerceve", String(cam.clientWidth / en));
 }
 
+/** Sahne ekrandayken ve ziyaretçi kıpırdadıktan sonra `ac` çağrılır; sahne ekrandan çıkınca `uyut`. */
+function kendiligindenAc(kap: HTMLElement, ac: () => void, uyut: () => void): () => void {
+  let gorunur = false;
+  let kipirdadi = false;
+  const bak = () => {
+    if (gorunur && kipirdadi) ac();
+  };
+  const kipirti = () => {
+    kipirdadi = true;
+    for (const ad of KIPIRTI) window.removeEventListener(ad, kipirti);
+    bak();
+  };
+  for (const ad of KIPIRTI) window.addEventListener(ad, kipirti, { passive: true });
+  new IntersectionObserver(
+    ([g]) => {
+      gorunur = (g?.intersectionRatio ?? 0) >= 0.2;
+      if (gorunur) bak();
+      else uyut();
+    },
+    { threshold: [0, 0.2] },
+  ).observe(kap);
+  return bak;
+}
+
 export function cihazlariKur(kap: HTMLElement): void {
   const cihazlar = ogeler(kap, "[data-cihaz]").map((k) => new Cihaz(k, kap));
   const dugmeler = ogeler(kap, "[data-cihaz-sec]");
 
+  let bak = () => {};
   const sec = (ad: string | undefined) => {
     const secilen = cihazlar.find((c) => c.ad === ad);
     if (secilen) oneAl(cihazlar, secilen);
     for (const d of dugmeler) d.setAttribute("aria-pressed", String(d.dataset.cihazSec === ad));
+    bak();
   };
 
   for (const d of dugmeler) d.addEventListener("click", () => sec(d.dataset.cihazSec));
@@ -168,10 +215,15 @@ export function cihazlariKur(kap: HTMLElement): void {
     for (const c of cihazlar) olcekle(c.kutu);
   }).observe(kap);
 
-  new IntersectionObserver(([g]) => {
-    if (!g?.isIntersecting) for (const c of cihazlar) c.perdele();
-  }).observe(kap);
+  bak = kendiligindenAc(
+    kap,
+    () => cihazlar.find((c) => c.yer === "orta")?.ac(false),
+    () => {
+      for (const c of cihazlar) c.uyut();
+    },
+  );
   new MutationObserver(() => {
     for (const c of cihazlar) c.birak();
+    bak();
   }).observe(document.documentElement, { attributeFilter: ["data-tema"] });
 }

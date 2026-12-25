@@ -1,4 +1,4 @@
-// Ürün açıkken üst ve alt bilgi (ADR 0015): her sayfada tek satır ve üç bağlantı, alt sayfada nerede olunduğu, dar ekran,
+// Ürün açıkken üst ve alt bilgi (ADR 0015): her sayfada tek satırda ürün listesi ve iki bağlantı (ADR 0023), alt sayfada nerede olunduğu, dar ekran,
 // betiksiz gezinti.
 import { expect, type Page, test } from "@playwright/test";
 import { olc } from "../olcu";
@@ -28,12 +28,16 @@ test("vurgu rengi bütün sayfalarda çivit", async ({ page }) => {
 async function satiriSina(page: Page, boy: number): Promise<void> {
   const satir = page.locator("body > header nav:has(.as-menu)");
   await expect(satir).toHaveCount(1);
-  await expect(satir.locator("a")).toHaveText(["Çizelge", "Yardım", "İletişim"]);
-  for (const bag of await satir.locator("a").all()) await expect(bag).toBeInViewport({ ratio: 1 });
+  const sozler = satir.locator(":is(summary, a):visible");
+  await expect(sozler).toHaveText(["Ürünler", "Yardım", "İletişim"]);
+  for (const bag of await sozler.all()) await expect(bag).toBeInViewport({ ratio: 1 });
   // Bağlantılar tek sıradadır.
-  const ustler = await satir
-    .locator("a")
-    .evaluateAll((a) => a.map((x) => Math.round(x.getBoundingClientRect().top)));
+  const ustler = await sozler.evaluateAll((a) =>
+    a.map((x) => {
+      const k = x.getBoundingClientRect();
+      return Math.round(k.top + k.height / 2);
+    }),
+  );
   expect(new Set(ustler).size).toBe(1);
   const olcu = await olc(page);
   expect(olcu.enKucukYazi).toBeGreaterThanOrEqual(18);
@@ -43,7 +47,7 @@ async function satiriSina(page: Page, boy: number): Promise<void> {
 
 test.describe("üst bilgi", () => {
   for (const genislik of [320, 360, 390, 820, 1366] as const) {
-    test(`${genislik} px: her sayfada tek gezinti satırı, üç bağlantı, 18 px`, async ({ page }) => {
+    test(`${genislik} px: her sayfada tek gezinti satırı, üç söz, 18 px`, async ({ page }) => {
       await page.setViewportSize({ width: genislik, height: 700 });
       for (const yol of HEPSI) {
         await page.goto(yol);
@@ -57,17 +61,20 @@ test.describe("üst bilgi", () => {
   }) => {
     const ust = page.locator("body > header");
     for (const [yol, ad, deger] of [
-      ["/tr/cizelge/", "Çizelge", "page"],
-      ["/tr/cizelge/ozellikler/", "Çizelge", "true"],
-      ["/tr/cizelge/indir/", "Çizelge", "true"],
-      [LISANS, "Çizelge", "true"],
-      ["/tr/cizelge/yenilikler/", "Çizelge", "true"],
+      ["/tr/cizelge/", "ASDers Çizelge", "page"],
+      ["/tr/cizelge/ozellikler/", "ASDers Çizelge", "true"],
+      ["/tr/cizelge/indir/", "ASDers Çizelge", "true"],
+      [LISANS, "ASDers Çizelge", "true"],
+      ["/tr/cizelge/yenilikler/", "ASDers Çizelge", "true"],
       ["/tr/cizelge/yardim/", "Yardım", "page"],
       ["/tr/iletisim/", "İletişim", "page"],
     ] as const) {
       await page.goto(yol);
       await expect(ust.locator(".as-menu [aria-current]"), yol).toHaveCount(1);
-      await expect(ust.getByRole("link", { name: ad }), yol).toHaveAttribute("aria-current", deger);
+      await expect(ust.locator(".as-menu a", { hasText: ad }), yol).toHaveAttribute(
+        "aria-current",
+        deger,
+      );
       const yer = page.getByRole("navigation", { name: "Neredesiniz" });
       await expect(yer, yol).toHaveCount(deger === "true" ? 1 : 0);
     }
@@ -149,6 +156,8 @@ test.describe("betik kapalı", () => {
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     }
     await page.goto("/tr/cizelge/lisans/");
+    // Liste betiksiz de açılır.
+    await page.locator(".urun-menu summary").click();
     await page.locator('header nav a[href="/tr/cizelge/"]').click();
     await expect(page).toHaveURL("/tr/cizelge/");
   });

@@ -4,14 +4,9 @@
 import "@asders/tarz/css/hepsi.css";
 import "@asders/tarz/css/urun/cizelge.css";
 import "../styles/asders.css";
-import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
-import Marka from "../components/Marka.astro";
-import SimgeTema from "../components/SimgeTema.astro";
-import { ceviri } from "../i18n";
-import { adres } from "../lib/adres";
+import UstBilgi from "../components/UstBilgi.astro";
 import type { SayfaOzellikleri } from "../lib/seo";
-import { type Dil, urunAcik } from "../lib/site";
-import { dilBaglari, genelSatir } from "./gezinti";
+import type { Dil } from "../lib/site";
 import Kabuk from "./Kabuk.astro";
 
 interface Props extends SayfaOzellikleri {
@@ -19,17 +14,13 @@ interface Props extends SayfaOzellikleri {
 }
 
 const { dil, ...seo } = Astro.props;
-const suAn = seo.yol === undefined ? "" : adres(dil, seo.yol);
 ---
 <Kabuk dil={dil} {...seo} genis>
   <Fragment slot="head">
     <link rel="stylesheet" href="/urunler.css" />
     <slot name="head" />
   </Fragment>
-  <UstBilgi slot="ust" genel={genelSatir(dil, urunAcik(dil))} suAn={suAn} diller={dilBaglari(dil, seo.yol, seo.diller)} dillerAdi={ceviri(dil).dilSecimi.ust}>
-    <Marka slot="simge" />
-    <SimgeTema dil={dil} slot="ust-sag" />
-  </UstBilgi>
+  <UstBilgi slot="ust" dil={dil} yol={seo.yol} diller={seo.diller} />
   <slot />
 </Kabuk>
 

@@ -28,10 +28,12 @@ export const ORNEK_HAFTA: readonly number[] = [
   3, 1, 4, 6, 5,
 ];
 
-/** Bir öğretmenin kâğıdı: pazartesiden perşembeye girdiği sınıflar. */
-export const ORNEK_KAGIT: readonly (readonly string[])[] = [
-  ["12-A", "12-B"],
-  ["12-A"],
-  [],
-  ["12-C"],
-];
+const SUBELER = ["12-A", "12-B", "12-C", "12-D"] as const;
+
+/** Öğretmenin örnek haftadaki kâğıdı: üç günün her birinde girdiği sınıflar, ders sırasıyla. */
+export const ornekKagit = (renk: number): string[][] =>
+  [0, 1, 2].map((gun) =>
+    [0, 1, 2].flatMap((ders) =>
+      SUBELER.filter((_, sinif) => ORNEK_HAFTA[sinif * 9 + gun * 3 + ders] === renk),
+    ),
+  );

@@ -1,0 +1,69 @@
+---
+// Sitenin tek satırlı üst bilgisi (ADR 0023): ad, seçilebilir "Ürünler" listesi, iki bağlantı, diller ve görünüm. Sınıflar
+// ve biçim @asders/tarz'ın UstBilgi parçasınındır; paketin menüsünde açılır liste olmadığı için satır burada kurulur.
+// Liste <details>'tir: betik yoksa da açılır. Betik yalnız dışarı tıklayınca ve Esc ile kapatır.
+import Diller from "@asders/tarz/astro/Diller.astro";
+import { ceviri } from "../i18n";
+import { dilBaglari, genelSatir } from "../layouts/gezinti";
+import type { SayfaOzellikleri } from "../lib/seo";
+import { type Dil, urunAcik } from "../lib/site";
+import Marka from "./Marka.astro";
+import SimgeTema from "./SimgeTema.astro";
+import "../styles/ust-bilgi.css";
+
+interface Props {
+  dil: Dil;
+  /** Bulunulan sayfa, dil önekinden sonrası (404'te yoktur). */
+  yol: string | undefined;
+  diller?: SayfaOzellikleri["diller"];
+}
+
+const { dil, yol, diller } = Astro.props;
+const satir = genelSatir(dil, urunAcik(dil), yol);
+const dilListesi = dilBaglari(dil, yol, diller);
+---
+<header>
+  <div class="as-ustbilgi as-ustbilgi--genel">
+    <div class="as-sayfa as-ustbilgi__ic">
+      <a class="as-ad as-ad--ust" href={satir.adHref} aria-label={satir.adEtiketi}><Marka />{satir.ad}</a>
+      <nav aria-label={satir.menuAdi}>
+        <ul class="as-menu">
+          <li>
+            <details class="urun-menu" data-urun-menu>
+              <summary data-icinde={satir.urunler.some((u) => u.etkin) ? "" : undefined}>{satir.urunlerAdi}
+                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </summary>
+              <ul>
+                {satir.urunler.map(({ ad, not, href, etkin }, i) => (
+                  <li><a href={href} data-urun={i + 1} aria-current={etkin}><b>{ad}</b><span>{not}</span></a></li>
+                ))}
+              </ul>
+            </details>
+          </li>
+          {satir.menu.map(({ ad, href, etkin }) => <li><a href={href} aria-current={etkin}>{ad}</a></li>)}
+        </ul>
+      </nav>
+      <div class="as-ustbilgi__sag">
+        {dilListesi.length > 0 && <Diller liste={dilListesi} ad={ceviri(dil).dilSecimi} />}
+        <SimgeTema dil={dil} />
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>("[data-urun-menu]");
+  const kapat = () => menu?.removeAttribute("open");
+  document.addEventListener("click", (e) => {
+    const hedef = e.target as Element;
+    if (!menu?.contains(hedef) || hedef.closest("a")) kapat();
+  });
+  menu?.addEventListener("focusout", (e) => {
+    if (e.relatedTarget && !menu.contains(e.relatedTarget as Node)) kapat();
+  });
+  menu?.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !menu.open) return;
+    kapat();
+    menu.querySelector("summary")?.focus();
+  });
+</script>

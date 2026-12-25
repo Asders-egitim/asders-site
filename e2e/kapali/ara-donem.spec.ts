@@ -43,7 +43,7 @@ test("ürünün durumu bir kez yazar; hiçbir sayfada ürünün alt sayfasına b
   await expect(urunler.locator("a")).toHaveText(["Çizelge’yi keşfedin", "Açılınca haber verin"]);
   // Alt bilgi her sayfada birdir; ürün sözü tanıtım sayfasına gider.
   const altBilgi = page.locator("body > footer");
-  await expect(altBilgi).toContainText("ASDers Çizelge: haftalık ders programı");
+  await expect(altBilgi).toContainText("ASDers Çizelge");
   await expect(altBilgi.getByRole("link", { name: /Çizelge/ })).toHaveAttribute(
     "href",
     "/tr/cizelge/",
@@ -243,6 +243,19 @@ test("“Geri alınabilsin”: ders düğmeyle ve sürüklenerek taşınır, dü
   await page.mouse.up();
   await expect(ders).toHaveAttribute("data-goz", "1");
   await expect(dugme).toHaveText("Geri al");
+});
+
+test("üç adım: seçilen öğretmenin dersleri parlar, kâğıt onunki olur; yeniden basınca kalkar", async ({
+  page,
+}) => {
+  await page.goto("/tr/cizelge/");
+  const hasan = page.getByRole("button", { name: "Hasan Kaya" });
+  await hasan.click();
+  await expect(page.locator(".kagit:visible > b")).toHaveText("Hasan Kaya");
+  await expect(page.locator(".mini i:not([data-soluk])")).toHaveCount(5);
+  await hasan.click();
+  await expect(hasan).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".mini i[data-soluk]")).toHaveCount(0);
 });
 
 test("“Programı diz” haftayı boşaltıp yeniden doldurur", async ({ page }) => {

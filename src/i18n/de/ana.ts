@@ -41,12 +41,13 @@ export const ana: Sozler["ana"] = {
   /** Uygulamanın gerçek hâli üç cihazda (components/cihaz/Cihazlar.astro); Çizelge sayfası da bunu kullanır. */
   cihazlar: {
     ad: "Live-Beispiel von Çizelge",
+    adBugun: "Live-Beispiel der Seite „Heute“",
     secici: "Gerät wählen",
     adlar: { ekran: "Computer", tablet: "Tablet", telefon: "Smartphone" },
     dene: "Live ausprobieren",
     aciliyor: "Wird geöffnet…",
     olmadi: "Gerade nicht erreichbar. Bitte noch einmal versuchen.",
-    not: "Eine Beispielschule; nichts wird gespeichert.",
+    not: "Drei Seiten der Anwendung mit einer Beispielschule. Nichts wird gespeichert.",
     resim: "Der Wochenstundenplan in Çizelge",
   },
   ilkeler: {

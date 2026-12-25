@@ -6,7 +6,7 @@ export const cerceve: Sozler["cerceve"] = {
   atla: "Zum Inhalt",
   anaSayfaBagi: "Startseite",
   tema: { koyu: "Dunkel" },
-  dilSecimi: { ust: "Sprache", alt: "Sprache wählen" },
+  dilSecimi: "Sprache",
   gezinti: {
     etiket: "Hauptnavigation",
     urunler: "Produkte",
@@ -17,7 +17,7 @@ export const cerceve: Sozler["cerceve"] = {
     etiket: "Fußbereich",
     imza: "ASDers entwickelt Software für Schulen und Nachhilfeinstitute.",
     urunler: "Produkte",
-    urunSozu: "ASDers Çizelge: Software für Stundenpläne",
+    urunSozu: "Software für Stundenpläne",
     marka: "ASDers",
     kunye: "Impressum",
     gizlilik: "Datenschutz",

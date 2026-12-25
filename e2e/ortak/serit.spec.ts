@@ -1,7 +1,7 @@
 // Ürün şeridi (ADR 0020): kendiliğinden kayar, sondan başa döner; fare üstündeyken, klavye odağındayken, ekranda
 // değilken ve "durdur"a basılınca bekler; azaltılmış harekette kaymaz. Görünmeyen slayta klavye girmez.
 import { expect, type Page, test } from "@playwright/test";
-import { ac, axe, cihaz, gosterimiKoy, koyuSec, serit } from "../gosterim";
+import { ac, axe, gosterimiKoy, koyuSec, serit, uygulamayaDokun } from "../gosterim";
 
 const ad = (page: Page, n: number) => page.locator(`[data-serit-git="${n}"]`);
 const etkin = (page: Page) =>
@@ -95,12 +95,11 @@ test.describe("hareketli", () => {
     await expect.poll(() => kayar(page)).toBe(false);
   });
 
-  test("uygulama açılınca şerit bir daha kendiliğinden kaymaz", async ({ page }) => {
+  test("uygulama kullanılınca şerit bir daha kendiliğinden kaymaz", async ({ page }) => {
     await gosterimiKoy(page);
     await ac(page);
     await seride(page);
-    await cihaz(page, "ekran").locator("[data-cihaz-ac]").click();
-    await expect(cihaz(page, "ekran")).toHaveAttribute("data-canli", "");
+    await uygulamayaDokun(page, "ekran");
     await page.mouse.move(2, 2);
     await expect(serit(page)).toHaveAttribute("data-durdu", "");
     expect(await kayar(page)).toBe(false);
