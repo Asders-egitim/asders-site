@@ -1,6 +1,7 @@
 // Sözcük bütçesi (ADR 0019), ASDers ana sayfasında, çerçevelerin ve çizimlerin dışında, üç dilde: açılışta kaydırmadan
 // görünen en çok 45; sayfa üst ve alt bilgiyle en çok 230 sözcük.
 // Çizelge sayfasının bütçesi ADR 0020'de, öbür ürün sayfalarınınki ADR 0015'tedir; kapalı kutunun içi görünen sayılmaz.
+// "Sırada ne var?" bölümünün kendi bütçesi vardır (ADR 0024): sayfanın eski bütçesi o bölüm sayılmadan ölçülür.
 import { expect, type Page, test } from "@playwright/test";
 import { adres } from "../../src/lib/adres";
 
@@ -69,6 +70,35 @@ for (const [width, dil] of [1366, 390].flatMap((w) => DILLER.map((d) => [w, d] a
   });
 }
 
+/** "Sırada ne var?" bölümü (ADR 0024): dört madde, en çok 70 sözcük; ölçüden önce konan sınırlar. */
+const SIRADA = "main > section.sirada";
+const SIRADA_BUTCE = { sozcuk: 70, boy: { 1366: 480, 390: 780 } } as const;
+
+/** Sayfada o bölüm varsa sözcüğü ve boyu, yoksa sıfır. */
+async function siradaPayi(page: Page): Promise<{ sozcuk: number; boy: number }> {
+  if ((await page.locator(SIRADA).count()) === 0) return { sozcuk: 0, boy: 0 };
+  const boy = await page.locator(SIRADA).evaluate((b) => (b as HTMLElement).offsetHeight);
+  return { sozcuk: await sozcukler(page, SIRADA), boy };
+}
+
+// Kapalı hâlde de (bugün canlıdaki) ölçülür: bölüm iki hâlde de aynıdır.
+for (const [width, dil] of ([1366, 390] as const).flatMap((w) =>
+  DILLER.map((d) => [w, d] as const),
+)) {
+  test(`${width} ${dil}: “Sırada ne var?” en çok ${SIRADA_BUTCE.sozcuk} sözcük, ${SIRADA_BUTCE.boy[width]} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(adres(dil, "cizelge/"));
+    await page.evaluate(() => document.fonts.ready);
+    const pay = await siradaPayi(page);
+    test.info().annotations.push({ type: "sözcük, boy", description: `${pay.sozcuk}, ${pay.boy}` });
+    expect(pay.sozcuk).toBeGreaterThan(0);
+    expect(pay.sozcuk).toBeLessThanOrEqual(SIRADA_BUTCE.sozcuk);
+    expect(pay.boy).toBeLessThanOrEqual(SIRADA_BUTCE.boy[width]);
+  });
+}
+
 /** Ürün sayfaları, üç dilde aynı bütçe: [yol, görünen sözcük, 1366 px'te boy, 390 px'te boy]. */
 const URUN = [
   ["", 460, 9000, 11800],
@@ -96,8 +126,9 @@ test.describe("ürün sayfaları", () => {
         await page.setViewportSize({ width, height: 800 });
         await page.goto(yol);
         await page.evaluate(() => document.fonts.ready);
-        const adet = await sozcukler(page, "main");
-        const boy = await page.evaluate(() => document.documentElement.scrollHeight);
+        const sirada = await siradaPayi(page);
+        const adet = (await sozcukler(page, "main")) - sirada.sozcuk;
+        const boy = (await page.evaluate(() => document.documentElement.scrollHeight)) - sirada.boy;
         test.info().annotations.push({ type: "sözcük, boy", description: `${adet}, ${boy}` });
         expect(adet).toBeLessThanOrEqual(sozcuk);
         expect(boy).toBeLessThanOrEqual(enCok);
@@ -106,11 +137,12 @@ test.describe("ürün sayfaları", () => {
   }
 
   for (const dil of DILLER) {
-    test(`${dil}: ürün ana sayfası sekiz bölüm; bölümlerin sözcük bütçesi`, async ({ page }) => {
+    test(`${dil}: ürün ana sayfası dokuz bölüm; bölümlerin sözcük bütçesi`, async ({ page }) => {
       await page.setViewportSize({ width: 1366, height: 800 });
       await page.goto(adres(dil, "cizelge/"));
-      await expect(page.locator("main > section")).toHaveCount(8);
-      for (const [n, enCok] of [55, 45, 190, 25, 95, 75, 35, 15].entries()) {
+      await expect(page.locator("main > section")).toHaveCount(9);
+      await expect(page.locator("main > section").nth(5)).toHaveClass(/sirada/);
+      for (const [n, enCok] of [55, 45, 190, 25, 95, SIRADA_BUTCE.sozcuk, 75, 35, 15].entries()) {
         const adet = await sozcukler(page, `main > section:nth-of-type(${n + 1})`);
         expect.soft(adet, `${n + 1}. bölüm`).toBeLessThanOrEqual(enCok);
       }

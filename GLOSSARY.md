@@ -26,7 +26,7 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Rehber                   | Yazı bölümü (`/tr/rehber/`); içerik koleksiyonunun adı `blog`.                                |
 | Lisans isteği            | Formun `lisans` türü: kurum adı, ad, e-posta, isteğe bağlı telefon; öğretmen, şube, bilgisayar sayısı; mesaj. |
 | Konu                     | Ürün açıkken iletişim formunda seçilen başlık: lisans, uyar (kurumuma uyar mı), takıldım, cizelge, başka. `takildim` iki ek soru açar (nerede, ekran). Üründen gelen bağlantı `?konu=cizelge` taşır. |
-| Gösterim                 | `gosterim.asders.net`: uygulamanın yalnız Program, Bugün ve kâğıt sayfaları açık, örnek okullu, kayıt tutmayan hâli; cihazların içinde çerçeveyle açılır (ADR 0020, 0022). |
+| Gösterim                 | `gosterim.asders.net`: uygulamanın yalnız Program, Bugün ve kâğıt sayfaları açık, örnek okullu, kayıt tutmayan hâli; cihazların içinde çerçeveyle açılır (ADR 0020, 0022). Kâğıdın PDF'ini ve odağın yerini siteye iletiyle bildirir (ADR 0024). |
 | Sahne                    | Üç cihaz (bilgisayar, tablet, telefon), içlerinde uygulamanın görüntüsü ve dokununca gösterim (`components/cihaz/Cihazlar.astro`). |
 | Perde                    | Cihazın camını kaplayan düğme ("Canlı deneyin"); uygulama açılınca kalkar, sahne ekrandan çıkınca geri gelir. |
 | Şerit                    | Ana sayfada ürünlerin kendiliğinden kaydığı bölüm; bir ürün bir slayttır (ADR 0020). |

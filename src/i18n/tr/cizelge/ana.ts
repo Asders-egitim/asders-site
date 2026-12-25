@@ -1,9 +1,8 @@
 // ASDers Çizelge sayfası (ADR 0020), ürün yayımlanmadan da açıktır: canlı ekran, üç adım, neyle ayrıldığı, kâğıtlar,
-// dahası, indirme yeri ve sorular. Görsellerin sözleri gorseller.ts dosyasındadır; yeni iddia uydurulmaz.
+// dahası, sıradaki işler (ADR 0024), indirme yeri ve sorular. Görsellerin sözleri gorseller.ts dosyasındadır; yeni iddia uydurulmaz.
 // Sekme başlığı ve açıklaması kısadır: SEO kapısı 60 ve 160 harfle sınırlar.
 import { denemeSozu } from "../iletisim";
 import type { GorselAdi } from "./gorseller";
-import { okulKapsami } from "./yapmaz";
 
 /** Uygulamanın bir görüntüsü ve yanındaki sözler. */
 type Goruntulu<Soz extends string> = { ad: GorselAdi } & Record<Soz, string>;
@@ -110,6 +109,32 @@ export const ana = {
       "Logo ve imza yeri",
     ],
   },
+  /** Henüz olmayan, sırayla yapılacak işler (ADR 0024): tarih ve sürüm numarası yazılmaz, her madde sözdür. */
+  sirada: {
+    baslik: "Sırada ne var?",
+    metin: "Bunlar henüz yok. Sırayla gelecek, tarihleri belli değil.",
+    /** Ürünle birlikte çıkan iş: dosyalar yayımlanınca (veri/surum.json) listeden düşer (components/cizelge/ana/Sirada.astro). */
+    urunle: {
+      rozet: "Çizelge’yle birlikte",
+      baslik: "Nöbet listesi",
+      metin: "Çizelge nöbetleri olabildiğince eşit dağıtacak; elle koyduklarınız yerinde kalacak.",
+    },
+    liste: [
+      {
+        baslik: "Sınıfı gruplara bölme ve seçmeli ders",
+        metin: "Sınıfın yarısı aynı saatte başka derse girebilecek.",
+      },
+      {
+        baslik: "Öğretmenin telefonunda",
+        metin: "Öğretmen haftasını bağlantıyla görecek, düzenleyemeyecek.",
+      },
+      {
+        baslik: "Programı eşitleme",
+        metin:
+          "Program bilgisayarlarınız arasında eşitlenecek. İki kişi aynı anda düzenleyemeyecek.",
+      },
+    ],
+  },
   /** İndirme yeri; düğmeler dosyalar yayımlanınca çıkar. */
   indirme: {
     baslik: "İndirin ya da tarayıcıda açın",
@@ -125,7 +150,9 @@ export const ana = {
   kapaliSorular: [
     {
       soru: "Bizim kuruma uyar mı?",
-      yanit: `Haftalık sabit sınıf dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami}`,
+      // Okulun kapsam cümlesi (yapmaz.ts) bugünkü uygulamayı anlatır; bu sayfa çıkacak ürünü: nöbet onunla gelir (ADR 0024).
+      yanit:
+        "Haftalık sabit sınıf dersi veren kurs, dershane ve etüt merkezine uyar. Seçmeli ders ve sınıfı bölme gerekmiyorsa okula da uyar. Nöbet listesi Çizelge’yle birlikte çıkacak.",
     },
     {
       soru: "Ücretli mi?",

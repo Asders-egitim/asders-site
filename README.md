@@ -131,8 +131,10 @@ prova derlemesini Lighthouse ve lychee ile denetler.
 3. `src/veri/surum.json` doldurulur: `surum` "7.0.0" biçiminde, `tarih`, `gecmis[0].tarih`, her dosyanın boyutu
    ve SHA-256'sı. İndirme düğmeleri gelir, "7.0 ile gelecek" sözleri kendiliğinden kalkar. Uygulamada adı değişen
    ekran görüntüleri yeniden çekilir ve gosterim.asders.net yeni sürümle yeniden yüklenir (`RISKS.md`). Sürüme göre
-   dallanan testler (`e2e/cizelge/ana.spec.ts`, `gorsel.spec.ts`, `ic.spec.ts`) dosyayı kendileri
-   okur; beklentilerde elle yazılmış gün yoktur.
+   dallanan testler (`e2e/cizelge/ana.spec.ts`, `gorsel.spec.ts`, `ic.spec.ts`, `e2e/kapali/ara-donem.spec.ts`,
+   `tests/seo/prova.test.ts`) dosyayı kendileri okur; beklentilerde elle yazılmış gün yoktur. "Sırada ne var?" bölümünden
+   nöbet kendiliğinden düşer (ADR 0024). Nöbeti "hazırlamaz" diyen sözler elle değişir: `src/i18n/*/cizelge/yapmaz.ts`
+   (kapsam cümlesi dahil) ve `yardim-uyar.ts`, üç dilde. Nöbet bu sürümde çıkmadıysa madde bölüme geri konur.
 4. `lychee.toml` içindeki `cizelge.asders.net` dışlaması silinir. `wa.me` paylaşım adresleri ile dört indirme
    bağlantısı bağlantı denetiminin dışındadır (aynı dosya): 7. adımda elle denenir.
 5. `site.config.json` içinde `cizelgeAcik: true`, `npm run kontrol`, `npm run e2e`, commit ve `main`. Yayın

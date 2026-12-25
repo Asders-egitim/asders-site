@@ -1,7 +1,7 @@
 # 0022: Cihazlardaki örnekte uygulamanın bütünü değil, üç sayfası
 
 Tarih: 2026-12-25
-Durum: Kabul edildi (ADR 0020'nin "yalnız Program ekranı" maddesini değiştirir)
+Durum: Kabul edildi (ADR 0020'nin "yalnız Program ekranı" maddesini değiştirir; "indirme kapalı" maddesi ADR 0024 ile değişti)
 Kapı: 2Y
 
 ## Bağlam

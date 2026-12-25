@@ -1,8 +1,12 @@
 // Cihaz sahnesinin betiği (components/cihaz/Cihazlar.astro, ADR 0020, 0023): hangi cihazın önde durduğu ve öndekinin içinde
 // uygulamanın ne zaman açılacağı. Sahne ekrandayken ziyaretçi sayfada ilk kez kıpırdayınca öndeki kendiliğinden açılır,
 // düğmeye basmak gerekmez. Uygulama ayrı adrestedir (gosterim.asders.net); çizildiğinde bir ileti gönderir, o zamana dek
-// görüntüsü durur. Dokunulana dek uygulamanın içi kaymaz: kaydıran parmak ve tekerlek sayfayı kaydırır.
+// görüntüsü durur. Dokunulana dek uygulamanın içi kaymaz: kaydıran parmak ve tekerlek sayfayı kaydırır. Örnekteki kâğıdın
+// PDF'ini ve odağın uygulamada olduğunu da uygulama iletiyle bildirir (ADR 0024).
 import { cerceveAdresi, DOKUNULDU, GOSTERIM, HAZIR, UYU } from "./adres";
+import { indir, ornektenMi } from "./ileti";
+import { girdiyiIzle, odakHalkasi } from "./odak";
+import { pdfDosyasi } from "./pdf";
 
 /** Uygulama bu sürede çizilmezse görüntü kalır, düğme yeniden denemeyi söyler. */
 const SABIR = 12_000;
@@ -88,6 +92,7 @@ class Cihaz {
     this.#istendi = false;
     window.clearTimeout(this.#sayac);
     delete this.kutu.dataset.canli;
+    delete this.kutu.dataset.odak;
     this.uyut();
     if (this.#cerceve) this.#cerceve.tabIndex = -1;
     this.#yaz("soz");
@@ -103,13 +108,18 @@ class Cihaz {
 
   #goster(): void {
     window.clearTimeout(this.#sayac);
+    // Örnek açılınca düğme kaybolur: odak düğmedeyse yitmesin diye uygulamaya geçer. Düğmeye basan, odağı hiçbir yerde
+    // değilse de (Safari basılan düğmeye odak vermez) uygulamaya geçer; başka yere geçtiyse odağı geri alınmaz.
+    const odak = document.activeElement;
+    const dugmede = odak === this.#perde;
+    const alinir = dugmede || (this.#elle && odak === document.body);
     this.kutu.dataset.canli = "";
     this.#yaz("soz");
     if (!this.#cerceve) return;
     this.#cerceve.tabIndex = 0;
-    if (!this.#elle) return;
+    if (!alinir) return;
     this.#cerceve.focus({ preventScroll: true });
-    this.#kullanildi();
+    if (this.#elle) this.#kullanildi();
   }
 
   /** Uygulamanın içi yeniden dokunulana dek kaymaz; yandaki cihazlar yerlerine döner. */
@@ -124,9 +134,14 @@ class Cihaz {
   }
 
   #ileti(e: MessageEvent): void {
-    if (e.origin !== GOSTERIM || e.source !== this.#cerceve?.contentWindow) return;
+    if (!ornektenMi(e, this.#cerceve?.contentWindow)) return;
     const tur = (e.data as { tur?: unknown } | null)?.tur;
     if (tur === DOKUNULDU) this.#kullanildi();
+    const canli = "canli" in this.kutu.dataset;
+    const halka = odakHalkasi(e.data);
+    if (halka !== undefined) this.kutu.toggleAttribute("data-odak", halka && canli);
+    const dosya = pdfDosyasi(e.data);
+    if (dosya) indir(dosya, canli);
     if (tur !== HAZIR) return;
     this.#hazir = true;
     if (this.#istendi) this.#goster();
@@ -184,6 +199,7 @@ function kendiligindenAc(kap: HTMLElement, ac: () => void, uyut: () => void): ()
 }
 
 export function cihazlariKur(kap: HTMLElement): void {
+  girdiyiIzle();
   const cihazlar = ogeler(kap, "[data-cihaz]").map((k) => new Cihaz(k, kap));
   const dugmeler = ogeler(kap, "[data-cihaz-sec]");
 

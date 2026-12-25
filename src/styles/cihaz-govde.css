@@ -131,7 +131,8 @@
   visibility: hidden;
 }
 
-.cihaz[data-canli]:focus-within .cihaz__cam {
+/* Klavyeyle gezenin odağı uygulamadayken (cihaz/odak.ts, ADR 0024): `:focus-within` çerçevenin içini her tarayıcıda görmez. */
+.cihaz[data-canli][data-odak] .cihaz__cam {
   outline: 4px solid var(--as-vurgu);
   outline-offset: 6px;
 }

@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PROVA_SURUM } from "../../scripts/derle";
 import { gunAdi } from "../../src/lib/metin";
-import { surum as gercek, surumSemasi } from "../../src/veri/surum";
+import { surum as gercek, surumSemasi, yayinda } from "../../src/veri/surum";
 import { ACIK_KLASOR, duzYazi, kapaliKlasor, metinDosyalari, PROVA_KLASOR } from "../obur-hal";
 
 const prova = surumSemasi.parse(JSON.parse(readFileSync(PROVA_SURUM, "utf8")));
@@ -20,6 +20,26 @@ const metinler = (klasor: string): string =>
     .join("\n");
 
 describe("prova derlemesi", () => {
+  it("Sırada ne var: yayımlanınca nöbet listeden düşer, üç madde kalır; yayımlanmadan dört maddedir (ADR 0024)", () => {
+    const maddeler = (klasor: string): string[] => {
+      const html = readFileSync(join(klasor, "tr", "cizelge", "index.html"), "utf8");
+      const bolum = /<section class="as-bolum sirada"[\s\S]*?<\/section>/.exec(html)?.[0] ?? "";
+      return [...bolum.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((e) => duzYazi(e[1] ?? ""));
+    };
+    const kalan = [
+      "Sınıfı gruplara bölme ve seçmeli ders",
+      "Öğretmenin telefonunda",
+      "Programı eşitleme",
+    ];
+    expect(maddeler(PROVA_KLASOR)).toEqual(kalan);
+    expect(sayfa("cizelge")).not.toContain("Çizelge’yle birlikte");
+    // Öbür iki derleme gerçek sürüm verisini okur: yayın günü onlarda da üç madde kalır.
+    const gercekte = yayinda(gercek.surum) ? kalan : ["Nöbet listesi", ...kalan];
+    for (const klasor of [ACIK_KLASOR, kapaliKlasor()]) {
+      expect(maddeler(klasor), klasor).toEqual(gercekte);
+    }
+  });
+
   it("deneme verisi şemaya uyar ve dolu (yayındaki sürüm gibi)", () => {
     expect(prova.surum).not.toBe("");
     expect(prova.dosyalar.every((d) => d.sha256 !== "" && d.boyut !== "")).toBe(true);
