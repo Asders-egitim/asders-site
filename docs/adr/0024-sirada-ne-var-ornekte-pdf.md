@@ -29,11 +29,14 @@ indirilebilmesi. Ayrıca sitenin öbür tarayıcı motorlarıyla denenmesinde od
 - **PDF'in yolu:** dosya çerçevede üretilir, baytları `gosterim-pdf` iletisiyle siteye gelir, indirmeyi site başlatır
   (`src/cihaz/pdf.ts`). Site iletiyi kökeni, gönderen pencere, türü, "%PDF-" başı, 2 MB sınırı ve temizlenmiş dosya adıyla
   denetler. Dosya yalnız öndeki canlı cihazdan, ziyaretçinin basışının ardından ve saniyede en çok bir kez iner
-  (`src/cihaz/ileti.ts`): örnek bozulsa da dokunulmadan ya da art arda dosya indiremez. Örnek tek başına açıkken kendisi
-  indirir; kapalı kapılarından yalnız bu işaretli bağlantı geçer.
+  (`src/cihaz/ileti.ts`): örnek bozulsa da dokunulmadan dosya indiremez. Tarayıcı bir basışı yaklaşık 5 sn sayar; bozuk bir
+  örnek o sürede saniyede bir, en çok beş dosya indirebilir (üç motorda ölçüldü). Örnek tek başına açıkken kendisi indirir;
+  kapalı kapılarından yalnız bu işaretli bağlantı geçer.
 - **Odak halkası:** uygulama odağın penceresine geldiğini ve gittiğini bildirir (`gosterim-odak`, `gosterim-odaksiz`),
   kendi girdisini de ekler (`girdi`: Tab "klavye", basış "fare"). Halka yalnız klavyeyle gezene yanar: son girdi, sitede ya da
   uygulamada, tuşsa (`src/cihaz/odak.ts`).
+- **Örnek açılırken odak:** örnek kendiliğinden açılınca "Canlı deneyin" düğmesi kaybolur. Odak o düğmedeyse uygulamaya
+  geçer; başka yerdeyse yerinde kalır.
 - **İletinin kaynağı** iki ölçüyle aranır: örneğin adresi ve cihazın kendi çerçevesi (`src/cihaz/ileti.ts`).
 - **Yayın sırası:** önce site, sonra örnek. Eski site yeni iletileri tanımaz: düğmeye basılır, dosya inmez. Yeni site eski
   örnekle kırılmaz: düğme yoktur, halka örnek yenilenene dek yanmaz (örnek tarayıcıda bir saat saklanır).
@@ -43,7 +46,7 @@ indirilebilmesi. Ayrıca sitenin öbür tarayıcı motorlarıyla denenmesinde od
 
 - **`frame-src`'ye `blob:` eklemek:** çerçevenin kendi indirmesini Safari ve Firefox bu kural yüzünden durdurur. Kuralı
   gevşetmek bütün sayfaları etkiler; ileti yalnız bir dosya türünü geçirir.
-- **Sürüm numarası yazmak:** sitede numara ve tarih söz sayılır; testler de yasaklar. Rozet "Yayına çıkınca" der.
+- **Sürüm numarası yazmak:** sitede numara ve tarih söz sayılır; testler de yasaklar. Rozet "Çizelge’yle birlikte" der.
 - **Yalnız nöbeti yazmak:** kodu biten tek madde odur; sahibi dördünün de yazılmasını seçti.
 - **`:focus-within`'i bırakmak:** Safari çerçevenin içindeki odağı görmez, Chromium fareyle açınca da yakar.
 - **"PDF indirildi" yazısı:** site dosyanın kaydedildiğini bilemez (telefonda tarayıcı önce sorar); bilmediğini yazmaz.
@@ -53,7 +56,9 @@ indirilebilmesi. Ayrıca sitenin öbür tarayıcı motorlarıyla denenmesinde od
 ## Sonuçlar
 
 - \+ Ziyaretçi çıktının nasıl göründüğünü kendi dosyasında görür; ne geleceğini sorması gerekmez.
-- \+ Odak halkası üç motorda aynı davranır.
+- \+ Odak halkası üç motorda aynı davranır. Gerçek örnekle Chromium, WebKit ve Firefox'ta denendi (25 Aralık 2026):
+  fare, dokunuş ve Enter ile basış çerçeveden siteye geçer ve dosya iner; basışsız ileti indirmez. Birim ve tarayıcı
+  testleri basışı elle verir, çünkü test aracının her komutu basış sayılır.
 - − Yazılan dört madde sözdür: sıra değişirse sayfa da değişir (`RISKS.md`).
 - − Yayın günü nöbet bu bölümden kendiliğinden düşer ama Yardım ve kapsam cümlesi "nöbet listesi hazırlamaz" demeyi
   sürdürür; onlar elle değişir. Nöbet o sürümde çıkmazsa madde elle geri konur.

@@ -31,6 +31,8 @@
   align-content: start;
   justify-items: start;
   gap: 0.5rem;
+  /* Genel stil ardışık maddelere üst boşluk verir; burada aralığı ızgara verir, maddeler aynı hizada başlar. */
+  margin: 0;
   padding-inline-start: 3.75rem;
   counter-increment: sira;
 }

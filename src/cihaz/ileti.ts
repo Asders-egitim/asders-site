@@ -13,13 +13,13 @@ export function ornektenMi(
   return ileti.origin === GOSTERIM && pencere != null && ileti.source === pencere;
 }
 
-/** İki indirme arasında en az bu kadar süre geçer: bir basış bir dosyadır. */
+/** İki indirme arasında en az bu kadar süre geçer. */
 export const INDIRME_ARASI = 1000;
 
 /**
  * Kâğıt indirilir mi (saf). Üç koşul birlikte aranır: cihaz önde ve canlı, ziyaretçi az önce bir şeye bastı
  * (tarayıcı bunu bilmiyorsa `undefined`: engellenmez) ve son indirmenin üstünden süre geçti. Örnek bozulsa da
- * dokunulmadan ya da art arda dosya indiremez.
+ * dokunulmadan dosya indiremez; bir basışın ardından tarayıcının basışı saydığı sürece (yaklaşık 5 sn) saniyede bir indirebilir.
  */
 export function indirmeIzni(durum: {
   canli: boolean;

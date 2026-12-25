@@ -4,17 +4,19 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
 
 const GOSTERIM = "https://gosterim.asders.net/**";
+const HAZIR_ILETISI = 'parent.postMessage({ tur: "gosterim-hazir" }, "*");';
 const YERINE = `<!doctype html><html lang="tr"><title>örnek</title><body><button>Uygulama</button>
-<script>parent.postMessage({ tur: "gosterim-hazir" }, "*");
+<script>${HAZIR_ILETISI}
 addEventListener("click", () => parent.postMessage({ tur: "gosterim-dokunuldu" }, "*"));
 addEventListener("message", (o) => o.data === "yoklama" && parent.postMessage({ tur: "yoklama" }, "*"));</script></body></html>`;
 
-/** Uygulamanın yerine duran sayfa; istenen adresler döner. */
-export async function gosterimiKoy(page: Page, acilir = true): Promise<string[]> {
+/** Uygulamanın yerine duran sayfa; istenen adresler döner. `sessiz`: hazır olduğunu test söyler (`ornekten`). */
+export async function gosterimiKoy(page: Page, acilir = true, sessiz = false): Promise<string[]> {
   const istenen: string[] = [];
+  const govde = sessiz ? YERINE.replace(HAZIR_ILETISI, "") : YERINE;
   await page.route(GOSTERIM, (yol) => {
     istenen.push(yol.request().url());
-    return acilir ? yol.fulfill({ contentType: "text/html", body: YERINE }) : yol.abort();
+    return acilir ? yol.fulfill({ contentType: "text/html", body: govde }) : yol.abort();
   });
   return istenen;
 }

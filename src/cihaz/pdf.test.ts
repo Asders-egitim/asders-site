@@ -79,6 +79,11 @@ describe("dosyaAdi", () => {
     expect(dosyaAdi({ toString: () => "x.exe" })).toBe("ders-programi.pdf");
   });
 
+  it("art arda boşluk teke iner; kesim boşlukta biterse boşluk kalmaz", () => {
+    expect(dosyaAdi("Örnek   okul\t 12-A.pdf")).toBe("Örnek okul 12-A.pdf");
+    expect(dosyaAdi(`${"a".repeat(119)} bcd.pdf`)).toBe(`${"a".repeat(119)}.pdf`);
+  });
+
   it("uzun ad 120 harfte kesilir, uzantı kalır", () => {
     const ad = dosyaAdi(`${"a".repeat(300)}.pdf`);
     expect(ad).toBe(`${"a".repeat(120)}.pdf`);

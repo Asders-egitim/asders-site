@@ -22,8 +22,7 @@ export function dosyaAdi(ad: unknown): string {
     .replace(/\.pdf$/i, "")
     .replace(/[\p{Cc}\p{Cf}\\/:*?"<>|]+/gu, " ")
     .replace(/\s+/g, " ")
-    .replace(/^[ .]+|[ .]+$/g, "")
-    .trim();
+    .replace(/^[ .]+|[ .]+$/g, "");
   // Harf harf kesilir: çift kodlu bir işaret ortasından bölünmesin.
   const kisa = [...govde].slice(0, EN_UZUN_AD).join("").trim();
   return kisa === "" ? VARSAYILAN_AD : `${kisa}.pdf`;

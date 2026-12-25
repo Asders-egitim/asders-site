@@ -126,7 +126,7 @@ export const ana = {
       },
       {
         baslik: "Öğretmenin telefonunda",
-        metin: "Öğretmen haftasını bağlantıyla görecek, düzenlemeyecek.",
+        metin: "Öğretmen haftasını bağlantıyla görecek, düzenleyemeyecek.",
       },
       {
         baslik: "Programı eşitleme",

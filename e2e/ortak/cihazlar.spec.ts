@@ -191,7 +191,7 @@ test("örnekteki kâğıt basışın ardından sitede PDF olarak iner; basılmad
   const inen = await bekle;
   expect(inen.suggestedFilename()).toBe(KAGIT);
   expect(readFileSync(await inen.path(), "utf8")).toBe("%PDF-1.4\n%%EOF");
-  // Hemen ardından gelen ikinci dosya inmez: bir basış bir dosyadır.
+  // Hemen ardından gelen ikinci dosya inmez: iki indirme arasında en az bir saniye geçer.
   await ornekten(page, "ekran", {
     tur: "gosterim-pdf",
     ad: "ikinci.pdf",
@@ -253,6 +253,19 @@ test("klavyeyle gezenin odağı uygulamadayken cihazın çevresinde halka yanar;
   await ornekten(page, "ekran", { tur: "gosterim-odak" });
   await iletilerIslendi(page, "ekran");
   await expect(ekran).not.toHaveAttribute("data-odak");
+  // Uygulamanın bildirdiği girdi akılda kalır. Sitede Tab'dan sonra uygulamaya fareyle basıldı: dönen odak yakmaz.
+  await page.keyboard.press("Tab");
+  await ornekten(page, "ekran", { tur: "gosterim-odaksiz", girdi: "fare" });
+  await ornekten(page, "ekran", { tur: "gosterim-odak" });
+  await iletilerIslendi(page, "ekran");
+  await expect(ekran).not.toHaveAttribute("data-odak");
+  // Tersi: sitede fareden sonra uygulamada Tab'a basıldı; pencereden çıkıp dönen odak yakar.
+  await page.locator("h1").click();
+  await ornekten(page, "ekran", { tur: "gosterim-odak", girdi: "klavye" });
+  await ornekten(page, "ekran", { tur: "gosterim-odaksiz" });
+  await expect(ekran).not.toHaveAttribute("data-odak");
+  await ornekten(page, "ekran", { tur: "gosterim-odak" });
+  await expect(ekran).toHaveAttribute("data-odak", "");
   // Yana geçen cihazda işaret kalmaz.
   await ornekten(page, "ekran", { tur: "gosterim-odak", girdi: "klavye" });
   await expect(ekran).toHaveAttribute("data-odak", "");
@@ -262,3 +275,21 @@ test("klavyeyle gezenin odağı uygulamadayken cihazın çevresinde halka yanar;
   await iletilerIslendi(page, "ekran");
   await expect(ekran).not.toHaveAttribute("data-odak");
 });
+
+for (const dugmede of [true, false]) {
+  test(`örnek kendiliğinden açılırken odak ${dugmede ? "düğmedeyse uygulamaya geçer" : "başka yerdeyse yerinde kalır"}`, async ({
+    page,
+  }) => {
+    await gosterimiKoy(page, true, true);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await ac(page, "/tr/cizelge/");
+    const ekran = cihaz(page, "ekran");
+    const odakli = dugmede ? ekran.locator("[data-cihaz-ac]") : cihazSec(page, "tablet");
+    await odakli.focus();
+    await ornekten(page, "ekran", { tur: "gosterim-hazir" });
+    await expect(ekran).toHaveAttribute("data-canli", "");
+    await expect(dugmede ? ekran.locator("iframe") : odakli).toBeFocused();
+    // Kendiliğinden açılan örnek kullanılmış sayılmaz: içi dokunulana dek kaymaz.
+    await expect(ekran).not.toHaveAttribute("data-kullaniliyor");
+  });
+}

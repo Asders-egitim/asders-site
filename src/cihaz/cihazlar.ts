@@ -108,13 +108,15 @@ class Cihaz {
 
   #goster(): void {
     window.clearTimeout(this.#sayac);
+    // Örnek açılınca düğme kaybolur: klavyeyle gezenin odağı düğmedeyse yitmesin diye uygulamaya geçer.
+    const dugmede = document.activeElement === this.#perde;
     this.kutu.dataset.canli = "";
     this.#yaz("soz");
     if (!this.#cerceve) return;
     this.#cerceve.tabIndex = 0;
-    if (!this.#elle) return;
+    if (!this.#elle && !dugmede) return;
     this.#cerceve.focus({ preventScroll: true });
-    this.#kullanildi();
+    if (this.#elle) this.#kullanildi();
   }
 
   /** Uygulamanın içi yeniden dokunulana dek kaymaz; yandaki cihazlar yerlerine döner. */

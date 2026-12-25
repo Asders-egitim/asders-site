@@ -118,7 +118,7 @@ export const ana: UrunSozleri["ana"] = {
       rozet: "Zum Start",
       baslik: "Aufsichtsplan",
       metin:
-        "Çizelge wird Aufsichten möglichst gleichmäßig verteilen; von Hand eingetragene bleiben.",
+        "Çizelge wird Aufsichten möglichst gleichmäßig verteilen; von Hand eingetragene bleiben bestehen.",
     },
     liste: [
       {
@@ -127,12 +127,12 @@ export const ana: UrunSozleri["ana"] = {
       },
       {
         baslik: "Wochenplan aufs Handy",
-        metin: "Lehrkräfte werden ihre Woche auf dem Handy sehen, nicht bearbeiten.",
+        metin: "Lehrkräfte werden ihre Woche über einen Link sehen, nicht bearbeiten.",
       },
       {
-        baslik: "Computer-Abgleich",
+        baslik: "Plan synchronisieren",
         metin:
-          "Ihr Plan wird sich zwischen Ihren Computern abgleichen, aber nicht gleichzeitig bearbeiten lassen.",
+          "Ihre Computer werden den Plan abgleichen. Bearbeiten kann ihn jeweils nur eine Person.",
       },
     ],
   },
