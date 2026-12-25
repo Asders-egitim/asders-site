@@ -8,7 +8,10 @@ export const HAZIR = "gosterim-hazir";
 /** Ziyaretçi uygulamaya ilk dokunduğunda gelen iletinin türü. */
 export const DOKUNULDU = "gosterim-dokunuldu";
 
-/** Odak uygulamanın penceresine gelince ve oradan çıkınca gelen iletiler; halkanın kararı odak.ts'te (ADR 0024). */
+/**
+ * Odak uygulamanın penceresine gelince ve oradan çıkınca gelen iletiler; uygulama kendi girdisini `girdi` ile bildirir
+ * ("klavye" ya da "fare"). Halkanın kararı odak.ts'te (ADR 0024).
+ */
 export const ODAK = "gosterim-odak";
 export const ODAKSIZ = "gosterim-odaksiz";
 

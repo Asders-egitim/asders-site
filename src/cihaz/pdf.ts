@@ -23,9 +23,10 @@ export function dosyaAdi(ad: unknown): string {
     .replace(/[\p{Cc}\p{Cf}\\/:*?"<>|]+/gu, " ")
     .replace(/\s+/g, " ")
     .replace(/^[ .]+|[ .]+$/g, "")
-    .slice(0, EN_UZUN_AD)
     .trim();
-  return govde === "" ? VARSAYILAN_AD : `${govde}.pdf`;
+  // Harf harf kesilir: çift kodlu bir işaret ortasından bölünmesin.
+  const kisa = [...govde].slice(0, EN_UZUN_AD).join("").trim();
+  return kisa === "" ? VARSAYILAN_AD : `${kisa}.pdf`;
 }
 
 /** İleti bir kâğıtsa dosyası, değilse `null`. */
@@ -33,8 +34,10 @@ export function pdfDosyasi(ileti: unknown): PdfDosyasi | null {
   if (typeof ileti !== "object" || ileti === null) return null;
   const { tur, ad, veri } = ileti as Record<string, unknown>;
   if (tur !== PDF || !(veri instanceof ArrayBuffer)) return null;
+  // Boyu sonradan değişebilen tampon dosyaya çevrilemez.
+  if ((veri as ArrayBuffer & { resizable?: boolean }).resizable) return null;
   if (veri.byteLength > EN_BUYUK) return null;
   const bas = new Uint8Array(veri.slice(0, BAS.length));
-  if (bas.length !== BAS.length || !BAS.every((bayt, i) => bas[i] === bayt)) return null;
+  if (!BAS.every((bayt, i) => bas[i] === bayt)) return null;
   return { ad: dosyaAdi(ad), veri };
 }

@@ -4,6 +4,12 @@ import { dosyaAdi, pdfDosyasi } from "./pdf";
 
 const bayt = (metin: string): ArrayBuffer => new TextEncoder().encode(metin).buffer as ArrayBuffer;
 const kagit = bayt("%PDF-1.4\n1 0 obj\n%%EOF");
+/** Boyu sonradan değişebilen tampon; derleyicinin tanıdığı sürüm bu seçeneği henüz bilmiyor. */
+type DegiskenTampon = new (boy: number, secenek: { maxByteLength: number }) => ArrayBuffer;
+const degisken = new (ArrayBuffer as unknown as DegiskenTampon)(kagit.byteLength, {
+  maxByteLength: 64,
+});
+new Uint8Array(degisken).set(new Uint8Array(kagit));
 
 describe("pdfDosyasi", () => {
   it("uygulamanın gönderdiği kâğıdı adıyla kabul eder", () => {
@@ -28,8 +34,16 @@ describe("pdfDosyasi", () => {
     ["baş eksik", { tur: PDF, ad: "a.pdf", veri: bayt("%PDF") }],
     ["baş küçük harf", { tur: PDF, ad: "a.pdf", veri: bayt("%pdf-1.4") }],
     ["boş veri", { tur: PDF, ad: "a.pdf", veri: new ArrayBuffer(0) }],
+    ["boyu değişebilen veri", { tur: PDF, ad: "a.pdf", veri: degisken }],
   ])("%s: kabul etmez", (_ad, ileti) => {
     expect(pdfDosyasi(ileti)).toBeNull();
+  });
+
+  it("dosya adı temizlenerek döner", () => {
+    expect(pdfDosyasi({ tur: PDF, ad: "..\\..\\kacak.exe", veri: kagit })?.ad).toBe(
+      "kacak.exe.pdf",
+    );
+    expect(pdfDosyasi({ tur: PDF, veri: kagit })?.ad).toBe("ders-programi.pdf");
   });
 
   it("2 MB'ı aşan veriyi kabul etmez, tam 2 MB'ı eder", () => {
@@ -68,5 +82,9 @@ describe("dosyaAdi", () => {
   it("uzun ad 120 harfte kesilir, uzantı kalır", () => {
     const ad = dosyaAdi(`${"a".repeat(300)}.pdf`);
     expect(ad).toBe(`${"a".repeat(120)}.pdf`);
+  });
+
+  it("kesim çift kodlu işareti ortasından bölmez", () => {
+    expect(dosyaAdi(`${"a".repeat(119)}😀😀.pdf`)).toBe(`${"a".repeat(119)}😀.pdf`);
   });
 });

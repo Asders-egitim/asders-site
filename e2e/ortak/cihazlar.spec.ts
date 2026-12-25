@@ -2,8 +2,18 @@
 // açılmazsa görüntü kalır, düğmeyle denenince söylenir; görünüm değişince uygulama yeniden yüklenir. Örnekteki kâğıdın
 // PDF'i sitede iner, odak uygulamadayken halka yanar (ADR 0024).
 import { readFileSync } from "node:fs";
-import { expect, type Page, test } from "@playwright/test";
-import { ac, axe, cihaz, cihazSec, gosterimiKoy, ihlaller, uygulamayaDokun } from "../gosterim";
+import { expect, test } from "@playwright/test";
+import {
+  ac,
+  axe,
+  cihaz,
+  cihazSec,
+  gosterimiKoy,
+  ihlaller,
+  iletilerIslendi,
+  ornekten,
+  uygulamayaDokun,
+} from "../gosterim";
 
 test.use({ reducedMotion: "reduce" });
 
@@ -138,44 +148,72 @@ test("telefonda gizli cihazların görüntüsü inmez", async ({ page }) => {
   expect(hatalar).toEqual([]);
 });
 
-/** Uygulamanın yerine duran sayfadan siteye ileti gönderir (gerçek uygulamanın gönderdiği gibi). */
-const ornekten = (
-  page: Page,
-  ad: "ekran" | "tablet",
-  ileti: { tur: string; ad?: string; metin?: string; klavye?: boolean },
-) =>
-  cihaz(page, ad)
-    .locator("iframe")
-    .contentFrame()
-    .locator("body")
-    .evaluate((_govde, { tur, ad: dosyaAdi, metin, klavye }) => {
-      const veri = metin === undefined ? undefined : new TextEncoder().encode(metin).buffer;
-      parent.postMessage({ tur, ad: dosyaAdi, veri, klavye }, "*");
-    }, ileti);
-
-test("örnekteki kâğıt sitede PDF olarak iner; PDF olmayan ileti inmez (ADR 0024)", async ({
+test("örnekteki kâğıt basışın ardından sitede PDF olarak iner; basılmadan, art arda ve PDF olmayan inmez (ADR 0024)", async ({
   page,
 }) => {
+  const KAGIT = "Örnek okul – Mehmet Çelik – 2026-12-25 20.16.pdf";
+  const baslayanlar = () =>
+    page.evaluate(() => (window as unknown as { baslayan: string[] }).baslayan);
+  // Playwright'ın her komutu basış sayılır: "ziyaretçi az önce bir şeye bastı mı" bilgisi testte elle verilir.
+  // Gerçek basışın çerçeveden siteye geçtiği üç tarayıcı motorunda ayrıca denendi (ADR 0024).
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, "userActivation", {
+      get: () => ({ isActive: (window as unknown as { basildi?: boolean }).basildi === true }),
+    });
+  });
+  const basildi = (deger: boolean) =>
+    page.evaluate((d) => Object.assign(window, { basildi: d }), deger);
   await gosterimiKoy(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await ac(page, "/tr/cizelge/");
+  // Sitenin başlattığı her indirme: bağlantıya basış iletiyle aynı anda olur.
+  await page.evaluate(() => {
+    const baslayan: string[] = [];
+    Object.assign(window, { baslayan });
+    const asil = HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click = function tikla(this: HTMLAnchorElement) {
+      if (this.download) baslayan.push(this.download);
+      asil.call(this);
+    };
+  });
   await uygulamayaDokun(page, "ekran");
-  const inenler: string[] = [];
-  page.on("download", (d) => inenler.push(d.suggestedFilename()));
+  // Ziyaretçi az önce bir şeye basmadı: örnek kendi başına dosya indiremez.
+  await basildi(false);
+  await ornekten(page, "ekran", { tur: "gosterim-pdf", ad: KAGIT, metin: "%PDF-1.4\n%%EOF" });
+  await iletilerIslendi(page, "ekran");
+  expect(await baslayanlar()).toEqual([]);
+
+  await basildi(true);
   await ornekten(page, "ekran", { tur: "gosterim-pdf", ad: "kacak.pdf", metin: "<html>değil" });
   await ornekten(page, "ekran", { tur: "gosterim-hazir", ad: "kacak.pdf", metin: "%PDF-1.4" });
   const bekle = page.waitForEvent("download");
+  await ornekten(page, "ekran", { tur: "gosterim-pdf", ad: KAGIT, metin: "%PDF-1.4\n%%EOF" });
+  const inen = await bekle;
+  expect(inen.suggestedFilename()).toBe(KAGIT);
+  expect(readFileSync(await inen.path(), "utf8")).toBe("%PDF-1.4\n%%EOF");
+  // Hemen ardından gelen ikinci dosya inmez: bir basış bir dosyadır.
   await ornekten(page, "ekran", {
     tur: "gosterim-pdf",
-    ad: "Örnek okul – Mehmet Çelik – 2026-12-25 20.16.pdf",
+    ad: "ikinci.pdf",
     metin: "%PDF-1.4\n%%EOF",
   });
-  const inen = await bekle;
-  expect(inen.suggestedFilename()).toBe("Örnek okul – Mehmet Çelik – 2026-12-25 20.16.pdf");
-  const yol = await inen.path();
-  expect(readFileSync(yol, "utf8")).toBe("%PDF-1.4\n%%EOF");
-  await page.waitForTimeout(300);
-  expect(inenler).toHaveLength(1);
+  await iletilerIslendi(page, "ekran");
+  expect(await baslayanlar()).toEqual([KAGIT]);
+  // Yana geçen cihazdan dosya inmez (süre dolmuş olsa da); yeniden öne gelince iner.
+  await cihazSec(page, "tablet").click();
+  await page.waitForTimeout(1100);
+  await ornekten(page, "ekran", {
+    tur: "gosterim-pdf",
+    ad: "yandan.pdf",
+    metin: "%PDF-1.4\n%%EOF",
+  });
+  await iletilerIslendi(page, "ekran");
+  expect(await baslayanlar()).toEqual([KAGIT]);
+  await cihazSec(page, "ekran").click();
+  await expect(cihaz(page, "ekran")).toHaveAttribute("data-canli", "");
+  await ornekten(page, "ekran", { tur: "gosterim-pdf", ad: "onde.pdf", metin: "%PDF-1.4\n%%EOF" });
+  await iletilerIslendi(page, "ekran");
+  expect(await baslayanlar()).toEqual([KAGIT, "onde.pdf"]);
   expect(await ihlaller(page)).toEqual([]);
 });
 
@@ -189,23 +227,38 @@ test("klavyeyle gezenin odağı uygulamadayken cihazın çevresinde halka yanar;
   const ekran = cihaz(page, "ekran");
   const cam = ekran.locator(".cihaz__cam");
   await expect(cam).toHaveCSS("outline-style", "none");
-  // Fareyle gelen: sitedeki son girdi klavye değil, uygulama da tuş görmedi.
-  await page.locator("h1").click();
-  await ornekten(page, "ekran", { tur: "gosterim-odak" });
-  await page.waitForTimeout(200);
-  await expect(ekran).not.toHaveAttribute("data-odak");
-  // Tuşu uygulama gördü.
-  await ornekten(page, "ekran", { tur: "gosterim-odak", klavye: true });
-  await expect(ekran).toHaveAttribute("data-odak", "");
-  await expect(cam).toHaveCSS("outline-style", "solid");
-  await ornekten(page, "ekran", { tur: "gosterim-odaksiz" });
-  await expect(ekran).not.toHaveAttribute("data-odak");
-  await expect(cam).toHaveCSS("outline-style", "none");
-  // Sitede Tab'la gezen: odak uygulamaya geçince yanar; cihaz yana geçince söner.
+  // Sitede Tab'la gezen: odak uygulamaya geçince yanar, çıkınca söner.
   await page.locator("header a").first().focus();
   await page.keyboard.press("Tab");
   await ornekten(page, "ekran", { tur: "gosterim-odak" });
   await expect(ekran).toHaveAttribute("data-odak", "");
+  await expect(cam).toHaveCSS("outline-style", "solid");
+  // Odakla ilgisi olmayan ileti halkayı söndürmez.
+  await ornekten(page, "ekran", { tur: "gosterim-dokunuldu" });
+  await iletilerIslendi(page, "ekran");
+  await expect(ekran).toHaveAttribute("data-odak", "");
+  await ornekten(page, "ekran", { tur: "gosterim-odaksiz" });
+  await expect(ekran).not.toHaveAttribute("data-odak");
+  await expect(cam).toHaveCSS("outline-style", "none");
+  // Sitede fareye geçen: son girdi klavye değildir, gelen odak halkayı yakmaz.
+  await page.locator("h1").click();
+  await ornekten(page, "ekran", { tur: "gosterim-odak" });
+  await iletilerIslendi(page, "ekran");
+  await expect(ekran).not.toHaveAttribute("data-odak");
+  // Tab uygulamanın içinde basıldı: yanar. Uygulamaya fareyle basılınca söner ve dönen odak yakmaz.
+  await ornekten(page, "ekran", { tur: "gosterim-odak", girdi: "klavye" });
+  await expect(ekran).toHaveAttribute("data-odak", "");
+  await ornekten(page, "ekran", { tur: "gosterim-odaksiz", girdi: "fare" });
+  await expect(ekran).not.toHaveAttribute("data-odak");
+  await ornekten(page, "ekran", { tur: "gosterim-odak" });
+  await iletilerIslendi(page, "ekran");
+  await expect(ekran).not.toHaveAttribute("data-odak");
+  // Yana geçen cihazda işaret kalmaz.
+  await ornekten(page, "ekran", { tur: "gosterim-odak", girdi: "klavye" });
+  await expect(ekran).toHaveAttribute("data-odak", "");
   await cihazSec(page, "tablet").click();
+  await expect(ekran).not.toHaveAttribute("data-odak");
+  await ornekten(page, "ekran", { tur: "gosterim-odak", girdi: "klavye" });
+  await iletilerIslendi(page, "ekran");
   await expect(ekran).not.toHaveAttribute("data-odak");
 });

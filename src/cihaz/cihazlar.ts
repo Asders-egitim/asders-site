@@ -4,8 +4,9 @@
 // görüntüsü durur. Dokunulana dek uygulamanın içi kaymaz: kaydıran parmak ve tekerlek sayfayı kaydırır. Örnekteki kâğıdın
 // PDF'ini ve odağın uygulamada olduğunu da uygulama iletiyle bildirir (ADR 0024).
 import { cerceveAdresi, DOKUNULDU, GOSTERIM, HAZIR, UYU } from "./adres";
-import { girdiyiIzle, odakHalkasi, sitedeKlavye } from "./odak";
-import { type PdfDosyasi, pdfDosyasi } from "./pdf";
+import { indir, ornektenMi } from "./ileti";
+import { girdiyiIzle, odakHalkasi } from "./odak";
+import { pdfDosyasi } from "./pdf";
 
 /** Uygulama bu sürede çizilmezse görüntü kalır, düğme yeniden denemeyi söyler. */
 const SABIR = 12_000;
@@ -128,13 +129,14 @@ class Cihaz {
   }
 
   #ileti(e: MessageEvent): void {
-    if (e.origin !== GOSTERIM || e.source !== this.#cerceve?.contentWindow) return;
+    if (!ornektenMi(e, this.#cerceve?.contentWindow)) return;
     const tur = (e.data as { tur?: unknown } | null)?.tur;
     if (tur === DOKUNULDU) this.#kullanildi();
-    const halka = odakHalkasi(e.data, sitedeKlavye());
-    if (halka !== undefined) this.kutu.toggleAttribute("data-odak", halka);
+    const canli = "canli" in this.kutu.dataset;
+    const halka = odakHalkasi(e.data);
+    if (halka !== undefined) this.kutu.toggleAttribute("data-odak", halka && canli);
     const dosya = pdfDosyasi(e.data);
-    if (dosya) indir(dosya);
+    if (dosya) indir(dosya, canli);
     if (tur !== HAZIR) return;
     this.#hazir = true;
     if (this.#istendi) this.#goster();
@@ -149,20 +151,6 @@ class Cihaz {
     if (duyuru) duyuru.textContent = durum === "soz" ? "" : soz;
     this.#perde?.setAttribute("aria-label", `${soz}: ${this.#perde.dataset.cihazAdi ?? ""}`);
   }
-}
-
-/** Örnekten gelen kâğıdı indirir: çerçevenin kendi indirmesini sitenin `frame-src` kuralı durdurur (ADR 0024). */
-function indir({ ad, veri }: PdfDosyasi): void {
-  const adres = URL.createObjectURL(new Blob([veri], { type: "application/pdf" }));
-  const bag = document.createElement("a");
-  bag.href = adres;
-  bag.download = ad;
-  bag.hidden = true;
-  document.body.appendChild(bag);
-  bag.click();
-  bag.remove();
-  // Tıklama indirmeyi yalnız başlatır; tarayıcı dosyayı sonra okur.
-  window.setTimeout(() => URL.revokeObjectURL(adres), 30_000);
 }
 
 /** Öne alınan ortaya geçer, ortadaki onun yerine. */
