@@ -14,6 +14,8 @@ Program ekranı vardı, ama içinde "Baştan diz", "Kurallar" ve "Daha fazla" il
 - Örnekte üç sayfa vardır ve uygulamanın kendi sekmeleriyle gezilir: **Program**, **Bugün** (bir öğretmen gelmemiş, derslerine
   girenler belli) ve **kâğıt** (öğretmenin haftalık programı). Öbür sekmeler çizilmez, kısayolla da açılmaz.
 - Komutlar kalkar: dizme, kurallar, menüler, gönderme, yazdırma. Kalan: gezmek, bir dersi taşımak, gelmeyeni işaretlemek, geri almak.
+- Kâğıt sayfasında tek kâğıt durur: üstte kişi (oklar ya da liste) ve renk seçilir; telefonda kâğıt dik durur, boş günler
+  çizilmez. 25 kâğıtlık kaydırma ve işaret kutuları telefonda okunmuyordu. Yazdırma ve indirme örnekte kapalıdır.
 - Bilgisayar ve telefon Program'la, tablet kâğıtla açılır (`data-sayfa`, `sayfa=kagit`); sayfalar yan yana görünür.
 - Bugün sıradaki okul gününü gösterir: ders saati geçmiş bir gün boş ya da "geçti" görünmesin.
 - Sınır uygulamanın deposunda değil, gösterime giden kopyada konur; uygulamanın kendisi değişmez.
