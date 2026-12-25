@@ -110,3 +110,17 @@ test("uygulama açılmazsa görüntü kalır ve yeniden denenebilir", async ({ p
   await expect(ekran.locator("img:visible")).toHaveCount(1);
   await expect(ekran).not.toHaveAttribute("data-canli");
 });
+
+test("telefonda gizli cihazların görüntüsü inmez", async ({ page }) => {
+  const inen: string[] = [];
+  const hatalar: string[] = [];
+  page.on("console", (m) => m.type() === "error" && hatalar.push(m.text()));
+  page.on("request", (r) => {
+    if (/\/(ekran|tablet|telefon)-tr-/.test(r.url())) inen.push(r.url());
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tr/cizelge/", { waitUntil: "networkidle" });
+  expect(inen.length).toBeGreaterThan(0);
+  expect(inen.filter((u) => !u.includes("/telefon-"))).toEqual([]);
+  expect(hatalar).toEqual([]);
+});

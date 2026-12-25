@@ -30,13 +30,14 @@ const CIHAZLAR = [
 async function resim(cihaz: string, tema: "acik" | "koyu", en: number) {
   const g = dosyalar[`../../assets/cihaz/${cihaz}-${dil}-${tema}.png`]?.default;
   if (!g) throw new Error(`cihaz görüntüsü yok: ${cihaz}-${dil}-${tema}`);
+  const enler = [en / 2, en, en * 1.5, en * 2];
   const kopyalar = await Promise.all(
-    [en / 2, en, en * 2].map((width) => getImage({ src: g, format: "webp", quality: 78, width })),
+    enler.map((width) => getImage({ src: g, format: "webp", quality: 78, width })),
   );
   return {
     tema,
     src: kopyalar[1]?.src,
-    srcset: kopyalar.map((k, i) => `${k.src} ${[en / 2, en, en * 2][i]}w`).join(", "),
+    srcset: kopyalar.map((k, i) => `${k.src} ${enler[i]}w`).join(", "),
   };
 }
 
@@ -46,6 +47,8 @@ const cihazlar = await Promise.all(
     resimler: [await resim(c.ad, "acik", c.en), await resim(c.ad, "koyu", c.en)],
   })),
 );
+/** Telefonda yalnız telefon görünür: gizli cihazların görüntüsü yerine bu 1 piksellik resim geçer. */
+const BOS = "/bos.gif";
 const sira = ["ekran", "tablet", "telefon"] as const;
 ---
 <figure class="cihazlar" data-cihazlar data-dil={dil} aria-label={t.ad}>
@@ -54,17 +57,20 @@ const sira = ["ekran", "tablet", "telefon"] as const;
       <div class={`cihaz cihaz--${ad}`} data-cihaz={ad} data-yer={yer} data-en={en} data-boy={boy}>
         <div class="cihaz__cam">
           {resimler.map((r) => (
-            <img
-              class={`cihaz__resim cihaz__resim--${r.tema}`}
-              src={r.src}
-              srcset={r.srcset}
-              sizes={`${en}px`}
-              width={en}
-              height={boy}
-              alt={ad === "ekran" && r.tema === "acik" ? t.resim : ""}
-              loading={oncelikli && r.tema === "acik" ? "eager" : "lazy"}
-              decoding="async"
-            />
+            <picture>
+              {ad !== "telefon" && <source media="(max-width: 40rem)" srcset={BOS} />}
+              <img
+                class={`cihaz__resim cihaz__resim--${r.tema}`}
+                src={r.src}
+                srcset={r.srcset}
+                sizes={ad === "telefon" ? `(max-width: 40rem) 62vw, ${en}px` : `${en}px`}
+                width={en}
+                height={boy}
+                alt={ad === "ekran" && r.tema === "acik" ? t.resim : ""}
+                loading={oncelikli && r.tema === "acik" ? "eager" : "lazy"}
+                decoding="async"
+              />
+            </picture>
           ))}
           <button type="button" class="cihaz__perde" data-cihaz-ac aria-label={`${t.dene}: ${t.adlar[ad]}`} hidden>
             <span class="cihaz__davet" data-soz={t.dene} data-bekle={t.aciliyor} data-olmadi={t.olmadi}>{t.dene}</span>
