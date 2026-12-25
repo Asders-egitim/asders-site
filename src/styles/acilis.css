@@ -201,9 +201,15 @@
   }
 }
 
-/* Almanca başlık uzundur: bir boy küçülür, yazıya değen parça kalkar. */
+/* Almanca ve İngilizce başlık uzundur: bir boy küçülür, yazıya değen parça kalkar. */
 .acilis h1:lang(de) {
   font-size: clamp(2.2rem, 0.85rem + 5vw, 4.5rem);
+}
+
+@media (min-width: 64rem) {
+  .acilis h1:lang(en) {
+    font-size: 5rem;
+  }
 }
 
 @container acilis (max-width: 99.99rem) {
