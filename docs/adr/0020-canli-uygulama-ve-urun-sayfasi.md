@@ -1,7 +1,7 @@
 # 0020: Gerçek uygulama cihazların içinde, kendiliğinden kayan ürünler, açık ürün sayfası
 
 Tarih: 2026-12-25
-Durum: Kabul edildi (örnekteki sayfalar ADR 0022 ile, Çizelge sayfasının sonu ve ilkeler ADR 0021 ile değişti; ADR 0009'un yerine geçer; ADR 0014'ün sahnesini, ADR 0019'un şerit ve bölüm maddelerini, ADR 0011'in
+Durum: Kabul edildi (Çizelge sayfasına bir bölüm ve odak halkasının yolu ADR 0024 ile, örnekteki sayfalar ADR 0022 ile, Çizelge sayfasının sonu ve ilkeler ADR 0021 ile değişti; ADR 0009'un yerine geçer; ADR 0014'ün sahnesini, ADR 0019'un şerit ve bölüm maddelerini, ADR 0011'in
 "kapalıyken ürün sayfası derlenmez" kuralını tanıtım sayfası için değiştirir)
 Kapı: 1Y
 
