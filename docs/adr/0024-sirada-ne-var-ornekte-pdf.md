@@ -36,7 +36,7 @@ indirilebilmesi. Ayrıca sitenin öbür tarayıcı motorlarıyla denenmesinde od
   kendi girdisini de ekler (`girdi`: Tab "klavye", basış "fare"). Halka yalnız klavyeyle gezene yanar: son girdi, sitede ya da
   uygulamada, tuşsa (`src/cihaz/odak.ts`).
 - **Örnek açılırken odak:** örnek kendiliğinden açılınca "Canlı deneyin" düğmesi kaybolur. Odak o düğmedeyse uygulamaya
-  geçer; başka yerdeyse yerinde kalır.
+  geçer; başka yerdeyse yerinde kalır. Düğmeye basıp başka yere geçenin odağı da geri alınmaz.
 - **İletinin kaynağı** iki ölçüyle aranır: örneğin adresi ve cihazın kendi çerçevesi (`src/cihaz/ileti.ts`).
 - **Yayın sırası:** önce site, sonra örnek. Eski site yeni iletileri tanımaz: düğmeye basılır, dosya inmez. Yeni site eski
   örnekle kırılmaz: düğme yoktur, halka örnek yenilenene dek yanmaz (örnek tarayıcıda bir saat saklanır).

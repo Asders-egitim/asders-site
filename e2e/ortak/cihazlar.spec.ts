@@ -293,3 +293,21 @@ for (const dugmede of [true, false]) {
     await expect(ekran).not.toHaveAttribute("data-kullaniliyor");
   });
 }
+
+test("düğmeye basıp başka yere geçenin odağı geri alınmaz; hazır iletisi yinelense de", async ({
+  page,
+}) => {
+  await gosterimiKoy(page, true, true);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await ac(page, "/tr/cizelge/");
+  const ekran = cihaz(page, "ekran");
+  await ekran.locator("[data-cihaz-ac]").click();
+  const baska = cihazSec(page, "tablet");
+  await baska.focus();
+  await ornekten(page, "ekran", { tur: "gosterim-hazir" });
+  await expect(ekran).toHaveAttribute("data-canli", "");
+  await expect(baska).toBeFocused();
+  await ornekten(page, "ekran", { tur: "gosterim-hazir" });
+  await iletilerIslendi(page, "ekran");
+  await expect(baska).toBeFocused();
+});

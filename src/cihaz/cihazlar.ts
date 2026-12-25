@@ -108,13 +108,16 @@ class Cihaz {
 
   #goster(): void {
     window.clearTimeout(this.#sayac);
-    // Örnek açılınca düğme kaybolur: klavyeyle gezenin odağı düğmedeyse yitmesin diye uygulamaya geçer.
-    const dugmede = document.activeElement === this.#perde;
+    // Örnek açılınca düğme kaybolur: odak düğmedeyse yitmesin diye uygulamaya geçer. Düğmeye basan, odağı hiçbir yerde
+    // değilse de (Safari basılan düğmeye odak vermez) uygulamaya geçer; başka yere geçtiyse odağı geri alınmaz.
+    const odak = document.activeElement;
+    const dugmede = odak === this.#perde;
+    const alinir = dugmede || (this.#elle && odak === document.body);
     this.kutu.dataset.canli = "";
     this.#yaz("soz");
     if (!this.#cerceve) return;
     this.#cerceve.tabIndex = 0;
-    if (!this.#elle && !dugmede) return;
+    if (!alinir) return;
     this.#cerceve.focus({ preventScroll: true });
     if (this.#elle) this.#kullanildi();
   }
