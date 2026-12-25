@@ -1,4 +1,4 @@
-// Dillerin derlenmiş hâli (ADR 0017, 0018), kapalı ve açık derlemede: kapalıyken hiçbir dilde ürüne bağlanılmaz, Türkçe
+// Dillerin derlenmiş hâli (ADR 0017, 0018), kapalı ve açık derlemede: kapalıyken hiçbir dilde ürünün alt sayfasına bağlanılmaz, Türkçe
 // kalan rehbere İngilizce ya da Almanca sayfadan gidilmez, sayfada Türkçe söz kalmaz, form o dilin sayfasına döner. Worker `src/` içe aktarmadığı için
 // formun dönüş adresi burada sitenin yol tablosuyla karşılaştırılır.
 import { readFileSync } from "node:fs";
@@ -32,17 +32,18 @@ const sayfalari = (klasor: string, dil: Dil): string[] =>
   tumDosyalar(klasor).filter((ad) => ad.startsWith(`${dil}/`) && ad.endsWith(".html"));
 const oku = (klasor: string, ad: string): string => duzYazi(readFileSync(join(klasor, ad), "utf8"));
 
-const MARKA = ["", "iletisim/", "kunye/", "gizlilik/"];
-const URUN = ["", "ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"].map(
+const MARKA = ["", "cizelge/", "iletisim/", "kunye/", "gizlilik/"];
+const ALT = ["ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"].map(
   (y) => `cizelge/${y}`,
 );
+const URUN = ["cizelge/", ...ALT];
 /** Türkçe kalan adlar: yedek klasörü (uygulama çevirmez), lisans dosyasının eki ve depo adı. */
 const DOSYA_ADLARI =
   /Ders Programı|ders-programi-tumu\.json|\.mozaik-lisans|„lisans“|“lisans”|com\.dersprogrami\.arac/g;
 
 describe.each([
   ["kapalı", kapaliKlasor(), MARKA],
-  ["açık", ACIK_KLASOR, [...MARKA, ...URUN]],
+  ["açık", ACIK_KLASOR, [...MARKA, ...ALT]],
 ] as const)("%s derleme", (hal, klasor, sayfaListesi) => {
   it.each(["en", "de"] as const)(
     "%s: tam sayfa kümesi; bağlantılar o dilde kalır, Türkçe rehbere gidilmez",
@@ -54,7 +55,7 @@ describe.each([
         expect(html, ad).toContain(`<html lang="${dil}"`);
         expect(html, ad).not.toMatch(/href="[^"]*\/(rehber|rss\.xml)\b/);
         if (hal === "kapalı") {
-          expect(html, ad).not.toMatch(/href="[^"]*\/cizelge\b|cizelge\.asders\.net/);
+          expect(html, ad).not.toMatch(/href="[^"]*\/cizelge\/[a-z]|cizelge\.asders\.net/);
         }
         // Dil bağlantıları dışında başka dile gidilmez.
         const govde = html.slice(html.indexOf("<body"));

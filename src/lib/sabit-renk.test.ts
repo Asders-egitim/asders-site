@@ -1,11 +1,11 @@
 // Sitenin kendi stillerinde belirteçsiz renk olmaz: koyu görünümde beyaz ada ya da okunmayan yazı kalırdı.
-// Renk yalnız iki belirteç dosyasında yazılır: önizlemenin (src/demo/cz-belirtec.css) ve sitenin yüzünün (ADR 0019).
+// Renk yalnız bir belirteç dosyasında yazılır: sitenin yüzünün (ADR 0019).
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const KOK = join(import.meta.dirname, "..");
-const SERBEST = ["demo/cz-belirtec.css", "styles/yuz-belirtec.css"];
+const SERBEST = ["styles/yuz-belirtec.css"];
 /** `#abc`, `rgb()`, `hsl()` ve adıyla beyaz ya da siyah (`white-space` değil). */
 const SABIT = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?)\(|:[^;{}]*\b(?:white|black)\b(?!-)/i;
 

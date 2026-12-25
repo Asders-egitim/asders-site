@@ -3,7 +3,15 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const ETIKETLER = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
-const SAYFALAR = ["/tr/", "/tr/iletisim/", "/tr/kunye/", "/tr/gizlilik/", "/tr/tarz/", "/tr/yok/"];
+const SAYFALAR = [
+  "/tr/",
+  "/tr/cizelge/",
+  "/tr/iletisim/",
+  "/tr/kunye/",
+  "/tr/gizlilik/",
+  "/tr/tarz/",
+  "/tr/yok/",
+];
 /** 683: 1366 genişlikte %200 yakınlaştırma. */
 const GENISLIKLER = [1366, 683, 390];
 
@@ -12,7 +20,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 /** Ürün açıkken gezintinin ve alt bilginin götürdüğü ürün ve rehber sayfaları. */
-const URUN = ["", "ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"]
+const URUN = ["ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"]
   .map((y) => `/tr/cizelge/${y}`)
   .concat("/tr/rehber/");
 
@@ -65,8 +73,8 @@ test("güvenlik başlıkları sayfada gelir, çerez yok ve CSP ihlali olmaz", as
   page.on("console", (m) => {
     if (/Content Security Policy/i.test(m.text())) ihlaller.push(m.text());
   });
-  const urun = test.info().project.name === "acik" ? ["/tr/cizelge/", "/tr/cizelge/lisans/"] : [];
-  for (const yol of ["/tr/", "/tr/tarz/", "/tr/iletisim/", ...urun]) {
+  const urun = test.info().project.name === "acik" ? ["/tr/cizelge/lisans/"] : [];
+  for (const yol of ["/tr/", "/tr/cizelge/", "/tr/tarz/", "/tr/iletisim/", ...urun]) {
     const yanit = await page.goto(yol, { waitUntil: "domcontentloaded" });
     const basliklar = yanit?.headers() ?? {};
     expect(basliklar["content-security-policy"]).toContain("frame-ancestors 'none'");

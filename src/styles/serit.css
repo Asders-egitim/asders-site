@@ -1,64 +1,100 @@
-/* Ana sayfanın ürün şeridi (components/ana/UrunSeridi.astro): ürün adları ortada, altında ekran genişliğinde slayt.
-   Yapısı ve betiği @asders/tarz Serit'inindir. */
-.urun-seridi {
-  position: relative;
-  padding-block: clamp(1.5rem, 2vw, 2rem) 0;
-}
-
-.urun-seridi > .as-serit {
-  --as-serit-gorunen: 0rem;
-  --as-serit-ara: 1.5rem;
-  --as-serit-ic: 0rem;
-
+/* Ana sayfanın ürün şeridi (components/ana/UrunSeridi.astro): ürün adları ortada, oklar sağda, altında tam ende slayt. */
+.serit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
-  scroll-margin-block-start: 6rem;
+  padding-block: 1.5rem 0;
+  scroll-margin-block-start: 5rem;
 }
 
-.urun-seridi .as-serit__slayt {
-  flex-basis: 100%;
-  border: 0;
-  border-radius: clamp(1.25rem, 3vw, 2.25rem);
-  background: none;
+.serit__ust {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
 }
 
-/* ------------------------------------------------ ürün adları: ortada, tek hap */
-.urun-seridi .as-serit__secici {
-  justify-self: center;
+.serit__ust[hidden] {
+  display: none;
+}
+
+.serit__secici {
+  grid-column: 2;
+  display: flex;
   gap: 0.25rem;
+  margin: 0;
   padding: 0.375rem;
+  list-style: none;
   border-radius: 1.75rem;
   background: var(--as-arac-2);
 }
 
-.urun-seridi .as-serit__dugme.as-serit__dugme {
+.serit__secici li {
   margin: 0;
-  padding-inline: 1.375rem;
-  border: 0;
-  border-radius: var(--as-kose-tam);
-  background: transparent;
-  color: var(--as-metin);
 }
 
-.urun-seridi .as-serit__dugme:hover {
+.serit__secici button {
+  position: relative;
+  overflow: clip;
+  min-height: 2.75rem;
+  padding: 0 1.375rem;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--as-metin);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.serit__secici button:hover {
   color: var(--as-vurgu);
 }
 
-.urun-seridi .as-serit__dugme.as-serit__dugme[aria-current="true"] {
+.serit__secici [aria-current="true"] {
   background: var(--as-kagit);
   box-shadow: var(--as-kot-2);
-  color: var(--as-metin);
 }
 
-/* ------------------------------------------------ oklar: ürün adlarının satırında, sağda */
-.serit-oklar {
+/* Sıradaki ürüne kalan süre. */
+.serit__secici [aria-current="true"]::after {
+  content: "";
   position: absolute;
-  inset-block-start: calc(clamp(1.5rem, 2vw, 2rem) + 0.25rem);
-  inset-inline-end: var(--as-kenar-boslugu);
+  inset: auto 1.25rem 0.3125rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--as-vurgu);
+  scale: 0 1;
+  transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .serit__secici [aria-current="true"]::after {
+    animation: serit-suresi 8s linear paused;
+  }
+
+  .serit[data-kayar] .serit__secici [aria-current="true"]::after {
+    animation-play-state: running;
+  }
+}
+
+.serit[data-durdu] .serit__secici button::after {
+  display: none;
+}
+
+@keyframes serit-suresi {
+  to {
+    scale: 1 1;
+  }
+}
+
+.serit__oklar {
+  grid-column: 3;
   display: flex;
+  justify-self: end;
   gap: 0.5rem;
 }
 
-.serit-ok {
+.serit__oklar button {
   display: grid;
   place-items: center;
   width: 3rem;
@@ -71,83 +107,136 @@
   cursor: pointer;
 }
 
-.serit-ok[hidden] {
-  display: none;
-}
-
-.serit-ok:hover {
+.serit__oklar button:hover {
   border-color: var(--as-vurgu);
   color: var(--as-vurgu);
 }
 
-.serit-ok[aria-disabled="true"] {
-  border-color: var(--as-cizgi-ince);
-  color: var(--as-cizgi-koyu);
-  cursor: default;
+.serit .oynat,
+.serit[data-durdu] .dur {
+  display: none;
 }
 
-@media (max-width: 67rem) {
-  .urun-karti {
-    padding-block-end: 2rem;
-  }
+.serit[data-durdu] .oynat {
+  display: block;
 }
 
-@media (max-width: 63.99rem) {
-  .serit-oklar {
+@media (prefers-reduced-motion: reduce) {
+  .serit__oklar [data-serit-dur] {
     display: none;
   }
 }
 
-/* ------------------------------------------------ Çizelge'nin slaytı */
-.urun-karti {
-  height: 100%;
-  border-radius: inherit;
+/* ------------------------------------------------ slaytlar */
+.serit__pencere {
+  overflow-x: auto;
+  border-radius: clamp(1.25rem, 3vw, 2.25rem);
+  scroll-snap-type: x mandatory;
+}
+
+.serit[data-hazir] .serit__pencere {
+  overflow: clip;
+}
+
+.serit__ray {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.slayt {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin-inline-end: 1.5rem;
+  overflow: clip;
+  border-radius: clamp(1.25rem, 3vw, 2.25rem);
+  scroll-snap-align: start;
+}
+
+.slayt--urun {
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(0.75rem, 3vw, 2.5rem) clamp(1.75rem, 3vw, 2.5rem);
   background: linear-gradient(var(--yuz-alan-2), var(--yuz-alan) 45%, var(--yuz-parilti));
 }
 
 .urun-basi {
-  padding-block: clamp(2rem, 4.5cqw, 4rem) clamp(1.5rem, 3cqw, 2.75rem);
+  display: grid;
+  justify-items: center;
+  margin-block-end: clamp(1.75rem, 3vw, 3rem);
   text-align: center;
 }
 
 .urun-basi h2 {
   max-width: 16em;
-  margin: 0 auto;
+  margin: 0;
 }
 
 .urun-basi p {
   max-width: 34rem;
-  margin: 0.875rem auto 0;
+  margin: 0.875rem 0 0;
   color: var(--as-soluk);
   font-size: 1.25rem;
   line-height: 1.45;
   text-wrap: balance;
 }
 
-@media (max-width: 39.99rem) {
-  .urun-seridi .as-serit__dugme.as-serit__dugme {
-    padding-inline: 0.8125rem;
-  }
+.urun-eylem {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block-start: 1.5rem;
 }
 
-@media (max-width: 24rem) {
-  .urun-seridi .as-serit__secici {
-    gap: 0;
-    padding: 0.25rem;
-  }
-
-  .urun-seridi .as-serit__dugme.as-serit__dugme {
-    padding-inline: 0.25rem;
-  }
+.urun-basi .urun-durum {
+  font-size: 1.125rem;
 }
 
-:root[data-tema="koyu"] .urun-seridi .as-serit__dugme.as-serit__dugme[aria-current="true"] {
+:root[data-tema="koyu"] .serit__secici [aria-current="true"] {
   background: var(--as-vurgu);
   color: var(--as-vurgu-ustu);
 }
 
+:root[data-tema="koyu"] .serit__secici [aria-current="true"]::after {
+  background: var(--as-vurgu-ustu);
+}
+
+/* Dar pencerede adlar üstte, oklar altlarında ortada. */
+@media (max-width: 63.99rem) {
+  .serit__ust {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.75rem;
+  }
+
+  .serit__secici,
+  .serit__oklar {
+    grid-column: 1;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .serit__secici button {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .serit__secici {
+    gap: 0;
+    padding: 0.25rem;
+  }
+
+  .serit__secici button {
+    padding-inline: 0.5rem;
+  }
+}
+
 @media print {
-  .serit-oklar {
+  .serit__ust {
     display: none;
+  }
+
+  .serit__ray {
+    display: block;
   }
 }

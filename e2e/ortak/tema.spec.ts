@@ -3,9 +3,16 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
-const ORTAK = ["/tr/", "/tr/iletisim/", "/tr/kunye/", "/tr/gizlilik/", "/tr/tarz/", "/tr/yok/"];
-const URUN = [
+const ORTAK = [
+  "/tr/",
   "/tr/cizelge/",
+  "/tr/iletisim/",
+  "/tr/kunye/",
+  "/tr/gizlilik/",
+  "/tr/tarz/",
+  "/tr/yok/",
+];
+const URUN = [
   "/tr/cizelge/ozellikler/",
   "/tr/cizelge/indir/",
   "/tr/cizelge/lisans/",
@@ -109,7 +116,6 @@ test.describe("betik kapalı", () => {
 test("koyu görünümde kâğıt çerçevesi kâğıt kalır, ekranın koyusu görünür, PDF yumuşar", async ({
   page,
 }) => {
-  test.skip(!acikHal(), "ürün görüntüleri yalnız ürün açıkken");
   await koyuSecili(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/tr/cizelge/");
@@ -119,9 +125,9 @@ test("koyu görünümde kâğıt çerçevesi kâğıt kalır, ekranın koyusu g�
   // Uygulama ekranının koyu görüntüsü kısılmaz; koyusu olmayan PDF kâğıdın yumuşak beyazını alır.
   const ekran = page.locator("main .as-aygit--ekran picture.resim-koyu img:visible").first();
   await expect(ekran).toHaveCSS("opacity", "1");
-  const pdf = page.locator(".ana-adimlar .as-aygit--kagit picture:not([class]) img");
-  await expect(pdf).toHaveCount(1);
-  await expect(pdf).toHaveCSS("mix-blend-mode", "multiply");
+  const pdf = page.locator(".kagitlar .as-aygit--kagit picture:not([class]) img:visible");
+  await expect(pdf).toHaveCount(3);
+  await expect(pdf.first()).toHaveCSS("mix-blend-mode", "multiply");
 });
 
 for (const [ekran, boyut] of [

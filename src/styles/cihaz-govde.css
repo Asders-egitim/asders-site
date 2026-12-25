@@ -1,0 +1,132 @@
+/* Cihazların gövdesi, içindeki görüntü ve uygulama, perdesi (components/cihaz/Cihazlar.astro); yerleri cihazlar.css kurar. */
+.cihaz__cam {
+  position: relative;
+  overflow: hidden;
+  border: var(--kenar) solid var(--yuz-govde);
+  border-radius: 26px;
+  background: var(--yuz-govde);
+  box-shadow:
+    0 0 0 1px var(--yuz-govde-kenar),
+    0 40px 80px -32px var(--yuz-golge);
+}
+
+.cihaz--tablet .cihaz__cam {
+  border-radius: 38px;
+}
+
+.cihaz--telefon .cihaz__cam {
+  border-block-start-width: 30px;
+  border-radius: 52px;
+}
+
+/* Telefonun hoparlörü. */
+.cihaz--telefon::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 12px auto auto 50%;
+  width: 84px;
+  height: 7px;
+  margin-inline-start: -42px;
+  border-radius: 9px;
+  background: var(--yuz-govde-kenar);
+}
+
+/* Bilgisayarın ayağı. */
+.cihaz--ekran::after {
+  content: "";
+  position: absolute;
+  inset: auto 50% 0 auto;
+  width: 300px;
+  height: 76px;
+  margin-inline-end: -150px;
+  background:
+    linear-gradient(var(--yuz-govde), var(--yuz-govde)) 50% 100% / 300px 12px no-repeat,
+    linear-gradient(var(--yuz-govde-kenar), var(--yuz-govde)) 50% 0 / 128px 66px no-repeat;
+  border-radius: 0 0 10px 10px;
+}
+
+.cihaz__resim {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cihaz__resim--koyu {
+  display: none;
+}
+
+@media screen {
+  :root[data-tema="koyu"] .cihaz__resim--acik {
+    display: none;
+  }
+
+  :root[data-tema="koyu"] .cihaz__resim--koyu {
+    display: block;
+  }
+}
+
+.cihaz iframe {
+  position: absolute;
+  inset: 0 auto auto 0;
+  border: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  scale: var(--cerceve, 1);
+  transform-origin: 0 0;
+}
+
+.cihaz[data-canli] iframe {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ------------------------------------------------ perde: bütün cam düğmedir */
+.cihaz__perde {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, auto);
+  place-items: end center;
+  place-content: end center;
+  padding: 0 0.5rem 2.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--yuz-cagri-ustu);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cihaz__perde[hidden],
+.cihaz[data-canli] .cihaz__perde {
+  display: none;
+}
+
+.cihaz__perde:focus-visible {
+  outline: 4px solid var(--as-vurgu);
+  outline-offset: -8px;
+}
+
+.cihaz__davet {
+  padding: 0.65em 1.5em;
+  border-radius: 1.8em;
+  background: var(--yuz-cagri);
+  box-shadow: 0 1rem 2rem -0.5rem var(--yuz-golge);
+  /* Sahne küçülse de düğmenin yazısı küçülmez. */
+  font-size: calc(1.1875rem / var(--oran));
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+@container cihazlar (max-width: 24rem) {
+  .cihaz__davet {
+    padding-inline: 0.75em;
+  }
+}
+
+.cihaz:not([data-yer="orta"]) .cihaz__davet {
+  visibility: hidden;
+}

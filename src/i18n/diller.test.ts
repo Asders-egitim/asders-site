@@ -1,5 +1,5 @@
 // İngilizce ve Almanca sözlerin kuralları (ADR 0017): anahtarlar Türkçesiyle aynı, Türkçe söz sızmaz, yasak söz yok,
-// yazım o dilinkidir. Uygulamanın sözleri ayrıca demo.test.ts'te sınanır.
+// yazım o dilinkidir.
 import { describe, expect, it } from "vitest";
 import { ceviri } from "./index";
 
@@ -12,7 +12,15 @@ function sozler(deger: unknown, yol = ""): Agac {
 
 const tr = sozler(ceviri("tr"));
 /** Üç dilde aynı kalan adlar. */
-const AYNI = ["ASDers", "WhatsApp", "Adem Semiz", "Alparslan Semiz", "ASDers Çizelge"];
+const AYNI = [
+  "ASDers",
+  "Tablet",
+  "PDF",
+  "WhatsApp",
+  "Adem Semiz",
+  "Alparslan Semiz",
+  "ASDers Çizelge",
+];
 const yerTutucular = (soz: string) => (soz.match(/\{\w+\}/g) ?? []).sort();
 
 const KURAL = {
@@ -46,7 +54,7 @@ describe.each(["en", "de"] as const)("%s sözleri", (dil) => {
   it("Türkçe söz sızmaz: ürün ve kişi adlarından başka Türkçe harf ve çevrilmemiş söz yok", () => {
     const trSoz = new Map(tr);
     for (const [yol, soz] of agac) {
-      expect(soz.replace(/Çizelge|Türkiye/g, ""), yol).not.toMatch(kural.turkce);
+      expect(soz.replace(/Çizelge|Türkiye|Ayşe Uçar/g, ""), yol).not.toMatch(kural.turkce);
       if (/\.yol$|dilAdi/.test(yol) && !yol.includes("serit")) continue;
       if (!AYNI.includes(soz) && !(dil === "de" && soz === "Telefon")) {
         expect(soz, yol).not.toBe(trSoz.get(yol));
@@ -65,7 +73,14 @@ describe.each(["en", "de"] as const)("%s sözleri", (dil) => {
   });
 
   it("ürün henüz yayında değil; uygunluk ya da yanıt dili sözü verilmez", () => {
-    const metin = agac.map(([, soz]) => soz).join("\n");
+    // Uygulamanın dillerini sayan cümle uygunluk ya da yanıt dili sözü değildir.
+    const metin = agac
+      .map(([, soz]) => soz)
+      .join("\n")
+      .replace(
+        /Turkish, English, German, Spanish and French|Türkisch, Englisch, Deutsch, Spanisch und Französisch/g,
+        "",
+      );
     expect(ceviri(dil).ana.urunler.kapali).toMatch(/not released yet|noch nicht veröffentlicht/i);
     expect(metin).not.toMatch(/in (English|German|Turkish)\b|auf (Deutsch|Englisch|Türkisch)\b/i);
     expect(metin).not.toMatch(/\b(UK|British|German|Germany)\b|Deutschland|Bundesland|deutsche/);

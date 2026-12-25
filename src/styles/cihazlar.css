@@ -1,0 +1,232 @@
+/* Cihaz sahnesi (components/cihaz/Cihazlar.astro, ADR 0020). Her cihaz uygulamadaki kendi ölçüsünde çizilir, sahnedeki yerine
+   tek dönüşümle küçültülüp taşınır: öne gelen büyürken geçiş akıcıdır, yerleşim oynamaz. `--o` bütün sahnenin, `--on`
+   öndeki, `--yan` yandaki cihazın oranıdır. */
+.cihazlar {
+  margin: 0;
+  container: cihazlar / inline-size;
+}
+
+.cihazlar__alan {
+  --o: 0.56;
+
+  position: relative;
+  height: calc(704px * var(--o));
+}
+
+.cihaz {
+  --kenar: 14px;
+  --on: 1;
+  --kayma: 0px;
+  --oran: calc(var(--o) * var(--on));
+
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--w) * 1px);
+  margin-inline-start: calc(var(--w) * -0.5px);
+  translate: var(--kayma) 0;
+  scale: var(--oran);
+  transform-origin: 50% 100%;
+}
+
+.cihaz:is([data-yer="sol"], [data-yer="sag"]) {
+  --oran: calc(var(--o) * var(--yan));
+  --kayma: calc(50cqw - var(--w) * var(--oran) * 0.5px);
+
+  z-index: 3;
+  cursor: pointer;
+}
+
+.cihaz[data-yer="sol"] {
+  --kayma: calc(var(--w) * var(--oran) * 0.5px - 50cqw);
+}
+
+.cihaz--ekran {
+  --w: 988;
+  --yan: 0.36;
+
+  padding-block-end: 76px;
+}
+
+.cihaz--tablet {
+  --w: 836;
+  --kenar: 18px;
+  --on: 1.15;
+  --yan: 0.44;
+}
+
+.cihaz--telefon {
+  --w: 384;
+  --kenar: 12px;
+  --on: 0.9;
+  --yan: 0.6;
+}
+
+/* Uygulama açıkken yandakiler kenara çekilir: hiçbir ders örtülmez. */
+.cihazlar__alan:has([data-canli]) .cihaz:is([data-yer="sol"], [data-yer="sag"]) {
+  --yan: 0.2;
+}
+
+.cihazlar__alan:has([data-canli]) .cihaz--telefon:is([data-yer="sol"], [data-yer="sag"]) {
+  --yan: 0.42;
+}
+
+/* ------------------------------------------------ seçici ve not */
+.cihazlar__alt {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-block-start: 1.75rem;
+  text-align: center;
+}
+
+.cihazlar__alt p {
+  margin: 0;
+  color: var(--as-soluk);
+}
+
+.cihazlar__secici {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--as-kagit) 70%, transparent);
+  box-shadow: 0 0 0 1px var(--as-cizgi-ince);
+}
+
+.cihazlar__secici[hidden] {
+  display: none;
+}
+
+.cihazlar__secici li {
+  margin: 0;
+}
+
+.cihazlar__secici button {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--as-metin);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cihazlar__secici button:hover {
+  color: var(--as-vurgu);
+}
+
+.cihazlar__secici [aria-pressed="true"] {
+  background: var(--as-vurgu);
+  color: var(--as-vurgu-ustu);
+}
+
+.cihazlar__secici [aria-pressed="true"]:hover {
+  color: var(--as-vurgu-ustu);
+}
+
+/* ------------------------------------------------ sahnenin oranı */
+@container cihazlar (min-width: 48rem) {
+  .cihazlar__alan {
+    --o: 0.68;
+  }
+}
+
+@container cihazlar (min-width: 56rem) {
+  .cihazlar__alan {
+    --o: 0.8;
+  }
+}
+
+@container cihazlar (min-width: 72rem) {
+  .cihazlar__alan {
+    --o: 0.83;
+  }
+}
+
+@container cihazlar (min-width: 78rem) {
+  .cihazlar__alan {
+    --o: 0.9;
+  }
+}
+
+@container cihazlar (min-width: 84rem) {
+  .cihazlar__alan {
+    --o: 1;
+  }
+}
+
+/* Kenarda yer yoksa yandakiler uygulama açıkken görünmez; geri dönüş seçicidedir. */
+@container cihazlar (max-width: 71.99rem) {
+  .cihazlar__alan:has([data-canli]) .cihaz:not([data-yer="orta"]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* ------------------------------------------------ dar kap: yalnız telefon */
+@container cihazlar (max-width: 39.99rem) {
+  .cihazlar__alan {
+    height: auto;
+  }
+
+  .cihazlar__alan .cihaz {
+    display: none;
+  }
+
+  .cihazlar__alan .cihaz--telefon {
+    --kenar: 10px;
+    --oran: 1;
+
+    position: relative;
+    inset: auto;
+    display: block;
+    width: min(20rem, 100cqw - 3.5rem);
+    margin-inline: auto;
+    translate: none;
+    scale: none;
+  }
+
+  .cihazlar__secici.cihazlar__secici {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cihaz {
+    transition:
+      translate 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      scale 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 300ms;
+  }
+
+  .cihaz iframe {
+    transition: opacity 320ms;
+  }
+
+  .cihaz__davet {
+    transition: scale 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @media (hover: hover) {
+    .cihaz[data-yer="orta"]:hover .cihaz__davet {
+      scale: 1.08;
+    }
+
+    .cihaz:is([data-yer="sol"], [data-yer="sag"]):hover {
+      translate: var(--kayma) -0.75rem;
+    }
+  }
+}
+
+/* Örnek basılmaz. */
+@media print {
+  .cihazlar {
+    display: none;
+  }
+}

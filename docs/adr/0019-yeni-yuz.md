@@ -1,7 +1,7 @@
 # 0019: Sitenin yeni yüzü ve ana sayfası
 
 Tarih: 2026-12-25
-Durum: Kabul edildi (ADR 0016'nın ilk ekran, sözcük bütçesi, sade alt bilgi, "kart kenarı görünür" ve sahne ölçüsü maddelerini
+Durum: Kabul edildi (şerit ve ana sayfanın bölümleri ADR 0020 ile değişti; ADR 0016'nın ilk ekran, sözcük bütçesi, sade alt bilgi, "kart kenarı görünür" ve sahne ölçüsü maddelerini
 değiştirir; tanıtım → ürünler → Biz kimiz sırası ve ziyaretçinin kaydırdığı şerit kalır)
 Kapı: 2Y
 

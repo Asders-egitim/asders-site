@@ -1,0 +1,36 @@
+---
+// Kısa kısa: altı özellik kutusu ve Çizelge'nin yapmadıkları. Yapmadıkları özelliklerle aynı yerde ve açık yazılır.
+import { urunSozleri } from "../../../i18n";
+import { adres } from "../../../lib/adres";
+import { type Dil, urunAcik } from "../../../lib/site";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const { dahasi, yapmadik, sorular } = urunSozleri(dil).ana;
+---
+<section class="as-bolum dahasi">
+  <div class="as-sayfa">
+    <h2>{dahasi.baslik}</h2>
+    <ul class="kutular">
+      {dahasi.liste.map(({ baslik, metin }, i) => (
+        <li class="kutu belir" data-kutu={i + 1}>
+          <h3>{baslik}</h3>
+          <p>{metin}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="yapmaz" id="neyi-yapmaz">
+      <div>
+        <h2>{yapmadik.baslik}</h2>
+        <p>{yapmadik.metin}</p>
+      </div>
+      <div>
+        <ul>{yapmadik.liste.map((soz) => <li>{soz}</li>)}</ul>
+        {urunAcik(dil) && <p><a class="as-baglanti--tek" href={`${adres(dil, "cizelge/yardim/")}#uyar-mi`}>{sorular.uyar}</a></p>}
+      </div>
+    </div>
+  </div>
+</section>

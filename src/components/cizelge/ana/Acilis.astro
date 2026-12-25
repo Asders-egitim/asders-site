@@ -1,0 +1,37 @@
+---
+// Çizelge sayfasının açılışı (ADR 0020): ne yaptığı, tek ana düğme ve uygulamanın gerçek hâli üç cihazda. Ürün kapalıyken
+// düğme açılış haberini ister; açıkken uygulama açılır ve ürünün öbür sayfaları görünür.
+import { ceviri, urunSozleri } from "../../../i18n";
+import { ilkEkranBaglari } from "../../../layouts/gezinti";
+import { adres } from "../../../lib/adres";
+import { type Dil, urunAcik } from "../../../lib/site";
+import Cihazlar from "../../cihaz/Cihazlar.astro";
+import TarayicidaAc from "./TarayicidaAc.astro";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const { ilkEkran, sorular } = urunSozleri(dil).ana;
+const { urunler } = ceviri(dil).ana;
+const acik = urunAcik(dil);
+---
+<section class="urun-ilk">
+  <div class="as-sayfa">
+    <h1>{ilkEkran.baslik}</h1>
+    <p class="urun-ilk__giris">{ilkEkran.metin}</p>
+    <div class="urun-ilk__yollar">
+      {acik ? <TarayicidaAc dil={dil} birincil aciklamali /> : <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={adres(dil, "iletisim/?konu=haber")}>{urunler.dugmeHaber}</a>}
+      <a class="as-dugme as-dugme--buyuk" href="#nasil">{ilkEkran.nasil}</a>
+    </div>
+    <p class="urun-ilk__durum">{acik ? ilkEkran.deneme : urunler.kapali}</p>
+    {acik && (
+      <nav aria-label={sorular.obur}>
+        <ul>{ilkEkranBaglari(dil).map((b) => (<li><a href={b.href}>{b.ad}</a></li>))}</ul>
+      </nav>
+    )}
+    {/* Kimlik eskidir: dışarıdan verilmiş bağlantılar örneğe bununla gelir. */}
+    <div id="ornek" class="urun-ilk__sahne"><Cihazlar dil={dil} oncelikli /></div>
+  </div>
+</section>

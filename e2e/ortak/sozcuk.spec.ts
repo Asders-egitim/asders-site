@@ -1,6 +1,6 @@
 // Sözcük bütçesi (ADR 0019), ASDers ana sayfasında, çerçevelerin ve çizimlerin dışında, üç dilde: açılışta kaydırmadan
 // görünen en çok 45; sayfa üst ve alt bilgiyle en çok 230 sözcük.
-// Ürün sayfalarının bütçesi ADR 0015'tedir; kapalı kutunun içi görünen sayılmaz.
+// Çizelge sayfasının bütçesi ADR 0020'de, öbür ürün sayfalarınınki ADR 0015'tedir; kapalı kutunun içi görünen sayılmaz.
 import { expect, type Page, test } from "@playwright/test";
 import { adres } from "../../src/lib/adres";
 
@@ -17,14 +17,19 @@ const sozcukler = (page: Page, secici: string, ekranda = false) =>
       alan.setStart(dugum, bas);
       alan.setEnd(dugum, son);
       const k = alan.getBoundingClientRect();
-      const serit = dugum.parentElement?.closest(".as-serit__yol")?.getBoundingClientRect();
+      const serit = dugum.parentElement?.closest(".serit__pencere")?.getBoundingClientRect();
       const sag = Math.min(innerWidth, serit?.right ?? innerWidth);
       return k.top < innerHeight && k.bottom > 0 && k.left < sag && k.right > (serit?.left ?? 0);
     };
     let adet = 0;
     for (let d = gezgin.nextNode(); d; d = gezgin.nextNode()) {
       const [dugum, oge] = [d, d.parentElement];
-      if (!oge || oge.closest("[data-cerceve], [aria-hidden], .as-gorunmez, script, style"))
+      if (
+        !oge ||
+        oge.closest(
+          ".cihazlar__alan, .ilke__ornek, [aria-hidden=true], .as-gorunmez, script, style",
+        )
+      )
         continue;
       if (!oge.checkVisibility({ visibilityProperty: true })) continue;
       adet += [...ayir.segment(d.textContent ?? "")]
@@ -45,7 +50,7 @@ for (const [width, height, enCok] of [
     }) => {
       await page.setViewportSize({ width, height });
       await page.goto(`/${dil}/`);
-      await expect(page.locator("[data-demo]")).toHaveAttribute("data-hazir", "");
+      await expect(page.locator("[data-serit]")).toHaveAttribute("data-hazir", "");
       await page.evaluate(() => document.fonts.ready);
       const adet = await sozcukler(page, "main", true);
       test.info().annotations.push({ type: "sözcük", description: `${adet}` });
@@ -66,7 +71,7 @@ for (const [width, dil] of [1366, 390].flatMap((w) => DILLER.map((d) => [w, d] a
 
 /** Ürün sayfaları, üç dilde aynı bütçe: [yol, görünen sözcük, 1366 px'te boy, 390 px'te boy]. */
 const URUN = [
-  ["", 260, 4200, 6000],
+  ["", 460, 9000, 11800],
   ["ozellikler/", 160, 2900, 5500],
   ["indir/", 150, 1700, 2600],
   ["lisans/", 130, 2400, 3200],
@@ -101,11 +106,11 @@ test.describe("ürün sayfaları", () => {
   }
 
   for (const dil of DILLER) {
-    test(`${dil}: ürün ana sayfası beş bölüm; bölümlerin sözcük bütçesi`, async ({ page }) => {
+    test(`${dil}: ürün ana sayfası yedi bölüm; bölümlerin sözcük bütçesi`, async ({ page }) => {
       await page.setViewportSize({ width: 1366, height: 800 });
       await page.goto(adres(dil, "cizelge/"));
-      await expect(page.locator("main > section")).toHaveCount(5);
-      for (const [n, enCok] of [25, 40, 40, 25, 40].entries()) {
+      await expect(page.locator("main > section")).toHaveCount(7);
+      for (const [n, enCok] of [55, 45, 190, 25, 145, 35, 15].entries()) {
         const adet = await sozcukler(page, `main > section:nth-of-type(${n + 1})`);
         expect.soft(adet, `${n + 1}. bölüm`).toBeLessThanOrEqual(enCok);
       }

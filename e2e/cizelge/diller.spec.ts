@@ -4,8 +4,8 @@
 import { expect, test } from "@playwright/test";
 import { adres } from "../../src/lib/adres";
 import { urunSayfalari, YABANCI_URUN } from "../diller";
+import { axe } from "../gosterim";
 import { bolunenSozcukler, kucukHedefler, kutulariAc, olc } from "../olcu";
-import { axe } from "../sahne-yollari";
 
 const TURNSTILE = "https://challenges.cloudflare.com/**";
 
@@ -69,7 +69,7 @@ const SOZ = {
     sorgu: ["double period", "How do I set double lessons (two or three hours in a row)?"],
     bulundu: /^Questions found: \d+\.$/,
     yok: "No question matches these words.",
-    buyut: "Screenshot of the timetable: enlarge",
+    buyut: "Weekly timetable screenshot: enlarge",
     dugmeler: ["Enlarge", "Close"],
     kirinti: ["Çizelge", "Licence"],
     gonder: "Send yourself the link",
@@ -84,7 +84,7 @@ const SOZ = {
     sorgu: ["Doppelstunde", "Wie lege ich Doppelstunden an (zwei oder drei am Stück)?"],
     bulundu: /^Gefundene Fragen: \d+\.$/,
     yok: "Zu diesen Wörtern gibt es keine Frage.",
-    buyut: "Bild des Stundenplans: vergrößern",
+    buyut: "Bild: Wochenstundenplan: vergrößern",
     dugmeler: ["Vergrößern", "Schließen"],
     kirinti: ["Çizelge", "Lizenz"],
     gonder: "Link an sich selbst senden",
@@ -119,7 +119,7 @@ for (const dil of ["en", "de"] as const) {
     page,
   }) => {
     await page.setViewportSize({ width: 1366, height: 800 });
-    await page.goto(adres(dil, "cizelge/"));
+    await page.goto(adres(dil, "cizelge/ozellikler/"));
     await page.getByRole("link", { name: s.buyut }).click();
     const pencere = page.locator("dialog[open]");
     await expect(pencere).toBeVisible();

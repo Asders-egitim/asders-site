@@ -1,0 +1,224 @@
+/* ASDers Çizelge sayfası (src/sayfalar/cizelge.astro): açılış ve uygulamanın kendi görüntüleriyle anlatılan bölümler. */
+.urun-ilk {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 4vw, 4rem);
+  overflow: clip;
+  background: linear-gradient(var(--as-masa), var(--yuz-alan) 55%, var(--yuz-parilti));
+  text-align: center;
+}
+
+.urun-ilk h1 {
+  max-width: 14em;
+  margin: 0 auto;
+  font-size: clamp(1.875rem, 0.7rem + 5.8vw, 5rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.urun-ilk__giris {
+  max-width: 38rem;
+  margin: 1.25rem auto 0;
+  color: var(--as-soluk);
+  font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.4375rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.urun-ilk__yollar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block-start: 1.75rem;
+}
+
+.urun-ilk .ana-dokunma {
+  align-items: center;
+}
+
+.urun-ilk__durum {
+  width: fit-content;
+  margin: 1rem auto 0;
+  color: var(--as-soluk);
+}
+
+.urun-ilk nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.urun-ilk nav li {
+  margin: 0;
+}
+
+.urun-ilk nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.urun-ilk__sahne {
+  margin-block-start: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* ------------------------------------------------ bölüm başı */
+.bolum-basi {
+  max-width: 44rem;
+  margin: 0 auto clamp(2.5rem, 5vw, 4.5rem);
+  text-align: center;
+}
+
+.bolum-basi h2 {
+  margin: 0;
+}
+
+.bolum-basi p {
+  margin: 0.875rem auto 0;
+  color: var(--as-soluk);
+  font-size: 1.25rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+/* ------------------------------------------------ neyle ayrılıyor: söz ve görüntü yer değiştirir */
+.ayri {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem 5rem;
+}
+
+.ayri + .ayri {
+  margin-block-start: clamp(3.5rem, 7vw, 7rem);
+}
+
+.ayri__soz h3 {
+  margin: 0;
+  font-family: var(--as-yazi-anlati);
+  font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.ayri__soz p {
+  max-width: 32rem;
+  margin: 1rem 0 0;
+  color: var(--as-soluk);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.ayri__resim {
+  --alan: var(--yuz-gok);
+
+  min-width: 0;
+  padding: clamp(1rem, 4vw, 3rem) clamp(0.75rem, 4vw, 3rem) 1rem;
+  border-radius: clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--alan);
+}
+
+.ayri__resim[data-alan="2"] {
+  --alan: var(--yuz-kayisi);
+}
+
+.ayri__resim[data-alan="3"] {
+  --alan: var(--yuz-nane);
+}
+
+.ayri__resim[data-alan="4"] {
+  --alan: var(--yuz-seftali);
+}
+
+/* Telefonda renkli alan ekranın enincedir: görüntünün yazısı okunur boyda kalır. */
+@media (max-width: 39.99rem) {
+  .ayri__resim {
+    margin-inline: calc(var(--as-kenar-boslugu) * -1);
+    padding-inline: 0.375rem;
+    border-radius: 0;
+  }
+
+  .ayri__resim .ekran > :not(.ekran__resim, .as-aygit) {
+    margin-inline: 0.625rem;
+  }
+}
+
+/* Renkli alanın üstündeki "Büyüt" ve not iki görünümde de koyu yazıdır. */
+.ayri__resim .ekran > .as-ekran,
+.ayri__resim .ekran__altyazi,
+.ayri__resim .ekran .as-ekran a {
+  color: var(--yuz-murekkep);
+}
+
+@media (min-width: 60rem) {
+  .ayri {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .ayri:nth-of-type(even) {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .ayri:nth-of-type(even) .ayri__soz {
+    order: 2;
+  }
+}
+
+.ayrilan__hepsi {
+  width: fit-content;
+  margin: 3rem auto 0;
+  text-align: center;
+}
+
+/* ------------------------------------------------ üç kâğıt */
+main .as-bolum.kagitlar.kagitlar {
+  background: var(--as-arac);
+}
+
+.kagitlar ul {
+  display: grid;
+  gap: 2.5rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kagitlar li {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.kagitlar h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--as-yazi-anlati);
+  font-size: 1.5rem;
+}
+
+@media (min-width: 44rem) {
+  .kagitlar ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 43.99rem) {
+  .kagitlar .ekran .as-aygit--kagit {
+    max-width: 392px;
+  }
+
+  .kagitlar .ekran .as-aygit--kagit .as-aygit__govde {
+    aspect-ratio: auto;
+  }
+
+  .kagitlar .ekran.ekran--kucuk .as-aygit--kagit .as-aygit__ic:has(> picture) {
+    padding: 0;
+  }
+}

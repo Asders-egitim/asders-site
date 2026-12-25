@@ -1,11 +1,13 @@
 ---
 // Açılış (ADR 0019): marka kendini iri bir cümleyle tanıtır, iki düğmesi vardır. Çevresindeki parçalar üç ürünü simgeler:
-// ders kutuları, tahtadaki kalem izi, sorunun şıkları. Süstürler; bir kez yerlerine otururlar, sonra durağandırlar.
+// ders kutuları, tahtadaki kalem izi, sorunun şıkları. Süstürler: bir kez yerlerine otururlar, fareyle birlikte hafifçe
+// kayarlar, üstüne gelineni öne çıkar.
 import { ceviri } from "../../i18n";
-import { demo } from "../../i18n/demo";
+import { ornekOgretmenler } from "../../i18n/ornek";
 import { adres } from "../../lib/adres";
 import type { Dil } from "../../lib/site";
 import "../../styles/acilis.css";
+import "../../styles/acilis-sus.css";
 
 interface Props {
   dil: Dil;
@@ -13,19 +15,17 @@ interface Props {
 
 const { dil } = Astro.props;
 const t = ceviri(dil).ana;
-const { hafta } = demo(dil);
-const ogretmenler = [...new Map(hafta.dersler.map((d) => [d.ogretmen.kod, d.ogretmen])).values()];
-const kutular = ogretmenler.slice(0, 8);
+const kutular = ornekOgretmenler(dil);
 ---
 <section class="acilis">
   <div class="acilis__sus" aria-hidden="true">
     {kutular.map((o, i) => (
-      <span class="ucan ucan--ders" data-yer={i + 1} data-renk={o.renk}><b>{o.soyad}</b>{o.brans}</span>
+      <span class="ucan ucan--ders" data-derin={(i % 3) + 1} data-yer={i + 1} data-renk={o.renk}><b>{o.soyad}</b>{o.brans}</span>
     ))}
-    <span class="ucan ucan--tahta">
-      <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><path d="M14 66C30 20 48 18 46 44s-14 34 4 32 24-50 36-48-6 42 8 42 18-34 30-34-2 30 24 22" /></svg>
+    <span class="ucan ucan--tahta" data-derin="2">
+      <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><path pathLength="1" d="M14 66C30 20 48 18 46 44s-14 34 4 32 24-50 36-48-6 42 8 42 18-34 30-34-2 30 24 22" /></svg>
     </span>
-    <span class="ucan ucan--soru"><i>A</i><i>B</i><i>C</i><i>D</i></span>
+    <span class="ucan ucan--soru" data-derin="3"><i>A</i><i>B</i><i>C</i><i>D</i></span>
   </div>
   <div class="as-sayfa acilis__ic">
     <h1>{t.acilis.baslik[0]} <span>{t.acilis.baslik[1]}</span></h1>
@@ -36,3 +36,14 @@ const kutular = ogretmenler.slice(0, 8);
     </div>
   </div>
 </section>
+
+<script>
+  const acilis = document.querySelector<HTMLElement>(".acilis");
+  const uygun = matchMedia("(prefers-reduced-motion: no-preference) and (hover: hover)");
+  acilis?.addEventListener("pointermove", (e) => {
+    if (!uygun.matches) return;
+    const { width, height, left, top } = acilis.getBoundingClientRect();
+    acilis.style.setProperty("--fare-x", ((e.clientX - left) / width - 0.5).toFixed(3));
+    acilis.style.setProperty("--fare-y", ((e.clientY - top) / height - 0.5).toFixed(3));
+  });
+</script>

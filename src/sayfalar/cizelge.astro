@@ -1,0 +1,72 @@
+---
+// ASDers Çizelge sayfası (ADR 0020), ürün yayımlanmadan da açıktır: canlı ekran, üç adım, neyle ayrıldığı, kâğıtlar, dahası
+// ve yapmadıkları, sorular. Ürün kapalıyken indirme, lisans ve yardım sayfalarına bağlantı ve deneme sözü yoktur.
+import Acilis from "../components/cizelge/ana/Acilis.astro";
+import Adimlar from "../components/cizelge/ana/Adimlar.astro";
+import Ayrilan from "../components/cizelge/ana/Ayrilan.astro";
+import Dahasi from "../components/cizelge/ana/Dahasi.astro";
+import Kagitlar from "../components/cizelge/ana/Kagitlar.astro";
+import TarayicidaAc from "../components/cizelge/ana/TarayicidaAc.astro";
+import SoruListesi from "../components/cizelge/SoruListesi.astro";
+import Son from "../components/Son.astro";
+import { ceviri, urunSozleri } from "../i18n";
+import CizelgeTaban from "../layouts/CizelgeTaban.astro";
+import { adres } from "../lib/adres";
+import { jsonLd, sayfaUrl, tamBaslik, urunDugumu } from "../lib/seo";
+import { cizelge, kok, site, urunAcik, yolunDili } from "../lib/site";
+import "../styles/cizelge/ana.css";
+import "../styles/cizelge/ana-sayfa.css";
+import "../styles/cizelge/ana-bolumler.css";
+
+const dil = yolunDili(Astro.url.pathname);
+const t = urunSozleri(dil);
+const { ana } = t;
+const { sorular, urunler, kapanis } = ceviri(dil).ana;
+const acik = urunAcik(dil);
+const aciklama = acik ? ana.seoAciklama : ana.seoKapali;
+const YOL = "cizelge/";
+const veri = jsonLd({
+  kok,
+  dil,
+  yol: YOL,
+  ad: site.marka,
+  baslik: tamBaslik(ana.seoBaslik, cizelge.ad),
+  aciklama,
+  ekDugumler: [
+    urunDugumu({
+      ad: cizelge.ad,
+      eskiAd: cizelge.eskiAd,
+      aciklama: t.programTarifi,
+      adres: sayfaUrl({ kok, dil, yol: YOL }),
+      // Organization düğümü yalnız ASDers ana sayfasında yazılır; burada kimliğiyle bağlanır.
+      yayinciKimligi: `${kok}/#kurum`,
+    }),
+  ],
+});
+
+/** Açıkken sorular Yardım'dan okunur (tek kaynak) ve hepsi kapalı gelir. */
+const yardimSorulari = t.yardim.bolumler.flatMap((b) => b.sorular);
+const secilenler = ana.sorular.sirayla.map((kimlik) => {
+  const soru = yardimSorulari.find((x) => x.kimlik === kimlik);
+  if (!soru) throw new Error(`Yardım'da soru yok: ${kimlik}`);
+  return { ...soru, acik: false };
+});
+const yazin = { ad: kapanis.yazin, yol: "iletisim/" };
+const dugmeler = acik ? [] : [{ ad: urunler.dugmeHaber, yol: "iletisim/?konu=haber" }, yazin];
+---
+<CizelgeTaban dil={dil} yol={YOL} baslik={ana.seoBaslik} aciklama={aciklama} jsonLdVeri={veri} genis>
+  <Acilis dil={dil} />
+  <Adimlar dil={dil} />
+  <Ayrilan dil={dil} />
+  <Kagitlar dil={dil} />
+  <Dahasi dil={dil} />
+  <Son
+    dil={dil}
+    sorular={{ baslik: ana.sorular.baslik, liste: acik ? [] : [sorular.neZaman, ...ana.kapaliSorular] }}
+    cagri={{ baslik: acik ? ana.ilkEkran.baslik : kapanis.haber, dugmeler }}
+  >
+    {acik && <p slot="yan"><a class="as-baglanti--tek" href={adres(dil, "cizelge/yardim/")}>{ana.sorular.hepsi}</a></p>}
+    {acik && <SoruListesi sorular={secilenler} dil={dil} />}
+    {acik && <TarayicidaAc dil={dil} slot="dugme" />}
+  </Son>
+</CizelgeTaban>

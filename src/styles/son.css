@@ -14,7 +14,7 @@
   border-block-end: 1px solid var(--as-cizgi);
 }
 
-.sorular summary {
+.sorular [name="sorular"] > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -28,15 +28,15 @@
   cursor: pointer;
 }
 
-.sorular summary::-webkit-details-marker {
+.sorular [name="sorular"] > summary::-webkit-details-marker {
   display: none;
 }
 
-.sorular summary:hover {
+.sorular [name="sorular"] > summary:hover {
   color: var(--as-vurgu);
 }
 
-.sorular summary::after {
+.sorular [name="sorular"] > summary::after {
   content: "";
   flex: none;
   width: 0.625rem;
@@ -48,7 +48,7 @@
   transition: rotate var(--as-sure) var(--as-yay);
 }
 
-.sorular details[open] summary::after {
+.sorular [name="sorular"][open] > summary::after {
   rotate: -135deg;
 }
 

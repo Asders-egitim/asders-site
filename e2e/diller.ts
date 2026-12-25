@@ -14,14 +14,16 @@ export const YABANCI_URUN: readonly string[] = (["en", "de"] as const).flatMap((
   adres(dil, "gizlilik/"),
 ]);
 
-/** İngilizce ve Almanca marka sayfaları: kapalı projede (bugün canlı olan hâl) koşar. */
+/** İngilizce ve Almanca marka sayfaları ve ürünün tanıtımı: kapalı projede (bugün canlı olan hâl) koşar. */
 export const YABANCI_SAYFALAR = [
   "/en/",
+  "/en/cizelge/",
   "/en/contact/",
   "/en/legal-notice/",
   "/en/privacy/",
   "/en/no-such-page/",
   "/de/",
+  "/de/cizelge/",
   "/de/kontakt/",
   "/de/impressum/",
   "/de/datenschutz/",

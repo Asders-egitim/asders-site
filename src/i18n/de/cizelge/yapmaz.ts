@@ -4,8 +4,6 @@ import type { Madde } from "../../tr/cizelge/madde";
 export const okulKapsami =
   "Auch Schulen können es nutzen, wenn sie keine Wahlfächer, keine geteilten Klassen und keinen Aufsichtsplan brauchen.";
 
-export const yapmazKisa = "Wahlfächer, geteilte Klassen und Aufsichtspläne plant Çizelge nicht.";
-
 export const uygunDegil: readonly Madde[] = [
   [
     "Geteilte Klassen und Wahlfächer",

@@ -5,10 +5,10 @@ import { altBilgiSutunlari, dilBaglari, genelSatir, urunUstu } from "./gezinti";
 const adresler = (liste: { href?: string }[]) => liste.map((b) => b.href);
 
 describe("üst bilginin tek satırı", () => {
-  it("kapalıyken Ürünler, Biz kimiz, İletişim; ürüne bağlantı yok", () => {
+  it("kapalıyken Çizelge, Biz kimiz, İletişim; ürünün alt sayfasına bağlantı yok", () => {
     const satir = genelSatir("tr", false);
-    expect(satir.menu.map((m) => m.ad)).toEqual(["Ürünler", "Biz kimiz", "İletişim"]);
-    expect(adresler(satir.menu)).toEqual(["/tr/#urunler", "/tr/#biz", "/tr/iletisim/"]);
+    expect(satir.menu.map((m) => m.ad)).toEqual(["Çizelge", "Biz kimiz", "İletişim"]);
+    expect(adresler(satir.menu)).toEqual(["/tr/cizelge/", "/tr/#biz", "/tr/iletisim/"]);
     expect(satir.adHref).toBe("/tr/");
   });
 
@@ -31,9 +31,11 @@ describe("üst bilginin tek satırı", () => {
 });
 
 describe("alt bilgi", () => {
-  it("kapalıyken ürün sözü bağlantısız, rehber yok; e-posta son sütunda", () => {
+  it("kapalıyken ürünün tek sayfası, rehber yok; e-posta son sütunda", () => {
     const [urun, asders, yazin, ...kalan] = altBilgiSutunlari("tr", false);
-    expect(urun?.baglantilar).toEqual([{ ad: "ASDers Çizelge: haftalık ders programı" }]);
+    expect(urun?.baglantilar).toEqual([
+      { ad: "ASDers Çizelge: haftalık ders programı", href: "/tr/cizelge/" },
+    ]);
     expect(adresler(asders?.baglantilar ?? [])).toEqual([
       "/tr/#biz",
       "/tr/kunye/",
@@ -96,14 +98,14 @@ describe("İngilizce ve Almanca gezinti", () => {
     ]);
   });
 
-  it("kapalıyken adresler ve adlar o dildedir; ürün sayfasına bağlanmaz", () => {
+  it("kapalıyken adresler ve adlar o dildedir; üründen yalnız tanıtım sayfası", () => {
     expect(genelSatir("en", false).menu.map((m) => [m.ad, m.href])).toEqual([
-      ["Products", "/en/#urunler"],
+      ["Çizelge", "/en/cizelge/"],
       ["Who we are", "/en/#biz"],
       ["Contact", "/en/contact/"],
     ]);
     const [urun, asders] = altBilgiSutunlari("de", false);
-    expect(adresler(urun?.baglantilar ?? [])).toEqual([undefined]);
+    expect(adresler(urun?.baglantilar ?? [])).toEqual(["/de/cizelge/"]);
     expect(adresler(asders?.baglantilar ?? [])).toEqual([
       "/de/#biz",
       "/de/impressum/",

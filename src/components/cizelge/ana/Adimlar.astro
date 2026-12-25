@@ -1,30 +1,54 @@
 ---
-// Üç adım (gerçek bir sıra olduğu için numaralı): her birinde uygulamanın kendi görüntüsü ve tek cümle. Görüntüler aynı
-// ölçüde ve kesiksizdir, yazıları okunur; tamamı "Büyüt"tedir.
+// Üç adımda program: yazın, dizdirin, gönderin. Çizimler örnek okuldandır (i18n/ornek.ts) ve ekran okuyucuya kapalıdır,
+// söz yanındadır. Kart ekrana girince hafta kutu kutu dolar.
 import { urunSozleri } from "../../../i18n";
+import { ORNEK_HAFTA, ORNEK_KAGIT, ornekOgretmenler } from "../../../i18n/ornek";
 import type { Dil } from "../../../lib/site";
-import EkranGoruntusu from "../EkranGoruntusu.astro";
+import "../../../styles/cizelge/adimlar.css";
 
 interface Props {
   dil: Dil;
 }
 
 const { dil } = Astro.props;
-const a = urunSozleri(dil).ana.adimlar;
+const t = urunSozleri(dil).ana.adimlar;
+const ogretmenler = ornekOgretmenler(dil);
+const [kisi] = ogretmenler;
+/** Pazartesiden perşembeye gün adları, sayfanın dilinde. */
+const gunler = ORNEK_KAGIT.map((_, g) =>
+  new Intl.DateTimeFormat(dil, { weekday: "long", timeZone: "UTC" }).format(Date.UTC(2024, 0, 1 + g)),
+);
 ---
-<section class="as-bolum ana-bolum">
+<section class="as-bolum adimlar" id="nasil">
   <div class="as-sayfa">
-    <h2>{a.baslik}</h2>
-    <ol class="uc-es ana-adimlar">
-      {
-        a.liste.map((x) => (
-          <li>
-            <h3>{x.baslik}</h3>
-            <p>{x.metin}</p>
-            <EkranGoruntusu dil={dil} ad={x.ad} adim altyazisiz />
-          </li>
-        ))
-      }
+    <h2>{t.baslik}</h2>
+    <ol>
+      {t.liste.map(({ baslik, metin }, i) => (
+        <li>
+          <div class="adim__cizim" data-adim={i + 1} aria-hidden="true">
+            {i === 0 && ogretmenler.slice(0, 4).map((o) => (
+              <span class="satir"><i data-renk={o.renk} /><b>{o.ad}</b><em>{o.brans}</em></span>
+            ))}
+            {i === 1 && (
+              <>
+                <span class="mini">{ORNEK_HAFTA.map((renk) => <i data-renk={renk} />)}</span>
+                <span class="dugme">{t.diz}</span>
+              </>
+            )}
+            {i === 2 && kisi && (
+              <span class="kagit">
+                <b>{kisi.ad}</b>
+                {ORNEK_KAGIT.map((siniflar, g) => (
+                  <span><em>{gunler[g]}</em>{siniflar.map((sinif) => <i data-renk={kisi.renk}>{sinif}</i>)}</span>
+                ))}
+                <u>PDF</u>
+              </span>
+            )}
+          </div>
+          <h3>{baslik}</h3>
+          <p>{metin}</p>
+        </li>
+      ))}
     </ol>
   </div>
 </section>

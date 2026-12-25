@@ -1,5 +1,5 @@
 // Üst satır (iki hâlde de her sayfada tek): üç bağlantı, hiçbiri kaydırmanın arkasında değil, yazı en az 18 px, yana
-// kayma yok. Kapalıyken Ürünler, Biz kimiz, İletişim; ürün açıkken Çizelge, Yardım, İletişim (ADR 0015).
+// kayma yok. Kapalıyken Çizelge, Biz kimiz, İletişim; ürün açıkken Çizelge, Yardım, İletişim (ADR 0015).
 import { expect, test } from "@playwright/test";
 import { olc } from "../olcu";
 
@@ -10,7 +10,7 @@ const BOY = { 320: 89, 360: 89, 390: 89, 820: 61, 1366: 61 } as const;
 const menu = () =>
   test.info().project.name === "acik"
     ? ["Çizelge", "Yardım", "İletişim"]
-    : ["Ürünler", "Biz kimiz", "İletişim"];
+    : ["Çizelge", "Biz kimiz", "İletişim"];
 
 for (const [genislik, boy] of Object.entries(BOY)) {
   test(`${genislik} px: tek satırlı üst bilgi, üç bağlantı, 18 px, taşma yok`, async ({ page }) => {

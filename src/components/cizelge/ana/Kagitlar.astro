@@ -12,14 +12,16 @@ interface Props {
 const { dil } = Astro.props;
 const k = urunSozleri(dil).ana.kagit;
 ---
-<section class="as-bolum ana-bolum">
+<section class="as-bolum kagitlar">
   <div class="as-sayfa">
-    <h2>{k.baslik}</h2>
-    <p class="as-giris">{k.metin}</p>
-    <ul class="uc-es ana-kagitlar">
+    <div class="bolum-basi">
+      <h2>{k.baslik}</h2>
+      <p>{k.metin}</p>
+    </div>
+    <ul>
       {
         k.ciktilar.map((c) => (
-          <li>
+          <li class="belir">
             <h3>{c.baslik}</h3>
             <EkranGoruntusu dil={dil} ad={c.ad} kucuk altyazisiz tam />
           </li>

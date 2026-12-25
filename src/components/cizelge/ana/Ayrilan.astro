@@ -1,0 +1,34 @@
+---
+// Çizelge'yi ayıran beş iş, her biri uygulamanın kendi görüntüsüyle; söz ve görüntü sırayla yer değiştirir.
+import { urunSozleri } from "../../../i18n";
+import { adres } from "../../../lib/adres";
+import { type Dil, urunAcik } from "../../../lib/site";
+import EkranGoruntusu from "../EkranGoruntusu.astro";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const t = urunSozleri(dil).ana.ayrilan;
+---
+<section class="as-bolum ayrilan">
+  <div class="as-sayfa">
+    <div class="bolum-basi">
+      <h2>{t.baslik}</h2>
+      <p>{t.metin}</p>
+    </div>
+    {t.liste.map(({ gorsel, baslik, metin }, i) => (
+      <article class="ayri">
+        <div class="ayri__soz">
+          <h3>{baslik}</h3>
+          <p>{metin}</p>
+        </div>
+        <div class="ayri__resim belir" data-alan={(i % 4) + 1}>
+          <EkranGoruntusu dil={dil} ad={gorsel} altyazisiz dolu dilNotu={i === 0} />
+        </div>
+      </article>
+    ))}
+    {urunAcik(dil) && <p class="ayrilan__hepsi"><a class="as-baglanti--tek" href={adres(dil, "cizelge/ozellikler/")}>{t.hepsi}</a></p>}
+  </div>
+</section>

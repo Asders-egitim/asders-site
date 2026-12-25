@@ -113,12 +113,12 @@ test("her görüntü türünün çerçevesindedir, Büyüt çerçevenin altında
   }
 });
 
-test("ana sayfada ilk ekran ve bir iri görüntü, üç adım görüntüsü ve üç eş kâğıt; hepsi aynı hizada", async ({
+test("ürün ana sayfasında beş iri görüntü ve üç eş kâğıt; Büyüt kutunun sonunda", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto(ANA);
-  await expect(page.locator("main .ekran:not(.ekran--kucuk, .ekran--adim):visible")).toHaveCount(2);
+  await expect(page.locator(".ayri .ekran:visible")).toHaveCount(5);
   // Büyüt, kutunun en sonundadır.
   const sira = await page.locator("main .ekran").evaluateAll((e) =>
     e.map((x) => {
@@ -127,41 +127,17 @@ test("ana sayfada ilk ekran ve bir iri görüntü, üç adım görüntüsü ve �
       return gorunen.at(-1)?.classList.contains("as-buyut");
     }),
   );
+  expect(sira).toHaveLength(8);
   expect(sira.every(Boolean)).toBe(true);
-  const kutular = (secici: string) =>
-    page.locator(secici).evaluateAll((a) =>
-      a.map((x) => {
-        const k = x.getBoundingClientRect();
-        return { en: Math.round(k.width), sol: Math.round(k.left), ust: Math.round(k.top) };
-      }),
-    );
-  const adimlar = await kutular(".ana-adimlar .as-aygit");
-  const kagitlar = await kutular(".ana-kagitlar .as-aygit");
-  for (const uclu of [adimlar, kagitlar]) {
-    expect(uclu).toHaveLength(3);
-    expect(new Set(uclu.map((k) => k.en)).size).toBe(1);
-    expect(new Set(uclu.map((k) => k.ust)).size).toBe(1);
-  }
-  expect(kagitlar.map((k) => k.sol)).toEqual(adimlar.map((k) => k.sol));
-  // Adım görüntüleri kesiksizdir: resmin bütünü kutusundadır, yazısı doğal boyuna yakındır; üçü de büyür.
-  const resimler = await page.locator(".ana-adimlar .as-aygit img:visible").evaluateAll((g) =>
-    g.map((x) => {
-      const img = x as HTMLImageElement;
-      const [en, boy] = [Number(img.getAttribute("width")), Number(img.getAttribute("height"))];
-      return {
-        sapma: Math.abs(img.clientWidth / img.clientHeight - en / boy),
-        olcek: img.clientWidth / en,
-        sigdirma: getComputedStyle(img).objectFit,
-      };
+  const kagitlar = await page.locator(".kagitlar .as-aygit").evaluateAll((a) =>
+    a.map((x) => {
+      const k = x.getBoundingClientRect();
+      return { en: Math.round(k.width), ust: Math.round(k.top) };
     }),
   );
-  expect(resimler).toHaveLength(3);
-  for (const r of resimler) {
-    expect(r.sapma).toBeLessThan(0.01);
-    expect(r.olcek).toBeGreaterThanOrEqual(0.9);
-    expect(r.sigdirma).toBe("fill");
-  }
-  await expect(page.locator(".ana-adimlar .as-buyut > a")).toHaveCount(3);
+  expect(kagitlar).toHaveLength(3);
+  expect(new Set(kagitlar.map((k) => k.en)).size).toBe(1);
+  expect(new Set(kagitlar.map((k) => k.ust)).size).toBe(1);
 });
 
 for (const en of [1366, 390]) {
@@ -170,7 +146,7 @@ for (const en of [1366, 390]) {
   }) => {
     await page.setViewportSize({ width: en, height: 800 });
     await page.goto(ANA);
-    const kagitlar = await page.locator(".ana-kagitlar .as-aygit").evaluateAll((a) =>
+    const kagitlar = await page.locator(".kagitlar .as-aygit").evaluateAll((a) =>
       a.map((x) => {
         const img = x.querySelector("img") as HTMLImageElement;
         const kaynak = [...x.querySelectorAll("source")].find(

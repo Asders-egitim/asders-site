@@ -1,9 +1,10 @@
 // İngilizce ve Almanca sayfalar (ADR 0017): axe, dokunma hedefi, taşma, 320 px'te bölünmeyen sözcük, geniş dizilen yazı,
-// dil değiştirici, dildeki sahne, form ve 404. Sahnenin ölçüleri e2e/ortak/sahne.spec.ts'te üç dilde koşar.
+// dil değiştirici, form ve 404. Cihaz sahnesi e2e/ortak/cihazlar.spec.ts'te üç dilde koşar.
 import { expect, test } from "@playwright/test";
+import { adres } from "../../src/lib/adres";
 import { YABANCI_SAYFALAR } from "../diller";
+import { axe } from "../gosterim";
 import { bolunenSozcukler, kucukHedefler, kutulariAc, olc } from "../olcu";
-import { ac, axe, cubuk, goz, kucuk, parca, sahne } from "../sahne-yollari";
 
 const TURNSTILE = "https://challenges.cloudflare.com/**";
 
@@ -44,7 +45,7 @@ for (const yol of YABANCI_SAYFALAR) {
   }) => {
     const boylar = () =>
       page
-        .locator("body > header, main a.as-dugme, .as-serit__secici")
+        .locator("body > header, main a.as-dugme, .serit__secici")
         .evaluateAll((o) => o.map((e) => Math.round(e.getBoundingClientRect().height)));
     for (const [width, height] of [
       [1920, 1080],
@@ -76,7 +77,7 @@ for (const dil of ["en", "de"]) {
       await page.setViewportSize({ width, height: 740 });
       await page.goto(`/${dil}/`);
       await page.evaluate(() => document.fonts.ready);
-      const dugme = page.locator(".as-serit__secici button:visible");
+      const dugme = page.locator(".serit__secici button:visible");
       const ustler = await dugme.evaluateAll((d) => d.map((e) => e.getBoundingClientRect().top));
       expect(new Set(ustler).size, `${width}`).toBe(1);
       const satir = await page.locator("main h1").evaluate((h) => {
@@ -107,100 +108,6 @@ test("dil değiştirici aynı sayfanın karşılığına gider; açık dil işar
     await expect(page.locator(".as-diller"), yol).toHaveCount(0);
   }
 });
-
-const SAHNE = {
-  en: {
-    gunler: ["Monday", "Tuesday", "Wednesday"],
-    ilk: "Mon–Wed",
-    son: "Wed–Fri",
-    hazir: "Timetable ready",
-    yesil: "Click a green period with a dot. ⇄ swaps lessons.",
-    duyuru: "Showing Wednesday–Friday.",
-    onde: "Phone in front.",
-    kart: "Avcı Bio",
-    ders: "10:00 12-A",
-    tek: "Fri",
-  },
-  de: {
-    gunler: ["Montag", "Dienstag", "Mittwoch"],
-    ilk: "Mo–Mi",
-    son: "Mi–Fr",
-    hazir: "Plan fertig",
-    yesil: "Grüne Stunde mit Punkt anklicken. ⇄ tauscht die Stunden.",
-    duyuru: "Angezeigt: Mittwoch–Freitag.",
-    onde: "Telefon ist vorn.",
-    kart: "Avcı Bio",
-    ders: "10:00 12-A",
-    tek: "Fr",
-  },
-} as const;
-
-for (const dil of ["en", "de"] as const) {
-  const b = SAHNE[dil];
-
-  test(`${dil} sahnesi: beş günlük hafta, ders taşınır, bütün sözler o dilde`, async ({ page }) => {
-    await page.setViewportSize({ width: 1366, height: 900 });
-    const metin = await (await page.request.get(`/${dil}/`)).text();
-    await ac(page, `/${dil}/`);
-    const dersler = await sahne(page)
-      .locator('[data-ders]:not([data-ders=""])')
-      .evaluateAll((d) => d.map((x) => (x as HTMLElement).dataset.ders));
-    expect(dersler).toEqual([...metin.matchAll(/data-ders="([^"]+)"/g)].map((e) => e[1]));
-    await expect(sahne(page).locator("th.cz-gun:visible")).toHaveText(b.gunler);
-    await expect(cubuk(page)).toHaveText(b.hazir);
-    await expect(goz(page, "A", 0, 0).locator(".cz-kart")).toHaveText(b.kart);
-
-    // İkinci sayfa da üç gündür: çarşambadan cumaya; küçük tablet aynı günleri gösterir.
-    await expect(parca(page, "aralik")).toHaveText(b.ilk);
-    await parca(page, "sonraki").click();
-    await expect(parca(page, "aralik")).toHaveText(b.son);
-    await expect(sahne(page).locator("th.cz-gun:visible")).toHaveCount(3);
-    await expect(parca(page, "sonraki")).toHaveAttribute("aria-disabled", "true");
-    await expect(sahne(page).locator("[data-durum]")).toHaveText(b.duyuru);
-    const tablet = kucuk(page, "tablet").locator("[data-ayna-gunu]");
-    await expect(tablet.first()).toHaveText(b.gunler[2]);
-    // Ortak günde (çarşamba) alınan ders sayfayı çevirmez.
-    await goz(page, "A", 2, 0).click();
-    await expect(parca(page, "aralik")).toHaveText(b.son);
-    await expect(tablet.first()).toHaveText(b.gunler[2]);
-    await page.keyboard.press("Escape");
-    await expect(parca(page, "aralik")).toHaveText(b.son);
-    await parca(page, "onceki").click();
-    await expect(parca(page, "aralik")).toHaveText(b.ilk);
-    await expect(parca(page, "onceki")).toHaveAttribute("aria-disabled", "true");
-
-    await goz(page, "A", 0, 0).click();
-    await expect(cubuk(page)).toHaveText(b.yesil);
-    await sahne(page).locator('td[data-isaret="olur"]:visible').first().click();
-    await expect(cubuk(page)).toHaveText(b.hazir);
-    await parca(page, "geri").click();
-    await expect(goz(page, "A", 0, 0).locator(".cz-kart")).toHaveText(b.kart);
-
-    await kucuk(page, "telefon").click();
-    await expect(sahne(page).locator("[data-durum]")).toHaveText(b.onde);
-    await expect(sahne(page).locator(".cz [data-hafta-gunu]")).toHaveCount(5);
-    await expect(sahne(page).locator(".cz [data-hafta-gunu]").first()).toHaveText(b.ders);
-    for (let i = 0; i < 4; i++) await parca(page, "sonraki").click();
-    await expect(parca(page, "aralik")).toHaveText(b.tek);
-    await expect(parca(page, "sonraki")).toHaveAttribute("aria-disabled", "true");
-    await axe(page, "telefon önde");
-  });
-
-  test(`${dil} sahnesi: klavyeyle haftanın sonuna ve sınıflar arasında gidilir`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1366, height: 900 });
-    await ac(page, `/${dil}/`);
-    await goz(page, "A", 0, 0).focus();
-    await page.keyboard.press("End");
-    await expect(goz(page, "A", 4, 6)).toBeFocused();
-    await expect(parca(page, "aralik")).toHaveText(b.son);
-    await page.keyboard.press("ArrowDown");
-    await expect(goz(page, "B", 4, 6)).toBeFocused();
-    await page.keyboard.press("Home");
-    await expect(goz(page, "B", 0, 0)).toBeFocused();
-  });
-}
 
 const FORM = {
   en: {
@@ -277,7 +184,7 @@ for (const dil of ["en", "de"] as const) {
   });
 }
 
-test("404 adresin dilindedir; kapalı ürün adresi o dilin ana sayfasına gider", async ({
+test("404 adresin dilindedir; kapalı alt sayfa o dilin ana sayfasına gider", async ({
   page,
   request,
 }) => {
@@ -290,8 +197,8 @@ test("404 adresin dilindedir; kapalı ürün adresi o dilin ana sayfasına gider
     expect(yanit?.status(), yol).toBe(404);
     await expect(page.locator("html")).toHaveAttribute("lang", dil);
   }
-  for (const dil of ["en", "de"]) {
-    const yanit = await request.get(`/${dil}/cizelge/`, { maxRedirects: 0 });
+  for (const dil of ["en", "de"] as const) {
+    const yanit = await request.get(adres(dil, "cizelge/yardim/"), { maxRedirects: 0 });
     expect(yanit.status()).toBe(302);
     expect(yanit.headers().location).toBe(`/${dil}/#urunler`);
   }

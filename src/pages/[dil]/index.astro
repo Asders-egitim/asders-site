@@ -1,19 +1,30 @@
 ---
-// ASDers ana sayfası (ADR 0019): açılış, kayan ürünler, üç adım, Biz kimiz, sorular ve çağrı.
+// ASDers ana sayfası (ADR 0020), markayı anlatır: açılış, kayan ürünler, ilkeler, Biz kimiz, genel sorular ve çağrı.
 import Acilis from "../../components/ana/Acilis.astro";
-import Adimlar from "../../components/ana/Adimlar.astro";
 import Biz from "../../components/ana/Biz.astro";
-import Son from "../../components/ana/Son.astro";
+import Ilkeler from "../../components/ana/Ilkeler.astro";
 import UrunSeridi from "../../components/ana/UrunSeridi.astro";
+import Son from "../../components/Son.astro";
 import { ceviri } from "../../i18n";
 import Taban from "../../layouts/Taban.astro";
 import { jsonLd, kurumDugumu, tamBaslik } from "../../lib/seo";
-import { type Dil, dilYollari, eposta, kok, site } from "../../lib/site";
+import { type Dil, dilYollari, eposta, kok, site, urunAcik } from "../../lib/site";
 
 export const getStaticPaths = dilYollari;
 const dil = Astro.params.dil as Dil;
 const sozler = ceviri(dil);
 const t = sozler.ana;
+const acik = urunAcik(dil);
+const { neZaman, liste, baslik: soruBasligi } = t.sorular;
+const cagri = {
+  baslik: acik ? t.kapanis.tani : t.kapanis.haber,
+  dugmeler: [
+    acik
+      ? { ad: t.urunler.dugmeTani, yol: "cizelge/" }
+      : { ad: t.urunler.dugmeHaber, yol: "iletisim/?konu=haber" },
+    { ad: t.kapanis.yazin, yol: "iletisim/" },
+  ],
+};
 const kurum = kurumDugumu({
   kok,
   dil,
@@ -36,7 +47,7 @@ const veri = jsonLd({
 <Taban dil={dil} yol="" baslik={t.seoBaslik} aciklama={t.seoAciklama} jsonLdVeri={veri}>
   <Acilis dil={dil} />
   <UrunSeridi dil={dil} />
-  <Adimlar dil={dil} />
+  <Ilkeler dil={dil} />
   <Biz dil={dil} />
-  <Son dil={dil} />
+  <Son dil={dil} sorular={{ baslik: soruBasligi, liste: acik ? liste : [neZaman, ...liste] }} cagri={cagri} />
 </Taban>

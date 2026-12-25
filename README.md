@@ -35,7 +35,7 @@ ilk commit'ten hazırdır. Bu repo `sablonlar` şablonunun `astro-site` yığın
 
 - `src/`: Astro sayfaları (statik çıktı `dist/`). `worker/index.ts`: Worker bağlama noktası; `worker/core/`: saf mantık.
 - ASDers sayfaları `src/sayfalar/` (ana sayfa `src/pages/[dil]/`; adresleri `src/lib/adres.ts`); ürün ve rehber sayfaları `src/urun/sayfalar/` (yol tablosu `src/urun/yollar.ts`).
-  Ürün parçaları `src/components/cizelge/`, sözleri `src/i18n/<dil>/cizelge/` (ADR 0018), canlı örnek `src/demo/` (ADR 0009),
+  Ürün parçaları `src/components/cizelge/`, sözleri `src/i18n/<dil>/cizelge/` (ADR 0018), canlı uygulamanın sahnesi `src/cihaz/` (ADR 0020),
   uygulama görüntüleri `src/assets/ekran/`, rehber yazıları `src/content/blog/`, sürüm bilgisi `src/veri/surum.json`.
   Yerleşimler: `Kabuk.astro` (tek alt bilgi) üzerinde `Taban.astro` (ASDers ve rehber) ve `CizelgeTaban.astro`
   (ürün); hangi bağlantının nerede olduğu `src/layouts/gezinti.ts` (ADR 0015).
@@ -87,11 +87,11 @@ ayrı bir sitesi yoktur: sayfaları bu depodadır (`/<dil>/cizelge/…`, rehber 
 
 `site.config.json` içinde `cizelgeAcik: false` iken (bugün):
 
-- Ürün, rehber ve RSS sayfaları **derlenmez**; ekran görüntüleri `dist/`'e girmez.
-- ASDers ana sayfasında cihaz sahnesi vardır (ADR 0014, 0016); eylemin yanında ürünün durumu yazar, tek düğme "Açılınca haber verin"dir (İletişim'e, konusu
-  seçili; o konuda mesaj isteğe bağlıdır).
-  Alt bilgide ürünün adı bağlantısızdır.
-- `/<dil>/cizelge` ve `/<dil>/rehber` altındaki adresler 302 ile `/<dil>/#urunler`'e gider; lisans isteği kabul edilmez.
+- Üründen yalnız tanıtım sayfası (`/<dil>/cizelge/`, ADR 0020) derlenir; alt sayfaları, rehber ve RSS **derlenmez**. Hiçbir
+  sayfanın anmadığı görüntü ve betik `dist/`'ten silinir (`scripts/derle.ts`).
+- Ana sayfada ve tanıtım sayfasında uygulamanın gerçek hâli üç cihazdadır (`gosterim.asders.net` çerçevesi); ürünün durumu yazar,
+  eylem "Açılınca haber verin"dir (İletişim'e, konusu seçili; o konuda mesaj isteğe bağlıdır).
+- `/<dil>/cizelge/` altındaki sayfalar ve `/<dil>/rehber` 302 ile `/<dil>/#urunler`'e gider; lisans isteği kabul edilmez.
 - İletişim formu konu sormaz; gizlilik yalnız siteyi ve formunu anlatır.
 
 `true` iken: ürün sayfaları ve rehber açılır; ana sayfanın düğmesi ürün sayfasına
@@ -130,8 +130,8 @@ prova derlemesini Lighthouse ve lychee ile denetler.
    içindekilerle birebir (indirme adresi `src/veri/surum.ts` içindeki `KOK`, etiket ve dosya adından kurulur).
 3. `src/veri/surum.json` doldurulur: `surum` "7.0.0" biçiminde, `tarih`, `gecmis[0].tarih`, her dosyanın boyutu
    ve SHA-256'sı. İndirme düğmeleri gelir, "7.0 ile gelecek" sözleri kendiliğinden kalkar. Uygulamada adı değişen
-   ekran görüntüleri yeniden çekilir ve canlı önizleme uygulamayla yeniden karşılaştırılır (`RISKS.md`). Sürüme göre
-   dallanan testler (`e2e/cizelge/ana.spec.ts`, `demo.spec.ts`, `gorsel.spec.ts`, `ic.spec.ts`) dosyayı kendileri
+   ekran görüntüleri yeniden çekilir ve gosterim.asders.net yeni sürümle yeniden yüklenir (`RISKS.md`). Sürüme göre
+   dallanan testler (`e2e/cizelge/ana.spec.ts`, `gorsel.spec.ts`, `ic.spec.ts`) dosyayı kendileri
    okur; beklentilerde elle yazılmış gün yoktur.
 4. `lychee.toml` içindeki `cizelge.asders.net` dışlaması silinir. `wa.me` paylaşım adresleri ile dört indirme
    bağlantısı bağlantı denetiminin dışındadır (aynı dosya): 7. adımda elle denenir.

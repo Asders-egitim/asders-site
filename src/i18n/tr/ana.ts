@@ -1,5 +1,5 @@
-// Ana sayfa (ADR 0019): açılış, kayan ürünler, üç adım, Biz kimiz, sorular, kapanış. Gelecek ürünlerin yalnız adı
-// yazılır. Ürünün yaptığı işler ürün sayfalarındaki ve Yardım'daki cümlelerin kısasıdır; yenisi uydurulmaz.
+// Ana sayfa (ADR 0020): marka kendini anlatır: açılış, kayan ürünler, ilkeler, Biz kimiz, genel sorular, kapanış. Çizelge'nin
+// ayrıntısı kendi sayfasındadır (tr/cizelge/ana.ts). Gelecek ürünlerin yalnız adı yazılır; yeni iddia uydurulmaz.
 export const ana = {
   seoBaslik: "Okullar, kurslar ve dershaneler için yazılım",
   seoAciklama:
@@ -19,28 +19,55 @@ export const ana = {
     metin: "Hafta kurallarınıza göre dizilir; isterseniz elle değiştirirsiniz.",
     /** Ürün yayımlanana kadar, eylemin yanında; sayfada bir kez. */
     kapali: "Henüz yayında değil.",
-    dugmeTani: "Çizelge’yi tanıyın",
-    // İletişim'e konusu seçili gider. Liste ya da söz yok.
+    dugmeTani: "Çizelge’yi keşfedin",
+    /** İletişim'e konusu seçili gider. */
     dugmeHaber: "Açılınca haber verin",
     durum: "Hazırlanıyor",
-    // Adından başka bilgi yok: açıklama, tarih ve bağlantı yazılmaz.
+    /** Adından başka bilgi yok: açıklama, tarih ve bağlantı yazılmaz. */
     hazirlanan: ["Akıllı tahta uygulaması", "Soru üretim atölyesi"],
-    /** Şeridin ekran okuyucudaki sözleri. */
+    /** Tahtanın çizimindeki ipucu, yalnız fareyle. */
+    cizin: "Tahtaya çizebilirsiniz.",
     serit: {
       karusel: "kayan şerit",
       slayt: "slayt",
       secici: "Ürün seçin",
-      yol: "Yana kaydırılan ürünler",
+      sonraki: "Sonraki ürün",
+      onceki: "Önceki ürün",
+      durdur: "Kaymayı durdur",
+      baslat: "Kendiliğinden kaysın",
     },
-    oklar: { sonraki: "Sonraki ürün", onceki: "Önceki ürün" },
   },
-  adimlar: {
-    baslik: "Üç adımda program",
+  /** Uygulamanın gerçek hâli üç cihazda (components/cihaz/Cihazlar.astro); Çizelge sayfası da bunu kullanır. */
+  cihazlar: {
+    ad: "Çizelge’nin canlı örneği",
+    secici: "Cihaz seçin",
+    adlar: { ekran: "Bilgisayar", tablet: "Tablet", telefon: "Telefon" },
+    dene: "Canlı deneyin",
+    aciliyor: "Açılıyor…",
+    olmadi: "Şu an açılamadı. Yeniden deneyin.",
+    not: "Örnek okuldur; yaptıklarınız kaydedilmez.",
+    resim: "Çizelge’nin haftalık program ekranı",
+  },
+  ilkeler: {
+    baslik: "Nelere dikkat ediyoruz",
     liste: [
-      { baslik: "Yazın", metin: "Öğretmen, sınıf ve derslerinizi girin ya da Excel’den alın." },
-      { baslik: "Dizdirin", metin: "Tek düğmeye basın; hafta, kurallarınıza göre dizilsin." },
-      { baslik: "Gönderin", metin: "Yazdırın ya da öğretmene PDF’sini gönderin." },
+      { baslik: "Kolay olsun", metin: "Zor iş arkada kalır; siz bir düğmeye basarsınız." },
+      { baslik: "Nedenini söylesin", metin: "Bir şey olmuyorsa program nedenini yazar." },
+      {
+        baslik: "Bilgi sizde kalsın",
+        metin: "Çizelge’ye yazdıklarınız bilgisayarınızda durur, bize gelmez.",
+      },
     ],
+    diz: { ilk: "Dizdir", sonra: "Bir daha dizdir" },
+    neden: {
+      soru: "Ayşe Uçar’ın dersi nereye?",
+      yerler: [
+        { ad: "Sal 3", sonuc: "Ayşe Uçar salı günü gelmiyor.", olur: false },
+        { ad: "Çar 2", sonuc: "Ayşe Uçar o saatte başka sınıfta.", olur: false },
+        { ad: "Cum 4", sonuc: "Olur, buraya konabilir.", olur: true },
+      ],
+      basin: "Bir saate basın.",
+    },
   },
   biz: {
     baslik: "Biz kimiz",
@@ -61,17 +88,17 @@ export const ana = {
     },
     liste: [
       {
-        soru: "Çizelge kimler için?",
+        soru: "ASDers kimler için yazılım yapıyor?",
         yanit: "Okullar, kurslar, dershaneler ve etüt merkezleri için.",
       },
       {
-        soru: "Bütün dersler kendiliğinden dizilir mi?",
+        soru: "Hangi ürünler var?",
         yanit:
-          "Çoğunlukla evet, ama buna söz veremeyiz. Çok sıkışık haftada dizilmeyen ders kalırsa Çizelge kaç saat kaldığını yazar.",
+          "İlki, haftalık ders programı dizen Çizelge. Akıllı tahta uygulaması ve soru üretim atölyesi hazırlanıyor.",
       },
       {
-        soru: "Dizilen programı elle değiştirebilir miyim?",
-        yanit: "Evet. Dersi başka saate sürüklersiniz; uygun saatler işaretlenir.",
+        soru: "Çizelge hangi dillerde?",
+        yanit: "Türkçe, İngilizce, Almanca, İspanyolca ve Fransızca.",
       },
     ],
   },

@@ -1,6 +1,6 @@
 ---
 // ASDers Çizelge sayfalarının yerleşimi: ortak kabuk, ürün vurgusu, ürünün paylaşım görseli ve her sayfadaki tek
-// satırlı üst bilgi. Yalnız ürün sayfaları kullanır: kapalı derlemeye ne görseli ne betiği girer.
+// satırlı üst bilgi. Ürün kapalıyken yalnız tanıtım sayfası bununla çizilir (ADR 0020).
 import "../styles/cizelge/vurgu.css";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
 import ogTr from "../assets/og-cizelge.png";
@@ -12,7 +12,7 @@ import { ceviri, urunSozleri } from "../i18n";
 import { rehber } from "../i18n/tr/cizelge/rehber";
 import { adres } from "../lib/adres";
 import type { SayfaOzellikleri } from "../lib/seo";
-import { cizelge, type Dil, site } from "../lib/site";
+import { cizelge, type Dil, site, urunAcik } from "../lib/site";
 import { dilBaglari, genelSatir } from "./gezinti";
 import Kabuk from "./Kabuk.astro";
 
@@ -34,9 +34,9 @@ const yol = seo.yol ?? "";
   <Fragment slot="head">
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     {/* Rehber ve akışı yalnız Türkçedir. */}
-    {dil === "tr" && <link rel="alternate" type="application/rss+xml" title={`${site.marka} ${rehber.baslik}`} href="/tr/rss.xml" />}
+    {dil === "tr" && urunAcik(dil) && <link rel="alternate" type="application/rss+xml" title={`${site.marka} ${rehber.baslik}`} href="/tr/rss.xml" />}
   </Fragment>
-  <UstBilgi slot="ust" genel={genelSatir(dil, true, yol)} suAn={adres(dil, yol)} diller={dilBaglari(dil, seo.yol, seo.diller)} dillerAdi={t.dilSecimi.ust}>
+  <UstBilgi slot="ust" genel={genelSatir(dil, urunAcik(dil), yol)} suAn={adres(dil, yol)} diller={dilBaglari(dil, seo.yol, seo.diller)} dillerAdi={t.dilSecimi.ust}>
     <Marka slot="simge" />
     <SimgeTema dil={dil} slot="ust-sag" />
   </UstBilgi>

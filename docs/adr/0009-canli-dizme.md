@@ -1,7 +1,7 @@
 # 0009: Canlı önizleme: uygulamanın gerçek ekranı, saf çekirdek, ince DOM kenarı
 
 Tarih: 2026-12-24
-Durum: Kabul edildi (sekizinci sürüm: önizleme cihaz sahnesine sadeleşti, ADR 0014; önizleme = gerçek ekran kararı dördüncü sürümdendir)
+Durum: ADR 0020 ile değişti (canlı uygulama; eskisi: sekizinci sürüm: önizleme cihaz sahnesine sadeleşti, ADR 0014; önizleme = gerçek ekran kararı dördüncü sürümdendir)
 Kapı: 2Y
 
 Ürün deposundan taşındı (ADR 0011). Önizleme yalnız ASDers ana sayfasındadır (`/tr/`); ürün ana sayfası

@@ -39,6 +39,12 @@ export interface DosyaAnahtarlari {
 /** Sayfanın dosyası, sözleri ve parçaları: biri değişince öbür sayfaların tarihi oynamaz. */
 const SAYFA_KAYNAKLARI: Readonly<Record<string, readonly string[]>> = {
   "": ["src/pages/[dil]/index.astro", "src/i18n/{dil}/ana.ts", "src/components/ana"],
+  "cizelge/": [
+    "src/sayfalar/cizelge.astro",
+    "src/i18n/{dil}/cizelge/ana.ts",
+    "src/components/cizelge/ana",
+    "src/assets/cihaz",
+  ],
   "iletisim/": ["src/sayfalar/iletisim.astro", "src/i18n/{dil}/iletisim.ts"],
 };
 

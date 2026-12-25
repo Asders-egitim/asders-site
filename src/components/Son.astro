@@ -1,0 +1,45 @@
+---
+// Sayfanın sonu: kısa sorular ve tek çağrı. Ana sayfa ile Çizelge sayfası aynı parçayı kullanır. Sorular tarayıcının kendi
+// açılır bölümüdür (`details`), betik yok; sayfa kendi soru listesini de verebilir (slot).
+import { adres } from "../lib/adres";
+import type { Dil } from "../lib/site";
+import "../styles/son.css";
+
+interface Dugme {
+  ad: string;
+  /** Sayfanın yolu ("iletisim/") ya da tam adres. */
+  yol: string;
+}
+
+interface Props {
+  dil: Dil;
+  sorular: { baslik: string; liste?: readonly { soru: string; yanit: string }[] };
+  cagri: { baslik: string; dugmeler: readonly Dugme[] };
+}
+
+const { dil, sorular, cagri } = Astro.props;
+const href = (yol: string) => (yol.startsWith("https://") ? yol : adres(dil, yol));
+---
+<section class="as-bolum sorular">
+  <div class="as-sayfa sorular__ic">
+    <div>
+      <h2>{sorular.baslik}</h2>
+      <slot name="yan" />
+    </div>
+    <div>
+      {sorular.liste?.map(({ soru, yanit }) => <details name="sorular"><summary>{soru}</summary><p>{yanit}</p></details>)}
+      <slot />
+    </div>
+  </div>
+</section>
+<section class="cagri">
+  <div class="as-sayfa">
+    <div class="cagri__kutu">
+      <h2>{cagri.baslik}</h2>
+      <div class="cagri__dugmeler">
+        {cagri.dugmeler.map(({ ad, yol }, i) => <a class:list={["as-dugme", "as-dugme--buyuk", { cagri__ikinci: i > 0 }]} href={href(yol)}>{ad}</a>)}
+        <slot name="dugme" />
+      </div>
+    </div>
+  </div>
+</section>

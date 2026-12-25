@@ -1,132 +1,142 @@
-/* Ürün ana sayfasının ilk ekrandan sonraki bölümleri: her birinde tek fikir, bölüm arası ASDers ana sayfasındaki bant kadar.
-   Üç eş parça `uc-es`, söz ve görüntü `bes-yedi` ızgarasındadır (styles/izgara.css). */
-section.ana-bolum.as-bolum {
-  padding-block: 1.75rem;
+/* ASDers Çizelge sayfasının son bölümleri (components/cizelge/ana/Dahasi.astro): özellik kutuları ve yapmadıkları. */
+/* Eşikler kaba bakar: yazı büyütülünce kutular alt alta geçer. */
+.dahasi > .as-sayfa {
+  container: dahasi / inline-size;
 }
 
-@media (min-width: 60rem) {
-  section.ana-bolum.as-bolum {
-    padding-block: calc(var(--as-bosluk-8) + var(--as-bosluk-4));
-  }
-}
-
-.ana-bolum h2 {
+.dahasi h2 {
   margin: 0;
 }
 
-.ana-bolum h2 + .as-giris {
-  margin-block: var(--as-bosluk-2) 0;
+.kutular {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.ana-bolum .uc-es {
-  margin-block-start: var(--as-bosluk-6);
-}
-
-.ana-bolum .uc-es > li > :is(h3, p) {
+.kutu {
+  display: grid;
+  align-content: end;
+  gap: 0.875rem;
+  max-width: none;
   margin: 0;
+  padding: 1.75rem;
+  border-radius: 1.75rem;
+  background: var(--as-arac);
 }
 
-/* ------------------------------------------------ üç kâğıt */
-.ana-bolum .ana-kagitlar > li > h3 {
-  margin-block-end: var(--as-bosluk-3);
+.kutu h3 {
+  margin: 0;
+  font-family: var(--as-yazi-anlati);
+  font-size: clamp(2.25rem, 1.6rem + 2vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
-/* Telefonda kâğıtlar tam genişlikte alt altadır: kâğıt parçasına oturur, altında boş yer kalmaz. */
-@media (max-width: 39.99rem) {
-  .ana-kagitlar .ekran .as-aygit--kagit {
-    max-width: 392px;
+.kutu p {
+  max-width: 28rem;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.kutu[data-kutu="1"] {
+  background: var(--yuz-nane);
+  color: var(--yuz-murekkep);
+}
+
+.kutu[data-kutu="3"] {
+  background: linear-gradient(160deg, var(--yuz-civit-ust), var(--yuz-cagri));
+  color: var(--yuz-cagri-ustu);
+}
+
+.kutu[data-kutu="4"] {
+  background: var(--yuz-kayisi);
+  color: var(--yuz-murekkep);
+}
+
+.kutu[data-kutu="6"] {
+  background: var(--yuz-gok);
+  color: var(--yuz-murekkep);
+}
+
+@container dahasi (min-width: 38rem) {
+  .kutular {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .ana-kagitlar .ekran .as-aygit--kagit .as-aygit__govde {
-    aspect-ratio: auto;
-  }
-
-  /* Kenar payı görüntünün içindedir. */
-  .ana-kagitlar .ekran.ekran--kucuk .as-aygit--kagit .as-aygit__ic:has(> picture) {
-    padding: 0;
-  }
-}
-
-/* ------------------------------------------------ üç adım: numaralı ad, kısa söz, görüntü */
-.ana-adimlar {
-  counter-reset: adim;
-}
-
-.ana-adimlar > li {
-  counter-increment: adim;
-}
-
-.ana-adimlar h3::before {
-  content: counter(adim) ". ";
-  color: var(--as-vurgu);
-}
-
-.ana-bolum .ana-adimlar > li > h3 {
-  margin-block-end: var(--as-bosluk-1);
-}
-
-.ana-adimlar .ekran {
-  margin-block-start: var(--as-bosluk-3);
-}
-
-/* Söz kaç satır olursa olsun üç görüntü aynı hizadan başlar. */
-@media (min-width: 44rem) {
-  .ana-adimlar > li {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-    align-content: start;
+  .kutu {
+    min-height: 11rem;
   }
 }
 
-@media (max-width: 43.99rem) {
-  .ana-bolum .uc-es {
-    gap: 1.25rem;
-    margin-block-start: var(--as-bosluk-4);
+/* Geniş ekranda iki satır: 4 | 3 | 5 ve 5 | 4 | 3. */
+@container dahasi (min-width: 68rem) {
+  .kutular {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
-  .ana-bolum .ana-kagitlar > li > h3 {
-    margin-block-end: var(--as-bosluk-2);
+  .kutu {
+    grid-column: span 4;
+    min-height: 13rem;
   }
 
-  .ana-bolum .bes-yedi {
-    row-gap: var(--as-bosluk-4);
+  .kutu:is([data-kutu="3"], [data-kutu="4"]) {
+    grid-column: span 5;
   }
 
-  .ana-bolum .as-giris {
-    font-size: var(--as-boy-3);
-  }
-}
-
-/* ------------------------------------------------ öğretmen gelmediyse: söz görüntünün ortasında */
-@media (min-width: 60rem) {
-  .bes-yedi.ana-gelmedi {
-    align-items: center;
+  .kutu:is([data-kutu="2"], [data-kutu="6"]) {
+    grid-column: span 3;
   }
 
-  /* Tek görüntü kendi doğal enindedir (624 px ve çerçevesi). */
-  .ana-gelmedi .ekran.ekran--dolu {
-    --goruntu-eni: 39.75rem;
+  .kutu:is([data-kutu="2"], [data-kutu="5"], [data-kutu="6"]) h3 {
+    font-size: 2.5rem;
   }
 }
 
-/* ------------------------------------------------ sayfanın sonu: tek düğme */
-.ana-son {
+/* ------------------------------------------------ neyi yapmaz */
+.yapmaz {
+  display: grid;
+  gap: 1.5rem 5rem;
+  margin-block-start: clamp(3.5rem, 6vw, 6rem);
+}
+
+.yapmaz p {
+  margin: 0.75rem 0 0;
+  color: var(--as-soluk);
+}
+
+.yapmaz ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yapmaz li {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--as-bosluk-4);
-  margin-block-start: var(--as-bosluk-7);
+  gap: 0.875rem;
+  max-width: 40rem;
+  margin: 0;
+  padding-block: 0.875rem;
+  border-block-end: 1px solid var(--as-cizgi);
+  font-size: 1.1875rem;
 }
 
-.ana-son .ana-dokunma {
+.yapmaz li::before {
+  content: "";
   flex: none;
-  align-items: center;
-  text-align: center;
+  width: 0.875rem;
+  height: 3px;
+  margin-block-start: 0.8em;
+  border-radius: 3px;
+  background: var(--as-soluk);
 }
 
-/* “Size uyar mı?” bağlantısı iki satıra bölünmez; satıra hiç sığmıyorsa (%200 yazı) kendi içinde sarar. */
-#neyi-yapmaz a {
-  display: inline-block;
+@media (min-width: 60rem) {
+  .yapmaz {
+    grid-template-columns: 5fr 7fr;
+  }
 }

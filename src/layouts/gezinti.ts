@@ -33,7 +33,7 @@ const YARDIM = "cizelge/yardim/";
 const bag = (dil: Dil, ad: string, yol: string): Baglanti => ({ ad, href: adres(dil, yol) });
 
 /**
- * Üst bilginin tek satırı: ad ve üç bağlantı. Ürün açıkken Çizelge, Yardım, İletişim; kapalıyken Ürünler, Biz kimiz,
+ * Üst bilginin tek satırı: ad ve üç bağlantı. Ürün açıkken Çizelge, Yardım, İletişim; kapalıyken Çizelge, Biz kimiz,
  * İletişim. `yol`: bulunulan sayfa (dil önekinden sonrası); ürünün alt sayfalarında "Çizelge" içinde bulunulan bölüm
  * olarak işaretlenir (Yardım'ın kendi bağlantısı vardır).
  */
@@ -41,12 +41,13 @@ export function genelSatir(dil: Dil, acik: boolean, yol = "") {
   const t = ceviri(dil);
   const g = t.gezinti;
   const urunde = yol.startsWith("cizelge/") && yol !== YARDIM;
+  const cizelgeBagi = {
+    ...bag(dil, cizelge.kisaAd, "cizelge/"),
+    ...(urunde && { etkin: true }),
+  };
   const ilkIki = acik
-    ? [
-        { ...bag(dil, cizelge.kisaAd, "cizelge/"), ...(urunde && { etkin: true }) },
-        bag(dil, urunSozleri(dil).gezinti.yardim, YARDIM),
-      ]
-    : [bag(dil, g.urunler, "#urunler"), bag(dil, g.biz, "#biz")];
+    ? [cizelgeBagi, bag(dil, urunSozleri(dil).gezinti.yardim, YARDIM)]
+    : [cizelgeBagi, bag(dil, g.biz, "#biz")];
   return {
     ad: site.marka,
     adHref: adres(dil, ""),
@@ -73,12 +74,9 @@ export const ilkEkranBaglari = (dil: Dil): Baglanti[] => [
   bag(dil, urunSozleri(dil).gezinti.yardim, YARDIM),
 ];
 
-/** Alt bilgide bağlantı olmayan söz: paket `href`siz `<a>` çizer (HTML'de yer tutucu bağlantı). */
-const soz = (ad: string) => ({ ad }) as Baglanti;
-
 function urunSutunu(dil: Dil, acik: boolean): Sutun {
   const t = ceviri(dil).altBilgi;
-  if (!acik) return { baslik: t.urunler, baglantilar: [soz(t.urunSozu)] };
+  if (!acik) return { baslik: t.urunler, baglantilar: [bag(dil, t.urunSozu, "cizelge/")] };
   return {
     baslik: cizelge.kisaAd,
     baglantilar: [...urunBaglari(dil), bag(dil, urunSozleri(dil).gezinti.yardim, YARDIM)],

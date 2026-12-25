@@ -6,38 +6,71 @@ export const ana: Sozler["ana"] = {
   seoAciklama:
     "ASDers makes software for schools and tutoring centres. Our first product, ASDers Çizelge, builds the weekly timetable. Try the example on the page.",
   acilis: {
+    /** Başlık iki parçadır: ikincisi vurgu rengiyle yazılır. */
     baslik: ["We make software", "for schools."],
     metin: "ASDers builds programs that make everyday work easier in schools and tutoring centres.",
     urunler: "See our products",
   },
   urunler: {
     baslik: "Products",
+    /** Şeridin düğmeleri: telefonda yan yana sığan kısa adlar. */
     kisa: ["Whiteboard", "Questions"],
     soz: "Let Çizelge build your timetable.",
-    metin: "The week follows your rules, and you can still change it by hand.",
+    metin: "Built to your rules, easy to change by hand.",
+    /** Ürün yayımlanana kadar, eylemin yanında; sayfada bir kez. */
     kapali: "Not released yet.",
     dugmeTani: "Explore Çizelge",
+    /** İletişim'e konusu seçili gider. */
     dugmeHaber: "Notify me",
     durum: "In development",
+    /** Adından başka bilgi yok: açıklama, tarih ve bağlantı yazılmaz. */
     hazirlanan: ["Interactive whiteboard app", "Question-writing tool"],
+    /** Tahtanın çizimindeki ipucu, yalnız fareyle. */
+    cizin: "Go on, draw on the board.",
     serit: {
       karusel: "carousel",
       slayt: "slide",
       secici: "Choose a product",
-      yol: "Products, scroll sideways",
+      sonraki: "Next product",
+      onceki: "Previous product",
+      durdur: "Stop sliding",
+      baslat: "Slide automatically",
     },
-    oklar: { sonraki: "Next product", onceki: "Previous product" },
   },
-  adimlar: {
-    baslik: "A timetable in three steps",
+  /** Uygulamanın gerçek hâli üç cihazda (components/cihaz/Cihazlar.astro); Çizelge sayfası da bunu kullanır. */
+  cihazlar: {
+    ad: "Live example of Çizelge",
+    secici: "Choose a device",
+    adlar: { ekran: "Computer", tablet: "Tablet", telefon: "Phone" },
+    dene: "Try it live",
+    aciliyor: "Opening…",
+    olmadi: "It could not be opened just now. Try again.",
+    not: "This is a sample school; nothing you do is saved.",
+    resim: "The weekly timetable screen in Çizelge",
+  },
+  ilkeler: {
+    baslik: "What we care about",
     liste: [
       {
-        baslik: "Enter",
-        metin: "Type in your teachers, classes and lessons, or import them from Excel.",
+        baslik: "Keep it easy",
+        metin: "The hard part stays behind the scenes; you press one button.",
       },
-      { baslik: "Generate", metin: "Press one button and the week is built to your rules." },
-      { baslik: "Share", metin: "Print it, or send each teacher their own PDF." },
+      { baslik: "Say why", metin: "When something is not possible, the program tells you why." },
+      {
+        baslik: "Your data stays with you",
+        metin: "What you enter in Çizelge stays on your computer. It never reaches us.",
+      },
     ],
+    diz: { ilk: "Build it", sonra: "Build it again" },
+    neden: {
+      soru: "Where can Ayşe Uçar’s lesson go?",
+      yerler: [
+        { ad: "Tue 3", sonuc: "Ayşe Uçar is not in on Tuesday.", olur: false },
+        { ad: "Wed 2", sonuc: "Ayşe Uçar is with another class then.", olur: false },
+        { ad: "Fri 4", sonuc: "Yes, it fits here.", olur: true },
+      ],
+      basin: "Press a period.",
+    },
   },
   biz: {
     baslik: "Who we are",
@@ -49,23 +82,24 @@ export const ana: Sozler["ana"] = {
   },
   sorular: {
     baslik: "Common questions",
+    /** Ürün yayımlanınca kalkar. */
     neZaman: {
       soru: "When will Çizelge be released?",
       yanit: "There is no date yet. Ask to be notified and we will write to you when it is out.",
     },
     liste: [
       {
-        soru: "Who is Çizelge for?",
-        yanit: "Schools, courses and tutoring centres.",
+        soru: "Who does ASDers make software for?",
+        yanit: "For schools, courses and tutoring centres.",
       },
       {
-        soru: "Are all lessons placed automatically?",
+        soru: "Which products are there?",
         yanit:
-          "Usually, but we cannot promise it. If a very tight week leaves lessons unplaced, Çizelge tells you how many hours remain.",
+          "The first is Çizelge, which builds the weekly timetable. An interactive whiteboard app and a question-writing tool are in development.",
       },
       {
-        soru: "Can I change the finished timetable by hand?",
-        yanit: "Yes. Drag a lesson to another period; the periods that work are marked.",
+        soru: "Which languages does Çizelge speak?",
+        yanit: "Turkish, English, German, Spanish and French.",
       },
     ],
   },

@@ -1,13 +1,14 @@
-// Ara dönem ayarı (site.config.json `cizelgeAcik`): kapalıyken derlenmiş sitede ürüne (/tr/cizelge/, rehber ve
-// uygulama) giden hiçbir bağlantı ya da adres yoktur; açıkken ASDers sayfalarından ürüne üst satırdaki "Çizelge"
+// Ara dönem ayarı (site.config.json `cizelgeAcik`): kapalıyken derlenmiş sitede üründen yalnız tanıtım
+// sayfası (/tr/cizelge/, ADR 0020) vardır; alt sayfalarına, rehbere ve uygulamaya giden bağlantı ya da adres yoktur; açıkken ASDers sayfalarından ürüne üst satırdaki "Çizelge"
 // ve "Yardım", ana sayfadaki düğmeler, iletişimdeki Yardım ve Lisans bağlantıları ve alt bilgi gider. Üst satır her
 // sayfada tektir. Bırakılan ürün adı iki hâlde de derlemenin hiçbir dosyasında geçmez.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { ana as urunAna } from "../../src/i18n/tr/cizelge/ana";
 import { sureBitince } from "../../src/i18n/tr/cizelge/lisans";
 import { maddeMetni } from "../../src/i18n/tr/cizelge/madde";
-import { uygunDegil, yapmaz, yapmazKisa } from "../../src/i18n/tr/cizelge/yapmaz";
+import { uygunDegil, yapmaz } from "../../src/i18n/tr/cizelge/yapmaz";
 import { ACIK_KLASOR, kapaliKlasor, metinDosyalari, tumDosyalar } from "../obur-hal";
 
 const ESKI_AD = /derzaman/i;
@@ -77,20 +78,22 @@ const gezintiler = (html: string): string[] =>
   [...bolum(html, "header").matchAll(/<nav aria-label="([^"]*)"/g)].map((e) => e[1] ?? "");
 
 describe("ürün kapalı", () => {
-  it("hiçbir dosyada ürün adresi geçmez (bağlantı, yapısal veri, sitemap, söz)", () => {
+  it("hiçbir dosyada ürünün alt adresi geçmez (bağlantı, yapısal veri, sitemap, söz)", () => {
     const hepsi = dosyalar(false);
     expect(hepsi.map(([ad]) => ad)).toContain("sitemap.xml");
     const tasiyan = hepsi.filter(([, icerik]) =>
-      /\/(tr|en|de)\/(cizelge|rehber)|cizelge\.asders\.net/.test(icerik),
+      /\/(tr|en|de)\/(cizelge\/[a-z]|rehber)|cizelge\.asders\.net/.test(icerik),
     );
     expect(tasiyan.map(([ad]) => ad)).toEqual([]);
   });
 
-  it("ana sayfada durum bir kez ve haber bağlantısı; indirme sözü yok", () => {
-    const ana = bolum(Object.fromEntries(dosyalar(false))["tr/index.html"] ?? "", "main");
-    expect(ana.match(/Henüz yayında değil\./g)).toHaveLength(1);
-    expect(ana).toContain('href="/tr/iletisim/?konu=haber"');
-    expect(ana).not.toMatch(/indirin|kurulum/i);
+  it("ana sayfada ve ürün sayfasında durum bir kez ve haber bağlantısı; indirme, deneme süresi ve lisans sözü yok", () => {
+    for (const ad of ["tr/index.html", "tr/cizelge/index.html"]) {
+      const ana = bolum(Object.fromEntries(dosyalar(false))[ad] ?? "", "main");
+      expect(ana.match(/Henüz yayında değil\./g), ad).toHaveLength(1);
+      expect(ana, ad).toContain('href="/tr/iletisim/?konu=haber"');
+      expect(ana, ad).not.toMatch(/indirin|kurulum|7 gün|lisans|tarayıcıda aç/i);
+    }
   });
 
   it("genel sayfalarda sürüm numarası ve örtülü tarih yazmaz", () => {
@@ -151,13 +154,13 @@ describe("ürün ana sayfasından taşınan sözler yeni yerlerinde", () => {
       .replace(/<[^>]*>/g, "")
       .replace(/\s+/g, " ");
 
-  it("neyi yapmaz: bütün maddeler Yardım'da; ürün sayfasında tek cümle ve oraya bağlantı", () => {
+  it("neyi yapmaz: bütün maddeler Yardım'da; ürün sayfasında beş madde ve oraya bağlantı", () => {
     const yardim = yazi("yardim/");
     const hepsi = [...uygunDegil, ...yapmaz];
     expect(hepsi).toHaveLength(11);
     for (const m of hepsi) expect(yardim).toContain(maddeMetni(m));
     const ana = yazi("");
-    expect(ana).toContain(yapmazKisa);
+    for (const m of urunAna.yapmadik.liste) expect(ana).toContain(m);
     expect(ana).not.toContain("Ek ders ücreti");
   });
 
@@ -224,11 +227,10 @@ describe("iki hâlde de aynı olanlar", () => {
     }
   });
 
-  it("alt bilgide ürün sütunu: kapalıyken bağlantısız söz, açıkken ürün sayfaları ve rehber", () => {
+  it("alt bilgide ürün sütunu: kapalıyken tanıtım sayfası, açıkken ürün sayfaları ve rehber", () => {
     const altBilgi = (acik: boolean) =>
       bolum(Object.fromEntries(dosyalar(acik))["tr/kunye/index.html"] ?? "", "footer");
-    expect(altBilgi(false)).toMatch(/<a>ASDers Çizelge: haftalık ders programı<\/a>/);
-    expect(baglar(altBilgi(false))).toEqual([]);
+    expect(baglar(altBilgi(false))).toEqual(["/tr/cizelge/"]);
     expect(baglar(altBilgi(true))).toEqual([
       "/tr/cizelge/ozellikler/",
       "/tr/cizelge/indir/",
