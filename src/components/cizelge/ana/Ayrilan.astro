@@ -1,8 +1,9 @@
 ---
-// Çizelge'yi ayıran beş iş, her biri uygulamanın kendi görüntüsüyle; söz ve görüntü sırayla yer değiştirir.
+// Çizelge'yi ayıran beş iş, her biri uygulamanın kendi görüntüsüyle, "Bugün" canlı hâliyle; söz ve görüntü sırayla yer değiştirir.
 import { urunSozleri } from "../../../i18n";
 import { adres } from "../../../lib/adres";
 import { type Dil, urunAcik } from "../../../lib/site";
+import Cihazlar from "../../cihaz/Cihazlar.astro";
 import EkranGoruntusu from "../EkranGoruntusu.astro";
 
 interface Props {
@@ -25,7 +26,7 @@ const t = urunSozleri(dil).ana.ayrilan;
           <p>{metin}</p>
         </div>
         <div class="ayri__resim belir" data-alan={(i % 4) + 1}>
-          <EkranGoruntusu dil={dil} ad={gorsel} altyazisiz dolu dilNotu={i === 0} />
+          {gorsel === "bugun" ? <Cihazlar dil={dil} tek /> : <EkranGoruntusu dil={dil} ad={gorsel} altyazisiz dolu dilNotu={i === 0} />}
         </div>
       </article>
     ))}

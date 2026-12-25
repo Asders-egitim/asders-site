@@ -40,12 +40,13 @@ export const ana = {
   /** Uygulamanın gerçek hâli üç cihazda (components/cihaz/Cihazlar.astro); Çizelge sayfası da bunu kullanır. */
   cihazlar: {
     ad: "Çizelge’nin canlı örneği",
+    adBugun: "Bugün sayfasının canlı örneği",
     secici: "Cihaz seçin",
     adlar: { ekran: "Bilgisayar", tablet: "Tablet", telefon: "Telefon" },
     dene: "Canlı deneyin",
     aciliyor: "Açılıyor…",
     olmadi: "Şu an açılamadı. Yeniden deneyin.",
-    not: "Örnek okuldur; yaptıklarınız kaydedilmez.",
+    not: "Uygulamadan üç sayfa, örnek bir okulla. Yaptıklarınız kaydedilmez.",
     resim: "Çizelge’nin haftalık program ekranı",
   },
   ilkeler: {

@@ -1,7 +1,7 @@
-// Cihaz sahnesi (ADR 0020), ana sayfada ve Çizelge sayfasında: üç cihaz, dokununca öndekinde uygulama açılır; açılmazsa
-// görüntü kalır ve söylenir; sahne ekrandan çıkınca ve görünüm değişince uygulama geri çekilir.
+// Cihaz sahnesi (ADR 0020), ana sayfada ve Çizelge sayfasında: üç cihaz, öndekinde uygulama kendiliğinden açılır (ADR 0023);
+// açılmazsa görüntü kalır, düğmeyle denenince söylenir; görünüm değişince uygulama yeniden yüklenir.
 import { expect, test } from "@playwright/test";
-import { ac, axe, cihaz, cihazSec, gosterimiKoy, ihlaller } from "../gosterim";
+import { ac, axe, cihaz, cihazSec, gosterimiKoy, ihlaller, uygulamayaDokun } from "../gosterim";
 
 test.use({ reducedMotion: "reduce" });
 
@@ -13,24 +13,30 @@ const SOZ = {
 } as const;
 
 for (const yol of YOLLAR) {
-  test(`${yol}: dokunmadan dışarıya istek gitmez; dokununca uygulama açılır, odak içine geçer`, async ({
+  test(`${yol}: kıpırdamadan istek gitmez; fare oynayınca düğmesiz açılır, odağı çalmaz`, async ({
     page,
   }) => {
     const istenen = await gosterimiKoy(page);
-    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.setViewportSize({ width: 1440, height: 1400 });
     await ac(page, yol);
-    await cihaz(page, "ekran").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
     expect(istenen).toEqual([]);
-    await cihaz(page, "ekran").locator("[data-cihaz-ac]").click();
+    await page.mouse.move(300, 300);
+    await cihaz(page, "ekran").scrollIntoViewIfNeeded();
     await expect(cihaz(page, "ekran")).toHaveAttribute("data-canli", "");
     expect(istenen).toHaveLength(1);
     expect(istenen[0]).toContain("gosterim.asders.net");
-    await expect(cihaz(page, "ekran").locator("iframe")).toBeFocused();
+    await expect(cihaz(page, "ekran").locator("iframe")).not.toBeFocused();
+    // Kullanılmadan yandaki cihazlar yerinde kalır; uygulamadan "dokunuldu" gelince kenara çekilir.
+    await expect(cihaz(page, "ekran")).not.toHaveAttribute("data-kullaniliyor");
+    await uygulamayaDokun(page, "ekran");
     expect(await ihlaller(page)).toEqual([]);
   });
 
-  test(`${yol}: seçilen cihaz öne gelir; yandaki cihaza tıklamak da öne alır`, async ({ page }) => {
-    await gosterimiKoy(page);
+  test(`${yol}: seçilen cihaz öne gelir; yandaki cihaza tıklamak da öne alır; tablet kâğıtla açılır`, async ({
+    page,
+  }) => {
+    const istenen = await gosterimiKoy(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     await ac(page, yol);
     await cihazSec(page, "tablet").click();
@@ -40,8 +46,12 @@ for (const yol of YOLLAR) {
     await cihaz(page, "telefon").click();
     await expect(cihaz(page, "telefon")).toHaveAttribute("data-yer", "orta");
     await axe(page, "telefon önde");
-    await cihaz(page, "telefon").locator("[data-cihaz-ac]").click();
     await expect(cihaz(page, "telefon")).toHaveAttribute("data-canli", "");
+    await cihazSec(page, "tablet").click();
+    await expect(cihaz(page, "tablet")).toHaveAttribute("data-canli", "");
+    // Tablet kâğıtla, telefon Program'la açıldı.
+    expect(istenen.filter((u) => u.includes("sayfa=kagit"))).toHaveLength(1);
+    expect(istenen.some((u) => !u.includes("sayfa="))).toBe(true);
   });
 
   for (const width of [390, 320]) {
@@ -53,7 +63,8 @@ for (const yol of YOLLAR) {
       await expect(cihaz(page, "ekran")).toBeHidden();
       await expect(cihaz(page, "tablet")).toBeHidden();
       await expect(cihazSec(page, "tablet")).toBeHidden();
-      await cihaz(page, "telefon").locator("[data-cihaz-ac]").click();
+      await page.mouse.move(100, 300);
+      await cihaz(page, "telefon").scrollIntoViewIfNeeded();
       await expect(cihaz(page, "telefon")).toHaveAttribute("data-canli", "");
       const k = await cihaz(page, "telefon").boundingBox();
       expect(k?.x ?? -1).toBeGreaterThanOrEqual(0);
@@ -70,31 +81,31 @@ for (const dil of ["tr", "en", "de"] as const) {
     await expect(page.locator("[data-cihaz-sec]")).toHaveText([...SOZ[dil].adlar]);
     const perde = cihaz(page, "ekran").locator("[data-cihaz-ac]");
     await expect(perde).toHaveText(SOZ[dil].dene);
-    await perde.click();
+    await page.mouse.move(100, 300);
+    await cihaz(page, "ekran").scrollIntoViewIfNeeded();
     await expect(cihaz(page, "ekran")).toHaveAttribute("data-canli", "");
     expect(istenen[0]).toContain(`dil=${dil}`);
   });
 }
 
-test("sahne ekrandan çıkınca perde geri gelir; görünüm değişince uygulama yeniden yüklenir", async ({
+test("sahne ekrandan çıkınca uygulama uyur; görünüm değişince uygulama o görünümle yeniden yüklenir", async ({
   page,
 }) => {
   const istenen = await gosterimiKoy(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await ac(page, "/tr/cizelge/");
   const ekran = cihaz(page, "ekran");
-  await ekran.locator("[data-cihaz-ac]").click();
-  await expect(ekran).toHaveAttribute("data-canli", "");
+  await uygulamayaDokun(page, "ekran");
   await page.evaluate(() => scrollTo(0, 99_999));
-  await expect(ekran).not.toHaveAttribute("data-canli");
+  await expect(ekran).not.toHaveAttribute("data-kullaniliyor");
   await page.evaluate(() => scrollTo(0, 0));
   await page.locator("header").getByRole("button", { name: "Koyu renk" }).click();
-  await expect(ekran.locator("iframe")).toHaveCount(0);
+  await expect(ekran.locator('iframe[src*="tema=koyu"]')).toHaveCount(1);
   await expect(ekran.locator(".cihaz__resim--koyu")).toBeVisible();
   await expect(ekran.locator(".cihaz__resim--acik")).toBeHidden();
-  await ekran.locator("[data-cihaz-ac]").click();
+  await ekran.scrollIntoViewIfNeeded();
   await expect(ekran).toHaveAttribute("data-canli", "");
-  expect(new Set(istenen).size).toBe(2);
+  expect(istenen.filter((u) => u.includes("tema=koyu"))).toHaveLength(1);
 });
 
 test("uygulama açılmazsa görüntü kalır ve yeniden denenebilir", async ({ page }) => {

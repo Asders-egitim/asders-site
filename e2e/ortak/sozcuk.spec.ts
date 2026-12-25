@@ -27,7 +27,7 @@ const sozcukler = (page: Page, secici: string, ekranda = false) =>
       if (
         !oge ||
         oge.closest(
-          ".cihazlar__alan, .ilke__ornek, [aria-hidden=true], .as-gorunmez, script, style",
+          ".cihazlar__alan, .ilke__ornek, [data-kisi], [aria-hidden=true], .as-gorunmez, script, style",
         )
       )
         continue;

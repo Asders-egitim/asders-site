@@ -101,7 +101,12 @@ test("dil değiştirici aynı sayfanın karşılığına gider; açık dil işar
   await ust.getByRole("link", { name: /^DE/ }).click();
   await expect(page).toHaveURL("/de/impressum/");
   await expect(page.locator("html")).toHaveAttribute("lang", "de");
-  await page.getByRole("navigation", { name: "Sprache wählen" }).getByText("English").click();
+  // Dil yalnız üsttedir (ADR 0023).
+  await expect(page.locator("body > footer a[hreflang]")).toHaveCount(0);
+  await page
+    .getByRole("navigation", { name: "Sprache" })
+    .getByRole("link", { name: /^EN/ })
+    .click();
   await expect(page).toHaveURL("/en/legal-notice/");
   for (const yol of ["/tr/tarz/", "/en/no-such-page/"]) {
     await page.goto(yol);

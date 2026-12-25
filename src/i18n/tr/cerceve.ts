@@ -6,8 +6,8 @@ export const cerceve = {
   anaSayfaBagi: "ana sayfa",
   /** Görünüm düğmesi yalnız simgedir (üst bilgi); bu, ekran okuyucudaki adıdır. */
   tema: { koyu: "Koyu renk" },
-  /** Dil bağlantılarının ekran okuyucudaki adı: üstte ve altta. */
-  dilSecimi: { ust: "Dil", alt: "Dil seçimi" },
+  /** Dil bağlantılarının ekran okuyucudaki adı: üst bilgide. */
+  dilSecimi: "Dil",
   gezinti: {
     etiket: "Ana gezinti",
     urunler: "Ürünler",
@@ -18,8 +18,8 @@ export const cerceve = {
     etiket: "Alt bilgi",
     imza: "ASDers okullara, kurslara ve dershanelere yazılım yapar.",
     urunler: "Ürünler",
-    // Ürün yayımlanana kadar ürün sütununda yalnız bu söz durur, bağlantısız.
-    urunSozu: "ASDers Çizelge: haftalık ders programı",
+    // Ürün listesinde Çizelge'nin altında yazar.
+    urunSozu: "Haftalık ders programı",
     marka: "ASDers",
     kunye: "Künye",
     gizlilik: "Gizlilik",

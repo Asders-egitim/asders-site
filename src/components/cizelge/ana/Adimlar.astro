@@ -1,8 +1,9 @@
 ---
-// Üç adımda program: yazın, dizdirin, gönderin. Çizimler örnek okuldandır (i18n/ornek.ts) ve ekran okuyucuya kapalıdır,
-// söz yanındadır. "Programı diz" gerçekten dizer: hafta boşalıp kutu kutu dolar, dersler yandaki kâğıda konur.
+// Üç adımda program: yazın, dizdirin, gönderin. Çizimler örnek okuldandır (i18n/ornek.ts); hafta ve
+// kâğıt ekran okuyucuya kapalıdır, söz yanındadır. Bir öğretmene dokununca haftada onun dersleri, yanda onun kâğıdı
+// görünür. "Programı diz" gerçekten dizer: hafta boşalıp kutu kutu dolar, dersler yandaki kâğıda konur.
 import { urunSozleri } from "../../../i18n";
-import { ORNEK_HAFTA, ORNEK_KAGIT, ornekOgretmenler } from "../../../i18n/ornek";
+import { ORNEK_HAFTA, ornekKagit, ornekOgretmenler } from "../../../i18n/ornek";
 import type { Dil } from "../../../lib/site";
 import "../../../styles/cizelge/adimlar.css";
 
@@ -12,11 +13,10 @@ interface Props {
 
 const { dil } = Astro.props;
 const t = urunSozleri(dil).ana.adimlar;
-const ogretmenler = ornekOgretmenler(dil);
-const [kisi] = ogretmenler;
-/** Pazartesiden perşembeye gün adları, sayfanın dilinde. */
-const gunler = ORNEK_KAGIT.map((_, g) =>
-  new Intl.DateTimeFormat(dil, { weekday: "long", timeZone: "UTC" }).format(Date.UTC(2024, 0, 1 + g)),
+const ogretmenler = ornekOgretmenler(dil).slice(0, 4);
+/** Pazartesiden çarşambaya gün adları, sayfanın dilinde. */
+const gunler = [0, 1, 2].map((g) =>
+  new Intl.DateTimeFormat(dil, { weekday: "short", timeZone: "UTC" }).format(Date.UTC(2024, 0, 1 + g)),
 );
 ---
 <section class="as-bolum adimlar" id="nasil">
@@ -26,8 +26,8 @@ const gunler = ORNEK_KAGIT.map((_, g) =>
       {t.liste.map(({ baslik, metin }, i) => (
         <li>
           <div class="adim__cizim" data-adim={i + 1}>
-            {i === 0 && ogretmenler.slice(0, 4).map((o) => (
-              <span class="satir" aria-hidden="true"><i data-renk={o.renk} /><b>{o.ad}</b><em>{o.brans}</em></span>
+            {i === 0 && ogretmenler.map((o) => (
+              <button type="button" class="satir" data-kisi={o.renk} aria-pressed="false"><i data-renk={o.renk} /><b>{o.ad}</b><em>{o.brans}</em></button>
             ))}
             {i === 1 && (
               <>
@@ -35,15 +35,15 @@ const gunler = ORNEK_KAGIT.map((_, g) =>
                 <button type="button" class="dugme" data-programi-diz hidden>{t.diz}</button>
               </>
             )}
-            {i === 2 && kisi && (
-              <span class="kagit" aria-hidden="true">
+            {i === 2 && ogretmenler.map((kisi, k) => (
+              <span class="kagit" aria-hidden="true" data-kagit={kisi.renk} hidden={k > 0}>
                 <b>{kisi.ad}</b>
-                {ORNEK_KAGIT.map((siniflar, g) => (
+                {ornekKagit(kisi.renk).map((siniflar, g) => (
                   <span><em>{gunler[g]}</em>{siniflar.map((sinif) => <i data-renk={kisi.renk}>{sinif}</i>)}</span>
                 ))}
                 <u>PDF</u>
               </span>
-            )}
+            ))}
           </div>
           <h3>{baslik}</h3>
           <p>{metin}</p>
@@ -58,10 +58,25 @@ const gunler = ORNEK_KAGIT.map((_, g) =>
   const BOS = 260;
   const bolum = document.querySelector<HTMLElement>("#nasil");
   const diz = bolum?.querySelector<HTMLButtonElement>("[data-programi-diz]");
+  const kisiler = [...(bolum?.querySelectorAll<HTMLButtonElement>("button[data-kisi]") ?? [])];
+  /** Seçilen öğretmen: haftada yalnız onun kutuları parlak kalır, kâğıt onunki olur. Yeniden basınca seçim kalkar. */
+  const sec = (renk: string | undefined) => {
+    for (const k of kisiler) k.setAttribute("aria-pressed", String(k.dataset.kisi === renk));
+    for (const kutu of bolum?.querySelectorAll<HTMLElement>(".mini i") ?? []) {
+      kutu.toggleAttribute("data-soluk", renk !== undefined && kutu.dataset.renk !== renk);
+    }
+    for (const kagit of bolum?.querySelectorAll<HTMLElement>("[data-kagit]") ?? []) {
+      if (renk) kagit.hidden = kagit.dataset.kagit !== renk;
+    }
+  };
+  for (const k of kisiler) {
+    k.addEventListener("click", () => sec(k.ariaPressed === "true" ? undefined : k.dataset.kisi));
+  }
   if (bolum && diz) {
     diz.hidden = false;
     let sayac = 0;
     diz.addEventListener("click", () => {
+      sec(undefined);
       window.clearTimeout(sayac);
       bolum.dataset.hafta = "bos";
       sayac = window.setTimeout(() => {

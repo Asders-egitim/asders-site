@@ -1,5 +1,5 @@
 // Sitenin gezintisi (saf): üst bilginin tek satırı ve tek alt bilginin sütunları (ADR 0015). Ürünün açık olup
-// olmadığı parametredir; yerleşimler yapılandırmadan verir. Satırda en çok üç bağlantı vardır: gizli menü yoktur.
+// olmadığı parametredir; yerleşimler yapılandırmadan verir. Satırda ürün listesi ve iki bağlantı vardır (ADR 0023).
 import { ceviri, urunSozleri } from "../i18n";
 import { rehber } from "../i18n/tr/cizelge/rehber";
 import { adres, type Dil, sayfaDilleri } from "../lib/adres";
@@ -32,28 +32,52 @@ const YARDIM = "cizelge/yardim/";
 
 const bag = (dil: Dil, ad: string, yol: string): Baglanti => ({ ad, href: adres(dil, yol) });
 
+/** Ürünler: yayımlanan ya da tanıtılan Çizelge kendi sayfasına, hazırlananlar ana sayfadaki yerlerine gider. */
+function urunListesi(dil: Dil) {
+  const t = ceviri(dil);
+  const [tahta = "", soru = ""] = t.ana.urunler.hazirlanan;
+  const { durum } = t.ana.urunler;
+  return [
+    { ...bag(dil, cizelge.ad, "cizelge/"), not: t.altBilgi.urunSozu },
+    { ...bag(dil, tahta, "#urun-tahta"), not: durum },
+    { ...bag(dil, soru, "#urun-soru"), not: durum },
+  ];
+}
+
+/** Bulunulan sayfa "page", içinde bulunulan bölüm "true" (aria-current). */
+const yer = (yol: string, hedef: string, bolumde = false): "page" | "true" | undefined => {
+  if (yol === hedef) return "page";
+  return bolumde ? "true" : undefined;
+};
+
 /**
- * Üst bilginin tek satırı: ad ve üç bağlantı. Ürün açıkken Çizelge, Yardım, İletişim; kapalıyken Çizelge, Biz kimiz,
- * İletişim. `yol`: bulunulan sayfa (dil önekinden sonrası); ürünün alt sayfalarında "Çizelge" içinde bulunulan bölüm
- * olarak işaretlenir (Yardım'ın kendi bağlantısı vardır).
+ * Üst bilginin tek satırı: ad, ürün listesi ve iki bağlantı. Ürün açıkken Yardım ve İletişim, kapalıyken Biz kimiz ve
+ * İletişim. `yol`: bulunulan sayfa (dil önekinden sonrası); ürünün alt sayfalarında listedeki "ASDers Çizelge" içinde
+ * bulunulan bölüm olarak işaretlenir (Yardım'ın kendi bağlantısı vardır).
  */
-export function genelSatir(dil: Dil, acik: boolean, yol = "") {
+export function genelSatir(dil: Dil, acik: boolean, yol?: string) {
   const t = ceviri(dil);
   const g = t.gezinti;
-  const urunde = yol.startsWith("cizelge/") && yol !== YARDIM;
-  const cizelgeBagi = {
-    ...bag(dil, cizelge.kisaAd, "cizelge/"),
-    ...(urunde && { etkin: true }),
-  };
-  const ilkIki = acik
-    ? [cizelgeBagi, bag(dil, urunSozleri(dil).gezinti.yardim, YARDIM)]
-    : [cizelgeBagi, bag(dil, g.biz, "#biz")];
+  const suAn = yol ?? "?";
+  const [ilk, ...hazirlanan] = urunListesi(dil);
+  const ikinci = acik ? bag(dil, urunSozleri(dil).gezinti.yardim, YARDIM) : bag(dil, g.biz, "#biz");
   return {
     ad: site.marka,
     adHref: adres(dil, ""),
     adEtiketi: `${site.marka}, ${t.anaSayfaBagi}`,
     menuAdi: g.etiket,
-    menu: [...ilkIki, bag(dil, g.iletisim, "iletisim/")],
+    urunlerAdi: g.urunler,
+    urunler: [
+      {
+        ...ilk,
+        etkin: yer(suAn, "cizelge/", suAn.startsWith("cizelge/") && suAn !== YARDIM),
+      },
+      ...hazirlanan.map((u) => ({ ...u, etkin: undefined })),
+    ] as (ReturnType<typeof urunListesi>[number] & { etkin: "page" | "true" | undefined })[],
+    menu: [
+      { ...ikinci, etkin: acik ? yer(suAn, YARDIM) : undefined },
+      { ...bag(dil, g.iletisim, "iletisim/"), etkin: yer(suAn, "iletisim/") },
+    ],
   };
 }
 
@@ -76,7 +100,10 @@ export const ilkEkranBaglari = (dil: Dil): Baglanti[] => [
 
 function urunSutunu(dil: Dil, acik: boolean): Sutun {
   const t = ceviri(dil).altBilgi;
-  if (!acik) return { baslik: t.urunler, baglantilar: [bag(dil, t.urunSozu, "cizelge/")] };
+  if (!acik) {
+    const baglantilar = urunListesi(dil).map(({ ad, href }) => ({ ad, href }));
+    return { baslik: t.urunler, baglantilar };
+  }
   return {
     baslik: cizelge.kisaAd,
     baglantilar: [...urunBaglari(dil), bag(dil, urunSozleri(dil).gezinti.yardim, YARDIM)],

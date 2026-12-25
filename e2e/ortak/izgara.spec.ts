@@ -37,16 +37,17 @@ const olc = (page: Page) =>
         kap.closest("body:has(.acilis, .urun-ilk) main, .as-aygit, .ozellik, form, table, dialog")
       )
         return undefined;
-      // Alt bilginin dış kabında görünüm düğmesi 9. sütunda üst üste durur; sütunları içindeki gezinti ölçülür.
       if (
         kap.matches(
-          ".as-icindekiler ul, .as-menu, .as-diller ul, .as-mozaik, .satirlar, .as-altbilgi > .as-sayfa",
+          ".as-icindekiler ul, .as-menu, .as-diller ul, .as-mozaik, .satirlar, .as-altbilgi__ic",
         )
       )
         return undefined;
       const kutu = kap.getBoundingClientRect();
       if (kutu.width < en * 0.85 || kutu.height < 20) return undefined;
+      // Alt bilgide imzanın kutusu yoktur (display: contents), iki parçası ızgaraya kendileri yerleşir.
       const soller = [...kap.children]
+        .flatMap((c) => (getComputedStyle(c).display === "contents" ? [...c.children] : [c]))
         .filter((c) => getComputedStyle(c).position !== "absolute")
         .filter(
           (c) => c.getBoundingClientRect().width > 40 && c.getBoundingClientRect().height > 10,

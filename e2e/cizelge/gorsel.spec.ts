@@ -113,12 +113,13 @@ test("her görüntü türünün çerçevesindedir, Büyüt çerçevenin altında
   }
 });
 
-test("ürün ana sayfasında dört iri görüntü ve üç eş kâğıt; Büyüt kutunun sonunda", async ({
+test("ürün ana sayfasında üç iri görüntü, canlı Bugün ekranı ve üç eş kâğıt; Büyüt kutunun sonunda", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto(ANA);
-  await expect(page.locator(".ayri .ekran:visible")).toHaveCount(4);
+  await expect(page.locator(".ayri .ekran:visible")).toHaveCount(3);
+  await expect(page.locator(".ayri .cihazlar--tek .cihaz:visible")).toHaveCount(1);
   // Büyüt, kutunun en sonundadır.
   const sira = await page.locator("main .ekran").evaluateAll((e) =>
     e.map((x) => {
@@ -127,7 +128,7 @@ test("ürün ana sayfasında dört iri görüntü ve üç eş kâğıt; Büyüt 
       return gorunen.at(-1)?.classList.contains("as-buyut");
     }),
   );
-  expect(sira).toHaveLength(7);
+  expect(sira).toHaveLength(6);
   expect(sira.every(Boolean)).toBe(true);
   const kagitlar = await page.locator(".kagitlar .as-aygit").evaluateAll((a) =>
     a.map((x) => {

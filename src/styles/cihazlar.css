@@ -6,6 +6,12 @@
   container: cihazlar / inline-size;
 }
 
+/* Tek cihaz (`tek`): kap dardır, aşağıdaki "yalnız telefon" düzeni geçerli olur. */
+.cihazlar--tek {
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
 .cihazlar__alan {
   --o: 0.56;
 
@@ -63,12 +69,12 @@
   --yan: 0.6;
 }
 
-/* Uygulama açıkken yandakiler kenara çekilir: hiçbir ders örtülmez. */
-.cihazlar__alan:has([data-canli]) .cihaz:is([data-yer="sol"], [data-yer="sag"]) {
+/* Uygulama kullanılırken yandakiler kenara çekilir: hiçbir ders örtülmez. */
+.cihazlar__alan:has([data-kullaniliyor]) .cihaz:is([data-yer="sol"], [data-yer="sag"]) {
   --yan: 0.2;
 }
 
-.cihazlar__alan:has([data-canli]) .cihaz--telefon:is([data-yer="sol"], [data-yer="sag"]) {
+.cihazlar__alan:has([data-kullaniliyor]) .cihaz--telefon:is([data-yer="sol"], [data-yer="sag"]) {
   --yan: 0.42;
 }
 
@@ -161,9 +167,9 @@
   }
 }
 
-/* Kenarda yer yoksa yandakiler uygulama açıkken görünmez; geri dönüş seçicidedir. */
+/* Kenarda yer yoksa yandakiler uygulama kullanılırken görünmez; geri dönüş seçicidedir. */
 @container cihazlar (max-width: 71.99rem) {
-  .cihazlar__alan:has([data-canli]) .cihaz:not([data-yer="orta"]) {
+  .cihazlar__alan:has([data-kullaniliyor]) .cihaz:not([data-yer="orta"]) {
     opacity: 0;
     pointer-events: none;
   }

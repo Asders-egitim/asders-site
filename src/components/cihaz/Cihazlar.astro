@@ -1,6 +1,6 @@
 ---
 // Uygulamanın gerçek hâli üç cihazda (ADR 0020): bilgisayar, tablet, telefon. Önce uygulamanın kendi ekran görüntüsü durur;
-// ziyaretçi dokununca aynı çerçevede uygulama açılır (gosterim.asders.net, yalnız Program ekranı, örnek okul, kayıt yok).
+// ziyaretçi dokununca aynı çerçevede uygulama açılır (gosterim.asders.net, yalnız Program, Bugün ve kâğıt sayfaları, örnek okul, kayıt yok).
 // Her cihaz kendi enindedir: uygulama yerleşimini enine göre seçer. Betik yoksa görüntüler kalır. Yalnız geniş kapta üçü
 // birden, telefonda yalnız telefon görünür.
 import { getImage } from "astro:assets";
@@ -14,17 +14,20 @@ interface Props {
   dil: Dil;
   /** İlk ekrandaki sahne: açık görünümün görüntüleri beklemeden iner. */
   oncelikli?: boolean;
+  /** Yalnız telefon ve içinde Bugün sayfası (Çizelge sayfasındaki "Öğretmen gelmeyince"). */
+  tek?: boolean;
 }
 
-const { dil, oncelikli = false } = Astro.props;
+const { dil, oncelikli = false, tek = false } = Astro.props;
 const t = ceviri(dil).ana.cihazlar;
 const dosyalar = import.meta.glob<{ default: ImageMetadata }>("../../assets/cihaz/*.png", { eager: true });
 
-/** Cihazın adı, uygulamanın içindeki ölçüsü ve baştaki yeri. */
+const BUGUN = [{ ad: "telefon", en: 360, boy: 720, yer: "orta", sayfa: "bugun" }] as const;
+/** Cihazın adı, uygulamanın içindeki ölçüsü, baştaki yeri ve açıldığı sayfa. */
 const CIHAZLAR = [
-  { ad: "tablet", en: 800, boy: 540, yer: "sol" },
-  { ad: "ekran", en: 960, boy: 590, yer: "orta" },
-  { ad: "telefon", en: 360, boy: 720, yer: "sag" },
+  { ad: "tablet", en: 800, boy: 540, yer: "sol", sayfa: "kagit" },
+  { ad: "ekran", en: 960, boy: 590, yer: "orta", sayfa: "" },
+  { ad: "telefon", en: 360, boy: 720, yer: "sag", sayfa: "" },
 ] as const;
 
 async function resim(cihaz: string, tema: "acik" | "koyu", en: number) {
@@ -42,19 +45,19 @@ async function resim(cihaz: string, tema: "acik" | "koyu", en: number) {
 }
 
 const cihazlar = await Promise.all(
-  CIHAZLAR.map(async (c) => ({
+  (tek ? BUGUN : CIHAZLAR).map(async (c) => ({
     ...c,
-    resimler: [await resim(c.ad, "acik", c.en), await resim(c.ad, "koyu", c.en)],
+    resimler: [await resim(tek ? "bugun" : c.ad, "acik", c.en), await resim(tek ? "bugun" : c.ad, "koyu", c.en)],
   })),
 );
 /** Telefonda yalnız telefon görünür: gizli cihazların görüntüsü yerine bu 1 piksellik resim geçer. */
 const BOS = "/bos.gif";
 const sira = ["ekran", "tablet", "telefon"] as const;
 ---
-<figure class="cihazlar" data-cihazlar data-dil={dil} aria-label={t.ad}>
+<figure class:list={["cihazlar", { "cihazlar--tek": tek }]} data-cihazlar data-dil={dil} aria-label={tek ? t.adBugun : t.ad}>
   <div class="cihazlar__alan">
-    {cihazlar.map(({ ad, en, boy, yer, resimler }) => (
-      <div class={`cihaz cihaz--${ad}`} data-cihaz={ad} data-yer={yer} data-en={en} data-boy={boy}>
+    {cihazlar.map(({ ad, en, boy, yer, sayfa, resimler }) => (
+      <div class={`cihaz cihaz--${ad}`} data-cihaz={ad} data-yer={yer} data-en={en} data-boy={boy} data-sayfa={sayfa}>
         <div class="cihaz__cam">
           {resimler.map((r) => (
             <picture>
@@ -66,7 +69,7 @@ const sira = ["ekran", "tablet", "telefon"] as const;
                 sizes={ad === "telefon" ? `(max-width: 40rem) 62vw, ${en}px` : `${en}px`}
                 width={en}
                 height={boy}
-                alt={ad === "ekran" && r.tema === "acik" ? t.resim : ""}
+                alt={yer === "orta" && r.tema === "acik" ? (tek ? t.adBugun : t.resim) : ""}
                 loading={oncelikli && r.tema === "acik" ? "eager" : "lazy"}
                 decoding="async"
               />
@@ -80,12 +83,12 @@ const sira = ["ekran", "tablet", "telefon"] as const;
     ))}
   </div>
   <figcaption class="cihazlar__alt">
-    <ul class="cihazlar__secici" aria-label={t.secici} hidden>
+    {!tek && <ul class="cihazlar__secici" aria-label={t.secici} hidden>
       {sira.map((ad) => (
         <li><button type="button" data-cihaz-sec={ad} aria-pressed={ad === "ekran" ? "true" : "false"}>{t.adlar[ad]}</button></li>
       ))}
-    </ul>
-    <p>{t.not}</p>
+    </ul>}
+    {!tek && <p>{t.not}</p>}
     <p class="as-gorunmez" role="status" data-cihaz-durum></p>
   </figcaption>
 </figure>

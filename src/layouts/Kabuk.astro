@@ -10,11 +10,13 @@ import sansTurkceYolu from "@asders/tarz/yazi/ibm-plex-sans-turkce-wght-normal.w
 import baslikEkYolu from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-wght-normal.woff2?url";
 import baslikYolu from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
 import type { ImageMetadata } from "astro";
+import Marka from "../components/Marka.astro";
 import Seo from "../components/Seo.astro";
 import { ceviri, urunSozleri } from "../i18n";
+import { adres } from "../lib/adres";
 import type { SayfaOzellikleri } from "../lib/seo";
 import { type Dil, eposta, site, urunAcik } from "../lib/site";
-import { altBilgiSutunlari, dilBaglari } from "./gezinti";
+import { altBilgiSutunlari } from "./gezinti";
 import "../styles/genel.css";
 import "../styles/izgara.css";
 import "../styles/alt-bilgi.css";
@@ -35,7 +37,6 @@ const { dil, urun = false, genis = false, ...seo } = Astro.props;
 const t = ceviri(dil);
 const telif = `© ${new Date().getFullYear()} ${site.marka}`;
 const baski = { adres: `${site.alanAdi}${Astro.url.pathname}`, eposta };
-const diller = dilBaglari(dil, seo.yol, seo.diller);
 const fontlar = [baslikYolu, baslikEkYolu, sansYolu, sansTurkceYolu];
 ---
 <!doctype html>
@@ -59,9 +60,10 @@ const fontlar = [baslikYolu, baslikEkYolu, sansYolu, sansTurkceYolu];
     <a class="as-atla" href="#icerik">{t.atla}</a>
     <slot name="ust" />
     <main id="icerik" tabindex="-1"><slot /></main>
-    <AltBilgi ad={t.altBilgi.etiket} telif={telif} sutunlar={altBilgiSutunlari(dil, urunAcik(dil))} baski={baski} diller={diller} dillerAdi={t.dilSecimi.alt}>
+    <AltBilgi ad={t.altBilgi.etiket} telif={telif} sutunlar={altBilgiSutunlari(dil, urunAcik(dil))} baski={baski}>
       <Fragment slot="imza">
-        {t.altBilgi.imza}
+        <a class="alt-marka" href={adres(dil, "")} aria-label={`${site.marka}, ${t.anaSayfaBagi}`}><Marka />{site.marka}</a>
+        <span class="imza-satiri">{t.altBilgi.imza}</span>
         {urun && urunAcik(dil) && <span class="imza-satiri">{urunSozleri(dil).eskiAd}</span>}
       </Fragment>
     </AltBilgi>

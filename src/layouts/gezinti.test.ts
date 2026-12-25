@@ -5,36 +5,45 @@ import { altBilgiSutunlari, dilBaglari, genelSatir, urunUstu } from "./gezinti";
 const adresler = (liste: { href?: string }[]) => liste.map((b) => b.href);
 
 describe("üst bilginin tek satırı", () => {
-  it("kapalıyken Çizelge, Biz kimiz, İletişim; ürünün alt sayfasına bağlantı yok", () => {
-    const satir = genelSatir("tr", false);
-    expect(satir.menu.map((m) => m.ad)).toEqual(["Çizelge", "Biz kimiz", "İletişim"]);
-    expect(adresler(satir.menu)).toEqual(["/tr/cizelge/", "/tr/#biz", "/tr/iletisim/"]);
-    expect(satir.adHref).toBe("/tr/");
-  });
-
-  it("açıkken Çizelge, Yardım, İletişim", () => {
-    const satir = genelSatir("tr", true);
-    expect(satir.menu.map((m) => m.ad)).toEqual(["Çizelge", "Yardım", "İletişim"]);
-    expect(adresler(satir.menu)).toEqual(["/tr/cizelge/", "/tr/cizelge/yardim/", "/tr/iletisim/"]);
-  });
-
-  it("ürünün alt sayfasında Çizelge bölüm olarak işaretli; Yardım'ın kendi bağlantısı var", () => {
-    const etkin = (yol: string) =>
-      genelSatir("tr", true, yol).menu.filter((m) => "etkin" in m && m.etkin);
-    for (const yol of ["cizelge/", "cizelge/ozellikler/", "cizelge/lisans/"]) {
-      expect(etkin(yol).map((m) => m.ad)).toEqual(["Çizelge"]);
+  it("ürün listesi: Çizelge kendi sayfasına, hazırlananlar ana sayfadaki yerlerine", () => {
+    for (const acik of [false, true]) {
+      expect(genelSatir("tr", acik).urunler.map((u) => [u.ad, u.not, u.href])).toEqual([
+        ["ASDers Çizelge", "Haftalık ders programı", "/tr/cizelge/"],
+        ["Akıllı tahta uygulaması", "Hazırlanıyor", "/tr/#urun-tahta"],
+        ["Soru üretim atölyesi", "Hazırlanıyor", "/tr/#urun-soru"],
+      ]);
     }
-    for (const yol of ["", "cizelge/yardim/", "rehber/", "iletisim/"])
-      expect(etkin(yol)).toEqual([]);
+  });
+
+  it("kapalıyken Biz kimiz ve İletişim, açıkken Yardım ve İletişim", () => {
+    const kapali = genelSatir("tr", false);
+    expect(kapali.menu.map((m) => m.ad)).toEqual(["Biz kimiz", "İletişim"]);
+    expect(adresler(kapali.menu)).toEqual(["/tr/#biz", "/tr/iletisim/"]);
+    expect(kapali.adHref).toBe("/tr/");
+    expect(adresler(genelSatir("tr", true).menu)).toEqual(["/tr/cizelge/yardim/", "/tr/iletisim/"]);
+  });
+
+  it("bulunulan sayfa işaretli; ürünün alt sayfasında Çizelge bölüm olarak, Yardım kendi bağlantısıyla", () => {
+    const etkin = (yol?: string) => {
+      const { urunler, menu } = genelSatir("tr", true, yol);
+      return [...urunler, ...menu].filter((m) => m.etkin).map((m) => [m.ad, m.etkin]);
+    };
+    expect(etkin("cizelge/")).toEqual([["ASDers Çizelge", "page"]]);
+    expect(etkin("cizelge/lisans/")).toEqual([["ASDers Çizelge", "true"]]);
+    expect(etkin("cizelge/yardim/")).toEqual([["Yardım", "page"]]);
+    expect(etkin("iletisim/")).toEqual([["İletişim", "page"]]);
+    for (const yol of ["", "rehber/", undefined]) expect(etkin(yol)).toEqual([]);
     expect(urunUstu("tr")).toMatchObject({ ad: "Çizelge", href: "/tr/cizelge/" });
   });
 });
 
 describe("alt bilgi", () => {
-  it("kapalıyken ürünün tek sayfası, rehber yok; e-posta son sütunda", () => {
+  it("kapalıyken üç ürün, rehber yok; e-posta son sütunda", () => {
     const [urun, asders, yazin, ...kalan] = altBilgiSutunlari("tr", false);
     expect(urun?.baglantilar).toEqual([
-      { ad: "ASDers Çizelge: haftalık ders programı", href: "/tr/cizelge/" },
+      { ad: "ASDers Çizelge", href: "/tr/cizelge/" },
+      { ad: "Akıllı tahta uygulaması", href: "/tr/#urun-tahta" },
+      { ad: "Soru üretim atölyesi", href: "/tr/#urun-soru" },
     ]);
     expect(adresler(asders?.baglantilar ?? [])).toEqual([
       "/tr/#biz",
@@ -79,7 +88,6 @@ describe("dil bağlantıları", () => {
 describe("İngilizce ve Almanca gezinti", () => {
   it("ürün açıkken adresler ve adlar o dilde; Türkçe rehbere bağlanmaz", () => {
     expect(genelSatir("de", true).menu.map((m) => [m.ad, m.href])).toEqual([
-      ["Çizelge", "/de/cizelge/"],
       ["Hilfe", "/de/cizelge/hilfe/"],
       ["Kontakt", "/de/kontakt/"],
     ]);
@@ -100,12 +108,15 @@ describe("İngilizce ve Almanca gezinti", () => {
 
   it("kapalıyken adresler ve adlar o dildedir; üründen yalnız tanıtım sayfası", () => {
     expect(genelSatir("en", false).menu.map((m) => [m.ad, m.href])).toEqual([
-      ["Çizelge", "/en/cizelge/"],
       ["Who we are", "/en/#biz"],
       ["Contact", "/en/contact/"],
     ]);
     const [urun, asders] = altBilgiSutunlari("de", false);
-    expect(adresler(urun?.baglantilar ?? [])).toEqual(["/de/cizelge/"]);
+    expect(adresler(urun?.baglantilar ?? [])).toEqual([
+      "/de/cizelge/",
+      "/de/#urun-tahta",
+      "/de/#urun-soru",
+    ]);
     expect(adresler(asders?.baglantilar ?? [])).toEqual([
       "/de/#biz",
       "/de/impressum/",

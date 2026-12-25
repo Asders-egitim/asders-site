@@ -100,10 +100,20 @@
   gap: 12px;
   width: min(100%, 320px);
   min-height: 50px;
-  padding-inline: 16px;
+  padding: 0 16px;
+  border: 0;
   border-radius: 14px;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
   background: var(--as-kagit);
   box-shadow: var(--as-kot-1);
+}
+
+.satir:hover,
+.satir[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--as-vurgu);
 }
 
 .satir i {
@@ -130,6 +140,10 @@
   aspect-ratio: 1.05;
   border-radius: 7px;
   background: var(--renk, var(--yuz-bos));
+}
+
+.mini i[data-soluk] {
+  opacity: 0.18;
 }
 
 .adim__cizim .dugme {
@@ -165,6 +179,10 @@
   box-shadow: 0 24px 48px -20px var(--yuz-golge);
   color: var(--yuz-murekkep);
   rotate: -3deg;
+}
+
+.kagit[hidden] {
+  display: none;
 }
 
 .kagit > b {
