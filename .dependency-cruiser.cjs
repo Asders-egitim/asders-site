@@ -30,14 +30,6 @@ module.exports = {
       to: { pathNot: CEKIRDEK },
     },
     {
-      name: "demo-cekirdek-saf",
-      comment:
-        "src/demo/cekirdek/ saf kalır: yalnız kendi içindeki modülleri import eder (DOM kenarı, src/lib, i18n ve node: yok; ADR 0009). Düzeltme: tarayıcıya dokunan kodu src/demo/ altındaki kenar dosyalarına taşı.",
-      severity: "error",
-      from: { path: "^src/demo/cekirdek/", pathNot: "\\.test\\.ts$" },
-      to: { pathNot: "^src/demo/cekirdek/" },
-    },
-    {
       name: "worker-sayfa-import-etmez",
       comment:
         "Worker, derlenen site kodunu (src/) import etmez; tek bağ dist/ çıktısıdır (kural 2). Düzeltme: ortak mantığı worker/core/ altına taşı; site kodu da oradan import etmesin (iki ayrı ortam).",

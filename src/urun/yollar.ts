@@ -1,6 +1,6 @@
-// Ürün sayfalarının yolları. Kaynak dosyalar `src/pages` dışındadır: yalnız `cizelgeAcik` açıkken
-// butunlesme.ts bunları `injectRoute` ile ekler ve site haritası yazar. Kapalıyken hiçbiri derlenmez, bu
-// yüzden ürün görselleri ve betikleri de derlemeye girmez (ADR 0011). Bu dosya yalnız veridir: sayfa
+// Ürünün alt sayfalarının yolları (tanıtımı src/sayfalar/cizelge.astro'dur ve hep açıktır, ADR 0020). Kaynak dosyalar `src/pages` dışındadır: yalnız `cizelgeAcik` açıkken
+// butunlesme.ts bunları `injectRoute` ile ekler ve site haritası yazar. Kapalıyken hiçbiri
+// derlenmez (ADR 0011). Bu dosya yalnız veridir: sayfa
 // modüllerini içe aktarmaz (içe aktarsaydı betikleri kapalı derlemeye de sızardı).
 import { adres, type Dil, sayfaDilleri } from "../lib/adres.ts";
 import type { UrunSayfasi } from "../lib/sitemap";
@@ -11,7 +11,6 @@ const sayfa = (yol: string, dosya: string): UrunSayfasi => ({ yol, dosya: `${KLA
 
 /** Sabit adresli ürün sayfaları; hepsi dizine girer. */
 export const URUN_SAYFALARI: readonly UrunSayfasi[] = [
-  sayfa("cizelge/", "cizelge/index.astro"),
   sayfa("cizelge/ozellikler/", "cizelge/ozellikler.astro"),
   sayfa("cizelge/indir/", "cizelge/indir.astro"),
   sayfa("cizelge/lisans/", "cizelge/lisans.astro"),

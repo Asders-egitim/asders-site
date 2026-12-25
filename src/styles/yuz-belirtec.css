@@ -30,6 +30,9 @@
   --yuz-kayisi: #ffd9a8;
   --yuz-seftali: #ffc9b8;
   --yuz-gok: #bfe0ff;
+  /* Cihazların gövdesi iki görünümde de koyudur. */
+  --yuz-govde: #141a30;
+  --yuz-govde-kenar: #3b4468;
 }
 
 @media screen {

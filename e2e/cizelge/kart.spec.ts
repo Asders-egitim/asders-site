@@ -1,8 +1,8 @@
 // Ürün açıkken ASDers sayfaları: ana sayfanın tek düğmesi ürün sayfasına gider; öbür sayfalarda içerikten
-// ürüne giden bağlantılar. Denenen sahne yalnız ASDers ana sayfasındadır.
+// ürüne giden bağlantılar.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { ac, ihlaller, sahne } from "../sahne-yollari";
+import { ac, cihaz, ihlaller } from "../gosterim";
 
 const urunBaglari = (page: Page) =>
   page.locator('main a[href*="/tr/cizelge"], main a[href*="cizelge.asders.net"]');
@@ -11,7 +11,7 @@ test("ana sayfadan ürüne iki düğme, slaytta ve sonda; iletişimde yardım; �
   page,
 }) => {
   await page.goto("/tr/", { waitUntil: "domcontentloaded" });
-  await expect(urunBaglari(page)).toHaveText(["Çizelge’yi tanıyın", "Çizelge’yi tanıyın"]);
+  await expect(urunBaglari(page)).toHaveText(["Çizelge’yi keşfedin", "Çizelge’yi keşfedin"]);
   await expect(page.locator("main")).not.toContainText("yayında değil");
   const sonuc = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
   expect(sonuc.violations.map((v) => v.id)).toEqual([]);
@@ -27,19 +27,16 @@ test("ana sayfadan ürüne iki düğme, slaytta ve sonda; iletişimde yardım; �
   ]);
 });
 
-test("ana düğme ürün vurgusunda ve ürün sayfasına gider; orada sahne değil uygulamanın ekranı vardır", async ({
+test("ürün slaytındaki düğme ürün sayfasına gider; orada da uygulamanın gerçek hâli vardır", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await ac(page);
-  const dugme = page.getByRole("link", { name: "Çizelge’yi tanıyın", exact: true }).first();
-  await expect(dugme).toHaveCSS("background-color", "rgb(55, 59, 219)");
+  const dugme = page.getByRole("link", { name: "Çizelge’yi keşfedin", exact: true }).first();
   await dugme.click();
   await expect(page).toHaveURL("/tr/cizelge/");
-  await expect(page.locator("h1")).toHaveText("Kurs, dershane ve okul programını Çizelge dizsin.");
-  // Aynı şey ikinci kez gösterilmez.
-  await expect(sahne(page)).toHaveCount(0);
-  await expect(page.locator('.urun-ilk .ekran[data-sahne="hafta"] img:visible')).toHaveCount(1);
+  await expect(page.locator("h1")).toHaveText("Ders programınızı Çizelge dizer.");
+  await expect(cihaz(page, "ekran")).toBeVisible();
   expect(await ihlaller(page)).toEqual([]);
 });
 

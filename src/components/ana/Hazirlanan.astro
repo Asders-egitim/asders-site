@@ -1,13 +1,15 @@
 ---
 // Hazırlanan bir yazılımın slaytı: adı, "Hazırlanıyor" ve büyük bir çizim. Çizim simgedir, sitenindir ve ekran okuyucuya
-// kapalıdır: bir ürün ekranı ya da özellik göstermez. Harfler yazı değil çizgidir.
+// kapalıdır: bir ürün ekranı ya da özellik göstermez. Fareyle tahtaya çizilir, şıklar işaretlenir. Harfler yazı değil çizgidir.
 interface Props {
   ad: string;
   durum: string;
   tur: "tahta" | "soru";
+  /** Yalnız fareyle görünen ipucu. */
+  ipucu?: string;
 }
 
-const { ad, durum, tur } = Astro.props;
+const { ad, durum, tur, ipucu } = Astro.props;
 /** A-E: kendi kutusunun ortasına göre çizgiler. */
 const HARFLER = [
   "M-8 11 0-11 8 11M-5 4H5",
@@ -21,15 +23,16 @@ const HARFLER = [
   <div class="hazirlanan__soz">
     <p>{durum}</p>
     <h2>{ad}</h2>
+    {ipucu && <p class="hazirlanan__ipucu" aria-hidden="true">{ipucu}</p>}
   </div>
   {tur === "tahta" ? (
     <svg class="cizim" viewBox="0 0 480 284" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">
       <rect class="cizim__kasa" x="2" y="2" width="476" height="264" rx="18" />
-      <rect class="cizim__yuzey" x="16" y="16" width="448" height="228" rx="8" />
+      <rect class="cizim__yuzey" x="16" y="16" width="448" height="228" rx="8" data-cizilir />
       <rect class="cizim__kasa" x="150" y="262" width="180" height="14" rx="6" />
       <g class="cizim__cizgi">
-        <path class="cizim__vurgu" d="M64 206c92-14 190-16 268-6" />
-        <path d="M58 158C82 84 108 60 118 84s-24 82-4 86 42-94 64-98-8 92 14 96 38-70 56-72-4 62 14 64 32-40 44-40 8 34 38 18" />
+        <path class="cizim__vurgu" pathLength="1" d="M64 206c92-14 190-16 268-6" />
+        <path pathLength="1" d="M58 158C82 84 108 60 118 84s-24 82-4 86 42-94 64-98-8 92 14 96 38-70 56-72-4 62 14 64 32-40 44-40 8 34 38 18" />
       </g>
       <g class="cizim__kalem" transform="translate(344 138) rotate(38)">
         <path class="cizim__uc" d="M0 0-9-24H9Z" />
@@ -56,3 +59,47 @@ const HARFLER = [
     </svg>
   )}
 </div>
+
+<script>
+  /** Tahtada kalan en çok çizgi; eskisi silinir. */
+  const EN_COK = 8;
+  const AD_ALANI = "http://www.w3.org/2000/svg";
+
+  function cizilir(yuzey: SVGRectElement): void {
+    const svg = yuzey.ownerSVGElement;
+    if (!svg) return;
+    const cizgiler: SVGPathElement[] = [];
+    let cizgi: SVGPathElement | undefined;
+    const nokta = (e: PointerEvent) => {
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()?.inverse());
+      return `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+    };
+    yuzey.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch") return;
+      cizgi = document.createElementNS(AD_ALANI, "path");
+      cizgi.setAttribute("class", "cizim__ziyaretci");
+      cizgi.setAttribute("d", `M${nokta(e)}`);
+      svg.insertBefore(cizgi, null);
+      cizgiler.push(cizgi);
+      if (cizgiler.length > EN_COK) cizgiler.shift()?.remove();
+      yuzey.setPointerCapture(e.pointerId);
+    });
+    yuzey.addEventListener("pointermove", (e) => {
+      cizgi?.setAttribute("d", `${cizgi.getAttribute("d")}L${nokta(e)}`);
+    });
+    for (const bitis of ["pointerup", "pointercancel"]) {
+      yuzey.addEventListener(bitis, () => {
+        cizgi = undefined;
+      });
+    }
+  }
+
+  for (const yuzey of document.querySelectorAll<SVGRectElement>("[data-cizilir]")) cizilir(yuzey);
+  for (const siklar of document.querySelectorAll(".cizim__siklar")) {
+    siklar.addEventListener("click", (e) => {
+      const sik = (e.target as Element).closest(".cizim__siklar > g");
+      if (!sik) return;
+      for (const s of siklar.children) s.classList.toggle("secili", s === sik);
+    });
+  }
+</script>

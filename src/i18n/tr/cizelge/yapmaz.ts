@@ -1,13 +1,10 @@
 // Ürünün yapmadıkları. Tam liste Yardım'dadır ("Kurumuma uyar mı?"): `uygunDegil` konunun
-// başında açık durur, `yapmaz` sorusunun yanıtındadır; ürün ana sayfası tek cümlesini yazar. İki öbek: biri gerekiyorsa ürün kuruma uygun değildir; öbürü yalnız yapılmayan işlerdir.
+// başında açık durur, `yapmaz` sorusunun yanıtındadır. İki öbek: biri gerekiyorsa ürün kuruma uygun değildir; öbürü yalnız yapılmayan işlerdir.
 import type { Madde } from "./madde";
 
 /** Okulun kapsamı: tek cümle, her yerde aynı (site.config.json `kapsam` da bu cümleyle biter; testli). */
 export const okulKapsami =
   "Seçmeli ders, sınıfı bölme ve nöbet listesi gerekmiyorsa okullar da kullanabilir.";
-
-/** Ürün ana sayfasındaki tek cümle; yanında Yardım'ın "uyar mı" bölümüne bağlantı durur. */
-export const yapmazKisa = "Seçmeli ders, sınıfı bölme ve nöbet listesi yoktur.";
 
 export const uygunDegil: readonly Madde[] = [
   [

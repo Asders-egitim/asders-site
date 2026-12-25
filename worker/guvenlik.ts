@@ -2,6 +2,8 @@
 // Çerez yoktur: yanıttaki Set-Cookie bile atılır. yalnız Turnstile alanı izinlidir (ölçüm yoktur); satır içi script/stil izni yoktur (astro.config: inlineStylesheets "never").
 
 const TURNSTILE = "https://challenges.cloudflare.com";
+/** Uygulamanın gösterim adresi: cihaz sahnesinin çerçeveleri (src/cihaz/adres.ts, ADR 0020). */
+const GOSTERIM = "https://gosterim.asders.net";
 
 export const CSP = [
   "default-src 'none'",
@@ -11,7 +13,7 @@ export const CSP = [
   "font-src 'self'",
   "manifest-src 'self'",
   `connect-src 'self' ${TURNSTILE}`,
-  `frame-src ${TURNSTILE}`,
+  `frame-src ${TURNSTILE} ${GOSTERIM}`,
   "form-action 'self'",
   "base-uri 'none'",
   "object-src 'none'",

@@ -1,7 +1,7 @@
 # 0014: Cihaz sahnesi ve kapalı hâlde ürün parçası
 
 Tarih: 2026-12-24
-Durum: Kabul edildi (sahnenin yeri, ölçüsü ve ilk ekran kuralı ADR 0016 ile değişti; ADR 0011'in "canlıda ürünün hiçbir izi yok" sonucunu değiştirir)
+Durum: Kabul edildi (cihazların içi ADR 0020 ile gerçek uygulama oldu; sahnenin yeri, ölçüsü ve ilk ekran kuralı ADR 0016 ile değişti; ADR 0011'in "canlıda ürünün hiçbir izi yok" sonucunu değiştirir)
 Kapı: 1Y
 
 ## Bağlam

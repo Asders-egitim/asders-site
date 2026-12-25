@@ -12,12 +12,13 @@ const MARKA: Readonly<Record<string, Yollar>> = {
   "iletisim/": { tr: "iletisim/", en: "contact/", de: "kontakt/" },
   "kunye/": { tr: "kunye/", en: "legal-notice/", de: "impressum/" },
   "gizlilik/": { tr: "gizlilik/", en: "privacy/", de: "datenschutz/" },
+  // Ürünün tanıtımı yayından önce de açıktır (ADR 0020); alt sayfaları aşağıdadır.
+  "cizelge/": { tr: "cizelge/", en: "cizelge/", de: "cizelge/" },
   "tarz/": { tr: "tarz/" },
 };
 
-/** Ürün sayfaları: ürünün adı her dilde aynıdır, alt sayfaların adı çevrilir. */
+/** Ürünün alt sayfaları: ürünün adı her dilde aynıdır, alt sayfaların adı çevrilir. */
 const URUN: Readonly<Record<string, Yollar>> = {
-  "cizelge/": { tr: "cizelge/", en: "cizelge/", de: "cizelge/" },
   "cizelge/ozellikler/": {
     tr: "cizelge/ozellikler/",
     en: "cizelge/features/",
@@ -47,7 +48,7 @@ function satiri(sayfa: string): Yollar {
   return satir;
 }
 
-/** ASDers'in kendi sayfaları (ürün ve rehber dışında). */
+/** Her zaman yayımlanan sayfalar: ASDers'in kendi sayfaları ve ürünün tanıtımı. */
 export const MARKA_SAYFALARI: readonly string[] = Object.keys(MARKA);
 
 /** Sayfanın bulunduğu diller; ürün ve rehber sayfalarından yalnız `urunDilleri`ndekiler (site.config.json `cizelgeDilleri`). */

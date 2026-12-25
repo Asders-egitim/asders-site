@@ -1,0 +1,90 @@
+---
+// Uygulamanın gerçek hâli üç cihazda (ADR 0020): bilgisayar, tablet, telefon. Önce uygulamanın kendi ekran görüntüsü durur;
+// ziyaretçi dokununca aynı çerçevede uygulama açılır (gosterim.asders.net, yalnız Program ekranı, örnek okul, kayıt yok).
+// Her cihaz kendi enindedir: uygulama yerleşimini enine göre seçer. Betik yoksa görüntüler kalır. Yalnız geniş kapta üçü
+// birden, telefonda yalnız telefon görünür.
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { ceviri } from "../../i18n";
+import type { Dil } from "../../lib/site";
+import "../../styles/cihazlar.css";
+import "../../styles/cihaz-govde.css";
+
+interface Props {
+  dil: Dil;
+  /** İlk ekrandaki sahne: açık görünümün görüntüleri beklemeden iner. */
+  oncelikli?: boolean;
+}
+
+const { dil, oncelikli = false } = Astro.props;
+const t = ceviri(dil).ana.cihazlar;
+const dosyalar = import.meta.glob<{ default: ImageMetadata }>("../../assets/cihaz/*.png", { eager: true });
+
+/** Cihazın adı, uygulamanın içindeki ölçüsü ve baştaki yeri. */
+const CIHAZLAR = [
+  { ad: "tablet", en: 800, boy: 540, yer: "sol" },
+  { ad: "ekran", en: 960, boy: 590, yer: "orta" },
+  { ad: "telefon", en: 360, boy: 720, yer: "sag" },
+] as const;
+
+async function resim(cihaz: string, tema: "acik" | "koyu", en: number) {
+  const g = dosyalar[`../../assets/cihaz/${cihaz}-${dil}-${tema}.png`]?.default;
+  if (!g) throw new Error(`cihaz görüntüsü yok: ${cihaz}-${dil}-${tema}`);
+  const kopyalar = await Promise.all(
+    [en / 2, en, en * 2].map((width) => getImage({ src: g, format: "webp", quality: 78, width })),
+  );
+  return {
+    tema,
+    src: kopyalar[1]?.src,
+    srcset: kopyalar.map((k, i) => `${k.src} ${[en / 2, en, en * 2][i]}w`).join(", "),
+  };
+}
+
+const cihazlar = await Promise.all(
+  CIHAZLAR.map(async (c) => ({
+    ...c,
+    resimler: [await resim(c.ad, "acik", c.en), await resim(c.ad, "koyu", c.en)],
+  })),
+);
+const sira = ["ekran", "tablet", "telefon"] as const;
+---
+<figure class="cihazlar" data-cihazlar data-dil={dil} aria-label={t.ad}>
+  <div class="cihazlar__alan">
+    {cihazlar.map(({ ad, en, boy, yer, resimler }) => (
+      <div class={`cihaz cihaz--${ad}`} data-cihaz={ad} data-yer={yer} data-en={en} data-boy={boy}>
+        <div class="cihaz__cam">
+          {resimler.map((r) => (
+            <img
+              class={`cihaz__resim cihaz__resim--${r.tema}`}
+              src={r.src}
+              srcset={r.srcset}
+              sizes={`${en}px`}
+              width={en}
+              height={boy}
+              alt={ad === "ekran" && r.tema === "acik" ? t.resim : ""}
+              loading={oncelikli && r.tema === "acik" ? "eager" : "lazy"}
+              decoding="async"
+            />
+          ))}
+          <button type="button" class="cihaz__perde" data-cihaz-ac aria-label={`${t.dene}: ${t.adlar[ad]}`} hidden>
+            <span class="cihaz__davet" data-soz={t.dene} data-bekle={t.aciliyor} data-olmadi={t.olmadi}>{t.dene}</span>
+          </button>
+        </div>
+      </div>
+    ))}
+  </div>
+  <figcaption class="cihazlar__alt">
+    <ul class="cihazlar__secici" aria-label={t.secici} hidden>
+      {sira.map((ad) => (
+        <li><button type="button" data-cihaz-sec={ad} aria-pressed={ad === "ekran" ? "true" : "false"}>{t.adlar[ad]}</button></li>
+      ))}
+    </ul>
+    <p>{t.not}</p>
+  </figcaption>
+</figure>
+
+<script>
+  import { cihazlariKur } from "../../cihaz/cihazlar";
+
+  for (const kap of document.querySelectorAll<HTMLElement>("[data-cihazlar]")) cihazlariKur(kap);
+</script>

@@ -47,14 +47,14 @@ Tür: üç dilli marka ve ürün sitesi, Türkçe rehber (ADR 0011, 0017, 0018) 
 
 ## Adım 3: Modüller ve temiz mimari
 
-Yön: `worker/index.ts → worker/yonlendirici.ts → worker/iletisim → worker/core/`; `src/demo` kenarı → `src/demo/cekirdek` (saf, ADR 0009); `src/` (site) ile `worker/` birbirini import etmez; tek bağ derleme çıktısı `dist/`.
+Yön: `worker/index.ts → worker/yonlendirici.ts → worker/iletisim → worker/core/`; `src/` (site) ile `worker/` birbirini import etmez; tek bağ derleme çıktısı `dist/`.
 
 | Modül          | Sorumluluk (tek cümle)                                           | Bağımlı olduğu modüller |
 | -------------- | ---------------------------------------------------------------- | ----------------------- |
 | `src/`         | Sayfalar, bileşenler, içerik; derlemede statik HTML üretir        | Yok (worker'a bağımsız) |
 | `src/sayfalar/` | Marka sayfaları (ana sayfa dışında); adresleri yol tablosundan (`src/lib/adres.ts`, ADR 0017) | `src/` |
 | `src/urun/`    | Ürün sayfaları ve bunları bayrağa göre ekleyen Astro bütünleşmesi (ADR 0011) | `src/` |
-| `src/demo/cekirdek/` | Canlı örneğin kuralları; DOM yok                              | Yok                     |
+| `src/cihaz/`   | Cihaz sahnesi: canlı uygulamanın çerçevesi ve adresi (ADR 0020)  | Yok                     |
 | `worker/index.ts` | İstekleri yönlendirir, statik varlıkları sunar, G/Ç bağlar    | `worker/core`           |
 | `worker/core/` | Saf kurallar (yanıt, doğrulama, hız sınırı kararı); G/Ç ve framework yok | Yok              |
 

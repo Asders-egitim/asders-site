@@ -7,18 +7,24 @@ const bos = { marka: [], urun: [], blog: [], urunDilleri: ["tr"] as const };
 describe("haritaGirdileri", () => {
   it("noindex sayfalar (kunye, gizlilik, tarz) haritaya girmez", () => {
     const yollar = haritaGirdileri({ ...bos, marka }).map((g) => g.yol);
-    expect(yollar).toEqual(["", "iletisim/"]);
+    expect(yollar).toEqual(["", "cizelge/", "iletisim/"]);
     expect(NOINDEX_SAYFALAR).toEqual(["kunye/", "gizlilik/", "tarz/"]);
   });
 
   it("alt klasördeki ürün sayfaları kendi yoluyla girer; ana sayfa ile karışmaz", () => {
     const urun = [
-      { yol: "cizelge/", dosya: "src/urun/sayfalar/cizelge/index.astro" },
+      { yol: "cizelge/lisans/", dosya: "src/urun/sayfalar/cizelge/lisans.astro" },
       { yol: "rehber/", dosya: "r.astro", kaynaklar: ["src/content/blog"] },
     ];
     const girdiler = haritaGirdileri({ ...bos, marka, urun });
-    expect(girdiler.map((g) => g.diller.length)).toEqual([3, 1, 3, 1]);
-    expect(girdiler.map((g) => g.yol)).toEqual(["", "cizelge/", "iletisim/", "rehber/"]);
+    expect(girdiler.map((g) => g.diller.length)).toEqual([3, 3, 1, 3, 1]);
+    expect(girdiler.map((g) => g.yol)).toEqual([
+      "",
+      "cizelge/",
+      "cizelge/lisans/",
+      "iletisim/",
+      "rehber/",
+    ]);
     expect(girdiler.at(-1)?.gitYollari).toEqual([
       "r.astro",
       "src/i18n/{dil}/cizelge",
@@ -42,12 +48,13 @@ describe("haritaGirdileri", () => {
 
 describe("lastmod kaynakları", () => {
   it("her sayfa kendi sözlerine bakar: birinin değişmesi öbürünün tarihini oynatmaz", () => {
-    const [ana, iletisim] = haritaGirdileri({ ...bos, marka });
+    const [ana, cizelge, iletisim] = haritaGirdileri({ ...bos, marka });
     expect(ana?.gitYollari).toEqual([
       "src/pages/[dil]/index.astro",
       "src/i18n/{dil}/ana.ts",
       "src/components/ana",
     ]);
+    expect(cizelge?.gitYollari).toContain("src/i18n/{dil}/cizelge/ana.ts");
     expect(iletisim?.gitYollari).toEqual([
       "src/sayfalar/iletisim.astro",
       "src/i18n/{dil}/iletisim.ts",
@@ -84,7 +91,7 @@ describe("urlKayitlari ve sitemapXml", () => {
     expect(xml).toContain("<lastmod>2026-01-01</lastmod>");
     expect(xml).not.toContain("kunye");
     expect(xml).not.toContain("gizlilik");
-    expect(xml.match(/<url>/g)).toHaveLength(6);
+    expect(xml.match(/<url>/g)).toHaveLength(9);
   });
 
   it("özel karakterler XML'de kaçışlanır", () => {

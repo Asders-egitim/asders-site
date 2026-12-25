@@ -4,6 +4,7 @@ import { yerlesimTestleri } from "../yerlesim";
 
 yerlesimTestleri([
   "/tr/",
+  "/tr/cizelge/",
   "/tr/iletisim/",
   "/tr/gizlilik/",
   "/tr/kunye/",

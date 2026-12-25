@@ -1,189 +1,205 @@
-// Ürün şeridi (ADR 0019): üç tam slayt, üç adlı düğme ve iki ok; ziyaretçi kaydırır. Sahnede yapılan hiçbir iş (ders
-// sürüklemek, ızgaranın üstünden parmak, düğmelerde yan oklar) şeridi oynatmaz. Öbür slayt kenardan görünmez.
+// Ürün şeridi (ADR 0020): kendiliğinden kayar, sondan başa döner; fare üstündeyken, klavye odağındayken, ekranda
+// değilken ve "durdur"a basılınca bekler; azaltılmış harekette kaymaz. Görünmeyen slayta klavye girmez.
 import { expect, type Page, test } from "@playwright/test";
-import { ac, axe, goz, koyuSec, orta, SALI, sahne, sahneyiAc } from "../sahne-yollari";
+import { ac, axe, cihaz, gosterimiKoy, koyuSec, serit } from "../gosterim";
 
-const yol = (page: Page) => page.locator("#urunler-yol");
-const kayma = (page: Page) => yol(page).evaluate((e) => e.scrollLeft);
-const dugme = (page: Page, ad: string) =>
-  page.locator("#urunler").getByRole("button", { name: ad, exact: true });
+const ad = (page: Page, n: number) => page.locator(`[data-serit-git="${n}"]`);
+const etkin = (page: Page) =>
+  page
+    .locator("[data-serit-git]")
+    .evaluateAll((d) => d.findIndex((x) => x.getAttribute("aria-current") === "true"));
+const kayar = (page: Page) => serit(page).evaluate((s) => s.hasAttribute("data-kayar"));
+/** Çizginin dolmasını beklemeden sona getirir: süre 7 saniyeden uzundur, davranış aynıdır. */
+const cizgiyiDoldur = (page: Page) =>
+  page.evaluate(() => {
+    for (const a of document.getAnimations()) {
+      const oge = (a.effect as KeyframeEffect | null)?.target;
+      if (oge?.matches("[data-serit-git]") && a.playState === "running") a.finish();
+    }
+  });
+/** Slaytların pencerede görünen eni (px). */
+const gorunen = (page: Page) =>
+  page.locator("[data-serit-pencere]").evaluate((y) => {
+    const { left, right } = y.getBoundingClientRect();
+    return [...y.querySelectorAll(".slayt")].map((s) => {
+      const k = s.getBoundingClientRect();
+      return Math.round(Math.max(0, Math.min(k.right, right) - Math.max(k.left, left)));
+    });
+  });
+const seride = (page: Page) =>
+  serit(page).evaluate((s) => s.scrollIntoView({ block: "start", behavior: "instant" }));
 
-test.use({ reducedMotion: "reduce" });
+test.describe("hareketli", () => {
+  test.use({ viewport: { width: 1366, height: 900 } });
 
-const TAHTA = "Akıllı tahta";
-const SORU = "Soru atölyesi";
+  test("kendiliğinden kayar, üçüncüden sonra başa döner", async ({ page }) => {
+    await ac(page);
+    await seride(page);
+    await expect.poll(() => kayar(page)).toBe(true);
+    for (const sira of [1, 2, 0]) {
+      await cizgiyiDoldur(page);
+      await expect.poll(() => etkin(page)).toBe(sira);
+    }
+  });
 
-for (const [width, height] of [
-  [1366, 768],
-  [820, 1180],
-  [390, 844],
-  [320, 640],
-] as const) {
-  test(`${width}: düğme ürüne götürür ve döndürür; şeridin kendi okları da; öbür slayt görünmez`, async ({
+  test("fare üstündeyken durur, gidince sürer; klavye odağı da durdurur", async ({ page }) => {
+    await ac(page);
+    await seride(page);
+    await expect.poll(() => kayar(page)).toBe(true);
+    await serit(page).locator("h2").first().hover();
+    await expect.poll(() => kayar(page)).toBe(false);
+    const durum = await ad(page, 0).evaluate(
+      (d) => getComputedStyle(d, "::after").animationPlayState,
+    );
+    expect(durum).toBe("paused");
+    await page.mouse.move(2, 2);
+    await expect.poll(() => kayar(page)).toBe(true);
+    await page.keyboard.press("Tab");
+    await ad(page, 0).focus();
+    await expect.poll(() => kayar(page)).toBe(false);
+  });
+
+  test("durdur düğmesi: adı değişir, şerit fare gitse de bekler; yeniden basınca kayar", async ({
     page,
   }) => {
-    await page.setViewportSize({ width, height });
     await ac(page);
-    await expect(dugme(page, "Çizelge")).toHaveAttribute("aria-current", "true");
-    /** Slaytların görünen eni (px): yalnız biri görünür. */
-    const gorunen = () =>
-      yol(page).evaluate((y) => {
-        const { left, right } = y.getBoundingClientRect();
-        return [...y.children].map((s) => {
-          const k = s.getBoundingClientRect();
-          return Math.round(Math.max(0, Math.min(k.right, right) - Math.max(k.left, left)));
-        });
-      });
-    const en = await yol(page).evaluate((y) => Math.round(y.getBoundingClientRect().width));
-    await expect.poll(gorunen).toEqual([en, 0, 0]);
-    await dugme(page, SORU).click();
-    await expect(dugme(page, SORU)).toHaveAttribute("aria-current", "true");
-    await expect.poll(gorunen).toEqual([0, 0, en]);
-    await dugme(page, TAHTA).click();
-    await expect.poll(gorunen).toEqual([0, en, 0]);
-    const k = await page.getByRole("heading", { name: "Akıllı tahta uygulaması" }).boundingBox();
-    expect(k?.x ?? -1).toBeGreaterThanOrEqual(0);
-    expect((k?.x ?? 0) + (k?.width ?? width)).toBeLessThanOrEqual(width);
-    await yol(page).focus();
-    await page.keyboard.press("ArrowLeft");
-    await expect.poll(() => kayma(page)).toBe(0);
-    await page.keyboard.press("ArrowRight");
-    await expect.poll(() => kayma(page)).toBeGreaterThan(200);
-    await dugme(page, "Çizelge").click();
-    await expect.poll(() => kayma(page)).toBe(0);
+    await seride(page);
+    const dur = page.locator("[data-serit-dur]");
+    await expect(dur).toHaveAttribute("aria-label", "Kaymayı durdur");
+    await dur.click();
+    await expect(dur).toHaveAttribute("aria-label", "Kendiliğinden kaysın");
+    await page.mouse.move(2, 2);
+    expect(await kayar(page)).toBe(false);
+    await dur.click();
+    await page.mouse.move(2, 2);
+    await expect.poll(() => kayar(page)).toBe(true);
   });
-}
 
-for (const [width, height] of [
-  [1920, 1080],
-  [1366, 768],
-  [1280, 720],
-  [1024, 768],
-] as const) {
-  for (const dil of ["tr", "en", "de"]) {
-    test(`${dil} ${width}: oklar 48 px, yanındaki ürüne götürür, uçta kapanır; adlara binmez, odak kaybolmaz`, async ({
+  test("ekranda değilken bekler", async ({ page }) => {
+    await ac(page);
+    await seride(page);
+    await expect.poll(() => kayar(page)).toBe(true);
+    await page.evaluate(() => scrollTo({ top: 99_999, behavior: "instant" }));
+    await expect.poll(() => kayar(page)).toBe(false);
+  });
+
+  test("uygulama açılınca şerit bir daha kendiliğinden kaymaz", async ({ page }) => {
+    await gosterimiKoy(page);
+    await ac(page);
+    await seride(page);
+    await cihaz(page, "ekran").locator("[data-cihaz-ac]").click();
+    await expect(cihaz(page, "ekran")).toHaveAttribute("data-canli", "");
+    await page.mouse.move(2, 2);
+    await expect(serit(page)).toHaveAttribute("data-durdu", "");
+    expect(await kayar(page)).toBe(false);
+  });
+});
+
+test.describe("azaltılmış hareket", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("çizgi dolmaz, durdur düğmesi gerekmez", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await ac(page);
+    await seride(page);
+    const canlandirma = await ad(page, 0).evaluate(
+      (d) => getComputedStyle(d, "::after").animationName,
+    );
+    expect(canlandirma).toBe("none");
+    await expect(page.locator("[data-serit-dur]")).toBeHidden();
+  });
+
+  for (const [width, height] of [
+    [1366, 768],
+    [820, 1180],
+    [390, 844],
+    [320, 640],
+  ] as const) {
+    test(`${width}: ad ürüne götürür, oklar iki uçta da döner; tek slayt görünür`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height });
-      await ac(page, `/${dil}/`);
-      const [onceki, sonraki] = [
-        page.locator('[data-serit-ok="-1"]'),
-        page.locator('[data-serit-ok="1"]'),
-      ];
-      await expect(onceki).toHaveAttribute("aria-disabled", "true");
-      const k = await sonraki.boundingBox();
-      expect([k?.width, k?.height]).toEqual([48, 48]);
-      const adlar = await page.locator(".as-serit__secici").boundingBox();
-      const o = await onceki.boundingBox();
-      expect(o?.x ?? 0).toBeGreaterThan((adlar?.x ?? 0) + (adlar?.width ?? 0));
-      await sonraki.focus();
-      for (const n of [1, 2]) {
-        await page.keyboard.press("Enter");
-        await expect(page.locator(`[data-serit-git="${n}"]`)).toHaveAttribute(
-          "aria-current",
-          "true",
-        );
-      }
-      await expect(sonraki).toBeFocused();
-      await expect(sonraki).toHaveAttribute("aria-disabled", "true");
-      for (let n = 0; n < 2; n++) await onceki.click();
-      await expect.poll(() => kayma(page)).toBe(0);
+      await ac(page);
+      const tek = async (n: number) => {
+        await expect.poll(() => etkin(page)).toBe(n);
+        await expect.poll(async () => (await gorunen(page)).filter((g) => g > 1).length).toBe(1);
+        expect((await gorunen(page))[n]).toBeGreaterThan(width * 0.75);
+        const kapali = await page
+          .locator(".slayt")
+          .evaluateAll((s) => s.map((x) => (x as HTMLElement).inert));
+        expect(kapali).toEqual([0, 1, 2].map((i) => i !== n));
+      };
+      await tek(0);
+      await ad(page, 2).click();
+      await tek(2);
+      await page.locator('[data-serit-ok="1"]').click();
+      await tek(0);
+      await page.locator('[data-serit-ok="-1"]').click();
+      await tek(2);
+      await ad(page, 1).click();
+      await tek(1);
     });
   }
-}
 
-test("hazırlanan ürünün çizimi kesilmez ve ekran okuyucuya kapalıdır", async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 768 });
-  await ac(page);
-  for (const ad of [TAHTA, SORU]) await expect(dugme(page, ad)).toBeVisible();
-  const alan = page.locator(".hazirlanan");
-  await expect(alan).toHaveCount(2);
-  for (const a of await alan.all()) {
-    const [dis, ic] = [await a.boundingBox(), await a.locator("svg").boundingBox()];
-    expect((ic?.y ?? 0) + (ic?.height ?? 0)).toBeLessThanOrEqual(
-      (dis?.y ?? 0) + (dis?.height ?? 0),
-    );
-    expect(ic?.height ?? 0).toBeGreaterThanOrEqual(200);
-    await expect(a.locator("svg")).toHaveAttribute("aria-hidden", "true");
-  }
-});
-
-test("ilk karttaki her düğmede ve ızgarada yan oklar şeridi oynatmaz", async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await ac(page);
-  const ogeler = page.locator("#urunler-1").locator('button:visible, a:visible, td[tabindex="0"]');
-  const adet = await ogeler.count();
-  expect(adet).toBeGreaterThanOrEqual(8);
-  for (let i = 0; i < adet; i++) {
-    await ogeler.nth(i).focus();
-    for (const tus of ["ArrowRight", "ArrowRight", "ArrowLeft"]) {
-      await page.keyboard.press(tus);
-      expect(await kayma(page), `${i}. öge, ${tus}`).toBe(0);
+  for (const tema of ["açık", "koyu"]) {
+    for (const width of [1366, 390]) {
+      test(`axe ${width}, ${tema}: üç ürün de`, async ({ page }) => {
+        if (tema === "koyu") await koyuSec(page);
+        await page.setViewportSize({ width, height: 844 });
+        await ac(page);
+        for (const n of [0, 1, 2]) {
+          await ad(page, n).click();
+          await expect.poll(() => etkin(page)).toBe(n);
+          await axe(page, `${n}. ürün`);
+        }
+      });
     }
   }
+
+  test("hazırlanan ürünler: soru şıkkı seçilir; yalnız ad ve durum yazar", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await ac(page);
+    await ad(page, 2).click();
+    const slayt = page.locator(".slayt").nth(2);
+    await expect(slayt.locator("h2")).toHaveText("Soru üretim atölyesi");
+    await expect(slayt).toContainText("Hazırlanıyor");
+    await expect(slayt.locator("a")).toHaveCount(0);
+  });
 });
 
-test("dersi kenara sürüklemek şeridi oynatmaz", async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await sahneyiAc(page);
-  const a = await orta(goz(page, "A", SALI, 0));
-  await page.mouse.move(a.x, a.y);
-  await page.mouse.down();
-  for (const x of [600, 1000, 1290, 1364]) {
-    await page.mouse.move(x, a.y, { steps: 6 });
-    expect(await kayma(page)).toBe(0);
-  }
-  await page.mouse.up();
-  await expect(sahne(page)).not.toHaveAttribute("data-tutuyor");
-});
-
-test.describe("dokunma", () => {
+test.describe("parmakla", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-  test("ızgaranın üstünden yana kaydırmak şeridi oynatmaz, boş yerinden kaydırmak oynatır", async ({
+  test("kaydırınca sıradaki ürün gelir ve şerit kendiliğinden kaymayı bırakır", async ({
     page,
   }) => {
-    await sahneyiAc(page);
+    await ac(page);
+    const h2 = page.locator(".slayt h2").first();
+    await h2.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+    const y = ((await h2.boundingBox())?.y ?? 0) + 10;
     const oturum = await page.context().newCDPSession(page);
-    /** Parmağı sağdan sola gezdirir. */
-    const kaydir = async (y: number) => {
-      const dokun = (type: "touchStart" | "touchMove" | "touchEnd", x?: number) =>
-        oturum.send("Input.dispatchTouchEvent", {
-          type,
-          touchPoints: x === undefined ? [] : [{ x, y }],
-        });
-      await dokun("touchStart", 320);
-      for (let x = 310; x >= 60; x -= 10) await dokun("touchMove", x);
-      await dokun("touchEnd");
-    };
-    await kaydir((await orta(goz(page, "A", SALI, 5))).y);
-    expect(await kayma(page)).toBe(0);
-    await page.locator("#urunler-1 h2").scrollIntoViewIfNeeded();
-    await kaydir((await orta(page.locator("#urunler-1 h2"))).y);
-    await expect.poll(() => kayma(page)).toBeGreaterThan(100);
+    const dokun = (type: "touchStart" | "touchMove" | "touchEnd", x?: number) =>
+      oturum.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: x === undefined ? [] : [{ x, y }],
+      });
+    await dokun("touchStart", 330);
+    for (let x = 320; x >= 60; x -= 10) await dokun("touchMove", x);
+    await dokun("touchEnd");
+    await expect.poll(() => etkin(page)).toBe(1);
+    await expect(serit(page)).toHaveAttribute("data-durdu", "");
   });
 });
 
 test.describe("betik kapalı", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("düğmeler gizli, ürünün adı slaytta yazar, öbür ürünler sayfadadır", async ({ page }) => {
+  test("düğmeler gizli; öbür ürünler sayfadadır, uygulamanın görüntüsü durur", async ({ page }) => {
     await page.goto("/tr/");
-    await expect(page.locator(".as-serit__secici")).toBeHidden();
-    for (const ok of await page.locator("[data-serit-ok]").all()) await expect(ok).toBeHidden();
-    await expect(page.locator("#urunler-1 h2")).toContainText("Çizelge");
+    await expect(page.locator("[data-serit-dugmeler]")).toBeHidden();
+    await expect(page.locator(".slayt h2").first()).toContainText("Çizelge");
     await expect(page.getByRole("heading", { name: "Soru üretim atölyesi" })).toBeVisible();
+    await expect(page.locator("[data-cihaz-ac]").first()).toBeHidden();
+    await expect(page.locator(".cihaz--ekran img").first()).toBeVisible();
   });
 });
-
-for (const tema of ["açık", "koyu"]) {
-  for (const width of [1366, 390]) {
-    test(`axe ${width}, ${tema}: ikinci ürün önde`, async ({ page }) => {
-      if (tema === "koyu") await koyuSec(page);
-      await page.setViewportSize({ width, height: 844 });
-      await ac(page);
-      await dugme(page, TAHTA).click();
-      await axe(page, TAHTA);
-    });
-  }
-}

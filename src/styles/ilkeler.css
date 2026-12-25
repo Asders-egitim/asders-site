@@ -1,0 +1,267 @@
+/* Nelere dikkat ediyoruz (components/ana/Ilkeler.astro): üç kart, her birinde denenen küçük bir örnek. */
+.ilkeler h2 {
+  margin-block-end: 2.5rem;
+  text-align: center;
+}
+
+.ilkeler ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ilke {
+  max-width: none;
+  margin: 0;
+}
+
+.ilke h3 {
+  margin: 1.5rem 0 0.375rem;
+  font-family: var(--as-yazi-anlati);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ilke > p {
+  max-width: 26rem;
+  margin: 0;
+  color: var(--as-soluk);
+  line-height: 1.5;
+}
+
+@media (min-width: 64rem) {
+  .ilkeler ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tablette örnek solda, sözü sağında. */
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .ilke {
+    display: grid;
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+
+  .ilke__ornek {
+    grid-row: 1 / 5;
+  }
+
+  .ilke h3 {
+    grid-area: 2 / 2;
+    margin-block-start: 0;
+  }
+
+  .ilke > p {
+    grid-area: 3 / 2;
+  }
+}
+
+.ilke__ornek {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  min-height: 19rem;
+  padding: 1.5rem;
+  border-radius: 1.75rem;
+  background: linear-gradient(160deg, var(--yuz-civit-ust), var(--yuz-cagri));
+  color: var(--yuz-acik);
+  text-align: center;
+}
+
+.ilke__ornek button {
+  min-height: 3rem;
+  padding: 0.5rem 1.375rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--yuz-acik);
+  color: var(--yuz-cagri);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ilke__ornek button[hidden] {
+  display: none;
+}
+
+.ilke__ornek button:focus-visible {
+  outline: 3px solid var(--as-vurgu);
+  outline-offset: 3px;
+}
+
+.ilke--kolay button:focus-visible {
+  outline-color: var(--yuz-acik);
+}
+
+/* ------------------------------------------------ 1: dolan hafta */
+.ilke__hafta {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  width: min(100%, 20rem);
+}
+
+.ilke__hafta i {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: var(--yuz-bos);
+}
+
+.ilke__hafta i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--renk);
+}
+
+[data-dizilir="bos"] .ilke__hafta i::before {
+  opacity: 0;
+}
+
+/* ------------------------------------------------ 2: nedenini yazan satır */
+.ilke--neden .ilke__ornek {
+  background: var(--yuz-kayisi);
+  color: var(--yuz-murekkep);
+}
+
+.ilke--neden b {
+  max-width: 14rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.ilke__yerler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.ilke__ornek .ilke__yerler button {
+  padding-inline: 1rem;
+  border-radius: 1rem;
+  color: var(--yuz-murekkep);
+}
+
+.ilke__ornek .ilke__yerler [aria-pressed="true"] {
+  background: var(--yuz-pdf);
+  color: var(--yuz-acik);
+}
+
+.ilke__ornek .ilke__yerler [aria-pressed="true"][data-olur="true"] {
+  background: var(--yuz-tahta);
+}
+
+.ilke__sonuc {
+  display: grid;
+  place-items: center;
+  min-height: 3.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ------------------------------------------------ 3: bilgisayarda kalan dosyalar */
+.ilke--bilgi .ilke__ornek {
+  background: var(--yuz-nane);
+}
+
+.ilke--bilgi svg {
+  width: min(100%, 17rem);
+  overflow: hidden;
+}
+
+.ilke__govde {
+  fill: var(--yuz-murekkep);
+}
+
+.ilke__cam {
+  fill: var(--yuz-acik);
+}
+
+.ilke__kagit {
+  fill: var(--yuz-gok);
+  stroke: var(--yuz-murekkep);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ilke__dosya[data-sira="2"] .ilke__kagit {
+  fill: var(--yuz-seftali);
+}
+
+.ilke__dosya[data-sira="3"] .ilke__kagit {
+  fill: var(--yuz-kayisi);
+}
+
+.ilke__cizgi {
+  fill: none;
+  stroke: var(--yuz-murekkep);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-dizilir="dolu"] .ilke__hafta i::before {
+    animation: kutu-dolsun 380ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  .ilke__hafta i:nth-child(3n + 1)::before {
+    animation-delay: 60ms;
+  }
+
+  .ilke__hafta i:nth-child(4n + 2)::before {
+    animation-delay: 220ms;
+  }
+
+  .ilke__hafta i:nth-child(5n + 3)::before {
+    animation-delay: 380ms;
+  }
+
+  .ilke__hafta i:nth-child(7n + 4)::before {
+    animation-delay: 540ms;
+  }
+
+  .ilke__sonuc[data-olur] {
+    animation: soz-gelsin 260ms ease-out;
+  }
+
+  .ilke--bilgi:hover .ilke__dosya {
+    animation: zipla 620ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .ilke--bilgi:hover .ilke__dosya[data-sira="2"] {
+    animation-delay: 90ms;
+  }
+
+  .ilke--bilgi:hover .ilke__dosya[data-sira="3"] {
+    animation-delay: 180ms;
+  }
+}
+
+@keyframes kutu-dolsun {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes soz-gelsin {
+  from {
+    opacity: 0;
+    translate: 0 0.375rem;
+  }
+}
+
+@keyframes zipla {
+  40% {
+    translate: 0 -16px;
+  }
+}

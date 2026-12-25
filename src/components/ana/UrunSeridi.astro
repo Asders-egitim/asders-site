@@ -1,13 +1,12 @@
 ---
-// Ürünler, ziyaretçinin yana kaydırdığı şeritte (ADR 0019): her ürün bir tam slayt. İlki ASDers Çizelge ve canlı sahnesi,
-// öbür ikisi hazırlanan yazılımlar. Eylem tektir: ürün açıkken ürüne, kapalıyken açılış haberi istemeye.
-import Serit from "@asders/tarz/astro/Serit.astro";
+// Ürünler kendiliğinden kayan şeritte (ADR 0020): ASDers Çizelge gerçek hâliyle, yanında hazırlanan iki yazılım. Fare
+// üstündeyken durur, sondan başa döner, görünen bir düğmeyle durdurulur; azaltılmış harekette kendiliğinden kaymaz.
+// Kaydırma Embla'nındır (THIRD-PARTY.md), betiği serit.ts'tedir. Betik yoksa şerit elle kaydırılır.
 import { ceviri } from "../../i18n";
 import { adres } from "../../lib/adres";
 import { cizelge, type Dil, urunAcik } from "../../lib/site";
-import Sahne from "../sahne/Sahne.astro";
+import Cihazlar from "../cihaz/Cihazlar.astro";
 import Hazirlanan from "./Hazirlanan.astro";
-import Oklar from "./Oklar.astro";
 import "../../styles/serit.css";
 import "../../styles/hazirlanan.css";
 
@@ -18,28 +17,55 @@ interface Props {
 const { dil } = Astro.props;
 const t = ceviri(dil).ana.urunler;
 const [tahta = "", soru = ""] = t.hazirlanan;
-const acik = urunAcik(dil);
-const eylem = acik
-  ? { ad: t.dugmeTani, href: adres(dil, "cizelge/") }
-  : { ad: t.dugmeHaber, href: adres(dil, "iletisim/?konu=haber") };
+const adlar = [cizelge.kisaAd, ...t.kisa];
+const OK = { onceki: ["m12 19-7-7 7-7", "M19 12H5"], sonraki: ["M5 12h14", "m12 5 7 7-7 7"] };
+const simge = { viewBox: "0 0 24 24", width: 24, height: 24, fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" } as const;
 ---
-<div class="as-sayfa urun-seridi">
-  <Serit ad={t.baslik} kimlik="urunler" slaytlar={[cizelge.kisaAd, ...t.kisa]} sozler={t.serit}>
-    <div class="urun-karti" slot="slayt-1">
-      <div class="sahne-kabi">
+<section class="as-sayfa serit" id="urunler" aria-roledescription={t.serit.karusel} aria-label={t.baslik} data-serit>
+  <div class="serit__ust" data-serit-dugmeler hidden>
+    <ul class="serit__secici" aria-label={t.serit.secici}>
+      {adlar.map((ad, i) => <li><button type="button" data-serit-git={i} aria-current={i === 0 ? "true" : "false"}>{ad}</button></li>)}
+    </ul>
+    <div class="serit__oklar">
+      <button type="button" data-serit-ok="-1" aria-label={t.serit.onceki}>
+        <svg aria-hidden="true" focusable="false" {...simge}>{OK.onceki.map((d) => <path d={d} />)}</svg>
+      </button>
+      <button type="button" data-serit-dur aria-label={t.serit.durdur} data-durdur={t.serit.durdur} data-baslat={t.serit.baslat}>
+        <svg aria-hidden="true" focusable="false" {...simge} class="dur"><path d="M9 6v12M15 6v12" /></svg>
+        <svg aria-hidden="true" focusable="false" {...simge} class="oynat"><path d="M8 5.5v13l10-6.5Z" /></svg>
+      </button>
+      <button type="button" data-serit-ok="1" aria-label={t.serit.sonraki}>
+        <svg aria-hidden="true" focusable="false" {...simge}>{OK.sonraki.map((d) => <path d={d} />)}</svg>
+      </button>
+    </div>
+  </div>
+  <div class="serit__pencere" data-serit-pencere>
+    <div class="serit__ray">
+      <section class="slayt slayt--urun" aria-roledescription={t.serit.slayt} aria-label={cizelge.ad}>
         <div class="urun-basi">
           <h2>{t.soz}</h2>
           <p>{t.metin}</p>
+          <div class="urun-eylem">
+            <a class="as-dugme as-dugme--buyuk" href={adres(dil, "cizelge/")}>{t.dugmeTani}</a>
+            {!urunAcik(dil) && <a class="as-dugme as-dugme--buyuk" href={adres(dil, "iletisim/?konu=haber")}>{t.dugmeHaber}</a>}
+          </div>
+          {!urunAcik(dil) && <p class="urun-durum">{t.kapali}</p>}
         </div>
-        <Sahne dil={dil} />
-        <div class="sahne-eylem">
-          {!acik && <p>{t.kapali}</p>}
-          <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href={eylem.href}>{eylem.ad}</a>
-        </div>
-      </div>
+        <div id="ornek"><Cihazlar dil={dil} /></div>
+      </section>
+      <section class="slayt" aria-roledescription={t.serit.slayt} aria-label={tahta}>
+        <Hazirlanan ad={tahta} durum={t.durum} tur="tahta" ipucu={t.cizin} />
+      </section>
+      <section class="slayt" aria-roledescription={t.serit.slayt} aria-label={soru}>
+        <Hazirlanan ad={soru} durum={t.durum} tur="soru" />
+      </section>
     </div>
-    <Hazirlanan ad={tahta} durum={t.durum} tur="tahta" slot="slayt-2" />
-    <Hazirlanan ad={soru} durum={t.durum} tur="soru" slot="slayt-3" />
-  </Serit>
-  <Oklar sonraki={t.oklar.sonraki} onceki={t.oklar.onceki} />
-</div>
+  </div>
+</section>
+
+<script>
+  import { seridiKur } from "./serit";
+
+  const serit = document.querySelector<HTMLElement>("[data-serit]");
+  if (serit) seridiKur(serit);
+</script>

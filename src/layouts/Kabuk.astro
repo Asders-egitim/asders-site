@@ -19,6 +19,7 @@ import "../styles/genel.css";
 import "../styles/izgara.css";
 import "../styles/alt-bilgi.css";
 import "../styles/yuz.css";
+import "../styles/hareket.css";
 
 interface Props extends SayfaOzellikleri {
   dil: Dil;
@@ -61,7 +62,7 @@ const fontlar = [baslikYolu, baslikEkYolu, sansYolu, sansTurkceYolu];
     <AltBilgi ad={t.altBilgi.etiket} telif={telif} sutunlar={altBilgiSutunlari(dil, urunAcik(dil))} baski={baski} diller={diller} dillerAdi={t.dilSecimi.alt}>
       <Fragment slot="imza">
         {t.altBilgi.imza}
-        {urun && <span class="imza-satiri">{urunSozleri(dil).eskiAd}</span>}
+        {urun && urunAcik(dil) && <span class="imza-satiri">{urunSozleri(dil).eskiAd}</span>}
       </Fragment>
     </AltBilgi>
   </body>

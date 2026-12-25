@@ -4,8 +4,6 @@ import type { Madde } from "../../tr/cizelge/madde";
 export const okulKapsami =
   "Schools can also use it if they do not need option subjects, split classes or a duty rota.";
 
-export const yapmazKisa = "Çizelge plans no option subjects, split classes or duty rotas.";
-
 export const uygunDegil: readonly Madde[] = [
   [
     "Split classes and option subjects",

@@ -5,7 +5,8 @@
 //   kapali  .wrangler/kapali ürün kapalı (ayar açıldıktan sonra testler için)
 //   prova   build/dist-prova ürün açık ve sürüm bilgisi dolu: tests/prova/surum.json (deneme verisi)
 import { execFileSync } from "node:child_process";
-import { join, resolve } from "node:path";
+import { readdirSync, readFileSync, rmSync } from "node:fs";
+import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const KOK = join(import.meta.dirname, "..");
@@ -35,6 +36,27 @@ const DEGISKENLER: Record<Hal, Record<string, string>> = {
  */
 const SIZAN = /^(CIZELGE_ACIK|PROVA_SURUM|VITEST.*|TEST|MODE|DEV|PROD|BASE_URL|NODE_ENV)$/;
 
+/** `_astro` altında olup hiçbir sayfanın, stilin ya da betiğin adını anmadığı dosyalar. */
+function sahipsizler(klasor: string): string[] {
+  const hepsi = readdirSync(klasor, { recursive: true, encoding: "utf8" });
+  const metinler = hepsi
+    .filter((ad) => /\.(html|xml|css|js|json|webmanifest)$/.test(ad))
+    .map((ad) => readFileSync(join(klasor, ad), "utf8"));
+  return hepsi
+    .filter((ad) => /^_astro[\\/].*\.\w+$/.test(ad))
+    .filter((ad) => !metinler.some((m) => m.includes(basename(ad))));
+}
+
+/**
+ * Astro, içe aktarılan her görüntüyü ve bileşen betiğini kopyalar; kapalı üründe bir kısmı hiçbir sayfada geçmez
+ * (ADR 0020). Silinen betiğin andığı dosya da sahipsiz kalabilir: hiçbiri kalmayana kadar sürer.
+ */
+function sahipsizleriSil(klasor: string): void {
+  for (let kalan = sahipsizler(klasor); kalan.length > 0; kalan = sahipsizler(klasor)) {
+    for (const ad of kalan) rmSync(join(klasor, ad));
+  }
+}
+
 export function derle(hal: Hal, cikti: "inherit" | "pipe" = "inherit"): void {
   const temiz = Object.fromEntries(Object.entries(process.env).filter(([ad]) => !SIZAN.test(ad)));
   execFileSync(
@@ -42,6 +64,7 @@ export function derle(hal: Hal, cikti: "inherit" | "pipe" = "inherit"): void {
     [join(KOK, "node_modules/astro/bin/astro.mjs"), "build", "--outDir", KLASORLER[hal]],
     { cwd: KOK, env: { ...temiz, ...DEGISKENLER[hal] }, stdio: cikti },
   );
+  sahipsizleriSil(KLASORLER[hal]);
 }
 
 if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

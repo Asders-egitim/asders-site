@@ -153,7 +153,7 @@ describe("ürün kapalıyken ürün adresleri", () => {
     );
 
   it("404 yerine geçici olarak ana sayfadaki Ürünler bölümüne gider", async () => {
-    for (const yol of ["/tr/cizelge/", "/tr/cizelge/lisans/", "/tr/rehber/bir-yazi/"]) {
+    for (const yol of ["/tr/cizelge/yardim/", "/tr/cizelge/lisans/", "/tr/rehber/bir-yazi/"]) {
       const y = await iste(yol, []);
       expect(y.status, yol).toBe(302);
       expect(y.headers.get("location")).toBe("/tr/#urunler");
@@ -164,7 +164,7 @@ describe("ürün kapalıyken ürün adresleri", () => {
     for (const [yol, hedef] of [
       ["/en/cizelge/features/", "/en/#urunler"],
       ["/de/rehber/", "/de/#urunler"],
-      ["/fr/cizelge/", "/tr/#urunler"],
+      ["/fr/cizelge/x/", "/tr/#urunler"],
     ] as const) {
       const y = await iste(yol, yol.startsWith("/fr") ? [] : ["tr"]);
       expect(y.status, yol).toBe(302);
@@ -172,8 +172,9 @@ describe("ürün kapalıyken ürün adresleri", () => {
     }
   });
 
-  it("açıkken adres statik varlıklara gider; başka adresler iki hâlde de öyle", async () => {
-    expect((await iste("/tr/cizelge/", ["tr"])).status).toBe(404);
+  it("açıkken adres statik varlıklara gider; tanıtım sayfası ve başka adresler iki hâlde de öyle", async () => {
+    expect((await iste("/tr/cizelge/lisans/", ["tr"])).status).toBe(404);
+    expect((await iste("/tr/cizelge/", [])).status).toBe(404);
     expect((await iste("/tr/yok/", [])).status).toBe(404);
   });
 });

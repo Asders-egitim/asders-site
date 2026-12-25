@@ -1,4 +1,4 @@
-// Ara dönem (ürün sayfaları kapalı, bugünkü canlı hâl): sahnenin altında durum, ürüne hiçbir bağlantı yok, ürün ve
+// Ara dönem (ürün sayfaları kapalı, bugünkü canlı hâl): üründen yalnız tanıtım sayfası var (ADR 0020), alt sayfaları ve
 // rehber adresleri ana sayfadaki Ürünler bölümüne geçici yönlenir, lisans isteği kabul edilmez.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
@@ -8,22 +8,30 @@ test.beforeEach(async ({ page }) => {
 });
 
 const urunBaglari = (page: Page) =>
-  page.locator('a[href*="/tr/cizelge"], a[href*="/tr/rehber"], a[href*="cizelge.asders.net"]');
-const SAYFALAR = ["/tr/", "/tr/iletisim/", "/tr/gizlilik/", "/tr/kunye/", "/tr/yok/"];
+  page.locator(
+    'a[href*="/tr/cizelge/"]:not([href$="/tr/cizelge/"]), a[href*="/tr/rehber"], a[href*="cizelge.asders.net"]',
+  );
+const SAYFALAR = [
+  "/tr/",
+  "/tr/cizelge/",
+  "/tr/iletisim/",
+  "/tr/gizlilik/",
+  "/tr/kunye/",
+  "/tr/yok/",
+];
 
 async function axe(page: Page): Promise<void> {
   const sonuc = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
   expect(sonuc.violations.map((v) => v.id)).toEqual([]);
 }
 
-test("ürünün durumu bir kez yazar; hiçbir sayfada ürün bağlantısı yok", async ({ page }) => {
+test("ürünün durumu bir kez yazar; hiçbir sayfada ürünün alt sayfasına bağlantı yok", async ({
+  page,
+}) => {
   await page.goto("/tr/", { waitUntil: "domcontentloaded" });
   const ana = page.locator("main");
   expect((await ana.textContent())?.match(/henüz yayında değil/gi)).toHaveLength(1);
-  await expect(page.locator(".sahne-alt > p")).toHaveText("Bir derse basın.", {
-    useInnerText: true,
-  });
-  await expect(page.locator(".sahne-eylem > p")).toHaveText("Henüz yayında değil.");
+  await expect(page.locator(".urun-durum")).toHaveText("Henüz yayında değil.");
   await expect(ana).not.toContainText(/\d\.\d|indir/i);
   const urunler = page.locator("#urunler");
   await expect(urunler.locator("h2")).toHaveText([
@@ -32,11 +40,14 @@ test("ürünün durumu bir kez yazar; hiçbir sayfada ürün bağlantısı yok",
     "Soru üretim atölyesi",
   ]);
   await expect(urunler.getByText("Hazırlanıyor")).toHaveCount(2);
-  await expect(urunler.locator("a")).toHaveCount(1);
-  // Alt bilgi her sayfada birdir; ürün sözü bağlantı değildir.
+  await expect(urunler.locator("a")).toHaveText(["Çizelge’yi keşfedin", "Açılınca haber verin"]);
+  // Alt bilgi her sayfada birdir; ürün sözü tanıtım sayfasına gider.
   const altBilgi = page.locator("body > footer");
   await expect(altBilgi).toContainText("ASDers Çizelge: haftalık ders programı");
-  await expect(altBilgi.getByRole("link", { name: /Çizelge/ })).toHaveCount(0);
+  await expect(altBilgi.getByRole("link", { name: /Çizelge/ })).toHaveAttribute(
+    "href",
+    "/tr/cizelge/",
+  );
   await expect(altBilgi).not.toContainText("Rehber");
   await axe(page);
   for (const adres of SAYFALAR) {
@@ -112,7 +123,7 @@ test("ürün ve rehber adresleri 404 yerine Ürünler bölümüne geçici gider"
   page,
   request,
 }) => {
-  for (const adres of ["/tr/cizelge/", "/tr/cizelge/lisans/", "/tr/rehber/"]) {
+  for (const adres of ["/tr/cizelge/yardim/", "/tr/cizelge/lisans/", "/tr/rehber/"]) {
     const yanit = await request.get(adres, { maxRedirects: 0 });
     expect(yanit.status(), adres).toBe(302);
     expect(yanit.headers().location).toBe("/tr/#urunler");
@@ -130,7 +141,7 @@ test("lisans isteği kabul edilmez: JSON 404, form Ürünler bölümüne döner"
   expect(form.headers().location).toBe("/tr/#urunler");
 });
 
-test("ana sayfa: ürünün tek eylemi Açılınca haber verin; altı bölüm, canlı sahne, görüntü yok", async ({
+test("ana sayfa: ürünün eylemleri Çizelge'yi keşfedin ve Açılınca haber verin; bölümler sırayla", async ({
   page,
 }) => {
   await page.goto("/tr/");
@@ -138,6 +149,7 @@ test("ana sayfa: ürünün tek eylemi Açılınca haber verin; altı bölüm, ca
   await expect(dugmeler).toHaveText([
     "Ürünleri görün",
     "Bize yazın",
+    "Çizelge’yi keşfedin",
     "Açılınca haber verin",
     "Açılınca haber verin",
     "Bize yazın",
@@ -145,10 +157,9 @@ test("ana sayfa: ürünün tek eylemi Açılınca haber verin; altı bölüm, ca
   for (const d of await dugmeler.filter({ hasText: "haber" }).all()) {
     await expect(d).toHaveAttribute("href", "/tr/iletisim/?konu=haber");
   }
-  await expect(page.locator("main img")).toHaveCount(0);
   await expect(page.locator("main h1")).toHaveText(/Okullar için\s+yazılım yapıyoruz\./);
   await expect(page.locator("main > section > .as-sayfa > h2, #biz h2, .sorular h2")).toHaveText([
-    "Üç adımda program",
+    "Nelere dikkat ediyoruz",
     "Biz kimiz",
     "Sık sorulanlar",
   ]);
@@ -165,4 +176,44 @@ test("ana sayfa: ürünün tek eylemi Açılınca haber verin; altı bölüm, ca
   await expect(soru.locator("p")).toBeHidden();
   await soru.locator("summary").click();
   await expect(soru.locator("p")).toBeVisible();
+});
+
+test("Çizelge sayfası ürün yayımlanmadan açıktır: bölümler, tek eylem, indirme ve deneme süresi yok", async ({
+  page,
+}) => {
+  await page.goto("/tr/cizelge/");
+  await expect(page.locator("h1")).toHaveText("Ders programınızı Çizelge dizer.");
+  await expect(page.locator(".urun-ilk__durum")).toHaveText("Henüz yayında değil.");
+  await expect(page.locator("main h2")).toHaveText([
+    "Üç adımda program",
+    "Nerede ayrılıyor?",
+    "Herkese kendi kâğıdı",
+    "Dahası da var",
+    "Neyi yapmaz?",
+    "Sorular",
+    "Çizelge açılınca haber verelim.",
+  ]);
+  await expect(page.locator(".ayri h3")).toHaveCount(5);
+  await expect(page.locator("main a.as-dugme")).toHaveText([
+    "Açılınca haber verin",
+    "Nasıl çalışır?",
+    "Açılınca haber verin",
+    "Bize yazın",
+  ]);
+  await expect(page.locator("main")).not.toContainText(/7 gün|indir|lisans|\d\.\d/i);
+  await page.getByRole("link", { name: "Nasıl çalışır?" }).click();
+  await expect(page.getByRole("heading", { name: "Üç adımda program" })).toBeInViewport();
+  await axe(page);
+});
+
+test("ana sayfadaki ilkeler dokununca yanıt verir", async ({ page }) => {
+  await page.goto("/tr/");
+  const diz = page.locator("[data-diz]");
+  await diz.click();
+  await expect(diz).toHaveText("Bir daha dizdir");
+  await expect(page.locator("[data-dizilir]")).toHaveAttribute("data-dizilir", "dolu");
+  await page.getByRole("button", { name: "Sal 3" }).click();
+  await expect(page.locator(".ilke__sonuc")).toHaveText("Ayşe Uçar salı günü gelmiyor.");
+  await page.getByRole("button", { name: "Cum 4" }).click();
+  await expect(page.locator(".ilke__sonuc")).toHaveText("Olur, buraya konabilir.");
 });

@@ -1,5 +1,5 @@
-// Kapalı hâlin sızıntı denetimi (ADR 0011): ürün sayfaları üretilmediği gibi ürün görselleri ve ürün
-// eklerinin betiği de derlemeye girmez. Açık hâl karşı örnektir: aynı denetim orada
+// Kapalı hâlin sızıntı denetimi (ADR 0011): ürünün yalnız tanıtım sayfası vardır (ADR 0020);
+// alt sayfaları, onların görselleri ve ürün eklerinin betiği derlemeye girmez. Açık hâl karşı örnektir: aynı denetim orada
 // bulduğu için kapalı hâlde boş dönmesi anlamlıdır.
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
@@ -29,10 +29,10 @@ function ekranKokenliler(klasor: string): string[] {
   });
 }
 
-/** Yalnız ürün sayfalarında ya da ürün eklerinde bulunan izler (süzme, konu alanları, ürün adresleri). Cihaz sahnesi
- * kapalı hâlde de ana sayfadadır (ADR 0014). */
+/** Yalnız ürün sayfalarında ya da ürün eklerinde bulunan izler (süzme, konu alanları, ürün adresleri). Tanıtım sayfası
+ * kapalı hâlde de vardır (ADR 0020). */
 const URUN_IZLERI =
-  /data-suz|data-gonder(?!iliyor)|takildim|iletisim-konu|cizelge\.asders\.net|\/(?:tr|en|de)\/(cizelge|rehber)/;
+  /data-suz|data-gonder(?!iliyor)|takildim|iletisim-konu|cizelge\.asders\.net|\/(?:tr|en|de)\/(cizelge\/[a-z]|rehber)/;
 
 const izTasiyanlar = (klasor: string): string[] =>
   metinDosyalari(klasor)
@@ -41,7 +41,7 @@ const izTasiyanlar = (klasor: string): string[] =>
 
 const urunSayfalari = (klasor: string): string[] =>
   tumDosyalar(klasor).filter((ad) =>
-    /^(?:tr|en|de)\/(cizelge|rehber)\/|^(?:tr|en|de)\/rss\.xml$/.test(ad),
+    /^(?:tr|en|de)\/(cizelge\/.+\/|rehber\/)|^(?:tr|en|de)\/rss\.xml$/.test(ad),
   );
 
 /** `_astro` altında olup hiçbir sayfa, stil ya da betiğin adını anmadığı dosyalar. */
@@ -55,12 +55,20 @@ function sahipsizler(klasor: string): string[] {
 const kapali = kapaliKlasor();
 
 describe("kapalı hâl sızdırmaz", () => {
-  it("ürün, rehber ve RSS sayfası yok", () => {
+  it("ürünün alt sayfası, rehber ve RSS yok; tanıtım sayfası üç dilde var", () => {
     expect(urunSayfalari(kapali)).toEqual([]);
+    for (const dil of ["tr", "en", "de"]) {
+      expect(tumDosyalar(kapali)).toContain(`${dil}/cizelge/index.html`);
+    }
   });
 
-  it("ekran görüntülerinden ve ürünün paylaşım görselinden gelen hiçbir dosya yok", () => {
-    expect(ekranKokenliler(kapali)).toEqual([]);
+  it("ekran görüntülerinden yalnız tanıtım sayfasınınkiler var", () => {
+    const tanitim = ["tr", "en", "de"]
+      .map((dil) => readFileSync(join(kapali, dil, "cizelge", "index.html"), "utf8"))
+      .join("");
+    const kokenli = ekranKokenliler(kapali);
+    expect(kokenli.length).toBeGreaterThan(0);
+    expect(kokenli.filter((ad) => !tanitim.includes(basename(ad)))).toEqual([]);
   });
 
   it("ürün eklerinin betiği, stili, ürün adresi ve izi yok", () => {
@@ -74,8 +82,8 @@ describe("kapalı hâl sızdırmaz", () => {
 
 describe("karşı örnek: açık hâlde denetim bunları bulur", () => {
   it("ürün sayfaları, ekran görüntüleri ve izler var", () => {
-    // Üç dilde altışar ürün sayfası; Türkçede ayrıca rehber ve RSS.
-    expect(urunSayfalari(ACIK_KLASOR).length).toBeGreaterThanOrEqual(3 * 6 + 5);
+    // Üç dilde beşer alt sayfa; Türkçede ayrıca rehber ve RSS.
+    expect(urunSayfalari(ACIK_KLASOR).length).toBeGreaterThanOrEqual(3 * 5 + 5);
     expect(ekranKokenliler(ACIK_KLASOR).length).toBeGreaterThan(40);
     for (const dil of ["tr", "en", "de"]) {
       expect(izTasiyanlar(ACIK_KLASOR)).toContain(`${dil}/cizelge/index.html`);

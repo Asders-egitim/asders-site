@@ -22,7 +22,7 @@
 
 .hazirlanan p {
   width: fit-content;
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.5rem;
   padding: 0.25rem 1rem;
   border-radius: 99px;
   background: var(--yuz-murekkep);
@@ -114,5 +114,71 @@
 
   .cizim {
     display: none;
+  }
+}
+
+/* ------------------------------------------------ etkileşim: tahta, şıklar */
+.hazirlanan .hazirlanan__ipucu {
+  display: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  background: none;
+  color: var(--yuz-murekkep);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hazirlanan .hazirlanan__ipucu {
+    display: block;
+  }
+
+  .cizim [data-cizilir] {
+    cursor: crosshair;
+  }
+}
+
+.cizim :is(.cizim__cizgi, .cizim__kalem, .cizim__ziyaretci) {
+  pointer-events: none;
+}
+
+.cizim .cizim__ziyaretci {
+  fill: none;
+  stroke: var(--as-kimlik-3);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cizim__siklar > g {
+  cursor: pointer;
+  pointer-events: bounding-box;
+}
+
+/* Tahtanın yazısı, slaytı ekrana gelince kendini çizer. */
+@media (prefers-reduced-motion: no-preference) {
+  .cizim__siklar circle {
+    transition: fill 200ms;
+  }
+
+  .cizim__cizgi path {
+    stroke-dasharray: 1.02;
+  }
+
+  .slayt:not([inert]) .cizim__cizgi path {
+    animation: ciziliyor 2.2s 300ms cubic-bezier(0.5, 0, 0.3, 1) backwards;
+  }
+
+  .slayt:not([inert]) .cizim__cizgi .cizim__vurgu {
+    animation-duration: 900ms;
+    animation-delay: 2.2s;
+  }
+}
+
+@keyframes ciziliyor {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+
+  to {
+    stroke-dashoffset: 0;
   }
 }
