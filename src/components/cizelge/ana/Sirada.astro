@@ -1,0 +1,35 @@
+---
+// Sırada ne var (ADR 0024): henüz olmayan, sırayla yapılacak işler. Tarih ve sürüm numarası yazılmaz.
+// Nöbet ürünle birlikte çıkar: dosyalar yayımlanınca (veri/surum.json) buradan kendiliğinden düşer.
+import { urunSozleri } from "../../../i18n";
+import type { Dil } from "../../../lib/site";
+import { yayinda } from "../../../veri/surum";
+import "../../../styles/cizelge/sirada.css";
+
+interface Props {
+  dil: Dil;
+}
+
+const { dil } = Astro.props;
+const { sirada } = urunSozleri(dil).ana;
+const liste: readonly { baslik: string; metin: string; rozet?: string }[] = yayinda()
+  ? sirada.liste
+  : [sirada.yayinla, ...sirada.liste];
+---
+<section class="as-bolum sirada">
+  <div class="as-sayfa">
+    <div class="sirada__bas">
+      <h2>{sirada.baslik}</h2>
+      <p>{sirada.metin}</p>
+    </div>
+    <ol>
+      {liste.map(({ baslik, metin, rozet }) => (
+        <li class="belir">
+          <h3>{baslik}</h3>
+          {rozet && <p class="sirada__rozet">{rozet}</p>}
+          <p>{metin}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -110,6 +110,31 @@ export const ana = {
       "Logo ve imza yeri",
     ],
   },
+  /** Henüz olmayan, sırayla yapılacak işler (ADR 0024): tarih ve sürüm numarası yazılmaz, her madde sözdür. */
+  sirada: {
+    baslik: "Sırada ne var?",
+    metin: "Bunlar bugün yok. Sırayla yapacağız, tarih vermiyoruz.",
+    /** Ürünle birlikte çıkar; dosyalar yayımlanınca (veri/surum.json) listeden düşer, özellik olarak yazılır. */
+    yayinla: {
+      rozet: "Yayına çıkınca",
+      baslik: "Nöbet listesi",
+      metin: "Nöbetleri olabildiğince eşit dağıtacak; elle koyduğunuz yerinde kalacak.",
+    },
+    liste: [
+      {
+        baslik: "Seçmeli ders ve gruplara bölme",
+        metin: "Sınıfın yarısı aynı saatte başka derse girebilecek.",
+      },
+      {
+        baslik: "Telefondan görme",
+        metin: "Öğretmen kendi haftasını telefonunda bir bağlantıyla görecek.",
+      },
+      {
+        baslik: "Birlikte çalışma",
+        metin: "Program bilgisayarlar arasında eşitlenecek. İki kişi aynı anda düzenleyemeyecek.",
+      },
+    ],
+  },
   /** İndirme yeri; düğmeler dosyalar yayımlanınca çıkar. */
   indirme: {
     baslik: "İndirin ya da tarayıcıda açın",
@@ -125,7 +150,7 @@ export const ana = {
   kapaliSorular: [
     {
       soru: "Bizim kuruma uyar mı?",
-      yanit: `Haftalık sabit sınıf dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami}`,
+      yanit: `Haftalık sabit sınıf dersi veren kurs, dershane ve etüt merkezine uyar. ${okulKapsami} Nöbet listesi yayına çıkınca gelecek.`,
     },
     {
       soru: "Ücretli mi?",

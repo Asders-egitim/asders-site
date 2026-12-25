@@ -20,6 +20,20 @@ const metinler = (klasor: string): string =>
     .join("\n");
 
 describe("prova derlemesi", () => {
+  it("Sırada ne var: yayımlanınca nöbet listeden düşer, üç madde kalır; yayımlanmadan dört maddedir (ADR 0024)", () => {
+    const maddeler = (klasor: string): string[] => {
+      const html = readFileSync(join(klasor, "tr", "cizelge", "index.html"), "utf8");
+      const bolum = /<section class="as-bolum sirada"[\s\S]*?<\/section>/.exec(html)?.[0] ?? "";
+      return [...bolum.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((e) => duzYazi(e[1] ?? ""));
+    };
+    const kalan = ["Seçmeli ders ve gruplara bölme", "Telefondan görme", "Birlikte çalışma"];
+    expect(maddeler(PROVA_KLASOR)).toEqual(kalan);
+    for (const klasor of [ACIK_KLASOR, kapaliKlasor()]) {
+      expect(maddeler(klasor), klasor).toEqual(["Nöbet listesi", ...kalan]);
+    }
+    expect(sayfa("cizelge")).not.toContain("Yayına çıkınca");
+  });
+
   it("deneme verisi şemaya uyar ve dolu (yayındaki sürüm gibi)", () => {
     expect(prova.surum).not.toBe("");
     expect(prova.dosyalar.every((d) => d.sha256 !== "" && d.boyut !== "")).toBe(true);

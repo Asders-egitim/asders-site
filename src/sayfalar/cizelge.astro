@@ -1,12 +1,13 @@
 ---
-// ASDers Çizelge sayfası (ADR 0020), ürün yayımlanmadan da açıktır: canlı ekran, üç adım, neyle ayrıldığı, kâğıtlar, dahası
-// indirme yeri, sorular. Ürün kapalıyken indirme düğmesi ve ayrıntısı, lisans ve yardım sayfalarına bağlantı ve deneme sözü yoktur.
+// ASDers Çizelge sayfası (ADR 0020, 0024), ürün yayımlanmadan da açıktır: canlı ekran, üç adım, neyle ayrıldığı, kâğıtlar,
+// dahası, sırada ne olduğu, indirme yeri, sorular. Ürün kapalıyken indirme düğmesi ve ayrıntısı, lisans ve yardım sayfalarına bağlantı ve deneme sözü yoktur.
 import Acilis from "../components/cizelge/ana/Acilis.astro";
 import Adimlar from "../components/cizelge/ana/Adimlar.astro";
 import Ayrilan from "../components/cizelge/ana/Ayrilan.astro";
 import Dahasi from "../components/cizelge/ana/Dahasi.astro";
 import Indir from "../components/cizelge/ana/Indir.astro";
 import Kagitlar from "../components/cizelge/ana/Kagitlar.astro";
+import Sirada from "../components/cizelge/ana/Sirada.astro";
 import TarayicidaAc from "../components/cizelge/ana/TarayicidaAc.astro";
 import SoruListesi from "../components/cizelge/SoruListesi.astro";
 import Son from "../components/Son.astro";
@@ -61,6 +62,7 @@ const dugmeler = acik ? [] : [{ ad: urunler.dugmeHaber, yol: "iletisim/?konu=hab
   <Ayrilan dil={dil} />
   <Kagitlar dil={dil} />
   <Dahasi dil={dil} />
+  <Sirada dil={dil} />
   <Indir dil={dil} />
   <Son
     dil={dil}

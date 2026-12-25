@@ -189,10 +189,22 @@ test("Çizelge sayfası ürün yayımlanmadan açıktır: bölümler, indirme ye
     "Nerede ayrılıyor?",
     "Herkese kendi kâğıdı",
     "Dahası da var",
+    "Sırada ne var?",
     "İndirin ya da tarayıcıda açın",
     "Sorular",
     "Çizelge açılınca haber verelim.",
   ]);
+  // Sırada ne var (ADR 0024): ürünle çıkacak nöbet ilk sırada ve rozetli; sürüm numarası yazmaz (aşağıdaki denetim).
+  await expect(page.locator(".sirada li h3")).toHaveText([
+    "Nöbet listesi",
+    "Seçmeli ders ve gruplara bölme",
+    "Telefondan görme",
+    "Birlikte çalışma",
+  ]);
+  await expect(page.locator(".sirada li").first().locator(".sirada__rozet")).toHaveText(
+    "Yayına çıkınca",
+  );
+  await expect(page.locator(".sirada__rozet")).toHaveCount(1);
   await expect(page.locator(".ayri h3")).toHaveCount(4);
   await expect(page.locator("main a.as-dugme")).toHaveText([
     "Açılınca haber verin",

@@ -111,6 +111,30 @@ export const ana: UrunSozleri["ana"] = {
       "Logo und Unterschrift",
     ],
   },
+  sirada: {
+    baslik: "Was kommt als Nächstes?",
+    metin: "Noch nicht da. In dieser Reihenfolge, ohne Termine.",
+    yayinla: {
+      rozet: "Zum Start",
+      baslik: "Aufsichtsplan",
+      metin: "Wird Aufsichten möglichst gleichmäßig verteilen und Ihre Handeinträge behalten.",
+    },
+    liste: [
+      {
+        baslik: "Wahlfächer und geteilte Klassen",
+        metin: "Eine halbe Klasse wird zur selben Zeit ein anderes Fach haben.",
+      },
+      {
+        baslik: "Ansicht auf dem Handy",
+        metin: "Lehrkräfte werden ihre Woche über einen Link auf dem Handy sehen.",
+      },
+      {
+        baslik: "Zusammenarbeit",
+        metin:
+          "Ihr Plan wird zwischen Computern abgeglichen. Zwei Personen bearbeiten ihn nicht gleichzeitig.",
+      },
+    ],
+  },
   indirme: {
     baslik: "Herunterladen oder im Browser öffnen",
     metin: "Çizelge ist für Computer gemacht. Wählen Sie, was zu Ihnen passt.",
@@ -133,7 +157,7 @@ export const ana: UrunSozleri["ana"] = {
     {
       soru: "Passt es zu uns?",
       yanit:
-        "Es passt zu Kursanbietern und Nachhilfeinstituten mit festen Wochenstunden. Auch Schulen können es nutzen, wenn sie keine Wahlfächer, geteilten Klassen und Aufsichtspläne brauchen.",
+        "Es passt zu Kursanbietern und Nachhilfeinstituten mit festen Wochenstunden. Auch Schulen können es nutzen, wenn sie keine Wahlfächer, geteilten Klassen und Aufsichtspläne brauchen. Der Aufsichtsplan kommt zum Start.",
     },
     {
       soru: "Ist es kostenpflichtig?",

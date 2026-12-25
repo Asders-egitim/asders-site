@@ -25,6 +25,7 @@ test.describe("geniş ekran", () => {
       "Nerede ayrılıyor?",
       "Herkese kendi kâğıdı",
       "Dahası da var",
+      "Sırada ne var?",
       "İndirin ya da tarayıcıda açın",
       "Sorular",
       "Ders programınızı Çizelge dizer.",
