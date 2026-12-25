@@ -14,7 +14,7 @@ const { dil } = Astro.props;
 const { sirada } = urunSozleri(dil).ana;
 const liste: readonly { baslik: string; metin: string; rozet?: string }[] = yayinda()
   ? sirada.liste
-  : [sirada.yayinla, ...sirada.liste];
+  : [sirada.urunle, ...sirada.liste];
 ---
 <section class="as-bolum sirada">
   <div class="as-sayfa">

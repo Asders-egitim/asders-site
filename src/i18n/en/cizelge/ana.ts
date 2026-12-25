@@ -109,24 +109,24 @@ export const ana: UrunSozleri["ana"] = {
   },
   sirada: {
     baslik: "What’s next?",
-    metin: "Not here yet. Built in this order, no dates.",
-    yayinla: {
+    metin: "Not available yet. Planned in this order, without dates.",
+    urunle: {
       rozet: "At launch",
       baslik: "Duty rota",
-      metin: "Will share duties evenly where it can and keep your manual choices.",
+      metin: "Çizelge will share duties evenly where possible, keeping your choices.",
     },
     liste: [
       {
         baslik: "Option subjects and split classes",
-        metin: "Half a class will take another lesson at the same time.",
+        metin: "You’ll be able to give half a class another lesson.",
       },
       {
-        baslik: "Phone view",
-        metin: "Teachers will see their week on a phone through a link.",
+        baslik: "Phone link for teachers",
+        metin: "Teachers will see, not edit, their week by phone.",
       },
       {
-        baslik: "Working together",
-        metin: "Your timetable will sync between computers. Two people can’t edit at once.",
+        baslik: "Sync between computers",
+        metin: "Your timetable will sync between your computers. One person will edit at a time.",
       },
     ],
   },
@@ -152,7 +152,7 @@ export const ana: UrunSozleri["ana"] = {
     {
       soru: "Is it right for us?",
       yanit:
-        "It suits course providers and tutoring centres with fixed weekly class lessons. Schools can also use it if they do not need option subjects, split classes or a duty rota. The duty rota will come at launch.",
+        "It suits course providers and tutoring centres with fixed weekly class lessons. Schools can also use it if they do not need option subjects or split classes. The duty rota will be there at launch.",
     },
     {
       soru: "Do I have to pay for it?",

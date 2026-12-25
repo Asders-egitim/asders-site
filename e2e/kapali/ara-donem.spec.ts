@@ -1,7 +1,13 @@
 // Ara dönem (ürün sayfaları kapalı, bugünkü canlı hâl): üründen yalnız tanıtım sayfası var (ADR 0020), alt sayfaları ve
 // rehber adresleri ana sayfadaki Ürünler bölümüne geçici yönlenir, lisans isteği kabul edilmez.
+
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+
+/** Dosyalar yayımlandı mı (src/veri/surum.ts `yayinda` ile aynı ölçü): beklenti dosyayı kendi okur. */
+const yayinda =
+  (JSON.parse(readFileSync("src/veri/surum.json", "utf8")) as { surum: string }).surum !== "";
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://challenges.cloudflare.com/**", (yol) => yol.abort());
@@ -195,16 +201,16 @@ test("Çizelge sayfası ürün yayımlanmadan açıktır: bölümler, indirme ye
     "Çizelge açılınca haber verelim.",
   ]);
   // Sırada ne var (ADR 0024): ürünle çıkacak nöbet ilk sırada ve rozetli; sürüm numarası yazmaz (aşağıdaki denetim).
-  await expect(page.locator(".sirada li h3")).toHaveText([
-    "Nöbet listesi",
-    "Seçmeli ders ve gruplara bölme",
-    "Telefondan görme",
-    "Birlikte çalışma",
-  ]);
-  await expect(page.locator(".sirada li").first().locator(".sirada__rozet")).toHaveText(
-    "Yayına çıkınca",
+  // Dosyalar yayımlanınca nöbet listeden düşer.
+  const sonrakiler = [
+    "Sınıfı gruplara bölme ve seçmeli ders",
+    "Öğretmenin telefonunda",
+    "Programı eşitleme",
+  ];
+  await expect(page.locator(".sirada li h3")).toHaveText(
+    yayinda ? sonrakiler : ["Nöbet listesi", ...sonrakiler],
   );
-  await expect(page.locator(".sirada__rozet")).toHaveCount(1);
+  await expect(page.locator(".sirada__rozet")).toHaveText(yayinda ? [] : ["Çizelge’yle birlikte"]);
   await expect(page.locator(".ayri h3")).toHaveCount(4);
   await expect(page.locator("main a.as-dugme")).toHaveText([
     "Açılınca haber verin",

@@ -113,25 +113,26 @@ export const ana: UrunSozleri["ana"] = {
   },
   sirada: {
     baslik: "Was kommt als Nächstes?",
-    metin: "Noch nicht da. In dieser Reihenfolge, ohne Termine.",
-    yayinla: {
+    metin: "Noch nicht verfügbar. Geplant in dieser Reihenfolge, ohne Termine.",
+    urunle: {
       rozet: "Zum Start",
       baslik: "Aufsichtsplan",
-      metin: "Wird Aufsichten möglichst gleichmäßig verteilen und Ihre Handeinträge behalten.",
+      metin:
+        "Çizelge wird Aufsichten möglichst gleichmäßig verteilen; von Hand eingetragene bleiben.",
     },
     liste: [
       {
         baslik: "Wahlfächer und geteilte Klassen",
-        metin: "Eine halbe Klasse wird zur selben Zeit ein anderes Fach haben.",
+        metin: "Die halbe Klasse wird gleichzeitig ein anderes Fach haben können.",
       },
       {
-        baslik: "Ansicht auf dem Handy",
-        metin: "Lehrkräfte werden ihre Woche über einen Link auf dem Handy sehen.",
+        baslik: "Wochenplan aufs Handy",
+        metin: "Lehrkräfte werden ihre Woche auf dem Handy sehen, nicht bearbeiten.",
       },
       {
-        baslik: "Zusammenarbeit",
+        baslik: "Computer-Abgleich",
         metin:
-          "Ihr Plan wird zwischen Computern abgeglichen. Zwei Personen bearbeiten ihn nicht gleichzeitig.",
+          "Ihr Plan wird sich zwischen Ihren Computern abgleichen, aber nicht gleichzeitig bearbeiten lassen.",
       },
     ],
   },
@@ -157,7 +158,7 @@ export const ana: UrunSozleri["ana"] = {
     {
       soru: "Passt es zu uns?",
       yanit:
-        "Es passt zu Kursanbietern und Nachhilfeinstituten mit festen Wochenstunden. Auch Schulen können es nutzen, wenn sie keine Wahlfächer, geteilten Klassen und Aufsichtspläne brauchen. Der Aufsichtsplan kommt zum Start.",
+        "Es passt zu Kursanbietern und Nachhilfeinstituten mit festen Wochenstunden. Auch für Schulen passt es, wenn sie keine Wahlfächer und keine geteilten Klassen brauchen. Der Aufsichtsplan ist zum Start dabei.",
     },
     {
       soru: "Ist es kostenpflichtig?",

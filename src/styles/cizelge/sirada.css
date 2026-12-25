@@ -31,8 +31,6 @@
   align-content: start;
   justify-items: start;
   gap: 0.5rem;
-  max-width: none;
-  margin: 0;
   padding-inline-start: 3.75rem;
   counter-increment: sira;
 }
@@ -52,7 +50,6 @@
   font-family: var(--as-yazi-anlati);
   font-size: 1.25rem;
   font-weight: 800;
-  line-height: 1;
 }
 
 /* Numaraları bağlayan ince iz: telefonda aşağı, geniş ekranda yana. */
@@ -89,10 +86,9 @@
   background: var(--as-arac);
   color: var(--as-vurgu);
   font-weight: 600;
-  white-space: nowrap;
 }
 
-/* Yazı çok büyütülmüş dar ekran: numara başlığın yanına sığmaz, üstüne geçer; rozet de kırılır. */
+/* Yazı çok büyütülmüş dar ekran: numara başlığın yanına sığmaz, üstüne geçer. */
 @container sirada (max-width: 16rem) {
   .sirada li {
     padding: 3.25rem 0 0;
@@ -100,10 +96,6 @@
 
   .sirada li:not(:last-child)::after {
     content: none;
-  }
-
-  .sirada li .sirada__rozet {
-    white-space: normal;
   }
 
   .sirada h3,
@@ -127,10 +119,9 @@
   /* Başlık solda, açıklama sağda, aynı satırda. */
   .sirada__bas {
     display: flex;
-    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.5rem 2rem;
+    gap: 2rem;
   }
 
   .sirada__bas p {
@@ -138,7 +129,6 @@
   }
 
   .sirada ol {
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
     margin-block-start: 2rem;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
