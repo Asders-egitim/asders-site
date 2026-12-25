@@ -31,6 +31,14 @@ export async function ac(page: Page, yol = "/tr/"): Promise<void> {
   await page.evaluate(() => document.fonts.ready);
 }
 
+/** Sahne ilk ekranda değildir (ADR 0019): fare ve parmak noktaları için önce ortaya getirilir. */
+export async function sahneyiAc(page: Page, yol = "/tr/"): Promise<void> {
+  await ac(page, yol);
+  await sahne(page).evaluate((e) =>
+    e.querySelector(".on")?.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+}
+
 /** Yer değiştirme sorusu: öndeki cihazın içinde, "Dersler yer değiştirsin mi?". */
 export const soru = (page: Page) => sahne(page).getByRole("alertdialog");
 

@@ -36,7 +36,7 @@
 }
 
 /* Tablet boyunda soldaki cihaz kısadır: söz ve eylem onun altına, telefonun yanına girer. */
-@container kart (min-width: 39.25rem) and (max-width: 57.49rem) {
+@container kart (min-width: 39.25rem) and (max-width: 59.99rem) {
   .sahne:not([data-onde="telefon"]) .sahne-alt {
     width: 50%;
   }
@@ -61,7 +61,7 @@
 }
 
 /* Bilgisayarda söz iki yan cihazın arasında durur; yeri baştan ayrılıdır: söz değişince düğme oynamaz. */
-@container kart (min-width: 57.5rem) {
+@container kart (min-width: 60rem) {
   .sahne-alt {
     min-height: 1.75rem;
     margin-block-start: var(--as-bosluk-2);
@@ -92,7 +92,7 @@
 }
 
 /* 1280 px: yan cihazların arası dardır, durum düğmenin üstüne çıkar. */
-@container kart (min-width: 57.5rem) and (max-width: 66rem) {
+@container kart (min-width: 60rem) and (max-width: 66rem) {
   .sahne-eylem {
     flex-direction: column;
     margin-block-start: var(--as-bosluk-2);

@@ -26,20 +26,29 @@
 }
 
 /* Geniş kartta sahne büyüktür ve pencerenin boyuna bakmaz (ADR 0019): kendi bölümündedir, ilk ekrana sığması gerekmez. */
-@container kart (min-width: 57.5rem) {
+@container kart (min-width: 60rem) {
   .sahne-kabi {
     --telefon-en: 12.5rem;
     --ekran-en: min(100cqw - 22.5rem, 62rem);
     --on-boy: 36.5rem;
     --satir: 5rem;
     --tablet-en: max(17.75rem, 0.4 * var(--ekran-en));
-    --sarkma: 3.5rem;
+    --sarkma: 4.25rem;
     --tablet-on-en: 52rem;
     --telefon-satir: 3.5rem;
     --alt-boy: 5rem;
     --telefon-on-en: calc((var(--on-boy) + var(--alt-boy)) * 0.5);
 
-    padding-block-end: 3.5rem;
+    padding-block-end: 4rem;
+  }
+}
+
+/* En geniş kartta tablet de büyür: o kadar aşağı iner, hiçbir dersi örtmez. */
+@container kart (min-width: 80rem) {
+  .sahne-kabi {
+    --sarkma: 6.25rem;
+    --tablet-on-en: 54rem;
+    --alt-boy: 6.5rem;
   }
 }
 
@@ -77,7 +86,7 @@
 }
 
 /* 1280 px: üç günün adları tablete de sığsın. */
-@container kart (min-width: 57.5rem) and (max-width: 66rem) {
+@container kart (min-width: 60rem) and (max-width: 66rem) {
   .sahne[data-onde="tablet"] {
     --kasa: 1.125rem;
   }

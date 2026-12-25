@@ -7,11 +7,11 @@ import { ac, ihlaller, sahne } from "../sahne-yollari";
 const urunBaglari = (page: Page) =>
   page.locator('main a[href*="/tr/cizelge"], main a[href*="cizelge.asders.net"]');
 
-test("ana sayfadan ürüne tek yol; iletişimde yardım; öbür sayfalarda içerikte yok", async ({
+test("ana sayfadan ürüne iki düğme, slaytta ve sonda; iletişimde yardım; öbür sayfalarda içerikte yok", async ({
   page,
 }) => {
   await page.goto("/tr/", { waitUntil: "domcontentloaded" });
-  await expect(urunBaglari(page)).toHaveText(["Çizelge’yi tanıyın"]);
+  await expect(urunBaglari(page)).toHaveText(["Çizelge’yi tanıyın", "Çizelge’yi tanıyın"]);
   await expect(page.locator("main")).not.toContainText("yayında değil");
   const sonuc = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
   expect(sonuc.violations.map((v) => v.id)).toEqual([]);
@@ -32,7 +32,7 @@ test("ana düğme ürün vurgusunda ve ürün sayfasına gider; orada sahne değ
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await ac(page);
-  const dugme = page.getByRole("link", { name: "Çizelge’yi tanıyın", exact: true });
+  const dugme = page.getByRole("link", { name: "Çizelge’yi tanıyın", exact: true }).first();
   await expect(dugme).toHaveCSS("background-color", "rgb(55, 59, 219)");
   await dugme.click();
   await expect(page).toHaveURL("/tr/cizelge/");

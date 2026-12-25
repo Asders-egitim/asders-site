@@ -36,11 +36,11 @@
   border: 0;
   border-radius: var(--as-kose-tam);
   background: transparent;
-  color: var(--as-soluk);
+  color: var(--as-metin);
 }
 
 .urun-seridi .as-serit__dugme:hover {
-  color: var(--as-metin);
+  color: var(--as-vurgu);
 }
 
 .urun-seridi .as-serit__dugme.as-serit__dugme[aria-current="true"] {
@@ -86,11 +86,13 @@
   cursor: default;
 }
 
-@media (max-width: 63.99rem) {
+@media (max-width: 67rem) {
   .urun-karti {
     padding-block-end: 2rem;
   }
+}
 
+@media (max-width: 63.99rem) {
   .serit-oklar {
     display: none;
   }
@@ -125,6 +127,17 @@
 @media (max-width: 39.99rem) {
   .urun-seridi .as-serit__dugme.as-serit__dugme {
     padding-inline: 0.8125rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .urun-seridi .as-serit__secici {
+    gap: 0;
+    padding: 0.25rem;
+  }
+
+  .urun-seridi .as-serit__dugme.as-serit__dugme {
+    padding-inline: 0.25rem;
   }
 }
 

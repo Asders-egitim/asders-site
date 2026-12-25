@@ -103,7 +103,7 @@ section.urun-ilk.as-bolum {
   }
 
   .urun-ilk h1 {
-    font-size: min(1.875rem, (100vw - 2rem) / 6.6);
+    font-size: min(1.75rem, (100vw - 2rem) / 6.6);
   }
 
   .urun-ilk ul {

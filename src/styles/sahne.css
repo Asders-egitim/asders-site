@@ -120,7 +120,7 @@
 /* ------------------------------------------------ yerler */
 /* Üç sütun: ortada öndeki cihaz, yanlarda küçüklerin dışarıda kalan parçası (`--dis`). Küçük cihaz ortadaki sütuna
    taşar, tabanı ekranınkinden `--sarkma` kadar aşağıdadır; sahnenin sözü ve düğmesi ikisinin arasında durur. */
-@container kart (min-width: 57.5rem) {
+@container kart (min-width: 60rem) {
   .sahne {
     --dis: calc(var(--telefon-en) - var(--kasa) - var(--cz-pay) + 0.25rem);
   }
@@ -158,8 +158,15 @@
   }
 }
 
+/* 1024 px: yan cihazlar kartın kenarına değmez. */
+@container kart (min-width: 54rem) and (max-width: 59.99rem) {
+  .sahne-cihazlar {
+    padding-inline: 2.5rem;
+  }
+}
+
 /* Tablet boyu: ekran bütün eni alır, öbür ikisi alt köşelerinden aşağı sarkar. */
-@container kart (min-width: 39.25rem) and (max-width: 57.49rem) {
+@container kart (min-width: 39.25rem) and (max-width: 59.99rem) {
   /* 704 pikselde de üç gün sığar. */
   .sahne {
     --kasa: clamp(0.5625rem, 6cqw - 1.75rem, 0.75rem);

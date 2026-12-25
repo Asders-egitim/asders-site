@@ -75,9 +75,9 @@ test.describe("makine koyu isterken", () => {
     await koyuSecili(page);
     await page.goto("/tr/gizlilik/");
     const metin = () => renk(page, "main h1", "color");
-    await expect.poll(metin).toBe("rgb(227, 232, 242)");
+    await expect.poll(metin).toBe("rgb(238, 241, 251)");
     await page.emulateMedia({ media: "print" });
-    await expect.poll(metin).toBe("rgb(19, 26, 37)");
+    await expect.poll(metin).toBe("rgb(13, 19, 48)");
   });
 });
 

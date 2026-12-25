@@ -2,7 +2,6 @@
 // kullanılması, köşe ve başlık boyu sayısı, kâğıtta adres.
 import { expect, type Page, test } from "@playwright/test";
 
-const MUREKKEP = "rgb(19, 26, 37)";
 const CIZELGE = "rgb(55, 59, 219)";
 const METIN_SAYFALARI = ["/tr/gizlilik/", "/tr/kunye/", "/tr/tarz/", "/tr/cizelge/yenilikler/"];
 
@@ -15,29 +14,28 @@ const doluDugmeler = (page: Page) =>
   page.locator("main .as-dugme--birincil:visible").evaluateAll((d) =>
     d.map((x) => ({
       renk: getComputedStyle(x).backgroundColor,
-      urune: /cizelge/.test(x.getAttribute("href") ?? ""),
       ust: x.getBoundingClientRect().top,
     })),
   );
 
-test("dolu düğme: ASDers sayfalarında mürekkep, üründe ve ürüne giderken ürün rengi; bir ekranda bir tane", async ({
+test("dolu düğme her sayfada markanın çividi (ADR 0019); bir ekranda bir tane", async ({
   page,
 }) => {
-  for (const [yol, renk] of [
-    ["/tr/", MUREKKEP],
-    ["/tr/iletisim/", MUREKKEP],
-    ["/tr/kunye/", MUREKKEP],
-    ["/tr/yok/", MUREKKEP],
-    ["/tr/rehber/program-kagidi-nereye-asilir/", MUREKKEP],
-    ["/tr/cizelge/lisans/", CIZELGE],
-    ["/tr/cizelge/indir/", CIZELGE],
-    ["/tr/cizelge/yardim/", CIZELGE],
-    ["/tr/cizelge/ozellikler/", CIZELGE],
+  for (const yol of [
+    "/tr/",
+    "/tr/iletisim/",
+    "/tr/kunye/",
+    "/tr/yok/",
+    "/tr/rehber/program-kagidi-nereye-asilir/",
+    "/tr/cizelge/lisans/",
+    "/tr/cizelge/indir/",
+    "/tr/cizelge/yardim/",
+    "/tr/cizelge/ozellikler/",
   ] as const) {
     await page.goto(yol);
     const dugmeler = await doluDugmeler(page);
     expect(dugmeler.length, yol).toBeGreaterThan(0);
-    for (const d of dugmeler) expect(d.renk, yol).toBe(d.urune ? CIZELGE : renk);
+    for (const d of dugmeler) expect(d.renk, yol).toBe(CIZELGE);
     const ustler = dugmeler.map((d) => d.ust).sort((a, b) => a - b);
     for (const [i, ust] of ustler.entries()) {
       if (i > 0) expect(ust - (ustler[i - 1] ?? 0), yol).toBeGreaterThan(500);

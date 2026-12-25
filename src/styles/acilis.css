@@ -3,6 +3,8 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
+  /* Eşikler kaba bakar: yazı büyütülünce çevredeki parçalar da çekilir. */
+  container: acilis / inline-size;
   background:
     radial-gradient(
       closest-side,
@@ -21,8 +23,8 @@
 }
 
 .acilis h1 {
-  max-width: 14em;
-  font-size: clamp(2.625rem, 1.1rem + 5.4vw, 5.5rem);
+  max-width: 17em;
+  font-size: clamp(2.2rem, 0.85rem + 5.6vw, 5.5rem);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.04em;
@@ -182,14 +184,14 @@
   color: var(--as-vurgu-ustu);
 }
 
-@media (max-width: 89.99rem) {
+@container acilis (max-width: 89.99rem) {
   .ucan {
     --oran: 0.93;
   }
 }
 
 /* 1280 px: yazıya en yakın iki parça kalkar. */
-@media (max-width: 83.99rem) {
+@container acilis (max-width: 83.99rem) {
   .ucan {
     --oran: 0.88;
   }
@@ -199,8 +201,19 @@
   }
 }
 
+/* Almanca başlık uzundur: bir boy küçülür, yazıya değen parça kalkar. */
+.acilis h1:lang(de) {
+  font-size: clamp(2.2rem, 0.85rem + 5vw, 4.5rem);
+}
+
+@container acilis (max-width: 99.99rem) {
+  .ucan[data-yer="2"]:lang(de) {
+    display: none;
+  }
+}
+
 /* Yazının yanında yer yoksa hiçbiri çizilmez. */
-@media (max-width: 79.99rem) {
+@container acilis (max-width: 79.99rem) {
   .acilis__sus {
     display: none;
   }
@@ -227,9 +240,9 @@
 
 @keyframes yerine {
   from {
-    opacity: 0;
     rotate: 0deg;
-    translate: 0 4rem;
+    scale: 0.7;
+    translate: 0 6rem;
   }
 }
 

@@ -14,9 +14,10 @@ const BASLIK = "h1, h2, h3, h4";
 /** Bilerek üst üste çizilen ya da kendi testi olan parçalar: aygıtın içi ve açık olmayan pencere. Canlı önizlemenin
  * çerçevesi içi (`.cz`) uygulamanın gerçek ekranıdır: ölçüsü ve dizilişi uygulamanınkidir (ADR 0009), sitenin
  * başlık ve satır kuralları ona uygulanmaz. Cihazlar bilerek birbirine biner (`.sahne-cihazlar`, ADR 0014): ders,
- * başlık ve düğme örtülmediğini e2e/ortak/sahne.spec.ts ölçer. Sahnenin gerisi (altındaki söz) burada ölçülür. */
+ * başlık ve düğme örtülmediğini e2e/ortak/sahne.spec.ts ölçer. Sahnenin gerisi (altındaki söz) burada ölçülür.
+ * Üç adımın çizimleri (`.adim__cizim`, ADR 0019) süstür: eğik kâğıdın satır kutuları birbirine girer, yazısı girmez. */
 const DISARIDA =
-  ".as-aygit__govde, .sahne-cihazlar, dialog, script, style, noscript, template, svg";
+  ".as-aygit__govde, .sahne-cihazlar, .adim__cizim, dialog, script, style, noscript, template, svg";
 
 function gorunur(oge: Element): boolean {
   if (oge.closest(".as-gorunmez")) return false;
@@ -55,9 +56,9 @@ function yapraklar(ana: Element): Element[] {
     /^(IMG|INPUT|SELECT|TEXTAREA|BUTTON|FIGURE|TABLE)$/.test(o.tagName) ||
     o.matches(".as-dugme, .as-kagit, .as-not, .as-sss, .as-adimlar > li") ||
     [...o.childNodes].some((c) => c.nodeType === 3 && (c.textContent ?? "").trim() !== "");
-  // Sahnenin içi ölçülmez ama kendisi bir kutudur: başlığından sonra okunan odur.
+  // Sahnenin ve çizimin içi ölçülmez ama kendisi bir kutudur: başlığından sonra okunan odur.
   const olculur = (o: Element): boolean =>
-    o.matches(".sahne-cihazlar") || (!o.matches(DISARIDA) && kendi(o));
+    o.matches(".sahne-cihazlar, .adim__cizim") || (!o.matches(DISARIDA) && kendi(o));
   return [...ana.querySelectorAll("*")].filter(
     (o) => !o.parentElement?.closest(DISARIDA) && olculur(o) && gorunur(o),
   );

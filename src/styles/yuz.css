@@ -24,7 +24,7 @@
 
 :root {
   --as-yazi-anlati: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --as-boy-6: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
+  --as-boy-6: clamp(1.75rem, 1.05rem + 2.8vw, 3rem);
   --as-boy-7: clamp(2.25rem, 1.2rem + 4.4vw, 4rem);
   --as-satir-baslik: 1.1;
   --as-kose-md: 12px;
@@ -111,6 +111,11 @@ main .as-bolum {
 }
 
 /* ------------------------------------------------ üst bilgi */
+/* Yapışan üst bilgi, odaklanan ya da bağlantıyla gidilen yerin üstünü örtmez. */
+html {
+  scroll-padding-block: 5.5rem 1rem;
+}
+
 body > header {
   position: sticky;
   z-index: 20;
@@ -139,6 +144,10 @@ body > header {
 
 /* Telefonda üst bilgi iki satırdır: yapışırsa ekranın çoğunu tutar. */
 @media (max-width: 47.99rem) {
+  html {
+    scroll-padding-block: 1rem;
+  }
+
   body > header {
     position: static;
   }
@@ -149,6 +158,13 @@ body > header {
   width: 1.875rem;
   height: 1.875rem;
   border-radius: 0;
+}
+
+/* 320 px: ad, bağlantılar ve diller iki satıra ancak simgesiz sığar. */
+@media (max-width: 22.49rem) {
+  .as-ad > svg.marka {
+    display: none;
+  }
 }
 
 /* ------------------------------------------------ alt bilgi */

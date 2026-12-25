@@ -4,7 +4,9 @@
 import { expect, type Page, test } from "@playwright/test";
 import { urunSayfalari } from "../diller";
 
-const LINUX_PAYI = "body * { letter-spacing: 0.025em !important; }";
+/** Harf arasına 0,025em eklenir. Büyük başlıkların kendi aralığı -0,025em'dir (styles/yuz.css): eklenince 0 olur. */
+const LINUX_PAYI =
+  "body * { letter-spacing: 0.025em !important; } body :is(h1, h2) { letter-spacing: 0 !important; }";
 /** Boyu değişmemesi gerekenler. */
 const TEK_SATIR = [
   "body > header",

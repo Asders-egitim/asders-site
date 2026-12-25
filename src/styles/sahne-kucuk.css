@@ -34,7 +34,7 @@
 }
 
 /* Tablet boyunda ikinci sıradadırlar (sahne.css). */
-@container kart (min-width: 39.25rem) and (max-width: 57.49rem) {
+@container kart (min-width: 39.25rem) and (max-width: 59.99rem) {
   .kucuk,
   .sahne[data-onde="tablet"] .kucuk--ekran {
     grid-row: 2;
@@ -166,7 +166,7 @@
 }
 
 /* Tablet boyunda geniş gölge, öbür kart öndeyken kartın kenarında leke gibi kalırdı. */
-@container kart (max-width: 57.49rem) {
+@container kart (max-width: 59.99rem) {
   .kucuk-kasa {
     box-shadow: var(--as-kot-2);
   }
