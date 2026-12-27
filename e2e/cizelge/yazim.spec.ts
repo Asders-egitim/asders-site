@@ -19,6 +19,7 @@ const SAYFALAR = [
   "/tr/iletisim/",
   "/tr/kunye/",
   "/tr/gizlilik/",
+  "/tr/kvkk/",
   "/tr/tarz/",
   "/yok-boyle-bir-sayfa/",
   ...YABANCI_URUN,

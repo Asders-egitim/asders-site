@@ -17,6 +17,7 @@ const ASDERS_SAYFALARI = [
   "tr/iletisim/index.html",
   "tr/kunye/index.html",
   "tr/gizlilik/index.html",
+  "tr/kvkk/index.html",
   "tr/tarz/index.html",
   "404.html",
 ];

@@ -5,6 +5,7 @@ import FormKabugu from "@asders/tarz/astro/FormKabugu.astro";
 import type { Durum } from "@asders/tarz/form/durumlar";
 import { urunSozleri } from "../../i18n";
 import { kabukOzellikleri } from "../../i18n/form-kabugu";
+import { kvkk } from "../../i18n/tr/kvkk";
 import { adres } from "../../lib/adres";
 import { type Dil, eposta } from "../../lib/site";
 
@@ -21,6 +22,7 @@ const t = urunSozleri(dil).form;
   <p class="soz-bag">
     <span>{t.bilgi}</span>
     <a class="as-baglanti--tek" href={adres(dil, "gizlilik/")}>{t.gizlilik}</a>
+    {dil === "tr" && <a class="as-baglanti--tek" href={adres(dil, "kvkk/")}>{kvkk.uzunAd}</a>}
   </p>
 </FormKabugu>
 <p class="soz-bag">

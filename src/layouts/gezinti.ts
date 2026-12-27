@@ -2,6 +2,7 @@
 // olmadığı parametredir; yerleşimler yapılandırmadan verir. Satırda ürün listesi ve iki bağlantı vardır (ADR 0023).
 import { ceviri, urunSozleri } from "../i18n";
 import { rehber } from "../i18n/tr/cizelge/rehber";
+import { kvkk } from "../i18n/tr/kvkk";
 import { adres, type Dil, sayfaDilleri } from "../lib/adres";
 import { cizelge, eposta, site, urunDilleri } from "../lib/site";
 
@@ -125,6 +126,7 @@ export function altBilgiSutunlari(dil: Dil, acik: boolean): Sutun[] {
       ...(rehberDe ? [bag(dil, rehber.bagi, "rehber/")] : []),
       bag(dil, t.altBilgi.kunye, "kunye/"),
       bag(dil, t.altBilgi.gizlilik, "gizlilik/"),
+      ...(dil === "tr" ? [bag(dil, kvkk.bagi, "kvkk/")] : []),
     ],
   };
   const yazin = {

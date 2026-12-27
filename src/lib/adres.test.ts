@@ -33,9 +33,10 @@ describe("adres", () => {
 });
 
 describe("sayfaDilleri", () => {
-  it("marka sayfaları üç dilde, tarz yalnız Türkçe; ürünün alt sayfaları verilen dillerde", () => {
+  it("marka sayfaları üç dilde, tarz ile kvkk yalnız Türkçe; ürünün alt sayfaları verilen dillerde", () => {
     for (const yol of MARKA_SAYFALARI) {
-      expect(sayfaDilleri(yol, ["tr"]), yol).toEqual(yol === "tarz/" ? ["tr"] : ["tr", "en", "de"]);
+      const yalnizTurkce = ["tarz/", "kvkk/"].includes(yol);
+      expect(sayfaDilleri(yol, ["tr"]), yol).toEqual(yalnizTurkce ? ["tr"] : ["tr", "en", "de"]);
     }
     expect(sayfaDilleri("cizelge/yardim/", ["tr"])).toEqual(["tr"]);
     expect(sayfaDilleri("cizelge/lisans/", ["tr", "en", "de"])).toEqual(["tr", "en", "de"]);

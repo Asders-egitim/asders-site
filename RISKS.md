@@ -12,7 +12,7 @@
 | 2026-11-19 | Yasal içerik             | Şablon hukuki danışmanlık değildir; Impressum/Datenschutz metinleri ve yer tutucular ürün sahibinin sorumluluğundadır.               | Yayından önce; yasa değişince                             |
 | 2026-11-19 | Deploy kapalı            | Cloudflare deploy işi `CF_ENABLED=true` olana dek kendini atlar; ilk üründe açılıp çalıştığı doğrulanmadı.                           | Her üründe ilk deploy                                     |
 | 2026-11-19 | Sitemap tarihi           | `lastmod` git geçmişinden gelir; sığ klonda tarih eksik olur, bu yüzden CI'da derleme açık mesajla kırılır, git yoksa yerelde yazılmaz. | CI'da `fetch-depth: 0` kontrolü                           |
-| 2026-12-23 | Yasal metin | Künye ve gizlilik metni KVKK açısından hukukçu gözünden geçmedi. | Yayından önce |
+| 2026-12-23 | Yasal metin | Künye, gizlilik ve KVKK aydınlatma metni hukukçu gözünden geçmedi. | Yayından önce |
 | 2026-12-23 | Kurucu notu | Ana sayfadaki "Biz kimiz" notu, adlar ve görevler iki kurucuca onaylanmadı (metin/asders-v2.md, "Sahibinden bekleyen yerler"); 24 Aralık'ta ad, görev ve tanıtımdaki "Bir öğretmen ile yazılımcı oğlu kurdu." sözüne indi. | Yayından önce |
 | 2026-12-23 | Ara dönem ayarı | `cizelgeAcik: false`: ürünün alt sayfaları yayımlanmıyor (tanıtım sayfası açık, ADR 0020); açık hâl yalnız testlerde ve yerelde görülüyor. Önizleme ortamı yapılandırıldı (ADR 0013), henüz yüklenmedi. | ASDers Çizelge 7.0 açılmadan |
 | 2026-12-23 | Uygulama adresi | `urunler[].uygulama` = `https://cizelge.asders.net/` (sahibince seçildi). Tanıtım adresiyle (`asders.net/tr/cizelge/`) karışabilir; yanlış adres 7 günlük denemeyi başlatır. Uygulama açılana dek lychee bu adresi denetlemez. | Uygulama açılınca |

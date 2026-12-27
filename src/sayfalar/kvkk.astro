@@ -1,0 +1,26 @@
+---
+// KVKK aydınlatma metni (yalnız Türkçe, ADR 0025): gizlilik sayfasının düzeni. noindex: sitemap'te yok.
+import Icindekiler from "../components/Icindekiler.astro";
+import SayfaBasi from "../components/SayfaBasi.astro";
+import YasalBolumler from "../components/YasalBolumler.astro";
+import { ceviri } from "../i18n";
+import { kvkk as t } from "../i18n/tr/kvkk";
+import Taban from "../layouts/Taban.astro";
+import { adres } from "../lib/adres";
+import { yolunDili } from "../lib/site";
+
+const dil = yolunDili(Astro.url.pathname);
+const ortak = ceviri(dil).gizlilik;
+const bolumler = t.bolumler.map((b, sira) => ({ ...b, kimlik: `bolum-${sira + 1}` }));
+---
+
+<Taban dil={dil} yol="kvkk/" noindex baslik={t.seoBaslik} aciklama={t.seoAciklama}>
+  <div class="kisa-sayfa">
+  <SayfaBasi baslik={t.baslik} giris={t.ozet}>
+    <p><a class="as-baglanti--tek" href={adres(dil, "gizlilik/")}>{ortak.baslik}</a></p>
+    <p class="as-soluk">{t.tarih}</p>
+    <Icindekiler baslik={ortak.icindekiler} kimlik="icindekiler" baglar={bolumler.map((b) => ({ yol: `#${b.kimlik}`, ad: b.baslik }))} slot="yan" />
+  </SayfaBasi>
+  <YasalBolumler baslik={ortak.bolumlerBasligi} bolumler={bolumler} />
+  </div>
+</Taban>

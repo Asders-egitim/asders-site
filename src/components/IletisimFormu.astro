@@ -9,6 +9,7 @@ import FormKabugu from "@asders/tarz/astro/FormKabugu.astro";
 import { EN_UZUN_MESAJ } from "@asders/tarz/form/denetim";
 import { ceviri, urunSozleri } from "../i18n";
 import { formDurumlari } from "../i18n/durumlar";
+import { kvkk } from "../i18n/tr/kvkk";
 import { adres } from "../lib/adres";
 import { siteAnahtari } from "../lib/form-bayragi";
 import { type Dil, eposta, epostaIle, urunAcik } from "../lib/site";
@@ -75,5 +76,6 @@ const yedek = { eposta, uyari: epostaIle(h.dogrulamaAcilmadi), konu: t.epostaKon
   <p class="soz-bag">
     <span>{t.bilgi}</span>
     <a class="as-baglanti--tek" href={adres(dil, "gizlilik/")}>{t.gizlilik}</a>
+    {dil === "tr" && <a class="as-baglanti--tek" href={adres(dil, "kvkk/")}>{kvkk.uzunAd}</a>}
   </p>
 </FormKabugu>

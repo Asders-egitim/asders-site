@@ -13,6 +13,7 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Yer tutucu               | `‹...›` ile işaretli, doldurulması gereken değer; doluncaya kadar `mimari_denetim` kırmızıdır.  |
 | Künye                    | Sağlayıcı ve sorumlu sayfası (`/tr/kunye/`; `/en/legal-notice/`, `/de/impressum/`); `noindex`, sitemap dışı.                          |
 | Gizlilik                 | Gizlilik bildirimi sayfası (`/tr/gizlilik/`); `noindex`, sitemap dışı.                         |
+| KVKK                     | 6698 sayılı Kanun’un aydınlatma metni (`/tr/kvkk/`); yalnız Türkçe, `noindex`, sitemap dışı.   |
 | Ürün                     | `urunler` listesindeki bir satır; ana sayfada kendi vurgu rengiyle bir kart.                   |
 | ASDers Çizelge           | Ders programı ürününün adı; cümle içinde, karışmayacağı yerde "Çizelge" (`urunler[].ad`, `kisaAd`). "ders programı" sözünün olduğu cümlede tam ad yazılır. |
 | Ara dönem (`cizelgeAcik`) | ASDers Çizelge yayımlanana kadar süren hâl: üründen yalnız tanıtım sayfası derlenir, "Henüz yayında değil" yazar (ADR 0011, 0020). |
