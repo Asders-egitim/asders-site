@@ -4,7 +4,7 @@ import { type Dil, sayfaDilleri } from "./adres";
 import { type Alternatif, alternatifler, sayfaUrl } from "./seo";
 
 /** Haritaya girmeyen (noindex) marka sayfaları (lib/adres.ts). Ürün sayfalarının hepsi dizine girer. */
-export const NOINDEX_SAYFALAR: readonly string[] = ["kunye/", "gizlilik/", "tarz/"];
+export const NOINDEX_SAYFALAR: readonly string[] = ["kunye/", "gizlilik/", "kvkk/", "tarz/"];
 
 export interface HaritaGirdisi {
   /** Dil önekinden sonraki yol ("" ya da "iletisim/"). */

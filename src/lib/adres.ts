@@ -15,6 +15,8 @@ const MARKA: Readonly<Record<string, Yollar>> = {
   // Ürünün tanıtımı yayından önce de açıktır (ADR 0020); alt sayfaları aşağıdadır.
   "cizelge/": { tr: "cizelge/", en: "cizelge/", de: "cizelge/" },
   "tarz/": { tr: "tarz/" },
+  // Türk kanununun istediği metin: karşılığı öbür dillerde yoktur (ADR 0025).
+  "kvkk/": { tr: "kvkk/" },
 };
 
 /** Ürünün alt sayfaları: ürünün adı her dilde aynıdır, alt sayfaların adı çevrilir. */

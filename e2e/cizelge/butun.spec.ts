@@ -14,6 +14,7 @@ const SAYFALAR = [
   "/tr/rehber/ogretmenden-gelemedigi-saatleri-isteme/",
   "/tr/iletisim/",
   "/tr/gizlilik/",
+  "/tr/kvkk/",
   "/tr/kunye/",
   "/tr/yok/",
   ...YABANCI_URUN,

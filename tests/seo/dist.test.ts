@@ -20,7 +20,7 @@ const ORIGIN = `https://${site.alanAdi}`;
 
 /** Marka sayfalarının dildeki adresleri: dizine girenler ve girmeyenler. */
 const MARKA = {
-  tr: { acik: ["", "iletisim/"], kapali: ["kunye/", "gizlilik/", "tarz/"] },
+  tr: { acik: ["", "iletisim/"], kapali: ["kunye/", "gizlilik/", "kvkk/", "tarz/"] },
   en: { acik: ["", "contact/"], kapali: ["legal-notice/", "privacy/"] },
   de: { acik: ["", "kontakt/"], kapali: ["impressum/", "datenschutz/"] },
 };

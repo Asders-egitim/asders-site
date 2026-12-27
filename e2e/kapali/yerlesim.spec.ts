@@ -7,6 +7,7 @@ yerlesimTestleri([
   "/tr/cizelge/",
   "/tr/iletisim/",
   "/tr/gizlilik/",
+  "/tr/kvkk/",
   "/tr/kunye/",
   "/tr/tarz/",
   "/tr/yok/",

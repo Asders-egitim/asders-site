@@ -33,7 +33,13 @@ test("künye ülkeyi yazar; gizlilik saklanan kayıtları ayrı tutar; tarz ilke
   await expect(page.locator("main")).not.toContainText("Adres");
   await page.goto("/tr/gizlilik/");
   await expect(page.locator("main")).toContainText("fatura ve lisans kayıtları bunun dışındadır");
-  await expect(page.locator("main")).not.toContainText(/6698|11\. madde|KVKK/);
+  // Kanun maddeleri ayrı sayfadadır (ADR 0025); gizlilik sayfası sade kalır, yalnız bağlantısını verir.
+  await expect(page.locator("main")).not.toContainText(/6698|11\. madde/);
+  await page.locator('main a[href="/tr/kvkk/"]').click();
+  await expect(page.locator("h1")).toHaveText("KVKK aydınlatma metni");
+  await expect(page.locator("main")).toContainText(
+    /6698\ssayılı.*veri\ssorumlusu.*11\.\smaddesine\sgöre/s,
+  );
   await page.goto("/tr/tarz/");
   await expect(page.locator("#ilkeler li h3")).toHaveCount(7);
   await expect(page.locator("#gorunum h3")).toHaveText([
