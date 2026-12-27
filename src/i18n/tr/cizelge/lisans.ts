@@ -43,14 +43,14 @@ export const lisans = {
   nedir: {
     baslik: "Lisans nedir?",
     metin:
-      "Lisans, deneme bittikten sonra Çizelge’yi kullanma izninizdir. Size bir dosya olarak gelir; içinde kurumunuzun adı ve bitiş tarihi yazar. Dosyanın adı .mozaik-lisans ile biter; Mozaik, Çizelge’nin eski adıdır.",
+      "Lisans, deneme bittikten sonra Çizelge’yi kullanma izninizdir. Size bir dosya olarak gelir; içinde kurumunuzun adı ve bitiş tarihi yazar. Dosyanın adı .cizelge-lisans ile biter.",
     yenileme:
       "Lisans kendiliğinden yenilenmez. Süre dolunca devam edecekseniz bizden yeni lisans dosyası istersiniz.",
   },
   yukle: {
     baslik: "Lisans nasıl yüklenir?",
     adimlar: [
-      "Size gelen .mozaik-lisans dosyasını bilgisayarınıza kaydedin.",
+      "Size gelen .cizelge-lisans dosyasını bilgisayarınıza kaydedin.",
       "Çizelge’de “Ayarlar ve yardım” düğmesine basın, “Lisans” bölümünü açın.",
       "“Lisans dosyası yükle…” düğmesine basın ve dosyayı seçin.",
     ],
@@ -77,7 +77,7 @@ export const lisans = {
   birakirsa: {
     baslik: "ASDers işi bırakırsa ne olur?",
     metin:
-      "Bilgisayara kurulu Çizelge ve “Mozaik.html” dosyası, lisans süreniz boyunca bize bağlanmadan çalışır; lisans internetsiz doğrulanır. Programlarınız kendi bilgisayarınızda durur.",
+      "Bilgisayara kurulu Çizelge ve “ASDers-Cizelge.html” dosyası, lisans süreniz boyunca bize bağlanmadan çalışır; lisans internetsiz doğrulanır. Programlarınız bilgisayarınızda durur.",
     tarayici:
       "Tarayıcıda açılan sürüm bizim adresimizden gelir; adres kapanırsa çalışacağına söz veremeyiz. Yeni lisans da verilemez: süreniz dolunca programınız ve kaydettiğiniz dosya yalnız bakmak için açılır. Değiştiremez, yazdıramaz, gönderemez, PDF ya da Excel alamazsınız.",
   },

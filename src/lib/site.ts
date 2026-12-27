@@ -13,8 +13,6 @@ export interface Urun {
   ad: string;
   /** Cümle içinde, karışmayacağı yerde kullanılan kısa ad. */
   kisaAd: string;
-  /** Yayındaki uygulamanın bugünkü adı; yalnız yapısal veride (`alternateName`). */
-  eskiAd: string;
   /** Tarayıcıda açılan hâli. */
   uygulama: string;
   tanim: string;

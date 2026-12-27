@@ -12,7 +12,7 @@ import baslikYolu from "@fontsource-variable/bricolage-grotesque/files/bricolage
 import type { ImageMetadata } from "astro";
 import Marka from "../components/Marka.astro";
 import Seo from "../components/Seo.astro";
-import { ceviri, urunSozleri } from "../i18n";
+import { ceviri } from "../i18n";
 import { adres } from "../lib/adres";
 import type { SayfaOzellikleri } from "../lib/seo";
 import { type Dil, eposta, site, urunAcik } from "../lib/site";
@@ -27,13 +27,11 @@ interface Props extends SayfaOzellikleri {
   dil: Dil;
   /** Paylaşım görseli (öntanım: ASDers'inki). */
   paylasim?: { gorsel: ImageMetadata; alt: string };
-  /** Ürün sayfası: alt bilgiye eski ad satırı eklenir. */
-  urun?: boolean;
   /** Geniş ekranda kap genişler (styles/asders.css). */
   genis?: boolean;
 }
 
-const { dil, urun = false, genis = false, ...seo } = Astro.props;
+const { dil, genis = false, ...seo } = Astro.props;
 const t = ceviri(dil);
 const telif = `© ${new Date().getFullYear()} ${site.marka}`;
 const baski = { adres: `${site.alanAdi}${Astro.url.pathname}`, eposta };
@@ -64,7 +62,6 @@ const fontlar = [baslikYolu, baslikEkYolu, sansYolu, sansTurkceYolu];
       <Fragment slot="imza">
         <a class="alt-marka" href={adres(dil, "")} aria-label={`${site.marka}, ${t.anaSayfaBagi}`}><Marka />{site.marka}</a>
         <span class="imza-satiri">{t.altBilgi.imza}</span>
-        {urun && urunAcik(dil) && <span class="imza-satiri">{urunSozleri(dil).eskiAd}</span>}
       </Fragment>
     </AltBilgi>
   </body>

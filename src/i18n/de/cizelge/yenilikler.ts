@@ -15,7 +15,7 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
     {
       surum: "7.0",
       maddeler: [
-        "Neuer Name: ASDers Çizelge, früher Mozaik. Der alte Name steht noch bei heruntergeladenen Dateien, am Desktop-Symbol und am Ende des Lizenzdateinamens (.mozaik-lisans).",
+        "Neuer Name: ASDers Çizelge.",
         "Beim ersten Öffnen führt Çizelge Sie durch Tage, Stunden, Lehrkräfte, Klassen und Unterricht. Kommt Ihre Liste aus Excel, fragt es Tage und Stunden einmal am Ende ab. Dann klicken Sie auf „Stundenplan erstellen“.",
         "Neu ist „Aus Excel übernehmen“: Listen von Lehrkräften, Klassen, Unterricht und nicht verfügbaren Tagen kommen aus einer Datei. Eine Excel-Vorlage gibt es auch.",
         "Beim Drucken gibt es vier Ansichten und drei Farbvarianten. Leere Tage und Stunden lassen sich ausblenden, eine Fußnote lässt sich ergänzen.",
@@ -37,7 +37,6 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
     {
       surum: "5.0",
       maddeler: [
-        "Diese Version erschien unter dem Namen Mozaik.",
         "Jeder Tag kann eigene Uhrzeiten und eine eigene Stundenzahl haben. Es gibt fertige Unterrichtszeiten für Nachhilfeschule, Gymnasium und Mittelschule.",
         "Alle Klassen oder alle Lehrkräfte passen auf ein Blatt (A3 oder A4). Raumplan, Logo und Platz für eine Unterschrift kamen dazu.",
         "Der Export als Excel- und CSV-Datei kam dazu.",

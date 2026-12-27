@@ -43,14 +43,14 @@ export const lisans: UrunSozleri["lisans"] = {
   nedir: {
     baslik: "Was ist eine Lizenz?",
     metin:
-      "Mit der Lizenz dürfen Sie Çizelge nach der Testzeit nutzen. Sie kommt als Datei; darin stehen der Name Ihrer Einrichtung und das Enddatum. Der Dateiname endet auf .mozaik-lisans: Mozaik ist der frühere Name von Çizelge, „lisans“ heißt auf Türkisch Lizenz.",
+      "Mit der Lizenz dürfen Sie Çizelge nach der Testzeit nutzen. Sie kommt als Datei; darin stehen der Name Ihrer Einrichtung und das Enddatum. Der Dateiname endet auf .cizelge-lisans; „lisans“ heißt auf Türkisch Lizenz.",
     yenileme:
       "Die Lizenz verlängert sich nicht von selbst. Möchten Sie danach weitermachen, fordern Sie bei uns eine neue Lizenzdatei an.",
   },
   yukle: {
     baslik: "Lizenz laden",
     adimlar: [
-      "Speichern Sie die Datei mit der Endung .mozaik-lisans auf Ihrem Computer.",
+      "Speichern Sie die Datei mit der Endung .cizelge-lisans auf Ihrem Computer.",
       "Klicken Sie in Çizelge auf „Einstellungen und Hilfe“ und öffnen Sie den Bereich „Lizenz“.",
       "Klicken Sie auf „Lizenzdatei laden…“ und wählen Sie die Datei aus.",
     ],
@@ -77,7 +77,7 @@ export const lisans: UrunSozleri["lisans"] = {
   birakirsa: {
     baslik: "Was, wenn ASDers aufhört?",
     metin:
-      "Das installierte Çizelge und die Datei „Mozaik.html“ laufen bis zum Ende Ihrer Lizenz ohne Verbindung zu uns; die Lizenz wird offline geprüft. Ihre Stundenpläne liegen auf Ihrem eigenen Computer.",
+      "Das installierte Çizelge und die Datei „ASDers-Cizelge.html“ laufen bis zum Ende Ihrer Lizenz ohne Verbindung zu uns; die Lizenz wird offline geprüft. Ihre Stundenpläne liegen auf Ihrem eigenen Computer.",
     tarayici:
       "Die Browserversion kommt von unserer Adresse; wird diese abgeschaltet, können wir nicht versprechen, dass sie läuft. Auch neue Lizenzen gäbe es nicht: Nach Ablauf öffnen sich Stundenplan und gespeicherte Datei nur zum Ansehen. Bearbeiten, Drucken, Senden und der Export als PDF oder Excel gingen nicht mehr.",
   },

@@ -66,7 +66,7 @@ export const veriVeYedek: YardimBolumu = {
     },
     {
       kimlik: "tek-dosya",
-      soru: "“Mozaik.html” dosyasını başka bilgisayarda açtım, programım yok.",
+      soru: "“ASDers-Cizelge.html” dosyasını başka bilgisayarda açtım, programım yok.",
       yanit: [
         "Programınız .html dosyasının içinde değil, daha önce açtığınız bilgisayarın tarayıcısındadır. Eski bilgisayarda “Başka bilgisayara götür…” ile dosyaya kaydedin, yenisinde “Dosyadan aç…” deyin.",
       ],

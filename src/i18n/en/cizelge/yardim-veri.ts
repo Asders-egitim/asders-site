@@ -69,7 +69,7 @@ export const veriVeYedek: YardimBolumu = {
     },
     {
       kimlik: "tek-dosya",
-      soru: "I opened “Mozaik.html” on another computer and my timetable is not there.",
+      soru: "I opened “ASDers-Cizelge.html” on another computer and my timetable is not there.",
       yanit: [
         "Your timetable is not inside the .html file; it is in the browser of the computer where you opened it before. On the old computer, save it to a file with “Take to another computer…”; on the new one, press “Open from file…”.",
       ],

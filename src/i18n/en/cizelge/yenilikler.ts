@@ -14,7 +14,7 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
     {
       surum: "7.0",
       maddeler: [
-        "New name: ASDers Çizelge, formerly Mozaik. You will see the old name on downloaded files, on the desktop icon and at the end of the licence file name (.mozaik-lisans).",
+        "New name: ASDers Çizelge.",
         "The first time you open it, Çizelge takes you through setup: days, hours, teachers, classes, lessons. If you import your list from Excel, it asks about days and hours once, at the end. Then you press “Build the timetable”.",
         "“Take from Excel” is new: lists of teachers, classes, lessons and unavailable days come from a file. An Excel template is there too.",
         "Printing has four looks and three colour choices. You can hide empty days and periods and add a note at the foot of the sheet.",
@@ -36,7 +36,6 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
     {
       surum: "5.0",
       maddeler: [
-        "This version was released under the name Mozaik.",
         "Each day can have its own times and number of lessons. Ready-made lesson times were added for tutoring centres, high schools and middle schools.",
         "All classes or all teachers print on a single sheet (A3 or A4). A room timetable, a logo and a space for a signature were added.",
         "Export to Excel and CSV files was added.",

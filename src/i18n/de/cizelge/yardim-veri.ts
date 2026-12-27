@@ -69,7 +69,7 @@ export const veriVeYedek: YardimBolumu = {
     },
     {
       kimlik: "tek-dosya",
-      soru: "Ich habe „Mozaik.html“ an einem anderen Computer geöffnet, und mein Stundenplan fehlt.",
+      soru: "Ich habe „ASDers-Cizelge.html“ an einem anderen Computer geöffnet, und mein Stundenplan fehlt.",
       yanit: [
         "Ihr Stundenplan liegt nicht in der .html-Datei, sondern im Browser des Computers, an dem Sie sie zuvor geöffnet haben. Speichern Sie dort mit „Auf einen anderen Computer mitnehmen…“ in eine Datei und klicken Sie am neuen auf „Aus Datei öffnen…“.",
       ],

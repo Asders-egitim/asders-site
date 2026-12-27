@@ -13,7 +13,7 @@ export const yenilikler = {
     {
       surum: "7.0",
       maddeler: [
-        "Yeni ad: ASDers Çizelge. Eski adı Mozaik’ti. İndirilen dosyaların adında, masaüstündeki simgede ve lisans dosyasının adının sonunda (.mozaik-lisans) bu adı görürsünüz.",
+        "Yeni ad: ASDers Çizelge.",
         "İlk açılışta Çizelge sizi adım adım götürür: günler, saatler, öğretmenler, sınıflar, dersler. Listenizi Excel’den alırsanız Çizelge günleri ve saatleri en sonda bir kez sorar. Sonunda “Programı diz” düğmesine basarsınız.",
         "“Excel’den al” eklendi. Öğretmen, sınıf, ders ve gelemediği gün listelerini dosyadan alırsınız. Hazır Excel tablosunu (şablonu) da oradan indirirsiniz.",
         "Yazdırmada dört görünüm ve üç renk seçimi var. Boş gün ve saatler gizlenebilir, kâğıdın altına not yazılabilir.",
@@ -35,7 +35,6 @@ export const yenilikler = {
     {
       surum: "5.0",
       maddeler: [
-        "Bu sürüm Mozaik adıyla yayımlandı.",
         "Günlerin kendi saatleri ve ders sayısı olabilir; dershane, lise ve ortaokul için hazır ders saatleri geldi.",
         "Bütün sınıflar ya da öğretmenler tek kâğıda basılır (A3 ya da A4). Derslik programı, logo ve imza yeri eklendi.",
         "Excel ve CSV dosyasına aktarma eklendi.",

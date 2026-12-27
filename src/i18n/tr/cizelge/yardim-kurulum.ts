@@ -96,13 +96,6 @@ export const kurulumVeTarayici: YardimBolumu = {
       baglanti: { ad: "Windows’a kurma", yol: "cizelge/indir/#windows" },
       ara: "virüs zararlı güvenli mi güvenlik uyarısı",
     },
-    {
-      kimlik: "mozaik",
-      soru: "Dosyanın adı neden Mozaik?",
-      yanit: [
-        `Çizelge’nin eski adı Mozaik’ti. ${surumeGore("İndirdiğiniz", "İndireceğiniz")} dosyaların adında ve lisans dosyasının adının sonunda (.mozaik-lisans) bu adı görürsünüz. Açılan programın adı ASDers Çizelge’dir; masaüstündeki ve Başlat menüsündeki simge ise şimdilik Mozaik adını taşır.`,
-      ],
-    },
   ],
 };
 

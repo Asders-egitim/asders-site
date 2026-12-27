@@ -228,7 +228,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "lisans-yukleme",
       soru: "Lisans dosyasını nasıl yüklerim?",
       yanit: [
-        "“Ayarlar ve yardım” düğmesine basın, “Lisans” bölümünde “Lisans dosyası yükle…” deyin ve size gönderdiğimiz dosyayı seçin; adı .mozaik-lisans ile biter. İnternet gerekmez. Dosya kaybolursa bize yazın.",
+        "“Ayarlar ve yardım” düğmesine basın, “Lisans” bölümünde “Lisans dosyası yükle…” deyin ve size gönderdiğimiz dosyayı seçin; adı .cizelge-lisans ile biter. İnternet gerekmez. Dosya kaybolursa bize yazın.",
       ],
       baglanti: { ad: "Adım adım", yol: "cizelge/lisans/#yukleme" },
     },

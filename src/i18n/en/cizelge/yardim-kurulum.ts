@@ -91,13 +91,6 @@ export const kurulumVeTarayici: YardimBolumu = {
       baglanti: { ad: "Installing on Windows", yol: "cizelge/indir/#windows" },
       ara: "virus malware harmful safe security warning smartscreen",
     },
-    {
-      kimlik: "mozaik",
-      soru: "Why is the file called Mozaik?",
-      yanit: [
-        `Mozaik is the old name of Çizelge. You will see it in the names of the files you ${surumeGore("downloaded", "will download")} and at the end of the licence file name (.mozaik-lisans). The program that opens is called ASDers Çizelge; for now, the icons on the desktop and in the Start menu still say Mozaik.`,
-      ],
-    },
   ],
 };
 

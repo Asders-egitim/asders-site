@@ -19,8 +19,8 @@ olmayan okurlar var; gizli menü ve 18 px'ten küçük yazı kullanılmaz.
   Yardım ve "Tarayıcıda aç" (ürün ana sayfasında ikincil, öbürlerinde birincil; dokunmatik tablette yerine
   "Bağlantıyı kendinize gönderin"). Rehber kökte genel sayfadır: ürün satırı ve çivit vurgu yoktur.
 - **Alt bilgi tektir:** ürün sütunu (açıkken ürün sayfaları; kapalıyken yalnız "ASDers Çizelge: haftalık ders
-  programı" sözü, bağlantısız), ASDers sütunu ve açıkken Rehber. "Eski adı Mozaik" satırı yalnız ürün
-  sayfalarında.
+  programı" sözü, bağlantısız), ASDers sütunu ve açıkken Rehber. Eski ad satırı 2026-12-27'de kalktı:
+  tek ad ASDers Çizelge.
 - Parçalar `@asders/tarz` 0.5.1'dendir (`UstBilgi` `genel`/`urun`). Hangi bağlantının nerede olduğu tek saf
   modüldedir: `src/layouts/gezinti.ts` (`src/lib`'de olsaydı `i18n` ile klasör döngüsü kurardı).
 - Ölçüler e2e ile sınanır (0.5.1): iki satır 320 px'te 164, 360 ve 390'da 128, 820 ve 1366'da 116 px'i; tek satır

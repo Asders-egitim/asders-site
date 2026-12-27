@@ -238,7 +238,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "lisans-yukleme",
       soru: "Wie lade ich die Lizenzdatei?",
       yanit: [
-        "Klicken Sie auf „Einstellungen und Hilfe“, im Bereich „Lizenz“ auf „Lizenzdatei laden…“ und wählen Sie die Datei, die wir Ihnen gesendet haben; ihr Name endet auf .mozaik-lisans. Internet brauchen Sie nicht. Geht die Datei verloren, schreiben Sie uns.",
+        "Klicken Sie auf „Einstellungen und Hilfe“, im Bereich „Lizenz“ auf „Lizenzdatei laden…“ und wählen Sie die Datei, die wir Ihnen gesendet haben; ihr Name endet auf .cizelge-lisans. Internet brauchen Sie nicht. Geht die Datei verloren, schreiben Sie uns.",
       ],
       baglanti: { ad: "Schritt für Schritt", yol: "cizelge/lisans/#yukleme" },
       ara: "aktivieren freischalten schlüssel lizenz eingeben",
@@ -263,7 +263,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "asders-birakirsa",
       soru: "Was, wenn ASDers damit aufhört?",
       yanit: [
-        "Das installierte Çizelge und „Mozaik.html“ laufen bis zum Ende Ihrer Lizenz ohne uns. Für die Browserversion, die von unserer Adresse kommt, können wir das nicht versprechen. Neue Lizenzen gäbe es nicht; nach Ablauf öffnet sich der Stundenplan nur zum Ansehen.",
+        "Das installierte Çizelge und „ASDers-Cizelge.html“ laufen bis zum Ende Ihrer Lizenz ohne uns. Für die Browserversion, die von unserer Adresse kommt, können wir das nicht versprechen. Neue Lizenzen gäbe es nicht; nach Ablauf öffnet sich der Stundenplan nur zum Ansehen.",
         "Erstellen Sie Ausdrucke, PDF- und Excel-Dateien vor Ablauf.",
       ],
       baglanti: { ad: "Was, wenn ASDers aufhört?", yol: "cizelge/lisans/#birakirsa" },

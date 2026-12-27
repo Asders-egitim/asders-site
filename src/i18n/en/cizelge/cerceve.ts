@@ -7,7 +7,6 @@ import { okulKapsami } from "./yapmaz";
 
 type Cerceve = Pick<
   UrunSozleri,
-  | "eskiAd"
   | "bulunamadi"
   | "ogAlt"
   | "sureNotu"
@@ -25,8 +24,6 @@ export const cerceve: Cerceve = {
   gorseller,
   iletisim,
   form,
-  eskiAd:
-    "ASDers Çizelge used to be called Mozaik; you will see that name on downloaded files and on the icon.",
   bulunamadi: "Looking for ASDers Çizelge? Go to the product page.",
   ogAlt:
     "The name ASDers Çizelge, the heading “Timetabling for schools and tutoring centres” and the Saturday screen of a finished timetable: the lessons of seven classes",

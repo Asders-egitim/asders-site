@@ -35,7 +35,7 @@ export const iletisim: UrunSozleri["iletisim"] = {
       tarayici: "In a browser",
       windows: "Installed on the computer",
       kurmadan: "The file that runs without installing",
-      "tek-dosya": "The “Mozaik.html” file",
+      "tek-dosya": "The “ASDers-Cizelge.html” file",
       linux: "On Linux",
       bilmiyorum: "I don’t know",
     },

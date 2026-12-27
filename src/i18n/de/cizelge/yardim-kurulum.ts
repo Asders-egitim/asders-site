@@ -92,13 +92,6 @@ export const kurulumVeTarayici: YardimBolumu = {
       baglanti: { ad: "Unter Windows installieren", yol: "cizelge/indir/#windows" },
       ara: "virus schädlich sicher sicherheit warnung smartscreen",
     },
-    {
-      kimlik: "mozaik",
-      soru: "Warum heißt die Datei Mozaik?",
-      yanit: [
-        `Mozaik ist der frühere Name von Çizelge. Er steht in den Namen der Dateien${surumeGore("", ", die Sie herunterladen werden,")} und am Ende des Namens der Lizenzdatei (.mozaik-lisans). Das Programm selbst heißt ASDers Çizelge; die Symbole auf dem Desktop und im Startmenü heißen vorerst noch Mozaik.`,
-      ],
-    },
   ],
 };
 

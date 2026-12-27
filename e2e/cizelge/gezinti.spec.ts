@@ -101,17 +101,6 @@ test.describe("üst bilgi", () => {
     await page.goto(REHBER[1] ?? "");
     await expect(page.locator('main a[href="https://cizelge.asders.net/"]:visible')).toHaveCount(1);
   });
-
-  test("eski ad notu yalnız ürün sayfalarının alt bilgisinde", async ({ page }) => {
-    await page.goto(LISANS);
-    await expect(page.locator("body > footer")).toContainText(
-      "ASDers Çizelge’nin eski adı Mozaik’ti; inen dosyalarda ve simgede bu adı görürsünüz.",
-    );
-    for (const yol of REHBER) {
-      await page.goto(yol);
-      await expect(page.locator("body > footer"), yol).not.toContainText("eski adı Mozaik");
-    }
-  });
 });
 
 test.describe("betik kapalı", () => {

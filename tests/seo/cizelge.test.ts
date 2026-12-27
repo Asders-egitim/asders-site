@@ -126,14 +126,9 @@ describe("ürün açık", () => {
   });
 
   const GEZINTI: Record<string, string> = { en: "Main navigation", de: "Hauptnavigation" };
-  it("her sayfada tek gezinti satırı; eski ad notu yalnız üründe", () => {
+  it("her sayfada tek gezinti satırı", () => {
     for (const [ad, icerik] of sayfalar(true).filter(([d]) => d !== "index.html")) {
-      const urun = /^(tr|en|de)\/cizelge\//.test(ad);
       expect(gezintiler(icerik), ad).toEqual([GEZINTI[ad.slice(0, 2)] ?? "Ana gezinti"]);
-      expect(
-        /eski adı Mozaik’ti|called Mozaik|früher Mozaik/.test(bolum(icerik, "footer")),
-        ad,
-      ).toBe(urun);
     }
   });
 
@@ -250,6 +245,15 @@ describe("iki hâlde de aynı olanlar", () => {
   it("bırakılan ad derlemenin hiçbir dosyasında ve dosya adında geçmez", () => {
     for (const acik of [true, false]) {
       expect(eskiAdTasiyanlar(klasor(acik)), `açık: ${acik}`).toEqual([]);
+    }
+  });
+
+  // Bütün dosyalar taranamaz: indirme adresinin depo adı ve tasarım paketinin `as-mozaik` sınıfı gerçektir.
+  it("programın eski adı hiçbir sayfanın okunan yazısında geçmez", () => {
+    for (const acik of [true, false]) {
+      for (const [ad, icerik] of sayfalar(acik)) {
+        expect(gorunenler(icerik).join("\n"), `${ad}, açık: ${acik}`).not.toMatch(/mozaik/i);
+      }
     }
   });
 });

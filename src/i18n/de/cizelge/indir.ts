@@ -55,17 +55,15 @@ export const indir: UrunSozleri["indir"] = {
     baslik: "Unter Windows installieren",
     once: "Bei der Installation kann Windows warnen, weil unsere Datei noch keine Signatur hat, die Windows kennt. Eine Signatur bestätigt, von wem eine Datei stammt. Erscheint die Warnung, klicken Sie auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.",
     anlatim:
-      "Die Installation besteht aus einer Datei: „Mozaik-Kurulum.exe“. Sie verlangt kein Administratorpasswort; das Installationsfenster gibt es nur auf Türkisch.",
+      "Die Installation besteht aus einer Datei: „ASDers-Cizelge-Kurulum.exe“. Sie verlangt kein Administratorpasswort; das Installationsfenster gibt es nur auf Türkisch.",
     adimlar: [
-      "Klicken Sie auf „Für Windows herunterladen“. Die Datei kommt von unserem Konto bei GitHub, wo unsere Dateien liegen (github.com/AlparslanSemiz/Mozaik).",
-      "Doppelklicken Sie auf die heruntergeladene Datei „Mozaik-Kurulum.exe“.",
+      "Klicken Sie auf „Für Windows herunterladen“. Die Datei kommt von unserem Konto bei GitHub, wo unsere Dateien liegen.",
+      "Doppelklicken Sie auf die heruntergeladene Datei „ASDers-Cizelge-Kurulum.exe“.",
       "Folgen Sie den Schritten auf dem Bildschirm.",
     ],
-    eskiAd:
-      "In den Dateinamen steht „Mozaik“, der frühere Name von Çizelge. Auch die Symbole auf dem Desktop und im Startmenü tragen ihn vorerst noch, und der Name der Lizenzdatei endet auf .mozaik-lisans.",
     zararliSoru: "Ist diese Datei schädlich?",
     zararliCevap:
-      "Wir erstellen die Datei selbst; sie kommt von unserem GitHub-Konto (github.com/AlparslanSemiz/Mozaik). Haben Sie Bedenken, installieren Sie nichts und öffnen Sie Çizelge im Browser.",
+      "Wir erstellen die Datei selbst; sie kommt von unserem GitHub-Konto. Haben Sie Bedenken, installieren Sie nichts und öffnen Sie Çizelge im Browser.",
     zararliDugme: "Laden Sie die Datei nur über den Link auf dieser Seite herunter.",
     ozet: "Sie können prüfen, ob die heruntergeladene Datei unverändert ist: Der SHA-256-Wert (Fingerabdruck) jeder Datei steht unter „Für die IT“.",
     ozetBekliyor:
@@ -92,16 +90,16 @@ export const indir: UrunSozleri["indir"] = {
   kurmadan: {
     baslik: "Windows-Datei ohne Installation",
     metin:
-      "„Mozaik.exe“ braucht keine Installation; ein Doppelklick öffnet ASDers Çizelge. Dieselbe Windows-Warnung kann erscheinen. Auch diese Datei schreibt die Sicherung in den Ordner „Ders Programı“ unter „Dokumente“. Vorschläge sucht sie langsamer als das installierte Çizelge. Öffnet sie sich nicht, nehmen Sie die Installationsdatei. „Mozaik.exe“ auf einen anderen Computer zu kopieren, nimmt Ihren Stundenplan nicht mit.",
+      "„ASDers-Cizelge.exe“ braucht keine Installation; ein Doppelklick öffnet ASDers Çizelge. Dieselbe Windows-Warnung kann erscheinen. Auch diese Datei schreibt die Sicherung in den Ordner „Ders Programı“ unter „Dokumente“. Vorschläge sucht sie langsamer als das installierte Çizelge. Öffnet sie sich nicht, nehmen Sie die Installationsdatei. „ASDers-Cizelge.exe“ auf einen anderen Computer zu kopieren, nimmt Ihren Stundenplan nicht mit.",
     dugme: "Datei ohne Installation herunterladen",
   },
   tekDosya: {
-    baslik: "Die Datei „Mozaik.html“",
+    baslik: "Die Datei „ASDers-Cizelge.html“",
     metin:
-      "„Mozaik.html“ ist eine einzelne Datei auf Ihrem Computer; ein Doppelklick öffnet Çizelge im Browser. Zum Öffnen und Arbeiten brauchen Sie kein Internet.",
+      "„ASDers-Cizelge.html“ ist eine einzelne Datei auf Ihrem Computer; ein Doppelklick öffnet Çizelge im Browser. Zum Öffnen und Arbeiten brauchen Sie kein Internet.",
     uyari:
       "Ihr Stundenplan wird nicht in diese Datei geschrieben, sondern liegt in dem Browser, in dem Sie sie öffnen. Kopieren Sie die Datei auf einen USB-Stick und öffnen sie an einem anderen Computer, fehlt der Stundenplan dort. Zum Mitnehmen klicken Sie im Menü „Datei“ auf „Auf einen anderen Computer mitnehmen…“ und erstellen eine eigene Datei.",
-    dugme: "Datei „Mozaik.html“ herunterladen",
+    dugme: "Datei „ASDers-Cizelge.html“ herunterladen",
   },
   linux: {
     baslik: "Wenn Sie Linux nutzen",
@@ -133,7 +131,11 @@ export const indir: UrunSozleri["indir"] = {
         "In Ihrem Benutzerkonto auf dem Computer",
         `Wird von selbst ${KLASOR} geschrieben`,
       ],
-      ["Datei „Mozaik.html“", "In dem Browser, in dem Sie die Datei öffnen", "Wie im Browser"],
+      [
+        "Datei „ASDers-Cizelge.html“",
+        "In dem Browser, in dem Sie die Datei öffnen",
+        "Wie im Browser",
+      ],
     ],
     uyari:
       "Löschen Sie den Browserverlauf zusammen mit den Websitedaten (was Websites auf Ihrem Computer speichern), wird auch der Stundenplan darin gelöscht. Ein Stundenplan aus einem privaten Fenster ist weg, sobald Sie das Fenster schließen.",
@@ -148,8 +150,9 @@ export const indir: UrunSozleri["indir"] = {
       "Im installierten Çizelge und in der Linux-Datei öffnen Sie unter „Einstellungen und Hilfe“ den Bereich „Über“ und klicken auf „Nach Aktualisierungen suchen“. Gibt es eine neue Version, klicken Sie auf „Neue Version herunterladen“, dann auf „Jetzt installieren“ oder „Jetzt neu starten“.",
     ],
     tekDosya:
-      "Wenn Sie die Datei „Mozaik.html“ nutzen, laden Sie die neue auf dieser Seite herunter.",
-    tekDosyaBekliyor: "Auch die neue Version der Datei „Mozaik.html“ erscheint auf dieser Seite.",
+      "Wenn Sie die Datei „ASDers-Cizelge.html“ nutzen, laden Sie die neue auf dieser Seite herunter.",
+    tekDosyaBekliyor:
+      "Auch die neue Version der Datei „ASDers-Cizelge.html“ erscheint auf dieser Seite.",
     uyari:
       "Speichern Sie Ihren Stundenplan zuerst in eine Datei. Eine mit der neuen Version gespeicherte Datei öffnet sich nicht in der alten; aktualisieren Sie alle Computer gemeinsam.",
     degisen: "Was hat sich in der letzten Version geändert?",
@@ -166,7 +169,7 @@ export const indir: UrunSozleri["indir"] = {
       "Deinstallation: Arbeitsstand und Sicherungen bleiben erhalten. Zum Entfernen löschen Sie diese zwei Ordner selbst.",
       "Netzwerk, installiertes Çizelge (Windows): Verbindung zu github.com nur nach Klick auf „Nach Aktualisierungen suchen“; der Download wird zu githubusercontent.com umgeleitet. Fehlt Microsoft WebView2, lädt die Installation es von Microsoft. Die Schaltflächen für WhatsApp und E-Mail öffnen das jeweilige Programm oder die Website. Die Lizenz wird offline geprüft.",
       `Netzwerk, Browserversion: öffnet sich von \`${uygulamaAlani}\` und prüft dort auf neue Versionen. Ihr Stundenplan wird nicht an uns gesendet.`,
-      "Netzwerk, Datei „Mozaik.html“: verbindet sich nicht von selbst.",
+      "Netzwerk, Datei „ASDers-Cizelge.html“: verbindet sich nicht von selbst.",
       `Linux-Datei (AppImage): Die Sicherung wird ${KLASOR} geschrieben. Aktualisiert wird über „Nach Aktualisierungen suchen“, nur dann gibt es eine Verbindung. Zum Entfernen löschen Sie die heruntergeladene Datei; der Sicherungsordner bleibt.`,
       "Zusammenarbeit: kein Server, keine Benutzerkonten, keine Rechte. Schreiben zwei Computer in denselben Ordner, erkennt Çizelge den Konflikt, behält beide Stände und fragt, mit welchem Sie weitermachen.",
     ],

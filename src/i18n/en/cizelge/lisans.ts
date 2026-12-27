@@ -43,14 +43,14 @@ export const lisans: UrunSozleri["lisans"] = {
   nedir: {
     baslik: "About the licence",
     metin:
-      "A licence is your permission to use Çizelge after the trial. It comes as a file that holds the name of your school or centre and the end date. The file name ends in .mozaik-lisans; Mozaik is the old name of Çizelge, and “lisans” is Turkish for licence.",
+      "A licence is your permission to use Çizelge after the trial. It comes as a file that holds the name of your school or centre and the end date. The file name ends in .cizelge-lisans; “lisans” is Turkish for licence.",
     yenileme:
       "A licence does not renew itself. If you want to go on when it ends, ask us for a new licence file.",
   },
   yukle: {
     baslik: "Loading a licence",
     adimlar: [
-      "Save the .mozaik-lisans file we sent you on your computer.",
+      "Save the .cizelge-lisans file we sent you on your computer.",
       "In Çizelge, press “Settings and help” and open the “Licence” section.",
       "Press “Load licence file…” and choose the file.",
     ],
@@ -77,7 +77,7 @@ export const lisans: UrunSozleri["lisans"] = {
   birakirsa: {
     baslik: "What if ASDers stops?",
     metin:
-      "Çizelge installed on a computer and the “Mozaik.html” file work without connecting to us for as long as your licence lasts; the licence is checked offline. Your timetables stay on your own computer.",
+      "Çizelge installed on a computer and the “ASDers-Cizelge.html” file work without connecting to us for as long as your licence lasts; the licence is checked offline. Your timetables stay on your own computer.",
     tarayici:
       "The browser version is served from our web address; if that site goes offline, we cannot promise it will work. New licences could not be issued either: when yours ends, your timetable and saved file open to view only. You could not edit, print, send, or export to PDF or Excel.",
   },

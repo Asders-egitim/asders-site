@@ -39,7 +39,7 @@ const ALT = ["ozellikler/", "indir/", "lisans/", "yardim/", "yenilikler/"].map(
 const URUN = ["cizelge/", ...ALT];
 /** Türkçe kalan adlar: yedek klasörü (uygulama çevirmez), lisans dosyasının eki ve depo adı. */
 const DOSYA_ADLARI =
-  /Ders Programı|ders-programi-tumu\.json|\.mozaik-lisans|„lisans“|“lisans”|com\.dersprogrami\.arac/g;
+  /Ders Programı|ders-programi-tumu\.json|\.cizelge-lisans|„lisans“|“lisans”|com\.dersprogrami\.arac/g;
 
 describe.each([
   ["kapalı", kapaliKlasor(), MARKA],

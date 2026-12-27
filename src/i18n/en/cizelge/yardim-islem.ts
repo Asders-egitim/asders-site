@@ -239,7 +239,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "lisans-yukleme",
       soru: "How do I load the licence file?",
       yanit: [
-        "Press “Settings and help”. In the “Licence” section press “Load licence file…” and choose the file we sent you; its name ends in .mozaik-lisans. You do not need the internet. If you lose the file, write to us.",
+        "Press “Settings and help”. In the “Licence” section press “Load licence file…” and choose the file we sent you; its name ends in .cizelge-lisans. You do not need the internet. If you lose the file, write to us.",
       ],
       baglanti: { ad: "Step by step", yol: "cizelge/lisans/#yukleme" },
       ara: "activate enter key install licence",
@@ -264,7 +264,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "asders-birakirsa",
       soru: "What if ASDers stops doing this?",
       yanit: [
-        "The installed Çizelge and “Mozaik.html” work without us until your licence ends. We cannot promise that for the browser version, which comes from our web address. New licences could not be issued; when yours ends, your timetable opens to view only.",
+        "The installed Çizelge and “ASDers-Cizelge.html” work without us until your licence ends. We cannot promise that for the browser version, which comes from our web address. New licences could not be issued; when yours ends, your timetable opens to view only.",
         "Make your paper, PDF and Excel copies before the time is up.",
       ],
       baglanti: { ad: "What if ASDers stops?", yol: "cizelge/lisans/#birakirsa" },

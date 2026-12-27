@@ -54,17 +54,15 @@ export const indir = {
     baslik: "Windows bilgisayara kurma",
     once: "Kurarken Windows bir uyarı gösterebilir. Bunun nedeni, kurulum dosyamızda Windows’un tanıdığı bir imzanın henüz olmamasıdır. İmza, dosyayı kimin yaptığını gösteren bir onaydır. Uyarı çıkarsa “Daha fazla bilgi” yazısına, sonra “Yine de çalıştır” düğmesine basın.",
     anlatim:
-      "Kurulum tek bir dosyadır: “Mozaik-Kurulum.exe”. Yönetici parolası istemez; kurulum penceresi yalnız Türkçedir.",
+      "Kurulum tek bir dosyadır: “ASDers-Cizelge-Kurulum.exe”. Yönetici parolası istemez; kurulum penceresi yalnız Türkçedir.",
     adimlar: [
-      "“Windows için indir” düğmesine basın. Dosya, dosyalarımızı koyduğumuz GitHub sitesindeki hesabımızdan iner (github.com/AlparslanSemiz/Mozaik).",
-      "İnen “Mozaik-Kurulum.exe” dosyasına çift tıklayın.",
+      "“Windows için indir” düğmesine basın. Dosya, dosyalarımızı koyduğumuz GitHub sitesindeki hesabımızdan iner.",
+      "İnen “ASDers-Cizelge-Kurulum.exe” dosyasına çift tıklayın.",
       "Ekrandaki adımları izleyin.",
     ],
-    eskiAd:
-      "Dosyaların adında “Mozaik” yazar, çünkü Çizelge’nin eski adı Mozaik’ti. Masaüstündeki ve Başlat menüsündeki simge de şimdilik bu adı taşır; lisans dosyasının adı .mozaik-lisans ile biter.",
     zararliSoru: "Bu dosya zararlı mı?",
     zararliCevap:
-      "Dosyayı biz hazırlıyoruz; dosyalarımız GitHub’daki hesabımızdan (github.com/AlparslanSemiz/Mozaik) iner. İçiniz rahat değilse kurmayın, Çizelge’yi tarayıcıda açın.",
+      "Dosyayı biz hazırlıyoruz; dosyalarımız GitHub’daki hesabımızdan iner. İçiniz rahat değilse kurmayın, Çizelge’yi tarayıcıda açın.",
     zararliDugme: "Kuracaksanız yalnız bu sayfadaki bağlantıdan indirin.",
     ozet: "İndirdiğiniz dosyanın değişmediğini denetleyebilirsiniz: her dosyanın SHA-256 özeti (dosyanın parmak izi) “Bilgi işlem sorumlusu için” bölümünde yazar.",
     ozetBekliyor:
@@ -90,16 +88,16 @@ export const indir = {
   kurmadan: {
     baslik: "Kurmadan çalışan Windows dosyası",
     metin:
-      "“Mozaik.exe” kurulum istemez, çift tıklayınca ASDers Çizelge açılır. Aynı Windows uyarısı çıkabilir. Bu dosya da yedeği “Belgeler” klasöründeki “Ders Programı” klasörüne yazar. Sığmayan derse öneriyi bilgisayara kurulu Çizelge kadar hızlı aramaz. Açılmazsa kurulum dosyasını kullanın. “Mozaik.exe” dosyasını başka bilgisayara kopyalamak ders programınızı taşımaz.",
+      "“ASDers-Cizelge.exe” kurulum istemez, çift tıklayınca ASDers Çizelge açılır. Aynı Windows uyarısı çıkabilir. Bu dosya da yedeği “Belgeler” klasöründeki “Ders Programı” klasörüne yazar. Sığmayan derse öneriyi bilgisayara kurulu Çizelge kadar hızlı aramaz. Açılmazsa kurulum dosyasını kullanın. “ASDers-Cizelge.exe” dosyasını başka bilgisayara kopyalamak ders programınızı taşımaz.",
     dugme: "Kurmadan çalışan dosyayı indir",
   },
   tekDosya: {
-    baslik: "“Mozaik.html” dosyası",
+    baslik: "“ASDers-Cizelge.html” dosyası",
     metin:
-      "“Mozaik.html” tek bir dosyadır; bilgisayarınızda durur, çift tıklayınca Çizelge tarayıcınızda açılır. Açmak ve çalışmak için internet gerekmez.",
+      "“ASDers-Cizelge.html” tek bir dosyadır; bilgisayarınızda durur, çift tıklayınca Çizelge tarayıcınızda açılır. Açmak ve çalışmak için internet gerekmez.",
     uyari:
       "Ders programınız bu dosyanın içine yazılmaz, dosyayı açtığınız tarayıcının içinde durur. Dosyayı USB belleğe kopyalayıp başka bilgisayarda açarsanız programınızı orada bulamazsınız. Taşımak için “Dosya” menüsünde “Başka bilgisayara götür…” düğmesine basıp ayrı bir dosya hazırlayın.",
-    dugme: "“Mozaik.html” dosyasını indir",
+    dugme: "“ASDers-Cizelge.html” dosyasını indir",
   },
   linux: {
     baslik: "Linux kullanıyorsanız",
@@ -131,7 +129,11 @@ export const indir = {
         "Bilgisayardaki kullanıcı hesabınızda",
         "“Belgeler” klasöründeki “Ders Programı” klasörüne kendiliğinden yazılır",
       ],
-      ["“Mozaik.html” dosyası", "Dosyayı açtığınız tarayıcının içinde", "Tarayıcıdaki gibi"],
+      [
+        "“ASDers-Cizelge.html” dosyası",
+        "Dosyayı açtığınız tarayıcının içinde",
+        "Tarayıcıdaki gibi",
+      ],
     ],
     uyari:
       "Tarayıcının geçmişini site verileriyle (sitelerin bilgisayarınızda tuttuğu kayıtlarla) birlikte silerseniz içindeki ders programı da silinir. Tarayıcının gizli penceresinde hazırladığınız ders programı, pencereyi kapatınca silinir.",
@@ -145,8 +147,8 @@ export const indir = {
       "Tarayıcıda “Yeni sürüm hazır” yazınca “Yenile”ye basın; açık duran sayfa kendiliğinden yenilenmez.",
       `Bilgisayara kurulu Çizelge’de ve Linux dosyasında “Ayarlar ve yardım”da “Hakkında”yı açıp “Güncellemeleri denetle” düğmesine basın. Yeni sürüm varsa “Yeni sürümü indir”, sonra “Şimdi kur” ya da “Şimdi yeniden başlat” düğmesine basın.`,
     ],
-    tekDosya: "“Mozaik.html” dosyasını kullanıyorsanız yenisini bu sayfadan indirirsiniz.",
-    tekDosyaBekliyor: "“Mozaik.html” dosyasının yeni sürümü de bu sayfada yayımlanacak.",
+    tekDosya: "“ASDers-Cizelge.html” dosyasını kullanıyorsanız yenisini bu sayfadan indirirsiniz.",
+    tekDosyaBekliyor: "“ASDers-Cizelge.html” dosyasının yeni sürümü de bu sayfada yayımlanacak.",
     uyari:
       "Önce programınızı dosyaya kaydedin. Yeni sürümde kaydettiğiniz dosya, eski sürümde açılmaz; bütün bilgisayarlarınızı birlikte güncelleyin.",
     degisen: "Son sürümde ne değişti?",
@@ -163,7 +165,7 @@ export const indir = {
       `Kaldırma: Çizelge kaldırılınca çalışma kaydı ve yedekler yerinde kalır. Silmek isterseniz bu iki klasörü elle silersiniz.`,
       `Ağ, bilgisayara kurulu Çizelge (Windows): yalnız “Güncellemeleri denetle”ye basılınca github.com’a bağlanır, indirme githubusercontent.com’a yönlenir. Bilgisayarda Microsoft WebView2 yoksa kurulum onu Microsoft’tan indirir. WhatsApp ve e-posta düğmeleri ilgili programı ya da siteyi açar. Lisans internetsiz doğrulanır.`,
       `Ağ, tarayıcıda açılan sürüm: \`${uygulamaAlani}\` adresinden açılır ve yeni sürüm var mı diye aynı adrese bakar. Ders programınız bize gönderilmez.`,
-      `Ağ, “Mozaik.html” dosyası: kendiliğinden hiçbir adrese bağlanmaz.`,
+      `Ağ, “ASDers-Cizelge.html” dosyası: kendiliğinden hiçbir adrese bağlanmaz.`,
       `Linux dosyası (AppImage): yedek “Belgeler” klasöründeki “Ders Programı” klasörüne yazılır. Güncelleme “Güncellemeleri denetle” ile yapılır, ağa o zaman bağlanır. Kaldırmak için indirdiğiniz dosyayı silersiniz; yedek klasörü yerinde kalır.`,
       "Ortak çalışma: sunucu, kullanıcı hesabı ve yetki yoktur. İki bilgisayar aynı klasöre yazarsa Çizelge çakışmayı fark eder, iki hâli de saklar ve hangisiyle devam edeceğinizi sorar.",
     ],

@@ -9,28 +9,28 @@
   "dosyalar": [
     {
       "kimlik": "windows",
-      "ad": "Mozaik-Kurulum.exe",
+      "ad": "ASDers-Cizelge-Kurulum.exe",
       "sistem": "Windows",
       "boyut": "",
       "sha256": ""
     },
     {
       "kimlik": "windows-tasinabilir",
-      "ad": "Mozaik.exe",
+      "ad": "ASDers-Cizelge.exe",
       "sistem": "Windows",
       "boyut": "",
       "sha256": ""
     },
     {
       "kimlik": "linux",
-      "ad": "Mozaik-linux-x86_64.AppImage",
+      "ad": "ASDers-Cizelge-linux-x86_64.AppImage",
       "sistem": "Linux",
       "boyut": "",
       "sha256": ""
     },
     {
       "kimlik": "tek-dosya",
-      "ad": "Mozaik.html",
+      "ad": "ASDers-Cizelge.html",
       "sistem": "Her bilgisayar",
       "boyut": "",
       "sha256": ""

@@ -30,7 +30,12 @@ const { adlar } = JSON.parse(readFileSync("tests/veri/arayuz-adlari.json", "utf8
 
 /** Uygulamanın değil: dosya ve klasör adları, Windows ile tarayıcının sözleri, sitenin kendi düğme ve bölümleri, örnek cümle. */
 const ORTAK_DIS = [
-  ...["Mozaik", "Mozaik.exe", "Mozaik.html", "Mozaik-Kurulum.exe", "ders-programi-tumu.json"],
+  ...[
+    "ASDers-Cizelge.exe",
+    "ASDers-Cizelge.html",
+    "ASDers-Cizelge-Kurulum.exe",
+    "ders-programi-tumu.json",
+  ],
   ...["Ders Programı", "lisans", "PDF", "WhatsApp", "!", "?"],
 ];
 
