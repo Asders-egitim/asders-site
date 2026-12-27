@@ -13,7 +13,7 @@ export const kvkk = {
     {
       baslik: "Kim sorumlu?",
       metin:
-        "Bize ulaşan kişisel bilgilerden ASDers (Adem Semiz ve Alparslan Semiz) veri sorumlusu olarak sorumludur. Bize {eposta} adresinden ulaşabilirsiniz.",
+        "Bize ulaşan kişisel bilgilerden, ASDers’i kuran Adem Semiz ve Alparslan Semiz birlikte sorumludur. Kanun buna “veri sorumlusu” der: bilgilerinizin neden ve nasıl kullanılacağına karar veren. Bize {eposta} adresinden ulaşabilirsiniz.",
     },
     {
       baslik: "Hangi bilgileri alırız?",
@@ -27,40 +27,40 @@ export const kvkk = {
     {
       baslik: "Neden kullanırız, neye dayanırız?",
       metin:
-        "Her iş için Kanun’un 5. maddesindeki bir sebebe dayanırız. Bilgilerinizi satmayız, reklam için kullanmayız.",
+        "Her iş için Kanun’un 5. maddesinin 2. fıkrasındaki bir sebebe dayanırız; hangi bent olduğunu parantez içinde yazdık. Bilgilerinizi satmayız, reklam için kullanmayız.",
       maddeler: [
-        "Lisans isteğinizi karşılamak: sözleşmenin kurulması ve yerine getirilmesi için gerekli olması (5/2-c).",
-        "Öbür sorularınızı yanıtlamak: size yanıt vermekteki meşru menfaatimiz (5/2-f).",
-        "Fatura kesmek ve kaydını saklamak: hukuki yükümlülüğümüz (5/2-ç).",
-        "Siteyi ve formu robotlara ve saldırılara karşı korumak: güvenliği sağlamaktaki meşru menfaatimiz (5/2-f).",
-        "Bir anlaşmazlıkta hakkımızı korumak: bir hakkın kullanılması ya da korunması için zorunlu olması (5/2-e).",
+        "Lisans isteğinizi karşılamak: sözleşmenin kurulması ve yerine getirilmesi için gerekli olması (c bendi). Kurumunuz adına yazıyorsanız haklı ihtiyacımız (f bendi).",
+        "Öbür sorularınızı yanıtlamak, istediyseniz Çizelge açılınca size haber vermek: haklı ihtiyacımız, kanundaki adıyla meşru menfaat (f bendi).",
+        "Fatura kesmek ve kaydını saklamak: yasanın bizden istemesi (ç bendi).",
+        "Siteyi ve formu robotlara ve saldırılara karşı korumak: haklı ihtiyacımız (f bendi).",
+        "Bir anlaşmazlıkta hakkımızı korumak: bunun için gerekli olması (e bendi).",
       ],
     },
     {
       baslik: "Nasıl toplarız?",
       metin:
-        "Elektronik yolla: siz formu gönderince, bize e-posta yazınca ya da siteyi açınca. Çerez kullanmayız.",
+        "Elektronik yolla: siz formu gönderince, bize e-posta yazınca ya da siteyi veya Çizelge’yi tarayıcıda açınca. Bu site bilgisayarınıza çerez bırakmaz.",
     },
     {
       baslik: "Kime gider?",
       metin:
-        "Siteyi, robot denetimini ve formdan gelen mesajın e-posta kutumuza iletilmesini ABD’li Cloudflare şirketi yürütür. E-posta kutumuzu tutan hizmetin bilgisayarları da yurt dışında olabilir. Yani bilgileriniz bu işler için yurt dışına gidebilir. Bunların dışında yalnız yasanın yetki verdiği kurumlar isterse onlara veririz.",
+        "Siteyi, robot denetimini ve formdan gelen mesajın e-posta kutumuza iletilmesini ABD’li Cloudflare şirketi yürütür. E-posta kutumuzu tutan hizmetin bilgisayarları da yurt dışında olabilir. Yani bilgileriniz bu işler için yurt dışına gidebilir. Fatura kesilirken bilgileriniz fatura ve muhasebe işini yapanlara da gidebilir. Yasanın yetki verdiği kurumlar isterse onlara veririz.",
     },
     {
       baslik: "Ne kadar saklarız?",
       metin:
-        "Mesajınızın sitede bir kopyası kalmaz, e-posta kutumuzda durur. Silinmesini isterseniz sileriz. Yasaların saklamamızı istediği fatura ve lisans kayıtları bunun dışındadır. Sitenin teknik kayıtlarını Cloudflare kısa bir süre tutar, sonra kendiliğinden siler.",
+        "Mesajınızın sitede bir kopyası kalmaz, e-posta kutumuzda durur. İşi bitince sileriz; isterseniz daha önce de sileriz. Lisans kaydınızı lisansınız sürdükçe, faturaları yasanın istediği süre boyunca saklarız. Sitenin teknik kayıtlarını Cloudflare kısa bir süre tutar, sonra kendiliğinden siler.",
     },
     {
       baslik: "Çizelge’ye yazdıklarınız",
       metin:
-        "ASDers Çizelge’ye yazdığınız öğretmen ve sınıf adları, telefonlar ve ders programı kendi bilgisayarınızda durur, bize gelmez. Bu bilgilerin veri sorumlusu okulunuz ya da kurumunuzdur; öğretmenlerinizi bilgilendirmek de ona düşer.",
+        "ASDers Çizelge’ye yazdığınız öğretmen ve sınıf adları, telefonlar ve ders programı kendi bilgisayarınızda durur, bize kendiliğinden gelmez. Yedek dosyanızı bize siz gönderirseniz içindeki adlar ve telefonlar da gelir. Bu bilgilerin veri sorumlusu okulunuz ya da kurumunuzdur; öğretmenlerinizi bilgilendirmek de ona düşer.",
     },
     {
       baslik: "Haklarınız",
       metin: "Kanun’un 11. maddesine göre bize başvurup şunları isteyebilirsiniz:",
       maddeler: [
-        "Kişisel bilginizi kullanıp kullanmadığımızı öğrenmek, kullandıysak ayrıntısını sormak.",
+        "Bizde kişisel bilginiz olup olmadığını öğrenmek, varsa ayrıntısını sormak.",
         "Neden kullandığımızı ve amacına uygun kullanıp kullanmadığımızı öğrenmek.",
         "Yurt içinde ya da yurt dışında kime verdiğimizi bilmek.",
         "Eksik ya da yanlışsa düzeltilmesini istemek.",
@@ -73,7 +73,7 @@ export const kvkk = {
     {
       baslik: "Nasıl başvurursunuz?",
       metin:
-        "{eposta} adresine adınızı ve ne istediğinizi yazın. En kısa sürede, en geç otuz gün içinde ücretsiz yanıtlarız; işin ayrıca bir maliyeti olursa Kurul’un belirlediği ücret alınabilir. Yanıtımız size yetmezse Kişisel Verileri Koruma Kurulu’na şikâyet edebilirsiniz.",
+        "{eposta} adresine adınızı ve ne istediğinizi yazın. En kısa sürede, en geç otuz gün içinde ücretsiz yanıtlarız; işin ayrıca bir maliyeti olursa Kişisel Verileri Koruma Kurulu’nun belirlediği ücret alınabilir. Yanıtımız size yetmezse bu Kurul’a şikâyet edebilirsiniz.",
     },
   ],
   tarih: "Bu metni en son 27 Aralık 2026’da güncelledik.",
