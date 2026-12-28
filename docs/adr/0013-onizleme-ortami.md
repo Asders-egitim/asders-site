@@ -1,7 +1,7 @@
 # 0013: Önizleme ortamı (onizleme.asders.net)
 
 Tarih: 2026-12-23
-Durum: Kabul edildi (yükleme henüz yapılmadı)
+Durum: Kapandı (2026-12-28: kod silindi; paneldeki Worker ve DNS kaydı elle silinir)
 Kapı: 2Y
 
 ## Bağlam

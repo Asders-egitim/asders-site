@@ -1,9 +1,8 @@
-// İstek yönlendirme: asıl adres, önizlemenin robots.txt'i, kök, sağlık, form ucu, kapalıyken ürün adresleri,
+// İstek yönlendirme: asıl adres, kök, sağlık, form ucu, kapalıyken ürün adresleri,
 // sonra statik varlıklar.
 // Ürünün açık olduğu diller parametredir; bağlama (ayardan okuma) worker/index.ts'dedir.
 import { kokDili } from "./core/dil";
 import { type Dil, dilSec } from "./core/iletisim";
-import { onizlemeDosyasi } from "./core/onizleme";
 import { urunlerBolumu, urunYolununDili } from "./core/urun";
 import { asilAdres, asilaYonlendir, jsonYanit, yonlendir } from "./core/yanit";
 import type { Env } from "./env";
@@ -18,8 +17,6 @@ export async function yonlendirici(
   const asil = asilAdres(istek.url, env.ALAN_ADI, env.HTTPS_ZORLA === "evet");
   if (asil !== null) return asilaYonlendir(asil, env.ALAN_ADI);
   const yol = new URL(istek.url).pathname;
-  const onizleme = env.ONIZLEME === "evet" ? onizlemeDosyasi(yol) : null;
-  if (onizleme !== null) return onizleme;
   // Kök adres tarayıcının diline gider; sayfalar /<dil>/ altındadır.
   if (yol === "/") {
     const dil = kokDili(istek.headers.get("accept-language"));

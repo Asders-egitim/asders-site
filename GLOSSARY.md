@@ -23,7 +23,6 @@ Kod, test ve belgede aynı ad kullanılır. Yeni terim buraya eklenir.
 | Üst satır                | Üst bilginin her sayfadaki tek satırı: "ASDers" ve üç bağlantı (ADR 0015). |
 | Konu (bilgi sayfası)     | Yardım, İndir, Lisans ve Yenilikler'de sağdaki listenin kapalı bir satırı (`ic/Konu.astro`). |
 | Ayrıntılar               | Özellikler'de her başlığın altındaki kapalı kutu; görünen yalnız iki cümledir. |
-| Önizleme                 | `onizleme.asders.net`: ürün sayfaları açık hâlin arama motorlarına kapalı kopyası (ADR 0013). |
 | Rehber                   | Yazı bölümü (`/tr/rehber/`); içerik koleksiyonunun adı `blog`.                                |
 | Lisans isteği            | Formun `lisans` türü: kurum adı, ad, e-posta, isteğe bağlı telefon; öğretmen, şube, bilgisayar sayısı; mesaj. |
 | Konu                     | Ürün açıkken iletişim formunda seçilen başlık: lisans, uyar (kurumuma uyar mı), takıldım, cizelge, başka. `takildim` iki ek soru açar (nerede, ekran). Üründen gelen bağlantı `?konu=cizelge` taşır. |
