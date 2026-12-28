@@ -20,7 +20,7 @@ export const veriVeYedek: YardimBolumu = {
       ara: "bilgisayar bozulursa bozuldu çöktü çalınırsa yedekleme",
       yanit: ["Yedek almanın yolu budur:"],
       maddeler: [
-        "“Dosya” menüsünde “Başka bilgisayara götür…” düğmesine basın.",
+        "“Dosya” menüsünde “Yedek al…” düğmesine basın.",
         "Birden çok programınız varsa “Bütün programlarımı koy” kutusunu işaretleyin.",
         "“Dosyayı hazırla” düğmesine basın.",
         "Dosyayı USB belleğe kopyalayın ya da kendinize e-postayla gönderin.",
@@ -53,7 +53,7 @@ export const veriVeYedek: YardimBolumu = {
       kimlik: "baska-bilgisayar",
       soru: "Başka bilgisayara nasıl geçerim?",
       yanit: [
-        "Eski bilgisayarda “Dosya” menüsünden “Başka bilgisayara götür…” ile programınızı dosyaya kaydedin. Dosyayı yeni bilgisayara taşıyın, orada “Dosyadan aç…” deyip seçin. Açılan dosya ayrı bir program olur, oradaki programların yerine geçmez. Lisans dosyanızı yeni bilgisayara da yükleyin.",
+        "Eski bilgisayarda “Dosya” menüsünden “Yedek al…” ile programınızı dosyaya kaydedin. Dosyayı yeni bilgisayara taşıyın, orada “Dosyadan aç…” deyip seçin. Açılan dosya ayrı bir program olur, oradaki programların yerine geçmez. Lisans dosyanızı yeni bilgisayara da yükleyin.",
       ],
     },
     {
@@ -66,9 +66,9 @@ export const veriVeYedek: YardimBolumu = {
     },
     {
       kimlik: "tek-dosya",
-      soru: "“Mozaik.html” dosyasını başka bilgisayarda açtım, programım yok.",
+      soru: "“ASDers-Cizelge.html” dosyasını başka bilgisayarda açtım, programım yok.",
       yanit: [
-        "Programınız .html dosyasının içinde değil, daha önce açtığınız bilgisayarın tarayıcısındadır. Eski bilgisayarda “Başka bilgisayara götür…” ile dosyaya kaydedin, yenisinde “Dosyadan aç…” deyin.",
+        "Programınız .html dosyasının içinde değil, daha önce açtığınız bilgisayarın tarayıcısındadır. Eski bilgisayarda “Yedek al…” ile dosyaya kaydedin, yenisinde “Dosyadan aç…” deyin.",
       ],
     },
     {

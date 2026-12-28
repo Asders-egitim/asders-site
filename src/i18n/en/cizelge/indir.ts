@@ -51,7 +51,7 @@ export const indir: UrunSozleri["indir"] = {
         "Press “Check for updates”, then download and install the new version",
       ],
     ],
-    not: "Çizelge in a browser and Çizelge installed on a computer do not see each other’s timetables. To switch, open the “File” menu, press “Take to another computer…” (this is also the backup button) and save a file. In the other one, press “Open from file…”. You do the same when both are on one computer.",
+    not: "Çizelge in a browser and Çizelge installed on a computer do not see each other’s timetables. To switch, open the “File” menu, press “Back up…” and save a file. In the other one, press “Open from file…”. You do the same when both are on one computer.",
     kurulu: `Installed on a computer, Çizelge opens without the internet and writes a backup to a folder by itself.${surumeGore(" Choose this if you might forget to make backups.", "")}`,
     ilkKez: "First time? Start step by step",
   },
@@ -59,17 +59,15 @@ export const indir: UrunSozleri["indir"] = {
     baslik: "Installing on Windows",
     once: "Windows may show a warning during installation, because our file does not yet have a signature that Windows recognises. A signature confirms who made a file. If the warning appears, press “More info” and then “Run anyway”.",
     anlatim:
-      "The installer is a single file: “Mozaik-Kurulum.exe”. It does not ask for an administrator password; the installation window is in Turkish only.",
+      "The installer is a single file: “ASDers-Cizelge-Kurulum.exe”. It does not ask for an administrator password; the installation window is in Turkish only.",
     adimlar: [
-      "Press “Download for Windows”. The file comes from our account on GitHub, where we keep our files (github.com/AlparslanSemiz/Mozaik).",
-      "Double-click the “Mozaik-Kurulum.exe” file you downloaded.",
+      "Press “Download for Windows”. The file comes from our account on GitHub, where we keep our files.",
+      "Double-click the “ASDers-Cizelge-Kurulum.exe” file you downloaded.",
       "Follow the steps on the screen.",
     ],
-    eskiAd:
-      "The file names say “Mozaik” because that is the old name of Çizelge. For now, the icons on the desktop and in the Start menu carry this name too, and the licence file name ends in .mozaik-lisans.",
     zararliSoru: "Is this file harmful?",
     zararliCevap:
-      "We make the file ourselves, and it comes from our GitHub account (github.com/AlparslanSemiz/Mozaik). If you are uneasy about it, do not install it; open Çizelge in a browser.",
+      "We make the file ourselves, and it comes from our GitHub account. If you are uneasy about it, do not install it; open Çizelge in a browser.",
     zararliDugme: "If you do install it, download it only from the link on this page.",
     ozet: "You can check that the file you downloaded has not been changed: the SHA-256 hash (the file’s fingerprint) of each file is in the “For IT staff” section.",
     ozetBekliyor:
@@ -95,16 +93,16 @@ export const indir: UrunSozleri["indir"] = {
   kurmadan: {
     baslik: "Windows file that runs without installing",
     metin:
-      "“Mozaik.exe” needs no installation; double-click it and ASDers Çizelge opens. The same Windows warning may appear. This file also writes its backup to the “Ders Programı” folder in “Documents”. It does not search for suggestions as fast as the installed Çizelge. If it does not open, use the installation file. Copying “Mozaik.exe” to another computer does not move your timetable.",
+      "“ASDers-Cizelge.exe” needs no installation; double-click it and ASDers Çizelge opens. The same Windows warning may appear. This file also writes its backup to the “Ders Programı” folder in “Documents”. It does not search for suggestions as fast as the installed Çizelge. If it does not open, use the installation file. Copying “ASDers-Cizelge.exe” to another computer does not move your timetable.",
     dugme: "Download the file that needs no installation",
   },
   tekDosya: {
-    baslik: "The “Mozaik.html” file",
+    baslik: "The “ASDers-Cizelge.html” file",
     metin:
-      "“Mozaik.html” is a single file that stays on your computer; double-click it and Çizelge opens in your browser. You do not need the internet to open it or to work.",
+      "“ASDers-Cizelge.html” is a single file that stays on your computer; double-click it and Çizelge opens in your browser. You do not need the internet to open it or to work.",
     uyari:
-      "Your timetable is not written into this file; it is kept inside the browser you opened the file in. If you copy the file to a USB stick and open it on another computer, your timetable will not be there. To move it, open the “File” menu, press “Take to another computer…” and prepare a separate file.",
-    dugme: "Download the “Mozaik.html” file",
+      "Your timetable is not written into this file; it is kept inside the browser you opened the file in. If you copy the file to a USB stick and open it on another computer, your timetable will not be there. To move it, open the “File” menu, press “Back up…” and prepare a separate file.",
+    dugme: "Download the “ASDers-Cizelge.html” file",
   },
   linux: {
     baslik: "If you use Linux",
@@ -118,7 +116,7 @@ export const indir: UrunSozleri["indir"] = {
     baslik: "Will my computer do?",
     maddeler: [
       "In a browser: an up-to-date Chrome or Edge. It also opens in Firefox, but you cannot choose a backup folder there.",
-      "Installed: at 100% Windows scaling, the screen resolution (the number of dots on the screen) must be at least 1024 × 640.",
+      "Installed: at 100% Windows scaling, the screen resolution (the number of dots on the screen) must be at least 800 × 400.",
       "We cannot yet say which older versions of Windows it runs on. If your computer is old, open Çizelge in a browser first; if it works there, you do not need to install it.",
     ],
   },
@@ -129,10 +127,14 @@ export const indir: UrunSozleri["indir"] = {
       [
         "Browser",
         "Inside that browser on that computer",
-        "Save it to a file with “Take to another computer…”. In Chrome and Edge you can also open the “My timetables…” screen, press “Also save to a folder…” and then “Choose a folder…”: all timetables are written there, with backups of the last 10 days. If the browser asks for permission again, press “Allow”; otherwise nothing is written to the folder",
+        "Save it to a file with “Back up…”. In Chrome and Edge you can also open the “My timetables…” screen, press “Also save to a folder…” and then “Choose a folder…”: all timetables are written there, with backups of the last 10 days. If the browser asks for permission again, press “Allow”; otherwise nothing is written to the folder",
       ],
       ["Installed", "In your user account on the computer", `Written automatically to ${KLASOR}`],
-      ["“Mozaik.html” file", "Inside the browser you opened the file in", "As in a browser"],
+      [
+        "“ASDers-Cizelge.html” file",
+        "Inside the browser you opened the file in",
+        "As in a browser",
+      ],
     ],
     uyari:
       "If you clear your browser’s history together with site data (what websites store on your computer), the timetable inside it is deleted too. A timetable made in a private window is deleted when you close the window.",
@@ -146,9 +148,9 @@ export const indir: UrunSozleri["indir"] = {
       "In a browser, press “Reload” when it says “A new version is ready”; an open page does not reload by itself.",
       "In the installed Çizelge and the Linux file, open “About” in “Settings and help” and press “Check for updates”. If there is a new version, press “Download the new version”, then “Install now” or “Restart now”.",
     ],
-    tekDosya: "If you use the “Mozaik.html” file, download the new one from this page.",
+    tekDosya: "If you use the “ASDers-Cizelge.html” file, download the new one from this page.",
     tekDosyaBekliyor:
-      "The new version of the “Mozaik.html” file will also be released on this page.",
+      "The new version of the “ASDers-Cizelge.html” file will also be released on this page.",
     uyari:
       "Save your timetable to a file first. A file saved with the new version does not open in the old one; update all your computers together.",
     degisen: "What changed in the last version?",
@@ -158,14 +160,14 @@ export const indir: UrunSozleri["indir"] = {
     giris:
       "Technical details people ask for before installation. If you are installing it on your own computer, you do not need to read this.",
     imza: "Signature: the Windows files are unsigned, so SmartScreen shows a warning.",
-    ozet: "{ad}, SHA-256: {sha256}. You can compare it with `Get-FileHash` in PowerShell.",
+    ozet: "{ad}, SHA-256: `{sha256}`. You can compare it with `Get-FileHash` in PowerShell.",
     maddeler: [
       "Installation: only for the current Windows user; no administrator rights needed.",
       `Data: the working copy is under \`%LOCALAPPDATA%\\com.dersprogrami.arac\`, the backup in ${KLASOR}. The backup is a .json file and may hold teachers’ names and phone numbers; bear this in mind before putting it in a shared folder.`,
       "Removal: when Çizelge is uninstalled, the working copy and the backups stay. To remove them, delete these two folders yourself.",
       "Network, installed Çizelge (Windows): connects to github.com only when “Check for updates” is pressed; the download is redirected to githubusercontent.com. If Microsoft WebView2 is missing, the installer downloads it from Microsoft. The WhatsApp and email buttons open the relevant app or site. The licence is checked offline.",
       `Network, browser version: opens from \`${uygulamaAlani}\` and checks the same address for a new version. Your timetable is not sent to us.`,
-      "Network, “Mozaik.html” file: does not connect to any address by itself.",
+      "Network, “ASDers-Cizelge.html” file: does not connect to any address by itself.",
       `Linux file (AppImage): the backup is written to ${KLASOR}. It updates through “Check for updates” and connects to the network only then. To remove it, delete the file you downloaded; the backup folder stays.`,
       "Working together: there is no server, user account or permission system. If two computers write to the same folder, Çizelge notices the conflict, keeps both versions and asks which one to go on with.",
     ],

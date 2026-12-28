@@ -21,7 +21,7 @@ export const veriVeYedek: YardimBolumu = {
       ara: "computer breaks broken crashed stolen backup save copy",
       yanit: ["To make a backup:"],
       maddeler: [
-        "In the “File” menu, press “Take to another computer…”.",
+        "In the “File” menu, press “Back up…”.",
         "For several timetables, tick “Put in all my timetables”.",
         "Press “Prepare the file”.",
         "Copy the file to a USB stick or email it to yourself.",
@@ -54,7 +54,7 @@ export const veriVeYedek: YardimBolumu = {
       kimlik: "baska-bilgisayar",
       soru: "How do I move to another computer?",
       yanit: [
-        "On the old computer, save your timetable to a file with “Take to another computer…” in the “File” menu. Move the file to the new computer and choose it there with “Open from file…”. It opens as a separate timetable and does not replace those already there. Load your licence file on the new computer too.",
+        "On the old computer, save your timetable to a file with “Back up…” in the “File” menu. Move the file to the new computer and choose it there with “Open from file…”. It opens as a separate timetable and does not replace those already there. Load your licence file on the new computer too.",
       ],
       ara: "transfer new laptop new pc",
     },
@@ -69,9 +69,9 @@ export const veriVeYedek: YardimBolumu = {
     },
     {
       kimlik: "tek-dosya",
-      soru: "I opened “Mozaik.html” on another computer and my timetable is not there.",
+      soru: "I opened “ASDers-Cizelge.html” on another computer and my timetable is not there.",
       yanit: [
-        "Your timetable is not inside the .html file; it is in the browser of the computer where you opened it before. On the old computer, save it to a file with “Take to another computer…”; on the new one, press “Open from file…”.",
+        "Your timetable is not inside the .html file; it is in the browser of the computer where you opened it before. On the old computer, save it to a file with “Back up…”; on the new one, press “Open from file…”.",
       ],
     },
     {

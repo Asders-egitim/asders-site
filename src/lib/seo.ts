@@ -102,7 +102,6 @@ export function jsonLd(g: JsonLdGirdisi): Record<string, unknown> {
 
 export interface UrunGirdisi {
   ad: string;
-  eskiAd: string;
   aciklama: string;
   /** Ürün ana sayfasının adresi. */
   adres: string;
@@ -115,7 +114,6 @@ export function urunDugumu(g: UrunGirdisi): Record<string, unknown> {
   return {
     "@type": "SoftwareApplication",
     name: g.ad,
-    alternateName: g.eskiAd,
     description: g.aciklama,
     url: g.adres,
     applicationCategory: "BusinessApplication",

@@ -78,7 +78,7 @@ export const ana: UrunSozleri["ana"] = {
     liste: [
       {
         baslik: "433 lessons",
-        metin: "Our sample school, 25 teachers and 20 classes, took about 12 seconds.",
+        metin: "Our sample school, 25 teachers and 20 classes, took a few seconds.",
       },
       { baslik: "Bells", metin: "Bell times for each day, holidays and half days." },
       {
@@ -143,7 +143,7 @@ export const ana: UrunSozleri["ana"] = {
     linux: { baslik: "Linux", metin: "A single file to download; no installation." },
     tarayici: {
       baslik: "Browser and Mac",
-      metin: "Opens in Chrome or Edge with nothing to install.",
+      metin: "Opens in Chrome or Edge; no installation.",
     },
     ayrinti: "Installation steps and other files",
   },

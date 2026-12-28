@@ -12,7 +12,7 @@ const adimlar: Yardim["kilavuz"]["adimlar"] = [
   {
     baslik: "Open ASDers Çizelge",
     metin:
-      "The first time, a window called “Let’s set up your school together” appears. To look around first, press “Look at an example school”; you will see an example school with a finished timetable. It does not mix with your own data.",
+      "The first time, Çizelge asks “What is your school called?”. To look around first, press “Look at a sample school”; you will see an example school with a finished timetable. It does not mix with your own data.",
     dene: true,
     gorsel: "ilk-acilis",
   },
@@ -21,20 +21,20 @@ const adimlar: Yardim["kilavuz"]["adimlar"] = [
     satirlar: [
       [
         "On the computer",
-        "choose “I have a list on the computer” and give Çizelge your list. When you press “Build the timetable”, it asks about days and hours once; if they are wrong, press “Fix the days”.",
+        "during setup, give the classes with “My class list is in Excel” and the teachers with “Paste from Excel”.",
       ],
       [
         "Not yet",
-        "choose “In my head or on paper” and start with the name of your school or centre, your teaching days and hours.",
+        "answer the questions in turn: the name of your school or centre, teaching days, hours, classes.",
       ],
     ],
   },
   {
     baslik: "Enter your lists",
     satirlar: [
-      "Enter the teachers and the days they cannot come.",
-      "Enter the classes.",
-      "Enter who teaches which class, and for how many hours a week.",
+      "Enter the classes and their weekly lesson hours.",
+      "Enter who teaches each lesson.",
+      "Mark the periods your teachers cannot come.",
     ],
     metin: "If you need to stop halfway, press “Continue later”.",
     gorsel: "sihirbaz-ogretmen",
@@ -49,10 +49,7 @@ const adimlar: Yardim["kilavuz"]["adimlar"] = [
     satirlar: [
       ["Paper", "print from the “Print and send” tab."],
       ["Teachers", "you send the PDF yourself, by WhatsApp or email."],
-      [
-        "Backup",
-        "in the “File” menu, press “Take to another computer…” (this is also the backup button).",
-      ],
+      ["Backup", "in the “File” menu, press “Back up…”."],
     ],
   },
 ];

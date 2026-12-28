@@ -15,7 +15,7 @@ const kilavuz: Yardim["kilavuz"] = {
     {
       baslik: "ASDers Çizelge öffnen",
       metin:
-        "Beim ersten Mal erscheint das Fenster „Richten wir Ihre Schule gemeinsam ein“. Möchten Sie sich erst umsehen, klicken Sie auf „Beispielschule ansehen“; Sie sehen eine Beispielschule mit fertigem Stundenplan. Mit Ihren Daten vermischt sie sich nicht.",
+        "Beim ersten Mal fragt Çizelge: „Wie heißt Ihre Schule?“. Möchten Sie sich erst umsehen, klicken Sie auf „Beispielschule ansehen“; Sie sehen eine Beispielschule mit fertigem Stundenplan. Mit Ihren Daten vermischt sie sich nicht.",
       dene: true,
       gorsel: "ilk-acilis",
     },
@@ -24,20 +24,20 @@ const kilavuz: Yardim["kilavuz"] = {
       satirlar: [
         [
           "Auf dem Computer",
-          "Wählen Sie „Ich habe eine Liste auf dem Computer“ und dann Ihre Datei. Tage und Stunden fragt Çizelge einmal ab, wenn Sie auf „Stundenplan erstellen“ klicken; stimmen sie nicht, wählen Sie „Tage ändern“.",
+          "Bei der Einrichtung geben Sie die Klassen mit „Meine Klassenliste ist in Excel“ und die Lehrkräfte mit „Aus Excel einfügen“ an.",
         ],
         [
           "Noch nicht",
-          "Wählen Sie „Im Kopf oder auf Papier“ und beginnen Sie mit Name, Unterrichtstagen und Stunden Ihrer Einrichtung.",
+          "Beantworten Sie die Fragen nacheinander: Name der Einrichtung, Unterrichtstage, Uhrzeiten, Klassen.",
         ],
       ],
     },
     {
       baslik: "Listen eingeben",
       satirlar: [
-        "Geben Sie die Lehrkräfte ein und die Tage, an denen sie nicht können.",
-        "Geben Sie die Klassen ein.",
-        "Geben Sie ein, wer welche Klasse wie viele Wochenstunden unterrichtet.",
+        "Geben Sie die Klassen und ihre Wochenstunden ein.",
+        "Geben Sie ein, wer welches Fach unterrichtet.",
+        "Markieren Sie die Stunden, in denen Lehrkräfte nicht können.",
       ],
       metin: "Müssen Sie unterbrechen, klicken Sie auf „Später weitermachen“.",
       gorsel: "sihirbaz-ogretmen",
@@ -52,10 +52,7 @@ const kilavuz: Yardim["kilavuz"] = {
       satirlar: [
         ["Papier", "Drucken Sie unter „Drucken und senden“."],
         ["Lehrkräfte", "Das PDF senden Sie selbst, per WhatsApp oder E-Mail."],
-        [
-          "Sicherung",
-          "Klicken Sie im Menü „Datei“ auf „Auf einen anderen Computer mitnehmen…“ (damit sichern Sie auch).",
-        ],
+        ["Sicherung", "Klicken Sie im Menü „Datei“ auf „Sicherung erstellen…“."],
       ],
     },
   ],

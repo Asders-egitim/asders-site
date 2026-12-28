@@ -24,7 +24,7 @@ interface Props extends SayfaOzellikleri {
 const { dil, baslikEki = cizelge.ad, genis = false, ...seo } = Astro.props;
 const urun = urunSozleri(dil);
 ---
-<Kabuk dil={dil} {...seo} baslikEki={baslikEki} paylasim={{ gorsel: OG[dil], alt: urun.ogAlt }} genis={genis} urun>
+<Kabuk dil={dil} {...seo} baslikEki={baslikEki} paylasim={{ gorsel: OG[dil], alt: urun.ogAlt }} genis={genis}>
   <Fragment slot="head">
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     {/* Rehber ve akışı yalnız Türkçedir. */}

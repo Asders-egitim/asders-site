@@ -35,36 +35,37 @@ export const gorseller: GorselSozleri = {
     musaitlik: {
       ad: "Bild: Verfügbarkeit",
       cerceve: "ekran",
-      alt: "Tabelle der Verfügbarkeit: pro Zeile eine Lehrkraft, pro Spalte ein Tag. Bei Ayşe Uçar ist der Dienstag gesperrt, bei Elif Avcı der Mittwoch.",
-      altyazi: "Welche Lehrkraft an welchem Tag nicht kann, in einer Tabelle.",
+      alt: "Die Verfügbarkeitstabelle von Filiz Esen: je Zeile ein Tag, je Spalte eine Stunde. Dienstag und Donnerstag sind ganz gesperrt.",
+      altyazi: "Tage und Stunden, an denen eine Lehrkraft nicht kann, in einer Tabelle.",
       buyukAlt:
-        "Tabelle der Verfügbarkeit: sechs Tage von 13 Lehrkräften. Bei Murat Ünal sind Samstag und Sonntag gesperrt, Filiz Esen kommt am Mittwoch nur vormittags.",
+        "Der Bildschirm der Lehrkräfte: links die Liste, in der Mitte die Woche von Filiz Esen, rechts Angaben und Regeln.",
     },
     kurallar: {
       ad: "Bild: Regeln",
       cerceve: "ekran",
-      alt: "Die Regeln: Eingeschaltet ist die Regel, dass eine Lehrkraft höchstens 5 Stunden hintereinander hat. Von aus, wenn möglich und Pflicht ist Pflicht gewählt.",
+      alt: "Die Regeln: Die Regel für Stunden einer Lehrkraft am Stück ist geöffnet und steht auf 5. Von drei Einstellungen ist verbindlich gewählt.",
       altyazi:
         "Sie stellen eine Regel auf „Aus“ (nicht verwendet), „Wenn möglich“ oder, bei den meisten, „Pflicht“; auch die Zahl wählen Sie.",
       buyukAlt:
-        "Rechts neben dem Stundenplan der Bereich mit den Regeln: Jede Regel ist ein Satz; die eingeschaltete ist auf Pflicht gestellt.",
+        "Rechts auf dem Stundenplanbildschirm die Regeln: jede mit Namen, Zustand und Zahl; eine steht auf verbindlich.",
     },
     sigmayinca: {
       ad: "Bild: Stunde passt nicht",
       cerceve: "ekran",
-      alt: "Der Bereich für Stunden, die nicht passen: 167 von 171 Stunden sind verteilt, 4 nicht. Darunter der Grund, der Vorschlag, dass Murat Ünal am Donnerstag 4 Stunden mehr kommt, und eine Schaltfläche zum Ausprobieren.",
+      alt: "Der Kasten für nicht untergebrachte Stunden: 167 von 171 Stunden sind verteilt, 4 nicht. Darunter Grund, Schaltfläche zur Regel und Auswege.",
       altyazi:
         "Grund und Vorschläge, die Çizelge für eine Stunde gefunden hat, die nicht passt, stehen beieinander. MÜ: Murat Ünal.",
       buyukAlt:
-        "Der Bereich für Stunden, die nicht passen: der Grund und drei geprüfte Auswege, darunter der Wochenstundenplan und die 4 nicht verteilten Stunden.",
+        "Der Kasten für nicht untergebrachte Stunden: Grund und geprüfte Auswege, darunter Wochenstundenplan und die 4 offenen Stunden.",
     },
     bugun: {
       ad: "Bild: Heute",
       cerceve: "ekran",
-      alt: "Liste der offenen Stunden: Sevgi Işık übernimmt die 3., 4. und 5. Stunde von Hasan Kaya, der fehlt, Nuray Eren die 6. Stunde. Unter jedem Namen steht, ob das Fach dasselbe ist.",
-      altyazi: "Der Bereich „Heute“: wer welche Stunde der fehlenden Lehrkraft übernimmt.",
+      alt: "Hasan Kaya fehlt: Seine vier Stunden sind offen, in den Kästchen stehen Vorschläge. Oben die Schaltfläche, um sie zu bestätigen.",
+      altyazi:
+        "Unter „Heute“ werden offene Stunden mit Vorschlägen gefüllt und erst nach Ihrer Bestätigung eingetragen.",
       buyukAlt:
-        "Die Ansicht für heute: links Hasan Kaya als fehlend markiert, rechts die Lehrkräfte, die seine vier Stunden übernehmen.",
+        "Der Bildschirm für heute: links Hasan Kaya angehakt, in der Mitte offene Stunden und Vorschläge, rechts wer Bescheid bekommt.",
     },
     "bugun-gonder": {
       ad: "Bild: Tagesliste",
@@ -79,8 +80,7 @@ export const gorseller: GorselSozleri = {
       cerceve: "kagit",
       alt: "Der Wochenstundenplan von Ayşe Uçar: am Mittwoch von 10:00 bis 11:40 eine Klasse in Raum 101, von 11:50 bis 13:30 eine andere in Raum 102.",
       altyazi: "Das Blatt für die Lehrkraft: Tag, Uhrzeit, Klasse und Raum.",
-      buyukAlt:
-        "Das ganze Wochenblatt von Ayşe Uçar; die Fußnote bittet darum, 10 Minuten vor der Stunde im Raum zu sein.",
+      buyukAlt: "Das ganze Wochenblatt von Ayşe Uçar: Tage in den Zeilen, Stunden in den Spalten.",
     },
     "kagit-sinif": {
       ad: "Bild: Plan einer Klasse",
@@ -108,18 +108,20 @@ export const gorseller: GorselSozleri = {
     "ilk-acilis": {
       ad: "Bild: Erstes Öffnen",
       cerceve: "ekran",
-      alt: "Der erste Bildschirm der Einrichtung: Beginn aus dem Kopf oder vom Papier oder mit einer Liste auf dem Computer. Darunter fünf Schritte und eine Schaltfläche für die Beispielschule.",
-      altyazi: "Beim ersten Öffnen: eigene Daten eingeben oder die Beispielschule ansehen.",
+      alt: "Der erste Bildschirm: Er fragt nach dem Namen der Schule, bietet Schule, Kurs oder Nachhilfeschule und die Beispielschule an.",
+      altyazi:
+        "Beim ersten Öffnen beginnen Sie mit dem Namen Ihrer Einrichtung oder sehen die Beispielschule an.",
       buyukAlt:
-        "Der erste Bildschirm der Einrichtung: zwei Möglichkeiten nebeneinander, darüber ein Beispielplan. Unten fünf Schritte und eine Schaltfläche für die Beispielschule.",
+        "Der erste Einrichtungsbildschirm: oben die Schrittnamen, in der Mitte Art und Name der Einrichtung, unten die Startschaltfläche.",
     },
     "sihirbaz-ogretmen": {
       ad: "Bild: Lehrkräfte eingeben",
       cerceve: "ekran",
-      alt: "Der Schritt für die Lehrkräfte: Im Namensfeld steht Kemal Acar, darunter Schaltflächen für Fächer wie Mathematik, Geometrie und Physik.",
-      altyazi: "Namen eingeben, Fach anklicken: Die Lehrkraft steht in der Liste.",
+      alt: "Der Schritt, wer was unterrichtet: Ayşe Uçar steht bei Mathematik, Kemal Acar bei Geometrie, Murat Ünal bei Physik.",
+      altyazi:
+        "Schreiben Sie den Namen der Lehrkraft in die Zeile des Fachs und drücken Sie Enter.",
       buyukAlt:
-        "Der Schritt für die Lehrkräfte: 3 sind eingetragen, Ayşe Uçar, Hasan Kaya und Murat Ünal, bei allen steht, dass sie jeden Tag kommen.",
+        "Der Einrichtungsschritt für Lehrkräfte: je Fach eine Zeile mit dem Namen der Lehrkraft.",
     },
   },
 };

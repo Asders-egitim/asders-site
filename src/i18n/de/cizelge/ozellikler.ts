@@ -13,7 +13,7 @@ export const ozellikler: UrunSozleri["ozellikler"] = {
   seoAciklama:
     "Wie ASDers Çizelge Stunden verteilt, wen es bei Ausfall vorschlägt, wie es Listen aus Excel übernimmt und welche Pläne es druckt: alles auf dieser Seite.",
   baslik: "Funktionen",
-  giris: surumNotu().trim(),
+  ...(surumNotu() && { giris: surumNotu().trim() }),
   yapmaz: "Was macht ASDers Çizelge nicht?",
   ayrinti: "Einzelheiten",
   daha: "Weitere Funktionen",

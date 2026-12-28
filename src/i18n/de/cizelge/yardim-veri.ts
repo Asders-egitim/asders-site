@@ -21,7 +21,7 @@ export const veriVeYedek: YardimBolumu = {
       ara: "sicherung backup computer kaputt abgestürzt gestohlen kopie",
       yanit: ["So geht es:"],
       maddeler: [
-        "Unter „Datei“: „Auf einen anderen Computer mitnehmen…“.",
+        "Unter „Datei“: „Sicherung erstellen…“.",
         "Mehrere Stundenpläne? Häkchen bei „Alle meine Stundenpläne hineinlegen“ setzen.",
         "Klicken Sie auf „Datei erstellen“.",
         "Kopieren Sie die Datei auf einen USB-Stick oder mailen Sie sie sich.",
@@ -54,7 +54,7 @@ export const veriVeYedek: YardimBolumu = {
       kimlik: "baska-bilgisayar",
       soru: "Wie wechsle ich auf einen anderen Computer?",
       yanit: [
-        "Speichern Sie am alten Computer im Menü „Datei“ mit „Auf einen anderen Computer mitnehmen…“ in eine Datei. Bringen Sie sie auf den neuen Computer und wählen Sie sie dort mit „Aus Datei öffnen…“. Sie wird ein eigener Stundenplan und ersetzt keinen vorhandenen. Laden Sie dort auch Ihre Lizenzdatei.",
+        "Speichern Sie am alten Computer im Menü „Datei“ mit „Sicherung erstellen…“ in eine Datei. Bringen Sie sie auf den neuen Computer und wählen Sie sie dort mit „Aus Datei öffnen…“. Sie wird ein eigener Stundenplan und ersetzt keinen vorhandenen. Laden Sie dort auch Ihre Lizenzdatei.",
       ],
       ara: "umzug neuer laptop neuer pc übertragen",
     },
@@ -69,9 +69,9 @@ export const veriVeYedek: YardimBolumu = {
     },
     {
       kimlik: "tek-dosya",
-      soru: "Ich habe „Mozaik.html“ an einem anderen Computer geöffnet, und mein Stundenplan fehlt.",
+      soru: "Ich habe „ASDers-Cizelge.html“ an einem anderen Computer geöffnet, und mein Stundenplan fehlt.",
       yanit: [
-        "Ihr Stundenplan liegt nicht in der .html-Datei, sondern im Browser des Computers, an dem Sie sie zuvor geöffnet haben. Speichern Sie dort mit „Auf einen anderen Computer mitnehmen…“ in eine Datei und klicken Sie am neuen auf „Aus Datei öffnen…“.",
+        "Ihr Stundenplan liegt nicht in der .html-Datei, sondern im Browser des Computers, an dem Sie sie zuvor geöffnet haben. Speichern Sie dort mit „Sicherung erstellen…“ in eine Datei und klicken Sie am neuen auf „Aus Datei öffnen…“.",
       ],
     },
     {

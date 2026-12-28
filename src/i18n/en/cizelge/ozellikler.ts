@@ -11,7 +11,7 @@ export const ozellikler: UrunSozleri["ozellikler"] = {
   seoAciklama:
     "How ASDers Çizelge places lessons, whom it suggests when a teacher is absent, how it takes lists from Excel and which sheets it prints: all on this page.",
   baslik: "Features",
-  giris: surumNotu().trim(),
+  ...(surumNotu() && { giris: surumNotu().trim() }),
   yapmaz: "What does ASDers Çizelge not do?",
   ayrinti: "Details",
   daha: "More features",

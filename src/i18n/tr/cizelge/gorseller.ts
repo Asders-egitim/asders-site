@@ -15,7 +15,7 @@ const sahneler = {
   hafta: {
     ad: "Haftalık program görseli",
     cerceve: "ekran",
-    alt: "Dizilmiş haftalık program, her satırda bir sınıf: Mezun Sayısal A’nın cumartesi kutularında “Avcı Biy”, “Uçar Mat” ve “Koç Kim” yazıyor.",
+    alt: "Dizilmiş haftalık program, her satırda bir sınıf: Mezun Sayısal A’nın cumartesi kutularında “EA Biy”, “Uçar Mat” ve “ZK Kim” yazıyor.",
     altyazi: "Dizilmiş bir haftanın hafta sonu: her kutuda ders, her satırda bir sınıf.",
     buyukAlt:
       "Program ekranı: yedi sınıfın cuma, cumartesi ve pazar dersleri, üstte “Program hazır” yazısı.",
@@ -31,36 +31,36 @@ const sahneler = {
   musaitlik: {
     ad: "Müsaitlik tablosu görseli",
     cerceve: "ekran",
-    alt: "Müsaitlik tablosu: her satırda bir öğretmen, her sütunda bir gün. Örneğin Ayşe Uçar salı, Elif Avcı çarşamba “KAPALI”.",
-    altyazi: "Hangi öğretmenin hangi gün gelemediği tek tabloda.",
+    alt: "Filiz Esen’in müsaitlik tablosu: her satır bir gün, her sütun bir ders saati. Salı ve perşembe bütün saatler kapalı.",
+    altyazi: "Öğretmenin gelemediği gün ve saatler tek tabloda.",
     buyukAlt:
-      "“Geldiği günler” tablosu: 13 öğretmenin altı günü; Murat Ünal cumartesi ve pazar “KAPALI”, Filiz Esen çarşamba “yalnız sabah gelir”.",
+      "“Öğretmenler” ekranı: solda liste, ortada Filiz Esen’in haftası, sağda bilgileri ve kuralları.",
   },
   kurallar: {
     ad: "Kurallar görseli",
     cerceve: "ekran",
-    alt: "Kurallar: “Bir öğretmen arka arkaya en çok 5 ders saati” kuralı açık. “Kapalı”, “Mümkünse” ve “Şart” seçeneklerinden “Şart” seçili.",
+    alt: "Kurallar: “Öğretmen arka arkaya en çok” kuralı açık ve sayısı 5. “Kapalı”, “Mümkünse” ve “Şart” seçeneklerinden “Şart” seçili.",
     altyazi:
       "Kuralı “Kapalı” (kullanılmaz), “Mümkünse” ya da, çoğunda, “Şart” yaparsınız; sayısını da siz seçersiniz.",
     buyukAlt:
-      "Program ekranının sağında “Kurallar” bölümü: her kural bir cümle; açık kuralda “Şart” seçili.",
+      "Program ekranının sağında “Kurallar” bölümü: her kuralın adı, durumu ve sayısı; bir kuralda “Şart” seçili.",
   },
   sigmayinca: {
     ad: "Sığmayan ders görseli",
     cerceve: "ekran",
-    alt: "“Hepsi sığmadı” paneli: “171 saatin 167 saati dizildi, 4 saat dizilmedi.” Altında nedeni, “Murat Ünal: Perşembe, toplam 4 saat daha gelsin” önerisi ve “Dene” düğmesi.",
+    alt: "“Hepsi sığmadı” kutusu: “171 saatin 167 saati dizildi, 4 saat dizilmedi.” Altında nedeni, “Kuralı düzelt” düğmesi ve çözüm yolları.",
     altyazi:
       "Sığmayan ders için Çizelge’nin bulabildiği neden ve öneriler bir arada görünür. MÜ: Murat Ünal.",
     buyukAlt:
-      "“Hepsi sığmadı” paneli: neden ve her biri denenmiş üç yol, altında haftalık program ve dizilmeyen 4 saat.",
+      "“Hepsi sığmadı” kutusu: neden ve denenmiş çözüm yolları, altında haftalık program ve dizilmeyen 4 saat.",
   },
   bugun: {
     ad: "Bugün sekmesi görseli",
     cerceve: "ekran",
-    alt: "Boş dersler listesi: gelmeyen Hasan Kaya’nın 3, 4 ve 5. derslerine Sevgi Işık, 6. dersine Nuray Eren giriyor. Her adın altında “Aynı branş” ya da “Başka branş” yazıyor.",
-    altyazi: "“Bugün” sekmesi: gelmeyen öğretmenin her dersine kim giriyor.",
+    alt: "Hasan Kaya gelmedi: dört dersi boş görünüyor, kutularda önerilen öğretmenler yazıyor. Üstte “Önerilenleri onayla” düğmesi.",
+    altyazi: "“Bugün” sekmesi: boş kalan derslere öneri gelir, onaylayınca yazılır.",
     buyukAlt:
-      "“Bugün” ekranı: solda Hasan Kaya “gelmedi” işaretli, sağda dört dersine giren öğretmenler.",
+      "“Bugün” ekranı: solda Hasan Kaya işaretli, ortada boş dersleri ve öneriler, sağda haber verilecekler.",
   },
   "bugun-gonder": {
     ad: "Günün listesi görseli",
@@ -76,7 +76,7 @@ const sahneler = {
     alt: "Ayşe Uçar’ın haftalık ders programı: çarşamba 10:00–11:40 Mezun Sayısal A, 101 dersliği; 11:50–13:30 Mezun Sayısal B, 102 dersliği.",
     altyazi: "Öğretmenin eline geçen kâğıt: gün, saat, sınıf ve derslik.",
     buyukAlt:
-      "Ayşe Uçar’ın haftalık ders kâğıdının tamamı; altında “Ders saatinden 10 dakika önce sınıfta olun” notu.",
+      "Ayşe Uçar’ın haftalık ders kâğıdının tamamı: günler satırlarda, ders saatleri sütunlarda.",
   },
   "kagit-sinif": {
     ad: "Sınıf kâğıdı görseli",
@@ -105,18 +105,18 @@ const sahneler = {
   "ilk-acilis": {
     ad: "İlk açılış görseli",
     cerceve: "ekran",
-    alt: "“Okulunuzu birlikte kuralım” ekranı: “Aklımda ya da kâğıtta” ve “Bilgisayarda bir listem var” seçenekleri. Altında beş kurulum adımı ve “Örnek okula bak”.",
-    altyazi: "İlk açılış: bilgilerinizi girmeye başlarsınız ya da örnek okula bakarsınız.",
+    alt: "İlk ekran: “Okulunuzun adı ne?” sorusu, “Okul”, “Kurs” ve “Dershane” seçenekleri, ad kutusu, “Örnek okula bak” ve “Başlayalım”.",
+    altyazi: "İlk açılış: kurumunuzun adını yazarak başlarsınız ya da örnek okula bakarsınız.",
     buyukAlt:
-      "Kurulumun ilk ekranı: iki seçenek yan yana, üstte örnek bir haftalık çizelge. Altta beş adım ve “Örnek okula bak”.",
+      "Kurulumun ilk ekranı: üstte adım adları, ortada kurumun türü ve adı, altta “Başlayalım”.",
   },
   "sihirbaz-ogretmen": {
     ad: "Öğretmen adımı görseli",
     cerceve: "ekran",
-    alt: "“Öğretmenleriniz kimler?” adımı: ad kutusunda “Kemal Acar” yazılı, altında Matematik, Geometri, Fizik gibi branş düğmeleri.",
-    altyazi: "Öğretmenin adını yazıp branşına basarsınız, listeye eklenir.",
+    alt: "“Hangi derse kim giriyor?” adımı: Matematik’te Ayşe Uçar, Geometri’de Kemal Acar, Fizik’te Murat Ünal yazılı.",
+    altyazi: "Dersin satırına öğretmenin adını yazıp Enter’a basarsınız.",
     buyukAlt:
-      "Kurulumun öğretmen adımı: “3 öğretmen eklendi”, Ayşe Uçar, Hasan Kaya, Murat Ünal, yanlarında “Her gün gelir”.",
+      "Kurulumun öğretmen adımı: her branş bir satır, yanında o dersi veren öğretmenin adı.",
   },
 } satisfies Record<string, Gorsel>;
 

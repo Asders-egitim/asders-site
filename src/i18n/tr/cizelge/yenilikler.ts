@@ -13,13 +13,18 @@ export const yenilikler = {
     {
       surum: "7.0",
       maddeler: [
-        "Yeni ad: ASDers Çizelge. Eski adı Mozaik’ti. İndirilen dosyaların adında, masaüstündeki simgede ve lisans dosyasının adının sonunda (.mozaik-lisans) bu adı görürsünüz.",
-        "İlk açılışta Çizelge sizi adım adım götürür: günler, saatler, öğretmenler, sınıflar, dersler. Listenizi Excel’den alırsanız Çizelge günleri ve saatleri en sonda bir kez sorar. Sonunda “Programı diz” düğmesine basarsınız.",
+        "Yeni ad: ASDers Çizelge.",
+        "İlk kurulum yenilendi: okul, kurs ya da dershane seçersiniz; günler, saatler ve branşlar hazır gelir.",
+        "Nöbet yerlerini yazarsınız; Çizelge nöbetleri dağıtır.",
+        "Öğretmenin boş saatine soru çözümü, etüt, kulüp ya da kendi yazdığınız bir ad eklersiniz.",
+        "Kurallar − ve + ile değişir. Bir sınıfın günde en çok kaç ders göreceğini de seçersiniz.",
+        "“Bugün” sekmesinde yerine girecek öğretmen önce önerilir; siz onaylayınca yazılır.",
+        "“Takvim”de resmî tatiller hazırdır.",
+        "Program daha hızlı açılır, sekmeler daha çabuk değişir.",
         "“Excel’den al” eklendi. Öğretmen, sınıf, ders ve gelemediği gün listelerini dosyadan alırsınız. Hazır Excel tablosunu (şablonu) da oradan indirirsiniz.",
         "Yazdırmada dört görünüm ve üç renk seçimi var. Boş gün ve saatler gizlenebilir, kâğıdın altına not yazılabilir.",
-        "Kâğıdın önizlemesini (basmadan önceki görünümünü) yakınlaştırabilirsiniz. Her dersin saati kendi kutusunda yazar.",
         "Bir ders sığmayınca Çizelge bulabildiği nedeni ve yapabileceklerinizi tek ekranda gösterir. Öneriyi önce denersiniz, haftanın nasıl olacağını görürsünüz.",
-        "“Ay raporu”, öğretmenin kaç gün gelmediğini de sayar.",
+        "İlk 7 gün her şey açıktır, sonra lisans dosyası gerekir. Verileriniz kilitlenmez.",
         "Bu sürümle kaydettiğiniz dosya eski sürümlerde açılmaz.",
       ],
     },
@@ -35,7 +40,6 @@ export const yenilikler = {
     {
       surum: "5.0",
       maddeler: [
-        "Bu sürüm Mozaik adıyla yayımlandı.",
         "Günlerin kendi saatleri ve ders sayısı olabilir; dershane, lise ve ortaokul için hazır ders saatleri geldi.",
         "Bütün sınıflar ya da öğretmenler tek kâğıda basılır (A3 ya da A4). Derslik programı, logo ve imza yeri eklendi.",
         "Excel ve CSV dosyasına aktarma eklendi.",

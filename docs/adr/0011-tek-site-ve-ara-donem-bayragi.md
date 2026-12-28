@@ -19,7 +19,7 @@ denetlenebilmeli ve denenebilmeli.
 `/tr/rehber/…` (ileride başka ürünler de yazabilsin), RSS `/tr/rss.xml`. İletişim, künye ve gizlilik tek
 kopyadır (`/tr/iletisim/`, `/tr/kunye/`, `/tr/gizlilik/`). Uygulama `https://cizelge.asders.net/`
 (`site.config.json` `urunler[].uygulama`). Marka her sayfada ASDers'tir; ürün adı ayrı alandır
-(`urunler[].ad`, `kisaAd`, `eskiAd`; kodda `cizelge`, `src/lib/site.ts`).
+(`urunler[].ad`, `kisaAd`; kodda `cizelge`, `src/lib/site.ts`).
 
 ### Bayrak: `cizelgeAcik` (`site.config.json`)
 

@@ -1,39 +1,48 @@
 {
-  "surum": "",
-  "tarih": "",
+  "surum": "7.0.0",
+  "tarih": "2026-12-28",
   "gecmis": [
-    { "surum": "7.0", "tarih": "" },
-    { "surum": "6.0", "tarih": "2026-12-23" },
-    { "surum": "5.0", "tarih": "2026-12-22" }
+    {
+      "surum": "7.0",
+      "tarih": "2026-12-28"
+    },
+    {
+      "surum": "6.0",
+      "tarih": "2026-12-23"
+    },
+    {
+      "surum": "5.0",
+      "tarih": "2026-12-22"
+    }
   ],
   "dosyalar": [
     {
       "kimlik": "windows",
-      "ad": "Mozaik-Kurulum.exe",
+      "ad": "ASDers-Cizelge-Kurulum.exe",
       "sistem": "Windows",
-      "boyut": "",
-      "sha256": ""
+      "boyut": "17 MB",
+      "sha256": "d7d2af3cbe1df3613d12f30e8fc0edf37c3f410b7674fa1aad919418f9d2a076"
     },
     {
       "kimlik": "windows-tasinabilir",
-      "ad": "Mozaik.exe",
+      "ad": "ASDers-Cizelge.exe",
       "sistem": "Windows",
-      "boyut": "",
-      "sha256": ""
+      "boyut": "4,6 MB",
+      "sha256": "db34a7b2f1624d2ca5eeb810f9f81a0514400b351aec7dd7cae0b75099c0bec8"
     },
     {
       "kimlik": "linux",
-      "ad": "Mozaik-linux-x86_64.AppImage",
+      "ad": "ASDers-Cizelge-linux-x86_64.AppImage",
       "sistem": "Linux",
-      "boyut": "",
-      "sha256": ""
+      "boyut": "107 MB",
+      "sha256": "76c68211ebcc884fab65d715b987554cec29f7db3268accba69e77a7f9c908aa"
     },
     {
       "kimlik": "tek-dosya",
-      "ad": "Mozaik.html",
+      "ad": "ASDers-Cizelge.html",
       "sistem": "Her bilgisayar",
-      "boyut": "",
-      "sha256": ""
+      "boyut": "3,2 MB",
+      "sha256": "a486dce1265bb4a1bd9a0974485181b026d6beda338626aaa1b54c5c87bfc73e"
     }
   ]
 }

@@ -49,14 +49,14 @@ export const kucukHedefler = (page: Page, cumleIciHaric = false) =>
     cumleIciHaric,
   );
 
-/** Ortasından bölünen sözcükler; tire ve eğik çizgiden bölünmek olağandır, boşluksuz uzun adres ve dosya yolu da öyle. */
+/** Ortasından bölünen sözcükler; tire ve eğik çizgiden bölünmek olağandır, boşluksuz uzun adres, dosya yolu ve dosya özeti de öyle. */
 export const bolunenSozcukler = (page: Page) =>
   page.evaluate(() => {
     const sonuc: string[] = [];
     const gezgin = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let d = gezgin.nextNode(); d; d = gezgin.nextNode()) {
       if (d.parentElement?.closest("script, style, .as-gorunmez, .kucuk")) continue;
-      const yazi = (d.textContent ?? "").replace(/\S*[/\\]\S*/g, (y) =>
+      const yazi = (d.textContent ?? "").replace(/\S*[/\\]\S*|[0-9a-f]{64}/g, (y) =>
         y.length > 25 ? " ".repeat(y.length) : y,
       );
       for (const m of yazi.matchAll(/[\p{L}\p{N}’]+/gu)) {

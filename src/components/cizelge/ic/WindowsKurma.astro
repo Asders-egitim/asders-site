@@ -19,7 +19,6 @@ const ozetVar = surum.dosyalar.some((d) => d.sha256 !== "");
 <p>{i.windows.once}</p>
 <IndirmeSatiri dil={dil} dosya={dosya("windows")} dugme={t.eylem.windowsIndir} />
 {yayimda && <ol>{i.windows.adimlar.map((a) => (<li>{a}</li>))}</ol>}
-<p>{i.windows.eskiAd}</p>
 <h3>{i.windows.zararliSoru}</h3>
 <p>{i.windows.zararliCevap}{yayimda && ` ${i.windows.zararliDugme}`}</p>
 <p>{ozetVar ? i.windows.ozet : i.windows.ozetBekliyor}</p>

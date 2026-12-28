@@ -26,7 +26,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Building again",
-        "“Place again…” first asks “Lay the whole timetable out again?”. If you press “Lay out again”, the lessons you have not pinned are placed afresh. If fewer hours are placed, your current timetable is kept.",
+        "The “Rebuild timetable” button first asks “Lay the whole timetable out again?”. If you agree, the lessons you have not pinned are placed afresh. If fewer hours are placed, your current timetable is kept.",
       ],
       ["View", "You can view the weekly timetable by teacher or by class."],
       [
@@ -44,7 +44,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ["Moving", "Drag the lesson, or click the lesson, then its new period."],
       [
         "Suitable periods",
-        "Suitable periods are marked and say “You can drop it here.” Where the lesson cannot go, the reason is written.",
+        "Suitable periods are marked in green. Where the lesson cannot go, the reason is written.",
       ],
       [
         "Swapping",
@@ -82,17 +82,21 @@ export const dizmeBolumleri: readonly Bolum[] = [
   },
   {
     kimlik: "musaitlik",
-    baslik: "“Availability”: who is unavailable, and when",
+    baslik: "“Change availability”: who is unavailable, and when",
     ozet: "Close a teacher’s unavailable days or periods; no lesson goes there.",
     gorsel: "musaitlik",
     maddeler: [
       [
         "Teachers",
-        "In the “Teachers” tab, “Availability” opens the “Days they come” table. Each row is a teacher, each column a day. You close the day or period a teacher cannot come.",
+        "In the “Teachers” tab, press the teacher, then “Change availability”. Each row is a day, each column a period. Close the day or period they cannot come, then press “Done”.",
       ],
       [
         "Classes",
-        "The “Classes” tab has the same table for classes. For students who are at school during the day, close the daytime periods here.",
+        "Press a class in the “Classes” tab to get the same table for it. This is where you close the daytime periods of a class that goes to school.",
+      ],
+      [
+        "Seeing everyone",
+        "Press “Widen the list” to see everyone’s unavailable days side by side.",
       ],
       ["Rooms and lessons", "A room or a single lesson can have closed periods too."],
       [
@@ -112,7 +116,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Mark it",
-        "Mark the newly closed day or period in the “Availability” table. Lessons in those periods are not deleted; they show “!” in the weekly timetable.",
+        "On the teacher’s page press “Change availability” and mark the newly closed day or period. Lessons in those periods are not deleted; they show “!” in the weekly timetable.",
       ],
       [
         "Have them moved",
@@ -144,6 +148,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
           "Yes",
           "Whole school; can differ per class and lesson",
         ],
+        ["Most lesson hours a day for a class", "Yes", "Whole school; can differ per class"],
         [
           "Fewest empty days between two days of a lesson",
           "Yes",
@@ -161,7 +166,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
           "A class never has two lessons in the same period.",
           "Two lessons never go in the same room in the same period. This is not checked if the class’s room and the lesson’s place are blank and there is no room limit.",
           "No lesson goes in a closed period of a teacher, class, room or lesson.",
-          "No lesson goes in a teacher’s “Study period”.",
+          "No lesson goes in a teacher’s extra period (questions, study, club).",
           "Two lessons marked “Not on the same day” never fall on one day.",
           "A lesson of two or three hours runs back to back on one day; a lesson of 5 hours a week can be split 2+2+1.",
           "A lesson you have pinned does not move.",
@@ -194,7 +199,11 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Assigning cover",
-        "“Put in the suggestions” fills the lessons in one press with teachers who are at school in that period. If nobody is, the lesson stays uncovered. If someone says no, press “Declined” and Çizelge suggests another. If nobody will take it, press “Class free”.",
+        "Teachers who are at school in that period are suggested, but nothing is written until you approve. “Approve the suggestions” writes them all in one press. If someone says no, press “Declined” and Çizelge suggests another. If nobody will take it, press “Class free”.",
+      ],
+      [
+        "Duty",
+        "An absent teacher’s duty for that day shows too; another teacher is suggested for it.",
       ],
       [
         "Catch-up lessons",
@@ -225,17 +234,20 @@ export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "deneme-etut",
     baslik: "Mock exams, study periods and supervised study",
-    ozet: "You set aside a teacher’s study periods. Çizelge does not plan mock exams or supervised study.",
+    ozet: "You add question hours, study periods or clubs to a teacher’s free hours. Çizelge does not plan mock exams.",
     maddeler: [
       [
         "Study periods",
-        "This is when a teacher helps students with their questions. On the teacher’s page press “More”, then “Study periods…”. Choose the day and period and press “Add”. No lesson goes there. The period has its own box on the teacher’s sheet and does not appear on the class sheet.",
+        "This is when a teacher helps students with their questions. On the teacher’s page press “More”, then “Extra periods…”. Press “Add” and choose the day, the period and its name. No lesson goes there. The period shows on the teacher’s sheet and not on the class sheet.",
       ],
       [
         "Mock exams",
-        "Çizelge does not plan mock exams. If one is in the same period every week, close that period in the class’s “Availability” table. If it is on a single day, remove that day’s lessons with “Class on a trip…” in the “Today” tab.",
+        "Çizelge does not plan mock exams. If one is in the same period every week, close that period with “Change availability” on the class’s page. If it is on a single day, remove that day’s lessons with “Class on a trip…” in the “Today” tab.",
       ],
-      ["Supervised study", "Çizelge does not book study sessions for students."],
+      [
+        "Supervised study",
+        "A study hour is added to a teacher; Çizelge does not book study sessions for students.",
+      ],
     ],
   },
 ];

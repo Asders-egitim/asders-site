@@ -89,6 +89,6 @@
 }
 
 /* Dosya özeti boşluksuz 64 harftir. */
-.ic-ozet {
+.ic-ozet code {
   overflow-wrap: anywhere;
 }

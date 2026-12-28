@@ -5,7 +5,6 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ana as urunAna } from "../../src/i18n/tr/cizelge/ana";
 import { sureBitince } from "../../src/i18n/tr/cizelge/lisans";
 import { maddeMetni } from "../../src/i18n/tr/cizelge/madde";
 import { uygunDegil, yapmaz } from "../../src/i18n/tr/cizelge/yapmaz";
@@ -127,14 +126,9 @@ describe("ürün açık", () => {
   });
 
   const GEZINTI: Record<string, string> = { en: "Main navigation", de: "Hauptnavigation" };
-  it("her sayfada tek gezinti satırı; eski ad notu yalnız üründe", () => {
+  it("her sayfada tek gezinti satırı", () => {
     for (const [ad, icerik] of sayfalar(true).filter(([d]) => d !== "index.html")) {
-      const urun = /^(tr|en|de)\/cizelge\//.test(ad);
       expect(gezintiler(icerik), ad).toEqual([GEZINTI[ad.slice(0, 2)] ?? "Ana gezinti"]);
-      expect(
-        /eski adı Mozaik’ti|called Mozaik|früher Mozaik/.test(bolum(icerik, "footer")),
-        ad,
-      ).toBe(urun);
     }
   });
 
@@ -161,7 +155,7 @@ describe("ürün ana sayfasından taşınan sözler yeni yerlerinde", () => {
   it("neyi yapmaz: bütün maddeler Yardım'da; ürün sayfasında yazmaz (ADR 0021)", () => {
     const yardim = yazi("yardim/");
     const hepsi = [...uygunDegil, ...yapmaz];
-    expect(hepsi).toHaveLength(11);
+    expect(hepsi).toHaveLength(10);
     for (const m of hepsi) expect(yardim).toContain(maddeMetni(m));
     const ana = yazi("");
     expect(ana).not.toContain("Ek ders ücreti");
@@ -195,7 +189,7 @@ describe("ürün ana sayfasından taşınan sözler yeni yerlerinde", () => {
     }
     const ozellikler = yazi("ozellikler/");
     for (const soz of [
-      "“Müsaitlik” tablosunda yeni kapalı günü ya da saati işaretleyin.",
+      "Öğretmenin sayfasında “Müsaitliği değiştir” deyip yeni kapalı günü ya da saati işaretleyin.",
       "Gelip gelemeyeceğini siz sorarsınız.",
       "yalnız onlara yenisini gönderebilirsiniz",
       "bir A4 kâğıda 1, 2 ya da 4 tane",
@@ -251,6 +245,15 @@ describe("iki hâlde de aynı olanlar", () => {
   it("bırakılan ad derlemenin hiçbir dosyasında ve dosya adında geçmez", () => {
     for (const acik of [true, false]) {
       expect(eskiAdTasiyanlar(klasor(acik)), `açık: ${acik}`).toEqual([]);
+    }
+  });
+
+  // Bütün dosyalar taranamaz: indirme adresinin depo adı ve tasarım paketinin `as-mozaik` sınıfı gerçektir.
+  it("programın eski adı hiçbir sayfanın okunan yazısında geçmez", () => {
+    for (const acik of [true, false]) {
+      for (const [ad, icerik] of sayfalar(acik)) {
+        expect(gorunenler(icerik).join("\n"), `${ad}, açık: ${acik}`).not.toMatch(/mozaik/i);
+      }
     }
   });
 });

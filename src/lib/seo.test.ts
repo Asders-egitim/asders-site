@@ -78,7 +78,6 @@ describe("jsonLd", () => {
   it("ürün sayfasında WebPage yanında program; yayıncı yalnız kimliğiyle, fiyat ve puan yok", () => {
     const program = urunDugumu({
       ad: "Ürün",
-      eskiAd: "Eski",
       aciklama: "Açıklama",
       adres: `${kok}/tr/cizelge/`,
       yayinciKimligi: `${kok}/#kurum`,
@@ -87,7 +86,6 @@ describe("jsonLd", () => {
     const dugumler = v["@graph"] as Record<string, unknown>[];
     expect(dugumler.map((d) => d["@type"])).toEqual(["WebPage", "SoftwareApplication"]);
     expect(dugumler[1]?.publisher).toEqual({ "@id": `${kok}/#kurum` });
-    expect(dugumler[1]?.alternateName).toBe("Eski");
     expect(JSON.stringify(v)).not.toMatch(/offers|price|aggregateRating|review/i);
   });
 

@@ -39,7 +39,7 @@ export const dizme: YardimBolumu = {
       soru: "What if I press the wrong thing?",
       yanit: [
         "Press “Undo”; while Çizelge stays open, it takes back the last 30 actions of the same day. A deleted timetable stays under “Deleted” for 30 days. “Look at earlier states…” takes you back to one of the last 7 days you worked on it.",
-        "To practise without touching your own data, use “Look at an example school”.",
+        "To practise without touching your own data, use “Look at a sample school”.",
       ],
       baglanti: {
         ad: "My timetable has disappeared: can I get it back?",
@@ -52,7 +52,7 @@ export const dizme: YardimBolumu = {
       soru: "A teacher’s availability changed: start again?",
       ara: "teacher left changed replaced new teacher arrived day changed from scratch",
       yanit: [
-        "No. Mark the newly closed periods in the “Availability” table and press “Move to other periods”: Çizelge moves only those lessons, to open and empty periods. Pinned lessons, including those placed by hand, stay.",
+        "No. On the teacher’s page press “Change availability”, mark the newly closed periods and press “Move to other periods”: only those lessons move, to open, empty periods. Pinned lessons, including those placed by hand, stay.",
         "If a teacher has left, hand the lesson over: periods that suit the new teacher stay, the others return to the lessons not placed.",
       ],
       baglanti: {
@@ -64,8 +64,8 @@ export const dizme: YardimBolumu = {
       kimlik: "deneme-saati",
       soru: "How do I reserve time for mock exams and study periods?",
       yanit: [
-        "On the teacher’s page press “More”, then “Study periods…”. Choose the day and period and press “Add”; no lesson goes there. It shows on the teacher’s sheet, not on the class sheet.",
-        "Çizelge does not plan mock exams or study sessions. For a weekly mock exam, close that period in the class’s “Availability” table.",
+        "On the teacher’s page press “More”, then “Extra periods…”. Press “Add” and choose the day, the period and its name; no lesson goes there. It shows on the teacher’s sheet, not on the class sheet.",
+        "Çizelge does not plan mock exams or study sessions. For a weekly mock exam, close that period with “Change availability” on the class’s page.",
       ],
       baglanti: {
         ad: "Mock exams, study periods and supervised study",
@@ -115,7 +115,7 @@ export const dizme: YardimBolumu = {
       kimlik: "baska-kurum",
       soru: "One of my teachers also works elsewhere.",
       yanit: [
-        "Close those periods in the “Availability” table; no lessons go there. Çizelge cannot see the other place’s timetable, so the teacher has to tell you when it changes.",
+        "Close those periods with “Change availability” on the teacher’s page; no lessons go there. Çizelge cannot see the other place’s timetable, so the teacher has to tell you when it changes.",
       ],
       ara: "part-time second job two schools another school",
     },
@@ -157,7 +157,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "veliye",
       soru: "How do I get the timetable to parents?",
       yanit: [
-        "In the “Print and send” tab, go to “Send” and press “PDF” in the row of the class. Çizelge saves the PDF; you send it to parents yourself.",
+        "In the “Print and send” tab, go to “Send” and press “A4 PDF” in the row of the class. Çizelge saves the PDF; you send it to parents yourself.",
         "No messages go to parents automatically, and no data about parents is kept.",
       ],
       ara: "parents students families class sheet pdf",
@@ -166,14 +166,14 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "whatsapp-grubu",
       soru: "Can I post a single file to a WhatsApp group?",
       yanit: [
-        "Yes, with the one-page timetable of all classes. Choose “All” under “On one sheet”. It has no ready “PDF” button: press “Print” and select “Save as PDF” in the print window. You add the file to the group yourself.",
+        "Yes, with the one-page timetable of all classes. Choose “One sheet” under “On one sheet”. It has no ready “A4 PDF” button: press “Print” and select “Save as PDF” in the print window. You add the file to the group yourself.",
       ],
     },
     {
       kimlik: "yalniz-degisen",
       soru: "The timetable changed. Do I have to send it to everyone again?",
       yanit: [
-        "No. If you sent it from ASDers Çizelge before, you can select the teachers whose timetable has changed since then, and print or send only theirs. This does not cover sheets you handed out on paper, or classes. Fill in “Valid from date” so that old sheets are not mixed up with new ones.",
+        "No. If you sent it from ASDers Çizelge before, you can select the teachers whose timetable has changed since then, and print or send only theirs. This does not cover sheets you handed out on paper, or classes. Fill in “Valid from” so that old sheets are not mixed up with new ones.",
       ],
       ara: "resend only changed update",
     },
@@ -181,7 +181,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "yazdirma",
       soru: "It does not fit on the paper, or prints without colour.",
       yanit: [
-        "For one person’s sheet, choose 1 under “On one sheet”. For “All”, set “Paper size” to “A3 landscape”. Select the same size and orientation in the print window; in Safari you do this by hand. For colour, check that “Black and white” is not selected under “Colour”. If it still fails, press “PDF” in “Send” and print that.",
+        "For one person’s sheet, choose 1 under “On one sheet”. For “One sheet”, set “Paper size” to “A3 landscape”. Select the same size and orientation in the print window; in Safari you do this by hand. For colour, check that “Black and white” is not selected under “Colour”. If it still fails, press “A4 PDF” in “Send” and print that.",
       ],
       ara: "printer printing cannot print does not print",
     },
@@ -213,7 +213,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "deneme",
       soru: "How does the trial work?",
       yanit: [
-        "Everything works for 7 days once you enter or import your own data. “Look at an example school” does not start it; “Load the sample school” does. No account or payment card.",
+        "Everything works for 7 days once you enter or import your own data. “Look at a sample school” does not start it; “Load the sample school” does. No account or payment card.",
         sureBitince,
       ],
       baglanti: {
@@ -239,7 +239,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "lisans-yukleme",
       soru: "How do I load the licence file?",
       yanit: [
-        "Press “Settings and help”. In the “Licence” section press “Load licence file…” and choose the file we sent you; its name ends in .mozaik-lisans. You do not need the internet. If you lose the file, write to us.",
+        "Press “Settings and help”. In the “Licence” section press “Load licence file…” and choose the file we sent you; its name ends in .cizelge-lisans. You do not need the internet. If you lose the file, write to us.",
       ],
       baglanti: { ad: "Step by step", yol: "cizelge/lisans/#yukleme" },
       ara: "activate enter key install licence",
@@ -264,7 +264,7 @@ export const lisansVeOdeme: YardimBolumu = {
       kimlik: "asders-birakirsa",
       soru: "What if ASDers stops doing this?",
       yanit: [
-        "The installed Çizelge and “Mozaik.html” work without us until your licence ends. We cannot promise that for the browser version, which comes from our web address. New licences could not be issued; when yours ends, your timetable opens to view only.",
+        "The installed Çizelge and “ASDers-Cizelge.html” work without us until your licence ends. We cannot promise that for the browser version, which comes from our web address. New licences could not be issued; when yours ends, your timetable opens to view only.",
         "Make your paper, PDF and Excel copies before the time is up.",
       ],
       baglanti: { ad: "What if ASDers stops?", yol: "cizelge/lisans/#birakirsa" },

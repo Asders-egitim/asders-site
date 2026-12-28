@@ -77,7 +77,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "gozum-zayif",
       soru: "Gözüm zayıf, kullanabilir miyim?",
       yanit: [
-        `Çizelge’nin yazısını %150’ye kadar büyütürsünüz; “Yüksek karşıtlık” (yazı ile zemini daha belirgin ayırır) ve “Koyu renk” seçenekleri de vardır. Bilgisayara kurulu Çizelge, Windows ölçeği %100 iken en az 1024 × 640 ekran ister.`,
+        `Çizelge’nin yazısını %150’ye kadar büyütürsünüz; “Yüksek karşıtlık” (yazı ile zemini daha belirgin ayırır) ve “Koyu renk” seçenekleri de vardır. Bilgisayara kurulu Çizelge’nin penceresi en az 800 × 400 olur (Windows ölçeği %100 iken).`,
         "Windows’un kendi büyütme ayarını %150 ya da daha fazla yaptığınızda nasıl göründüğünü henüz denemedik; önce tarayıcıda açıp bakın.",
       ],
       baglanti: { ad: "Tuşlar ve görünüm ayarları", yol: "cizelge/ozellikler/#klavye" },
@@ -95,13 +95,6 @@ export const kurulumVeTarayici: YardimBolumu = {
       ],
       baglanti: { ad: "Windows’a kurma", yol: "cizelge/indir/#windows" },
       ara: "virüs zararlı güvenli mi güvenlik uyarısı",
-    },
-    {
-      kimlik: "mozaik",
-      soru: "Dosyanın adı neden Mozaik?",
-      yanit: [
-        `Çizelge’nin eski adı Mozaik’ti. ${surumeGore("İndirdiğiniz", "İndireceğiniz")} dosyaların adında ve lisans dosyasının adının sonunda (.mozaik-lisans) bu adı görürsünüz. Açılan programın adı ASDers Çizelge’dir; masaüstündeki ve Başlat menüsündeki simge ise şimdilik Mozaik adını taşır.`,
-      ],
     },
   ],
 };
@@ -143,9 +136,9 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "gelemedigi-saat",
       soru: "Öğretmenin gelemediği günü ya da saati nasıl girerim?",
       yanit: [
-        "“Öğretmenler” sekmesindeki “Müsaitlik” (kim ne zaman gelemiyor) tablosunda güne basın, sonra bütün günü ya da yalnız gelemediği saatleri kapatın. Çizelge oraya ders koymaz.",
+        "“Öğretmenler” sekmesinde öğretmene, sonra “Müsaitliği değiştir”e basın. Bütün günü ya da yalnız gelemediği saatleri kapatın. Çizelge oraya ders koymaz.",
       ],
-      baglanti: { ad: "“Müsaitlik” tablosu", yol: "cizelge/ozellikler/#musaitlik" },
+      baglanti: { ad: "Gelemediği saatler", yol: "cizelge/ozellikler/#musaitlik" },
       ek: {
         ad: "Öğretmenlere gelemedikleri saatleri nasıl sorarsınız?",
         yol: "rehber/ogretmenden-gelemedigi-saatleri-isteme/",
@@ -156,7 +149,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "ogretmen-ekleme",
       soru: "Yeni öğretmeni nasıl eklerim?",
       yanit: [
-        "“Öğretmenler” sekmesinde “Yeni öğretmen” düğmesine basın, adını yazıp “Ekle” deyin. Listeniz Excel’deyse “Excel’den al” ile hepsini birden alırsınız.",
+        "“Öğretmenler” sekmesinde “Öğretmen ekle” düğmesine basın; açılan pencerede adını yazın. Listeniz Excel’deyse “Excel’den al” ile hepsini birden alırsınız.",
       ],
       ara: "öğretmen eklemek öğretmen ekle hoca eklemek kayıt",
     },
@@ -164,7 +157,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "ders-saati",
       soru: "Ders saatlerini nasıl değiştiririm?",
       yanit: [
-        "“Okul” sekmesinde ilk dersin saatini, kaç ders olduğunu, ders süresini ve teneffüsü yazarsınız. İstediğiniz güne ayrı saat verebilirsiniz.",
+        "“Okul” sekmesinde “Zil ve günler”de ilk dersin saatini, kaç ders olduğunu, ders süresini ve teneffüsü yazarsınız. İstediğiniz güne ayrı saat verebilirsiniz.",
       ],
       baglanti: { ad: "Günler, saatler, tatiller", yol: "cizelge/ozellikler/#okul" },
       ara: "ders saatini değiştirmek zil saati başlangıç saati ders süresi",

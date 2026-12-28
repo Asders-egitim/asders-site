@@ -74,7 +74,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "gozum-zayif",
       soru: "Ich sehe schlecht. Kann ich es nutzen?",
       yanit: [
-        "Die Schrift in Çizelge lässt sich auf bis zu 150 % vergrößern; dazu gibt es „Hoher Kontrast“ und „Dunkel“. Das installierte Çizelge braucht bei 100 % Windows-Skalierung mindestens 1024 × 640 Bildpunkte.",
+        "Die Schrift in Çizelge lässt sich auf bis zu 150 % vergrößern; dazu gibt es „Hoher Kontrast“ und „Dunkel“. Das installierte Çizelge hat ein Fenster von mindestens 800 × 400 Bildpunkten (bei 100 % Windows-Skalierung).",
         "Eine Windows-Skalierung ab 150 % haben wir noch nicht getestet; sehen Sie es sich zuerst im Browser an.",
       ],
       baglanti: { ad: "Tasten und Darstellung", yol: "cizelge/ozellikler/#klavye" },
@@ -91,13 +91,6 @@ export const kurulumVeTarayici: YardimBolumu = {
       ],
       baglanti: { ad: "Unter Windows installieren", yol: "cizelge/indir/#windows" },
       ara: "virus schädlich sicher sicherheit warnung smartscreen",
-    },
-    {
-      kimlik: "mozaik",
-      soru: "Warum heißt die Datei Mozaik?",
-      yanit: [
-        `Mozaik ist der frühere Name von Çizelge. Er steht in den Namen der Dateien${surumeGore("", ", die Sie herunterladen werden,")} und am Ende des Namens der Lizenzdatei (.mozaik-lisans). Das Programm selbst heißt ASDers Çizelge; die Symbole auf dem Desktop und im Startmenü heißen vorerst noch Mozaik.`,
-      ],
     },
   ],
 };
@@ -142,16 +135,16 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "gelemedigi-saat",
       soru: "Wie trage ich ein, wann eine Lehrkraft nicht kann?",
       yanit: [
-        "Klicken Sie unter „Lehrkräfte“ in der Tabelle „Verfügbarkeit“ auf den Tag. Sperren Sie dann den ganzen Tag oder nur einzelne Stunden. Dorthin legt Çizelge keinen Unterricht.",
+        "Klicken Sie unter „Lehrkräfte“ auf die Lehrkraft, dann auf „Verfügbarkeit ändern“. Sperren Sie den ganzen Tag oder nur einzelne Stunden. Dorthin legt Çizelge keinen Unterricht.",
       ],
-      baglanti: { ad: "Die Tabelle „Verfügbarkeit“", yol: "cizelge/ozellikler/#musaitlik" },
+      baglanti: { ad: "Gesperrte Zeiten", yol: "cizelge/ozellikler/#musaitlik" },
       ara: "freier tag nicht verfügbar teilzeit gesperrt sperren abwesend",
     },
     {
       kimlik: "ogretmen-ekleme",
       soru: "Wie füge ich eine Lehrkraft hinzu?",
       yanit: [
-        "Klicken Sie unter „Lehrkräfte“ auf „Neue Lehrkraft“, geben Sie den Namen ein und klicken Sie auf „Hinzufügen“. Steht Ihre Liste in Excel, holt „Aus Excel übernehmen“ alle auf einmal.",
+        "Klicken Sie unter „Lehrkräfte“ auf „Lehrkräfte hinzufügen“ und geben Sie im Fenster den Namen ein. Steht Ihre Liste in Excel, holt „Aus Excel übernehmen“ alle auf einmal.",
       ],
       ara: "lehrer hinzufügen neuer lehrer anlegen eintragen",
     },
@@ -159,7 +152,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "ders-saati",
       soru: "Wie ändere ich die Unterrichtszeiten?",
       yanit: [
-        "Unter „Schule“ geben Sie den Beginn der ersten Stunde, die Zahl der Stunden, ihre Länge und die Pausen ein. Jeder Tag kann eigene Zeiten haben.",
+        "Unter „Schule“ bei „Klingel und Tage“ geben Sie den Beginn der ersten Stunde, die Zahl der Stunden, ihre Länge und die Pausen ein. Jeder Tag kann eigene Zeiten haben.",
       ],
       baglanti: { ad: "Tage, Stunden, Ferien", yol: "cizelge/ozellikler/#okul" },
       ara: "uhrzeit klingelzeiten beginn stundenlänge dauer",

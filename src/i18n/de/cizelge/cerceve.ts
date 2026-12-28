@@ -38,16 +38,14 @@ export const cerceve = {
   },
   eylem: {
     tarayicidaAc: "Im Browser öffnen",
-    windowsIndir: "Für Windows herunterladen",
-    linuxIndir: "Für Linux herunterladen",
+    windowsIndir: "Für Windows laden",
+    linuxIndir: "Für Linux laden",
     bizeYazin: "Schreiben Sie uns",
     acilir: "Ohne Installation: Es öffnet sich in einem Browser wie Chrome.",
     dokunmatik: "Çizelge ist für den Computerbildschirm gemacht.",
   },
   kapanis: { dene: "Probieren Sie es aus", lisans: "Testen Sie zuerst" },
   sureNotu: "Die 7 Testtage beginnen an dem Tag, an dem Sie zum ersten Mal eigene Daten eingeben.",
-  eskiAd:
-    "ASDers Çizelge hieß früher Mozaik; diesen Namen sehen Sie bei heruntergeladenen Dateien und am Symbol.",
   bulunamadi: "Sie suchen ASDers Çizelge? Zur Produktseite.",
   ogAlt:
     "Der Name ASDers Çizelge, die Überschrift „Stundenpläne für Schulen und Nachhilfeinstitute“ und der Samstag einer fertigen Woche: die Stunden von sieben Klassen",

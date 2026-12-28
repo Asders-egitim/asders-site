@@ -30,7 +30,12 @@ const { adlar } = JSON.parse(readFileSync("tests/veri/arayuz-adlari.json", "utf8
 
 /** Uygulamanın değil: dosya ve klasör adları, Windows ile tarayıcının sözleri, sitenin kendi düğme ve bölümleri, örnek cümle. */
 const ORTAK_DIS = [
-  ...["Mozaik", "Mozaik.exe", "Mozaik.html", "Mozaik-Kurulum.exe", "ders-programi-tumu.json"],
+  ...[
+    "ASDers-Cizelge.exe",
+    "ASDers-Cizelge.html",
+    "ASDers-Cizelge-Kurulum.exe",
+    "ders-programi-tumu.json",
+  ],
   ...["Ders Programı", "lisans", "PDF", "WhatsApp", "!", "?"],
 ];
 
@@ -57,7 +62,7 @@ const KURAL = {
     dis: [
       ...["Weitere Informationen", "Trotzdem ausführen", "Als PDF speichern", "Downloads"],
       ...["Der Computer wurde durch Windows geschützt", "Im Browser öffnen", "Für die IT"],
-      ...["Für Windows herunterladen", "Herunterladen", "Hell", "Dunkel"],
+      ...["Für Windows laden", "Herunterladen", "Hell", "Dunkel"],
       ...["Diese Stunde lieber nicht", "Ich komme mit ASDers Çizelge nicht weiter"],
       "Stundenpläne für Schulen und Nachhilfeinstitute",
     ],

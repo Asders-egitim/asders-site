@@ -529,7 +529,7 @@ test.describe("Mac", () => {
 
 test("İndir: konular kapalı gelir; Linux çapası iki kutuyu da açar", async ({ page }) => {
   await page.goto("/tr/cizelge/indir/");
-  if (surum.surum === "") await expect(page.locator("main details[open]")).toHaveCount(0);
+  await expect(page.locator("main details[open]")).toHaveCount(0);
   await page.evaluate(() => {
     location.hash = "linux";
   });
@@ -613,7 +613,7 @@ test("Yardım: 'kimlere uyar' inince uygun olmayanlar ve okul yanıtı açık", 
   await expect(
     bolum.getByRole("heading", { name: "Bunlar gerekiyorsa size uygun değildir" }),
   ).toBeVisible();
-  await expect(bolum.locator(".ic-uymaz li")).toHaveCount(3);
+  await expect(bolum.locator(".ic-uymaz li")).toHaveCount(2);
   await expect(bolum.locator(".as-sss > details").first()).toHaveAttribute("open", "");
   await expect(bolum.locator(".as-sss > details > summary").first()).toHaveText(
     "Okulda da kullanılır mı?",

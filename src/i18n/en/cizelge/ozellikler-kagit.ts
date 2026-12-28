@@ -20,7 +20,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ["Two subjects", "A teacher can have two subjects."],
       [
         "Teacher’s page",
-        "A teacher’s page brings together their weekly timetable, the days they come, their lessons and their study periods.",
+        "A teacher’s page brings together their weekly timetable, extra periods, lessons and rules.",
       ],
       ["Room", "You give each class its own room or leave it blank."],
     ],
@@ -33,7 +33,7 @@ export const kagitBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Days",
-        "You choose any of the seven days of the week. In the English version, a new school is set to Monday to Friday by default. A day can have 1 to 16 lessons.",
+        "You choose any of the seven days of the week. At first setup, a course or tutoring centre starts with Tuesday to Sunday, a school with Monday to Friday. A day can have 1 to 16 lessons.",
       ],
       [
         "Hours",
@@ -41,9 +41,13 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Holidays",
-        "You enter holidays by hand. The only ready-made list is for Türkiye: “Add official holidays” appears when you use Çizelge in Turkish.",
+        "When you use Çizelge in Turkish, “Calendar” lists Türkiye’s official holidays. Ticked days are holidays. If a year’s religious feast dates are not stored, Çizelge says so. Add those and other holidays with “Add holiday”.",
       ],
       ["Outside Türkiye", "You enter your own holidays by hand."],
+      [
+        "Duty",
+        "In the “School” tab open “Duty” and enter the places with “Add a duty place”. “Deal out duties” shares them as evenly as possible; the ones you placed stay.",
+      ],
     ],
   },
   {
@@ -65,7 +69,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Room limit",
-        "If you enter a number at “How many classrooms do you have?” during setup, no more lessons than that take place in the same period.",
+        "If the room list is empty and you enter a number at “How many classrooms do you have?”, that many rooms are opened. No more lessons than that take place in one period.",
       ],
       ["On paper", "The teacher’s sheet also shows the room."],
     ],
@@ -136,11 +140,11 @@ export const kagitBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Sheets",
-        "You print the timetables of teachers, classes and rooms, with 1, 2 or 4 on a sheet of A4. The class sheet goes on the classroom door; a teacher’s sheet shows only their own lessons.",
+        "You print the timetables of teachers, classes and rooms, with 1, 2 or 4 on a sheet of A4. The bell chart can be printed too. The class sheet goes on the classroom door; a teacher’s sheet shows only their own lessons.",
       ],
       [
         "On one sheet",
-        "Under “On one sheet”, “All” puts all classes or all teachers on a single landscape page. The paper is A3 or A4. In a narrow box, the text of a one-hour lesson is printed sideways.",
+        "Under “On one sheet”, “One sheet” puts all classes or all teachers on a single landscape page. The paper is A3 or A4. In a narrow box, the text of a one-hour lesson is printed sideways.",
       ],
       ["How much fits", basimOlcusu],
       [
@@ -153,11 +157,11 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "PDF",
-        "In “Send”, the “PDF” button in a row prepares that person’s PDF file, which also opens on a phone. “Save all the PDFs” prepares everyone’s. There are no picture files (PNG, JPG).",
+        "In “Send”, the “A4 PDF” button in a row prepares that person’s PDF file, which also opens on a phone. “Save all the PDFs” prepares everyone’s. There are no picture files (PNG, JPG).",
       ],
       [
         "WhatsApp group",
-        "There is no ready “PDF” button for the all-classes sheet. If you want to post a single file, choose “All”, press “Print” and select “Save as PDF” in the print window. You add that file to the group yourself.",
+        "There is no ready “A4 PDF” button for the all-classes sheet. If you want to post a single file, choose “One sheet”, press “Print” and select “Save as PDF” in the print window. You add that file to the group yourself.",
       ],
       [
         "Sending one by one",
@@ -169,7 +173,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "To parents",
-        "In “Send”, press “PDF” in the row of the class; you send the file to parents yourself. Çizelge does not send messages to parents by itself.",
+        "In “Send”, press “A4 PDF” in the row of the class; you send the file to parents yourself. Çizelge does not send messages to parents by itself.",
       ],
       [
         "Excel",
@@ -193,7 +197,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ["Deleted", "A timetable you delete stays under “Deleted” for 30 days; you can restore it."],
       [
         "Another computer",
-        "“Take to another computer…” saves your timetable to a file. If you tick “Put in all my timetables”, they all go into the same file.",
+        "“Back up…” in the “File” menu saves your timetable to a file. If you tick “Put in all my timetables”, they all go into the same file.",
       ],
     ],
   },
@@ -243,7 +247,7 @@ export const kagitBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "The school from “Load the sample school”",
-        "25 teachers, 20 classes, 433 lesson hours a week. This button starts the 7-day trial; “Look at an example school” does not.",
+        "25 teachers, 20 classes, 433 lesson hours a week. This button starts the 7-day trial; “Look at a sample school” does not.",
       ],
       [
         "Our largest test",

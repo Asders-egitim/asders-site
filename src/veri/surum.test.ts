@@ -20,7 +20,7 @@ describe("surum.json", () => {
       "linux",
       "tek-dosya",
     ]);
-    expect(dosya("windows").ad).toBe("Mozaik-Kurulum.exe");
+    expect(dosya("windows").ad).toBe("ASDers-Cizelge-Kurulum.exe");
   });
 
   it("yanlış sürüm, tarih, ad ya da özet reddedilir", () => {
@@ -37,7 +37,7 @@ describe("surum.json", () => {
 
   it("bağlantı sabit sürüme gider; sürüm boşsa bağlantı yoktur", () => {
     expect(indirmeBaglantisi(dosya("windows"), "7.0.0")).toBe(
-      "https://github.com/AlparslanSemiz/Mozaik/releases/download/v7.0.0/Mozaik-Kurulum.exe",
+      "https://github.com/AlparslanSemiz/Mozaik/releases/download/v7.0.0/ASDers-Cizelge-Kurulum.exe",
     );
     expect(indirmeBaglantisi(dosya("windows"), "")).toBeUndefined();
   });

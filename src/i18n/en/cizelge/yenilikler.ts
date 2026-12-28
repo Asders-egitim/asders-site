@@ -14,13 +14,18 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
     {
       surum: "7.0",
       maddeler: [
-        "New name: ASDers Çizelge, formerly Mozaik. You will see the old name on downloaded files, on the desktop icon and at the end of the licence file name (.mozaik-lisans).",
-        "The first time you open it, Çizelge takes you through setup: days, hours, teachers, classes, lessons. If you import your list from Excel, it asks about days and hours once, at the end. Then you press “Build the timetable”.",
+        "New name: ASDers Çizelge.",
+        "The first setup is new: you choose school, course or tutoring centre; days, hours and subjects come ready.",
+        "You enter the duty places; Çizelge deals out the duties.",
+        "You add question hours, study periods, clubs or your own name to a teacher’s free hours.",
+        "Rules change with − and +. You can also set how many lessons a class has at most per day.",
+        "In the “Today” tab, the stand-in is suggested first and written once you approve.",
+        "Official holidays are ready in “Calendar”.",
+        "The program opens faster and the tabs change more quickly.",
         "“Take from Excel” is new: lists of teachers, classes, lessons and unavailable days come from a file. An Excel template is there too.",
         "Printing has four looks and three colour choices. You can hide empty days and periods and add a note at the foot of the sheet.",
-        "You can zoom in on the print preview. Each lesson’s time is in its own box.",
         "When a lesson does not fit, Çizelge shows any reason it finds and what you can do, on one screen. Try a suggestion first and see how the week would look.",
-        "The “Monthly report” also counts how many days a teacher was absent.",
+        "For the first 7 days everything is open; after that a licence file is needed. Your data is never locked.",
         "A file saved with this version does not open in older versions.",
       ],
     },
@@ -36,7 +41,6 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
     {
       surum: "5.0",
       maddeler: [
-        "This version was released under the name Mozaik.",
         "Each day can have its own times and number of lessons. Ready-made lesson times were added for tutoring centres, high schools and middle schools.",
         "All classes or all teachers print on a single sheet (A3 or A4). A room timetable, a logo and a space for a signature were added.",
         "Export to Excel and CSV files was added.",

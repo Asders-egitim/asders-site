@@ -19,7 +19,7 @@ const YERLER = {
   tarayici: "Tarayıcıda",
   windows: "Bilgisayara kurulu Çizelge'de",
   kurmadan: "Kurmadan çalışan dosyada",
-  "tek-dosya": "Mozaik.html dosyasında",
+  "tek-dosya": "ASDers-Cizelge.html dosyasında",
   linux: "Linux'ta",
   bilmiyorum: "Bilmiyorum",
 } as const;
