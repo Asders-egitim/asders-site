@@ -5,7 +5,6 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ana as urunAna } from "../../src/i18n/tr/cizelge/ana";
 import { sureBitince } from "../../src/i18n/tr/cizelge/lisans";
 import { maddeMetni } from "../../src/i18n/tr/cizelge/madde";
 import { uygunDegil, yapmaz } from "../../src/i18n/tr/cizelge/yapmaz";
