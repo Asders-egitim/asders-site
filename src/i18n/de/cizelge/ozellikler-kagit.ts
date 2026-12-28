@@ -20,7 +20,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ["Zwei Fächer", "Eine Lehrkraft kann zwei Fächer haben."],
       [
         "Seite der Lehrkraft",
-        "Hier stehen Wochenstundenplan, anwesende Tage, Unterricht und Übungsstunden beieinander.",
+        "Hier stehen Wochenstundenplan, Zusatzstunden, Unterricht und Regeln beieinander.",
       ],
       ["Raum", "Sie geben jeder Klasse einen eigenen Raum oder lassen das Feld leer."],
     ],
@@ -33,7 +33,7 @@ export const kagitBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Tage",
-        "Sie wählen beliebige der sieben Wochentage. In der deutschen Version sind bei einer neuen Schule Montag bis Freitag voreingestellt. Ein Tag kann 1 bis 16 Stunden haben.",
+        "Sie wählen beliebige der sieben Wochentage. Bei der ersten Einrichtung beginnen Kurs und Nachhilfeschule mit Dienstag bis Sonntag, eine Schule mit Montag bis Freitag. Ein Tag kann 1 bis 16 Stunden haben.",
       ],
       [
         "Uhrzeiten",
@@ -41,9 +41,13 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Ferien",
-        "Ferien und Feiertage geben Sie von Hand ein. Eine fertige Liste gibt es nur für die Türkei: „Feiertage hinzufügen“ erscheint, wenn Sie Çizelge auf Türkisch nutzen.",
+        "Nutzen Sie Çizelge auf Türkisch, stehen die gesetzlichen Feiertage der Türkei im „Kalender“. Angehakte Tage sind frei. Fehlen die religiösen Feiertage eines Jahres, meldet Çizelge das. Diese und andere freie Tage tragen Sie mit „Ferien hinzufügen“ ein.",
       ],
       ["Außerhalb der Türkei", "Sie geben Ihre eigenen freien Tage von Hand ein."],
+      [
+        "Aufsicht",
+        "Öffnen Sie unter „Schule“ den Punkt „Aufsicht“ und tragen Sie mit „Aufsichtsort hinzufügen“ die Orte ein. „Aufsichten verteilen“ verteilt möglichst gleichmäßig; von Hand Gesetztes bleibt.",
+      ],
     ],
   },
   {
@@ -65,7 +69,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Höchstzahl",
-        "Geben Sie beim ersten Einrichten unter „Wie viele Klassenräume haben Sie?“ eine Zahl ein, liegen nie mehr Stunden gleichzeitig, als diese Zahl angibt.",
+        "Ist die Raumliste leer und Sie beantworten „Wie viele Klassenräume haben Sie?“ mit einer Zahl, werden so viele Räume angelegt. Mehr Stunden liegen nicht gleichzeitig.",
       ],
       ["Auf dem Papier", "Auf dem Plan der Lehrkraft steht auch der Raum."],
     ],
@@ -136,11 +140,11 @@ export const kagitBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Blätter",
-        "Pläne von Lehrkräften, Klassen und Räumen drucken Sie zu 1, 2 oder 4 auf ein A4-Blatt. Der Klassenplan kommt an die Tür; auf dem Plan der Lehrkraft steht nur ihr eigener Unterricht.",
+        "Pläne von Lehrkräften, Klassen und Räumen drucken Sie zu 1, 2 oder 4 auf ein A4-Blatt. Auch die Klingeltabelle lässt sich drucken. Der Klassenplan kommt an die Tür; auf dem Plan der Lehrkraft steht nur ihr eigener Unterricht.",
       ],
       [
         "Auf einem Blatt",
-        "Unter „Auf einem Blatt“ bringt „Alle“ sämtliche Klassen oder Lehrkräfte auf eine Seite im Querformat (Gesamtplan), auf A3 oder A4. In schmalen Kästchen steht der Text einer Einzelstunde hochkant.",
+        "Unter „Auf einem Blatt“ bringt „Großes Blatt“ sämtliche Klassen oder Lehrkräfte auf eine Seite im Querformat (Gesamtplan), auf A3 oder A4. In schmalen Kästchen steht der Text einer Einzelstunde hochkant.",
       ],
       ["Wie viel passt", basimOlcusu],
       [
@@ -153,11 +157,11 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "PDF",
-        "Unter „Senden“ erstellt „PDF“ in einer Zeile die Datei für diese Person; sie öffnet sich auch am Smartphone. „Alle PDFs speichern“ erstellt sie für alle. Bilddateien (PNG, JPG) gibt es nicht.",
+        "Unter „Senden“ erstellt „A4-PDF“ in einer Zeile die Datei für diese Person; sie öffnet sich auch am Smartphone. „Alle PDFs speichern“ erstellt sie für alle. Bilddateien (PNG, JPG) gibt es nicht.",
       ],
       [
         "WhatsApp-Gruppe",
-        "Für den Gesamtplan gibt es keine eigene Schaltfläche „PDF“. Wollen Sie eine einzige Datei in die Gruppe stellen, wählen Sie „Alle“, klicken auf „Drucken“ und wählen im Druckfenster „Als PDF speichern“. In die Gruppe stellen Sie die Datei selbst.",
+        "Für den Gesamtplan gibt es keine eigene Schaltfläche „A4-PDF“. Wollen Sie eine einzige Datei in die Gruppe stellen, wählen Sie „Großes Blatt“, klicken auf „Drucken“ und wählen im Druckfenster „Als PDF speichern“. In die Gruppe stellen Sie die Datei selbst.",
       ],
       [
         "Der Reihe nach",
@@ -169,7 +173,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "An Eltern",
-        "Klicken Sie unter „Senden“ in der Zeile der Klasse auf „PDF“; die Datei senden Sie den Eltern selbst. Çizelge verschickt von sich aus keine Nachrichten an Eltern.",
+        "Klicken Sie unter „Senden“ in der Zeile der Klasse auf „A4-PDF“; die Datei senden Sie den Eltern selbst. Çizelge verschickt von sich aus keine Nachrichten an Eltern.",
       ],
       [
         "Excel",
@@ -196,7 +200,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Anderer Computer",
-        "„Auf einen anderen Computer mitnehmen…“ speichert Ihren Stundenplan in eine Datei. Mit dem Häkchen bei „Alle meine Stundenpläne hineinlegen“ kommen alle in dieselbe Datei.",
+        "„Sicherung erstellen…“ im Menü „Datei“ speichert Ihren Stundenplan in eine Datei. Mit dem Häkchen bei „Alle meine Stundenpläne hineinlegen“ kommen alle in dieselbe Datei.",
       ],
     ],
   },

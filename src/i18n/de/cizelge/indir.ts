@@ -47,7 +47,7 @@ export const indir: UrunSozleri["indir"] = {
         "Sie klicken auf „Nach Aktualisierungen suchen“, laden die neue Version herunter und installieren sie",
       ],
     ],
-    not: "Çizelge im Browser und das installierte Çizelge sehen die Stundenpläne des anderen nicht. Zum Wechseln öffnen Sie das Menü „Datei“, klicken auf „Auf einen anderen Computer mitnehmen…“ (damit sichern Sie auch) und speichern eine Datei. Im anderen klicken Sie auf „Aus Datei öffnen…“. Das gilt auch auf demselben Computer.",
+    not: "Çizelge im Browser und das installierte Çizelge sehen die Stundenpläne des anderen nicht. Zum Wechseln öffnen Sie das Menü „Datei“, klicken auf „Sicherung erstellen…“ und speichern eine Datei. Im anderen klicken Sie auf „Aus Datei öffnen…“. Das gilt auch auf demselben Computer.",
     kurulu: `Das installierte Çizelge öffnet sich ohne Internet und schreibt die Sicherung von selbst in einen Ordner.${surumeGore(" Wählen Sie es, wenn Sie das Sichern leicht vergessen.", "")}`,
     ilkKez: "Zum ersten Mal hier? Schritt für Schritt beginnen",
   },
@@ -98,7 +98,7 @@ export const indir: UrunSozleri["indir"] = {
     metin:
       "„ASDers-Cizelge.html“ ist eine einzelne Datei auf Ihrem Computer; ein Doppelklick öffnet Çizelge im Browser. Zum Öffnen und Arbeiten brauchen Sie kein Internet.",
     uyari:
-      "Ihr Stundenplan wird nicht in diese Datei geschrieben, sondern liegt in dem Browser, in dem Sie sie öffnen. Kopieren Sie die Datei auf einen USB-Stick und öffnen sie an einem anderen Computer, fehlt der Stundenplan dort. Zum Mitnehmen klicken Sie im Menü „Datei“ auf „Auf einen anderen Computer mitnehmen…“ und erstellen eine eigene Datei.",
+      "Ihr Stundenplan wird nicht in diese Datei geschrieben, sondern liegt in dem Browser, in dem Sie sie öffnen. Kopieren Sie die Datei auf einen USB-Stick und öffnen sie an einem anderen Computer, fehlt der Stundenplan dort. Zum Mitnehmen klicken Sie im Menü „Datei“ auf „Sicherung erstellen…“ und erstellen eine eigene Datei.",
     dugme: "Datei „ASDers-Cizelge.html“ herunterladen",
   },
   linux: {
@@ -113,7 +113,7 @@ export const indir: UrunSozleri["indir"] = {
     baslik: "Reicht mein Computer?",
     maddeler: [
       "Im Browser: ein aktuelles Chrome oder Edge. In Firefox öffnet es sich auch, dort lässt sich aber kein Sicherungsordner wählen.",
-      "Installiert: Bei einer Windows-Skalierung von 100 % muss die Bildschirmauflösung (Zahl der Bildpunkte) mindestens 1024 × 640 betragen.",
+      "Installiert: Bei einer Windows-Skalierung von 100 % muss die Bildschirmauflösung (Zahl der Bildpunkte) mindestens 800 × 400 betragen.",
       "Auf welchen älteren Windows-Versionen es läuft, können wir noch nicht sagen. Ist Ihr Computer alt, öffnen Sie Çizelge zuerst im Browser; läuft es dort, müssen Sie nichts installieren.",
     ],
   },
@@ -124,7 +124,7 @@ export const indir: UrunSozleri["indir"] = {
       [
         "Browser",
         "In diesem Browser auf diesem Computer",
-        "Sie speichern mit „Auf einen anderen Computer mitnehmen…“ in eine Datei. In Chrome und Edge können Sie außerdem unter „Meine Stundenpläne…“ auf „Auch in einem Ordner speichern…“ und dann auf „Ordner wählen…“ klicken: Alle Stundenpläne werden dorthin geschrieben, mit den Sicherungen der letzten 10 Tage. Fragt der Browser erneut nach der Erlaubnis, klicken Sie auf „Erlauben“; sonst wird nichts in den Ordner geschrieben",
+        "Sie speichern mit „Sicherung erstellen…“ in eine Datei. In Chrome und Edge können Sie außerdem unter „Meine Stundenpläne…“ auf „Auch in einem Ordner speichern…“ und dann auf „Ordner wählen…“ klicken: Alle Stundenpläne werden dorthin geschrieben, mit den Sicherungen der letzten 10 Tage. Fragt der Browser erneut nach der Erlaubnis, klicken Sie auf „Erlauben“; sonst wird nichts in den Ordner geschrieben",
       ],
       [
         "Installiert",

@@ -51,7 +51,7 @@ export const indir: UrunSozleri["indir"] = {
         "Press “Check for updates”, then download and install the new version",
       ],
     ],
-    not: "Çizelge in a browser and Çizelge installed on a computer do not see each other’s timetables. To switch, open the “File” menu, press “Take to another computer…” (this is also the backup button) and save a file. In the other one, press “Open from file…”. You do the same when both are on one computer.",
+    not: "Çizelge in a browser and Çizelge installed on a computer do not see each other’s timetables. To switch, open the “File” menu, press “Back up…” and save a file. In the other one, press “Open from file…”. You do the same when both are on one computer.",
     kurulu: `Installed on a computer, Çizelge opens without the internet and writes a backup to a folder by itself.${surumeGore(" Choose this if you might forget to make backups.", "")}`,
     ilkKez: "First time? Start step by step",
   },
@@ -101,7 +101,7 @@ export const indir: UrunSozleri["indir"] = {
     metin:
       "“ASDers-Cizelge.html” is a single file that stays on your computer; double-click it and Çizelge opens in your browser. You do not need the internet to open it or to work.",
     uyari:
-      "Your timetable is not written into this file; it is kept inside the browser you opened the file in. If you copy the file to a USB stick and open it on another computer, your timetable will not be there. To move it, open the “File” menu, press “Take to another computer…” and prepare a separate file.",
+      "Your timetable is not written into this file; it is kept inside the browser you opened the file in. If you copy the file to a USB stick and open it on another computer, your timetable will not be there. To move it, open the “File” menu, press “Back up…” and prepare a separate file.",
     dugme: "Download the “ASDers-Cizelge.html” file",
   },
   linux: {
@@ -116,7 +116,7 @@ export const indir: UrunSozleri["indir"] = {
     baslik: "Will my computer do?",
     maddeler: [
       "In a browser: an up-to-date Chrome or Edge. It also opens in Firefox, but you cannot choose a backup folder there.",
-      "Installed: at 100% Windows scaling, the screen resolution (the number of dots on the screen) must be at least 1024 × 640.",
+      "Installed: at 100% Windows scaling, the screen resolution (the number of dots on the screen) must be at least 800 × 400.",
       "We cannot yet say which older versions of Windows it runs on. If your computer is old, open Çizelge in a browser first; if it works there, you do not need to install it.",
     ],
   },
@@ -127,7 +127,7 @@ export const indir: UrunSozleri["indir"] = {
       [
         "Browser",
         "Inside that browser on that computer",
-        "Save it to a file with “Take to another computer…”. In Chrome and Edge you can also open the “My timetables…” screen, press “Also save to a folder…” and then “Choose a folder…”: all timetables are written there, with backups of the last 10 days. If the browser asks for permission again, press “Allow”; otherwise nothing is written to the folder",
+        "Save it to a file with “Back up…”. In Chrome and Edge you can also open the “My timetables…” screen, press “Also save to a folder…” and then “Choose a folder…”: all timetables are written there, with backups of the last 10 days. If the browser asks for permission again, press “Allow”; otherwise nothing is written to the folder",
       ],
       ["Installed", "In your user account on the computer", `Written automatically to ${KLASOR}`],
       [

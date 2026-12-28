@@ -46,7 +46,7 @@ export const indir = {
         "“Güncellemeleri denetle”ye basarsınız, yeni sürümü indirip kurarsınız",
       ],
     ],
-    not: "Tarayıcıdaki ve bilgisayara kurulu Çizelge birbirinin programını görmez. Geçmek için “Dosya” menüsünde “Başka bilgisayara götür…” düğmesine (yedek almanın düğmesi de budur) basıp dosyaya kaydedin, öbüründe “Dosyadan aç…” düğmesine basın. Aynı bilgisayarda geçerken de yol budur.",
+    not: "Tarayıcıdaki ve bilgisayara kurulu Çizelge birbirinin programını görmez. Geçmek için “Dosya” menüsünde “Yedek al…” düğmesine basıp dosyaya kaydedin, öbüründe “Dosyadan aç…” düğmesine basın. Aynı bilgisayarda geçerken de yol budur.",
     kurulu: `Bilgisayara kurulu Çizelge internet olmadan açılır ve yedeği kendiliğinden bir klasöre yazar.${surumeGore(" Yedeği unutmaktan çekiniyorsanız bunu seçin.", "")}`,
     ilkKez: "İlk kez mi? Adım adım başlayın",
   },
@@ -96,7 +96,7 @@ export const indir = {
     metin:
       "“ASDers-Cizelge.html” tek bir dosyadır; bilgisayarınızda durur, çift tıklayınca Çizelge tarayıcınızda açılır. Açmak ve çalışmak için internet gerekmez.",
     uyari:
-      "Ders programınız bu dosyanın içine yazılmaz, dosyayı açtığınız tarayıcının içinde durur. Dosyayı USB belleğe kopyalayıp başka bilgisayarda açarsanız programınızı orada bulamazsınız. Taşımak için “Dosya” menüsünde “Başka bilgisayara götür…” düğmesine basıp ayrı bir dosya hazırlayın.",
+      "Ders programınız bu dosyanın içine yazılmaz, dosyayı açtığınız tarayıcının içinde durur. Dosyayı USB belleğe kopyalayıp başka bilgisayarda açarsanız programınızı orada bulamazsınız. Taşımak için “Dosya” menüsünde “Yedek al…” düğmesine basıp ayrı bir dosya hazırlayın.",
     dugme: "“ASDers-Cizelge.html” dosyasını indir",
   },
   linux: {
@@ -111,7 +111,7 @@ export const indir = {
     baslik: "Bilgisayarım yeter mi?",
     maddeler: [
       "Tarayıcıda: güncel bir Chrome ya da Edge. Firefox’ta da açılır, ama yedek klasörü seçilemez.",
-      `Bilgisayara kurulu Çizelge’de: Windows ölçeği %100 iken ekran çözünürlüğü (ekrandaki nokta sayısı) en az 1024 × 640 olmalı.`,
+      `Bilgisayara kurulu Çizelge’de: Windows ölçeği %100 iken ekran çözünürlüğü (ekrandaki nokta sayısı) en az 800 × 400 olmalı.`,
       "Hangi eski Windows sürümlerinde çalıştığını henüz söyleyemiyoruz. Bilgisayarınız eskiyse önce tarayıcıda açın; orada çalışıyorsa kurmanız gerekmez.",
     ],
   },
@@ -122,7 +122,7 @@ export const indir = {
       [
         "Tarayıcı",
         "O bilgisayardaki o tarayıcının içinde",
-        "“Başka bilgisayara götür…” ile dosyaya kaydedersiniz. Chrome ve Edge’de ayrıca “Programlarım…” ekranında “Klasöre de kaydet…”, sonra “Klasör seç…” deyin: bütün programlar oraya yazılır, son 10 günün yedeği durur. Tarayıcı izni yeniden sorarsa “İzin ver”e basın; basmazsanız klasöre yazılmaz",
+        "“Yedek al…” ile dosyaya kaydedersiniz. Chrome ve Edge’de ayrıca “Programlarım…” ekranında “Klasöre de kaydet…”, sonra “Klasör seç…” deyin: bütün programlar oraya yazılır, son 10 günün yedeği durur. Tarayıcı izni yeniden sorarsa “İzin ver”e basın; basmazsanız klasöre yazılmaz",
       ],
       [
         `Bilgisayara kurulu`,

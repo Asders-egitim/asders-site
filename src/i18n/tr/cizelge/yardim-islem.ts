@@ -50,7 +50,7 @@ export const dizme: YardimBolumu = {
       soru: "Öğretmenin günü değişti, baştan mı dizeceğim?",
       ara: "öğretmen ayrıldı değişti gitti yeni öğretmen geldi günü değişti baştan",
       yanit: [
-        "Hayır. “Müsaitlik” tablosunda yeni kapalı saatleri işaretleyip “Başka saate diz” düğmesine basın: Çizelge yalnız o saatlerde kalan dersleri açık ve boş saatlere taşır. Sabit dersler, elle koyduklarınız da, yerinde kalır.",
+        "Hayır. Öğretmenin sayfasında “Müsaitliği değiştir” ile yeni kapalı saatleri işaretleyip “Başka saate diz” düğmesine basın: Çizelge yalnız o saatlerde kalan dersleri açık ve boş saatlere taşır. Sabit dersler, elle koyduklarınız da, yerinde kalır.",
         "Öğretmen ayrıldıysa dersi yeni öğretmene aktarın: ona uyan saatler yerinde kalır, uymayanlar dizilmeyen derslere döner.",
       ],
       baglanti: {
@@ -62,8 +62,8 @@ export const dizme: YardimBolumu = {
       kimlik: "deneme-saati",
       soru: "Deneme sınavı ve soru çözüm saatlerini nasıl ayırırım?",
       yanit: [
-        "Soru çözüm için öğretmenin sayfasında “Daha fazla”ya, sonra “Soru çözüm saatleri…”ne basın. Günü ve ders saatini seçip “Ekle” deyin. O saate ders konmaz; saat öğretmen kâğıdında ayrı bir kutuda görünür, sınıf kâğıdında görünmez.",
-        "Çizelge deneme saati planlamaz ve öğrenciye etüt yazmaz. Her hafta yapılan deneme için o saati sınıfın “Müsaitlik” tablosunda kapatın.",
+        "Soru çözüm için öğretmenin sayfasında “Daha fazla”ya, sonra “Ek saatler…”e basın. “Ekle” deyip günü, ders saatini ve adını seçin. O saate ders konmaz; saat öğretmen kâğıdında görünür, sınıf kâğıdında görünmez.",
+        "Çizelge deneme saati planlamaz ve öğrenciye etüt yazmaz. Her hafta yapılan deneme için sınıfın sayfasında “Müsaitliği değiştir” ile o saati kapatın.",
       ],
       baglanti: {
         ad: "Deneme, soru çözüm ve etüt saatleri",
@@ -79,7 +79,7 @@ export const dizme: YardimBolumu = {
         "“Program” sekmesinde “Daha fazla”dan “Bütün dersleri sabitle” deyin.",
         "Biten sınıfı silin, yeni sınıfı ve derslerini ekleyin.",
         "“Kalanı diz” düğmesine basın; sabitlenen dersler yerinde kalır.",
-        "İşiniz bitince “Daha fazla”dan “Sabitlenen dersler…”i açıp “Hepsinin sabitliğini kaldır” deyin. Kaldırmazsanız “Baştan diz…” ve “Başka saate diz” bu dersleri oynatmaz.",
+        "İşiniz bitince “Daha fazla”dan “Sabitlenen dersler…”i açıp “Hepsinin sabitliğini kaldır” deyin. Kaldırmazsanız “Baştan diz” ve “Başka saate diz” bu dersleri oynatmaz.",
       ],
       ara: "yeni grup grup dersi sınıf kapandı",
     },
@@ -112,7 +112,7 @@ export const dizme: YardimBolumu = {
       kimlik: "baska-kurum",
       soru: "Bir öğretmenim başka kurumda da çalışıyor.",
       yanit: [
-        "Oradaki saatlerini “Müsaitlik” tablosunda kapatın, o saatlere ders konmaz. Çizelge öbür kurumun programını göremez; saatleri değişirse öğretmenin size söylemesi gerekir.",
+        "Oradaki saatlerini öğretmenin sayfasında “Müsaitliği değiştir” ile kapatın, o saatlere ders konmaz. Çizelge öbür kurumun programını göremez; saatleri değişirse öğretmenin size söylemesi gerekir.",
       ],
       ara: "başka kursta da çalışan öğretmen yarı zamanlı iki yerde",
     },
@@ -152,7 +152,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "veliye",
       soru: "Programı velilere nasıl ulaştırırım?",
       yanit: [
-        "“Yazdır ve gönder” sekmesinde “Gönder”e geçip sınıfın satırındaki “PDF” düğmesine basın. Çizelge PDF’yi kaydeder, veliye siz gönderirsiniz.",
+        "“Yazdır ve gönder” sekmesinde “Gönder”e geçip sınıfın satırındaki “A4 PDF” düğmesine basın. Çizelge PDF’yi kaydeder, veliye siz gönderirsiniz.",
         "Velilere kendiliğinden ileti gitmez, veli bilgisi de tutulmaz.",
       ],
       ara: "veli öğrenci sınıf kâğıdı PDF",
@@ -161,7 +161,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "whatsapp-grubu",
       soru: "WhatsApp grubuna tek dosya atabilir miyim?",
       yanit: [
-        "Evet, bütün kurumun tek sayfalık programıyla. “Bir kâğıtta” altında “Hepsi”yi (çarşaf) seçin. Bunun hazır bir “PDF” düğmesi yoktur: “Yazdır” düğmesine basın, yazıcı penceresinde “PDF olarak kaydet” seçeneğini işaretleyin. Çıkan dosyayı gruba siz eklersiniz.",
+        "Evet, bütün kurumun tek sayfalık programıyla. “Bir kâğıtta” altında “Çarşaf”ı seçin. Bunun hazır bir “A4 PDF” düğmesi yoktur: “Yazdır” düğmesine basın, yazıcı penceresinde “PDF olarak kaydet” seçeneğini işaretleyin. Çıkan dosyayı gruba siz eklersiniz.",
       ],
     },
     {
@@ -175,7 +175,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "yazdirma",
       soru: "Kâğıda sığmıyor ya da renksiz çıkıyor.",
       yanit: [
-        "“Yazdır ve gönder” sekmesinde kişi kâğıdı için “Bir kâğıtta” altından 1’i seçin. Çarşafta (“Hepsi”) “Kâğıt boyu” için “A3 yatay” seçin. Yazıcı penceresinde de aynı kâğıt boyu ve yönü seçili olsun; Safari’de bunu elle seçmeniz gerekir. Renk çıkmıyorsa “Renk” altında “Siyah beyaz”ın seçili olmadığına bakın. Yine olmazsa “Gönder”deki tabloda “PDF” deyip PDF’yi yazdırın.",
+        "“Yazdır ve gönder” sekmesinde kişi kâğıdı için “Bir kâğıtta” altından 1’i seçin. “Çarşaf”ta “Kâğıt boyu” için “A3 yatay” seçin. Yazıcı penceresinde de aynı kâğıt boyu ve yönü seçili olsun; Safari’de bunu elle seçmeniz gerekir. Renk çıkmıyorsa “Renk” altında “Siyah beyaz”ın seçili olmadığına bakın. Yine olmazsa “Gönder”deki tabloda “A4 PDF” deyip PDF’yi yazdırın.",
       ],
       ara: "yazdıramıyorum yazıcı basmıyor çıktı alamıyorum",
     },

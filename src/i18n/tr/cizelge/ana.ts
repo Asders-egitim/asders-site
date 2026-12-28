@@ -81,7 +81,7 @@ export const ana = {
     liste: [
       {
         baslik: "433 saat",
-        metin: "Örnek okulumuzda 25 öğretmen ve 20 sınıfın haftası yaklaşık 12 saniyede dizildi.",
+        metin: "Örnek okulumuzda 25 öğretmen ve 20 sınıfın haftası birkaç saniyede dizildi.",
       },
       { baslik: "Zil", metin: "Her günün zili ayrı olabilir; tatil ve yarım gün de girilir." },
       {

@@ -26,7 +26,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Neu erstellen",
-        "„Neu einplanen…“ fragt zuerst: „Den Stundenplan neu erstellen?“ Mit „Neu erstellen“ werden alle nicht angehefteten Stunden neu verteilt. Werden es weniger Stunden, bleibt Ihr jetziger Stundenplan erhalten.",
+        "Die Schaltfläche „Neu erstellen“ fragt zuerst: „Den Stundenplan neu erstellen?“ Stimmen Sie zu, werden alle nicht angehefteten Stunden neu verteilt. Werden es weniger Stunden, bleibt Ihr jetziger Stundenplan erhalten.",
       ],
       ["Ansicht", "Sie können den Wochenstundenplan nach Lehrkräften oder nach Klassen ansehen."],
       [
@@ -47,7 +47,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Passende Zeiten",
-        "Passende Zeiten sind markiert: „Hier kann abgelegt werden.“ Wo die Stunde nicht liegen kann, steht der Grund.",
+        "Passende Zeiten sind grün markiert. Wo die Stunde nicht liegen kann, steht der Grund.",
       ],
       [
         "Tauschen",
@@ -85,18 +85,19 @@ export const dizmeBolumleri: readonly Bolum[] = [
   },
   {
     kimlik: "musaitlik",
-    baslik: "„Verfügbarkeit“: wer wann nicht kann",
+    baslik: "„Verfügbarkeit ändern“: wer wann nicht kann",
     ozet: "Sie sperren Tage oder Stunden; dort liegt kein Unterricht.",
     gorsel: "musaitlik",
     maddeler: [
       [
         "Lehrkräfte",
-        "Unter „Lehrkräfte“ öffnet „Verfügbarkeit“ die Tabelle „Anwesende Tage“. Jede Zeile ist eine Lehrkraft, jede Spalte ein Tag. Sie sperren den Tag oder die Stunde, an denen sie nicht kann.",
+        "Klicken Sie unter „Lehrkräfte“ auf die Lehrkraft, dann auf „Verfügbarkeit ändern“. Jede Zeile ist ein Tag, jede Spalte eine Stunde. Sperren Sie, was nicht geht, und klicken Sie auf „Fertig“.",
       ],
       [
         "Klassen",
-        "Unter „Klassen“ gibt es dieselbe Tabelle für Klassen. Sind die Schülerinnen und Schüler tagsüber in der Schule, sperren Sie hier diese Stunden.",
+        "Klicken Sie unter „Klassen“ auf eine Klasse, dann gilt dieselbe Tabelle für sie. Sind die Schülerinnen und Schüler tagsüber in der Schule, sperren Sie hier diese Stunden.",
       ],
+      ["Alle sehen", "Mit „Liste verbreitern“ sehen Sie die gesperrten Tage aller nebeneinander."],
       ["Räume und Stunden", "Auch ein Raum oder eine einzelne Stunde kann gesperrte Zeiten haben."],
       [
         "Unerwünschte Stunden",
@@ -115,7 +116,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Markieren",
-        "Markieren Sie in der Tabelle „Verfügbarkeit“ den neu gesperrten Tag oder die Stunde. Der Unterricht dort wird nicht gelöscht; im Wochenstundenplan steht „!“.",
+        "Klicken Sie auf der Seite der Lehrkraft auf „Verfügbarkeit ändern“ und markieren Sie den neu gesperrten Tag oder die Stunde. Der Unterricht dort wird nicht gelöscht; im Wochenstundenplan steht „!“.",
       ],
       [
         "Verschieben lassen",
@@ -148,6 +149,11 @@ export const dizmeBolumleri: readonly Bolum[] = [
           "Ganze Schule; je Klasse und Unterricht anders möglich",
         ],
         [
+          "Klasse: Höchstzahl Unterrichtsstunden pro Tag",
+          "Ja",
+          "Ganze Schule; je Klasse anders möglich",
+        ],
+        [
           "Mindestzahl freier Tage zwischen zwei Unterrichtstagen eines Fachs",
           "Ja",
           "Ganze Schule; je Unterricht anders möglich",
@@ -164,7 +170,7 @@ export const dizmeBolumleri: readonly Bolum[] = [
           "Eine Klasse hat nie zur selben Stunde zweimal Unterricht.",
           "In einem Raum liegen nie zwei Stunden zur selben Zeit. Das wird nicht geprüft, wenn Klassenraum und Ort leer sind und keine Höchstzahl an Räumen gilt.",
           "In gesperrten Zeiten von Lehrkraft, Klasse, Raum oder Unterricht liegt keine Stunde.",
-          "In einer „Übungsstunde“ der Lehrkraft liegt kein Unterricht.",
+          "In einer Zusatzstunde der Lehrkraft (Fragen, Lernzeit, AG) liegt kein Unterricht.",
           "Zwei Stunden mit „Nicht am selben Tag“ liegen nie am selben Tag.",
           "Zwei- oder dreistündiger Unterricht liegt am selben Tag am Stück; 5 Wochenstunden lassen sich als 2+2+1 aufteilen.",
           "Eine angeheftete Stunde bleibt an ihrem Platz.",
@@ -197,7 +203,11 @@ export const dizmeBolumleri: readonly Bolum[] = [
       ],
       [
         "Vertretung eintragen",
-        "„Vorschläge übernehmen“ trägt mit einem Klick Lehrkräfte ein, die in der Stunde vor Ort sind. Ist niemand da, bleibt die Stunde offen. Sagt jemand ab, klicken Sie auf „Abgelehnt“, und Çizelge schlägt jemand anderen vor. Übernimmt niemand, wählen Sie „Klasse frei“.",
+        "Vorgeschlagen werden Lehrkräfte, die in der Stunde vor Ort sind; eingetragen wird erst nach Ihrer Bestätigung. „Vorschläge bestätigen“ trägt alle mit einem Klick ein. Sagt jemand ab, klicken Sie auf „Abgelehnt“, und Çizelge schlägt jemand anderen vor. Übernimmt niemand, wählen Sie „Klasse frei“.",
+      ],
+      [
+        "Aufsicht",
+        "Auch die Aufsicht einer fehlenden Lehrkraft an dem Tag wird angezeigt; dafür wird eine andere vorgeschlagen.",
       ],
       [
         "Nachholstunden",
@@ -228,17 +238,20 @@ export const dizmeBolumleri: readonly Bolum[] = [
   {
     kimlik: "deneme-etut",
     baslik: "Probeklausuren, Übungsstunden und Lernbetreuung",
-    ozet: "Sie halten Übungsstunden einer Lehrkraft frei. Probeklausuren und Lernbetreuung plant Çizelge nicht.",
+    ozet: "In freie Stunden tragen Sie Fragestunde, Lernzeit oder AG ein. Probeklausuren plant Çizelge nicht.",
     maddeler: [
       [
         "Übungsstunden",
-        "In einer Übungsstunde beantwortet die Lehrkraft Fragen zu Aufgaben. Klicken Sie auf ihrer Seite auf „Mehr“, dann auf „Übungsstunden…“. Wählen Sie Tag und Stunde und klicken Sie auf „Hinzufügen“. Dort liegt kein Unterricht. Auf dem Plan der Lehrkraft hat die Stunde ein eigenes Kästchen, auf dem Klassenplan steht sie nicht.",
+        "In einer Übungsstunde beantwortet die Lehrkraft Fragen zu Aufgaben. Klicken Sie auf ihrer Seite auf „Mehr“, dann auf „Zusatzstunden…“. Klicken Sie auf „Hinzufügen“ und wählen Sie Tag, Stunde und Namen. Dort liegt kein Unterricht. Die Stunde steht auf dem Plan der Lehrkraft, auf dem Klassenplan nicht.",
       ],
       [
         "Probeklausuren",
-        "Çizelge plant keine Probeklausuren. Liegt eine jede Woche in derselben Stunde, sperren Sie diese in der Tabelle „Verfügbarkeit“ der Klasse. Für einen einzelnen Tag entfernen Sie unter „Heute“ den Unterricht mit „Klasse auf Ausflug…“.",
+        "Çizelge plant keine Probeklausuren. Liegt eine jede Woche in derselben Stunde, sperren Sie diese auf der Seite der Klasse mit „Verfügbarkeit ändern“. Für einen einzelnen Tag entfernen Sie unter „Heute“ den Unterricht mit „Klasse auf Ausflug…“.",
       ],
-      ["Lernbetreuung", "Çizelge vergibt keine Betreuungstermine an Schülerinnen und Schüler."],
+      [
+        "Lernbetreuung",
+        "Die Lernzeit wird bei der Lehrkraft eingetragen; Termine an Schülerinnen und Schüler vergibt Çizelge nicht.",
+      ],
     ],
   },
 ];

@@ -14,7 +14,7 @@ export const uyarMi: YardimBolumu = {
       soru: "Okulda da kullanılır mı?",
       acik: true,
       yanit: [
-        "Seçmeli ders, sınıfı bölme ve nöbet listesi gerekmiyorsa evet. Ders günlerini siz seçersiniz: pazartesiden cumaya da olur. Lise ve ortaokul için hazır ders saatleri vardır. Laboratuvar ve spor salonu gibi ortak yerleri dersine bağlarsınız.",
+        "Seçmeli ders ve sınıfı bölme gerekmiyorsa evet. Ders günlerini siz seçersiniz: pazartesiden cumaya da olur. Lise ve ortaokul için hazır ders saatleri vardır. Laboratuvar ve spor salonu gibi ortak yerleri dersine bağlarsınız. Nöbet yerlerini yazarsanız nöbetleri de dağıtır.",
         "Sınıfları birleştirmez, iki öğretmenli ders düzenlemez. Okulunuzun haftası bunlara bağlıysa size uygun değildir.",
       ],
     },
@@ -22,7 +22,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "neyi-yapmaz",
       soru: "ASDers Çizelge neyi yapmaz?",
       yanit: [
-        "Sınıfı bölme, seçmeli ders, nöbet listesi ve ortak çalışma yoktur; biri gerekiyorsa uygun değildir. Ayrıca:",
+        "Sınıfı bölme, seçmeli ders ve ortak çalışma yoktur; biri gerekiyorsa uygun değildir. Ayrıca:",
       ],
       sirasiz: true,
       maddeler: yapmaz,
@@ -47,7 +47,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "buyuk-okul",
       soru: "Büyük bir okulum var, ASDers Çizelge yeter mi?",
       yanit: [
-        "Seçmeli ders, sınıfı bölme ve nöbet listesi gerekiyorsa hayır, size uygun değildir. Gerekmiyorsa kendi listenizle deneyin; en büyük denememiz 40 öğretmen ve 24 sınıftı.",
+        "Seçmeli ders ve sınıfı bölme gerekiyorsa hayır, size uygun değildir. Gerekmiyorsa kendi listenizle deneyin; en büyük denememiz 40 öğretmen ve 24 sınıftı.",
       ],
     },
     {
@@ -61,7 +61,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "etut",
       soru: "Etüt merkeziyiz, uyar mı?",
       yanit: [
-        "Sınıf dersleriniz için evet; öğrenciye birebir etüt saati yazacaksanız hayır. Çizelge haftalık sabit sınıf derslerini dizer ve öğretmenin soru çözüm saatini ayırır.",
+        "Sınıf dersleriniz için evet; öğrenciye birebir etüt saati yazacaksanız hayır. Çizelge haftalık sabit sınıf derslerini dizer. Öğretmenin boş saatine etüt ya da soru çözüm saati eklersiniz.",
       ],
     },
     {
@@ -87,7 +87,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "muzik-resim",
       soru: "Müzik ya da resim kursuyuz, uyar mı?",
       yanit: [
-        "Tek odada, sabit saatlerde yapılan atölye bir sınıf gibi yazılır. Branş düğmelerinde “Resim” yoksa “Başka…” ile yazarsınız.",
+        "Tek odada, sabit saatlerde yapılan atölye bir sınıf gibi yazılır. Aradığınız branş listede yoksa “Branş ekle” ile yazarsınız.",
         "Bir ders belli bir odada yapılıyorsa, örneğin piyano odasında, o odayı dersin yeri olarak seçersiniz. Bir ders aynı anda iki derslik kullanmaz.",
       ],
       ara: "resim atölyesi müzik kursu piyano grup dersi",
@@ -97,9 +97,9 @@ export const uyarMi: YardimBolumu = {
       soru: "Akşam ve hafta sonu kursuyuz, uyar mı?",
       yanit: [
         "Evet. Ders günlerini ve saatlerini siz yazarsınız; akşam saatleri de olur, hafta sonuna ayrı saat verirsiniz.",
-        "Okula giden sınıfın gündüz saatlerini “Sınıflar” sekmesindeki “Müsaitlik” tablosunda kapatırsınız; o saatlere ders konmaz.",
+        "Okula giden sınıfın gündüz saatlerini “Sınıflar” sekmesinde sınıfa basıp “Müsaitliği değiştir” ile kapatırsınız; o saatlere ders konmaz.",
       ],
-      baglanti: { ad: "“Müsaitlik” tablosu", yol: "cizelge/ozellikler/#musaitlik" },
+      baglanti: { ad: "Gelemediği saatler", yol: "cizelge/ozellikler/#musaitlik" },
       ara: "akşam kursu hafta içi akşam cumartesi pazar okuldan sonra",
     },
     {
@@ -115,7 +115,7 @@ export const uyarMi: YardimBolumu = {
       soru: "Belediye ya da halk eğitim kursuyuz, uyar mı?",
       yanit: [
         "Haftalık sabit saatlerde yürüyen kurslarda uyar; günleri ve saatleri siz seçersiniz, akşam da olur. Her grup Çizelge’de bir sınıftır; atölye isteyen dersi oraya bağlarsınız.",
-        "Öğretici değişirse dersi yeni öğretmene aktarırsınız. Sınıfları birleştirmeniz, bölmeniz ya da nöbet listesi hazırlamanız gerekiyorsa size uygun değildir; binalar arası yol süresi de hesaba katılmaz.",
+        "Öğretici değişirse dersi yeni öğretmene aktarırsınız. Sınıfları birleştirmeniz ya da bölmeniz gerekiyorsa size uygun değildir; binalar arası yol süresi de hesaba katılmaz.",
         "Satın alma ve fatura sorularınızı yazın.",
       ],
       baglanti: { ad: "Lisans için yazın", yol: "cizelge/lisans/#yaz" },

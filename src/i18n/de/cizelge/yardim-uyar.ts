@@ -2,7 +2,7 @@
 import type { YardimBolumu } from "../../tr/cizelge/yardim-tip";
 import { okulKapsami, uygunDegil, yapmaz } from "./yapmaz";
 
-const MUSAITLIK = { ad: "Die Tabelle „Verfügbarkeit“", yol: "cizelge/ozellikler/#musaitlik" };
+const MUSAITLIK = { ad: "Gesperrte Zeiten", yol: "cizelge/ozellikler/#musaitlik" };
 
 export const uyarMi: YardimBolumu = {
   kimlik: "uyar-mi",
@@ -15,7 +15,7 @@ export const uyarMi: YardimBolumu = {
       soru: "Kann eine Schule es nutzen?",
       acik: true,
       yanit: [
-        "Ja, wenn Sie keine Wahlfächer, geteilten Klassen und keinen Aufsichtsplan brauchen. Die Unterrichtstage wählen Sie; gemeinsame Räume wie ein Labor ordnen Sie dem Unterricht zu. Für „Gymnasium“ und „Mittelschule“ gibt es fertige Zeiten, wie sie in der Türkei üblich sind.",
+        "Ja, wenn Sie keine Wahlfächer und geteilten Klassen brauchen. Die Unterrichtstage wählen Sie. Für „Gymnasium“ und „Mittelschule“ gibt es fertige Zeiten, wie sie in der Türkei üblich sind. Tragen Sie Aufsichtsorte ein, verteilt es auch die Aufsichten.",
         "Klassen zusammenlegen oder Unterricht mit zwei Lehrkräften geht nicht. Hängt Ihre Woche davon ab, passt es nicht zu Ihnen.",
       ],
     },
@@ -23,7 +23,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "neyi-yapmaz",
       soru: "Was macht ASDers Çizelge nicht?",
       yanit: [
-        "Brauchen Sie geteilte Klassen, Wahlfächer, Aufsichtspläne oder Zusammenarbeit, passt es nicht. Außerdem:",
+        "Brauchen Sie geteilte Klassen, Wahlfächer oder Zusammenarbeit, passt es nicht. Außerdem:",
       ],
       sirasiz: true,
       maddeler: yapmaz,
@@ -51,7 +51,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "buyuk-okul",
       soru: "Ich habe eine große Schule. Reicht ASDers Çizelge?",
       yanit: [
-        "Brauchen Sie Wahlfächer, geteilte Klassen oder einen Aufsichtsplan, passt es nicht zu Ihnen. Sonst testen Sie es mit Ihren Listen; unser größter Test hatte 40 Lehrkräfte und 24 Klassen.",
+        "Brauchen Sie Wahlfächer oder geteilte Klassen, passt es nicht zu Ihnen. Sonst testen Sie es mit Ihren Listen; unser größter Test hatte 40 Lehrkräfte und 24 Klassen.",
       ],
       ara: "große schule gymnasium",
     },
@@ -67,7 +67,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "etut",
       soru: "Wir sind ein Lernzentrum. Passt es?",
       yanit: [
-        "Für Ihren Klassenunterricht ja; für einzelne Betreuungstermine nein. Çizelge verteilt festen wöchentlichen Klassenunterricht und hält Übungsstunden der Lehrkräfte frei.",
+        "Für Ihren Klassenunterricht ja; für einzelne Betreuungstermine nein. Çizelge verteilt festen wöchentlichen Klassenunterricht. In freie Stunden der Lehrkräfte tragen Sie Lernzeit oder Fragestunde ein.",
       ],
       ara: "hausaufgabenbetreuung lernbetreuung",
     },
@@ -93,7 +93,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "muzik-resim",
       soru: "Wir sind eine Musik- oder Kunstschule. Passt es?",
       yanit: [
-        "Ein Workshop in einem Raum zu festen Zeiten wird wie eine Klasse eingetragen. Fehlt „Kunst“ bei den Fächern, geben Sie es über „Anderes…“ ein.",
+        "Ein Workshop in einem Raum zu festen Zeiten wird wie eine Klasse eingetragen. Fehlt Ihr Fach in der Liste, tragen Sie es mit „Fach hinzufügen“ ein.",
         "Findet Unterricht in einem bestimmten Raum statt, etwa im Klavierraum, wählen Sie diesen als Ort. Ein Unterricht kann nicht zwei Räume zugleich nutzen.",
       ],
       ara: "malen atelier musikschule klavier tanz",
@@ -103,7 +103,7 @@ export const uyarMi: YardimBolumu = {
       soru: "Wir unterrichten abends und am Wochenende. Passt es?",
       yanit: [
         "Ja. Tage und Uhrzeiten geben Sie selbst ein; Abendstunden gehen auch, und das Wochenende kann eigene Zeiten haben.",
-        "Sind die Schülerinnen und Schüler tagsüber in der Schule, sperren Sie diese Stunden unter „Klassen“ in der Tabelle „Verfügbarkeit“; dort liegt kein Unterricht.",
+        "Sind die Schülerinnen und Schüler tagsüber in der Schule, klicken Sie unter „Klassen“ auf die Klasse, dann auf „Verfügbarkeit ändern“, und sperren Sie diese Stunden; dort liegt kein Unterricht.",
       ],
       baglanti: MUSAITLIK,
       ara: "abendkurs abends samstag sonntag nach der schule",
@@ -121,7 +121,7 @@ export const uyarMi: YardimBolumu = {
       soru: "Wir sind eine kommunale Einrichtung der Erwachsenenbildung. Passt es?",
       yanit: [
         "Ja, für Kurse zu festen Wochenzeiten, auch abends. Jede Gruppe ist in Çizelge eine Klasse. Braucht ein Kurs eine Werkstatt, ordnen Sie ihm diese zu. Wechselt die Kursleitung, übergeben Sie den Unterricht.",
-        "Nein, wenn Sie Klassen zusammenlegen oder teilen oder einen Aufsichtsplan brauchen. Wege zwischen Gebäuden zählen nicht mit. Fragen zu Beschaffung und Rechnung senden Sie uns.",
+        "Nein, wenn Sie Klassen zusammenlegen oder teilen müssen. Wege zwischen Gebäuden zählen nicht mit. Fragen zu Beschaffung und Rechnung senden Sie uns.",
       ],
       baglanti: { ad: "Lizenz anfragen", yol: "cizelge/lisans/#yaz" },
       ara: "volkshochschule vhs stadt gemeinde beschaffung rechnung kursleiter abend",

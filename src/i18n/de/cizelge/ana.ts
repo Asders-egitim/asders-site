@@ -78,7 +78,7 @@ export const ana: UrunSozleri["ana"] = {
     liste: [
       {
         baslik: "433 Stunden",
-        metin: "Beispielschule mit 25 Lehrkräften und 20 Klassen: fertig in etwa 12 Sekunden.",
+        metin: "Beispielschule mit 25 Lehrkräften und 20 Klassen: fertig in wenigen Sekunden.",
       },
       {
         baslik: "Zeiten",

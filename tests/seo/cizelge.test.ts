@@ -156,7 +156,7 @@ describe("ürün ana sayfasından taşınan sözler yeni yerlerinde", () => {
   it("neyi yapmaz: bütün maddeler Yardım'da; ürün sayfasında yazmaz (ADR 0021)", () => {
     const yardim = yazi("yardim/");
     const hepsi = [...uygunDegil, ...yapmaz];
-    expect(hepsi).toHaveLength(11);
+    expect(hepsi).toHaveLength(10);
     for (const m of hepsi) expect(yardim).toContain(maddeMetni(m));
     const ana = yazi("");
     expect(ana).not.toContain("Ek ders ücreti");
@@ -190,7 +190,7 @@ describe("ürün ana sayfasından taşınan sözler yeni yerlerinde", () => {
     }
     const ozellikler = yazi("ozellikler/");
     for (const soz of [
-      "“Müsaitlik” tablosunda yeni kapalı günü ya da saati işaretleyin.",
+      "Öğretmenin sayfasında “Müsaitliği değiştir” deyip yeni kapalı günü ya da saati işaretleyin.",
       "Gelip gelemeyeceğini siz sorarsınız.",
       "yalnız onlara yenisini gönderebilirsiniz",
       "bir A4 kâğıda 1, 2 ya da 4 tane",

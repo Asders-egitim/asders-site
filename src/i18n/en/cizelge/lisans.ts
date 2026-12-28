@@ -15,7 +15,7 @@ export const lisans: UrunSozleri["lisans"] = {
   deneme: {
     baslik: "How the 7 days work",
     metin:
-      "The trial starts on the first day you enter your own data in Çizelge or import it from a file. Opening it and looking around does not start the trial. “Look at an example school” does not start it; “Load the sample school” does. For 7 days you can use everything. You do not need an account or a payment card.",
+      "The trial starts on the first day you enter your own data in Çizelge or import it from a file. Opening it and looking around does not start the trial. “Look at a sample school” does not start it; “Load the sample school” does. For 7 days you can use everything. You do not need an account or a payment card.",
     ipucu:
       "Before you start entering data, collect the days and hours when your teachers are available. That leaves all 7 days for the trial itself.",
   },

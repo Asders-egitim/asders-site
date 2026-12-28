@@ -54,7 +54,7 @@ export const dizme: YardimBolumu = {
       soru: "Die Verfügbarkeit einer Lehrkraft ändert sich: neu erstellen?",
       ara: "lehrer weg gewechselt neuer lehrer tag geändert von vorn kündigung",
       yanit: [
-        "Nein. Markieren Sie die neu gesperrten Stunden unter „Verfügbarkeit“ und klicken Sie auf „Auf andere Stunden legen“: Çizelge verschiebt nur diese Stunden in offene, unbelegte Zeiten. Angeheftete Stunden, auch von Hand gelegte, bleiben.",
+        "Nein. Klicken Sie auf der Seite der Lehrkraft auf „Verfügbarkeit ändern“, markieren Sie die neu gesperrten Stunden und klicken Sie auf „Auf andere Stunden legen“: Çizelge verschiebt nur diese Stunden in offene, unbelegte Zeiten. Angeheftete Stunden, auch von Hand gelegte, bleiben.",
         "Ist eine Lehrkraft gegangen, übergeben Sie den Unterricht: Passende Stunden bleiben, die übrigen kommen zu den nicht verteilten.",
       ],
       baglanti: {
@@ -66,8 +66,8 @@ export const dizme: YardimBolumu = {
       kimlik: "deneme-saati",
       soru: "Wie halte ich Zeit für Probeklausuren und Übungsstunden frei?",
       yanit: [
-        "Klicken Sie auf der Seite der Lehrkraft auf „Mehr“, dann auf „Übungsstunden…“. Wählen Sie Tag und Stunde und klicken Sie auf „Hinzufügen“; dort liegt kein Unterricht. Die Stunde steht auf dem Plan der Lehrkraft, nicht auf dem der Klasse.",
-        "Probeklausuren plant Çizelge nicht. Für eine wöchentliche sperren Sie die Stunde in der „Verfügbarkeit“ der Klasse.",
+        "Klicken Sie auf der Seite der Lehrkraft auf „Mehr“, dann auf „Zusatzstunden…“. Klicken Sie auf „Hinzufügen“ und wählen Sie Tag, Stunde und Namen; dort liegt kein Unterricht. Die Stunde steht auf dem Plan der Lehrkraft, nicht auf dem der Klasse.",
+        "Probeklausuren plant Çizelge nicht. Für eine wöchentliche sperren Sie die Stunde auf der Seite der Klasse mit „Verfügbarkeit ändern“.",
       ],
       baglanti: {
         ad: "Probeklausuren, Übungsstunden und Lernbetreuung",
@@ -117,7 +117,7 @@ export const dizme: YardimBolumu = {
       kimlik: "baska-kurum",
       soru: "Eine Lehrkraft arbeitet auch anderswo.",
       yanit: [
-        "Sperren Sie diese Stunden unter „Verfügbarkeit“; dort liegt dann kein Unterricht. Den Plan der anderen Einrichtung sieht Çizelge nicht; ändern sich die Stunden, muss die Lehrkraft es Ihnen sagen.",
+        "Sperren Sie diese Stunden auf der Seite der Lehrkraft mit „Verfügbarkeit ändern“; dort liegt dann kein Unterricht. Den Plan der anderen Einrichtung sieht Çizelge nicht; ändern sich die Stunden, muss die Lehrkraft es Ihnen sagen.",
       ],
       ara: "teilzeit zweiter job zwei schulen andere schule",
     },
@@ -159,7 +159,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "veliye",
       soru: "Wie bekommen Eltern den Stundenplan?",
       yanit: [
-        "Gehen Sie unter „Drucken und senden“ zu „Senden“ und klicken Sie in der Zeile der Klasse auf „PDF“. Çizelge speichert es; an die Eltern senden Sie es selbst.",
+        "Gehen Sie unter „Drucken und senden“ zu „Senden“ und klicken Sie in der Zeile der Klasse auf „A4-PDF“. Çizelge speichert es; an die Eltern senden Sie es selbst.",
         "Automatische Nachrichten an Eltern gibt es nicht, Daten von Eltern werden nicht gespeichert.",
       ],
       ara: "eltern schüler familie klassenplan pdf",
@@ -168,7 +168,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "whatsapp-grubu",
       soru: "Kann ich eine einzige Datei in eine WhatsApp-Gruppe stellen?",
       yanit: [
-        "Ja, den Gesamtplan aller Klassen auf einer Seite. Wählen Sie unter „Auf einem Blatt“ „Alle“. Eine eigene Schaltfläche „PDF“ gibt es dafür nicht: Klicken Sie auf „Drucken“ und wählen Sie im Druckfenster „Als PDF speichern“. In die Gruppe stellen Sie die Datei selbst.",
+        "Ja, den Gesamtplan aller Klassen auf einer Seite. Wählen Sie unter „Auf einem Blatt“ „Großes Blatt“. Eine eigene Schaltfläche „A4-PDF“ gibt es dafür nicht: Klicken Sie auf „Drucken“ und wählen Sie im Druckfenster „Als PDF speichern“. In die Gruppe stellen Sie die Datei selbst.",
       ],
     },
     {
@@ -183,7 +183,7 @@ export const yazdirmaVeGonderme: YardimBolumu = {
       kimlik: "yazdirma",
       soru: "Es passt nicht aufs Papier oder druckt ohne Farbe.",
       yanit: [
-        "Wählen Sie für einzelne Pläne unter „Auf einem Blatt“ 1, für „Alle“ beim „Papierformat“ „A3 quer“. Stellen Sie im Druckfenster dasselbe ein, in Safari von Hand. Fehlt die Farbe, darf unter „Farbe“ nicht „Schwarzweiß“ gewählt sein. Klappt es nicht, klicken Sie unter „Senden“ auf „PDF“ und drucken das PDF.",
+        "Wählen Sie für einzelne Pläne unter „Auf einem Blatt“ 1, für „Großes Blatt“ beim „Papierformat“ „A3 quer“. Stellen Sie im Druckfenster dasselbe ein, in Safari von Hand. Fehlt die Farbe, darf unter „Farbe“ nicht „Schwarzweiß“ gewählt sein. Klappt es nicht, klicken Sie unter „Senden“ auf „A4-PDF“ und drucken das PDF.",
       ],
       ara: "drucker drucken druckt nicht ausdruck",
     },

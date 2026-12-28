@@ -34,7 +34,7 @@ const adimlar: readonly Adim[] = [
   {
     baslik: "ASDers Çizelge’yi açın",
     metin:
-      "İlk açılışta “Okulunuzu birlikte kuralım” penceresi gelir. Önce bakmak isterseniz “Örnek okula bak” düğmesine basın; dizilmiş ders programıyla bir örnek okul görürsünüz. Sizin bilgilerinizle karışmaz.",
+      "İlk açılışta Çizelge “Okulunuzun adı ne?” diye sorar. Önce bakmak isterseniz “Örnek okula bak” düğmesine basın; dizilmiş ders programıyla bir örnek okul görürsünüz. Sizin bilgilerinizle karışmaz.",
     dene: true,
     gorsel: "ilk-acilis",
   },
@@ -43,20 +43,17 @@ const adimlar: readonly Adim[] = [
     satirlar: [
       [
         "Bilgisayarda varsa",
-        "“Bilgisayarda bir listem var” seçeneğini seçip listenizi verin. Çizelge günleri ve saatleri, “Programı diz” düğmesine bastığınızda bir kez sorar; yanlışsa “Günleri düzelt” deyin.",
+        "Kurulumda sınıfları “Sınıf listem Excel’de hazır” ile, öğretmenleri “Excel’den yapıştır” ile verirsiniz.",
       ],
-      [
-        "Yoksa",
-        "“Aklımda ya da kâğıtta” seçeneğini seçin; kurumunuzun adını, ders günlerini ve saatlerini yazarak başlayın.",
-      ],
+      ["Yoksa", "Soruları sırayla yanıtlayın: kurumunuzun adı, ders günleri, saatler, sınıflar."],
     ],
   },
   {
     baslik: "Listenizi yazın",
     satirlar: [
-      "Öğretmenleri ve gelemediği günleri yazın.",
-      "Sınıfları yazın.",
-      "Kimin hangi sınıfa haftada kaç saat girdiğini yazın.",
+      "Sınıfları ve haftalık ders saatlerini yazın.",
+      "Hangi derse kimin girdiğini yazın.",
+      "Öğretmenlerin gelemediği saatleri işaretleyin.",
     ],
     metin: "Yarıda bırakacaksanız “Sonra devam et” düğmesine basın.",
     gorsel: "sihirbaz-ogretmen",
@@ -71,10 +68,7 @@ const adimlar: readonly Adim[] = [
     satirlar: [
       ["Kâğıt", "“Yazdır ve gönder” sekmesinden basın."],
       ["Öğretmene", "PDF’yi WhatsApp ya da e-postayla siz gönderirsiniz."],
-      [
-        "Yedek",
-        "“Dosya” menüsünde “Başka bilgisayara götür…” düğmesine basın (yedek almanın düğmesi de budur).",
-      ],
+      ["Yedek", "“Dosya” menüsünde “Yedek al…” düğmesine basın."],
     ],
   },
 ];

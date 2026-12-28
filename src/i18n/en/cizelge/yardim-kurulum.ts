@@ -73,7 +73,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "gozum-zayif",
       soru: "My eyesight is poor. Can I use it?",
       yanit: [
-        "You can enlarge the text in Çizelge to 150%, and there are “High contrast” and “Dark” options. The installed Çizelge needs a screen of at least 1024 × 640 at 100% Windows scaling.",
+        "You can enlarge the text in Çizelge to 150%, and there are “High contrast” and “Dark” options. The installed Çizelge’s window is at least 800 × 400 (at 100% Windows scaling).",
         "We have not yet tested Windows’ own scaling at 150% or more; open it in a browser first and see.",
       ],
       baglanti: { ad: "Keys and display settings", yol: "cizelge/ozellikler/#klavye" },
@@ -134,16 +134,16 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "gelemedigi-saat",
       soru: "How do I enter a day or period when a teacher cannot come?",
       yanit: [
-        "In the “Teachers” tab, open the “Availability” table and click the day. Then close the whole day or only the periods the teacher cannot come. Çizelge places no lessons there.",
+        "In the “Teachers” tab, press the teacher, then “Change availability”. Close the whole day or only the periods the teacher cannot come. Çizelge places no lessons there.",
       ],
-      baglanti: { ad: "The “Availability” table", yol: "cizelge/ozellikler/#musaitlik" },
+      baglanti: { ad: "Unavailable hours", yol: "cizelge/ozellikler/#musaitlik" },
       ara: "day off unavailable not available availability part-time closed day leave",
     },
     {
       kimlik: "ogretmen-ekleme",
       soru: "How do I add a new teacher?",
       yanit: [
-        "In the “Teachers” tab, press “New teacher”, type the name and press “Add”. If your list is in Excel, “Take from Excel” brings them all in at once.",
+        "In the “Teachers” tab, press “Add teachers” and type the name in the window that opens. If your list is in Excel, “Take from Excel” brings them all in at once.",
       ],
       ara: "add teacher staff enter",
     },
@@ -151,7 +151,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "ders-saati",
       soru: "How do I change the lesson times?",
       yanit: [
-        "In the “School” tab you enter the time of the first lesson, the number of lessons, the lesson length and the breaks. Any day can have its own times.",
+        "In the “School” tab, under “Bell and days”, you enter the first lesson’s time. You also enter the number of lessons, their length and the breaks. Any day can have its own times.",
       ],
       baglanti: { ad: "Days, hours, holidays", yol: "cizelge/ozellikler/#okul" },
       ara: "bell times start time period length lesson length",

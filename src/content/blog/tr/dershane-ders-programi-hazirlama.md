@@ -100,7 +100,7 @@ Her kâğıda geçerli olduğu tarihi yazın. İlk değişiklikten sonra hangi k
 
 ## Bu adımları ASDers Çizelge’de yapın
 
-Günleri, saatleri, öğretmenleri, sınıfları ve dersleri girersiniz. Sınıfın ve öğretmenin gelemediği saatleri “Müsaitlik” tablosunda kapatırsınız. Kuralları “Şart” ya da “Mümkünse” diye işaretlersiniz; boş saat kuralı yalnız “Mümkünse” olur. “Programı diz” düğmesine basınca dersler dizilir; sığmayan ders kalırsa Çizelge, bulabildiği önerileri gösterir. Son söz sizdedir: dersi sürükleyip başka saate götürür, yerini beğendiğinizi sabitlersiniz. Deneme sınavını ve etüdü Çizelge planlamaz; o saatleri kapatıp ayırırsınız. Laboratuvar gibi belli bir yerde yapılan dersin yerini “Nerede” kutusunda seçersiniz. Öğretmenin istemediği saat için ayrı bir işaret yoktur; saati açık bırakın, dizdirdikten sonra dersi elle taşıyın.
+Günleri, saatleri, öğretmenleri, sınıfları ve dersleri girersiniz. Sınıfın ve öğretmenin gelemediği saatleri sayfasındaki “Müsaitliği değiştir” ile kapatırsınız. Kuralları “Şart” ya da “Mümkünse” diye işaretlersiniz; boş saat kuralı yalnız “Mümkünse” olur. “Programı diz” düğmesine basınca dersler dizilir; sığmayan ders kalırsa Çizelge, bulabildiği önerileri gösterir. Son söz sizdedir: dersi sürükleyip başka saate götürür, yerini beğendiğinizi sabitlersiniz. Deneme sınavını Çizelge planlamaz; o saati kapatıp ayırırsınız. Etüt ve soru çözüm saatini öğretmenin boş saatine eklersiniz. Laboratuvar gibi belli bir yerde yapılan dersin yerini “Nerede” kutusunda seçersiniz. Öğretmenin istemediği saat için ayrı bir işaret yoktur; saati açık bırakın, dizdirdikten sonra dersi elle taşıyın.
 
 - Yardım: [Dersler sığmıyor, bazıları dizilmedi](/tr/cizelge/yardim/#dersler-sigmiyor)
 - Özellikler: [Kurallar](/tr/cizelge/ozellikler/#kurallar)

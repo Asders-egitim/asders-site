@@ -2,7 +2,7 @@
 import type { YardimBolumu } from "../../tr/cizelge/yardim-tip";
 import { okulKapsami, uygunDegil, yapmaz } from "./yapmaz";
 
-const MUSAITLIK = { ad: "The “Availability” table", yol: "cizelge/ozellikler/#musaitlik" };
+const MUSAITLIK = { ad: "Unavailable hours", yol: "cizelge/ozellikler/#musaitlik" };
 
 export const uyarMi: YardimBolumu = {
   kimlik: "uyar-mi",
@@ -15,16 +15,14 @@ export const uyarMi: YardimBolumu = {
       soru: "Can a school use it?",
       acik: true,
       yanit: [
-        "Yes, if you do not need option subjects, split classes or a duty rota. You choose the teaching days and assign lessons to shared places. Ready-made times follow common hours in Türkiye.",
+        "Yes, if you do not need option subjects or split classes. You choose the teaching days. Ready-made times follow common hours in Türkiye. If you enter your duty places, it also deals out the duties.",
         "It does not merge classes or arrange lessons with two teachers. If you need that, it is not right for you.",
       ],
     },
     {
       kimlik: "neyi-yapmaz",
       soru: "What does ASDers Çizelge not do?",
-      yanit: [
-        "If you need split classes, option subjects, duty rotas or joint work, look elsewhere. Also:",
-      ],
+      yanit: ["If you need split classes, option subjects or joint work, look elsewhere. Also:"],
       sirasiz: true,
       maddeler: yapmaz,
     },
@@ -51,7 +49,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "buyuk-okul",
       soru: "I have a large school. Can ASDers Çizelge cope?",
       yanit: [
-        "If you need option subjects, split classes or a duty rota, no; it is not right for you. If not, try it with your own lists; our largest test had 40 teachers and 24 classes.",
+        "If you need option subjects or split classes, no; it is not right for you. If not, try it with your own lists; our largest test had 40 teachers and 24 classes.",
       ],
       ara: "big school secondary",
     },
@@ -67,7 +65,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "etut",
       soru: "We are a study centre. Is it right for us?",
       yanit: [
-        "For your classes, yes; for booking one-to-one study sessions for students, no. Çizelge places fixed weekly group classes and sets aside a teacher’s study periods.",
+        "For your classes, yes; for booking one-to-one study sessions for students, no. Çizelge places fixed weekly group classes. You add study periods or question hours to a teacher’s free hours.",
       ],
       ara: "homework club after school",
     },
@@ -96,7 +94,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "muzik-resim",
       soru: "We are a music or art school. Is it right for us?",
       yanit: [
-        "A workshop held in one room at fixed hours is entered like a class. If “Art” is not among the subject buttons, add it with “Other…”.",
+        "A workshop held in one room at fixed hours is entered like a class. If your subject is not in the list, add it with “Add a subject”.",
         "If a lesson takes place in a certain room, such as a piano room, choose it as the lesson’s place. A lesson cannot use two rooms at once.",
       ],
       ara: "art studio music school piano dance",
@@ -106,7 +104,7 @@ export const uyarMi: YardimBolumu = {
       soru: "We teach evenings and weekends. Is it right for us?",
       yanit: [
         "Yes. You enter the teaching days and hours yourself; evenings are fine, and weekends can have their own times.",
-        "For students who are at school during the day, close the daytime periods in the “Availability” table in the “Classes” tab; no lessons go there.",
+        "For students who are at school during the day, press the class in the “Classes” tab, then “Change availability”, and close the daytime periods; no lessons go there.",
       ],
       baglanti: MUSAITLIK,
       ara: "evening course weekday evening saturday sunday after school",
@@ -124,7 +122,7 @@ export const uyarMi: YardimBolumu = {
       soru: "We run council or adult education courses. Is it right for us?",
       yanit: [
         "Yes, for fixed weekly hours, evenings included. Each group is a class in Çizelge; you can assign a lesson to a workshop. If an instructor changes, you hand the lesson over.",
-        "No, if you need to merge or split classes or make a duty rota. Travel time between buildings is not counted. Send us your purchasing and invoice questions.",
+        "No, if you need to merge or split classes. Travel time between buildings is not counted. Send us your purchasing and invoice questions.",
       ],
       baglanti: { ad: "Request a licence", yol: "cizelge/lisans/#yaz" },
       ara: "community college municipal vocational craft course evening public purchasing invoice",

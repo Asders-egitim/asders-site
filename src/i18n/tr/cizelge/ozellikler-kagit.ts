@@ -19,7 +19,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ["İki branş", "Öğretmenin iki branşı olabilir."],
       [
         "Öğretmen sayfası",
-        "Öğretmenin sayfasında haftalık programı, geldiği günler, dersleri ve soru çözüm saatleri bir arada durur.",
+        "Öğretmenin sayfasında haftalık programı, ek saatleri, dersleri ve kuralları bir arada durur.",
       ],
       ["Derslik", "Her sınıfa kendi dersliğini verirsiniz ya da boş bırakırsınız."],
     ],
@@ -32,7 +32,7 @@ export const kagitBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Günler",
-        "Haftanın yedi gününden istediklerinizi seçersiniz; Türkçe kullanımda yeni okul salıdan pazara hazır gelir. Bir günde 1’den 16’ya kadar ders olabilir.",
+        "Haftanın yedi gününden istediklerinizi seçersiniz. İlk kurulumda kurs ve dershane için salıdan pazara, okul için pazartesiden cumaya hazır gelir. Bir günde 1’den 16’ya kadar ders olabilir.",
       ],
       [
         "Saatler",
@@ -40,9 +40,13 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Tatiller",
-        "Çizelge’yi Türkçe kullanıyorsanız “Resmî tatilleri ekle” Türkiye’nin tatillerini getirir. Bir yılın dinî bayram tarihleri kayıtlı değilse Çizelge size söyler. O tarihi ve başka tatilleri elle eklersiniz.",
+        "Çizelge’yi Türkçe kullanıyorsanız “Takvim”de Türkiye’nin resmî tatilleri hazır listelenir. İşaretli günler tatildir. Bir yılın dinî bayram tarihleri kayıtlı değilse Çizelge size söyler. O tarihi ve başka tatilleri “Tatil ekle” ile yazarsınız.",
       ],
       ["Türkiye dışı", "Kendi tatillerinizi elle yazarsınız."],
+      [
+        "Nöbet",
+        "“Okul” sekmesinde “Nöbet”e girip “Nöbet yeri ekle” ile yerleri yazarsınız. “Nöbetleri dağıt” nöbetleri olabildiğince eşit dağıtır; elle koyduklarınız yerinde kalır.",
+      ],
     ],
   },
   {
@@ -64,7 +68,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Sayı sınırı",
-        "İlk kurulumda “Kaç dersliğiniz var?” sorusuna sayı yazarsanız aynı saatte bundan çok ders konmaz.",
+        "Derslik listesi boşken “Kaç dersliğiniz var?” sorusuna sayı yazarsanız o kadar derslik açılır. Aynı saatte bundan çok ders konmaz.",
       ],
       ["Kâğıtta", "Öğretmen kâğıdında derslik de yazar."],
     ],
@@ -135,11 +139,11 @@ export const kagitBolumleri: readonly Bolum[] = [
     maddeler: [
       [
         "Kâğıtlar",
-        "Öğretmenlerin, sınıfların ve dersliklerin programını bir A4 kâğıda 1, 2 ya da 4 tane basarsınız. Sınıfınkini kapısına asarsınız; öğretmeninkinde yalnız kendi dersleri yazar.",
+        "Öğretmenlerin, sınıfların ve dersliklerin programını bir A4 kâğıda 1, 2 ya da 4 tane basarsınız. Zil çizelgesi de basılır. Sınıfınkini kapısına asarsınız; öğretmeninkinde yalnız kendi dersleri yazar.",
       ],
       [
         "Tek kâğıtta",
-        "“Bir kâğıtta” altında “Hepsi” (çarşaf), bütün sınıfları ya da öğretmenleri tek yatay sayfaya koyar. Kâğıt A3 ya da A4 olur. Tek saatlik dersin yazısı dar kutuya yan yazılır.",
+        "“Bir kâğıtta” altında “Çarşaf”, bütün sınıfları ya da öğretmenleri tek yatay sayfaya koyar. Kâğıt A3 ya da A4 olur. Tek saatlik dersin yazısı dar kutuya yan yazılır.",
       ],
       ["Ne kadarı sığar", basimOlcusu],
       [
@@ -152,11 +156,11 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "PDF",
-        "“Gönder”de satırdaki “PDF” düğmesi tek kişinin PDF dosyasını (telefonda da açılan belge) hazırlar. “Hepsinin PDF’sini kaydet” herkesinkini hazırlar. Resim dosyası (PNG, JPG) çıkmaz.",
+        "“Gönder”de satırdaki “A4 PDF” düğmesi tek kişinin PDF dosyasını (telefonda da açılan belge) hazırlar. “Hepsinin PDF’sini kaydet” herkesinkini hazırlar. Resim dosyası (PNG, JPG) çıkmaz.",
       ],
       [
         "WhatsApp grubu",
-        "Çarşaf için hazır bir “PDF” düğmesi yoktur. Gruba tek dosya atacaksanız “Hepsi”yi seçip “Yazdır” düğmesine basın, yazıcı penceresinde “PDF olarak kaydet” seçeneğini işaretleyin. O dosyayı gruba siz eklersiniz.",
+        "Çarşaf için hazır bir “A4 PDF” düğmesi yoktur. Gruba tek dosya atacaksanız “Çarşaf”ı seçip “Yazdır” düğmesine basın, yazıcı penceresinde “PDF olarak kaydet” seçeneğini işaretleyin. O dosyayı gruba siz eklersiniz.",
       ],
       [
         "Sırayla gönderme",
@@ -168,7 +172,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ],
       [
         "Veliye",
-        "“Gönder”de sınıfın satırındaki “PDF” düğmesine basın; dosyayı veliye siz gönderirsiniz. Çizelge velilere kendiliğinden ileti göndermez.",
+        "“Gönder”de sınıfın satırındaki “A4 PDF” düğmesine basın; dosyayı veliye siz gönderirsiniz. Çizelge velilere kendiliğinden ileti göndermez.",
       ],
       [
         "Excel",
@@ -192,7 +196,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ["Silinenler", "Sildiğiniz program 30 gün “Silinenler”de durur, geri alabilirsiniz."],
       [
         "Başka bilgisayar",
-        "“Başka bilgisayara götür…” programınızı bir dosyaya kaydeder. “Bütün programlarımı koy” kutusunu işaretlerseniz hepsi aynı dosyaya girer.",
+        "“Dosya” menüsünde “Yedek al…” programınızı bir dosyaya kaydeder. “Bütün programlarımı koy” kutusunu işaretlerseniz hepsi aynı dosyaya girer.",
       ],
     ],
   },
