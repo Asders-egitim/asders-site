@@ -5,10 +5,10 @@ import { haritaGirdileri, NOINDEX_SAYFALAR, sitemapXml, urlKayitlari } from "./s
 const bos = { marka: [], urun: [], blog: [], urunDilleri: ["tr"] as const };
 
 describe("haritaGirdileri", () => {
-  it("noindex sayfalar (kunye, gizlilik, tarz) haritaya girmez", () => {
+  it("noindex sayfalar (kunye, gizlilik, kvkk, tarz) haritaya girmez", () => {
     const yollar = haritaGirdileri({ ...bos, marka }).map((g) => g.yol);
     expect(yollar).toEqual(["", "cizelge/", "iletisim/"]);
-    expect(NOINDEX_SAYFALAR).toEqual(["kunye/", "gizlilik/", "tarz/"]);
+    expect(NOINDEX_SAYFALAR).toEqual(["kunye/", "gizlilik/", "kvkk/", "tarz/"]);
   });
 
   it("alt klasördeki ürün sayfaları kendi yoluyla girer; ana sayfa ile karışmaz", () => {

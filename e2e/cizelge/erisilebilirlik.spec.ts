@@ -12,6 +12,7 @@ const YOLLAR = [
   "/tr/iletisim/",
   "/tr/kunye/",
   "/tr/gizlilik/",
+  "/tr/kvkk/",
   "/tr/cizelge/",
   "/tr/cizelge/ozellikler/",
   "/tr/cizelge/indir/",

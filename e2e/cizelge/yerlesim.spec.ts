@@ -19,6 +19,7 @@ yerlesimTestleri([
   ...yazilar,
   "/tr/iletisim/",
   "/tr/gizlilik/",
+  "/tr/kvkk/",
   "/tr/kunye/",
   "/tr/tarz/",
   "/tr/yok/",

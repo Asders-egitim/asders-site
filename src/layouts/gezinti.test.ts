@@ -49,7 +49,9 @@ describe("alt bilgi", () => {
       "/tr/#biz",
       "/tr/kunye/",
       "/tr/gizlilik/",
+      "/tr/kvkk/",
     ]);
+    expect(JSON.stringify(altBilgiSutunlari("de", false))).not.toContain("kvkk");
     expect(adresler(yazin?.baglantilar ?? [])).toEqual([`mailto:${eposta}`]);
     expect(kalan).toEqual([]);
   });

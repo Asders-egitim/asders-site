@@ -1,12 +1,14 @@
 ---
-// Gizlilik bildirimi: sağ üstte "Bu sayfada", altında kutusuz bölümler genişliğe göre bir ile dört sütuna akar
-// (okuma sırası sütun içinde yukarıdan aşağıyadır). noindex: sitemap'te yok.
+// Gizlilik bildirimi: sağ üstte "Bu sayfada", altında bölümler. noindex: sitemap'te yok.
 
 import Icindekiler from "../components/Icindekiler.astro";
 import SayfaBasi from "../components/SayfaBasi.astro";
+import YasalBolumler from "../components/YasalBolumler.astro";
 import { ceviri, urunSozleri } from "../i18n";
+import { kvkk } from "../i18n/tr/kvkk";
 import Taban from "../layouts/Taban.astro";
-import { eposta, epostaIle, urunAcik, yolunDili } from "../lib/site";
+import { adres } from "../lib/adres";
+import { eposta, urunAcik, yolunDili } from "../lib/site";
 
 const dil = yolunDili(Astro.url.pathname);
 const sayfa = ceviri(dil).gizlilik;
@@ -20,54 +22,10 @@ const bolumler = liste.map((b, sira) => ({ ...b, kimlik: `bolum-${sira + 1}` }))
   <div class="kisa-sayfa">
   <SayfaBasi baslik={t.baslik} giris={t.ozet}>
     <p>{sayfa.soru}{" "}<a class="as-baglanti--tek" href={`mailto:${eposta}`}>{eposta}</a></p>
+    {dil === "tr" && <p><a class="as-baglanti--tek" href={adres(dil, "kvkk/")}>{kvkk.uzunAd}</a></p>}
     <p class="as-soluk">{t.tarih}</p>
     <Icindekiler baslik={sayfa.icindekiler} kimlik="icindekiler" baglar={bolumler.map((b) => ({ yol: `#${b.kimlik}`, ad: b.baslik }))} slot="yan" />
   </SayfaBasi>
-  <section class="as-bolum ustsuz">
-    <div class="as-sayfa">
-      <h2 class="as-gorunmez">{sayfa.bolumlerBasligi}</h2>
-      <div class="bloklar">
-        {bolumler.map((b) => (
-          <div class="blok as-yigin" id={b.kimlik}>
-            <h3 class="kart-basligi">{b.baslik}</h3>
-            <p>{epostaIle(b.metin)}</p>
-            {b.maddeler && <ul>{b.maddeler.map((m) => <li>{m}</li>)}</ul>}
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <YasalBolumler baslik={sayfa.bolumlerBasligi} bolumler={bolumler} />
   </div>
 </Taban>
-
-<style>
-  p,
-  li {
-    overflow-wrap: break-word;
-  }
-
-  /* 960-1536 px: öbekler ızgaranın 5 | 7 sütunlarında sıra sıra. */
-  @media (min-width: 60rem) and (max-width: 95.99rem) {
-    .bloklar {
-      display: grid;
-      grid-template-columns: var(--iz);
-      align-items: start;
-      column-gap: var(--as-bosluk-7);
-    }
-
-    .bloklar > * {
-      grid-column: span 5;
-    }
-
-    .bloklar > :nth-child(2n) {
-      grid-column: span 7;
-    }
-  }
-
-  /* Başlık sütununun yanında iki sütun. */
-  @media (min-width: 96rem) {
-    .bloklar {
-      columns: 21rem;
-    }
-  }
-</style>

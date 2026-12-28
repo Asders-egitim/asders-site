@@ -20,6 +20,7 @@ const SAYFALAR = [
   "/tr/cizelge/lisans/",
   "/tr/rehber/",
   "/tr/gizlilik/",
+  "/tr/kvkk/",
   ...urunSayfalari("en"),
   ...urunSayfalari("de"),
 ];

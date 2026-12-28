@@ -2,7 +2,7 @@
 // hiçbiri; ortada ve sonda işaretlenen bölüm görünür ve yanında aynı hizada başka bölüm yoktur.
 import { expect, type Page, test } from "@playwright/test";
 
-const ORTAK = ["/tr/gizlilik/"];
+const ORTAK = ["/tr/gizlilik/", "/tr/kvkk/"];
 const ACIK = [
   "/tr/rehber/dershane-ders-programi-hazirlama/",
   "/tr/rehber/ogretmenden-gelemedigi-saatleri-isteme/",

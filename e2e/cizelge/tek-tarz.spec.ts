@@ -3,7 +3,13 @@
 import { expect, type Page, test } from "@playwright/test";
 
 const CIZELGE = "rgb(55, 59, 219)";
-const METIN_SAYFALARI = ["/tr/gizlilik/", "/tr/kunye/", "/tr/tarz/", "/tr/cizelge/yenilikler/"];
+const METIN_SAYFALARI = [
+  "/tr/gizlilik/",
+  "/tr/kvkk/",
+  "/tr/kunye/",
+  "/tr/tarz/",
+  "/tr/cizelge/yenilikler/",
+];
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://challenges.cloudflare.com/**", (yol) => yol.abort());

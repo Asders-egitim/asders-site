@@ -22,6 +22,7 @@ const SAYFALAR = [
   "/tr/cizelge/",
   "/tr/iletisim/",
   "/tr/gizlilik/",
+  "/tr/kvkk/",
   "/tr/kunye/",
   "/tr/yok/",
 ];

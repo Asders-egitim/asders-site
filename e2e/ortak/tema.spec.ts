@@ -9,6 +9,7 @@ const ORTAK = [
   "/tr/iletisim/",
   "/tr/kunye/",
   "/tr/gizlilik/",
+  "/tr/kvkk/",
   "/tr/tarz/",
   "/tr/yok/",
 ];
