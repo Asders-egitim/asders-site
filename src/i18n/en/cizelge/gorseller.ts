@@ -34,36 +34,37 @@ export const gorseller: GorselSozleri = {
     musaitlik: {
       ad: "Availability table screenshot",
       cerceve: "ekran",
-      alt: "The availability table: one teacher per row, one day per column. For example, Tuesday is closed for Ayşe Uçar and Wednesday for Elif Avcı.",
-      altyazi: "Which teacher is not available on which day, in one table.",
+      alt: "Filiz Esen’s availability table: one day per row, one lesson period per column. All periods are closed on Tuesday and Thursday.",
+      altyazi: "The days and periods a teacher cannot come, in one table.",
       buyukAlt:
-        "The availability table: six days for 13 teachers. Saturday and Sunday are closed for Murat Ünal; Filiz Esen comes only in the morning on Wednesday.",
+        "The teachers screen: the list on the left, Filiz Esen’s week in the middle, details and rules on the right.",
     },
     kurallar: {
       ad: "Rules screenshot",
       cerceve: "ekran",
-      alt: "The rules: the rule that a teacher takes at most 5 lessons in a row is switched on. Of its three settings (off, if possible, required), required is selected.",
+      alt: "The rules: the rule for a teacher’s lessons in a row is open and set to 5. Of its three settings (off, if possible, required), required is selected.",
       altyazi:
         "You set a rule to “Off” (not used), “If possible” or, for most rules, “Required”; you also choose the number.",
       buyukAlt:
-        "The rules section on the right of the timetable screen: each rule is one sentence; the active rule is set to required.",
+        "The rules section on the right of the timetable screen: each rule has its name, state and number; one rule is set to required.",
     },
     sigmayinca: {
       ad: "Lesson that does not fit screenshot",
       cerceve: "ekran",
-      alt: "The panel for lessons that did not fit: 167 of 171 hours are placed, 4 are not. Below are the reason, a suggestion that Murat Ünal come 4 more hours on Thursday, and a button to try it.",
+      alt: "The box for lessons that did not fit: 167 of 171 hours are placed, 4 are not. Below are the reason, a button to fix the rule and ways out.",
       altyazi:
         "The reason and suggestions Çizelge could find for a lesson that does not fit, side by side. MÜ: Murat Ünal.",
       buyukAlt:
-        "The panel for lessons that did not fit: the reason and three tested ways out, above the weekly timetable and the 4 hours not placed.",
+        "The box for lessons that did not fit: the reason and tested ways out, above the weekly timetable and the 4 hours not placed.",
     },
     bugun: {
       ad: "Today tab screenshot",
       cerceve: "ekran",
-      alt: "The list of uncovered lessons: Sevgi Işık takes lessons 3, 4 and 5 of the absent Hasan Kaya, Nuray Eren takes lesson 6. Under each name it says whether the subject is the same.",
-      altyazi: "The “Today” tab: who takes each lesson of the absent teacher.",
+      alt: "Hasan Kaya is absent: his four lessons show as uncovered, with suggested teachers in the boxes. A button at the top approves the suggestions.",
+      altyazi:
+        "The “Today” tab: suggestions come for the uncovered lessons and are written once you approve.",
       buyukAlt:
-        "The screen for today: Hasan Kaya marked absent on the left, the teachers taking his four lessons on the right.",
+        "The screen for today: Hasan Kaya ticked on the left, his uncovered lessons and the suggestions in the middle, the people to tell on the right.",
     },
     "bugun-gonder": {
       ad: "List for the day screenshot",
@@ -78,8 +79,7 @@ export const gorseller: GorselSozleri = {
       cerceve: "kagit",
       alt: "The weekly timetable of Ayşe Uçar: on Wednesday, one class in room 101 from 10:00 to 11:40 and another in room 102 from 11:50 to 13:30.",
       altyazi: "The sheet a teacher receives: day, time, class and room.",
-      buyukAlt:
-        "The whole weekly sheet of Ayşe Uçar; a note at the foot asks teachers to be in class 10 minutes before the lesson.",
+      buyukAlt: "The whole weekly sheet of Ayşe Uçar: days in rows, lesson periods in columns.",
     },
     "kagit-sinif": {
       ad: "Class sheet screenshot",
@@ -108,19 +108,19 @@ export const gorseller: GorselSozleri = {
     "ilk-acilis": {
       ad: "First screen screenshot",
       cerceve: "ekran",
-      alt: "The first setup screen: two choices, starting from your head or paper, or from a list on the computer. Below are the five setup steps and a button to look at an example school.",
+      alt: "The first screen: it asks the name of the school, offers school, course or tutoring centre, and has buttons to look at a sample school or start.",
       altyazi:
-        "The first time you open it: start entering your data or look at the example school.",
+        "The first time you open it: start with your centre’s name or look at the sample school.",
       buyukAlt:
-        "The first setup screen: two choices side by side with a sample weekly timetable above. Below are five steps and a button to look at an example school.",
+        "The first setup screen: the step names at the top, the kind and name of the centre in the middle, the start button at the bottom.",
     },
     "sihirbaz-ogretmen": {
       ad: "Teachers step screenshot",
       cerceve: "ekran",
-      alt: "The setup step for teachers: Kemal Acar is typed in the name box, with subject buttons such as Mathematics, Geometry and Physics below.",
-      altyazi: "Type a teacher’s name and press their subject to add them to the list.",
+      alt: "The setup step asking who teaches what: Ayşe Uçar is entered for Mathematics, Kemal Acar for Geometry, Murat Ünal for Physics.",
+      altyazi: "Type a teacher’s name in the subject’s row and press Enter.",
       buyukAlt:
-        "The setup step for teachers: 3 teachers have been added, Ayşe Uçar, Hasan Kaya and Murat Ünal, each marked as coming every day.",
+        "The setup step for teachers: one row per subject, with the name of the teacher who gives it.",
     },
   },
 };
