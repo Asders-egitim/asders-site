@@ -122,27 +122,19 @@ açar: `kapali` projesi `dist/`'e `PORT`'ta (öntanım 8790), `acik` projesi `bu
 `prova` birlikte, `acik` ikiye bölünmüş; `.github/workflows/ci.yml`). CI'da `site-denetim` yayınlanan `dist/`'i, `site-denetim-prova`
 prova derlemesini Lighthouse ve lychee ile denetler.
 
-### 7.0 günü, sırayla
+### Uygulamanın yeni sürümü çıkınca
 
-Ürün sayfaları açık ayarlandı, metinler ve ekran görüntüleri 7.0'a göre yenilendi (2026-12-28). Kalanlar:
+7.0.0 ile açıldı (2026-12-28). Sonraki her sürümde:
 
-1. Uygulama `https://cizelge.asders.net/` adresinde açılmış olmalı (`urunler[].uygulama`). `RISKS.md` içindeki
-   "Açılıştan önce" satırları kapatılır (ör. ürün metninde ad değişiminin editör okuması).
-2. GitHub'daki uygulama deposunda herkese açık `v7.0.0` sürümü ve dört dosya, adları `src/veri/surum.json`
-   içindekilerle birebir (indirme adresi `src/veri/surum.ts` içindeki `KOK`, etiket ve dosya adından kurulur).
-3. `src/veri/surum.json` doldurulur: `surum` "7.0.0" biçiminde, `tarih`, `gecmis[0].tarih`, her dosyanın boyutu
-   ve SHA-256'sı. İndirme düğmeleri gelir, "7.0 ile gelecek" sözleri kendiliğinden kalkar. Sürüme göre dallanan
-   testler dosyayı kendileri okur. "Sırada ne var?" bölümünden nöbet kendiliğinden düşer (ADR 0024).
-4. gosterim.asders.net yeni sürümle yeniden yüklenir; cihazlardaki görüntüler ve paylaşım görseli yenilenir
-   (`RISKS.md`).
-5. `npm run kontrol`, `npm run e2e`, commit ve `main`. Yayın için repo değişkeni `CF_ENABLED` `true` olmalı
-   (değilse deploy işi sessizce atlanır). `wa.me` paylaşım adresleri ile dört indirme bağlantısı bağlantı
-   denetiminin dışındadır (`lychee.toml`): 7. adımda elle denenir.
-6. Cloudflare panelinden `asders-site-onizleme` Worker'ı ve `onizleme.asders.net` DNS kaydı silinir (ADR 0013;
-   kodu 2026-12-28'de silindi).
-7. Canlıda dene: üst bilgideki "Ürünler", ana sayfanın iki ürün düğmesi, `/tr/cizelge/`, İndir'den dört dosyanın
-   her biri, bir "WhatsApp’la gönder", iki formdan birer gerçek gönderim, `/tr/rehber/`, `/sitemap.xml`.
-8. Geri alma: `npx wrangler deployments list` + `npx wrangler rollback <kimlik>`, ardından `git revert`.
+1. Herkese açık depoda sürüm ve dört dosya, adları `src/veri/surum.json` içindekilerle birebir (indirme adresi
+   `src/veri/surum.ts` içindeki `KOK`, etiket ve dosya adından kurulur).
+2. `src/veri/surum.json`: `surum`, `tarih`, dosyaların boyutu ve SHA-256'sı. Büyük sürümde `gecmis`'e yeni satır ve
+   Yenilikler'e yeni bölüm (üç dil).
+3. Görüntüler ve canlı örnek (gosterim.asders.net) yeni sürümle yenilenir (`RISKS.md`).
+4. `npm run kontrol`, `npm run e2e`, PR, `main`, yayın. Repo değişkeni `CF_ENABLED` `true` değilse deploy işi sessizce
+   atlanır; elle `npx wrangler deploy --env=""`. `wa.me` ve dört indirme bağlantısı bağlantı denetiminin dışındadır
+   (`lychee.toml`): canlıda elle denenir.
+5. Geri alma: `npx wrangler deployments list` + `npx wrangler rollback <kimlik>`, ardından `git revert`.
 
 ## Modüller
 

@@ -160,7 +160,7 @@ export const indir: UrunSozleri["indir"] = {
     giris:
       "Technical details people ask for before installation. If you are installing it on your own computer, you do not need to read this.",
     imza: "Signature: the Windows files are unsigned, so SmartScreen shows a warning.",
-    ozet: "{ad}, SHA-256: {sha256}. You can compare it with `Get-FileHash` in PowerShell.",
+    ozet: "{ad}, SHA-256: `{sha256}`. You can compare it with `Get-FileHash` in PowerShell.",
     maddeler: [
       "Installation: only for the current Windows user; no administrator rights needed.",
       `Data: the working copy is under \`%LOCALAPPDATA%\\com.dersprogrami.arac\`, the backup in ${KLASOR}. The backup is a .json file and may hold teachers’ names and phone numbers; bear this in mind before putting it in a shared folder.`,

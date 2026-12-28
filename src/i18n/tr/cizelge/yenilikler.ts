@@ -15,7 +15,6 @@ export const yenilikler = {
       maddeler: [
         "Yeni ad: ASDers Çizelge.",
         "İlk kurulum yenilendi: okul, kurs ya da dershane seçersiniz; günler, saatler ve branşlar hazır gelir.",
-        "Her “Ekle” düğmesi ortada bir pencere açar: öğretmen, sınıf, derslik, branş, nöbet yeri ve tatil.",
         "Nöbet yerlerini yazarsınız; Çizelge nöbetleri dağıtır.",
         "Öğretmenin boş saatine soru çözümü, etüt, kulüp ya da kendi yazdığınız bir ad eklersiniz.",
         "Kurallar − ve + ile değişir. Bir sınıfın günde en çok kaç ders göreceğini de seçersiniz.",
@@ -24,9 +23,7 @@ export const yenilikler = {
         "Program daha hızlı açılır, sekmeler daha çabuk değişir.",
         "“Excel’den al” eklendi. Öğretmen, sınıf, ders ve gelemediği gün listelerini dosyadan alırsınız. Hazır Excel tablosunu (şablonu) da oradan indirirsiniz.",
         "Yazdırmada dört görünüm ve üç renk seçimi var. Boş gün ve saatler gizlenebilir, kâğıdın altına not yazılabilir.",
-        "Kâğıdın önizlemesini (basmadan önceki görünümünü) yakınlaştırabilirsiniz. Her dersin saati kendi kutusunda yazar.",
         "Bir ders sığmayınca Çizelge bulabildiği nedeni ve yapabileceklerinizi tek ekranda gösterir. Öneriyi önce denersiniz, haftanın nasıl olacağını görürsünüz.",
-        "“Ay raporu”, öğretmenin kaç gün gelmediğini de sayar.",
         "İlk 7 gün her şey açıktır, sonra lisans dosyası gerekir. Verileriniz kilitlenmez.",
         "Bu sürümle kaydettiğiniz dosya eski sürümlerde açılmaz.",
       ],

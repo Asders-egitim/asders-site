@@ -48,7 +48,7 @@ const ozetler = surum.dosyalar.filter((d) => d.sha256 !== "");
         <Not>{i.hangisi.not}</Not>
         <p><a class="as-baglanti--tek" href={adres(dil, "cizelge/yardim/#baslangic")}>{i.hangisi.ilkKez}</a></p>
       </Konu>
-      <Konu kimlik="windows" baslik={i.windows.baslik} acik={yayimda}><WindowsKurma dil={dil} /></Konu>
+      <Konu kimlik="windows" baslik={i.windows.baslik}><WindowsKurma dil={dil} /></Konu>
       <Konu kimlik="baska-yollar" baslik={i.baska.baslik}><BaskaYollar dil={dil} /></Konu>
       <Konu kimlik="mac" baslik={i.mac.baslik}>
         <p>{i.mac.metin}</p>

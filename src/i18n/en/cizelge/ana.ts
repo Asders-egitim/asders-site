@@ -143,7 +143,7 @@ export const ana: UrunSozleri["ana"] = {
     linux: { baslik: "Linux", metin: "A single file to download; no installation." },
     tarayici: {
       baslik: "Browser and Mac",
-      metin: "Opens in Chrome or Edge with nothing to install.",
+      metin: "Opens in Chrome or Edge; no installation.",
     },
     ayrinti: "Installation steps and other files",
   },

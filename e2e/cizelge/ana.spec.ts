@@ -39,7 +39,9 @@ test.describe("geniş ekran", () => {
     await expect(acan(page)).toHaveCount(3);
     await expect(gonder(page)).toHaveCount(0);
     await expect(page.locator(".adimlar li h3")).toHaveText(["Yazın", "Dizdirin", "Gönderin"]);
-    await expect(page.locator("main")).not.toContainText(/yayında değil|7\.0|punto|haber verin/);
+    await expect(page.locator("main")).not.toContainText(
+      /yayında değil|ile gelecek|punto|haber verin/,
+    );
   });
 
   for (const [en, boy] of [

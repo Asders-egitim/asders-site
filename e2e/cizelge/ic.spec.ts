@@ -529,7 +529,7 @@ test.describe("Mac", () => {
 
 test("İndir: konular kapalı gelir; Linux çapası iki kutuyu da açar", async ({ page }) => {
   await page.goto("/tr/cizelge/indir/");
-  if (surum.surum === "") await expect(page.locator("main details[open]")).toHaveCount(0);
+  await expect(page.locator("main details[open]")).toHaveCount(0);
   await page.evaluate(() => {
     location.hash = "linux";
   });

@@ -16,7 +16,6 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
       maddeler: [
         "New name: ASDers Çizelge.",
         "The first setup is new: you choose school, course or tutoring centre; days, hours and subjects come ready.",
-        "Every “Add” button opens a window in the middle: teacher, class, room, subject, duty place and holiday.",
         "You enter the duty places; Çizelge deals out the duties.",
         "You add question hours, study periods, clubs or your own name to a teacher’s free hours.",
         "Rules change with − and +. You can also set how many lessons a class has at most per day.",
@@ -25,9 +24,7 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
         "The program opens faster and the tabs change more quickly.",
         "“Take from Excel” is new: lists of teachers, classes, lessons and unavailable days come from a file. An Excel template is there too.",
         "Printing has four looks and three colour choices. You can hide empty days and periods and add a note at the foot of the sheet.",
-        "You can zoom in on the print preview. Each lesson’s time is in its own box.",
         "When a lesson does not fit, Çizelge shows any reason it finds and what you can do, on one screen. Try a suggestion first and see how the week would look.",
-        "The “Monthly report” also counts how many days a teacher was absent.",
         "For the first 7 days everything is open; after that a licence file is needed. Your data is never locked.",
         "A file saved with this version does not open in older versions.",
       ],

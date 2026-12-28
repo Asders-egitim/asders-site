@@ -62,7 +62,7 @@ const KURAL = {
     dis: [
       ...["Weitere Informationen", "Trotzdem ausführen", "Als PDF speichern", "Downloads"],
       ...["Der Computer wurde durch Windows geschützt", "Im Browser öffnen", "Für die IT"],
-      ...["Für Windows herunterladen", "Herunterladen", "Hell", "Dunkel"],
+      ...["Für Windows laden", "Herunterladen", "Hell", "Dunkel"],
       ...["Diese Stunde lieber nicht", "Ich komme mit ASDers Çizelge nicht weiter"],
       "Stundenpläne für Schulen und Nachhilfeinstitute",
     ],

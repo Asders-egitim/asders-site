@@ -101,7 +101,8 @@ for (const [width, dil] of ([1366, 390] as const).flatMap((w) =>
 
 /** Ürün sayfaları, üç dilde aynı bütçe: [yol, görünen sözcük, 1366 px'te boy, 390 px'te boy]. */
 const URUN = [
-  ["", 460, 9000, 11800],
+  // Telefonda 400 px pay: dosyalar yayımlanınca iki indirme düğmesi ve sürüm satırları eklendi (7.0.0).
+  ["", 460, 9000, 12200],
   ["ozellikler/", 160, 2900, 5500],
   ["indir/", 150, 1700, 2600],
   ["lisans/", 130, 2400, 3200],

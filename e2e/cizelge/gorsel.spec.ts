@@ -273,7 +273,11 @@ test("İndir: sürüm yazılı değilken başta tek not; hiçbir yerde 'indirin'
   for (const adim of ["Dosyayı indirin", "bağlantıdan indirin", "sayfadan indirirsiniz"]) {
     expect(yazi.includes(adim), adim).toBe(!bos);
   }
-  await expect(page.locator("main").getByRole("link", { name: "Windows için indir" })).toHaveCount(
-    bos ? 0 : 2,
-  );
+  // Baştaki düğme kapalı gelen bölümü açar; dosyanın kendi düğmesi oradadır.
+  const indir = page.locator("main").getByRole("link", { name: "Windows için indir" });
+  await expect(indir).toHaveCount(bos ? 0 : 1);
+  if (bos) return;
+  await indir.click();
+  await expect(indir).toHaveCount(2);
+  await expect(indir.last()).toHaveAttribute("href", /\/ASDers-Cizelge-Kurulum\.exe$/);
 });

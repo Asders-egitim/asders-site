@@ -158,7 +158,7 @@ export const indir = {
     giris:
       "Kurulumdan önce sorulan teknik bilgiler. Kendi bilgisayarınıza kuruyorsanız okumanız gerekmez.",
     imza: `İmza: Windows dosyaları imzasızdır, SmartScreen uyarı verir.`,
-    ozet: "{ad}, SHA-256: {sha256}. PowerShell’de `Get-FileHash` ile karşılaştırabilirsiniz.",
+    ozet: "{ad}, SHA-256: `{sha256}`. PowerShell’de `Get-FileHash` ile karşılaştırabilirsiniz.",
     maddeler: [
       `Kurulum: yalnız o Windows kullanıcısı için kurulur, yönetici hakkı istemez.`,
       `Veri: çalışma kaydı \`%LOCALAPPDATA%\\com.dersprogrami.arac\` altında, yedek “Belgeler” klasöründeki “Ders Programı” klasöründedir. Yedek .json dosyasıdır ve içinde öğretmenlerin adları ve telefon numaraları bulunabilir; paylaşılan klasöre koyarken buna göre davranın.`,

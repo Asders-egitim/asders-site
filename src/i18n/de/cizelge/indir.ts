@@ -57,7 +57,7 @@ export const indir: UrunSozleri["indir"] = {
     anlatim:
       "Die Installation besteht aus einer Datei: „ASDers-Cizelge-Kurulum.exe“. Sie verlangt kein Administratorpasswort; das Installationsfenster gibt es nur auf Türkisch.",
     adimlar: [
-      "Klicken Sie auf „Für Windows herunterladen“. Die Datei kommt von unserem Konto bei GitHub, wo unsere Dateien liegen.",
+      "Klicken Sie auf „Für Windows laden“. Die Datei kommt von unserem Konto bei GitHub, wo unsere Dateien liegen.",
       "Doppelklicken Sie auf die heruntergeladene Datei „ASDers-Cizelge-Kurulum.exe“.",
       "Folgen Sie den Schritten auf dem Bildschirm.",
     ],
@@ -162,7 +162,7 @@ export const indir: UrunSozleri["indir"] = {
     giris:
       "Technische Angaben, nach denen vor der Installation gefragt wird. Installieren Sie auf Ihrem eigenen Computer, brauchen Sie sie nicht zu lesen.",
     imza: "Signatur: Die Windows-Dateien sind nicht signiert, SmartScreen warnt deshalb.",
-    ozet: "{ad}, SHA-256: {sha256}. Vergleichen können Sie ihn mit `Get-FileHash` in PowerShell.",
+    ozet: "{ad}, SHA-256: `{sha256}`. Vergleichen können Sie ihn mit `Get-FileHash` in PowerShell.",
     maddeler: [
       "Installation: nur für das aktuelle Windows-Benutzerkonto, ohne Administratorrechte.",
       "Daten: Der Arbeitsstand liegt unter `%LOCALAPPDATA%\\com.dersprogrami.arac`, die Sicherung im Ordner „Ders Programı“ unter „Dokumente“. Die Sicherung ist eine .json-Datei und kann Namen und Telefonnummern von Lehrkräften enthalten; bedenken Sie das bei freigegebenen Ordnern.",
