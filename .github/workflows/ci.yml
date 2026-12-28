@@ -19,7 +19,7 @@ permissions:
 jobs:
   kontrol:
     if: github.event_name != 'schedule'
-    uses: AlparslanSemiz/sablonlar/.github/workflows/node-kontrol.yml@v0.6.3 # zizmor: ignore[unpinned-uses] kendi şablon deposu, sabit etiket (SHA her sürümde değişir)
+    uses: AlparslanSemiz/sablonlar/.github/workflows/node-kontrol.yml@v0.7.0 # zizmor: ignore[unpinned-uses] kendi şablon deposu, sabit etiket (SHA her sürümde değişir)
 
   # Uçtan uca testler ortak "kontrol" işinin içinde değil, burada üç dilimde koşar: kapılarla birlikte tek işin
   # 20 dakikalık sınırına sığmıyordu. Dilimler birlikte `npm run e2e` ile aynı testlerdir; yayın üçünü de bekler.
@@ -43,7 +43,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -67,12 +67,12 @@ jobs:
 
   sir:
     if: github.event_name != 'schedule'
-    uses: AlparslanSemiz/sablonlar/.github/workflows/sir.yml@v0.6.3 # zizmor: ignore[unpinned-uses] kendi şablon deposu, sabit etiket (SHA her sürümde değişir)
+    uses: AlparslanSemiz/sablonlar/.github/workflows/sir.yml@v0.7.0 # zizmor: ignore[unpinned-uses] kendi şablon deposu, sabit etiket (SHA her sürümde değişir)
 
   # Lighthouse CI bütçesi (lighthouserc.json) ve lychee kırık link (lychee.toml); yalnız urun seviyesi.
   site-denetim:
     if: github.event_name != 'schedule'
-    uses: AlparslanSemiz/sablonlar/.github/workflows/site-denetim.yml@v0.6.3 # zizmor: ignore[unpinned-uses] kendi şablon deposu, sabit etiket (SHA her sürümde değişir)
+    uses: AlparslanSemiz/sablonlar/.github/workflows/site-denetim.yml@v0.7.0 # zizmor: ignore[unpinned-uses] kendi şablon deposu, sabit etiket (SHA her sürümde değişir)
 
   # Açılış gününün provası: ortak site-denetim bütçe dosyasını (dist/) sabit okur; prova aynı araç sürümleriyle
   # kendi bütçesinde koşar. İndirme bağlantıları deneme sürümünü gösterdiği için bağlantı denetiminin dışındadır.
@@ -86,7 +86,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -106,13 +106,13 @@ jobs:
   # Haftalık; PR'ı kırmaz. Mutasyon puanı < %60 ise kırmızı.
   mutasyon:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    uses: AlparslanSemiz/sablonlar/.github/workflows/mutasyon.yml@v0.6.3 # zizmor: ignore[unpinned-uses] kendi şablon deposu, sabit etiket (SHA her sürümde değişir)
+    uses: AlparslanSemiz/sablonlar/.github/workflows/mutasyon.yml@v0.7.0 # zizmor: ignore[unpinned-uses] kendi şablon deposu, sabit etiket (SHA her sürümde değişir)
     with:
       tur: node
 
   denetim:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    uses: AlparslanSemiz/sablonlar/.github/workflows/denetim.yml@v0.6.3 # zizmor: ignore[unpinned-uses] kendi şablon deposu, sabit etiket (SHA her sürümde değişir)
+    uses: AlparslanSemiz/sablonlar/.github/workflows/denetim.yml@v0.7.0 # zizmor: ignore[unpinned-uses] kendi şablon deposu, sabit etiket (SHA her sürümde değişir)
     with:
       tur: node
 
@@ -130,7 +130,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false # yayın işi: derleme önbelleği zehirlenmesi (zizmor cache-poisoning)
