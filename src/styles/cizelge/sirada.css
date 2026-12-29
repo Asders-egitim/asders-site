@@ -215,35 +215,30 @@
   }
 
   .sirada ol > li {
-    padding: 3.25rem 0 0;
+    padding: 0;
   }
 
   .sirada h4 {
     font-size: 1.25rem;
   }
 
-  /* Aşama adı ilk numaranın yanındadır: "1 Şimdi", "2 Sonra". */
-  .sirada__simdi,
-  .sirada__sonra {
-    position: relative;
-  }
-
+  /* Aşama adı ilk numaranın yanındadır: "1 Şimdi", "2 Sonra". Numaralar maddelerin üstünde, o satırda durur. */
   .sirada__yol h3 {
-    position: absolute;
-    inset: 1.9375rem auto auto 4.75rem;
-  }
-
-  .sirada__sonra h3 {
-    inset-inline-start: 3.5rem;
+    padding-inline-start: 3.5rem;
+    line-height: 2.75rem;
   }
 
   .sirada__yol ol {
-    margin: 0;
+    margin: 0.5rem 0 0;
+  }
+
+  .sirada ol > li::before {
+    inset-block-start: -3.25rem;
   }
 
   .sirada__sonra li:not(:last-child)::after {
     content: "";
-    inset: 1.3125rem -1rem auto 3.25rem;
+    inset: -1.9375rem -1rem auto 3.25rem;
     border-inline-start: 0;
     border-block-start: 2px dotted var(--as-cizgi);
   }
