@@ -2,7 +2,7 @@
 export const yenilikler = {
   seoBaslik: "Yenilikler",
   seoAciklama:
-    "ASDers Çizelge’nin 7.0, 6.0 ve 5.0 sürümlerinde neler değişti: Excel’den liste alma, adım adım kurulum, Bugün sekmesi, Programlarım, yazdırma.",
+    "ASDers Çizelge’nin 7.1, 7.0, 6.0 ve 5.0 sürümlerinde neler değişti: Excel’den liste alma, adım adım kurulum, Bugün sekmesi, Programlarım, yazdırma.",
   baslik: "Yenilikler",
   giris: "ASDers Çizelge’nin her sürümünde işinize dokunan değişiklikler.",
   surum: "Sürüm",
@@ -10,6 +10,18 @@ export const yenilikler = {
   /** Kurulum dosyaları yayımlanmadan başın altında; sürüm numarası yalnız listenin başlığındadır. */
   bekleyenNot: "Kurulum dosyaları henüz yayında değil; bugün Çizelge tarayıcıda kullanılır.",
   surumler: [
+    {
+      surum: "7.1",
+      maddeler: [
+        "Sıkışık haftalar daha çok kez eksiksiz dizilir. Öğretmenlerin ders arasında beklediği saatler azalır.",
+        "Program dizilemeyince asıl sorun adıyla söylenir. “Daha uzun dene” eklendi.",
+        "Kâğıtlar daha şık. İsterseniz beyaz yazılı “Koyu” rengi seçersiniz.",
+        "Yazdırmada kâğıdı fareyle tutup kaydırırsınız; yalnız seçtiğiniz günleri de basabilirsiniz.",
+        "Sekmeler ve bölümler arasında geçiş yumuşaktır. İsterseniz hareketi Ayarlar’dan kapatırsınız.",
+        "“Bugün”de dolu öğretmen de nedeniyle listede durur. Dersin saati değişince yerine girenin kaydı tek basışla taşınır.",
+        "Bu sürümle kaydettiğiniz dosya 7.0’da da açılır.",
+      ],
+    },
     {
       surum: "7.0",
       maddeler: [

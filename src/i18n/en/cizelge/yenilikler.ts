@@ -4,13 +4,25 @@ import type { UrunSozleri } from "../../tr/cizelge";
 export const yenilikler: UrunSozleri["yenilikler"] = {
   seoBaslik: "What’s new",
   seoAciklama:
-    "What changed in versions 7.0, 6.0 and 5.0 of ASDers Çizelge: lists from Excel, step-by-step setup, the Today tab, My timetables and printing.",
+    "What changed in versions 7.1, 7.0, 6.0 and 5.0 of ASDers Çizelge: lists from Excel, step-by-step setup, the Today tab, My timetables and printing.",
   baslik: "What’s new",
   giris: "The changes in each version of ASDers Çizelge that affect your work.",
   surum: "Version",
   bekliyor: "not released yet",
   bekleyenNot: "The installation files are not available yet; for now, Çizelge runs in a browser.",
   surumler: [
+    {
+      surum: "7.1",
+      maddeler: [
+        "Tight weeks are laid out completely more often. Teachers wait fewer hours between lessons.",
+        "When a timetable cannot be built, the real problem is named. “Try longer” is new.",
+        "Printed timetables look better. You can choose the “Dark” colour with white text.",
+        "When printing, you drag the sheet with the mouse, and you can print only the days you choose.",
+        "Moving between tabs and sections is smooth. You can turn motion off in Settings.",
+        "In “Today”, a busy teacher stays in the list with the reason. When a lesson’s time changes, one press moves the substitute’s entry too.",
+        "Files saved with this version also open in 7.0.",
+      ],
+    },
     {
       surum: "7.0",
       maddeler: [

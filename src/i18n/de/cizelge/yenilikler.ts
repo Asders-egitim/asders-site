@@ -4,7 +4,7 @@ import type { UrunSozleri } from "../../tr/cizelge";
 export const yenilikler: UrunSozleri["yenilikler"] = {
   seoBaslik: "Neuigkeiten",
   seoAciklama:
-    "Was sich in den Versionen 7.0, 6.0 und 5.0 von ASDers Çizelge geändert hat: Listen aus Excel, Einrichtung, „Heute“, „Meine Stundenpläne“ und Drucken.",
+    "Was sich in den Versionen 7.1, 7.0, 6.0 und 5.0 von ASDers Çizelge geändert hat: Listen aus Excel, Einrichtung, „Heute“, „Meine Stundenpläne“ und Drucken.",
   baslik: "Neuigkeiten",
   giris: "Was sich in jeder Version von ASDers Çizelge für Ihre Arbeit ändert.",
   surum: "Version",
@@ -12,6 +12,18 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
   bekleyenNot:
     "Die Installationsdateien sind noch nicht verfügbar; derzeit läuft Çizelge im Browser.",
   surumler: [
+    {
+      surum: "7.1",
+      maddeler: [
+        "Enge Wochen werden öfter vollständig geplant. Lehrkräfte haben weniger Freistunden zwischen dem Unterricht.",
+        "Lässt sich ein Plan nicht erstellen, wird das eigentliche Problem genannt. Neu ist „Länger versuchen“.",
+        "Gedruckte Pläne sehen schöner aus. Auf Wunsch wählen Sie die Farbe „Dunkel“ mit weißer Schrift.",
+        "Beim Drucken verschieben Sie das Blatt mit der Maus und drucken auf Wunsch nur ausgewählte Tage.",
+        "Der Wechsel zwischen Tabs und Bereichen ist fließend. Die Bewegung lässt sich in den Einstellungen abschalten.",
+        "In „Heute“ bleibt auch eine belegte Lehrkraft mit Grund in der Liste. Ändert sich die Stunde, zieht der Eintrag der Vertretung mit einem Klick um.",
+        "Mit dieser Version gespeicherte Dateien öffnen sich auch in 7.0.",
+      ],
+    },
     {
       surum: "7.0",
       maddeler: [
