@@ -1,6 +1,6 @@
 // Almanca Yardım: "ASDers Çizelge kurumuma uyar mı?" (tr/cizelge/yardim-uyar.ts).
 import type { YardimBolumu } from "../../tr/cizelge/yardim-tip";
-import { okulKapsami, uygunDegil, yapmaz } from "./yapmaz";
+import { dahaSonra, isiDegil, okulKapsami, siradaOlan, sozYok, uygunDegil } from "./yapmaz";
 
 const MUSAITLIK = { ad: "Gesperrte Zeiten", yol: "cizelge/ozellikler/#musaitlik" };
 
@@ -22,11 +22,17 @@ export const uyarMi: YardimBolumu = {
     {
       kimlik: "neyi-yapmaz",
       soru: "Was macht ASDers Çizelge nicht?",
-      yanit: [
-        "Brauchen Sie geteilte Klassen, Wahlfächer oder Zusammenarbeit, passt es nicht. Außerdem:",
+      yanit: ["Für geteilte Klassen, Wahlfächer oder Zusammenarbeit passt es heute nicht."],
+      obekler: [
+        {
+          baslik: "Geplant",
+          maddeler: siradaOlan,
+          baglanti: { ad: "Was kommt als Nächstes?", yol: "cizelge/#sirada" },
+        },
+        { baslik: "Noch später", maddeler: dahaSonra },
+        { baslik: "Çizelge macht nur Stundenpläne", maddeler: isiDegil },
       ],
-      sirasiz: true,
-      maddeler: yapmaz,
+      son: sozYok,
     },
     {
       kimlik: "karma",
@@ -51,7 +57,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "buyuk-okul",
       soru: "Ich habe eine große Schule. Reicht ASDers Çizelge?",
       yanit: [
-        "Brauchen Sie Wahlfächer oder geteilte Klassen, passt es nicht zu Ihnen. Sonst testen Sie es mit Ihren Listen; unser größter Test hatte 40 Lehrkräfte und 24 Klassen.",
+        "Brauchen Sie Wahlfächer oder geteilte Klassen, passt es nicht zu Ihnen. Sonst testen Sie es mit Ihren Listen; von 120 Beispielschulen mit 5 bis 50 Klassen wurden 108 vollständig verplant.",
       ],
       ara: "große schule gymnasium",
     },
@@ -138,7 +144,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "kac-ogretmen",
       soru: "Für wie viele Lehrkräfte reicht es?",
       yanit: [
-        "Eine feste Grenze hat Çizelge nicht. Unser größter Test (Çizelge 5.0, Beispieldaten) hatte 40 Lehrkräfte, 24 Klassen und 864 Unterrichtsstunden; alle wurden verteilt. Größeres haben wir nicht gemessen; ist Ihre Einrichtung größer, testen Sie zuerst mit Ihren eigenen Listen.",
+        "Eine feste Grenze hat Çizelge nicht. Ein Beispiel (Çizelge 5.0) hatte 40 Lehrkräfte, 24 Klassen und 864 Unterrichtsstunden; alle wurden verteilt. Von 120 Beispielschulen mit 5 bis 50 Klassen wurden 108 vollständig verplant. Ist Ihre Einrichtung groß, testen Sie zuerst Ihre eigenen Listen.",
       ],
       ara: "wie viele lehrer klassen grenze maximum",
     },

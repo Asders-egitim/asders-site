@@ -97,7 +97,7 @@ export const veriVeYedek: YardimBolumu = {
       kimlik: "guncelleme",
       soru: "Löscht eine neue Version meinen Stundenplan?",
       yanit: [
-        "Eine Aktualisierung ändert nicht, wo Ihre Stundenpläne liegen. Speichern Sie trotzdem zuerst in eine Datei. Eine mit der neuen Version gespeicherte Datei öffnet sich nicht in der alten; aktualisieren Sie alle Computer gemeinsam.",
+        "Eine Aktualisierung ändert nicht, wo Ihre Stundenpläne liegen. Speichern Sie trotzdem zuerst in eine Datei. Eine mit der neuen Version gespeicherte Datei öffnet sich in einer älteren unter Umständen nicht; aktualisieren Sie alle Computer gemeinsam.",
       ],
       baglanti: { ad: "Neue Version erhalten", yol: "cizelge/indir/#guncelleme" },
       ek: { ad: "Was hat sich in der letzten Version geändert?", yol: "cizelge/yenilikler/" },

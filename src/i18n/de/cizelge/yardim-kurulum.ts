@@ -49,7 +49,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "telefon",
       soru: "Läuft es auf dem Smartphone?",
       yanit: [
-        "Im Browser des Smartphones öffnet es sich, ist aber nicht für kleine Bildschirme gemacht; eine eigene App gibt es nicht. Den Stundenplan erstellen Sie am Computer. Lehrkräfte öffnen ihren Plan am Smartphone als PDF.",
+        "Im Browser des Smartphones öffnet es sich, ist aber für den Computerbildschirm gemacht; auf einem echten Smartphone haben wir es nicht getestet. Eine eigene App gibt es nicht. Den Stundenplan erstellen Sie am Computer. Lehrkräfte öffnen ihren Plan am Smartphone als PDF.",
       ],
       ara: "handy telefon iphone android mobil app",
     },

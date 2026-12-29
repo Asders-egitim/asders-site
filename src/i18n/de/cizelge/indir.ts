@@ -154,7 +154,7 @@ export const indir: UrunSozleri["indir"] = {
     tekDosyaBekliyor:
       "Auch die neue Version der Datei „ASDers-Cizelge.html“ erscheint auf dieser Seite.",
     uyari:
-      "Speichern Sie Ihren Stundenplan zuerst in eine Datei. Eine mit der neuen Version gespeicherte Datei öffnet sich nicht in der alten; aktualisieren Sie alle Computer gemeinsam.",
+      "Speichern Sie Ihren Stundenplan zuerst in eine Datei. Eine mit der neuen Version gespeicherte Datei öffnet sich in einer älteren unter Umständen nicht; aktualisieren Sie alle Computer gemeinsam.",
     degisen: "Was hat sich in der letzten Version geändert?",
   },
   bt: {

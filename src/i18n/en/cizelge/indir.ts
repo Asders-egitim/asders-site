@@ -152,7 +152,7 @@ export const indir: UrunSozleri["indir"] = {
     tekDosyaBekliyor:
       "The new version of the “ASDers-Cizelge.html” file will also be released on this page.",
     uyari:
-      "Save your timetable to a file first. A file saved with the new version does not open in the old one; update all your computers together.",
+      "Save your timetable to a file first. A file saved with the new version may not open in an older one; update all your computers together.",
     degisen: "What changed in the last version?",
   },
   bt: {

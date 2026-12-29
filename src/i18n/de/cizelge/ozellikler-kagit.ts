@@ -149,7 +149,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ["Wie viel passt", basimOlcusu],
       [
         "Ansicht",
-        "Es gibt vier Ansichten: „Klassisch“, „Schlicht“, „Wand“ und „Karten“. Die Farbe ist „Voll“, „Hell“ oder „Schwarzweiß“. Leere Tage und Stunden lassen sich ausblenden.",
+        "Es gibt vier Ansichten: „Klassisch“, „Schlicht“, „Wand“ und „Karten“. Die Farbe ist „Voll“, „Hell“, „Dunkel“ oder „Schwarzweiß“. Leere Tage und Stunden lassen sich ausblenden.",
       ],
       [
         "Kopf und Fuß des Blatts",
@@ -246,19 +246,23 @@ export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "olcek",
     baslik: "Bis zu wie vielen Lehrkräften?",
-    ozet: "Eine feste Grenze gibt es nicht. Unser größter Test hatte 40 Lehrkräfte, 24 Klassen und 864 Unterrichtsstunden; alle wurden verteilt.",
+    ozet: "Eine feste Grenze gibt es nicht. Von 120 Beispielschulen mit 5 bis 50 Klassen wurden 108 vollständig verplant.",
     maddeler: [
       [
         "Die Schule aus „Beispielschule laden“",
         "25 Lehrkräfte, 20 Klassen, 433 Unterrichtsstunden pro Woche. Diese Schaltfläche startet die 7 Testtage, „Beispielschule ansehen“ nicht.",
       ],
       [
-        "Unser größter Test",
+        "Eine Beispieleinrichtung",
         "40 Lehrkräfte, 24 Klassen, 24 Räume, 864 Unterrichtsstunden pro Woche. Erstellt haben wir ihn mit Version 5.0 von Çizelge und Beispieldaten auf unserem eigenen Computer; alle Stunden wurden verteilt, und es dauerte wenige Sekunden.",
+      ],
+      [
+        "Größere Schulen",
+        "Wir haben 120 lösbare Beispielschulen mit 5 bis 50 Klassen vorbereitet. Çizelge hat 108 vollständig verplant; bei den übrigen blieben Stunden offen.",
       ],
     ],
     son: [
-      "Größeres haben wir nicht gemessen. Sind viele Stunden gesperrt, dauert das Erstellen länger, und einzelne Stunden können übrig bleiben. Ist Ihre Einrichtung größer, testen Sie vor der Entscheidung mit Ihren eigenen Daten.",
+      "Für Schulen mit mehr als 50 Klassen haben wir keine Ergebnisse. Sind viele Stunden gesperrt, dauert das Erstellen länger, und einzelne Stunden können übrig bleiben. Ist Ihre Einrichtung größer, testen Sie vor der Entscheidung mit Ihren eigenen Daten.",
     ],
   },
 ];

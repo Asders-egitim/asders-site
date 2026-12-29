@@ -1,5 +1,5 @@
-// Ürünün yapmadıkları. Tam liste Yardım'dadır ("Kurumuma uyar mı?"): `uygunDegil` konunun
-// başında açık durur, `yapmaz` sorusunun yanıtındadır. İki öbek: biri gerekiyorsa ürün kuruma uygun değildir; öbürü yalnız yapılmayan işlerdir.
+// Ürünün yapmadıkları (ADR 0026). `uygunDegil` Yardım'da konunun başında açık durur: biri gerekiyorsa ürün kuruma bugün uygun
+// değildir. "Neyi yapmaz?" yanıtı üç öbektir: sırada olanlar, daha sonra gelecekler ve Çizelge'nin işi olmayanlar; ayrıntıları kendi sorularındadır.
 import type { Madde } from "./madde";
 
 /** Okulun kapsamı: tek cümle, her yerde aynı (site.config.json `kapsam` da bu cümleyle biter; testli). */
@@ -16,14 +16,25 @@ export const uygunDegil: readonly Madde[] = [
   ],
 ];
 
-/** Yapılmayan öbür işler; ayrıntıları kendi sorularındadır. */
-export const yapmaz: readonly Madde[] = [
-  ["Birebir ve telafi", "ayrı bölümü yoktur."],
-  ["Ders süresi", "sınıfa göre değişmez."],
-  ["Deneme sınavı ve öğrenciye etüt", "planlamaz."],
-  ["Öğrenci işleri", "kayıt, yoklama, ücret takibi yapmaz."],
-  ["Ek ders ücreti", "hesaplamaz."],
-  ["Başka programlar", "e-Okul’a ve başkalarına bağlanmaz."],
-  ["Mesaj gönderme", "kendiliğinden göndermez, siz gönderirsiniz."],
-  ["Telefon uygulaması", "yoktur."],
+/** Bugün yok, sırada (ADR 0026): ana.ts `sirada` ile ve uygulamanın iş sırasıyla birlikte değişir. */
+export const siradaOlan: readonly Madde[] = [
+  "Bulut yedeği",
+  "Hesap ekranı ve bilgisayarlar arası eşitleme",
+  "Öğretmene telefon uygulaması, bağlantı ve toplu e-posta",
+  "Şubeleri tek ekranda görme ve yetkiler",
+  "Sınıfı bölme, seçmeli ve birleşik ders, sınıfa göre ders süresi",
+  "Başka güne telafi, çarşaf için PDF düğmesi ve istenmeyen saat işareti",
 ];
+
+/** Uzaktaki işler: ana.ts `sirada.dahaSonra` ile aynı işler. */
+export const dahaSonra: readonly Madde[] = ["Birebir, etüt ve deneme sınavı", "Ek ders dökümü"];
+
+/** Yapılmayacak işler: ders programı değildir. */
+export const isiDegil: readonly Madde[] = [
+  "Öğrenci kaydı, yoklama ve ücret takibi",
+  "Muhasebe ve bordro",
+];
+
+/** Söz verilmeyen. */
+export const sozYok =
+  "Çizelge ders programı yapar. e-Okul bağlantısını araştıracağız, söz vermiyoruz.";

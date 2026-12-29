@@ -15,13 +15,23 @@ export const uygunDegil: readonly Madde[] = [
   ],
 ];
 
-export const yapmaz: readonly Madde[] = [
-  ["Einzelunterricht und Nachholstunden", "kein Bereich."],
-  ["Stundenlänge", "für alle Klassen gleich."],
-  ["Lernbetreuung und Probeklausuren", "werden nicht geplant."],
-  ["Schülerverwaltung", "keine Anmeldung, Anwesenheit oder Gebühren."],
-  ["Mehrarbeitsvergütung", "wird nicht berechnet."],
-  ["Andere Programme", "keine Verbindung, auch nicht zu e-Okul (Schulverwaltung der Türkei)."],
-  ["Nachrichten", "werden nicht automatisch gesendet."],
-  ["Handy-App", "gibt es nicht."],
+export const siradaOlan: readonly Madde[] = [
+  "Cloud-Sicherung",
+  "Konto und Abgleich",
+  "Handy-App, Lehrkräfte-Link, Sammel-E-Mail",
+  "Standorte und Rechte",
+  "Geteilte und gemeinsame Klassen, Wahlfächer, Stundenlängen",
+  "Nachholtage, PDF der Gesamtübersicht, Wunschzeiten",
 ];
+
+export const dahaSonra: readonly Madde[] = [
+  "Einzelunterricht, Lernbetreuung, Probeklausuren",
+  "Mehrarbeitsübersicht",
+];
+
+export const isiDegil: readonly Madde[] = [
+  "Keine Anmeldung, Anwesenheit, Gebühren",
+  "Keine Buchhaltung, Gehälter",
+];
+
+export const sozYok = "e-Okul prüfen wir, ohne Zusage.";

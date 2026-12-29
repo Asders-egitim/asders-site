@@ -148,7 +148,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ["Ne kadarı sığar", basimOlcusu],
       [
         "Görünüm",
-        "Dört görünüm vardır: “Klasik”, “Sade”, “Duvar”, “Kart”. Renk “Dolu”, “Açık renk” ya da “Siyah beyaz” olur. Boş gün ve saatleri gizleyebilirsiniz.",
+        "Dört görünüm vardır: “Klasik”, “Sade”, “Duvar”, “Kart”. Renk “Dolu”, “Açık renk”, “Koyu” ya da “Siyah beyaz” olur. Boş gün ve saatleri gizleyebilirsiniz.",
       ],
       [
         "Kâğıdın başı ve altı",
@@ -242,19 +242,23 @@ export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "olcek",
     baslik: "Kaç öğretmene kadar?",
-    ozet: "Konmuş bir sınır yok. En büyük denememizde 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi dizildi.",
+    ozet: "Konmuş bir sınır yok. 5 ile 50 sınıf arasında 120 örnek okul denedik; 108’i eksiksiz dizildi.",
     maddeler: [
       [
         "“Örnek okulu yükle” ile gelen okul",
         "25 öğretmen, 20 sınıf, haftada 433 ders saati. Bu düğme 7 günlük süreyi başlatır; “Örnek okula bak” başlatmaz.",
       ],
       [
-        "En büyük denememiz",
+        "Örnek bir kurum",
         "40 öğretmen, 24 sınıf, 24 derslik, haftada 864 ders saati. Çizelge’nin 5.0 sürümünde, örnek bir kurumun bilgileriyle, kendi bilgisayarımızda dizdik; hepsi dizildi ve bu birkaç saniye sürdü.",
+      ],
+      [
+        "Daha büyük okullar",
+        "Dizilebileceğini bildiğimiz 120 örnek okul hazırladık; 5 ile 50 sınıf arasında. Çizelge 108’ini eksiksiz dizdi, öbürlerinde ders kaldı.",
       ],
     ],
     son: [
-      "Daha büyüğünü ölçmedik. Kapalı saatler çok sıkıysa dizme uzar, bazı dersler dizilmeyebilir. Kurumunuz bundan büyükse karar vermeden önce kendi bilgilerinizle deneyin.",
+      "50 sınıftan büyük okullar için sonuç veremiyoruz. Kapalı saatler çok sıkıysa dizme uzar, bazı dersler dizilmeyebilir. Kurumunuz bundan büyükse karar vermeden önce kendi bilgilerinizle deneyin.",
     ],
   },
 ];

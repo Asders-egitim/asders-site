@@ -1,6 +1,6 @@
 // İngilizce Yardım: "ASDers Çizelge kurumuma uyar mı?" (tr/cizelge/yardim-uyar.ts).
 import type { YardimBolumu } from "../../tr/cizelge/yardim-tip";
-import { okulKapsami, uygunDegil, yapmaz } from "./yapmaz";
+import { dahaSonra, isiDegil, okulKapsami, siradaOlan, sozYok, uygunDegil } from "./yapmaz";
 
 const MUSAITLIK = { ad: "Unavailable hours", yol: "cizelge/ozellikler/#musaitlik" };
 
@@ -22,9 +22,17 @@ export const uyarMi: YardimBolumu = {
     {
       kimlik: "neyi-yapmaz",
       soru: "What does ASDers Çizelge not do?",
-      yanit: ["If you need split classes, option subjects or joint work, look elsewhere. Also:"],
-      sirasiz: true,
-      maddeler: yapmaz,
+      yanit: ["Need split classes or option subjects today? Look elsewhere."],
+      obekler: [
+        {
+          baslik: "Planned",
+          maddeler: siradaOlan,
+          baglanti: { ad: "What’s next?", yol: "cizelge/#sirada" },
+        },
+        { baslik: "Further ahead", maddeler: dahaSonra },
+        { baslik: "Çizelge only makes timetables", maddeler: isiDegil },
+      ],
+      son: sozYok,
     },
     {
       kimlik: "karma",
@@ -49,7 +57,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "buyuk-okul",
       soru: "I have a large school. Can ASDers Çizelge cope?",
       yanit: [
-        "If you need option subjects or split classes, no; it is not right for you. If not, try it with your own lists; our largest test had 40 teachers and 24 classes.",
+        "If you need option subjects or split classes, no; it is not right for you. If not, try it with your own lists; of 120 made-up schools of 5 to 50 classes, 108 were completed.",
       ],
       ara: "big school secondary",
     },
@@ -139,7 +147,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "kac-ogretmen",
       soru: "Up to how many teachers can it handle?",
       yanit: [
-        "Çizelge has no set limit. Our largest test (Çizelge 5.0, data for a made-up centre) had 40 teachers, 24 classes and 864 lesson hours; all were placed. We have not measured anything larger; if you are bigger, try your own lists first.",
+        "Çizelge has no set limit. A made-up centre (Çizelge 5.0) had 40 teachers, 24 classes and 864 lesson hours; all were placed. Of 120 made-up schools of 5 to 50 classes, 108 were completed. If you are large, try your own lists first.",
       ],
       ara: "how many teachers classes limit maximum",
     },

@@ -1,7 +1,7 @@
 # 0024: "Sırada ne var?" bölümü, örnekte PDF indirme, odak halkası uygulamadan
 
 Tarih: 2026-12-25
-Durum: Kabul edildi (ADR 0020'nin Çizelge sayfası sınırına bir bölüm ekler; ADR 0022'nin "yazdırma ve indirme örnekte
+Durum: Kabul edildi (bölümün sırası, nöbet maddesi ve sınırı ADR 0026 ile değişti; ADR 0020'nin Çizelge sayfası sınırına bir bölüm ekler; ADR 0022'nin "yazdırma ve indirme örnekte
 kapalıdır" maddesini indirme için değiştirir)
 Kapı: 2Y
 

@@ -15,13 +15,20 @@ export const uygunDegil: readonly Madde[] = [
   ],
 ];
 
-export const yapmaz: readonly Madde[] = [
-  ["One-to-one, catch-up lessons", "none."],
-  ["Lesson length", "same for all classes."],
-  ["Mock exams, student study sessions", "not planned."],
-  ["Student records", "no enrolment, attendance, fees."],
-  ["Overtime pay", "not calculated."],
-  ["Other software", "no connection, including e-Okul in Türkiye."],
-  ["Messages", "not sent automatically."],
-  ["Phone app", "none."],
+export const siradaOlan: readonly Madde[] = [
+  "Cloud backup",
+  "Account, sync",
+  "Phone app, links, bulk e-mail",
+  "Branches, roles",
+  "Split, joint, option classes, lesson lengths",
+  "Moved lessons, wall PDF, unwanted periods",
 ];
+
+export const dahaSonra: readonly Madde[] = ["One-to-one, study, mock exams", "Overtime"];
+
+export const isiDegil: readonly Madde[] = [
+  "No enrolment, attendance, fees",
+  "No accounting, payroll",
+];
+
+export const sozYok = "e-Okul: will research, no promise.";

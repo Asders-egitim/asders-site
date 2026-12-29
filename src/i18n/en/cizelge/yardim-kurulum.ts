@@ -49,7 +49,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "telefon",
       soru: "Does it work on a phone?",
       yanit: [
-        "It opens in a phone’s browser, but it is not designed for a small screen, and there is no separate phone app. You prepare the timetable on a computer. Teachers open their own timetable on their phone as a PDF.",
+        "It opens in a phone’s browser, but it is made for a computer screen, and we have not tested it on a real phone. There is no separate phone app. You prepare the timetable on a computer. Teachers open their own timetable on their phone as a PDF.",
       ],
       ara: "mobile iphone android smartphone app",
     },

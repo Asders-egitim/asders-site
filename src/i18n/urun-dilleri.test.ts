@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { urunSozleri } from "./index";
-import { maddeMetni } from "./tr/cizelge/madde";
+import { yanitMetni } from "./tr/cizelge/yardim-tip";
 
 type Agac = [yol: string, soz: string][];
 
@@ -132,10 +132,7 @@ describe.each(["en", "de"] as const)("%s ürün sözleri", (dil) => {
     expect(uzunCumle).toEqual([]);
     const uzun = urun.yardim.bolumler
       .flatMap((b) => b.sorular)
-      .map((s) => [
-        s.kimlik,
-        sozcuk(dil, [...s.yanit, ...(s.maddeler ?? []).map(maddeMetni), s.son ?? ""].join(" ")),
-      ])
+      .map((s) => [s.kimlik, sozcuk(dil, yanitMetni(s))])
       .filter(([, adet]) => Number(adet) > 60);
     expect(uzun).toEqual([]);
   });

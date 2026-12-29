@@ -1,5 +1,5 @@
 // ASDers Çizelge sayfası (ADR 0020), ürün yayımlanmadan da açıktır: canlı ekran, üç adım, neyle ayrıldığı, kâğıtlar,
-// dahası, sıradaki işler (ADR 0024), indirme yeri ve sorular. Görsellerin sözleri gorseller.ts dosyasındadır; yeni iddia uydurulmaz.
+// dahası, sıradaki işler (ADR 0026), indirme yeri ve sorular. Görsellerin sözleri gorseller.ts dosyasındadır; yeni iddia uydurulmaz.
 // Sekme başlığı ve açıklaması kısadır: SEO kapısı 60 ve 160 harfle sınırlar.
 import { denemeSozu } from "../iletisim";
 import type { GorselAdi } from "./gorseller";
@@ -109,31 +109,59 @@ export const ana = {
       "Logo ve imza yeri",
     ],
   },
-  /** Henüz olmayan, sırayla yapılacak işler (ADR 0024): tarih ve sürüm numarası yazılmaz, her madde sözdür. */
+  /** Yol haritası (ADR 0026): tarih ve sürüm numarası yazılmaz, her madde sözdür. "Şimdi" tek iştir, "Sonra" sıralıdır. */
   sirada: {
     baslik: "Sırada ne var?",
-    metin: "Bunlar henüz yok. Sırayla gelecek, tarihleri belli değil.",
-    /** Ürünle birlikte çıkan iş: dosyalar yayımlanınca (veri/surum.json) listeden düşer (components/cizelge/ana/Sirada.astro). */
-    urunle: {
-      rozet: "Çizelge’yle birlikte",
-      baslik: "Nöbet listesi",
-      metin: "Çizelge nöbetleri olabildiğince eşit dağıtacak; elle koyduklarınız yerinde kalacak.",
+    metin: "Bunlar henüz yok. Sırayla yapacağız; tarih veremiyoruz.",
+    simdi: {
+      ad: "Şimdi",
+      baslik: "Bulut yedeği",
+      rozet: "Üzerinde çalışıyoruz",
+      metin:
+        "Programınızın yedeği internette de duracak. Bilgisayar bozulursa oradan geri alacaksınız.",
     },
-    liste: [
-      {
-        baslik: "Sınıfı gruplara bölme ve seçmeli ders",
-        metin: "Sınıfın yarısı aynı saatte başka derse girebilecek.",
-      },
-      {
-        baslik: "Öğretmenin telefonunda",
-        metin: "Öğretmen haftasını bağlantıyla görecek, düzenleyemeyecek.",
-      },
-      {
-        baslik: "Programı eşitleme",
-        metin:
-          "Program bilgisayarlarınız arasında eşitlenecek. İki kişi aynı anda düzenleyemeyecek.",
-      },
-    ],
+    sonra: {
+      ad: "Sonra",
+      liste: [
+        {
+          baslik: "Hesap ve lisans",
+          metin:
+            "İsterseniz e-postanızla gireceksiniz; lisans kendiliğinden gelecek. Hesap ekranında cihazlarınızı ve son yedeği göreceksiniz.",
+        },
+        {
+          baslik: "Eşitleme",
+          metin:
+            "Evde değiştirdiğiniz program kurumda da açılacak. Aynı anda iki kişi düzenleyemeyecek.",
+        },
+        {
+          baslik: "Öğretmenin telefonunda",
+          metin:
+            "Öğretmen kendi haftasını bağlantıyla görecek. Herkese tek seferde e-posta gidecek.",
+        },
+        {
+          baslik: "Şubeler ve yönetim",
+          metin:
+            "Merkez bütün şubeleri tek ekranda görecek. Kimin neyi göreceğini siz seçeceksiniz.",
+        },
+        {
+          baslik: "Büyük okullar",
+          metin:
+            "Sınıf gruplara bölünecek, iki sınıf bir derste birleşecek. Seçmeli ders de dizilecek.",
+        },
+      ],
+    },
+    dahaSonra: {
+      ad: "Daha sonra",
+      metin: "Birebir ve etüt, deneme sınavı, ek ders dökümü.",
+    },
+    degismez: {
+      baslik: "Bunlar değişmeyecek",
+      liste: [
+        "Çizelge internetsiz çalışmaya devam edecek.",
+        "Bulut yalnız isteyen için olacak.",
+        "Yedek cihazınızda şifrelenecek; içindeki öğretmen adlarını biz göremeyeceğiz.",
+      ],
+    },
   },
   /** İndirme yeri; düğmeler dosyalar yayımlanınca çıkar. */
   indirme: {
@@ -150,9 +178,8 @@ export const ana = {
   kapaliSorular: [
     {
       soru: "Bizim kuruma uyar mı?",
-      // Okulun kapsam cümlesi (yapmaz.ts) bugünkü uygulamayı anlatır; bu sayfa çıkacak ürünü: nöbet onunla gelir (ADR 0024).
       yanit:
-        "Haftalık sabit sınıf dersi veren kurs, dershane ve etüt merkezine uyar. Seçmeli ders ve sınıfı bölme gerekmiyorsa okula da uyar. Nöbet listesi Çizelge’yle birlikte çıkacak.",
+        "Haftalık sabit sınıf dersi veren kurs, dershane ve etüt merkezine uyar. Seçmeli ders ve sınıfı bölme gerekmiyorsa okula da uyar. Nöbet yerlerini yazarsanız nöbetleri de dağıtır.",
     },
     {
       soru: "Ücretli mi?",

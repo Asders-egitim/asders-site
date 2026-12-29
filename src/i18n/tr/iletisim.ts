@@ -35,7 +35,7 @@ export const iletisim = {
   acilinca: {
     baslik: "ASDers Çizelge nasıl olacak?",
     metin: [
-      "Henüz yayında değil. Bilgisayarda çalışır: Windows’a kurulur ya da Chrome, Edge gibi bir tarayıcıda açılır. Telefonun tarayıcısında da açılır, ama küçük ekran için tasarlanmadı.",
+      "Henüz yayında değil. Bilgisayarda çalışır: Windows’a kurulur ya da Chrome, Edge gibi bir tarayıcıda açılır. Telefonun tarayıcısında da açılır, ama bilgisayar ekranı için yapıldı.",
       denemeSozu,
     ],
   },

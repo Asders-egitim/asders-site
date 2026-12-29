@@ -107,28 +107,56 @@ export const ana: UrunSozleri["ana"] = {
       "Logo and signature",
     ],
   },
+  /** Yol haritası (ADR 0026): tarih ve sürüm numarası yazılmaz, her madde sözdür. "Şimdi" tek iştir, "Sonra" sıralıdır. */
   sirada: {
     baslik: "What’s next?",
-    metin: "Not available yet. Planned in this order, without dates.",
-    urunle: {
-      rozet: "At launch",
-      baslik: "Duty rota",
-      metin: "Çizelge will share duties evenly where possible, keeping those you place.",
+    metin: "None of this exists yet. We will build it in this order, without dates.",
+    simdi: {
+      ad: "Now",
+      baslik: "Cloud backup",
+      rozet: "In progress",
+      metin:
+        "A backup will also be kept online. If your computer breaks, you will restore it from there.",
     },
-    liste: [
-      {
-        baslik: "Option subjects and split classes",
-        metin: "You’ll be able to give each half a different lesson.",
-      },
-      {
-        baslik: "On teachers’ phones",
-        metin: "Teachers will see, not edit, their week through a link.",
-      },
-      {
-        baslik: "Timetable sync",
-        metin: "Your timetable will sync between your computers. Only one person can edit at once.",
-      },
-    ],
+    sonra: {
+      ad: "Later",
+      liste: [
+        {
+          baslik: "Account and licence",
+          metin:
+            "You will be able to sign in by e-mail; your licence will come automatically. One screen will show your devices and last backup.",
+        },
+        {
+          baslik: "Sync",
+          metin:
+            "Changes made at home will reach work. Two people will not be able to edit at once.",
+        },
+        {
+          baslik: "On teachers’ phones",
+          metin: "Teachers will see their week through a link. You will e-mail everyone in one go.",
+        },
+        {
+          baslik: "Branches and roles",
+          metin: "Head office will see every branch together. You will choose who sees what.",
+        },
+        {
+          baslik: "Large schools",
+          metin: "You will split a class, join two classes and place option subjects.",
+        },
+      ],
+    },
+    dahaSonra: {
+      ad: "Further ahead",
+      metin: "One-to-one, study sessions, mock exams, overtime.",
+    },
+    degismez: {
+      baslik: "What will not change",
+      liste: [
+        "Çizelge will keep working offline.",
+        "The cloud will be optional.",
+        "The backup will be encrypted on your device; we will not see the teachers’ names in it.",
+      ],
+    },
   },
   indirme: {
     baslik: "Download it or open it in your browser",
@@ -152,7 +180,7 @@ export const ana: UrunSozleri["ana"] = {
     {
       soru: "Is it right for us?",
       yanit:
-        "It suits course providers and tutoring centres with fixed weekly class lessons. Schools can also use it if they do not need option subjects or split classes. The duty rota will be included at launch.",
+        "It suits course providers and tutoring centres with fixed weekly class lessons. Schools can also use it if they do not need option subjects or split classes. If you enter your duty places, it also deals out the duties.",
     },
     {
       soru: "Do I have to pay for it?",

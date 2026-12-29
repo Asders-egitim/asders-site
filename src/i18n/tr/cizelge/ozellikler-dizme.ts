@@ -140,8 +140,16 @@ export const dizmeBolumleri: readonly Bolum[] = [
         ],
         ["Sınıfın günde gördüğü en çok ders saati", "Evet", "Okul geneli; sınıfa ayrıca"],
         ["Bir dersin iki günü arasındaki en az boş gün", "Evet", "Okul geneli; derse ayrıca"],
-        ["Öğretmenin dersleri arasındaki en çok boş saat", "Hayır", "Hepsi için tek sayı"],
-        ["Sınıfın dersleri arasındaki en çok boş saat", "Hayır", "Hepsi için tek sayı"],
+        [
+          "Öğretmenin dersleri arasındaki en çok boş saat",
+          "Hayır",
+          "Okul geneli; öğretmene ayrıca evet ya da hayır",
+        ],
+        [
+          "Sınıfın dersleri arasındaki en çok boş saat",
+          "Hayır",
+          "Okul geneli; sınıfa ayrıca evet ya da hayır",
+        ],
       ],
     },
     ayrintilar: [
