@@ -203,8 +203,10 @@ test("Çizelge sayfası ürün yayımlanmadan açıktır: bölümler, indirme ye
     "Hesap ve lisans",
     "Eşitleme",
     "Öğretmenin telefonunda",
+    "Şubeler ve yönetim",
     "Büyük okullar",
   ]);
+  await expect(page.locator(".sirada__daha strong")).toHaveText("Daha sonra");
   await expect(page.locator(".sirada__rozet")).toHaveText("Üzerinde çalışıyoruz");
   await expect(page.locator(".ayri h3")).toHaveCount(4);
   await expect(page.locator("main a.as-dugme")).toHaveText([

@@ -1,6 +1,6 @@
 // İngilizce Yardım: "ASDers Çizelge kurumuma uyar mı?" (tr/cizelge/yardim-uyar.ts).
 import type { YardimBolumu } from "../../tr/cizelge/yardim-tip";
-import { alanDisi, okulKapsami, siradaOlan, sozYok, uygunDegil } from "./yapmaz";
+import { dahaSonra, isiDegil, okulKapsami, siradaOlan, sozYok, uygunDegil } from "./yapmaz";
 
 const MUSAITLIK = { ad: "Unavailable hours", yol: "cizelge/ozellikler/#musaitlik" };
 
@@ -22,14 +22,15 @@ export const uyarMi: YardimBolumu = {
     {
       kimlik: "neyi-yapmaz",
       soru: "What does ASDers Çizelge not do?",
-      yanit: ["Not available. If you need split classes or option subjects, look elsewhere."],
+      yanit: ["Need split classes or option subjects today? Look elsewhere."],
       obekler: [
         {
           baslik: "Planned",
           maddeler: siradaOlan,
           baglanti: { ad: "What’s next?", yol: "cizelge/#sirada" },
         },
-        { baslik: "Outside our field", maddeler: alanDisi },
+        { baslik: "Further ahead", maddeler: dahaSonra },
+        { baslik: "Çizelge only makes timetables", maddeler: isiDegil },
       ],
       son: sozYok,
     },

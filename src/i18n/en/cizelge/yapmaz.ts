@@ -17,13 +17,18 @@ export const uygunDegil: readonly Madde[] = [
 
 export const siradaOlan: readonly Madde[] = [
   "Cloud backup",
-  "Accounts and sync",
-  "Teacher links, bulk e-mail",
-  "Split and joint classes, option subjects",
-  "Catch-up on another day, wall PDF, unwanted periods",
+  "Account, sync",
+  "Phone app, links, bulk e-mail",
+  "Branches, roles",
+  "Split, joint, option classes, lesson lengths",
+  "Moved lessons, wall PDF, unwanted periods",
 ];
 
-export const alanDisi: readonly Madde[] = ["Enrolment, attendance, fees", "Payroll, overtime"];
+export const dahaSonra: readonly Madde[] = ["One-to-one, study, mock exams", "Overtime"];
 
-export const sozYok =
-  "Not promised: one-to-one, varied lesson lengths, e-Okul, mock exams, phone app.";
+export const isiDegil: readonly Madde[] = [
+  "No enrolment, attendance, fees",
+  "No accounting, payroll",
+];
+
+export const sozYok = "e-Okul: will research, no promise.";

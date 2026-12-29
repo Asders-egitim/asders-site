@@ -120,7 +120,7 @@ export const ana: UrunSozleri["ana"] = {
       baslik: "Cloud-Sicherung",
       rozet: "In Arbeit",
       metin:
-        "Ihre Sicherung wird auch im Internet liegen. Geht der Computer kaputt, holen Sie sie dort zurück.",
+        "Ihre Sicherung wird auch online liegen. Geht der Computer kaputt, holen Sie sie zurück.",
     },
     sonra: {
       ad: "Später",
@@ -128,12 +128,12 @@ export const ana: UrunSozleri["ana"] = {
         {
           baslik: "Konto und Lizenz",
           metin:
-            "Sie werden sich per E-Mail anmelden können; die Lizenz kommt von selbst auf Ihre Computer.",
+            "Sie werden sich per E-Mail anmelden können; die Lizenz kommt von selbst. Das Konto zeigt Geräte und Sicherung.",
         },
         {
           baslik: "Abgleich",
           metin:
-            "Änderungen von zu Hause werden im Büro ankommen. Gleichzeitig bearbeiten wird nicht gehen.",
+            "Änderungen von daheim werden im Büro ankommen. Zugleich bearbeiten wird nicht gehen.",
         },
         {
           baslik: "Handy der Lehrkraft",
@@ -141,11 +141,20 @@ export const ana: UrunSozleri["ana"] = {
             "Lehrkräfte werden ihre Woche per Link sehen. E-Mails werden an alle auf einmal gehen.",
         },
         {
+          baslik: "Standorte und Rechte",
+          metin:
+            "Die Zentrale wird alle Standorte auf einem Bildschirm sehen. Wer was sieht, wählen Sie.",
+        },
+        {
           baslik: "Große Schulen",
           metin:
             "Klassen werden sich teilen und zusammenlegen lassen. Auch Wahlfächer werden verteilt.",
         },
       ],
+    },
+    dahaSonra: {
+      ad: "Noch später",
+      metin: "Einzelunterricht und Lernbetreuung, Probeklausuren, Mehrarbeitsübersicht.",
     },
     degismez: {
       baslik: "Das bleibt so",

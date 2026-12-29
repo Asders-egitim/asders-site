@@ -1,6 +1,6 @@
 // Yardım: "ASDers Çizelge kurumuma uyar mı?" soruları.
 import { lisans } from "./lisans";
-import { alanDisi, okulKapsami, siradaOlan, sozYok, uygunDegil } from "./yapmaz";
+import { dahaSonra, isiDegil, okulKapsami, siradaOlan, sozYok, uygunDegil } from "./yapmaz";
 import type { YardimBolumu } from "./yardim-tip";
 
 export const uyarMi: YardimBolumu = {
@@ -30,7 +30,8 @@ export const uyarMi: YardimBolumu = {
           maddeler: siradaOlan,
           baglanti: { ad: "Sırada ne var?", yol: "cizelge/#sirada" },
         },
-        { baslik: "Alanımız dışında olanlar", maddeler: alanDisi },
+        { baslik: "Daha sonra", maddeler: dahaSonra },
+        { baslik: "Çizelge’nin işi olmayanlar", maddeler: isiDegil },
       ],
       son: sozYok,
     },

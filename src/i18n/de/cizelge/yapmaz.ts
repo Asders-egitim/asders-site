@@ -18,15 +18,20 @@ export const uygunDegil: readonly Madde[] = [
 export const siradaOlan: readonly Madde[] = [
   "Cloud-Sicherung",
   "Konto und Abgleich",
-  "Handy-Link für Lehrkräfte, Sammel-E-Mail",
-  "Geteilte und zusammengelegte Klassen, Wahlfächer",
-  "Nachholen an anderen Tagen, PDF der Gesamtübersicht, Wunschzeiten",
+  "Handy-App, Lehrkräfte-Link, Sammel-E-Mail",
+  "Standorte und Rechte",
+  "Geteilte und gemeinsame Klassen, Wahlfächer, Stundenlängen",
+  "Nachholtage, PDF der Gesamtübersicht, Wunschzeiten",
 ];
 
-export const alanDisi: readonly Madde[] = [
-  "Anmeldung, Anwesenheit, Gebühren",
-  "Gehalt, Mehrarbeitsvergütung",
+export const dahaSonra: readonly Madde[] = [
+  "Einzelunterricht, Lernbetreuung, Probeklausuren",
+  "Mehrarbeitsübersicht",
 ];
 
-export const sozYok =
-  "Nicht zugesagt: Einzelunterricht, Stundenlänge je Klasse, e-Okul, Probeklausuren, Handy-App.";
+export const isiDegil: readonly Madde[] = [
+  "Keine Anmeldung, Anwesenheit, Gebühren",
+  "Keine Buchhaltung, Gehälter",
+];
+
+export const sozYok = "e-Okul prüfen wir, ohne Zusage.";

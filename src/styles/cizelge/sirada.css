@@ -119,6 +119,19 @@
   font-weight: 700;
 }
 
+/* Uzaktaki işler adım değildir: numarasız tek satır. */
+.sirada__daha {
+  margin: 1.25rem 0 0;
+  padding-inline: 1.25rem;
+  color: var(--as-soluk);
+  line-height: 1.45;
+}
+
+.sirada .sirada__daha p {
+  max-width: 40rem;
+  margin: 0;
+}
+
 /* Değişmeyecek sözler: yolun parçası değildir, altında ayrı durur. */
 .sirada__degismez {
   margin-block-start: 1rem;
@@ -202,7 +215,7 @@
   }
 
   .sirada__yol {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 5fr);
     margin-block-start: 1.25rem;
   }
 
@@ -211,7 +224,7 @@
   }
 
   .sirada__sonra ol {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .sirada ol > li {
@@ -248,9 +261,21 @@
   }
 
   /* Başlığı "Şimdi"nin, sözleri "Sonra"nın altına hizalanır. */
+  .sirada__daha {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 5fr);
+    gap: 1.5rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+  }
+
+  .sirada .sirada__daha p:first-child {
+    padding-inline-start: 1.25rem;
+  }
+
   .sirada__degismez {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 5fr);
     gap: 1.5rem;
   }
 

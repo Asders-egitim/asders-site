@@ -1,5 +1,5 @@
 ---
-// Sırada ne var (ADR 0026): bugün üzerinde çalışılan iş ("Şimdi"), sıradakiler ("Sonra") ve değişmeyecek sözler.
+// Sırada ne var (ADR 0026): bugün üzerinde çalışılan iş ("Şimdi"), sıradakiler ("Sonra"), uzaktakiler ("Daha sonra") ve değişmeyecek sözler.
 // Tarih ve sürüm numarası yazılmaz. İki liste tek yoldur: numara ikincisinde sürer.
 import { urunSozleri } from "../../../i18n";
 import type { Dil } from "../../../lib/site";
@@ -11,7 +11,7 @@ interface Props {
 
 const { dil } = Astro.props;
 const { sirada } = urunSozleri(dil).ana;
-const { simdi, sonra, degismez } = sirada;
+const { simdi, sonra, dahaSonra, degismez } = sirada;
 ---
 <section class="as-bolum sirada" id="sirada">
   <div class="as-sayfa">
@@ -41,6 +41,10 @@ const { simdi, sonra, degismez } = sirada;
           ))}
         </ol>
       </div>
+    </div>
+    <div class="sirada__daha">
+      <p><strong>{dahaSonra.ad}</strong></p>
+      <p>{dahaSonra.metin}</p>
     </div>
     <div class="sirada__degismez">
       <h3>{degismez.baslik}</h3>

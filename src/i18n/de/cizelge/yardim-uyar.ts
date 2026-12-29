@@ -1,6 +1,6 @@
 // Almanca Yardım: "ASDers Çizelge kurumuma uyar mı?" (tr/cizelge/yardim-uyar.ts).
 import type { YardimBolumu } from "../../tr/cizelge/yardim-tip";
-import { alanDisi, okulKapsami, siradaOlan, sozYok, uygunDegil } from "./yapmaz";
+import { dahaSonra, isiDegil, okulKapsami, siradaOlan, sozYok, uygunDegil } from "./yapmaz";
 
 const MUSAITLIK = { ad: "Gesperrte Zeiten", yol: "cizelge/ozellikler/#musaitlik" };
 
@@ -22,16 +22,15 @@ export const uyarMi: YardimBolumu = {
     {
       kimlik: "neyi-yapmaz",
       soru: "Was macht ASDers Çizelge nicht?",
-      yanit: [
-        "Heute nicht vorhanden. Brauchen Sie geteilte Klassen, Wahlfächer oder Zusammenarbeit, passt es nicht.",
-      ],
+      yanit: ["Für geteilte Klassen, Wahlfächer oder Zusammenarbeit passt es heute nicht."],
       obekler: [
         {
           baslik: "Geplant",
           maddeler: siradaOlan,
           baglanti: { ad: "Was kommt als Nächstes?", yol: "cizelge/#sirada" },
         },
-        { baslik: "Nicht unser Gebiet", maddeler: alanDisi },
+        { baslik: "Noch später", maddeler: dahaSonra },
+        { baslik: "Çizelge macht nur Stundenpläne", maddeler: isiDegil },
       ],
       son: sozYok,
     },

@@ -1,5 +1,5 @@
 // Ürünün yapmadıkları (ADR 0026). `uygunDegil` Yardım'da konunun başında açık durur: biri gerekiyorsa ürün kuruma bugün uygun
-// değildir. "Neyi yapmaz?" yanıtı iki öbektir: sırada olanlar ve alanımız dışında olanlar; ayrıntıları kendi sorularındadır.
+// değildir. "Neyi yapmaz?" yanıtı üç öbektir: sırada olanlar, daha sonra gelecekler ve Çizelge'nin işi olmayanlar; ayrıntıları kendi sorularındadır.
 import type { Madde } from "./madde";
 
 /** Okulun kapsamı: tek cümle, her yerde aynı (site.config.json `kapsam` da bu cümleyle biter; testli). */
@@ -19,18 +19,22 @@ export const uygunDegil: readonly Madde[] = [
 /** Bugün yok, sırada (ADR 0026): ana.ts `sirada` ile ve uygulamanın iş sırasıyla birlikte değişir. */
 export const siradaOlan: readonly Madde[] = [
   "Bulut yedeği",
-  "Hesapla giriş ve bilgisayarlar arası eşitleme",
-  "Öğretmenin telefonuna bağlantı ve toplu e-posta",
-  "Sınıfı bölme, seçmeli ders ve birleşik ders",
+  "Hesap ekranı ve bilgisayarlar arası eşitleme",
+  "Öğretmene telefon uygulaması, bağlantı ve toplu e-posta",
+  "Şubeleri tek ekranda görme ve yetkiler",
+  "Sınıfı bölme, seçmeli ve birleşik ders, sınıfa göre ders süresi",
   "Başka güne telafi, çarşaf için PDF düğmesi ve istenmeyen saat işareti",
 ];
 
-/** Yapılmayacak işler. */
-export const alanDisi: readonly Madde[] = [
+/** Uzaktaki işler: ana.ts `sirada.dahaSonra` ile aynı işler. */
+export const dahaSonra: readonly Madde[] = ["Birebir, etüt ve deneme sınavı", "Ek ders dökümü"];
+
+/** Yapılmayacak işler: ders programı değildir. */
+export const isiDegil: readonly Madde[] = [
   "Öğrenci kaydı, yoklama ve ücret takibi",
-  "Bordro ve ek ders ücreti",
+  "Muhasebe ve bordro",
 ];
 
-/** Kararı verilmemiş işler: iki öbeğe de girmez. */
+/** Söz verilmeyen. */
 export const sozYok =
-  "Şunlar için söz vermiyoruz: birebir bölümü, sınıfa göre ders süresi, e-Okul bağlantısı, deneme sınavı ve telefon uygulaması.";
+  "Çizelge ders programı yapar. e-Okul bağlantısını araştıracağız, söz vermiyoruz.";

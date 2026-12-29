@@ -7,7 +7,13 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { sureBitince } from "../../src/i18n/tr/cizelge/lisans";
 import { maddeMetni } from "../../src/i18n/tr/cizelge/madde";
-import { alanDisi, siradaOlan, sozYok, uygunDegil } from "../../src/i18n/tr/cizelge/yapmaz";
+import {
+  dahaSonra,
+  isiDegil,
+  siradaOlan,
+  sozYok,
+  uygunDegil,
+} from "../../src/i18n/tr/cizelge/yapmaz";
 import { ACIK_KLASOR, kapaliKlasor, metinDosyalari, tumDosyalar } from "../obur-hal";
 
 const ESKI_AD = /derzaman/i;
@@ -154,11 +160,11 @@ describe("ürün ana sayfasından taşınan sözler yeni yerlerinde", () => {
 
   it("neyi yapmaz: bütün maddeler Yardım'da; ürün sayfasında yazmaz (ADR 0021)", () => {
     const yardim = yazi("yardim/");
-    const hepsi = [...uygunDegil, ...siradaOlan, ...alanDisi, sozYok];
-    expect(hepsi).toHaveLength(10);
+    const hepsi = [...uygunDegil, ...siradaOlan, ...dahaSonra, ...isiDegil, sozYok];
+    expect(hepsi).toHaveLength(13);
     for (const m of hepsi) expect(yardim).toContain(maddeMetni(m));
     const ana = yazi("");
-    expect(ana).not.toContain("ek ders ücreti");
+    expect(ana).not.toContain("e-Okul");
     // "Sırada olanlar" yol haritasına bağlıdır; çapa sayfada vardır (ADR 0026).
     const sayfa = Object.fromEntries(sayfalar(true));
     for (const [y, a] of [

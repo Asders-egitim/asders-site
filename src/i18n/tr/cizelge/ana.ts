@@ -126,7 +126,7 @@ export const ana = {
         {
           baslik: "Hesap ve lisans",
           metin:
-            "İsterseniz e-postanızla gireceksiniz; lisans bilgisayarlarınıza kendiliğinden gelecek.",
+            "İsterseniz e-postanızla gireceksiniz; lisans kendiliğinden gelecek. Hesap ekranında cihazlarınızı ve son yedeği göreceksiniz.",
         },
         {
           baslik: "Eşitleme",
@@ -139,11 +139,20 @@ export const ana = {
             "Öğretmen kendi haftasını bağlantıyla görecek. Herkese tek seferde e-posta gidecek.",
         },
         {
+          baslik: "Şubeler ve yönetim",
+          metin:
+            "Merkez bütün şubeleri tek ekranda görecek. Kimin neyi göreceğini siz seçeceksiniz.",
+        },
+        {
           baslik: "Büyük okullar",
           metin:
             "Sınıf gruplara bölünecek, iki sınıf bir derste birleşecek. Seçmeli ders de dizilecek.",
         },
       ],
+    },
+    dahaSonra: {
+      ad: "Daha sonra",
+      metin: "Birebir ve etüt, deneme sınavı, ek ders dökümü.",
     },
     degismez: {
       baslik: "Bunlar değişmeyecek",

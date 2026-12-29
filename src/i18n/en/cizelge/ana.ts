@@ -124,7 +124,7 @@ export const ana: UrunSozleri["ana"] = {
         {
           baslik: "Account and licence",
           metin:
-            "You will be able to sign in by e-mail; your licence will reach your computers by itself.",
+            "You will be able to sign in by e-mail; your licence will come automatically. One screen will show your devices and last backup.",
         },
         {
           baslik: "Sync",
@@ -136,10 +136,18 @@ export const ana: UrunSozleri["ana"] = {
           metin: "Teachers will see their week through a link. You will e-mail everyone in one go.",
         },
         {
+          baslik: "Branches and roles",
+          metin: "Head office will see every branch together. You will choose who sees what.",
+        },
+        {
           baslik: "Large schools",
           metin: "You will split a class, join two classes and place option subjects.",
         },
       ],
+    },
+    dahaSonra: {
+      ad: "Further ahead",
+      metin: "One-to-one, study sessions, mock exams, overtime.",
     },
     degismez: {
       baslik: "What will not change",

@@ -70,9 +70,9 @@ for (const [width, dil] of [1366, 390].flatMap((w) => DILLER.map((d) => [w, d] a
   });
 }
 
-/** "Sırada ne var?" bölümü (ADR 0026): beş madde ve üç söz, en çok 150 sözcük; ölçüden önce konan sınırlar. */
+/** "Sırada ne var?" bölümü (ADR 0026): altı adım, bir satır ve üç söz, en çok 175 sözcük; ölçüden önce konan sınırlar. */
 const SIRADA = "main > section.sirada";
-const SIRADA_BUTCE = { sozcuk: 150, boy: { 1366: 640, 390: 1300 } } as const;
+const SIRADA_BUTCE = { sozcuk: 175, boy: { 1366: 760, 390: 1545 } } as const;
 
 /** Sayfada o bölüm varsa sözcüğü ve boyu, yoksa sıfır. */
 async function siradaPayi(page: Page): Promise<{ sozcuk: number; boy: number }> {
