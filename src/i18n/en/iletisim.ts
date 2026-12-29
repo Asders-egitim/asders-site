@@ -30,7 +30,7 @@ export const iletisim: Sozler["iletisim"] = {
   acilinca: {
     baslik: "What will ASDers Çizelge be like?",
     metin: [
-      "It has not been released yet. It runs on a computer: you install it on Windows or open it in a browser such as Chrome or Edge. It also opens in a phone browser, but it is not designed for a small screen.",
+      "It has not been released yet. It runs on a computer: you install it on Windows or open it in a browser such as Chrome or Edge. It also opens in a phone browser, but it is made for a computer screen.",
       denemeSozu,
     ],
   },

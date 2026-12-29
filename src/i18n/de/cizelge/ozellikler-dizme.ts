@@ -3,7 +3,6 @@ import type { Bolum } from "../../tr/cizelge/ozellik-tip";
 
 /** Kuralın sayısı nereden gelir (tablonun son sütunu). */
 const OGRETMENE = "Ganze Schule; je Lehrkraft anders möglich";
-const TEK_SAYI = "Eine Zahl für alle";
 
 export const dizmeBolumleri: readonly Bolum[] = [
   {
@@ -158,8 +157,16 @@ export const dizmeBolumleri: readonly Bolum[] = [
           "Ja",
           "Ganze Schule; je Unterricht anders möglich",
         ],
-        ["Lehrkraft: Höchstzahl Freistunden dazwischen", "Nein", TEK_SAYI],
-        ["Klasse: Höchstzahl Freistunden dazwischen", "Nein", TEK_SAYI],
+        [
+          "Lehrkraft: Höchstzahl Freistunden dazwischen",
+          "Nein",
+          "Ganze Schule; je Lehrkraft ja oder nein",
+        ],
+        [
+          "Klasse: Höchstzahl Freistunden dazwischen",
+          "Nein",
+          "Ganze Schule; je Klasse ja oder nein",
+        ],
       ],
     },
     ayrintilar: [

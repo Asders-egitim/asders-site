@@ -111,30 +111,50 @@ export const ana: UrunSozleri["ana"] = {
       "Logo und Unterschrift",
     ],
   },
+  /** Yol haritası (ADR 0026): tarih ve sürüm numarası yazılmaz, her madde sözdür. "Şimdi" tek iştir, "Sonra" sıralıdır. */
   sirada: {
     baslik: "Was kommt als Nächstes?",
-    metin: "Noch nicht verfügbar. Geplant in dieser Reihenfolge, ohne Termine.",
-    urunle: {
-      rozet: "Zum Start",
-      baslik: "Aufsichtsplan",
+    metin: "Noch nicht da. Wir bauen es nacheinander, ohne Termine.",
+    simdi: {
+      ad: "Jetzt",
+      baslik: "Cloud-Sicherung",
+      rozet: "In Arbeit",
       metin:
-        "Çizelge wird Aufsichten möglichst gleichmäßig verteilen; von Hand eingetragene bleiben bestehen.",
+        "Ihre Sicherung wird auch im Internet liegen. Geht der Computer kaputt, holen Sie sie dort zurück.",
     },
-    liste: [
-      {
-        baslik: "Wahlfächer und geteilte Klassen",
-        metin: "Die halbe Klasse wird gleichzeitig ein anderes Fach haben können.",
-      },
-      {
-        baslik: "Wochenplan aufs Handy",
-        metin: "Lehrkräfte werden ihre Woche über einen Link sehen, nicht bearbeiten.",
-      },
-      {
-        baslik: "Plan synchronisieren",
-        metin:
-          "Ihre Computer werden den Plan abgleichen. Bearbeiten kann ihn jeweils nur eine Person.",
-      },
-    ],
+    sonra: {
+      ad: "Später",
+      liste: [
+        {
+          baslik: "Konto und Lizenz",
+          metin:
+            "Sie werden sich per E-Mail anmelden können; die Lizenz kommt von selbst auf Ihre Computer.",
+        },
+        {
+          baslik: "Abgleich",
+          metin:
+            "Änderungen von zu Hause werden im Büro ankommen. Gleichzeitig bearbeiten wird nicht gehen.",
+        },
+        {
+          baslik: "Handy der Lehrkraft",
+          metin:
+            "Lehrkräfte werden ihre Woche per Link sehen. E-Mails werden an alle auf einmal gehen.",
+        },
+        {
+          baslik: "Große Schulen",
+          metin:
+            "Klassen werden sich teilen und zusammenlegen lassen. Auch Wahlfächer werden verteilt.",
+        },
+      ],
+    },
+    degismez: {
+      baslik: "Das bleibt so",
+      liste: [
+        "Çizelge wird weiter ohne Internet laufen.",
+        "Die Cloud wird freiwillig sein.",
+        "Die Sicherung wird auf Ihrem Gerät verschlüsselt; die Namen der Lehrkräfte darin werden wir nicht sehen.",
+      ],
+    },
   },
   indirme: {
     baslik: "Herunterladen oder im Browser öffnen",
@@ -158,7 +178,7 @@ export const ana: UrunSozleri["ana"] = {
     {
       soru: "Passt es zu uns?",
       yanit:
-        "Es passt zu Kursanbietern und Nachhilfeinstituten mit festen Wochenstunden. Auch für Schulen passt es, wenn sie keine Wahlfächer und keine geteilten Klassen brauchen. Der Aufsichtsplan ist zum Start dabei.",
+        "Es passt zu Kursanbietern und Nachhilfeinstituten mit festen Wochenstunden. Auch für Schulen passt es, wenn sie keine Wahlfächer und keine geteilten Klassen brauchen. Tragen Sie Aufsichtsorte ein, verteilt es auch die Aufsichten.",
     },
     {
       soru: "Ist es kostenpflichtig?",

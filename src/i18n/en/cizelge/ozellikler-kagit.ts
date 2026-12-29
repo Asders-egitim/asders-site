@@ -149,7 +149,7 @@ export const kagitBolumleri: readonly Bolum[] = [
       ["How much fits", basimOlcusu],
       [
         "Look",
-        "There are four looks: “Classic”, “Plain”, “Wall” and “Cards”. The colour is “Full”, “Light” or “Black and white”. You can hide empty days and periods.",
+        "There are four looks: “Classic”, “Plain”, “Wall” and “Cards”. The colour is “Full”, “Light”, “Dark” or “Black and white”. You can hide empty days and periods.",
       ],
       [
         "Top and foot of the sheet",
@@ -243,19 +243,23 @@ export const kagitBolumleri: readonly Bolum[] = [
   {
     kimlik: "olcek",
     baslik: "Up to how many teachers?",
-    ozet: "There is no set limit. Our largest test had 40 teachers, 24 classes and 864 lesson hours; all were placed.",
+    ozet: "There is no set limit. We tried 120 made-up schools of 5 to 50 classes; 108 were completed.",
     maddeler: [
       [
         "The school from “Load the sample school”",
         "25 teachers, 20 classes, 433 lesson hours a week. This button starts the 7-day trial; “Look at a sample school” does not.",
       ],
       [
-        "Our largest test",
+        "A made-up centre",
         "40 teachers, 24 classes, 24 rooms, 864 lesson hours a week. We built it with version 5.0 of Çizelge, with data for a made-up centre, on our own computer; every lesson was placed, and it took a few seconds.",
+      ],
+      [
+        "Larger schools",
+        "We prepared 120 made-up schools that we knew could be completed, with 5 to 50 classes. Çizelge completed 108; in the others some lessons were left over.",
       ],
     ],
     son: [
-      "We have not measured anything larger. If closed periods are very tight, building takes longer and some lessons may not be placed. If yours is larger than this, try it with your own data before you decide.",
+      "We have no results for schools above 50 classes. If closed periods are very tight, building takes longer and some lessons may not be placed. If yours is larger than this, try it with your own data before you decide.",
     ],
   },
 ];

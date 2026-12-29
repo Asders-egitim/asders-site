@@ -30,7 +30,7 @@ export const iletisim: Sozler["iletisim"] = {
   acilinca: {
     baslik: "Was erwartet Sie bei ASDers Çizelge?",
     metin: [
-      "Das Programm ist noch nicht veröffentlicht. Es läuft am Computer: unter Windows installiert oder in einem Browser wie Chrome oder Edge. Es öffnet sich auch im Browser des Smartphones, ist aber nicht für kleine Bildschirme gemacht.",
+      "Das Programm ist noch nicht veröffentlicht. Es läuft am Computer: unter Windows installiert oder in einem Browser wie Chrome oder Edge. Es öffnet sich auch im Browser des Smartphones, ist aber für den Computerbildschirm gemacht.",
       denemeSozu,
     ],
   },

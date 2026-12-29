@@ -3,7 +3,6 @@ import type { Bolum } from "../../tr/cizelge/ozellik-tip";
 
 /** Kuralın sayısı nereden gelir (tablonun son sütunu). */
 const OGRETMENE = "Whole school; can differ per teacher";
-const TEK_SAYI = "One number for all";
 
 export const dizmeBolumleri: readonly Bolum[] = [
   {
@@ -154,8 +153,12 @@ export const dizmeBolumleri: readonly Bolum[] = [
           "Yes",
           "Whole school; can differ per lesson",
         ],
-        ["Most idle periods between a teacher’s lessons", "No", TEK_SAYI],
-        ["Most idle periods between a class’s lessons", "No", TEK_SAYI],
+        [
+          "Most idle periods between a teacher’s lessons",
+          "No",
+          "Whole school; yes or no per teacher",
+        ],
+        ["Most idle periods between a class’s lessons", "No", "Whole school; yes or no per class"],
       ],
     },
     ayrintilar: [

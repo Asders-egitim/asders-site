@@ -1,6 +1,6 @@
 // Yardım: "ASDers Çizelge kurumuma uyar mı?" soruları.
 import { lisans } from "./lisans";
-import { okulKapsami, uygunDegil, yapmaz } from "./yapmaz";
+import { alanDisi, okulKapsami, siradaOlan, sozYok, uygunDegil } from "./yapmaz";
 import type { YardimBolumu } from "./yardim-tip";
 
 export const uyarMi: YardimBolumu = {
@@ -22,10 +22,17 @@ export const uyarMi: YardimBolumu = {
       kimlik: "neyi-yapmaz",
       soru: "ASDers Çizelge neyi yapmaz?",
       yanit: [
-        "Sınıfı bölme, seçmeli ders ve ortak çalışma yoktur; biri gerekiyorsa uygun değildir. Ayrıca:",
+        "Bugün bunlar yoktur. Sınıfı bölme, seçmeli ders ya da ortak çalışma gerekiyorsa Çizelge size uygun değildir.",
       ],
-      sirasiz: true,
-      maddeler: yapmaz,
+      obekler: [
+        {
+          baslik: "Sırada olanlar",
+          maddeler: siradaOlan,
+          baglanti: { ad: "Sırada ne var?", yol: "cizelge/#sirada" },
+        },
+        { baslik: "Alanımız dışında olanlar", maddeler: alanDisi },
+      ],
+      son: sozYok,
     },
     {
       kimlik: "karma",
@@ -47,7 +54,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "buyuk-okul",
       soru: "Büyük bir okulum var, ASDers Çizelge yeter mi?",
       yanit: [
-        "Seçmeli ders ve sınıfı bölme gerekiyorsa hayır, size uygun değildir. Gerekmiyorsa kendi listenizle deneyin; en büyük denememiz 40 öğretmen ve 24 sınıftı.",
+        "Seçmeli ders ve sınıfı bölme gerekiyorsa hayır, size uygun değildir. Gerekmiyorsa kendi listenizle deneyin; 5 ile 50 sınıf arasında 120 örnek okuldan 108’i eksiksiz dizildi.",
       ],
     },
     {
@@ -132,7 +139,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "kac-ogretmen",
       soru: "Kaç öğretmene kadar kullanılır?",
       yanit: [
-        "Çizelge’de konmuş bir sınır yok. En büyük denememizde (Çizelge 5.0, örnek bir kurumun bilgileriyle) 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi dizildi. Daha büyüğünü ölçmedik, kurumunuz büyükse önce kendi listenizle deneyin.",
+        "Çizelge’de konmuş bir sınır yok. Örnek bir kurumda (Çizelge 5.0) 40 öğretmen, 24 sınıf ve 864 ders saati vardı; hepsi dizildi. Sonra 5 ile 50 sınıf arasında 120 örnek okul denedik; 108’i eksiksiz dizildi. Kurumunuz büyükse önce kendi listenizle deneyin.",
       ],
     },
   ],

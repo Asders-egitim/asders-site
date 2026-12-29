@@ -94,7 +94,7 @@ export const veriVeYedek: YardimBolumu = {
       kimlik: "guncelleme",
       soru: "Will a new version delete my timetable?",
       yanit: [
-        "An update does not change where your timetables are kept. Still, save them to a file first. A file saved with the new version does not open in the old one; update all your computers together.",
+        "An update does not change where your timetables are kept. Still, save them to a file first. A file saved with the new version may not open in an older one; update all your computers together.",
       ],
       baglanti: { ad: "Getting a new version", yol: "cizelge/indir/#guncelleme" },
       ek: { ad: "What changed in the last version?", yol: "cizelge/yenilikler/" },

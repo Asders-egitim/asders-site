@@ -50,7 +50,7 @@ export const kurulumVeTarayici: YardimBolumu = {
       kimlik: "telefon",
       soru: "Telefonda çalışır mı?",
       yanit: [
-        "Telefonun tarayıcısında açılır, ama küçük ekran için tasarlanmadı; ayrı bir telefon uygulaması yoktur. Programı bilgisayarda hazırlarsınız. Öğretmenler kendi programlarını telefonda PDF olarak açar.",
+        "Telefonun tarayıcısında açılır, ama bilgisayar ekranı için yapıldı; gerçek bir telefonda denemedik. Ayrı bir telefon uygulaması yoktur. Programı bilgisayarda hazırlarsınız. Öğretmenler kendi programlarını telefonda PDF olarak açar.",
       ],
     },
     {

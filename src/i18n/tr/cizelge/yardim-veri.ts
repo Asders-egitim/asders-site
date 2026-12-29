@@ -91,7 +91,7 @@ export const veriVeYedek: YardimBolumu = {
       kimlik: "guncelleme",
       soru: "Yeni sürüme geçerken programım silinir mi?",
       yanit: [
-        "Güncelleme, programlarınızın durduğu yeri değiştirmez. Yine de önce dosyaya kaydedin. Yeni sürümde kaydettiğiniz dosya, eski sürümde açılmaz; bütün bilgisayarlarınızı birlikte güncelleyin.",
+        "Güncelleme, programlarınızın durduğu yeri değiştirmez. Yine de önce dosyaya kaydedin. Yeni sürümde kaydettiğiniz dosya, eski sürümde açılmayabilir; bütün bilgisayarlarınızı birlikte güncelleyin.",
       ],
       baglanti: { ad: "Yeni sürüm nasıl gelir?", yol: "cizelge/indir/#guncelleme" },
       ek: { ad: "Son sürümde ne değişti?", yol: "cizelge/yenilikler/" },

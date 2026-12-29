@@ -1,7 +1,7 @@
 // Sözcük bütçesi (ADR 0019), ASDers ana sayfasında, çerçevelerin ve çizimlerin dışında, üç dilde: açılışta kaydırmadan
 // görünen en çok 45; sayfa üst ve alt bilgiyle en çok 230 sözcük.
 // Çizelge sayfasının bütçesi ADR 0020'de, öbür ürün sayfalarınınki ADR 0015'tedir; kapalı kutunun içi görünen sayılmaz.
-// "Sırada ne var?" bölümünün kendi bütçesi vardır (ADR 0024): sayfanın eski bütçesi o bölüm sayılmadan ölçülür.
+// "Sırada ne var?" bölümünün kendi bütçesi vardır (ADR 0026): sayfanın eski bütçesi o bölüm sayılmadan ölçülür.
 import { expect, type Page, test } from "@playwright/test";
 import { adres } from "../../src/lib/adres";
 
@@ -70,9 +70,9 @@ for (const [width, dil] of [1366, 390].flatMap((w) => DILLER.map((d) => [w, d] a
   });
 }
 
-/** "Sırada ne var?" bölümü (ADR 0024): dört madde, en çok 70 sözcük; ölçüden önce konan sınırlar. */
+/** "Sırada ne var?" bölümü (ADR 0026): beş madde ve üç söz, en çok 150 sözcük; ölçüden önce konan sınırlar. */
 const SIRADA = "main > section.sirada";
-const SIRADA_BUTCE = { sozcuk: 70, boy: { 1366: 480, 390: 780 } } as const;
+const SIRADA_BUTCE = { sozcuk: 150, boy: { 1366: 640, 390: 1300 } } as const;
 
 /** Sayfada o bölüm varsa sözcüğü ve boyu, yoksa sıfır. */
 async function siradaPayi(page: Page): Promise<{ sozcuk: number; boy: number }> {

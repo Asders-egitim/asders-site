@@ -1,6 +1,5 @@
 // Yapısal veri (schema.org): Yardım'da FAQPage, rehber yazısında Article. Uydurma alan yazılmaz.
-import { maddeMetni } from "../../../i18n/tr/cizelge/madde";
-import type { YardimSorusu } from "../../../i18n/tr/cizelge/yardim-tip";
+import { type YardimSorusu, yanitMetni } from "../../../i18n/tr/cizelge/yardim-tip";
 
 export function sssSemasi(sorular: readonly YardimSorusu[]): Record<string, unknown> {
   return {
@@ -11,7 +10,7 @@ export function sssSemasi(sorular: readonly YardimSorusu[]): Record<string, unkn
       name: s.soru,
       acceptedAnswer: {
         "@type": "Answer",
-        text: [...s.yanit, ...(s.maddeler ?? []).map(maddeMetni), s.son ?? ""].join(" ").trim(),
+        text: yanitMetni(s),
       },
     })),
   };

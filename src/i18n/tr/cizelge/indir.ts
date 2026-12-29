@@ -150,7 +150,7 @@ export const indir = {
     tekDosya: "“ASDers-Cizelge.html” dosyasını kullanıyorsanız yenisini bu sayfadan indirirsiniz.",
     tekDosyaBekliyor: "“ASDers-Cizelge.html” dosyasının yeni sürümü de bu sayfada yayımlanacak.",
     uyari:
-      "Önce programınızı dosyaya kaydedin. Yeni sürümde kaydettiğiniz dosya, eski sürümde açılmaz; bütün bilgisayarlarınızı birlikte güncelleyin.",
+      "Önce programınızı dosyaya kaydedin. Yeni sürümde kaydettiğiniz dosya, eski sürümde açılmayabilir; bütün bilgisayarlarınızı birlikte güncelleyin.",
     degisen: "Son sürümde ne değişti?",
   },
   bt: {
