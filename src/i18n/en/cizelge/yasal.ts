@@ -10,9 +10,9 @@ const ortak = sayfalar.gizlilik;
 export const gizlilik: UrunSozleri["gizlilik"] = {
   seoBaslik: ortak.seoBaslik,
   seoAciklama:
-    "Your timetable does not reach us, and this site sets no cookies. What reaches us by form and email, and why ASDers Çizelge connects to the network.",
+    "We cannot read your timetable, and this site sets no cookies. What reaches us by form and email, and why ASDers Çizelge connects to the network.",
   baslik: ortak.baslik,
-  ozet: `Your timetable never reaches us. We do not count your visits to this site and we do not put any cookies (small data files) on your computer. ${gorunumSecimi}`,
+  ozet: `Your timetable stays on your own computer; if you set up cloud backup it reaches us encrypted and we cannot read it. We do not count your visits to this site and we do not put any cookies (small data files) on your computer. ${gorunumSecimi}`,
   bolumler: [
     {
       baslik: "If you send a form",
@@ -27,7 +27,7 @@ export const gizlilik: UrunSozleri["gizlilik"] = {
     {
       baslik: "If you send an email or feedback",
       metin:
-        "If you email us, we receive your address, what you write and any files you attach. Feedback from inside Çizelge is also an email or a file that you send yourself. Your timetable file and teachers’ names are not added to it; error logs may be.",
+        "If you email us, we receive your address, what you write and any files you attach. If you send a note from inside Çizelge, the note and any contact details you leave reach our server. Your timetable file and teachers’ names are not added to it; error logs may be.",
     },
     mesajNereye,
     {
@@ -39,11 +39,13 @@ export const gizlilik: UrunSozleri["gizlilik"] = {
     {
       baslik: "ASDers Çizelge",
       metin:
-        "Your timetable, the names of teachers and classes, and phone numbers stay on your own computer. We cannot see them. There are no accounts.",
+        "Your timetable, the names of teachers and classes, and phone numbers stay on your own computer. We cannot see them. An account, cloud backup and phone links for teachers are optional; unless you set them up, your timetable does not reach us.",
       maddeler: [
         "The backup file also holds teachers’ names and phone numbers. Keep this in mind when you email or share it.",
-        `Çizelge does not send your timetable to us. The version that opens in a browser (${new URL(cizelge.uygulama).host}) uses the network for only two things: opening its own page and checking for a new version.`,
-        `Çizelge installed on a computer${surumeGore("", ` (from version ${siradakiSurum})`)} uses the network only for updates. This happens when you press “Check for updates” and download the new version. If Microsoft WebView2 is missing on Windows, the installer downloads it from Microsoft.`,
+        "If you set up cloud backup, your timetables are encrypted on your computer and sent to our server in the European Union. Only your password or your recovery sheet opens them. For the account we also keep your email address; the sign-in code is sent by a company called Brevo.",
+        "If you give a teacher a phone link, that teacher’s week is sent encrypted too. Anyone who opens the link can see that week; you can close it at any time.",
+        `Without these, the version that opens in a browser (${new URL(cizelge.uygulama).host}) uses the network for three things: opening its page, checking for a new version and delivering a note you send.`,
+        `Çizelge installed on a computer${surumeGore("", ` (from version ${siradakiSurum})`)} otherwise uses the network only for updates. This happens when you press “Check for updates” and download the new version. If Microsoft WebView2 is missing on Windows, the installer downloads it from Microsoft.`,
       ],
     },
     kime,

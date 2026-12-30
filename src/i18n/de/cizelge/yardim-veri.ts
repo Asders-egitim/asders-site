@@ -9,7 +9,7 @@ export const veriVeYedek: YardimBolumu = {
       kimlik: "verim-nerede",
       soru: "Wo liegen meine Daten?",
       yanit: [
-        "Auf Ihrem eigenen Computer. Stundenplan, Namen und Telefonnummern der Lehrkräfte erreichen uns nicht. Nutzen Sie den Browser, liegen sie darin; ist Çizelge installiert, auf diesem Computer. Löschen Sie die Websitedaten, ist auch der Stundenplan weg; sichern Sie ihn.",
+        "Auf Ihrem eigenen Computer. Stundenplan, Namen und Telefonnummern der Lehrkräfte erreichen uns nur mit eingerichteter Cloud-Sicherung, verschlüsselt und für uns unlesbar. Nutzen Sie den Browser, liegen sie darin; ist Çizelge installiert, auf diesem Computer. Löschen Sie die Websitedaten, ist auch der Stundenplan weg; sichern Sie ihn.",
         "Ein Passwort hat Çizelge nicht; wer Ihren Computer benutzt, kann den Stundenplan sehen.",
       ],
       baglanti: { ad: "Wo liegen Stundenplan und Sicherung?", yol: "cizelge/indir/#yedek" },
