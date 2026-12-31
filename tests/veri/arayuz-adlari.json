@@ -170,6 +170,8 @@
     "Yer değiştir": ["Swap", "Tauschen"],
     "Yerine sabitle": ["Pin in place", "Hier anheften"],
     "Yüksek karşıtlık": ["High contrast", "Hoher Kontrast"],
-    "Zil ve günler": ["Bell and days", "Klingel und Tage"]
+    "Zil ve günler": ["Bell and days", "Klingel und Tage"],
+    "Program yapabilir": ["Can make timetables", "Kann Pläne erstellen"],
+    "Yalnız görür": ["Can only look", "Nur ansehen"]
   }
 }

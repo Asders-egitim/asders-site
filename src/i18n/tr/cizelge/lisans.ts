@@ -66,13 +66,13 @@ export const lisans = {
   subeler: {
     baslik: "Birden çok şubeniz mi var?",
     metin:
-      "Çizelge şubeleri ortak bir ekranda toplamaz. Her şube kendi programını kendi bilgisayarında tutar. Merkezden rapor ve yetki yoktur.",
+      "Bulut yedeğini kurarsanız her şubenin programı ayrı durur, kurumun sahibi hepsini görür. Başkasına yetki verirsiniz: “Program yapabilir” ya da “Yalnız görür”.",
     ogretmen:
-      "İki şubede ders veren öğretmenin çakışması da kendiliğinden görülmez. Her şubenin programında, o öğretmenin öbür şubedeki saatlerini kapatırsınız.",
+      "İki şubede ders veren öğretmenin öbür şubedeki saatleri programda görünür; çakışınca Çizelge uyarır. Dizerken bu saatlerden kaçınır ama her zaman başaramaz.",
     dosya:
-      "Her şube, ders programını merkeze dosya olarak gönderebilir. Merkezde “Dosyadan aç…” dosyayı ayrı bir program olarak ekler, öbürlerinin üstüne yazmaz. Bütün şubeler ASDers Çizelge’nin aynı sürümünü kullanmalıdır.",
+      "Bulut kullanmıyorsanız her şube programını merkeze dosya olarak gönderebilir. Merkezde “Dosyadan aç…” dosyayı ayrı bir program olarak ekler, öbürlerinin üstüne yazmaz. Bütün şubeler ASDers Çizelge’nin aynı sürümünü kullanmalıdır.",
     sonuc:
-      "Her şube kendi programını yapacaksa Çizelge size uyar. Merkezden yönetim arıyorsanız size uygun değildir.",
+      "Şubelerinizi merkezden görmek istiyorsanız Çizelge size uyar. Bulut yedeği gerekir; bulutsuz her şube yalnız kendi programını görür.",
   },
   birakirsa: {
     baslik: "ASDers işi bırakırsa ne olur?",

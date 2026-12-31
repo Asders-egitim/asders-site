@@ -66,13 +66,13 @@ export const lisans: UrunSozleri["lisans"] = {
   subeler: {
     baslik: "Mehrere Standorte?",
     metin:
-      "Çizelge führt Standorte nicht auf einem gemeinsamen Bildschirm zusammen. Jeder Standort hat seinen Stundenplan auf dem eigenen Computer. Zentrale Berichte und Rechte gibt es nicht.",
+      "Mit der Cloud-Sicherung hat jeder Standort eigene Stundenpläne, und die Leitung sieht alle. Anderen geben Sie Rechte: Pläne erstellen oder nur ansehen.",
     ogretmen:
-      "Unterrichtet eine Lehrkraft an zwei Standorten, erkennt Çizelge Überschneidungen nicht von selbst. Sie sperren im Stundenplan jedes Standorts die Stunden, die sie am anderen verbringt.",
+      "Unterrichtet eine Lehrkraft an zwei Standorten, erscheinen ihre Stunden am anderen Standort im Plan, und Çizelge warnt bei Überschneidungen. Beim Verteilen meidet es diese Stunden, aber nicht immer gelingt das.",
     dosya:
-      "Jeder Standort kann seinen Stundenplan als Datei an die Zentrale senden. Dort fügt „Aus Datei öffnen…“ ihn als eigenen Stundenplan hinzu und überschreibt die anderen nicht. Alle Standorte müssen dieselbe Version von ASDers Çizelge nutzen.",
+      "Ohne Cloud kann jeder Standort seinen Stundenplan als Datei an die Zentrale senden. Dort fügt „Aus Datei öffnen…“ ihn als eigenen Stundenplan hinzu und überschreibt die anderen nicht. Alle Standorte müssen dieselbe Version von ASDers Çizelge nutzen.",
     sonuc:
-      "Macht jeder Standort seinen eigenen Stundenplan, passt Çizelge zu Ihnen. Möchten Sie alles zentral verwalten, passt es nicht.",
+      "Möchten Sie Ihre Standorte zentral sehen, passt Çizelge zu Ihnen. Dafür brauchen Sie die Cloud-Sicherung; ohne sie sieht jeder Standort nur den eigenen Plan.",
   },
   birakirsa: {
     baslik: "Was, wenn ASDers aufhört?",

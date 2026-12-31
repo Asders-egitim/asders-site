@@ -4,13 +4,31 @@ import type { UrunSozleri } from "../../tr/cizelge";
 export const yenilikler: UrunSozleri["yenilikler"] = {
   seoBaslik: "What’s new",
   seoAciklama:
-    "What changed in versions 7.6, 7.1, 7.0, 6.0 and 5.0 of ASDers Çizelge: lists from Excel, step-by-step setup, the Today tab, My timetables and printing.",
+    "What changed in versions 7.8, 7.6, 7.1, 7.0, 6.0 and 5.0 of ASDers Çizelge: lists from Excel, step-by-step setup, the Today tab, My timetables and printing.",
   baslik: "What’s new",
   giris: "The changes in each version of ASDers Çizelge that affect your work.",
   surum: "Version",
   bekliyor: "not released yet",
   bekleyenNot: "The installation files are not available yet; for now, Çizelge runs in a browser.",
   surumler: [
+    {
+      surum: "7.8",
+      maddeler: [
+        "The hours teachers and classes are available stay fixed. Çizelge never opens them by itself; it asks only when nothing else is left.",
+        "You can add a lesson without choosing a teacher. Çizelge picks one of that subject who is available; the teachers you chose do not change.",
+        "You change how a lesson is split right in its row, by pressing its split, such as 2+2. New lessons come already split.",
+        "If the lessons do not fit into the open periods, Çizelge says so before it builds the timetable.",
+        "When a timetable cannot be built, you get at most three short suggestions.",
+        "Rules for the whole school and rules for one person are shown apart. Text is larger and simpler.",
+        "New: a table of who is free each period, a hallway screen, comparing two timetables, and import from an aSc file.",
+        "If quick placement leaves lessons out, the search goes on in the background. The week it finds is put in by itself; you can stop it at any time.",
+        "You give others access: “Can make timetables” or “Can only look”. They sign in with e-mail and a code, and you approve.",
+        "Branches: each branch keeps its own timetables, and the owner sees them all.",
+        "For a teacher who works at two branches, the periods at the other branch show in the timetable, and Çizelge warns you of clashes.",
+        "Branches and access need the cloud backup.",
+        "Files saved with this version do not open in older versions.",
+      ],
+    },
     {
       surum: "7.6",
       maddeler: [

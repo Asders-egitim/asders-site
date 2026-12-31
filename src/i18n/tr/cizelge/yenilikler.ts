@@ -2,7 +2,7 @@
 export const yenilikler = {
   seoBaslik: "Yenilikler",
   seoAciklama:
-    "ASDers Çizelge’nin 7.6, 7.1, 7.0, 6.0 ve 5.0 sürümlerinde neler değişti: Excel’den liste alma, adım adım kurulum, Bugün sekmesi, Programlarım, yazdırma.",
+    "ASDers Çizelge’nin 7.8, 7.6, 7.1, 7.0, 6.0 ve 5.0 sürümlerinde neler değişti: Excel’den liste alma, adım adım kurulum, Bugün sekmesi, Programlarım, yazdırma.",
   baslik: "Yenilikler",
   giris: "ASDers Çizelge’nin her sürümünde işinize dokunan değişiklikler.",
   surum: "Sürüm",
@@ -10,6 +10,24 @@ export const yenilikler = {
   /** Kurulum dosyaları yayımlanmadan başın altında; sürüm numarası yalnız listenin başlığındadır. */
   bekleyenNot: "Kurulum dosyaları henüz yayında değil; bugün Çizelge tarayıcıda kullanılır.",
   surumler: [
+    {
+      surum: "7.8",
+      maddeler: [
+        "Öğretmenin ve sınıfın müsaitliği sabittir. Çizelge onları kendisi açmaz, ancak başka yol kalmayınca sorar.",
+        "Ders eklerken öğretmen seçmeyebilirsiniz. Program aynı branştan, müsaitliği uyan birini seçer; sizin verdiğiniz öğretmenler değişmez.",
+        "Dersin bloklarını ders satırında, “2+2” yazısına basıp değiştirirsiniz. Yeni ders hazır bloklarla gelir.",
+        "Ders saati açık saatlere sığmıyorsa Çizelge bunu dizmeden önce söyler.",
+        "Program dizilemeyince en çok üç kısa öneri çıkar.",
+        "Kurallarda bütün okul için olan ile kişiye özel olan ayrı görünür. Yazılar daha büyük ve sade.",
+        "Her saatte kim boş tablosu, koridor ekranı, iki programı karşılaştırma ve aSc dosyasından alma eklendi.",
+        "Hızlı dizmede açıkta ders kalırsa arama arkada sürer. Hafta bulununca kendiliğinden gelir; istediğiniz an durdurursunuz.",
+        "Başkasına yetki verirsiniz: “Program yapabilir” ya da “Yalnız görür”. E-postası ve kodla girer, siz onaylarsınız.",
+        "Şubeler: her şubenin programı ayrı durur, kurumun sahibi hepsini görür.",
+        "İki şubede dersi olan öğretmenin öbür şubedeki saatleri programda görünür; çakışınca Çizelge uyarır.",
+        "Şube ve yetki için bulut yedeği gerekir.",
+        "Bu sürümle kaydettiğiniz dosya eski sürümlerde açılmaz.",
+      ],
+    },
     {
       surum: "7.6",
       maddeler: [

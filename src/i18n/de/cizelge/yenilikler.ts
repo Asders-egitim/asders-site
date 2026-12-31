@@ -4,7 +4,7 @@ import type { UrunSozleri } from "../../tr/cizelge";
 export const yenilikler: UrunSozleri["yenilikler"] = {
   seoBaslik: "Neuigkeiten",
   seoAciklama:
-    "Was sich in den Versionen 7.6, 7.1, 7.0, 6.0 und 5.0 von ASDers Çizelge geändert hat: Listen aus Excel, Einrichtung, „Heute“, „Meine Stundenpläne“ und Drucken.",
+    "Was sich in ASDers Çizelge 7.8, 7.6, 7.1, 7.0, 6.0 und 5.0 geändert hat: Listen aus Excel, Einrichtung, „Heute“, „Meine Stundenpläne“ und Drucken.",
   baslik: "Neuigkeiten",
   giris: "Was sich in jeder Version von ASDers Çizelge für Ihre Arbeit ändert.",
   surum: "Version",
@@ -12,6 +12,24 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
   bekleyenNot:
     "Die Installationsdateien sind noch nicht verfügbar; derzeit läuft Çizelge im Browser.",
   surumler: [
+    {
+      surum: "7.8",
+      maddeler: [
+        "Die Verfügbarkeit von Lehrkräften und Klassen bleibt fest. Çizelge ändert sie nie von selbst und fragt erst, wenn nichts anderes hilft.",
+        "Sie können Unterricht ohne Lehrkraft eintragen. Çizelge wählt jemanden mit passendem Fach und freien Stunden; Ihre Auswahl bleibt unverändert.",
+        "Die Aufteilung ändern Sie direkt in der Zeile mit einem Klick, etwa auf 2+2. Neuer Unterricht ist schon aufgeteilt.",
+        "Passt der Unterricht nicht in die offenen Stunden, sagt Çizelge das vor dem Verteilen.",
+        "Lässt sich ein Plan nicht erstellen, erscheinen höchstens drei kurze Vorschläge.",
+        "Regeln für die ganze Schule und für einzelne Personen stehen getrennt. Die Schrift ist größer und schlichter.",
+        "Neu: wer in welcher Stunde frei ist, eine Anzeige für den Flur, der Vergleich zweier Pläne und der Import aus aSc-Dateien.",
+        "Bleiben beim schnellen Verteilen Stunden übrig, läuft die Suche im Hintergrund weiter. Die gefundene Woche wird von selbst übernommen; Sie können jederzeit stoppen.",
+        "Sie geben anderen Rechte: Pläne erstellen oder nur ansehen. Die Anmeldung läuft per E-Mail und Code, Sie bestätigen.",
+        "Standorte: Jeder hat eigene Stundenpläne, und die Leitung sieht alle.",
+        "Arbeitet eine Lehrkraft an zwei Standorten, erscheinen ihre Stunden am anderen im Plan, und Çizelge warnt bei Überschneidungen.",
+        "Für Standorte und Rechte brauchen Sie die Cloud-Sicherung.",
+        "Mit dieser Version gespeicherte Dateien öffnen sich in älteren Versionen nicht.",
+      ],
+    },
     {
       surum: "7.6",
       maddeler: [

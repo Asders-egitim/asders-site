@@ -66,13 +66,13 @@ export const lisans: UrunSozleri["lisans"] = {
   subeler: {
     baslik: "More than one branch?",
     metin:
-      "Çizelge does not bring branches together on a shared screen. Each branch keeps its own timetable on its own computer. There are no head-office reports or permissions.",
+      "With the cloud backup, each branch keeps its own timetables and the owner sees them all. You can give others access: “Can make timetables” or “Can only look”.",
     ogretmen:
-      "Nor does it detect clashes for a teacher who works at two branches. In each branch’s timetable, you close the periods the teacher spends at the other branch.",
+      "For a teacher who works at two branches, the periods at the other branch show in the timetable, and Çizelge warns you of clashes. It avoids those periods when placing lessons, but cannot always.",
     dosya:
-      "Each branch can send its timetable to head office as a file. There, “Open from file…” adds it as a separate timetable and does not overwrite the others. All branches must use the same version of ASDers Çizelge.",
+      "Without the cloud, each branch can send its timetable to head office as a file. There, “Open from file…” adds it as a separate timetable and does not overwrite the others. All branches must use the same version of ASDers Çizelge.",
     sonuc:
-      "If each branch makes its own timetable, Çizelge is right for you. If you want to manage them all from one place, it is not.",
+      "If you want to see your branches from one place, Çizelge is right for you. It needs the cloud backup; without it, each branch sees only its own timetable.",
   },
   birakirsa: {
     baslik: "What if ASDers stops?",

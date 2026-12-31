@@ -47,8 +47,8 @@ export const uyarMi: YardimBolumu = {
       kimlik: "iki-sube",
       soru: "Wir haben zwei Standorte. Passt es?",
       yanit: [
-        "Ja, wenn jeder Standort seinen Stundenplan am eigenen Computer macht. Nein, wenn Sie alles zentral verwalten möchten: Gemeinsamer Bildschirm, Berichte und Rechte fehlen.",
-        "Überschneidungen einer Lehrkraft, die an beiden arbeitet, erkennt es nicht; diese Stunden sperren Sie in jedem Stundenplan selbst.",
+        "Ja. Mit der Cloud-Sicherung hat jeder Standort eigene Stundenpläne, und die Leitung sieht alle. Wer ändern und wer nur ansehen darf, wählen Sie.",
+        "Arbeitet eine Lehrkraft an beiden, erscheinen ihre Stunden am anderen Standort im Plan, und Sie werden bei Überschneidungen gewarnt.",
       ],
       baglanti: { ad: "Mehrere Standorte?", yol: "cizelge/lisans/#subeler" },
       ara: "zwei standorte filialen zweigstelle",

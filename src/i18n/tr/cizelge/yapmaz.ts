@@ -12,13 +12,13 @@ export const uygunDegil: readonly Madde[] = [
   ],
   [
     "Ortak çalışma",
-    "iki kişi aynı programı aynı anda değiştiremez. Şubeler tek ekranda toplanmaz.",
+    "iki kişi aynı programı birlikte düzenleyemez. İkisi birden değiştirirse Çizelge hangisinin kalacağını sorar.",
   ],
 ];
 
 /** Bugün yok, sırada (ADR 0026): ana.ts `sirada` ile ve uygulamanın iş sırasıyla birlikte değişir. */
 export const siradaOlan: readonly Madde[] = [
-  "Şubeleri tek ekranda görme ve yetkiler",
+  "Öğretmenin haftası telefon takviminde",
   "Öğretmene telefon uygulaması ve toplu e-posta",
   "Sınıfı bölme, seçmeli ve birleşik ders, sınıfa göre ders süresi",
   "Çarşaf için PDF düğmesi ve istenmeyen saat işareti",

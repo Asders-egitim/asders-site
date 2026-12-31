@@ -113,10 +113,10 @@ export const ana: UrunSozleri["ana"] = {
     metin: "None of this exists yet. We will build it in this order, without dates.",
     simdi: {
       ad: "Now",
-      baslik: "Branches and roles",
+      baslik: "Everyday helpers",
       rozet: "In progress",
       metin:
-        "Head office will see every branch’s timetable. You will choose who can edit and who can only look.",
+        "Very tight schools will be laid out faster. Teachers will see their week in their phone calendar.",
     },
     sonra: {
       ad: "Later",
