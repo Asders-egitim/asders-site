@@ -141,9 +141,9 @@ export const ana = {
     degismez: {
       baslik: "Bunlar değişmeyecek",
       liste: [
-        "Çizelge internetsiz çalışmaya devam edecek.",
-        "Bulut yalnız isteyen için olacak.",
-        "Yedek cihazınızda şifrelenecek; içindeki öğretmen adlarını biz göremeyeceğiz.",
+        "Çizelge internetsiz de çalışır.",
+        "Bulut yalnız isteyen içindir.",
+        "Yedek cihazınızda şifrelenir; içindeki öğretmen adlarını biz göremeyiz.",
       ],
     },
   },

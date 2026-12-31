@@ -215,7 +215,7 @@
   }
 
   .sirada__yol {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     margin-block-start: 1.25rem;
   }
 
@@ -224,7 +224,10 @@
   }
 
   .sirada__sonra ol {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* Madde sayısı değişince satır boş kalmaz: her maddeye eşit sütun. */
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
   }
 
   .sirada ol > li {
@@ -263,7 +266,7 @@
   /* Başlığı "Şimdi"nin, sözleri "Sonra"nın altına hizalanır. */
   .sirada__daha {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 1.5rem;
     margin: 0.75rem 0 0;
     padding: 0;
@@ -275,7 +278,7 @@
 
   .sirada__degismez {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 1.5rem;
   }
 

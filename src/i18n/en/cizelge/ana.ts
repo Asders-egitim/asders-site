@@ -138,9 +138,9 @@ export const ana: UrunSozleri["ana"] = {
     degismez: {
       baslik: "What will not change",
       liste: [
-        "Çizelge will keep working offline.",
-        "The cloud will be optional.",
-        "The backup will be encrypted on your device; we will not see the teachers’ names in it.",
+        "Çizelge works offline.",
+        "The cloud is optional.",
+        "The backup is encrypted on your device; we cannot see the teachers’ names in it.",
       ],
     },
   },

@@ -143,9 +143,9 @@ export const ana: UrunSozleri["ana"] = {
     degismez: {
       baslik: "Das bleibt so",
       liste: [
-        "Çizelge wird weiter ohne Internet laufen.",
-        "Die Cloud wird freiwillig sein.",
-        "Die Sicherung wird auf Ihrem Gerät verschlüsselt; die Namen der Lehrkräfte darin werden wir nicht sehen.",
+        "Çizelge läuft auch ohne Internet.",
+        "Die Cloud ist freiwillig.",
+        "Die Sicherung wird auf Ihrem Gerät verschlüsselt; die Namen der Lehrkräfte darin sehen wir nicht.",
       ],
     },
   },
