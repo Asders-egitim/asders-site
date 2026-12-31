@@ -21,26 +21,28 @@ const formBolumu = {
 const programBolumu = {
   baslik: "ASDers Çizelge",
   metin:
-    "Ihr Stundenplan, die Namen von Lehrkräften und Klassen und die Telefonnummern liegen auf Ihrem eigenen Computer. Wir können sie nicht sehen. Konten gibt es nicht.",
+    "Ihr Stundenplan, die Namen von Lehrkräften und Klassen und die Telefonnummern liegen auf Ihrem eigenen Computer. Wir können sie nicht sehen. Konto, Cloud-Sicherung und Handy-Links für Lehrkräfte sind freiwillig; ohne sie erreicht uns Ihr Stundenplan nicht.",
   maddeler: [
     "In der Sicherung stehen auch Namen und Telefonnummern der Lehrkräfte. Denken Sie daran, wenn Sie die Datei per E-Mail senden oder teilen.",
-    `Çizelge sendet Ihren Stundenplan nicht an uns. Die Browserversion (${new URL(cizelge.uygulama).host}) nutzt das Netz nur für zwei Dinge: um die eigene Seite zu öffnen und nach neuen Versionen zu sehen.`,
-    `Das installierte Çizelge${surumeGore("", ` (ab Version ${siradakiSurum})`)} nutzt das Netz nur für Aktualisierungen: wenn Sie auf „Nach Aktualisierungen suchen“ klicken und die neue Version herunterladen. Fehlt unter Windows Microsoft WebView2, lädt die Installation es von Microsoft.`,
+    "Richten Sie die Cloud-Sicherung ein, werden Ihre Stundenpläne auf Ihrem Computer verschlüsselt und an unseren Server in der Europäischen Union gesendet. Nur Ihr Passwort oder Ihr Wiederherstellungsblatt öffnet sie. Für das Konto speichern wir auch Ihre E-Mail-Adresse; den Anmeldecode verschickt die Firma Brevo.",
+    "Geben Sie einer Lehrkraft einen Handy-Link, wird auch deren Woche verschlüsselt gesendet. Wer den Link öffnet, sieht diese Woche; Sie können ihn jederzeit schließen.",
+    `Ohne diese Funktionen nutzt die Browserversion (${new URL(cizelge.uygulama).host}) das Netz nur, um die eigene Seite zu öffnen, nach neuen Versionen zu sehen und Ihre Notiz zuzustellen.`,
+    `Das installierte Çizelge${surumeGore("", ` (ab Version ${siradakiSurum})`)} nutzt das Netz sonst nur für Aktualisierungen: wenn Sie auf „Nach Aktualisierungen suchen“ klicken und die neue Version herunterladen. Fehlt unter Windows Microsoft WebView2, lädt die Installation es von Microsoft.`,
   ],
 };
 
 export const gizlilik: UrunSozleri["gizlilik"] = {
   seoBaslik: ortak.seoBaslik,
   seoAciklama:
-    "Ihr Stundenplan erreicht uns nicht; diese Website setzt keine Cookies. Was per Formular und E-Mail ankommt und wofür ASDers Çizelge das Netz nutzt.",
+    "Ihren Stundenplan können wir nicht lesen; diese Website setzt keine Cookies. Was per Formular und E-Mail ankommt und wofür ASDers Çizelge das Netz nutzt.",
   baslik: ortak.baslik,
-  ozet: `Ihr Stundenplan erreicht uns nie. Wir zählen Ihre Besuche auf dieser Website nicht und legen keine Cookies (kleine Dateien) auf Ihrem Computer ab. ${gorunumSecimi}`,
+  ozet: `Ihr Stundenplan liegt auf Ihrem eigenen Computer; richten Sie die Cloud-Sicherung ein, kommt er verschlüsselt zu uns und wir können ihn nicht lesen. Wir zählen Ihre Besuche auf dieser Website nicht und legen keine Cookies (kleine Dateien) auf Ihrem Computer ab. ${gorunumSecimi}`,
   bolumler: [
     formBolumu,
     {
       baslik: "Wenn Sie eine E-Mail oder Rückmeldung senden",
       metin:
-        "Bei einer E-Mail erreichen uns Ihre Adresse, Ihr Text und Ihre Anhänge. Auch die Rückmeldung in Çizelge ist eine E-Mail oder Datei, die Sie selbst senden. Ihr Stundenplan und die Namen der Lehrkräfte werden ihr nicht beigefügt, Fehlerprotokolle möglicherweise schon.",
+        "Bei einer E-Mail erreichen uns Ihre Adresse, Ihr Text und Ihre Anhänge. Senden Sie uns aus Çizelge eine Notiz, erreichen Ihr Text und angegebene Kontaktdaten unseren Server. Ihr Stundenplan und die Namen der Lehrkräfte werden ihr nicht beigefügt, Fehlerprotokolle möglicherweise schon.",
     },
     mesajNereye,
     {

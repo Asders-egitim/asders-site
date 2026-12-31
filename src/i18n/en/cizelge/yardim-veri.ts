@@ -9,7 +9,7 @@ export const veriVeYedek: YardimBolumu = {
       kimlik: "verim-nerede",
       soru: "Where is my data kept?",
       yanit: [
-        "On your own computer. Your timetable, teachers’ names and phone numbers do not reach us. In a browser, they are kept inside that browser; if installed, on that computer. If you clear the browser’s site data, your timetable is deleted too; make a backup.",
+        "On your own computer. Your data reaches us only if you set up cloud backup, encrypted so that we cannot read it. In a browser, it is kept inside that browser. If you clear the browser’s site data, your timetable is deleted too; make a backup.",
         "Çizelge has no password; anyone who uses your computer can see the timetable.",
       ],
       baglanti: { ad: "Where are my timetable and its backup?", yol: "cizelge/indir/#yedek" },
