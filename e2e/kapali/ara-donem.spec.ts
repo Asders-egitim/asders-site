@@ -199,7 +199,7 @@ test("Çizelge sayfası ürün yayımlanmadan açıktır: bölümler, indirme ye
   // Sırada ne var (ADR 0026): "Şimdi" tek iştir, "Sonra" sıralıdır; sürüm numarası yazmaz (aşağıdaki denetim).
   await expect(page.locator(".sirada h3")).toHaveText(["Şimdi", "Sonra", "Bunlar değişmeyecek"]);
   await expect(page.locator(".sirada h4")).toHaveText([
-    "Şubeler ve yetki",
+    "Her gün işe yarayanlar",
     "Öğretmene e-\u2060posta",
     "Büyük okullar",
   ]);
