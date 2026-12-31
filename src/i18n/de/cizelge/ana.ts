@@ -117,33 +117,17 @@ export const ana: UrunSozleri["ana"] = {
     metin: "Noch nicht da. Wir bauen es nacheinander, ohne Termine.",
     simdi: {
       ad: "Jetzt",
-      baslik: "Cloud-Sicherung",
+      baslik: "Standorte und Rechte",
       rozet: "In Arbeit",
       metin:
-        "Ihre Sicherung wird auch online liegen. Geht der Computer kaputt, holen Sie sie zurück.",
+        "Die Zentrale wird die Pläne aller Standorte sehen. Wer ändern und wer nur ansehen darf, wählen Sie.",
     },
     sonra: {
       ad: "Später",
       liste: [
         {
-          baslik: "Konto und Lizenz",
-          metin:
-            "Sie werden sich per E-Mail anmelden können; die Lizenz kommt von selbst. Das Konto zeigt Geräte und Sicherung.",
-        },
-        {
-          baslik: "Abgleich",
-          metin:
-            "Änderungen von daheim werden im Büro ankommen. Zugleich bearbeiten wird nicht gehen.",
-        },
-        {
-          baslik: "Handy der Lehrkraft",
-          metin:
-            "Lehrkräfte werden ihre Woche per Link sehen. E-Mails werden an alle auf einmal gehen.",
-        },
-        {
-          baslik: "Standorte und Rechte",
-          metin:
-            "Die Zentrale wird alle Standorte auf einem Bildschirm sehen. Wer was sieht, wählen Sie.",
+          baslik: "E-Mail an Lehrkräfte",
+          metin: "Der Wochenplan wird an alle auf einmal per E-Mail gehen.",
         },
         {
           baslik: "Große Schulen",
@@ -159,9 +143,9 @@ export const ana: UrunSozleri["ana"] = {
     degismez: {
       baslik: "Das bleibt so",
       liste: [
-        "Çizelge wird weiter ohne Internet laufen.",
-        "Die Cloud wird freiwillig sein.",
-        "Die Sicherung wird auf Ihrem Gerät verschlüsselt; die Namen der Lehrkräfte darin werden wir nicht sehen.",
+        "Çizelge läuft auch ohne Internet.",
+        "Die Cloud ist freiwillig.",
+        "Die Sicherung wird auf Ihrem Gerät verschlüsselt; die Namen der Lehrkräfte darin sehen wir nicht.",
       ],
     },
   },

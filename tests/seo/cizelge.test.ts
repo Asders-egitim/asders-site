@@ -161,7 +161,7 @@ describe("ürün ana sayfasından taşınan sözler yeni yerlerinde", () => {
   it("neyi yapmaz: bütün maddeler Yardım'da; ürün sayfasında yazmaz (ADR 0021)", () => {
     const yardim = yazi("yardim/");
     const hepsi = [...uygunDegil, ...siradaOlan, ...dahaSonra, ...isiDegil, sozYok];
-    expect(hepsi).toHaveLength(13);
+    expect(hepsi).toHaveLength(11);
     for (const m of hepsi) expect(yardim).toContain(maddeMetni(m));
     const ana = yazi("");
     expect(ana).not.toContain("e-Okul");

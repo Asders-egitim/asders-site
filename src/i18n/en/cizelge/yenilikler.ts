@@ -4,13 +4,29 @@ import type { UrunSozleri } from "../../tr/cizelge";
 export const yenilikler: UrunSozleri["yenilikler"] = {
   seoBaslik: "What’s new",
   seoAciklama:
-    "What changed in versions 7.1, 7.0, 6.0 and 5.0 of ASDers Çizelge: lists from Excel, step-by-step setup, the Today tab, My timetables and printing.",
+    "What changed in versions 7.6, 7.1, 7.0, 6.0 and 5.0 of ASDers Çizelge: lists from Excel, step-by-step setup, the Today tab, My timetables and printing.",
   baslik: "What’s new",
   giris: "The changes in each version of ASDers Çizelge that affect your work.",
   surum: "Version",
   bekliyor: "not released yet",
   bekleyenNot: "The installation files are not available yet; for now, Çizelge runs in a browser.",
   surumler: [
+    {
+      surum: "7.6",
+      maddeler: [
+        "Cloud backup is new. Your timetables are backed up encrypted, and only you can open them. It is optional.",
+        "Two computers with the cloud backup stay the same by themselves. If a timetable changes on both, you are asked.",
+        "“My account”: you sign in with a code sent by e-mail, and your licence comes to a new computer by itself.",
+        "Teachers see their own week on their phones. “Open to phones” makes one link for all teachers.",
+        "“Add a rule” has 15 ready rules, such as no lesson in the last period, or working days in a row.",
+        "When a lesson does not fit, “Make room” suggests moving others. “Why here?” tells you which other periods are possible.",
+        "“How do I…?” in Help: “Show” points to each button in turn.",
+        "You give all lessons of a teacher on long leave to one person. Lessons that could not be held are kept in a list.",
+        "You paste a list of teachers and lessons from WhatsApp or Word.",
+        "Large schools: Çizelge works faster.",
+        "Files saved with this version do not open in older versions.",
+      ],
+    },
     {
       surum: "7.1",
       maddeler: [

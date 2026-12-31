@@ -171,7 +171,7 @@ export const indir: UrunSozleri["indir"] = {
       `Netzwerk, Browserversion: öffnet sich von \`${uygulamaAlani}\` und prüft dort auf neue Versionen. Ihr Stundenplan wird nicht an uns gesendet.`,
       "Netzwerk, Datei „ASDers-Cizelge.html“: verbindet sich nicht von selbst.",
       `Linux-Datei (AppImage): Die Sicherung wird ${KLASOR} geschrieben. Aktualisiert wird über „Nach Aktualisierungen suchen“, nur dann gibt es eine Verbindung. Zum Entfernen löschen Sie die heruntergeladene Datei; der Sicherungsordner bleibt.`,
-      "Zusammenarbeit: kein Server, keine Benutzerkonten, keine Rechte. Schreiben zwei Computer in denselben Ordner, erkennt Çizelge den Konflikt, behält beide Stände und fragt, mit welchem Sie weitermachen.",
+      "Zusammenarbeit: Zwei Personen können einen Plan nicht gleichzeitig ändern, Rechte gibt es nicht. Mit der Cloud-Sicherung bleiben zwei Computer von selbst gleich. Schreiben ohne sie zwei Computer in denselben Ordner, erkennt Çizelge den Konflikt, behält beide Stände und fragt, mit welchem Sie weitermachen.",
     ],
   },
 };

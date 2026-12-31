@@ -2,6 +2,13 @@
   "aciklama": "Ürün sayfalarının tırnak içinde andığı arayüz adları: Türkçesi -> [İngilizcesi, Almancası], uygulamanın leaf/lang dosyalarından. Uygulama değişince yenilenir.",
   "uc": "6dc53f42",
   "adlar": {
+    "Hesabım": ["My account", "Mein Konto"],
+    "Telefonlara aç": ["Open to phones", "Für Telefone öffnen"],
+    "Kural ekle": ["Add a rule", "Regel hinzufügen"],
+    "Yer aç": ["Make room", "Platz machen"],
+    "Neden böyle?": ["Why here?", "Warum hier?"],
+    "Nasıl yaparım?": ["How do I…?", "Wie geht das?"],
+    "Göster": ["Show", "Anzeigen"],
     "Daha uzun dene": ["Try longer", "Länger versuchen"],
     "2-3 saatlik dersler öğle arasının iki yanına bölünmesin": [
       "Lessons of 2-3 hours may not be split across the lunch break",

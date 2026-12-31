@@ -11,17 +11,15 @@ export const uygunDegil: readonly Madde[] = [
   ],
   [
     "Working together",
-    "two people cannot work on it at the same time. Branches are not brought together on one screen; a timetable moves from one place to another as a file.",
+    "two people cannot change the same timetable at the same time. Branches are not brought together on one screen.",
   ],
 ];
 
 export const siradaOlan: readonly Madde[] = [
-  "Cloud backup",
-  "Account, sync",
-  "Phone app, links, bulk e-mail",
   "Branches, roles",
+  "Phone app, bulk e-mail",
   "Split, joint, option classes, lesson lengths",
-  "Moved lessons, wall PDF, unwanted periods",
+  "Wall PDF, unwanted periods",
 ];
 
 export const dahaSonra: readonly Madde[] = ["One-to-one, study, mock exams", "Overtime"];
