@@ -211,7 +211,7 @@ test("Yardım: süzme bölüm başlığını da arar: ödeme, şube ve lisans il
 });
 
 test("Yardım: iki şube sorusu Lisans sayfasındaki sözlerle yanıtlar", async ({ page }) => {
-  const soz = "İki şubede ders veren öğretmenin çakışması da kendiliğinden görülmez.";
+  const soz = "İki şubede ders veren öğretmenin öbür şubedeki saatleri programda görünür";
   await page.goto("/tr/cizelge/lisans/");
   await expect(page.locator("#subeler")).toContainText(soz);
   await page.goto("/tr/cizelge/yardim/#iki-sube");
