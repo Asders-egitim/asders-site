@@ -2,7 +2,7 @@
 export const yenilikler = {
   seoBaslik: "Yenilikler",
   seoAciklama:
-    "ASDers Çizelge’nin 7.6, 7.1, 7.0, 6.0 ve 5.0 sürümlerinde neler değişti: Excel’den liste alma, adım adım kurulum, Bugün sekmesi, Programlarım, yazdırma.",
+    "ASDers Çizelge’nin 7.8, 7.6, 7.1, 7.0, 6.0 ve 5.0 sürümlerinde neler değişti: Excel’den liste alma, adım adım kurulum, Bugün sekmesi, Programlarım, yazdırma.",
   baslik: "Yenilikler",
   giris: "ASDers Çizelge’nin her sürümünde işinize dokunan değişiklikler.",
   surum: "Sürüm",
@@ -10,6 +10,21 @@ export const yenilikler = {
   /** Kurulum dosyaları yayımlanmadan başın altında; sürüm numarası yalnız listenin başlığındadır. */
   bekleyenNot: "Kurulum dosyaları henüz yayında değil; bugün Çizelge tarayıcıda kullanılır.",
   surumler: [
+    {
+      surum: "7.8",
+      maddeler: [
+        "Öğretmenin ve sınıfın müsaitliği sabittir; Çizelge kendisi açmaz.",
+        "Ders eklerken öğretmen seçmeyebilirsiniz. Program aynı branştan, müsait birini seçer; sizin seçtikleriniz değişmez.",
+        "Dersin bloklarını satırındaki “2+2” yazısına basıp değiştirirsiniz.",
+        "Ders saati açık saatlere sığmıyorsa Çizelge bunu dizmeden önce söyler.",
+        "Kurallarda okulun ve kişinin kuralı ayrı görünür. Yazılar daha büyük.",
+        "Her saatte kim boş tablosu, koridor ekranı, iki programı karşılaştırma ve aSc dosyasından alma eklendi.",
+        "Açıkta ders kalırsa arama arkada sürer; istediğiniz an durdurursunuz.",
+        "Şubeler: her şubenin programı ayrı durur, kurumun sahibi hepsini görür. Öğretmenin öbür şubedeki saatleri de görünür.",
+        "Başkasına “Program yapabilir” ya da “Yalnız görür” yetkisi verirsiniz. Yetki ve şube için bulut yedeği gerekir.",
+        "Bu sürümle kaydettiğiniz dosya eski sürümlerde açılmaz.",
+      ],
+    },
     {
       surum: "7.6",
       maddeler: [

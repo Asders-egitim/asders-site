@@ -167,7 +167,7 @@ export const indir = {
       `Ağ, tarayıcıda açılan sürüm: \`${uygulamaAlani}\` adresinden açılır ve yeni sürüm var mı diye aynı adrese bakar. Ders programınız bize gönderilmez.`,
       `Ağ, “ASDers-Cizelge.html” dosyası: kendiliğinden hiçbir adrese bağlanmaz.`,
       `Linux dosyası (AppImage): yedek “Belgeler” klasöründeki “Ders Programı” klasörüne yazılır. Güncelleme “Güncellemeleri denetle” ile yapılır, ağa o zaman bağlanır. Kaldırmak için indirdiğiniz dosyayı silersiniz; yedek klasörü yerinde kalır.`,
-      "Ortak çalışma: iki kişi aynı programı aynı anda değiştiremez, yetki ayrımı yoktur. Bulut yedeğini kurarsanız iki bilgisayar kendiliğinden aynı kalır. Bulutsuz iki bilgisayar aynı klasöre yazarsa Çizelge çakışmayı fark eder, iki hâli de saklar ve hangisiyle devam edeceğinizi sorar.",
+      "Ortak çalışma: iki kişi aynı programı aynı anda değiştiremez. Yetkiyi siz verirsiniz: program yapabilen ya da yalnız gören. Bulut yedeğini kurarsanız iki bilgisayar kendiliğinden aynı kalır. Bulutsuz iki bilgisayar aynı klasöre yazarsa Çizelge çakışmayı fark eder, iki hâli de saklar ve hangisiyle devam edeceğinizi sorar.",
     ],
   },
 };

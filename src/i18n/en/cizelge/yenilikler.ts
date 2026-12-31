@@ -4,13 +4,28 @@ import type { UrunSozleri } from "../../tr/cizelge";
 export const yenilikler: UrunSozleri["yenilikler"] = {
   seoBaslik: "What’s new",
   seoAciklama:
-    "What changed in versions 7.6, 7.1, 7.0, 6.0 and 5.0 of ASDers Çizelge: lists from Excel, step-by-step setup, the Today tab, My timetables and printing.",
+    "What changed in versions 7.8, 7.6, 7.1, 7.0, 6.0 and 5.0 of ASDers Çizelge: lists from Excel, step-by-step setup, the Today tab, My timetables and printing.",
   baslik: "What’s new",
   giris: "The changes in each version of ASDers Çizelge that affect your work.",
   surum: "Version",
   bekliyor: "not released yet",
   bekleyenNot: "The installation files are not available yet; for now, Çizelge runs in a browser.",
   surumler: [
+    {
+      surum: "7.8",
+      maddeler: [
+        "Teachers’ and classes’ available hours stay fixed; Çizelge never opens them by itself.",
+        "You can add a lesson without a teacher. Çizelge picks one who is available; your own choices stay.",
+        "Press a lesson’s split, such as 2+2, to change it.",
+        "If lessons do not fit into the open periods, Çizelge says so first.",
+        "School rules and personal rules are shown apart. Text is larger.",
+        "New: who is free each period, a hallway screen, comparing two timetables, and import from aSc.",
+        "If lessons are left out, the search goes on in the background; stop it at any time.",
+        "Branches: each keeps its own timetables, and the owner sees all. A teacher’s periods at the other branch show too.",
+        "You give others access: “Can make timetables” or “Can only look”. Access and branches need the cloud backup.",
+        "Files saved with this version do not open in older versions.",
+      ],
+    },
     {
       surum: "7.6",
       maddeler: [

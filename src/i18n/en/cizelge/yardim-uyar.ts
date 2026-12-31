@@ -47,8 +47,8 @@ export const uyarMi: YardimBolumu = {
       kimlik: "iki-sube",
       soru: "We have two branches. Is it right for us?",
       yanit: [
-        "Yes, if each branch makes its own timetable on its own computer. No, if you want to manage them all from one place: there is no shared screen, and no reports or permissions.",
-        "It cannot see a clash for a teacher who works at both; you close those periods yourself in each timetable.",
+        "Yes. With the cloud backup, each branch keeps its own timetables and the owner sees them all; you choose who can edit and who can only look.",
+        "For a teacher who works at both, the periods at the other branch show in the timetable, and you are warned of clashes.",
       ],
       baglanti: { ad: "More than one branch?", yol: "cizelge/lisans/#subeler" },
       ara: "two branches sites locations campuses",

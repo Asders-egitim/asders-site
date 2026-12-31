@@ -169,7 +169,7 @@ export const indir: UrunSozleri["indir"] = {
       `Network, browser version: opens from \`${uygulamaAlani}\` and checks the same address for a new version. Your timetable is not sent to us.`,
       "Network, “ASDers-Cizelge.html” file: does not connect to any address by itself.",
       `Linux file (AppImage): the backup is written to ${KLASOR}. It updates through “Check for updates” and connects to the network only then. To remove it, delete the file you downloaded; the backup folder stays.`,
-      "Working together: two people cannot change the same timetable at once, and there are no permissions. If you set up the cloud backup, two computers stay the same by themselves. Without it, if two computers write to the same folder, Çizelge notices the conflict, keeps both versions and asks which one to go on with.",
+      "Working together: two people cannot change the same timetable at once. You choose who can make timetables and who can only look. If you set up the cloud backup, two computers stay the same by themselves. Without it, if two computers write to the same folder, Çizelge notices the conflict, keeps both versions and asks which one to go on with.",
     ],
   },
 };

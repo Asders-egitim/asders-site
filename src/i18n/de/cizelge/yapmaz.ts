@@ -11,12 +11,12 @@ export const uygunDegil: readonly Madde[] = [
   ],
   [
     "Zusammenarbeit",
-    "Zwei Personen können nicht gleichzeitig daran arbeiten. Standorte erscheinen nicht auf einem Bildschirm; ein Stundenplan wandert als Datei von Ort zu Ort.",
+    "Zwei Personen können nicht gleichzeitig am selben Plan arbeiten. Ändern ihn beide, fragt Çizelge, welcher Stand bleibt.",
   ],
 ];
 
 export const siradaOlan: readonly Madde[] = [
-  "Standorte und Rechte",
+  "Die Woche der Lehrkraft im Handy-Kalender",
   "Handy-App, Sammel-E-Mail",
   "Geteilte und gemeinsame Klassen, Wahlfächer, Stundenlängen",
   "PDF der Gesamtübersicht, Wunschzeiten",

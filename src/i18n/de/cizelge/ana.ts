@@ -117,10 +117,10 @@ export const ana: UrunSozleri["ana"] = {
     metin: "Noch nicht da. Wir bauen es nacheinander, ohne Termine.",
     simdi: {
       ad: "Jetzt",
-      baslik: "Standorte und Rechte",
+      baslik: "Hilfen für jeden Tag",
       rozet: "In Arbeit",
       metin:
-        "Die Zentrale wird die Pläne aller Standorte sehen. Wer ändern und wer nur ansehen darf, wählen Sie.",
+        "Sehr volle Schulen werden schneller geplant. Lehrkräfte werden ihre Woche im Handy-Kalender sehen.",
     },
     sonra: {
       ad: "Später",

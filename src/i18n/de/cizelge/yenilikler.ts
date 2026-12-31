@@ -4,7 +4,7 @@ import type { UrunSozleri } from "../../tr/cizelge";
 export const yenilikler: UrunSozleri["yenilikler"] = {
   seoBaslik: "Neuigkeiten",
   seoAciklama:
-    "Was sich in den Versionen 7.6, 7.1, 7.0, 6.0 und 5.0 von ASDers Çizelge geändert hat: Listen aus Excel, Einrichtung, „Heute“, „Meine Stundenpläne“ und Drucken.",
+    "Was sich in ASDers Çizelge 7.8, 7.6, 7.1, 7.0, 6.0 und 5.0 geändert hat: Listen aus Excel, Einrichtung, „Heute“, „Meine Stundenpläne“ und Drucken.",
   baslik: "Neuigkeiten",
   giris: "Was sich in jeder Version von ASDers Çizelge für Ihre Arbeit ändert.",
   surum: "Version",
@@ -12,6 +12,21 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
   bekleyenNot:
     "Die Installationsdateien sind noch nicht verfügbar; derzeit läuft Çizelge im Browser.",
   surumler: [
+    {
+      surum: "7.8",
+      maddeler: [
+        "Die Verfügbarkeit von Lehrkräften und Klassen bleibt fest; Çizelge ändert sie nie von selbst.",
+        "Unterricht geht auch ohne Lehrkraft: Çizelge wählt eine verfügbare. Ihre eigene Auswahl bleibt.",
+        "Die Aufteilung ändern Sie mit einem Klick, etwa auf 2+2.",
+        "Passt der Unterricht nicht in die offenen Stunden, sagt Çizelge das vorher.",
+        "Regeln der Schule und einzelner Personen stehen getrennt. Die Schrift ist größer.",
+        "Neu: wer wann frei ist, eine Anzeige für den Flur, der Vergleich zweier Pläne und der aSc-Import.",
+        "Bleiben Stunden übrig, läuft die Suche im Hintergrund weiter; Sie können jederzeit stoppen.",
+        "Standorte: Jeder hat eigene Pläne, die Leitung sieht alle. Auch Stunden am anderen Standort erscheinen.",
+        "Sie geben anderen Rechte: Pläne erstellen oder nur ansehen. Rechte und Standorte brauchen die Cloud-Sicherung.",
+        "Mit dieser Version gespeicherte Dateien öffnen sich in älteren Versionen nicht.",
+      ],
+    },
     {
       surum: "7.6",
       maddeler: [

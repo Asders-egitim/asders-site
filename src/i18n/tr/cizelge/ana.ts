@@ -115,10 +115,10 @@ export const ana = {
     metin: "Bunlar henüz yok. Sırayla yapacağız; tarih veremiyoruz.",
     simdi: {
       ad: "Şimdi",
-      baslik: "Şubeler ve yetki",
+      baslik: "Her gün işe yarayanlar",
       rozet: "Üzerinde çalışıyoruz",
       metin:
-        "Merkez bütün şubelerin programını görecek. Kimin değiştireceğini, kimin yalnız göreceğini siz seçeceksiniz.",
+        "Çok sıkışık okullar daha çabuk dizilecek. Öğretmenin haftası kendi telefon takviminde görünecek.",
     },
     sonra: {
       ad: "Sonra",

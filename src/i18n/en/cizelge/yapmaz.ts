@@ -11,12 +11,12 @@ export const uygunDegil: readonly Madde[] = [
   ],
   [
     "Working together",
-    "two people cannot change the same timetable at the same time. Branches are not brought together on one screen.",
+    "two people cannot change the same timetable at the same time. If both do, Çizelge asks which version to keep.",
   ],
 ];
 
 export const siradaOlan: readonly Madde[] = [
-  "Branches, roles",
+  "A teacher’s week in the phone calendar",
   "Phone app, bulk e-mail",
   "Split, joint, option classes, lesson lengths",
   "Wall PDF, unwanted periods",
