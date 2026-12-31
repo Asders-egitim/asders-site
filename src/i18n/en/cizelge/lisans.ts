@@ -66,7 +66,7 @@ export const lisans: UrunSozleri["lisans"] = {
   subeler: {
     baslik: "More than one branch?",
     metin:
-      "Çizelge does not bring branches together on a shared screen. Each branch keeps its own timetable on its own computer. There are no head-office reports, user accounts or permissions.",
+      "Çizelge does not bring branches together on a shared screen. Each branch keeps its own timetable on its own computer. There are no head-office reports or permissions.",
     ogretmen:
       "Nor does it detect clashes for a teacher who works at two branches. In each branch’s timetable, you close the periods the teacher spends at the other branch.",
     dosya:

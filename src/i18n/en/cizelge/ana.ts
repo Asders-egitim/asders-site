@@ -113,31 +113,17 @@ export const ana: UrunSozleri["ana"] = {
     metin: "None of this exists yet. We will build it in this order, without dates.",
     simdi: {
       ad: "Now",
-      baslik: "Cloud backup",
+      baslik: "Branches and roles",
       rozet: "In progress",
       metin:
-        "A backup will also be kept online. If your computer breaks, you will restore it from there.",
+        "Head office will see every branch’s timetable. You will choose who can edit and who can only look.",
     },
     sonra: {
       ad: "Later",
       liste: [
         {
-          baslik: "Account and licence",
-          metin:
-            "You will be able to sign in by e-mail; your licence will come automatically. One screen will show your devices and last backup.",
-        },
-        {
-          baslik: "Sync",
-          metin:
-            "Changes made at home will reach work. Two people will not be able to edit at once.",
-        },
-        {
-          baslik: "On teachers’ phones",
-          metin: "Teachers will see their week through a link. You will e-mail everyone in one go.",
-        },
-        {
-          baslik: "Branches and roles",
-          metin: "Head office will see every branch together. You will choose who sees what.",
+          baslik: "E-mail to teachers",
+          metin: "You will e-mail everyone their week in one go.",
         },
         {
           baslik: "Large schools",

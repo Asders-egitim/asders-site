@@ -4,7 +4,7 @@ import type { UrunSozleri } from "../../tr/cizelge";
 export const yenilikler: UrunSozleri["yenilikler"] = {
   seoBaslik: "Neuigkeiten",
   seoAciklama:
-    "Was sich in den Versionen 7.1, 7.0, 6.0 und 5.0 von ASDers Çizelge geändert hat: Listen aus Excel, Einrichtung, „Heute“, „Meine Stundenpläne“ und Drucken.",
+    "Was sich in den Versionen 7.6, 7.1, 7.0, 6.0 und 5.0 von ASDers Çizelge geändert hat: Listen aus Excel, Einrichtung, „Heute“, „Meine Stundenpläne“ und Drucken.",
   baslik: "Neuigkeiten",
   giris: "Was sich in jeder Version von ASDers Çizelge für Ihre Arbeit ändert.",
   surum: "Version",
@@ -12,6 +12,22 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
   bekleyenNot:
     "Die Installationsdateien sind noch nicht verfügbar; derzeit läuft Çizelge im Browser.",
   surumler: [
+    {
+      surum: "7.6",
+      maddeler: [
+        "Neu: die Cloud-Sicherung. Ihre Stundenpläne werden verschlüsselt gesichert, nur Sie können sie öffnen. Sie ist freiwillig.",
+        "Zwei Computer mit Cloud-Sicherung bleiben von selbst gleich. Ändert sich ein Plan auf beiden, werden Sie gefragt.",
+        "„Mein Konto“: Sie melden sich mit einem Code per E-Mail an; die Lizenz kommt von selbst auf den neuen Computer.",
+        "Lehrkräfte sehen ihre Woche auf dem Handy. „Für Telefone öffnen“ erstellt einen Link für alle.",
+        "„Regel hinzufügen“ bietet 15 fertige Regeln, etwa nicht in der letzten Stunde oder Arbeitstage hintereinander.",
+        "Passt eine Stunde nicht, schlägt „Platz machen“ vor, andere zu verschieben. „Warum hier?“ nennt weitere mögliche Stunden.",
+        "„Wie geht das?“ in der Hilfe: „Anzeigen“ zeigt Ihnen nacheinander jede Schaltfläche.",
+        "Fehlt eine Lehrkraft lange, übergeben Sie alle ihre Stunden an eine Person. Ausgefallene Stunden stehen in einer Liste.",
+        "Listen mit Lehrkräften und Unterricht fügen Sie aus WhatsApp oder Word ein.",
+        "Bei großen Schulen arbeitet Çizelge schneller.",
+        "Mit dieser Version gespeicherte Dateien öffnen sich in älteren Versionen nicht.",
+      ],
+    },
     {
       surum: "7.1",
       maddeler: [

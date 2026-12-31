@@ -115,33 +115,17 @@ export const ana = {
     metin: "Bunlar henüz yok. Sırayla yapacağız; tarih veremiyoruz.",
     simdi: {
       ad: "Şimdi",
-      baslik: "Bulut yedeği",
+      baslik: "Şubeler ve yetki",
       rozet: "Üzerinde çalışıyoruz",
       metin:
-        "Programınızın yedeği internette de duracak. Bilgisayar bozulursa oradan geri alacaksınız.",
+        "Merkez bütün şubelerin programını görecek. Kimin değiştireceğini, kimin yalnız göreceğini siz seçeceksiniz.",
     },
     sonra: {
       ad: "Sonra",
       liste: [
         {
-          baslik: "Hesap ve lisans",
-          metin:
-            "İsterseniz e-postanızla gireceksiniz; lisans kendiliğinden gelecek. Hesap ekranında cihazlarınızı ve son yedeği göreceksiniz.",
-        },
-        {
-          baslik: "Eşitleme",
-          metin:
-            "Evde değiştirdiğiniz program kurumda da açılacak. Aynı anda iki kişi düzenleyemeyecek.",
-        },
-        {
-          baslik: "Öğretmenin telefonunda",
-          metin:
-            "Öğretmen kendi haftasını bağlantıyla görecek. Herkese tek seferde e-posta gidecek.",
-        },
-        {
-          baslik: "Şubeler ve yönetim",
-          metin:
-            "Merkez bütün şubeleri tek ekranda görecek. Kimin neyi göreceğini siz seçeceksiniz.",
+          baslik: "Öğretmene e-posta",
+          metin: "Haftalık program herkese tek seferde e-postayla gidecek.",
         },
         {
           baslik: "Büyük okullar",

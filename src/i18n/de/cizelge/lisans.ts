@@ -66,7 +66,7 @@ export const lisans: UrunSozleri["lisans"] = {
   subeler: {
     baslik: "Mehrere Standorte?",
     metin:
-      "Çizelge führt Standorte nicht auf einem gemeinsamen Bildschirm zusammen. Jeder Standort hat seinen Stundenplan auf dem eigenen Computer. Zentrale Berichte, Benutzerkonten und Rechte gibt es nicht.",
+      "Çizelge führt Standorte nicht auf einem gemeinsamen Bildschirm zusammen. Jeder Standort hat seinen Stundenplan auf dem eigenen Computer. Zentrale Berichte und Rechte gibt es nicht.",
     ogretmen:
       "Unterrichtet eine Lehrkraft an zwei Standorten, erkennt Çizelge Überschneidungen nicht von selbst. Sie sperren im Stundenplan jedes Standorts die Stunden, die sie am anderen verbringt.",
     dosya:

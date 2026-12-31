@@ -12,18 +12,16 @@ export const uygunDegil: readonly Madde[] = [
   ],
   [
     "Ortak çalışma",
-    "iki kişi aynı anda çalışamaz. Şubeler tek ekranda toplanmaz; ders programı bir yerden öbürüne dosyayla taşınır.",
+    "iki kişi aynı programı aynı anda değiştiremez. Şubeler tek ekranda toplanmaz.",
   ],
 ];
 
 /** Bugün yok, sırada (ADR 0026): ana.ts `sirada` ile ve uygulamanın iş sırasıyla birlikte değişir. */
 export const siradaOlan: readonly Madde[] = [
-  "Bulut yedeği",
-  "Hesap ekranı ve bilgisayarlar arası eşitleme",
-  "Öğretmene telefon uygulaması, bağlantı ve toplu e-posta",
   "Şubeleri tek ekranda görme ve yetkiler",
+  "Öğretmene telefon uygulaması ve toplu e-posta",
   "Sınıfı bölme, seçmeli ve birleşik ders, sınıfa göre ders süresi",
-  "Başka güne telafi, çarşaf için PDF düğmesi ve istenmeyen saat işareti",
+  "Çarşaf için PDF düğmesi ve istenmeyen saat işareti",
 ];
 
 /** Uzaktaki işler: ana.ts `sirada.dahaSonra` ile aynı işler. */

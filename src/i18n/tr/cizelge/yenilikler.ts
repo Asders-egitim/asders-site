@@ -2,7 +2,7 @@
 export const yenilikler = {
   seoBaslik: "Yenilikler",
   seoAciklama:
-    "ASDers Çizelge’nin 7.1, 7.0, 6.0 ve 5.0 sürümlerinde neler değişti: Excel’den liste alma, adım adım kurulum, Bugün sekmesi, Programlarım, yazdırma.",
+    "ASDers Çizelge’nin 7.6, 7.1, 7.0, 6.0 ve 5.0 sürümlerinde neler değişti: Excel’den liste alma, adım adım kurulum, Bugün sekmesi, Programlarım, yazdırma.",
   baslik: "Yenilikler",
   giris: "ASDers Çizelge’nin her sürümünde işinize dokunan değişiklikler.",
   surum: "Sürüm",
@@ -10,6 +10,22 @@ export const yenilikler = {
   /** Kurulum dosyaları yayımlanmadan başın altında; sürüm numarası yalnız listenin başlığındadır. */
   bekleyenNot: "Kurulum dosyaları henüz yayında değil; bugün Çizelge tarayıcıda kullanılır.",
   surumler: [
+    {
+      surum: "7.6",
+      maddeler: [
+        "Bulut yedeği eklendi. Programlarınız şifreli yedeklenir, yalnız siz açabilirsiniz. İsteğe bağlıdır.",
+        "Bulut yedeğini kuran iki bilgisayar kendiliğinden aynı kalır. İkisinde birden değişen programı size sorar.",
+        "“Hesabım”: e-postanıza gelen kodla girersiniz, lisansınız yeni bilgisayara kendiliğinden gelir.",
+        "Öğretmen kendi haftasını telefonundan görür. “Telefonlara aç” bütün öğretmenler için tek bağlantı hazırlar.",
+        "“Kural ekle”de 15 hazır kural var: “son saate gelmesin”, “geldiği günler art arda olsun” gibi.",
+        "Ders bir saate sığmayınca “Yer aç” öteki dersleri kaydırmayı önerir. “Neden böyle?” başka hangi saatlerin olduğunu söyler.",
+        "Yardım’da “Nasıl yaparım?”: “Göster” basılacak düğmeyi adım adım gösterir.",
+        "Uzun süre gelmeyecek öğretmenin bütün derslerini tek kişiye verirsiniz. Yapılamayan dersler bir listede toplanır.",
+        "Öğretmen ve ders listesini WhatsApp’tan ya da Word’den yapıştırırsınız.",
+        "Büyük okullarda program daha hızlı çalışır.",
+        "Bu sürümle kaydettiğiniz dosya eski sürümlerde açılmaz.",
+      ],
+    },
     {
       surum: "7.1",
       maddeler: [

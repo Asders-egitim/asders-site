@@ -16,12 +16,10 @@ export const uygunDegil: readonly Madde[] = [
 ];
 
 export const siradaOlan: readonly Madde[] = [
-  "Cloud-Sicherung",
-  "Konto und Abgleich",
-  "Handy-App, Lehrkräfte-Link, Sammel-E-Mail",
   "Standorte und Rechte",
+  "Handy-App, Sammel-E-Mail",
   "Geteilte und gemeinsame Klassen, Wahlfächer, Stundenlängen",
-  "Nachholtage, PDF der Gesamtübersicht, Wunschzeiten",
+  "PDF der Gesamtübersicht, Wunschzeiten",
 ];
 
 export const dahaSonra: readonly Madde[] = [

@@ -66,7 +66,7 @@ export const lisans = {
   subeler: {
     baslik: "Birden çok şubeniz mi var?",
     metin:
-      "Çizelge şubeleri ortak bir ekranda toplamaz. Her şube kendi programını kendi bilgisayarında tutar. Merkezden rapor, kullanıcı hesabı ve yetki yoktur.",
+      "Çizelge şubeleri ortak bir ekranda toplamaz. Her şube kendi programını kendi bilgisayarında tutar. Merkezden rapor ve yetki yoktur.",
     ogretmen:
       "İki şubede ders veren öğretmenin çakışması da kendiliğinden görülmez. Her şubenin programında, o öğretmenin öbür şubedeki saatlerini kapatırsınız.",
     dosya:

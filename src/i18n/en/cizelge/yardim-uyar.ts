@@ -47,7 +47,7 @@ export const uyarMi: YardimBolumu = {
       kimlik: "iki-sube",
       soru: "We have two branches. Is it right for us?",
       yanit: [
-        "Yes, if each branch makes its own timetable on its own computer. No, if you want to manage them all from one place: there is no shared screen, and no reports, accounts or permissions.",
+        "Yes, if each branch makes its own timetable on its own computer. No, if you want to manage them all from one place: there is no shared screen, and no reports or permissions.",
         "It cannot see a clash for a teacher who works at both; you close those periods yourself in each timetable.",
       ],
       baglanti: { ad: "More than one branch?", yol: "cizelge/lisans/#subeler" },
