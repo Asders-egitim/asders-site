@@ -1,5 +1,5 @@
 {
-  "surum": "7.8.2",
+  "surum": "7.8.3",
   "tarih": "2027-01-01",
   "gecmis": [
     {
@@ -33,28 +33,28 @@
       "ad": "ASDers-Cizelge-Kurulum.exe",
       "sistem": "Windows",
       "boyut": "17 MB",
-      "sha256": "ddfea1041eaff0105c390d875b74a17638686259643698054cfbc12d46be2430"
+      "sha256": "a8161dbc54c4886dbb2ca10eada2b3bc5b6ba2cdcb2e56c2f4df7ca4904210dc"
     },
     {
       "kimlik": "windows-tasinabilir",
       "ad": "ASDers-Cizelge.exe",
       "sistem": "Windows",
       "boyut": "4,9 MB",
-      "sha256": "fccc157deea3b6df64104e8e63b7a62c78cbe6f19b2deff1a9775816913eb2e7"
+      "sha256": "a58da8a5f7387bf5c78690d33b23d1d27412171026e59219aa1b0444b5d8738a"
     },
     {
       "kimlik": "linux",
       "ad": "ASDers-Cizelge-linux-x86_64.AppImage",
       "sistem": "Linux",
       "boyut": "107 MB",
-      "sha256": "3c59804466862422e2f7104cbef0b2c1ba5105219c4b9a8ad791834040d37923"
+      "sha256": "c0239609efdf7fb6c02dc868caac72e8f15557a93c854ac55e8b24ab1468fd58"
     },
     {
       "kimlik": "tek-dosya",
       "ad": "ASDers-Cizelge.html",
       "sistem": "Her bilgisayar",
       "boyut": "4,2 MB",
-      "sha256": "0d4d0b3d77f192ee6eed9bf0a54e4a574ed8c72c3ab3fe39d7606cf1ee891daa"
+      "sha256": "c864ce5bae9ca10575b3dd4a209b98598e63d2ad7cf7dd7aa7e4d4657b4bfda9"
     }
   ]
 }
