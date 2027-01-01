@@ -169,7 +169,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "blok-ders",
       soru: "How do I set double lessons (two or three hours in a row)?",
       yanit: [
-        "When you enter a lesson, you choose how it is split over the week; a lesson of 5 hours a week can be split 2+2+1. Two or three hours together run back to back on the same day.",
+        "When you enter a lesson, you choose how it is split over the week; a lesson of 5 hours a week can be split 2+2+1. You can also set it for a whole subject under School › Subjects. Çizelge first tries the split you chose; if it does not fit, it splits the lesson further and tells you.",
       ],
       ara: "double lesson double period block triple back to back",
     },

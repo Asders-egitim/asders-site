@@ -15,7 +15,7 @@ export const yenilikler = {
       maddeler: [
         "Öğretmenin ve sınıfın müsaitliği sabittir; Çizelge kendisi açmaz.",
         "Ders eklerken öğretmen seçmeyebilirsiniz. Program aynı branştan, müsait birini seçer; sizin seçtikleriniz değişmez.",
-        "Dersin bloklarını satırındaki “2+2” yazısına basıp değiştirirsiniz.",
+        "Blokları ders ders ya da bütün branş için seçersiniz. Sığmayan blok, müsaitlik değişmeden bölünür.",
         "Ders saati açık saatlere sığmıyorsa Çizelge bunu dizmeden önce söyler.",
         "Kurallarda okulun ve kişinin kuralı ayrı görünür. Yazılar daha büyük.",
         "Her saatte kim boş tablosu, koridor ekranı, iki programı karşılaştırma ve aSc dosyasından alma eklendi.",

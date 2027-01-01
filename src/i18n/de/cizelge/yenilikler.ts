@@ -17,7 +17,7 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
       maddeler: [
         "Die Verfügbarkeit von Lehrkräften und Klassen bleibt fest; Çizelge ändert sie nie von selbst.",
         "Unterricht geht auch ohne Lehrkraft: Çizelge wählt eine verfügbare. Ihre eigene Auswahl bleibt.",
-        "Die Aufteilung ändern Sie mit einem Klick, etwa auf 2+2.",
+        "Blöcke wählen Sie je Unterricht oder je Fach. Was nicht passt, wird geteilt.",
         "Passt der Unterricht nicht in die offenen Stunden, sagt Çizelge das vorher.",
         "Regeln der Schule und einzelner Personen stehen getrennt. Die Schrift ist größer.",
         "Neu: wer wann frei ist, eine Anzeige für den Flur, der Vergleich zweier Pläne und der aSc-Import.",

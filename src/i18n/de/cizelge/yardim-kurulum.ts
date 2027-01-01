@@ -170,7 +170,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "blok-ders",
       soru: "Wie lege ich Doppelstunden an (zwei oder drei am Stück)?",
       yanit: [
-        "Beim Eingeben wählen Sie, wie sich der Unterricht auf die Woche verteilt; 5 Wochenstunden lassen sich als 2+2+1 aufteilen. Zwei oder drei Stunden am Stück liegen am selben Tag.",
+        "Beim Eingeben wählen Sie, wie sich der Unterricht auf die Woche verteilt; 5 Wochenstunden lassen sich als 2+2+1 aufteilen. Für ein ganzes Fach stellen Sie es unter Schule › Fächer ein. Çizelge versucht zuerst Ihre Aufteilung; passt sie nicht, wird weiter geteilt und das angezeigt.",
       ],
       ara: "doppelstunde doppelstunden block blockunterricht verteilung",
     },

@@ -16,7 +16,7 @@ export const yenilikler: UrunSozleri["yenilikler"] = {
       maddeler: [
         "Teachers’ and classes’ available hours stay fixed; Çizelge never opens them by itself.",
         "You can add a lesson without a teacher. Çizelge picks one who is available; your own choices stay.",
-        "Press a lesson’s split, such as 2+2, to change it.",
+        "Set double lessons per lesson or per subject. One that does not fit is split.",
         "If lessons do not fit into the open periods, Çizelge says so first.",
         "School rules and personal rules are shown apart. Text is larger.",
         "New: who is free each period, a hallway screen, comparing two timetables, and import from aSc.",
