@@ -175,7 +175,7 @@ export const listeyiGirmek: YardimBolumu = {
       kimlik: "blok-ders",
       soru: "Blok ders (iki ya da üç saat art arda) nasıl ayarlanır?",
       yanit: [
-        "Dersi yazarken haftaya nasıl bölüneceğini seçersiniz; haftada 5 saatlik bir ders 2+2+1 diye bölünebilir. İki ya da üç saatlik ders aynı günde art arda konur.",
+        "Dersi yazarken haftaya nasıl bölüneceğini seçersiniz; haftada 5 saatlik bir ders 2+2+1 diye bölünebilir. Bütün bir branş için Okul › Branşlar’dan da seçebilirsiniz. Program önce sizin seçtiğiniz gibi dizer; sığmazsa dersi daha küçük parçalara böler ve bunu söyler.",
       ],
       ara: "blok ders ikili ders art arda saat dağılımı",
     },
